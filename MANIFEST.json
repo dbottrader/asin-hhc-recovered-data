@@ -135,6 +135,41 @@
       "sha256": "ee560318c9e51f58d9afda6526bcdd90bf0c560293d647088e26b18477affded",
       "original_sha256": "ee560318c9e51f58d9afda6526bcdd90bf0c560293d647088e26b18477affded",
       "redactions": 0
+    },
+    {
+      "path": "tools/asin-verifiable-work-bridge/bridge.mjs",
+      "bytes": 6637,
+      "sha256": "5ff57c3b1ab54e882a39057d90837458a4d04e321d05942f1ef7b21299da27a9",
+      "original_sha256": "5ff57c3b1ab54e882a39057d90837458a4d04e321d05942f1ef7b21299da27a9",
+      "redactions": 0
+    },
+    {
+      "path": "tools/asin-verifiable-work-bridge/test.mjs",
+      "bytes": 4031,
+      "sha256": "8d7d4da42ca372fc1b5851b1760e7352712e21098d9c27e7a252dc20a06997aa",
+      "original_sha256": "8d7d4da42ca372fc1b5851b1760e7352712e21098d9c27e7a252dc20a06997aa",
+      "redactions": 0
+    },
+    {
+      "path": "tools/asin-verifiable-work-bridge/README.md",
+      "bytes": 1539,
+      "sha256": "e140ece85fe38987cdf29a0662d200d9f192c62ea5d732fa8442d3564ae733d1",
+      "original_sha256": "e140ece85fe38987cdf29a0662d200d9f192c62ea5d732fa8442d3564ae733d1",
+      "redactions": 0
+    },
+    {
+      "path": "tools/asin-verifiable-work-bridge/LICENSE",
+      "bytes": 1083,
+      "sha256": "1804f2c60d75581a2ddbf80ed5495f9e0753cc864dcab833ad151c87ffa96bf9",
+      "original_sha256": "1804f2c60d75581a2ddbf80ed5495f9e0753cc864dcab833ad151c87ffa96bf9",
+      "redactions": 0
+    },
+    {
+      "path": "records/ASIN-VERIFIABLE-WORK-BRIDGE-2026-12-13.md",
+      "bytes": 2581,
+      "sha256": "08aec20c731a69b86e4d14e46cab69569433d436ef1beb9b9f1f8358f4adf808",
+      "original_sha256": "08aec20c731a69b86e4d14e46cab69569433d436ef1beb9b9f1f8358f4adf808",
+      "redactions": 0
     }
   ]
 }
