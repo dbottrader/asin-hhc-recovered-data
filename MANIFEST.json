@@ -170,6 +170,111 @@
       "sha256": "08aec20c731a69b86e4d14e46cab69569433d436ef1beb9b9f1f8358f4adf808",
       "original_sha256": "08aec20c731a69b86e4d14e46cab69569433d436ef1beb9b9f1f8358f4adf808",
       "redactions": 0
+    },
+    {
+      "path": "high-value/FORMULAS.md",
+      "bytes": 3139,
+      "sha256": "1cc341959ab6c889b437e55b669e4ccb8a8d706ed4a475af75ba8289a213ee52",
+      "original_sha256": "1cc341959ab6c889b437e55b669e4ccb8a8d706ed4a475af75ba8289a213ee52",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/GLYPHS.md",
+      "bytes": 1941,
+      "sha256": "cec9bf630bbd42727d9b73c2ced8c3ab80d8d176994b01d2055a11ea5e3e6a11",
+      "original_sha256": "cec9bf630bbd42727d9b73c2ced8c3ab80d8d176994b01d2055a11ea5e3e6a11",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/PIPELINES.md",
+      "bytes": 1661,
+      "sha256": "6be5acb65f03f938f9a2e78b6824cd35247f4f84d9e7f4094f8f445190453160",
+      "original_sha256": "6be5acb65f03f938f9a2e78b6824cd35247f4f84d9e7f4094f8f445190453160",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/README.md",
+      "bytes": 2378,
+      "sha256": "0554081b4ebbfb4053d146fdb37d90553bfae9d90f0891a299a0085e0c93b1f6",
+      "original_sha256": "0554081b4ebbfb4053d146fdb37d90553bfae9d90f0891a299a0085e0c93b1f6",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/WORKFLOWS.md",
+      "bytes": 1819,
+      "sha256": "41531586b94b778fd262cb3040760635766cbc4d1ca3e27ba67562482c4891d1",
+      "original_sha256": "41531586b94b778fd262cb3040760635766cbc4d1ca3e27ba67562482c4891d1",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/code/run-local-builds.py",
+      "bytes": 6470,
+      "sha256": "4a02a0542206c18da3b3559b4a4f053bfe904287a4571c174c8b31ffca7aaf41",
+      "original_sha256": "4a02a0542206c18da3b3559b4a4f053bfe904287a4571c174c8b31ffca7aaf41",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/ANU28-ORIGINALS-FOUND-2026-12-13.md",
+      "bytes": 571,
+      "sha256": "9952be9e9a37326576236ee62339864731d8f0611e4d0bc6d5e01fd1945d60f5",
+      "original_sha256": "9952be9e9a37326576236ee62339864731d8f0611e4d0bc6d5e01fd1945d60f5",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/ASIN-HHC-SPEC-CP8-ACE-01-2026-12-13.md",
+      "bytes": 8128,
+      "sha256": "2f8e0e522c7d9df6bd3ebc6bffe479c3885fc60150f70f62bac3369b7094e0ec",
+      "original_sha256": "2f8e0e522c7d9df6bd3ebc6bffe479c3885fc60150f70f62bac3369b7094e0ec",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/ASIN-HHC-SPEC-CP8-HOLBROOK-01-2026-12-13.md",
+      "bytes": 3035,
+      "sha256": "302d07bc1992861a1c5aa81da81dbbf695e5d3cabd4abfb34bf9fafc79b66dd9",
+      "original_sha256": "302d07bc1992861a1c5aa81da81dbbf695e5d3cabd4abfb34bf9fafc79b66dd9",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/CP8-MATH-AUDIT-CORRECTED-NCEA-2026-12-13.md",
+      "bytes": 8064,
+      "sha256": "e8aff7a25beaad28105aac897dc8ff36d4bca67ad364d345984f82f8b61d5e60",
+      "original_sha256": "e8aff7a25beaad28105aac897dc8ff36d4bca67ad364d345984f82f8b61d5e60",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/EARLY-WORK-FINAL-VERIFICATION-2026-12-13.md",
+      "bytes": 2301,
+      "sha256": "70bdc0e127fbdb52c07d503d83df47b9dcb4fbb9f1b0359b31dde214998a158e",
+      "original_sha256": "70bdc0e127fbdb52c07d503d83df47b9dcb4fbb9f1b0359b31dde214998a158e",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/FULL-DEPTH-SYNTHESIS-2026-12-13.md",
+      "bytes": 10539,
+      "sha256": "517046bda79e5c661996b08ff448ac1a41515f5daae2e860deecd5a5d5ec33bd",
+      "original_sha256": "517046bda79e5c661996b08ff448ac1a41515f5daae2e860deecd5a5d5ec33bd",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/GEMINI-TECHNICAL-AUDIT-GRADED-2026-12-13.md",
+      "bytes": 3199,
+      "sha256": "e6bfdb50ebca20b33b497adaf1ff2b7fe987ca68eaffe7a6ae7f30513bc6137b",
+      "original_sha256": "e6bfdb50ebca20b33b497adaf1ff2b7fe987ca68eaffe7a6ae7f30513bc6137b",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/HOUSE-OF-ROOMS-PUBLISHED-2026-12-13.md",
+      "bytes": 1728,
+      "sha256": "897dee6617ca535035c9164bb580915a8d630bc03d227d7cfb6efbecce896031",
+      "original_sha256": "897dee6617ca535035c9164bb580915a8d630bc03d227d7cfb6efbecce896031",
+      "redactions": 0
+    },
+    {
+      "path": "high-value/records/NCEA-RHA-AEAD-LAYERS-2026-12-13.md",
+      "bytes": 2001,
+      "sha256": "b4369274365cfd8a52d823c43d2d7d1cbc1e973b7dae94c6e29a3d15dfafaba0",
+      "original_sha256": "b4369274365cfd8a52d823c43d2d7d1cbc1e973b7dae94c6e29a3d15dfafaba0",
+      "redactions": 0
     }
   ]
 }
