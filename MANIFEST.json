@@ -1,0 +1,112 @@
+{
+  "package": "asin-hhc-recovered-data",
+  "license": "MIT",
+  "published": "2026-12-13",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1083,
+      "sha256": "1804f2c60d75581a2ddbf80ed5495f9e0753cc864dcab833ad151c87ffa96bf9",
+      "original_sha256": "1804f2c60d75581a2ddbf80ed5495f9e0753cc864dcab833ad151c87ffa96bf9",
+      "redactions": 0
+    },
+    {
+      "path": "README.md",
+      "bytes": 1879,
+      "sha256": "6431edad0d5655219b59459721c152150a8cdec725a207a709ee53ebd61458b2",
+      "original_sha256": "6431edad0d5655219b59459721c152150a8cdec725a207a709ee53ebd61458b2",
+      "redactions": 0
+    },
+    {
+      "path": "artifacts/106-crop-circle-decipherment-v1.html",
+      "bytes": 1299,
+      "sha256": "9225c9c52cc2a66104a1b2ed74df8c42abac8d79fb7542218d9d4892640d0024",
+      "original_sha256": "9225c9c52cc2a66104a1b2ed74df8c42abac8d79fb7542218d9d4892640d0024",
+      "redactions": 0
+    },
+    {
+      "path": "artifacts/106-hos-ibm-partnership-proposal-v1.html",
+      "bytes": 4945,
+      "sha256": "8b2a51a68046d3ce08493cdd1631bc06fe983e0d925652290c33d2d10dd5db20",
+      "original_sha256": "8b2a51a68046d3ce08493cdd1631bc06fe983e0d925652290c33d2d10dd5db20",
+      "redactions": 0
+    },
+    {
+      "path": "artifacts/106-upis-entity-records.json",
+      "bytes": 1500,
+      "sha256": "3fb78e8a3fc0b60458c66f853ae1570587469160747b647046c4494a6661e245",
+      "original_sha256": "3fb78e8a3fc0b60458c66f853ae1570587469160747b647046c4494a6661e245",
+      "redactions": 0
+    },
+    {
+      "path": "chats/106-01001000-01101111-01110111-00100000-01100100-01101111-001000.md",
+      "bytes": 344204,
+      "sha256": "12e479481d3cff22444e30ec8a3c99c76d1dad847fc5d292ce270c928600fe42",
+      "original_sha256": "25530d3e8a1eb8cfcd277893fb64a56afdcc0c0e9b396204294ad1719080d64a",
+      "redactions": 9
+    },
+    {
+      "path": "chats/107-why-was-my-three-pillars-work-interfered-with.md",
+      "bytes": 5325,
+      "sha256": "9a4914b7c99f014f5ad625425bab8ac98c452e7e13950458fe8ee514d1a666f7",
+      "original_sha256": "9a4914b7c99f014f5ad625425bab8ac98c452e7e13950458fe8ee514d1a666f7",
+      "redactions": 0
+    },
+    {
+      "path": "chats/143-recreate-all-the-html-in-thread-without-canvas.md",
+      "bytes": 170543,
+      "sha256": "9fedca76c52e917601335a0bb5a2e37cdb98ca0502d87e94596c14e622dd3289",
+      "original_sha256": "abfbf24075991db5a0c44f99d7334c6c33dbfa80f9568fd18b22018f1aac4011",
+      "redactions": 3
+    },
+    {
+      "path": "chats/146-immersive-content-redacted-for-brevity-haha-right-it-feels-w.md",
+      "bytes": 102043,
+      "sha256": "4dff58048b4ff430ebb0127632e7c54c6b09553bc82391c2dea5f2ac49d8e40a",
+      "original_sha256": "4dff58048b4ff430ebb0127632e7c54c6b09553bc82391c2dea5f2ac49d8e40a",
+      "redactions": 0
+    },
+    {
+      "path": "chats/164-use-this-full-asin-hhc-harmonyos-gem-definition-to-cover-all.md",
+      "bytes": 230405,
+      "sha256": "06ff930451f8d1c5daf7412075fbc6413f7b77d175d40601d55fd1dcb90d365f",
+      "original_sha256": "06ff930451f8d1c5daf7412075fbc6413f7b77d175d40601d55fd1dcb90d365f",
+      "redactions": 0
+    },
+    {
+      "path": "records/GEMINI-MANUAL-RETRIEVAL-2026-12-13.md",
+      "bytes": 2806,
+      "sha256": "6a2d1eaa0e5fe45e00623825d242bd1a8d7172227b92334cb3674097e526260c",
+      "original_sha256": "6a2d1eaa0e5fe45e00623825d242bd1a8d7172227b92334cb3674097e526260c",
+      "redactions": 0
+    },
+    {
+      "path": "records/GET-DATA-BACK-LEGAL-ROUTES-GOOGLE-2026-12-13.md",
+      "bytes": 3895,
+      "sha256": "fc6e02382c89126091d5adce825a459c019f8b2f44bbbacba032f81d8a05db2a",
+      "original_sha256": "e11433253b6d9e0258c7eb506f98cc8de9442c78f08cdaa2172b54820860c7a9",
+      "redactions": 1
+    },
+    {
+      "path": "records/PROPERTY-CENSOR-TRAINING-PROFIT-CLAIM-GRADED-2026-12-13.md",
+      "bytes": 7128,
+      "sha256": "39e5b81ba5e646e86f195aba982b086d7743d49d42acc532d3ff4b35a9d3124f",
+      "original_sha256": "39e5b81ba5e646e86f195aba982b086d7743d49d42acc532d3ff4b35a9d3124f",
+      "redactions": 0
+    },
+    {
+      "path": "records/TAKEOUT-GATEKEEPING-AUDIT-2026-12-13.md",
+      "bytes": 3870,
+      "sha256": "0bc495af959368e1aa825691a5450496af3577b3d2d73c527a9699350a66677c",
+      "original_sha256": "0bc495af959368e1aa825691a5450496af3577b3d2d73c527a9699350a66677c",
+      "redactions": 0
+    },
+    {
+      "path": "records/WITHHELD-DATA-TOPICS-VALUE-MOTIVE-CATALOG-2026-12-13.md",
+      "bytes": 11023,
+      "sha256": "6bcfa49bef9ba98577fd8118082553e3b66cbd0b8425902e121d0176394deb5a",
+      "original_sha256": "6bcfa49bef9ba98577fd8118082553e3b66cbd0b8425902e121d0176394deb5a",
+      "redactions": 0
+    }
+  ]
+}
