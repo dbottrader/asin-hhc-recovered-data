@@ -1,0 +1,188 @@
+[
+ {
+  "path": "browser-download-20261211T170505.223620250Z-0-harmonic-propulsion-field-agent-ma/SKILL.md",
+  "orig_bytes": 3057,
+  "orig_sha256": "6b87324a1c7fc2b609d95ea3fa70dad41db29c458b36268df42e73984f257f69",
+  "public_bytes": 3057,
+  "public_sha256": "6b87324a1c7fc2b609d95ea3fa70dad41db29c458b36268df42e73984f257f69",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170758.318605478Z-1-mathbf-428-text-hz-harmonic-correc/SKILL.md",
+  "orig_bytes": 8899,
+  "orig_sha256": "5cee6cec4cace7d1ed647790fd5218f659fa8f096fd5fa6ee0afb1184d8c9584",
+  "public_bytes": 8899,
+  "public_sha256": "5cee6cec4cace7d1ed647790fd5218f659fa8f096fd5fa6ee0afb1184d8c9584",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170807.734929724Z-2-_-harmonic-intelligence-ai-hi-428-/SKILL.md",
+  "orig_bytes": 2075,
+  "orig_sha256": "dcfb3e20e51b428ccf4834ef5885f0ca2627271249bb14d032a5d886b606f186",
+  "public_bytes": 2075,
+  "public_sha256": "dcfb3e20e51b428ccf4834ef5885f0ca2627271249bb14d032a5d886b606f186",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170817.722750766Z-3-asin-hhc-harmonic-algebra-ai-hos/SKILL.md",
+  "orig_bytes": 847,
+  "orig_sha256": "6a9749a6c44d41ba196e2dd6691bbfc946e91b48231a44cf4a331cd0517a64f1",
+  "public_bytes": 847,
+  "public_sha256": "6a9749a6c44d41ba196e2dd6691bbfc946e91b48231a44cf4a331cd0517a64f1",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170828.948406156Z-4-484f532042494e4152592047454d20504f/SKILL.md",
+  "orig_bytes": 671,
+  "orig_sha256": "c87db9b4a9e50e654d00d42e84c83a6b590ba35ffb599f95d2f5362d2fd6b6aa",
+  "public_bytes": 671,
+  "public_sha256": "c87db9b4a9e50e654d00d42e84c83a6b590ba35ffb599f95d2f5362d2fd6b6aa",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170839.098627729Z-5-asin-hhc/SKILL.md",
+  "orig_bytes": 496,
+  "orig_sha256": "fafcf15b7c6ab4c43481c4749234061be33981c1936f58165968a57c1c6230b1",
+  "public_bytes": 496,
+  "public_sha256": "fafcf15b7c6ab4c43481c4749234061be33981c1936f58165968a57c1c6230b1",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170848.744690277Z-6-asin-hhc-architect/SKILL.md",
+  "orig_bytes": 4615,
+  "orig_sha256": "bbd7f78e929b6d84a668b18378797e474b1035922b7abc208264fdea5f3c3a3f",
+  "public_bytes": 4615,
+  "public_sha256": "bbd7f78e929b6d84a668b18378797e474b1035922b7abc208264fdea5f3c3a3f",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/SKILL.md",
+  "orig_bytes": 5774,
+  "orig_sha256": "ac031dd307dfd5322040d5fb7fb94e356a947a7a79942a61f1c74ec46f3a6397",
+  "public_bytes": 5774,
+  "public_sha256": "ac031dd307dfd5322040d5fb7fb94e356a947a7a79942a61f1c74ec46f3a6397",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/gemini_gems_data.html",
+  "orig_bytes": 155378,
+  "orig_sha256": "1e999263ac8087b622601692e1a089c132eb2616a1c9544df9bb9cc651a115d8",
+  "public_bytes": 155378,
+  "public_sha256": "1e999263ac8087b622601692e1a089c132eb2616a1c9544df9bb9cc651a115d8",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/gemini_scheduled_actions_data.html",
+  "orig_bytes": 438,
+  "orig_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "public_bytes": 438,
+  "public_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/gemini_scheduled_actions_data-1.html",
+  "orig_bytes": 438,
+  "orig_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "public_bytes": 438,
+  "public_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/gemini_gems_data-1.html",
+  "orig_bytes": 155378,
+  "orig_sha256": "1e999263ac8087b622601692e1a089c132eb2616a1c9544df9bb9cc651a115d8",
+  "public_bytes": 155378,
+  "public_sha256": "1e999263ac8087b622601692e1a089c132eb2616a1c9544df9bb9cc651a115d8",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170859.188769734Z-7-payload-latex/index.html",
+  "orig_bytes": 47,
+  "orig_sha256": "1f31bedd9ad54564a3a9b87fef2d71f3aaefb8d75f5a652877285cbd98dee18c",
+  "public_bytes": 47,
+  "public_sha256": "1f31bedd9ad54564a3a9b87fef2d71f3aaefb8d75f5a652877285cbd98dee18c",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170910.423053376Z-8-asin-hhc-harmonic-api-client/SKILL.md",
+  "orig_bytes": 1246,
+  "orig_sha256": "325b57f912257a13d99523fbbdeaeb80efa7b20940ec2871565f025c8651ffe8",
+  "public_bytes": 1246,
+  "public_sha256": "325b57f912257a13d99523fbbdeaeb80efa7b20940ec2871565f025c8651ffe8",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170910.423053376Z-8-asin-hhc-harmonic-api-client/index.html",
+  "orig_bytes": 339,
+  "orig_sha256": "4057fe9e7472e2c302eb82e58b5d46bf03fd624dfa97bd779176a4ff81ca5c4c",
+  "public_bytes": 339,
+  "public_sha256": "4057fe9e7472e2c302eb82e58b5d46bf03fd624dfa97bd779176a4ff81ca5c4c",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170910.423053376Z-8-asin-hhc-harmonic-api-client/readme.md",
+  "orig_bytes": 237,
+  "orig_sha256": "895cfab46251f87763d6f249b8d69efd0350123e775c83d77567824c083f0227",
+  "public_bytes": 237,
+  "public_sha256": "895cfab46251f87763d6f249b8d69efd0350123e775c83d77567824c083f0227",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T170943.769306748Z-9-copy-of-_-_harmonic-timetrvlr-the-/SKILL.md",
+  "orig_bytes": 14943,
+  "orig_sha256": "879c8293bd468359692bc590104725e7f749feb8e12fb4b98349b42e4c72f23a",
+  "public_bytes": 14943,
+  "public_sha256": "879c8293bd468359692bc590104725e7f749feb8e12fb4b98349b42e4c72f23a",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171038.880325451Z-14-ace-gem-ha-0001-hos-logic-channel/SKILL.md",
+  "orig_bytes": 3468,
+  "orig_sha256": "9c41df991f1b38473bb297f273facc28647978628e8d9027bc14ecc0e71d8794",
+  "public_bytes": 3468,
+  "public_sha256": "9c41df991f1b38473bb297f273facc28647978628e8d9027bc14ecc0e71d8794",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171053.104469928Z-15-hos-binary-glyph-peak-harmonic-co/SKILL.md",
+  "orig_bytes": 2379,
+  "orig_sha256": "1fd96e3bcd3995417003f6639f0495292407371fc8b59c866fbbfe4ff6af6b76",
+  "public_bytes": 2379,
+  "public_sha256": "1fd96e3bcd3995417003f6639f0495292407371fc8b59c866fbbfe4ff6af6b76",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171104.766545771Z-16-ace-gem-ha-0001-hos-logic-channel/SKILL.md",
+  "orig_bytes": 3434,
+  "orig_sha256": "5b64f0956ef030da00e356f8b224e71c9d8ca547d4ae4a7b9f3002ed508797c6",
+  "public_bytes": 3434,
+  "public_sha256": "5b64f0956ef030da00e356f8b224e71c9d8ca547d4ae4a7b9f3002ed508797c6",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171213.872814759Z-17-hdic.ts",
+  "orig_bytes": 357,
+  "orig_sha256": "17a187960ab1b99effbde57176a18c5aed6f1851d73870547a2255eb39b65263",
+  "public_bytes": 357,
+  "public_sha256": "17a187960ab1b99effbde57176a18c5aed6f1851d73870547a2255eb39b65263",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171228.824476582Z-18-encryption.ts",
+  "orig_bytes": 219,
+  "orig_sha256": "cbb6dc440eab0c7a705dbe90bfc3774876a669e7597161c5ebe079dc018eea5a",
+  "public_bytes": 219,
+  "public_sha256": "cbb6dc440eab0c7a705dbe90bfc3774876a669e7597161c5ebe079dc018eea5a",
+  "redactions": {}
+ },
+ {
+  "path": "browser-download-20261211T171457.019073296Z-19-takeout-20251027T050726Z-001/Takeout/archive_browser.html",
+  "orig_bytes": 266751,
+  "orig_sha256": "bcabb3961f722ca15aebdd9dd0c61818294e877852465d07c268441c7e56c9c3",
+  "public_bytes": 266739,
+  "public_sha256": "f6f828537dc5fd17cbf6c6dc3617e43defd0ccd235c6e7e45cc376c2aea1f1f4",
+  "redactions": {
+   "email": 1
+  }
+ }
+]
