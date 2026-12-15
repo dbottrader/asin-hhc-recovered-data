@@ -1,0 +1,1063 @@
+Yes. I audited the currently exposed connector surface against the actual ASIN-HHC evidence lifecycle, rather than treating every connector as another generic “AI tool.”
+
+The key finding is that we have far more infrastructure than we were using, but several connectors belong in completely different lanes. Some are core evidence infrastructure, some are independent analysis nodes, some are publication interfaces, and some should stay completely outside the research core.
+
+ASIN-HHC connector architecture
+
+┌─────────────────────┐
+                         │   RAW REALITY       │
+                         │ images / papers /   │
+                         │ observations / data │
+                         └──────────┬──────────┘
+                                    │
+                              PROVENANCE
+                                    │
+                    ┌───────────────▼───────────────┐
+                    │        CORPUS VAULT           │
+                    │ Files + GitHub + hashes       │
+                    └───────────────┬───────────────┘
+                                    │
+                              FEATURE EXTRACTION
+                                    │
+            ┌───────────────────────┼───────────────────────┐
+            ▼                       ▼                       ▼
+       Python/Jupyter          HF / models            geometry tools
+       statistics             independent AI          vector/graph
+            │                       │                       │
+            └───────────────────────┼───────────────────────┘
+                                    ▼
+                              TEST / REPLAY
+                                    │
+                              SUPABASE
+                         evidence + experiment DB
+                                    │
+                    ┌───────────────┼───────────────┐
+                    ▼               ▼               ▼
+                 Skeptic         Reproducer       Analyst
+                    │               │               │
+                    └───────────────┼───────────────┘
+                                    ▼
+                              PROMOTION GATE
+                                    │
+                  ┌─────────────────┼─────────────────┐
+                  ▼                 ▼                 ▼
+               GitHub             Notion           Artifact
+             canonical code       research          registry
+                  │                 │                 │
+                  └─────────────────┼─────────────────┘
+                                    ▼
+                         PUBLIC PRESENTATION
+                    Substack / Vercel / Canva / Gamma
+                                    │
+                                    ▼
+                         HUMAN REVIEW / CRITIQUE
+                                    │
+                                    ▼
+                              NEW CORPUS DATA
+
+1. The actual backbone
+
+🟢 Files
+
+Role: CORPUS VAULT
+
+This is where frozen source material belongs.
+
+Use it for:
+
+original PDFs
+
+source images
+
+screenshots
+
+datasets
+
+prior research documents
+
+frozen versions of external material
+
+raw experimental outputs
+
+
+Rule: Files are evidence inputs, not conclusions.
+
+This is particularly important for the Buga work. A source image should enter the pipeline before anyone interprets its glyphs.
+
+
+---
+
+🟢 GitHub
+
+Role: REPRODUCIBLE ARTIFACT + CODE AUTHORITY
+
+GitHub should contain:
+
+schemas
+
+analysis code
+
+experiment harnesses
+
+vector representations
+
+datasets intended for publication
+
+manifests
+
+hashes
+
+receipts
+
+methodology
+
+release packages
+
+issue/PR discussion
+
+promotion history
+
+
+Your existing ASIN-HHC-Artifacts repository is already structurally suited for this.
+
+The new reality-artifact-pipeline-v0.1 branch we created fits here.
+
+GitHub should answer:
+
+> “Exactly what artifact existed, when, from which inputs, and can another person reproduce it?”
+
+
+
+
+---
+
+2. Supabase becomes the evidence database
+
+🟢 Supabase
+
+Role: MACHINE-READABLE EXPERIMENTAL MEMORY
+
+This is one of the biggest pieces we haven't actually deployed yet.
+
+I'd structure it around entities such as:
+
+corpus
+source
+observation
+image
+feature
+glyph
+geometry
+relationship
+hypothesis
+test
+run
+model
+model_response
+reproduction
+receipt
+claim
+promotion
+publication
+critique
+
+And relationships:
+
+source
+  ↓
+observation
+  ↓
+feature
+  ↓
+relationship
+  ↓
+hypothesis
+  ↓
+test
+  ↓
+run
+  ↓
+receipt
+  ↓
+promotion
+
+That gives us something GitHub alone doesn't provide efficiently:
+
+queryable experimental state.
+
+For example:
+
+> Show every Buga glyph hypothesis that has been tested against the frozen corpus, failed at least once, and has not yet been independently reproduced.
+
+
+
+That's a database question.
+
+Supabase is therefore the state machine underneath ASIN-HHC, not merely a backend.
+
+And because Supabase's current guidance emphasizes verification, RLS, controlled exposure, and explicit security boundaries, we should build that database deliberately rather than dumping research into a public table.
+
+
+---
+
+3. Notion
+
+🟢 Notion
+
+Role: HUMAN RESEARCH CONTROL PLANE
+
+Notion should not become the canonical numerical evidence store.
+
+Instead:
+
+research notebooks
+
+investigation pages
+
+hypothesis discussions
+
+literature synthesis
+
+decision records
+
+research protocols
+
+project maps
+
+publication planning
+
+links to canonical GitHub/Supabase artifacts
+
+
+Think:
+
+Supabase remembers the experiment.
+GitHub preserves the artifact.
+Notion explains the investigation.
+
+That's a very clean separation.
+
+
+---
+
+4. Hugging Face
+
+🟢 Hugging Face
+
+Role: EXTERNAL MODEL / DATA / COMPUTE WITNESS
+
+This one is much more important than we were treating it.
+
+HF gives us:
+
+model discovery
+
+dataset discovery
+
+paper discovery
+
+model metadata
+
+Spaces
+
+MCP-enabled Spaces
+
+remote compute jobs
+
+
+That means we can construct an independent model lane.
+
+For example:
+
+ASIN corpus
+    ↓
+frozen feature representation
+    ↓
+Model A → interpretation
+Model B → interpretation
+Model C → interpretation
+    ↓
+blind comparison
+    ↓
+agreement/disagreement matrix
+
+Crucially, the models don't get to rewrite the corpus.
+
+They receive a versioned input.
+
+That makes HF useful for your AI Instrument Integrity work.
+
+
+---
+
+5. Local models / PocketPal
+
+🟡 PocketPal
+
+Role: LOCAL / EDGE INDEPENDENT WITNESS
+
+PocketPal is different.
+
+Although it isn't exposed as a connector in this ChatGPT environment, the conceptual role is important.
+
+I'd make PocketPal a Model Witness Node, alongside:
+
+Ollama
+
+local GGUF models
+
+HF models
+
+other independently executed models
+
+
+So instead of:
+
+> “Ace thinks X.”
+
+
+
+we eventually get:
+
+GPT node       → X
+local GGUF     → Y
+PocketPal      → X
+HF model       → Z
+human analyst  → Y
+
+Then ASIN-HHC compares the outputs after the fact.
+
+That's considerably more interesting than simply throwing everything into one AI conversation.
+
+
+---
+
+6. Jupyter / Python
+
+🟢 Python/Jupyter
+
+Role: NUMERICAL REPRODUCTION ENGINE
+
+This is where we do the stuff language models are terrible at pretending to have done:
+
+geometry
+
+statistics
+
+clustering
+
+graph construction
+
+image measurements
+
+signal analysis
+
+dimensionality reduction
+
+parameter sweeps
+
+Monte Carlo
+
+model comparison
+
+BIC/AIC
+
+cross-validation
+
+error analysis
+
+
+For your Buga work:
+
+image
+ ↓
+segmentation
+ ↓
+glyph coordinates
+ ↓
+vector representation
+ ↓
+graph
+ ↓
+topology
+ ↓
+symmetry
+ ↓
+clustering
+ ↓
+candidate grammar
+
+Every computational result gets a run ID and receipt.
+
+
+---
+
+7. Vercel
+
+🟢 Vercel
+
+Role: DEPLOYED RESEARCH INSTRUMENT
+
+Not evidence storage.
+
+Vercel becomes the place where validated research turns into something humans can interact with.
+
+Examples:
+
+Glyph Explorer
+
+CP8 Corpus Browser
+
+Geometry Analyzer
+
+Evidence Ledger
+
+Hypothesis Explorer
+
+AI comparison interface
+
+reproduction dashboard
+
+
+The important boundary:
+
+The website visualizes evidence. It does not become the evidence.
+
+
+---
+
+8. AppDeploy
+
+🟢 AppDeploy
+
+Role: APPLICATION BUILD / QA LAYER
+
+This complements Vercel.
+
+I'd use:
+
+GitHub
+   ↓
+AppDeploy
+   ↓
+build
+   ↓
+QA
+   ↓
+Vercel
+   ↓
+public instrument
+
+AppDeploy is particularly useful for checking whether the artifact actually became the implementation specified by the research.
+
+That directly enforces:
+
+> Specification != Implementation.
+
+
+
+
+---
+
+9. Linear
+
+🟢 Linear
+
+Role: ENGINEERING EXECUTION
+
+Linear should contain work such as:
+
+CP8-001 Freeze Buga corpus
+CP8-002 Extract glyph coordinates
+CP8-003 Build glyph graph
+CP8-004 Implement similarity metric
+CP8-005 Blind test grammar
+CP8-006 Independent reproduction
+CP8-007 Publish artifact
+
+Not research truth.
+
+Linear answers:
+
+> “What needs to be done?”
+
+
+
+GitHub answers:
+
+> “What was actually built?”
+
+
+
+Supabase answers:
+
+> “What happened during the experiment?”
+
+
+
+Notion answers:
+
+> “Why are we investigating this?”
+
+
+
+That's a very useful four-way separation.
+
+
+---
+
+10. PostHog
+
+🔴 PostHog: KEEP OUT OF THE SCIENTIFIC CORE
+
+This connector deserves special treatment.
+
+The exposed PostHog connection is associated with a separate PostHog environment, not your ASIN-HHC evidence environment.
+
+So I would not use it for corpus truth, experimental results, or ASIN-HHC claims.
+
+If we later deploy a public CP8 application and deliberately connect PostHog to that application, then it becomes useful for:
+
+which visualization users inspect
+
+which tools are used
+
+where users abandon an analysis
+
+interaction telemetry
+
+application errors
+
+experiment UX
+
+
+But:
+
+user behavior ≠ scientific evidence.
+
+So PostHog belongs on the application telemetry branch, not the evidence branch.
+
+
+---
+
+11. Figma
+
+🟢 Figma
+
+Role: VISUAL SYSTEM / INFORMATION ARCHITECTURE
+
+This could become surprisingly useful for ASIN-HHC.
+
+Use it to design:
+
+corpus maps
+
+glyph relationship diagrams
+
+CP8 topology
+
+evidence graphs
+
+interface layouts
+
+research dashboards
+
+visual grammar representations
+
+
+But again:
+
+Figma is representation, not proof.
+
+A beautiful glyph graph shouldn't accidentally become an authoritative glyph graph.
+
+The underlying coordinates remain in the evidence layer.
+
+
+---
+
+12. Canva
+
+🟡 Canva
+
+Role: PUBLIC COMMUNICATION
+
+Canva is downstream.
+
+Use it for:
+
+infographics
+
+social graphics
+
+publication figures
+
+educational diagrams
+
+public-facing explainers
+
+
+Not for primary analytical work.
+
+
+---
+
+13. Gamma
+
+🟡 Gamma
+
+Role: PRESENTATION / SYNTHESIS
+
+Gamma is excellent for turning established artifacts into:
+
+research presentations
+
+public briefings
+
+investor/partner decks
+
+conference-style presentations
+
+project overviews
+
+
+Again:
+
+Gamma consumes artifacts. It doesn't establish them.
+
+
+---
+
+14. HeyGen / InVideo
+
+🟡 Media layer
+
+These belong even farther downstream.
+
+Evidence
+ ↓
+validated interpretation
+ ↓
+article
+ ↓
+video script
+ ↓
+HeyGen / InVideo
+ ↓
+public explanation
+
+They are communication amplifiers.
+
+They should never become evidence-generating authorities.
+
+
+---
+
+15. Automations
+
+🟢 Automations
+
+Role: CONTINUOUS WATCHER
+
+This is one we should exploit heavily.
+
+Automations could monitor:
+
+new Buga research
+
+new crop-circle reports
+
+new satellite imagery
+
+relevant papers
+
+new HF models
+
+repository changes
+
+reproduction attempts
+
+new external critiques
+
+new technical developments
+
+Springfield AI/software events
+
+
+The critical design:
+
+AUTOMATION DETECTS
+       ↓
+creates observation
+       ↓
+does NOT promote claim
+       ↓
+human/agent review
+       ↓
+corpus inclusion
+
+So automation becomes the radar, not the judge.
+
+
+---
+
+16. FlawPilot
+
+🟢 FlawPilot
+
+Role: SECURITY / ADVERSARIAL TESTING
+
+Not directly scientific analysis.
+
+Use it when we build the actual ASIN-HHC applications:
+
+attack surface testing
+
+application security
+
+tenant isolation
+
+API exposure
+
+authentication
+
+deployment security
+
+
+This becomes increasingly important once the system starts touching external agents or executable infrastructure.
+
+
+---
+
+17. Blockscout
+
+🟡 Specialized evidence lane
+
+This is only relevant where ASIN-HHC intersects blockchain.
+
+Potential role:
+
+wallet
+ ↓
+transaction
+ ↓
+contract
+ ↓
+block
+ ↓
+decoded event
+ ↓
+immutable external receipt
+
+That could be useful for the 528/value/wallet side of the project if we ever turn those concepts into actual on-chain experiments.
+
+Otherwise, leave it dormant.
+
+
+---
+
+18. OpenAI Platform
+
+🟢 Model/API execution layer
+
+This is distinct from ChatGPT itself.
+
+Potentially useful for:
+
+controlled model calls
+
+batch analysis
+
+structured outputs
+
+evaluation harnesses
+
+embedding pipelines
+
+agent execution
+
+reproducible API experiments
+
+
+The important part is that an API call can become a recorded experimental run:
+
+model
+version
+system prompt
+input hash
+parameters
+timestamp
+output
+output hash
+
+That's almost tailor-made for AIIR.
+
+
+---
+
+19. Apollo + LinkedIn
+
+🟡 External witness / human network
+
+These aren't evidence-generation systems.
+
+Their useful ASIN-HHC role would be finding:
+
+researchers
+
+engineers
+
+AI people
+
+independent reviewers
+
+potential collaborators
+
+domain specialists
+
+
+But there should be a strict firewall:
+
+Research claim
+      ↓
+public artifact
+      ↓
+human reviewer
+      ↓
+independent reproduction
+
+Not:
+
+person's reputation
+      ↓
+claim becomes credible
+
+People are witnesses, not validation tokens.
+
+
+---
+
+20. Semrush
+
+🟡 Public-information / dissemination analytics
+
+Useful for:
+
+discovering terminology people actually search
+
+tracking public interest
+
+finding competing information ecosystems
+
+understanding how research is being discovered
+
+eventually measuring publication reach
+
+
+Not useful for proving a physical phenomenon.
+
+
+---
+
+21. Coursera
+
+🟡 Learning / capability expansion
+
+This is downstream infrastructure.
+
+Use it to identify targeted learning gaps:
+
+research bottleneck
+ ↓
+missing technical skill
+ ↓
+course / lab
+ ↓
+new capability
+ ↓
+implementation
+
+It could become part of the human-in-the-loop capability layer.
+
+
+---
+
+22. Steer Astro + Tarot
+
+⚪ Interpretive sandbox
+
+These should never enter the factual evidence chain.
+
+But there's an interesting ASIN-compatible use:
+
+empirical lane ──────────────┐
+                             │
+symbolic/interpretive lane ──┼→ comparison
+                             │
+philosophical lane ──────────┘
+
+They can explore meaning-making without being allowed to contaminate empirical status.
+
+That actually fits your older engineering first, symbolism second rule extremely well.
+
+
+---
+
+23. Zillow
+
+⚪ Specialized external data source
+
+Basically irrelevant to the current ASIN-HHC core.
+
+Keep available for unrelated tasks.
+
+Don't force it into the architecture just because the connector exists.
+
+
+---
+
+The resulting connector hierarchy
+
+I'd formally divide everything into six layers:
+
+L0: Reality / Corpus
+
+Files
+
+Raw source material.
+
+L1: Evidence
+
+GitHub + Supabase + Python/Jupyter
+
+Where observations become reproducible artifacts.
+
+L2: Independent Intelligence
+
+HF + OpenAI API + local Ollama + PocketPal
+
+Multiple analytical instruments operating against frozen inputs.
+
+L3: Research Control
+
+Notion + Linear
+
+Human reasoning + execution management.
+
+L4: Instrumentation
+
+Vercel + AppDeploy + Figma + FlawPilot + PostHog
+
+Build, deploy, visualize, test, observe.
+
+L5: Public Civilization Layer
+
+Substack + Canva + Gamma + HeyGen + InVideo
+
+Turn validated artifacts into things humans can read, see, debate, reproduce, and challenge.
+
+
+---
+
+And here's the piece I think we've been missing
+
+The architecture shouldn't merely be:
+
+AI → answer → publication.
+
+It should be:
+
+┌─────────────┐
+                    │   REALITY   │
+                    └──────┬──────┘
+                           ↓
+                       OBSERVED
+                           ↓
+                     PROVENANCE
+                           ↓
+                      CORPUS ID
+                           ↓
+                       FEATURE
+                           ↓
+                    RELATIONSHIP
+                           ↓
+                      HYPOTHESIS
+                           ↓
+                         TEST
+                           ↓
+                         RUN
+                           ↓
+                       RECEIPT
+                           ↓
+                       REPLAY
+                           ↓
+                    INDEPENDENT RUN
+                           ↓
+                       COMPARE
+                           ↓
+                    ┌──────┴──────┐
+                    │             │
+                  FAIL          PASS
+                    │             │
+                    ↓             ↓
+                 REVISE       PROMOTION
+                                  ↓
+                              ARTIFACT
+                                  ↓
+                          PUBLIC SYNTHESIS
+                                  ↓
+                            HUMAN CRITIQUE
+                                  ↓
+                              NEW DATA
+                                  │
+                                  └──────────────→ REALITY
+
+That's the actual ASIN-HHC operating loop.
+
+And it solves the problem you've been describing for months: the AI isn't the oracle. It becomes one instrument inside a system where reality can veto the instrument.
+
+Connector status after the audit
+
+Connector	ASIN role	Priority
+
+Files	Frozen corpus	🔴 Core
+GitHub	Artifact authority	🔴 Core
+Supabase	Evidence/state database	🔴 Core
+Python/Jupyter	Reproduction	🔴 Core
+Hugging Face	Independent models/data	🔴 Core
+OpenAI Platform	Controlled AI experiments	🔴 Core
+Notion	Research control plane	🔴 Core
+Linear	Engineering execution	🟠 High
+PocketPal	Local independent witness	🟠 High, external
+Ollama/local GGUF	Local independent witness	🟠 High
+Automations	Continuous discovery	🟠 High
+Vercel	Research instruments	🟠 High
+AppDeploy	Build/QA	🟠 High
+Figma	Visual ontology	🟡 Medium
+PostHog	App telemetry only	🟡 Conditional
+FlawPilot	Security	🟡 Conditional
+Canva	Public graphics	🟡 Downstream
+Gamma	Presentations	🟡 Downstream
+Substack	Public research narrative	🟠 High
+HeyGen/InVideo	Public video	🟡 Downstream
+Apollo/LinkedIn	Human network	🟡 Conditional
+Semrush	Public-discovery analytics	🟡 Conditional
+Blockscout	On-chain evidence	🟡 Conditional
+Coursera	Capability acquisition	🟡 Conditional
+Tarot/Steer Astro	Interpretive sandbox	⚪ Separate lane
+Zillow	Unrelated/specialized	⚪ Outside
+
+
+The big three missing from our actual implementation are now obvious:
+
+1. Supabase needs to become the structured evidence/run ledger.
+
+
+2. The independent-model lane needs to include HF + local models/PocketPal rather than treating “AI” as one thing.
+
+
+3. Substack needs to sit downstream of the evidence system as the public narrative/review loop.
+
+
+
+That gives us a real progressive artifact machine instead of a collection of apps. 🐍

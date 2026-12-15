@@ -1,0 +1,36 @@
+Here is a practical playbook for making your project discoverable, approachable, and supportable for collaborators:
+
+1. Make the Repo Inviting
+- README as a landing page: One-line value prop at the top, a 2-minute quickstart, and a visual architecture diagram (even a hand-drawn sketch exported as PNG works).
+- CONTRIBUTING.md: Explicitly state how to claim tasks, open PRs, and run tests. Borrow Holbrook’s task-claiming pattern if it fits your workflow.
+- Issue templates: Bug report, feature request, and "Good First Issue" templates lower the barrier for newcomers.
+- License: Put a clear `LICENSE` file at root. MIT or Apache 2.0 signals "safe to contribute."
+
+2. Lower the Onboarding Friction
+- One-command setup: If possible, collapse your `deploy.sh` + `validate.sh` into a single `make dev` or `./setup.sh` that spins up a local sandbox.
+- Docs site: Even a simple GitHub Pages site from `/docs` beats a wall of markdown. Document the "why" (the CCD-9 / HHC concept) alongside the "how" (API endpoints, config flags).
+- Live demo: A `handshake.html`-style visual or a short screen recording of the bridge running does more than paragraphs of explanation.
+
+3. Open Support Channels
+- GitHub Discussions: Enable it on your repo for Q&A that isn’t a bug report. This becomes searchable public knowledge.
+- Chat (optional): A Discord or Matrix room for real-time debugging, but only if you can commit to checking it. Otherwise, GitHub Issues/Discussions are better than a ghost town.
+- Office hours: If you want serious collaborators, a weekly 30-minute open video call (Jitsi, Google Meet) builds trust fast.
+
+4. Signal That You Want Help
+- Label issues: Use `good first issue`, `help wanted`, and `discussion` labels. These are indexed by sites like GoodFirstIssue.com and GitHub’s own search.
+- Publish a roadmap: A `ROADMAP.md` or pinned issue showing what’s next (e.g., "PQC migration," "UI lattice explorer") lets people self-select into tasks.
+- Blog or thread: Write one technical post on Medium, Dev.to, or X explaining the problem you solved. Tag relevant communities (HarmonyOS devs, AI agent builders, cryptography).
+
+5. Be Responsive
+- Acknowledge fast, ship slow: Even a "Thanks, I’ll review this by Friday" comment keeps contributors engaged. Silence kills momentum.
+- Credit publicly: Mention contributors in release notes and `AUTHORS.md`. Recognition costs nothing and builds loyalty.
+
+Quick Visibility Checklist
+- README has a screenshot or diagram
+- `CONTRIBUTING.md` exists
+- At least 3 open issues tagged `good first issue`
+- GitHub Discussions enabled
+- One external post/link pointing to the repo (blog, social, forum)
+- License file present
+
+If you want, I can generate a `CONTRIBUTING.md` template or a `ROADMAP.md` structure tailored to your CP8/HHC bridge architecture.

@@ -1,0 +1,504 @@
+ASIN-HHC Evidence Constitution
+
+Intelligence may propose. Evidence decides.
+
+ASIN-HHC is built around a simple proposition:
+
+«A capable system is not automatically an authoritative system.»
+
+AI can generate hypotheses, discover patterns, write code, analyze artifacts, and propose explanations. None of those capabilities, by themselves, establish that a claim is true.
+
+ASIN-HHC therefore separates intelligence, authority, evidence, execution, reproduction, and promotion.
+
+The system is designed so that a claim can be inspected after the fact by someone who was not present when it was produced.
+
+This is the purpose of the HOS evidence layer.
+
+---
+
+The Evidence Goal
+
+E-0: Preserve reality's veto
+
+ASIN-HHC exists to help systems investigate difficult questions without allowing interpretation to outrun evidence.
+
+The governing objective is:
+
+«Maximize reproducibility, provenance, falsifiability, and independent verification while minimizing unsupported promotion.»
+
+A compelling explanation is not enough.
+
+A sophisticated model is not enough.
+
+Agreement between AI systems is not enough.
+
+A registered artifact is not proof.
+
+A specification is not an implementation.
+
+A successful execution is not automatically a reproduction.
+
+Reality retains veto.
+
+---
+
+The Evidence Constitution
+
+These rules govern how claims move through ASIN-HHC.
+
+E-01 · Capability ≠ Authority
+
+A model may be capable of generating a claim without possessing authority to establish that claim.
+
+Capability permits proposal.
+
+Evidence permits promotion.
+
+---
+
+E-02 · No Receipt = No Promotion
+
+A result without sufficient provenance, execution metadata, and verification evidence cannot be promoted to an established result.
+
+The system may retain it as a hypothesis.
+
+It may not silently become fact.
+
+---
+
+E-03 · Specification ≠ Implementation
+
+A protocol, schema, paper, README, or architectural description establishes what a system is supposed to do.
+
+It does not establish that the implementation actually does it.
+
+Implementation must be executed and tested.
+
+---
+
+E-04 · Execution ≠ Reproduction
+
+Running an experiment once establishes that an execution occurred.
+
+It does not establish that the result is independently reproducible.
+
+Reproduction requires an independently controlled replay or equivalent verification path.
+
+---
+
+E-05 · AI Review ≠ Independent Reproduction
+
+Multiple AI systems agreeing with one another does not automatically constitute independent confirmation.
+
+Models may share:
+
+- training data
+- source material
+- prompts
+- assumptions
+- retrieval systems
+- preprocessing
+- benchmark contamination
+- reasoning patterns
+
+Agreement therefore becomes evidence only after source dependence and methodological independence have been examined.
+
+---
+
+E-06 · Correlated Agreement ≠ Independent Confirmation
+
+Ten systems repeating the same upstream interpretation may provide less independent evidence than one genuinely independent measurement.
+
+ASIN-HHC therefore tracks provenance and relationship between evidence sources.
+
+Multiplicity is not automatically independence.
+
+---
+
+E-07 · Replay Supersedes Narration
+
+When an explanatory narrative conflicts with a reproducible execution record, the execution record takes precedence.
+
+Narration explains.
+
+Replay verifies.
+
+---
+
+E-08 · Provenance Precedes Interpretation
+
+Before interpreting an artifact, the system should establish what artifact was actually analyzed.
+
+Source identity, acquisition path, hash, transformation history, and execution environment belong upstream of interpretation.
+
+If provenance is unresolved, promotion remains blocked.
+
+---
+
+E-09 · Negative Controls Are Mandatory
+
+A pattern that appears meaningful under one analysis is insufficient by itself.
+
+Where applicable, ASIN-HHC requires comparison against:
+
+- null models
+- randomized controls
+- alternative hypotheses
+- geometry-matched controls
+- held-out data
+- adversarial interpretations
+- independent implementations
+
+The question is not merely:
+
+«"Can we find the pattern?"»
+
+It is:
+
+«"Does the pattern survive attempts to make it disappear?"»
+
+---
+
+E-10 · Reality Retains Veto
+
+No model, agent, registry, constitution, consensus mechanism, or human interpretation can override contradictory reproducible observation.
+
+When observation contradicts the current model:
+
+the model becomes the object of investigation.
+
+---
+
+The Evidence Lifecycle
+
+ASIN-HHC uses a promotion pipeline:
+
+OBSERVED → PROVENANCE → TEST → REPLAY → PROMOTION
+
+A claim does not jump directly from observation to conclusion.
+
+OBSERVED
+
+Something was detected, recorded, or reported.
+
+PROVENANCE
+
+The source and transformation history have been identified sufficiently to know what was actually examined.
+
+TEST
+
+The claim is subjected to a defined analytical procedure.
+
+REPLAY
+
+The procedure and result can be independently rerun or otherwise verified.
+
+PROMOTION
+
+Only evidence satisfying the applicable promotion requirements may enter an established-results registry.
+
+---
+
+Four Evidence States
+
+ASIN-HHC distinguishes four fundamentally different states:
+
+EXISTS
+
+An artifact, claim, implementation, dataset, or specification exists.
+
+EXECUTED
+
+The artifact or procedure was actually executed.
+
+REPRODUCED
+
+An independent execution reproduced the relevant result.
+
+ESTABLISHED
+
+The evidence has satisfied the project's defined promotion criteria.
+
+These states must never be collapsed into one another.
+
+EXISTS is not ESTABLISHED.
+
+---
+
+The HOS Evidence Pipeline
+
+Every consequential research claim should be capable of passing through the following chain:
+
+SOURCE
+  ↓
+FREEZE
+  ↓
+PROVENANCE
+  ↓
+FEATURE EXTRACTION
+  ↓
+HYPOTHESIS GENERATION
+  ↓
+NULL / CONTROL TESTING
+  ↓
+CROSS-DOMAIN ANALYSIS
+  ↓
+HELD-OUT VALIDATION
+  ↓
+ADVERSARIAL REVIEW
+  ↓
+REPLAY
+  ↓
+RECEIPT
+  ↓
+PROMOTION
+
+The order matters.
+
+Interpretation is deliberately separated from establishment.
+
+---
+
+The AI Role
+
+AI systems are treated as instruments and hypothesis generators, not automatic authorities.
+
+An AI may:
+
+- detect candidate structures
+- propose hypotheses
+- classify artifacts
+- generate competing explanations
+- write analysis code
+- execute registered procedures
+- identify possible contradictions
+- perform adversarial review
+- suggest new experiments
+
+An AI may not establish its own output merely because it generated it.
+
+This creates an explicit boundary:
+
+«The system that generates a claim cannot, by generation alone, grant that claim evidentiary authority.»
+
+---
+
+The Witness Principle
+
+Independent confirmation should come from outside the original reasoning path whenever practical.
+
+Possible witness lanes include:
+
+- independent models
+- independent implementations
+- independent researchers
+- external datasets
+- blinded analyses
+- separate computational environments
+- physical measurements
+- public reproducibility
+- external human review
+
+The purpose is not to create consensus.
+
+The purpose is to discover whether the result survives separation.
+
+---
+
+The Receipt
+
+A promoted result should have an inspectable receipt containing, as applicable:
+
+claim_id
+artifact_id
+source_hash
+input_hash
+toolchain_version
+code_revision
+model_identity
+prompt_or_protocol_id
+execution_timestamp
+environment
+parameters
+random_seed
+result_hash
+control_results
+negative_controls
+witnesses
+replay_status
+promotion_status
+
+A receipt is not merely a log.
+
+It is the bridge between:
+
+"the system says this happened"
+
+and
+
+"someone else can determine what actually happened."
+
+---
+
+The HOLD State
+
+Uncertainty is not failure.
+
+Unsupported promotion is failure.
+
+ASIN-HHC therefore treats HOLD as a legitimate scientific state.
+
+A result may remain:
+
+- interesting
+- potentially important
+- theoretically promising
+- visually compelling
+- computationally unusual
+
+while still being HOLD.
+
+HOLD means:
+
+«Do not promote until the missing evidence exists.»
+
+---
+
+The Promotion Gate
+
+A result should not become an established finding until the applicable requirements have been satisfied.
+
+Conceptually:
+
+                ┌───────────────┐
+                │    CLAIM      │
+                └───────┬───────┘
+                        ↓
+                ┌───────────────┐
+                │  PROVENANCE   │
+                └───────┬───────┘
+                        ↓
+                ┌───────────────┐
+                │     TEST      │
+                └───────┬───────┘
+                        ↓
+                ┌───────────────┐
+                │    REPLAY     │
+                └───────┬───────┘
+                        ↓
+              ┌───────────────────┐
+              │ INDEPENDENT CHECK │
+              └─────────┬─────────┘
+                        ↓
+                  ┌───────────┐
+                  │ PROMOTION │
+                  └───────────┘
+
+If a required gate fails:
+
+HOLD.
+
+The claim remains available for investigation without being represented as established.
+
+---
+
+What This Architecture Is For
+
+ASIN-HHC is designed for environments where the distinction between pattern discovery and knowledge establishment becomes increasingly important.
+
+That includes:
+
+- AI-assisted scientific research
+- multimodal analysis
+- symbolic and geometric research
+- agent-generated hypotheses
+- distributed AI research
+- open-weight model comparison
+- computational archaeology
+- artifact analysis
+- software verification
+- autonomous research pipelines
+- cross-model validation
+- human-AI collaborative investigation
+
+The system is deliberately designed for situations where models may discover something before humans understand what they have discovered.
+
+---
+
+The Core Separation
+
+ASIN-HHC separates four questions:
+
+1. Can the system generate the claim?
+
+Capability.
+
+2. Was the claim produced under a controlled procedure?
+
+Execution.
+
+3. Can someone else reproduce the relevant result?
+
+Reproduction.
+
+4. Has the evidence earned promotion?
+
+Establishment.
+
+These are different questions.
+
+The architecture keeps them different.
+
+---
+
+The Human Role
+
+Humans retain authority over promotion policy, research scope, interpretation, and consequential decisions.
+
+AI can accelerate investigation.
+
+AI can challenge assumptions.
+
+AI can discover relationships humans missed.
+
+AI can generate experiments humans would not have considered.
+
+But the system should never require humans to trust the model merely because the model is capable.
+
+The objective is the opposite:
+
+«Build a system in which trust can be replaced by verification wherever verification is possible.»
+
+---
+
+The Final Rule
+
+ASIN-HHC does not ask people to believe the system.
+
+It asks them to inspect it.
+
+Inspect the source.
+
+Inspect the transformation.
+
+Inspect the procedure.
+
+Inspect the receipt.
+
+Inspect the replay.
+
+Inspect the controls.
+
+Try to break the conclusion.
+
+If the conclusion survives:
+
+promote it.
+
+If it does not:
+
+learn from the failure.
+
+That is the point of the system.
+
+Reality retains veto.

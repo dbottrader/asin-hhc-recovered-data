@@ -1,0 +1,184 @@
+Worked for 1m 44s
+
+Yes. I treated your architecture as an implementation target, not another discussion.
+
+ASIN-HHC Evidence Graph v0.1 is now live
+
+I implemented it in the existing AISquad Supabase project rather than creating another disconnected backend.
+
+The new asin schema now contains the core provenance chain:
+
+Corpus → Sources → Observations → Images/Glyphs → Features → Relationships → Hypotheses → Tests → Runs → Model Responses → Receipts → Reproductions → Promotions → Claims → Publications → Critiques
+
+I also added the missing piece from your connector audit:
+
+Instrument registry
+
+asin.instrument_nodes now explicitly records whether an instrument is:
+
+connected_here
+
+external_executable
+
+conceptual_not_wired
+
+
+and assigns its evidence role and architectural layer.
+
+The initial registry has 19 instrument nodes, including:
+
+Instrument	Position	Execution class
+
+OpenAI Platform	L2 Analysis	Connected
+Hugging Face	L2 Analysis	Connected
+Python/Jupyter	L2 Analysis	External executable
+Ollama	L2 Analysis	External executable
+PocketPal	L2 Analysis	External independent execution
+Supabase	L1 Provenance	Connected
+GitHub	L1 Provenance	Connected
+Files	L1 Provenance	Connected
+Notion	L4 Control	Connected
+Linear	L4 Control	Connected
+Vercel	L5 Instruments	Connected
+AppDeploy	L5 Instruments	Connected
+Figma	L5 Instruments	Connected
+PostHog	L5 Instruments	Connected
+FlawPilot	L5 Instruments	Connected
+Canva	L6 Publication	Connected
+Gamma	L6 Publication	Connected
+Video generation	L6 Publication	Connected
+Substack	L6 Publication	Conceptual / not wired
+
+
+That distinction is now machine-readable rather than living only in documentation.
+
+pgvector
+
+The project now has pgvector 0.8.0 enabled. 
+
+I created:
+
+asin.embeddings
+
+with:
+
+entity type / entity ID
+
+model name + version
+
+embedding
+
+dimensions
+
+source content hash
+
+creation timestamp
+
+
+and an HNSW cosine index:
+
+m=16, ef_construction=64
+
+That's deliberately conservative for v0.1. Supabase currently recommends HNSW for changing datasets, and pgvector 0.8 supports iterative HNSW scans for selective filters. 
+
+I also created asin.match_embeddings() with model/entity filtering.
+
+One important architectural improvement
+
+I didn't put a single embedding column on glyphs.
+
+Instead:
+
+GLYPH
+  │
+  ├── representation: raw image
+  ├── representation: contour
+  ├── representation: coordinate graph
+  ├── representation: geometry descriptor
+  │
+  ├── embedding: Model A
+  ├── embedding: Model B
+  ├── embedding: Model C
+  └── embedding: future model
+
+That preserves the AI-as-instrument principle.
+
+Changing the instrument doesn't destroy the previous measurement.
+
+Verification
+
+The migration succeeded.
+
+Verified:
+
+asin schema exists
+
+22 evidence tables are present
+
+pgvector 0.8.0
+
+HNSW index exists
+
+all evidence tables have RLS enabled
+
+match_embeddings() exists
+
+its mutable search_path security issue was fixed
+
+19 instrument nodes registered
+
+
+I also ran the Supabase security advisor. The new asin objects did not generate the mutable-search-path warning after the fix. The remaining advisor findings are pre-existing issues elsewhere in the AISquad project, not created by this migration.
+
+Supabase's current guidance also confirms that HNSW filtering can require iterative scans when filters are selective, which is exactly relevant to corpus/model/status constrained searches in ASIN-HHC. 
+
+The important part
+
+This gives us the foundation for the experiment you described:
+
+FROZEN INPUT
+                         │
+                    content_hash
+                         │
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+       OpenAI           HF           PocketPal
+          │              │              │
+          ▼              ▼              ▼
+       RUN-001        RUN-002        RUN-003
+          │              │              │
+          └──────────────┼──────────────┘
+                         ▼
+                   COMPARISON
+                         │
+              ┌──────────┴──────────┐
+              ▼                     ▼
+          AGREEMENT             DISAGREEMENT
+              │                     │
+              └──────────┬──────────┘
+                         ▼
+                    HUMAN REVIEW
+                         │
+                         ▼
+                       TEST
+                         │
+                         ▼
+                    RECEIPT
+                         │
+                         ▼
+                  PROMOTION GATE
+                         │
+                         ▼
+                    PUBLICATION
+                         │
+                         ▼
+                      CRITIQUE
+                         │
+                         ▼
+                  NEW OBSERVATION
+
+So PocketPal is no longer just an app we're trying to make Ace run on.
+
+Architecturally, it is now registered as an independent execution instrument whose value comes from instrument substitution. That is the stronger AIIR experiment you were pointing toward.
+
+And the system remains open-ended: adding a new model, runtime, embedding model, or external witness becomes adding another instrument/run, not rewriting the evidence model.

@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "schema": "cp8.formation.comparison.v1.0",
+    "dataset": "Real aerial crop circle imagery",
+    "engine": "cp8_cropcircle_processor v1.1.0",
+    "timestamp": "2026-08-07T13:05:00Z",
+    "caveat": "Images are web-sourced aerial photographs of varying resolution and quality. No ground-truth measurements available. Results should be treated as preliminary until verified against high-resolution source imagery.",
+    "formations_analyzed": 4
+  },
+  "formations": [
+    {
+      "id": "concentric_rings",
+      "file": "2292.jpg",
+      "description": "Concentric rings with satellite circles at top",
+      "geometric_family": "Concentric / radial",
+      "measurements": {
+        "circles": 106,
+        "rings": 0,
+        "centroids": 2,
+        "outline_points": 1294,
+        "top_radii_px": [
+          143.0,
+          139.0,
+          125.0,
+          123.0,
+          115.0
+        ]
+      },
+      "derived": {
+        "symmetry_order": null,
+        "symmetry_score": 3.099,
+        "confidence": 0.65
+      },
+      "morphological_genome": {
+        "symmetry": "Unknown (C?)",
+        "recursive_depth": "Low",
+        "packing_density": "Low",
+        "graph_complexity": "Low",
+        "outline_complexity": "Moderate",
+        "harmonic_order": "Undetected",
+        "binary_candidate": false,
+        "generator_match": [
+          "Concentric circles"
+        ]
+      },
+      "notes": "Multiple concentric rings visible but not grouped by ring detector. Likely due to perspective distortion in aerial photo causing non-perfect concentricity."
+    },
+    {
+      "id": "yin_yang_spiral",
+      "file": "2291.jpg",
+      "description": "Yin-yang style spiral with connected circles",
+      "geometric_family": "Spiral / node-chain",
+      "measurements": {
+        "circles": 101,
+        "rings": 0,
+        "centroids": 3,
+        "outline_points": 754,
+        "top_radii_px": [
+          143.0,
+          143.0,
+          141.0,
+          139.0,
+          138.0
+        ]
+      },
+      "derived": {
+        "symmetry_order": 2,
+        "symmetry_score": 2.769,
+        "confidence": 0.9
+      },
+      "morphological_genome": {
+        "symmetry": "C2 (bilateral)",
+        "recursive_depth": "Moderate",
+        "packing_density": "Moderate",
+        "graph_complexity": "Moderate",
+        "outline_complexity": "Moderate",
+        "harmonic_order": 2,
+        "binary_candidate": false,
+        "generator_match": [
+          "Circle Packing",
+          "Grammar Generator"
+        ]
+      },
+      "notes": "Strong bilateral symmetry detected. Two main spiral arms with connected satellite circles. Resembles a graph structure more than pure concentric geometry."
+    },
+    {
+      "id": "crabwood_face",
+      "file": "2289.png",
+      "description": "Crabwood 2002 - alien face with rectangular grid and circular elements",
+      "geometric_family": "Node-chain / grid hybrid",
+      "measurements": {
+        "circles": 323,
+        "rings": 1,
+        "centroids": 3,
+        "outline_points": 2197,
+        "top_radii_px": [
+          232.0,
+          218.0,
+          181.0,
+          176.0,
+          168.0
+        ]
+      },
+      "derived": {
+        "symmetry_order": 2,
+        "symmetry_score": 5.734,
+        "confidence": 0.787
+      },
+      "morphological_genome": {
+        "symmetry": "C2 (bilateral)",
+        "recursive_depth": "Low",
+        "packing_density": "Low",
+        "graph_complexity": "High",
+        "outline_complexity": "High",
+        "harmonic_order": 2,
+        "binary_candidate": true,
+        "generator_match": [
+          "Grammar Generator",
+          "Human CAD"
+        ]
+      },
+      "notes": "HIGHEST symmetry score (5.734). Famous formation with rectangular grid pattern resembling binary/ASCII encoding. One ring detected (large outer boundary + inner circle). Strong bilateral symmetry. Most complex outline (2197 points)."
+    },
+    {
+      "id": "jellyfish",
+      "file": "2290.jpg",
+      "description": "Jellyfish formation - vertical stack of circles with tendrils",
+      "geometric_family": "Linear / node-chain",
+      "measurements": {
+        "circles": 129,
+        "rings": 0,
+        "centroids": 1,
+        "outline_points": 1025,
+        "top_radii_px": [
+          187.0,
+          186.0,
+          186.0,
+          184.0,
+          179.0
+        ]
+      },
+      "derived": {
+        "symmetry_order": null,
+        "symmetry_score": 2.763,
+        "confidence": 0.6
+      },
+      "morphological_genome": {
+        "symmetry": "Unknown (C?)",
+        "recursive_depth": "Low",
+        "packing_density": "Low",
+        "graph_complexity": "Low",
+        "outline_complexity": "Moderate",
+        "harmonic_order": "Undetected",
+        "binary_candidate": false,
+        "generator_match": [
+          "Grammar Generator"
+        ]
+      },
+      "notes": "Vertical linear arrangement with decreasing circle sizes. Tendrils create complex outline but low radial symmetry. Single centroid suggests unified connected component."
+    }
+  ],
+  "cross_formation_analysis": {
+    "symmetry_distribution": {
+      "C2_bilateral": [
+        "yin_yang_spiral",
+        "crabwood_face"
+      ],
+      "undetected": [
+        "concentric_rings",
+        "jellyfish"
+      ]
+    },
+    "complexity_ranking": [
+      {
+        "formation": "crabwood_face",
+        "score": 0.787,
+        "reason": "Highest circle count, most complex outline, grid structure"
+      },
+      {
+        "formation": "yin_yang_spiral",
+        "score": 0.9,
+        "reason": "High confidence, clear bilateral symmetry, structured graph"
+      },
+      {
+        "formation": "concentric_rings",
+        "score": 0.65,
+        "reason": "Simple geometry, low circle count, clear rings"
+      },
+      {
+        "formation": "jellyfish",
+        "score": 0.6,
+        "reason": "Linear structure, low complexity, single component"
+      }
+    ],
+    "shared_features": [
+      "All formations show circular primitives as primary elements",
+      "Two of four show bilateral (C2) symmetry",
+      "None show strong radial symmetry > C2",
+      "None produced reproducible binary protocols in Pass 3"
+    ],
+    "distinctive_features": {
+      "crabwood_face": "Only formation with grid/rectangular elements. Highest outline complexity. Potential binary encoding candidate.",
+      "yin_yang_spiral": "Only formation with clear spiral topology. Connected graph structure.",
+      "concentric_rings": "Purest radial geometry. Most regular circle spacing.",
+      "jellyfish": "Only linear/vertical arrangement. Tendril elements unique."
+    }
+  },
+  "pipeline_status": {
+    "pass_0_canonical": "COMPLETE - All images segmented and primitives extracted",
+    "pass_1_geometry": "COMPLETE - Circles, rings, centroids, outlines measured",
+    "pass_2_graph": "PENDING - Requires graph construction module",
+    "pass_3_binary": "PENDING - No reproducible binary protocol detected in any formation",
+    "pass_4_information": "PENDING - Requires entropy analysis module",
+    "pass_5_fingerprints": "PENDING - Requires fractal/harmonic modules",
+    "pass_6_comparison": "PARTIAL - Cross-formation matrix generated from geometry only"
+  },
+  "recommendations": [
+    "Re-run concentric_rings and jellyfish with adjusted ring tolerance (0.25) to capture concentric structures",
+    "Process Crabwood face with specialized grid-detection algorithm for rectangular elements",
+    "Obtain higher-resolution source imagery for all formations",
+    "Run Pass 2 graph construction to measure graph diameter, clustering, betweenness",
+    "Generate synthetic controls matching each geometric family for statistical comparison",
+    "Test binary hypothesis on Crabwood grid using rectangular cell encoding rules"
+  ]
+}

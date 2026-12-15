@@ -1,0 +1,155 @@
+Yes. I checked specifically for the proposed 24 + 6 framing topology rather than merely searching for formations containing the numbers 24 or 6.
+
+There is a real lead, but it is not yet the cross-validation you want.
+
+What the search actually turns up
+
+The Morcillo paper explicitly makes the Buga claim:
+
+> 24 distinct glyphs + 6 unique separators
+
+
+
+and describes them as circumferentially arranged. 
+
+On the crop-circle side, I found formations with pieces of the proposed topology:
+
+24 sectors around a central/star structure are explicitly documented for the 2021 Kitt's Lane formation. 
+
+A 2021 South Wonston formation was analyzed as potentially involving 24-fold division, although its reconstruction actually begins from 12 and the author says 24 is not necessary to construct it. 
+
+A 2020 Woolstone Wells discussion explicitly describes three levels of 24 rays, giving repeated 24-fold radial structure. 
+
+There are also formations with six radial paths/arms connecting a center to an outer ring, such as Avebury Avenue 1998. 
+
+Waden Hill 2008 has six crescent segments around a central ring. 
+
+
+But I have not found a documented formation that independently gives the exact structure
+
+24 outer data positions
++
+6 distinct separator positions
+=
+30-unit circular framing system
+
+That distinction matters enormously.
+
+And there's an interesting geometric observation
+
+Your proposed structure isn't arbitrary mathematically:
+
+24 / 6 = 4
+
+So six separators could naturally partition 24 data positions into six groups of four if the separators themselves are boundaries rather than additional data symbols.
+
+That produces:
+
+D1 | 4 | D2 | 4 | D3 | 4 | D4 | 4 | D5 | 4 | D6 | 4
+
+But there's a subtle issue.
+
+If there are six separators around a closed ring, six separators naturally create six intervals. That's geometrically clean. It doesn't require peptide biology at all.
+
+So the strong test isn't:
+
+> "Can we find things involving 24 and 6?"
+
+
+
+We already can.
+
+The strong test is:
+
+> Does the same 6-boundary/24-position grammar occur with the same positional relationships in unrelated artifacts?
+
+
+
+That's where this becomes genuinely interesting.
+
+Your peptide hypothesis gives us a very specific prediction
+
+If the six separators define six 4-symbol blocks, then the proposed payload has this morphology:
+
+D1
+ └─ A B A B
+
+D2
+ └─ A A A A
+
+D3
+ └─ A B A B
+
+D4
+ └─ A A B A
+
+D5
+ └─ A B A B
+
+D6
+ └─ A A A A
+
+That's much more useful than merely saying "24 glyphs."
+
+In particular, the block-level signature is:
+
+ABAB
+AAAA
+ABAB
+AABA
+ABAB
+AAAA
+
+If we can establish that independently from the image, before assigning A/B to amino acids, we've got something testable.
+
+And the fourth block is indeed the useful discriminator:
+
+A A B A
+
+rather than the overwhelmingly repetitive pattern elsewhere.
+
+But I would change one part of your interpretation
+
+I wouldn't currently call the central structure a "codec" or "read head."
+
+That's a hypothesis layered on top of morphology.
+
+Instead, let's give the central structure a neutral ID:
+
+CENTRAL-01
+
+Then test whether it has:
+
+exactly six radial relationships to the outer structure
+
+exactly four-fold internal organization
+
+one-to-one alignment with proposed separators
+
+rotational symmetry
+
+repeated modules
+
+geometric correspondence to particular glyph positions
+
+
+If all five emerge from measurement, then "framing/decoder" becomes a much stronger hypothesis.
+
+The really juicy experiment is therefore:
+
+Buga → extract angular coordinates → identify candidate 24 positions → identify six candidate separators → calculate whether separator-to-center radial lines actually align.
+
+Then take candidate crop formations and perform the identical angular analysis, without telling the algorithm which positions we're looking for.
+
+If both artifacts independently produce something like:
+
+24-fold outer structure
+6-fold boundary structure
+4-unit intervals
+central radial correspondence
+
+that's substantially more informative than finding another crop circle containing the number 24.
+
+And if they don't, we kill the shared-protocol hypothesis.
+
+So yes, there is enough of a crop-circle lead to justify running this as a formal cross-artifact test, but the web evidence I found does not yet justify saying the 24+6 protocol occurs in crop formations. That's the exact gap we should attack next.

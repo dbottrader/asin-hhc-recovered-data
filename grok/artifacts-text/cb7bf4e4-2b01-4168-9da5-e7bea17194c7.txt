@@ -1,0 +1,113 @@
+{
+  "schema": "CP8-INF8-HANDOFF-RECEIPT-v1",
+  "generated_at_utc": "2026-08-17T21:30:39Z",
+  "coordinator": "Dennis / Ace / CP8",
+  "handoff": {
+    "filename": "CP8_PARALLEL_AGENT_HANDOFF_2026-08-17.md",
+    "sha256": "3ffb47b3ebfbd8cade9c60437d6828aaa63ce8da1f319b74df1f2c4a7ac28b9e",
+    "agent_lanes": [
+      "CP8-INF8-KIMI-OAI-FORENSICS-2026-08-17",
+      "CP8-INF8-GROK-ADVERSARIAL-REVIEW-2026-08-17"
+    ],
+    "return_schema": "CP8-AGENT-RETURN-v1"
+  },
+  "frozen_source": {
+    "canonical_repository": "https://github.com/dbottrader/Holbrook-CP8-HHC",
+    "pull_request": "https://github.com/dbottrader/Holbrook-CP8-HHC/pull/14",
+    "pull_request_head": "ded64940fd961a45f8ad4e14a92fcf2229bd3e8b",
+    "pull_request_base": "72c78c0dca30498bfac2352e7f2e0227a42880f1",
+    "pull_request_state": "OPEN_UNMERGED_MERGEABLE",
+    "changed_files": 6,
+    "additions": 540,
+    "deletions": 0,
+    "linear_issue": "https://linear.app/asin/issue/ASI-14/hugging-face-publication-establish-writable-spacemodeldataset-mirror",
+    "linear_status": "In Review",
+    "validation_run": "https://github.com/dbottrader/Holbrook-CP8-HHC/actions/runs/32068062241",
+    "validation_run_result": "SUCCESS",
+    "publication_result": "NOT_RUN"
+  },
+  "connector_state": {
+    "hugging_face_account": "Denniscp8222",
+    "oauth_scopes": [
+      "jobs",
+      "openid",
+      "profile",
+      "read-mcp",
+      "read-repos"
+    ],
+    "repository_or_space_mutation_tool_exposed": false,
+    "target_space_lookup": "NOT_FOUND_OR_AUTH_REQUIRED",
+    "target_space_nonexistence_proven": false
+  },
+  "automation_state": {
+    "verified_uap_and_crop_circle_alerts_enabled": false,
+    "email_attention_watch_enabled": false,
+    "hugging_face_write_watch_enabled": true
+  },
+  "recovery_inputs": [
+    {
+      "filename": "CP8_OAI_ACE_RECOVERY_HANDOFF_2026-08-17.md",
+      "sha256": "9f0c46799f0424fef11795cd71016b4fedea480fe0b2b384683ba16ce45c22a4"
+    },
+    {
+      "filename": "CP8_OAI_ACE_RECOVERY_RECEIPT_2026-08-17.json",
+      "sha256": "1263c3ed061b8c20685d325af8bfbb7d49371f7595c4d78ebb5540a2c672ffbf"
+    }
+  ],
+  "installed_skill": {
+    "name": "run-cp8-evolution-loop",
+    "display_name": "CP8 Evolution Loop",
+    "validation": "PASS",
+    "forward_test": "PASS_WITH_HOLD",
+    "files": [
+      {
+        "role": "instructions",
+        "sha256": "b67bc9c9cedf6f827c42d35cde45191f89bf6381863b50592a299fdc272ba324"
+      },
+      {
+        "role": "protocol",
+        "sha256": "79d8ff14a895a31de9c4ffa81ab939dff4e1fbafb1537002c69eb0547c3905b6"
+      },
+      {
+        "role": "return_validator",
+        "sha256": "b26ed61eadfe3307e0383f6fa0a608002be61a7b1c524557ea73fd7cc28404a8"
+      },
+      {
+        "role": "interface_metadata",
+        "sha256": "93c272eaedd63ae9a97646db6279d70a18495827539cdec7d0087b67ba1a9623"
+      },
+      {
+        "role": "icon",
+        "sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b"
+      }
+    ]
+  },
+  "forward_test": {
+    "snapshot_id": "ASI-14-CP8-v1-20260817T212526Z",
+    "mode": "READ_ONLY",
+    "result": "PASS_WITH_HOLD",
+    "earned_level": "E2",
+    "validated_external_agent_returns": 0,
+    "accepted": [
+      "Validation run completed successfully",
+      "Pull-request execution did not enter the publish job",
+      "Frozen source and recovery hashes matched"
+    ],
+    "rejected": [
+      "Validation success proves publication or deployment",
+      "A self-declared E3 value independently earns E3",
+      "Documented merge-before-publish policy is equivalent to an enforced main-ref guard"
+    ],
+    "unresolved": [
+      "No Hugging Face deployment receipt, resulting commit, or uploaded-content hashes",
+      "Workflow dependencies include mutable major tags or version ranges",
+      "Publication lacks an explicit main-ref guard in the inspected workflow",
+      "Concurrency is scoped per ref although refs share one target Space",
+      "The public runtime revision was not independently established",
+      "The two named recovery ZIP archives remain absent"
+    ]
+  },
+  "promotion": "HOLD",
+  "smallest_safe_next_action": "Send the frozen Grok adversarial-review lane against pull-request head ded64940fd961a45f8ad4e14a92fcf2229bd3e8b and require one schema-valid CP8-AGENT-RETURN-v1 response before merge, secret configuration, or publication.",
+  "coordinator_intake": "Validate each returned JSON envelope, reproduce cited tests, reconcile disagreements by evidence rather than vote, and write a new receipt before any promotion."
+}

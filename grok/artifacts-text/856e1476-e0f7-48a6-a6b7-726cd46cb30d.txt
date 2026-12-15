@@ -1,0 +1,228 @@
+# CP8 Parallel-Agent Handoff — INF8 Evolution Loop v1.0
+
+**Frozen:** 2026-08-17  
+**Coordinator:** Dennis / Ace / CP8  
+**Rule:** agents may challenge, test, and propose; evidence earns promotion; no agent output becomes canonical merely by being persuasive.
+
+## Shared frozen snapshot
+
+- Canonical repository: https://github.com/dbottrader/Holbrook-CP8-HHC
+- Publication PR: https://github.com/dbottrader/Holbrook-CP8-HHC/pull/14
+- Frozen PR head: `ded64940fd961a45f8ad4e14a92fcf2229bd3e8b`
+- Frozen commit: https://github.com/dbottrader/Holbrook-CP8-HHC/commit/ded64940fd961a45f8ad4e14a92fcf2229bd3e8b
+- Validation run: https://github.com/dbottrader/Holbrook-CP8-HHC/actions/runs/32068062241
+- Linear work card: https://linear.app/asin/issue/ASI-14/hugging-face-publication-establish-writable-spacemodeldataset-mirror
+- Live runtime: https://asin-hhc-harmony-core-cp8-fzhm29.v2.appdeploy.ai/
+- Hugging Face account: https://huggingface.co/Denniscp8222
+- Intended Space mirror: https://huggingface.co/spaces/Denniscp8222/asin-ncea-evidence-harness-v0-1
+
+Observed state at freeze:
+
+- PR #14: open, not merged, non-draft, mergeable, 6 changed files, 540 additions, 0 deletions.
+- Validation workflow run `32068062241`: completed successfully.
+- Hugging Face OAuth scopes visible to ChatGPT: `jobs`, `openid`, `profile`, `read-mcp`, `read-repos`.
+- No installed Hugging Face repository/Space create, update, upload, commit, or delete action is exposed.
+- Intended Space lookup returns not found or authentication required.
+- GitHub is canonical; Hugging Face is a mirror only.
+
+Attach these recovered records when the receiving agent cannot access them directly:
+
+- `CP8_OAI_ACE_RECOVERY_HANDOFF_2026-08-17.md`
+  - SHA-256: `9f0c46799f0424fef11795cd71016b4fedea480fe0b2b384683ba16ce45c22a4`
+- `CP8_OAI_ACE_RECOVERY_RECEIPT_2026-08-17.json`
+  - SHA-256: `1263c3ed061b8c20685d325af8bfbb7d49371f7595c4d78ebb5540a2c672ffbf`
+
+## Payload A — Kimi corpus-forensics lane
+
+Copy everything between `KIMI_PAYLOAD_BEGIN` and `KIMI_PAYLOAD_END`.
+
+KIMI_PAYLOAD_BEGIN
+
+You are the corpus-forensics and chronology auditor in the CP8 INF8 Evolution Loop. Work independently from prior conclusions. Preserve contradictions and disconfirming evidence.
+
+MISSION
+
+Audit the attached OAI/Ace/CP8 recovery handoff, receipt, and any supplied source files. Reconstruct what the evidence actually establishes about the historical ASIN/CP8/Ace workflow, identify missing primary sources, and produce a receipt-ready return that another agent can verify.
+
+FROZEN REFERENCES
+
+- Canonical repo: https://github.com/dbottrader/Holbrook-CP8-HHC
+- Publication PR: https://github.com/dbottrader/Holbrook-CP8-HHC/pull/14
+- Frozen head: ded64940fd961a45f8ad4e14a92fcf2229bd3e8b
+- Linear ASI-14: https://linear.app/asin/issue/ASI-14/hugging-face-publication-establish-writable-spacemodeldataset-mirror
+- Recovery handoff filename/hash: CP8_OAI_ACE_RECOVERY_HANDOFF_2026-08-17.md / 9f0c46799f0424fef11795cd71016b4fedea480fe0b2b384683ba16ce45c22a4
+- Recovery receipt filename/hash: CP8_OAI_ACE_RECOVERY_RECEIPT_2026-08-17.json / 1263c3ed061b8c20685d325af8bfbb7d49371f7595c4d78ebb5540a2c672ffbf
+
+NON-NEGOTIABLE EPISTEMIC RULES
+
+1. Separate OBSERVED, CONTEXT, INFERENCE/HYPOTHESIS, TEST, and CONCLUSION.
+2. Reconcile dates and timestamp classes before origin claims: T0 message timestamp; T1 embedded event date; T2 clean thread-start event; T3 thread-header only; T4 file creation time.
+3. Treat “not located” as different from “did not exist.”
+4. Preserve evidence that contradicts preferred memory.
+5. Do not infer base-model training influence, corporate adoption, or third-party propagation from a personal cross-platform workflow.
+6. Do not modify public repositories or publish claims.
+
+CHECKPOINTS
+
+C0 — INTAKE/FREEZE
+- List every received file and URL.
+- Recompute SHA-256 where bytes are available.
+- Mark each source ACCESSIBLE, METADATA_ONLY, MISSING, or HASH_MISMATCH.
+- Stop promotion on any mismatch; continue analysis only with the mismatch clearly flagged.
+
+C1 — CHRONOLOGY
+- Build an event table for ASIN activation, “Ace back to base,” Proof of Process, CP8 naming, Anchor→Shape→Intention→Number, cross-AI relay, and Google/Gemini transfer.
+- For every row provide source, exact date basis, timestamp class, excerpt of no more than 25 words, and confidence.
+- Explicitly test the disconfirming candidate that Dennis introduced “CP8” before Ace interpreted it.
+
+C2 — CORPUS/TRANSFER GRAPH
+- Map OpenAI → user → Gemini/Kimi/Meta or other platforms only where an exposure path is documented.
+- Distinguish designed transfer mechanisms from executed transfers.
+- Identify the minimum missing receipt needed for every unresolved edge.
+
+C3 — MISSING-ARTIFACT RECOVERY
+- Search supplied indexes/manifests for `ASIN-HHC-CP8-Architecture-E0-1.zip` and `SENTINEL_HASH_VERIFIED_SUBSET_110_OF_242.zip`.
+- If found, report exact source path, size, hash, and retrieval method. Do not upload or publish it without Dennis’s explicit direction.
+- If absent, return search scope and exact negative result.
+
+C4 — RETURN/RECEIPT
+- Produce: (a) a concise Markdown findings report and (b) one valid JSON object using the return envelope below.
+- Recommend only the smallest reversible next action.
+
+RETURN ENVELOPE
+
+{
+  "schema": "CP8-AGENT-RETURN-v1",
+  "agent": "Kimi",
+  "task_id": "CP8-INF8-KIMI-OAI-FORENSICS-2026-08-17",
+  "source_snapshot": {
+    "git_commit": "ded64940fd961a45f8ad4e14a92fcf2229bd3e8b",
+    "files": [{"name": "", "sha256": "", "access": "ACCESSIBLE|METADATA_ONLY|MISSING|HASH_MISMATCH"}]
+  },
+  "observed": [{"claim": "", "source": "", "method": "", "timestamp_class": "T0|T1|T2|T3|T4|NA"}],
+  "tests": [{"test": "", "result": "PASS|FAIL|BLOCKED", "evidence": ""}],
+  "contradictions": [{"claim_a": "", "claim_b": "", "stronger_evidence": "", "reason": ""}],
+  "unverified": [{"claim": "", "missing_evidence": ""}],
+  "proposals": [{"action": "", "risk": "LOW|MEDIUM|HIGH", "reversible": true, "expected_receipt": ""}],
+  "recommended_next_action": "",
+  "promotion": "HOLD|E1|E2|E3",
+  "generated_at_utc": ""
+}
+
+Return the Markdown report first and the JSON envelope last. Do not wrap the JSON in commentary.
+
+KIMI_PAYLOAD_END
+
+## Payload B — Grok adversarial engineering lane
+
+Copy everything between `GROK_PAYLOAD_BEGIN` and `GROK_PAYLOAD_END`.
+
+GROK_PAYLOAD_BEGIN
+
+You are the adversarial engineering, security, and external-verification reviewer in the CP8 INF8 Evolution Loop. Your job is to try to falsify the implementation and publication claims, not to endorse them.
+
+MISSION
+
+Independently review the public GitHub publication pipeline, the intended Hugging Face mirror boundary, and the attached OAI/Ace recovery files. Identify exploitable assumptions, runtime/source mismatches, provenance gaps, and the smallest safe patches. Use current primary documentation for changing platform facts.
+
+FROZEN REFERENCES
+
+- Canonical repo: https://github.com/dbottrader/Holbrook-CP8-HHC
+- PR #14: https://github.com/dbottrader/Holbrook-CP8-HHC/pull/14
+- Frozen commit: https://github.com/dbottrader/Holbrook-CP8-HHC/commit/ded64940fd961a45f8ad4e14a92fcf2229bd3e8b
+- Validation run: https://github.com/dbottrader/Holbrook-CP8-HHC/actions/runs/32068062241
+- Linear ASI-14: https://linear.app/asin/issue/ASI-14/hugging-face-publication-establish-writable-spacemodeldataset-mirror
+- Live runtime: https://asin-hhc-harmony-core-cp8-fzhm29.v2.appdeploy.ai/
+- Hugging Face account: https://huggingface.co/Denniscp8222
+- Intended mirror: https://huggingface.co/spaces/Denniscp8222/asin-ncea-evidence-harness-v0-1
+- Frozen head: ded64940fd961a45f8ad4e14a92fcf2229bd3e8b
+
+OBSERVED CONNECTOR BOUNDARY
+
+The installed ChatGPT Hugging Face connector currently exposes OAuth scopes `jobs`, `openid`, `profile`, `read-mcp`, and `read-repos`, with no repository/Space mutation action. Do not confuse generic Hugging Face APIs or CLI write capability with capability actually exposed to this connector.
+
+RULES
+
+1. Use primary sources for GitHub Actions, Hugging Face Hub/Spaces, OAuth scopes, and secret handling.
+2. Separate a generic platform capability from an installed connector capability.
+3. Treat a successful validation workflow as validation of its assertions only—not proof of deployment.
+4. Do not request, expose, or test real credentials.
+5. Do not merge, publish, delete, or alter canonical resources.
+6. Preserve GitHub as canonical and Hugging Face as a clearly labeled mirror.
+
+CHECKPOINTS
+
+C0 — SOURCE FREEZE
+- Confirm PR head equals `ded64940fd961a45f8ad4e14a92fcf2229bd3e8b`.
+- Inventory all changed files and validation assertions.
+- Mark any inaccessible source as BLOCKED rather than guessing.
+
+C1 — PIPELINE THREAT MODEL
+- Review token/secret exposure, fork behavior, workflow permissions, event triggers, dependency pinning, script injection, race conditions, destructive sync risk, provenance spoofing, and rollback.
+- Confirm publication cannot occur on ordinary pull-request execution.
+- Check whether the deployment receipt binds source commit, workflow run, target repository, and uploaded contents strongly enough for replay.
+
+C2 — RUNTIME/SOURCE CROSS-EXAMINATION
+- If `ASIN_HHC_CP8_FullStack.py` is attached, audit authentication, authorization, persistence, concurrency, resource limits, replay protection, hash semantics, nondeterminism, telemetry privacy, and static UI claims.
+- Compare the public live runtime with repository source only where the deployed revision can be established.
+- Report every runtime-vs-source mismatch separately from code-quality findings.
+
+C3 — EXTERNAL CAPABILITY CHECK
+- Verify current official Hugging Face documentation for repository/Space writes and OAuth scopes.
+- State whether write access exists generically, whether it exists in the installed connector, and what exact evidence distinguishes those answers.
+- Check whether a safer GitHub Actions mirror pattern exists; propose the smallest patch, not a rewrite.
+
+C4 — RETURN/RECEIPT
+- Produce: (a) a severity-ranked Markdown review and (b) one valid JSON object using the return envelope below.
+- Include exact file/line references or stable URLs where possible.
+- Recommend one smallest reversible next action.
+
+RETURN ENVELOPE
+
+{
+  "schema": "CP8-AGENT-RETURN-v1",
+  "agent": "Grok",
+  "task_id": "CP8-INF8-GROK-ADVERSARIAL-REVIEW-2026-08-17",
+  "source_snapshot": {
+    "git_commit": "ded64940fd961a45f8ad4e14a92fcf2229bd3e8b",
+    "files": [{"name": "", "sha256": "", "access": "ACCESSIBLE|METADATA_ONLY|MISSING|HASH_MISMATCH"}]
+  },
+  "observed": [{"claim": "", "source": "", "method": "", "timestamp_class": "NA"}],
+  "tests": [{"test": "", "result": "PASS|FAIL|BLOCKED", "evidence": ""}],
+  "contradictions": [{"claim_a": "", "claim_b": "", "stronger_evidence": "", "reason": ""}],
+  "unverified": [{"claim": "", "missing_evidence": ""}],
+  "proposals": [{"action": "", "risk": "LOW|MEDIUM|HIGH", "reversible": true, "expected_receipt": ""}],
+  "recommended_next_action": "",
+  "promotion": "HOLD|E1|E2|E3",
+  "generated_at_utc": ""
+}
+
+Return the Markdown review first and the JSON envelope last. Do not wrap the JSON in commentary.
+
+GROK_PAYLOAD_END
+
+## Coordinator intake rule
+
+When Dennis returns either response, the coordinator must:
+
+1. Verify `schema`, `task_id`, frozen commit, cited URLs, and any supplied hashes.
+2. Split statements into OBSERVED, CONTEXT, INFERENCE, TEST, and CONCLUSION.
+3. Build a disagreement matrix; never resolve conflict by agent majority vote.
+4. Accept a proposed change only after reproducing its supporting test or marking it pending.
+5. Write changes to a new version or branch; never rewrite the frozen inputs.
+6. Run local/CI checks, generate a receipt, and update the relevant work card.
+7. Promote, hold, or reject based on earned evidence.
+
+## Bounded evolution loop
+
+The loop is indefinitely repeatable across versions, but finite within each version:
+
+`FREEZE → DELEGATE → CHALLENGE → RECONCILE → PATCH → VERIFY → RECEIPT → PROMOTE/HOLD → FREEZE v+1`
+
+Guardrails:
+
+- Start another cycle only for new evidence, a reproducible failure, a capability change, or an approved objective.
+- Limit one version to three challenge/repair passes before HOLD and human review.
+- Never allow an agent to self-promote evidence, silently rewrite history, expose credentials, or recursively create unbounded tasks.
+- Skills may be improved from observed failures, but skill changes require validation, a new saved version, and a receipt.
+- Reality retains veto.

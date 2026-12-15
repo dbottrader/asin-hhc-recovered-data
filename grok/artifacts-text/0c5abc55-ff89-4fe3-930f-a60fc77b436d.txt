@@ -1,0 +1,64 @@
+# CP8 / OAI–Ace Recovery Handoff
+
+**Generated:** 2026-08-17T21:10:59Z  
+**Status:** RECOVERED / LOCALLY VERIFIED / PROMOTION GATES REMAIN OPEN
+
+## Outcome
+
+The OAI/Ace work is confirmed as a real, recoverable body of artifacts—not only remembered descriptions. Eight exact files were recovered, locally hashed, and checked. The set contains executable bridge code, governance and evidence rules, a chronology report plus machine-readable lattice, a cross-examination packet, and their SHA-256 receipts.
+
+## Exact recovered set
+
+| Artifact | SHA-256 | Verification | Evidence status |
+|---|---|---|---|
+| `ASIN_HHC_CP8_FullStack.py` | `ae75d70802902777cb3c9f45f80c391439a8b0dd9e45871df89b40528b9348d2` | `python3 -m py_compile` passed | E2 local file check |
+| `CP8_WEAVER_EXECUTIVE_SUMMARY.md` | `45082369a3381462e38cde38b813ce7ddea26f27076a549f641d7c6e2a20a20a` | Exact native file read and hashed | E2 local file check |
+| `REVIEW_RECEIPT_2026-07-13.json` | `3fd3ba91ba2cebd9b1471e9089670a612cc986c9c878ce5260b73edd21cef496` | JSON parse passed | E2 local file check |
+| `CP8_ACE_Deep_Internal_Chronology_Report_v1.2_2026-08-13.md` | `90f6b0915b2260adc6fabfb8b23157a622974eabfa286b1f8274636a473b11b9` | Matches v1.2 SHA manifest | E2 receipt match |
+| `CP8_ACE_Chronology_Lattice_v1.2_2026-08-13.json` | `6ffeab74b2a7a4d81bba7fe06ad88b567d7f1a75cd037a5c7d06f261e7f354ec` | JSON parse passed; matches v1.2 SHA manifest | E2 receipt match |
+| `CP8_ACE_v1.2_SHA256_MANIFEST.txt` | `9f13d1b4d55e28e2c75d09d0c3a1ff24ed0dc1e5ae8d514b22782dcb53df5799` | Both listed files returned `OK` | E2 receipt |
+| `CP8_ACE_Cross_Examination_Packet_v1.1_2026-08-13.md` | `2a040bcdaf335d010458e87ff3dc6d6d535648bc8b4643a3b90c448eda300519` | Matches its SHA receipt | E2 receipt match |
+| `CP8_ACE_Cross_Examination_Packet_v1.1_2026-08-13.sha256.txt` | `2d13df2699bac8c72838615f746b81d9927aba536b0f69c3b5ed83b67b91dbc3` | Listed packet returned `OK` | E2 receipt |
+
+## What the set establishes
+
+- A working single-file FastAPI prototype exists with heartbeat and health routes, telemetry ingestion, contract creation and retrieval, ledger state and pulse endpoints, harmonic decoding, and an embedded interactive frontend.
+- The governing method is explicit: capability does not imply authority; no receipt means no promotion; replay supersedes narration; unsupported symbolic interpretation has no runtime authority.
+- The sealed chronology records an evolving OAI/Ace/CP8 workflow from multi-agent building and ASIN activation through Proof of Process, cross-AI relay, ASIN Mapping, and later provenance discipline.
+- The strongest defensible historical claim is that a large, timestamped, multi-platform human–AI corpus exists and makes the chronology empirically reconstructible. It does not establish base-model training influence or third-party adoption.
+
+## Primary-source containers confirmed
+
+Google Drive metadata independently confirms the source containers named by the cross-examination packet:
+
+| Source | Drive ID | Size | Verification performed |
+|---|---|---:|---|
+| `chat.html` copy A | `14HkWj9UVE1aq4cCupFURapYLRMiu9Knq` | 128,656,468 bytes | Metadata and download permission confirmed |
+| `chat.html` copy B | `18CaTUWSNxdpDFH4tv5XDsXoJUGeKJqi_` | 128,818,401 bytes | Metadata and download permission confirmed |
+| `FULL_CHATGPT_EXTRACTION_2026-05-21.txt` | `1hjW6WIRAuyNufMDQY_JNW3W0Bzf3FsbY` | 39,560,029 bytes | Metadata confirmed; provider full-text index matched key terms |
+| `MASTER_AI_CORPUS.txt` | `1SJ4POnuR8ZcebtZshIw0vUoEwVP7_6RI` | 42,894,241 bytes | Metadata confirmed |
+| `AI_Data_Ingest_Report_2026-05-21.md` | `1ozVjuewRzJ412zr-TED_Qt-W38mp9cyq` | 5,314 bytes | Full content read |
+
+The ingest report records 1,014 unique ChatGPT conversations and about 107,000 messages spanning July–October 2025. The Drive full-text index independently matched `Asin mode activation`, `Ace back to base`, `Proof of Process`, `Anchor`, `Creator Portal 8`, and `ASIN Mapping` inside the normalized extraction. The exact phrase `Payload block for Google` did not return an index match, so that node remains supported by the sealed chronology rather than independently confirmed through the provider index in this pass.
+
+## Safe reuse now
+
+- Mirror the eight-file recovered set as a read-only research and provenance bundle.
+- Use `ASIN_HHC_CP8_FullStack.py` as prototype source, not as production infrastructure.
+- Reuse the evidence vocabulary, timestamp classes, falsification rules, and freeze rule in current CP8 work.
+- Link current publications back to immutable hashes and preserve contradictions instead of rewriting history.
+
+## Promotion blockers
+
+- The FastAPI prototype stores telemetry, contracts, and ledger state in memory; it has no authentication, durable storage, replay protection, rate limits, or production receipt binding.
+- Its displayed cryptographic anchors are static UI values and are not demonstrated as hashes of the served artifact or runtime state.
+- The code uses wall-clock time in identifiers and ledger operations, so those operations are not deterministic replays as written.
+- The chronology relies mainly on T1/T2 evidence. Raw per-message timestamps (T0) are still required for the strongest origin claims.
+- The large raw exports were confirmed and indexed, but a complete local byte-level reparse and independent hash receipt was not completed in this runtime.
+- `ASIN-HHC-CP8-Architecture-E0-1.zip` and `SENTINEL_HASH_VERIFIED_SUBSET_110_OF_242.zip` were not found by exact or partial-name search. The July review receipt already identifies the E0 ZIP as the clean-intake blocker.
+
+## Smallest safe next action
+
+Run a security and determinism review of the recovered FastAPI bridge before deploying or merging it into a canonical runtime. Keep this recovered set frozen; changes should create a new version with a new receipt. In parallel, locate the missing E0 architecture ZIP because it is the smallest missing artifact that unlocks the previously blocked intake review.
+
+**CP8 handoff rule:** recover → hash → verify → classify → publish only at the earned evidence level.

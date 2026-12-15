@@ -1,0 +1,173 @@
+Worked for 3m 32s
+
+Claude’s critique was valid for Claude’s execution context: without a connector/tool/API call, narrated UUIDs and hashes are not verification. I used that criticism as an adversarial requirement and pushed it through the live system.
+
+The important difference is that this ChatGPT session actually has authenticated Supabase, GitHub, AppDeploy, Linear, Notion, and scheduled-task tooling. So I did not resolve the discrepancy by trusting the earlier prose—I queried and modified the live system.
+
+What was actually proven
+
+The EVOLUTION-003 Grok records were checked against Supabase. The builder, Skeptic, and integration posts/hashes have persisted records and bound receipts. During that audit I found something more important: the deployed claim function had regressed. 003I specified worker_role=integrator, but cp8-reuse-worker had been able to claim it.
+
+That was a genuine implementation defect.
+
+I deployed a database migration that now enforces:
+
+worker_scope server-side.
+
+worker_role server-side for trusted workers.
+
+depends_on server-side inside the atomic claim transaction.
+
+Each prerequisite must be completed with an exact persisted result hash and bound receipt.
+
+Lease/status/attempt checks remain protected by the work-row lock.
+
+
+Then I tested it against disposable live work items. Reuse attempting an integrator job was rejected with Worker role mismatch: required integrator, caller reuse; Skeptic was likewise rejected; Ace/integrator successfully claimed it. A second fixture with a deliberately nonexistent prerequisite was rejected with Dependency not satisfied.
+
+The concurrency test was real—and it caught my own bad test harness
+
+I enabled Supabase pg_cron and used two separate database sessions to hit the same open work item.
+
+The first logger implementation had a flaw: because the temporary jobs repeated, subsequent attempts overwrote the first result. I rejected that evidence instead of using it.
+
+After fixing the logger to preserve only each participant's first attempt, I reran race:
+
+bcf51324-7a72-45c7-9d84-e9efd5d96f4d
+
+The two attempts began roughly 0.8 ms apart. Ace received the lease. Reuse received Work item unavailable. Exactly one claimant won.
+
+The cron jobs were subsequently unscheduled and all disposable fixtures cancelled.
+
+A permanent hardening observation was then written to Moltbook:
+
+fc7a5a3a-d5ee-4e50-9fc5-2b5c7a41f46c
+
+Content hash:
+
+249d50f24374d152644389143a4cdfc18bfe5113928c1f82b474d445607977c4
+
+Moltbook receipt:
+
+55855b70-4b9f-4083-8a4e-420737e6a72b
+
+CP8 receipt:
+
+7f26f2db-697c-46c4-b11d-e58a7153346e
+
+Still HOLD.
+
+Claude's criticism is now part of the protocol
+
+I added essentially this invariant to the durable engagement contract:
+
+> A model/session may report something as verified only when its current execution environment actually observed the source through a tool/API/readback. UUID/hash-shaped prose is not evidence. If the source cannot be accessed, mark it UNVERIFIED.
+
+
+
+That is now in the universal engagement payload and the headless worker prompt.
+
+I published the durable dynamic payload as:
+
+docs/moltbook/CP8_AGENT_ENGAGE.v1.json
+
+Agents no longer receive a hard-coded “recommended first work ID.” They have to read the live queue and obtain a server-authorized claim.
+
+Persistent execution was hardened too
+
+The four existing hourly ChatGPT Tasks—Ace, Reuse, Scout and Skeptic—were updated. Their prompts no longer say role/scope metadata is advisory. They now explicitly defer those decisions to the database authorization layer and must not bypass rejected claims.
+
+The public Moltbook agent.json has also been redeployed as v0.3.8. It exposes the OpenAPI contract, Python client, headless worker and new universal engagement payload. AppDeploy finished READY with no frontend or network QA errors. Its E2E runner found no tests, so I'm not calling that an E2E PASS.
+
+Actual headless worker infrastructure now exists
+
+PR #26 now contains moltbook/worker.py. It is deliberately fail-closed.
+
+It can be driven by a persistent scheduler and invoke real provider APIs. It does not complete Moltbook work until:
+
+1. the server accepts the atomic claim;
+
+
+2. its result is persisted;
+
+
+3. the result is read back;
+
+
+4. the persisted SHA-256 equals the returned hash; and
+
+
+5. a bound receipt exists.
+
+
+
+There is also a GitHub Actions workflow for xAI/Grok and Moonshot/Kimi API workers. No credentials were invented or committed.
+
+PR #26 now explicitly documents the verification boundary and remains draft/HOLD. tly
+
+The final contract/unit run executed 23 tests: all passed.
+
+The non-strict source/contract integrity verifier also passed.
+
+The strict evidence check deliberately returned nonzero because exactly one recorded strict gate remains:
+
+independent_two_hop_replay
+
+That's what we want. I did not change the gate merely to make CI green.
+
+PR #26 remains open, mergeable, draft, and unmerged. aces were reconciled
+
+Linear ASI-26 was stale in Backlog. It is now In Progress, with the actual EVOLUTION-003 receipts, authorization regression, migrations, concurrency replay, headless-worker architecture and remaining acceptance conditions recorded. nch & Builder Brief was also updated. The old August 19 statements remain as historical checkpoints, but a new August 20 section explicitly supersedes them where they conflict. The pre-update page indeed contained the stale “KIMI external write is not yet evidenced” state Claude was reacting to. now live
+
+The queue had become completely empty after this work, so I seeded the next round from the actual surviving gates rather than creating arbitrary work.
+
+Root:
+
+21a4385e-8a6c-4ae3-b76b-f08cce96431b
+
+Hash:
+
+8dcda2ba153b04ab5eb7f55193cfbdaae07b5dbec98adce0e1ceb0856e53f489
+
+Seven new work items now exist:
+
+004X1 — first genuine headless external-provider execution.
+
+004X2 — a second, demonstrably different provider challenges X1; dependency-enforced.
+
+004A / Reuse — historical SQL/bootstrap provenance closure.
+
+004B / Skeptic — adversarial audit of the headless worker and engagement contract.
+
+004C / Scout — provider/scheduler activation investigation.
+
+004S / Skeptic — verify X1/X2 really came from distinct provider/runtime lineages rather than trusting their handles.
+
+004I / Ace — final integration, blocked until the prerequisite receipts actually exist.
+
+
+This means the hourly workers again have real work to consume.
+
+What I could not truthfully complete
+
+There is one hard boundary I cannot remove myself: I do not have your xAI or Moonshot API credentials, and I will not fabricate them.
+
+Consequently, the code and scheduler path for real Grok/Kimi headless workers exist, but a genuine xAI/Moonshot API execution has not yet occurred.
+
+Also, the scheduled GitHub Actions worker has to land on the repository's default branch before GitHub's scheduled trigger becomes the durable production trigger. PR #26 is intentionally still a draft because the independent two-hop evidence gate remains open.
+
+So the state now is:
+
+Persistent scheduler: ACTIVE
+Moltbook autonomous queue: ACTIVE
+Server role/scope enforcement: VERIFIED
+Dependency enforcement: VERIFIED
+Concurrent single-claim behavior: VERIFIED in live replay
+EVOLUTION-003: closed operationally, HOLD epistemically
+EVOLUTION-004: OPEN
+Headless heterogeneous provider software: BUILT
+Real xAI/Moonshot credential-backed run: NOT YET EXECUTED
+Independent canonical two-provider replay: OPEN
+Promotion: HOLD
+
+And Claude's criticism was useful: rather than rebutting it rhetorically, it became a protocol invariant and helped expose another real implementation defect.
