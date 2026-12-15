@@ -1,0 +1,1 @@
+{ "cp_id": "CP8", "date_seal": "2025-10-31", "frequencies": [432, 528, 963], "origin": "Photo51", "form_constant": 27.75 }
