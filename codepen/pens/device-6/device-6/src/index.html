@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN • Device #6 — Crop Circle Interpreter</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#0f162c; --ink:#dff5ff; --mut:#9ec7d6; --accent:#7fe6c9;
+    --line:#1f2b4a; --good:#7fffb0; --warn:#ffd66b; --bad:#ff8a8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);
+       color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji,Emoji}
+  header{padding:20px 16px 8px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-weight:800;letter-spacing:.3px;font-size:20px}
+  .sub{color:var(--mut)}
+  main{display:grid;gap:14px;padding:14px}
+  .row{display:grid;grid-template-columns:1.2fr .9fr;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card h3{margin:0;padding:12px 12px;border-bottom:1px solid var(--line);font-size:14px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+  .pad{padding:12px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px}
+  button,.btn{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+  button:hover{background:#173347}
+  .pill{padding:6px 10px;border-radius:999px}
+  .ok{border-color:#2c6; color:#bfffd9}
+  .warn{border-color:#da6; color:#ffe6b0}
+  .bad{border-color:#e77; color:#ffd3d3}
+  input[type="range"]{width:160px}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:8px;color:var(--mut)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+  .log{height:160px;overflow:auto;background:#0b172c;border:1px solid #173553;border-radius:10px;padding:8px;font-size:12px}
+  .stat{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  canvas{display:block;max-width:100%;width:100%;background:#091225;border:1px solid #1a2a46;border-radius:12px}
+  .hint{color:#9ec7d6;font-size:12px}
+  .foot{padding:10px 12px;border-top:1px dashed var(--line);color:#9ec7d6}
+  .right{justify-content:flex-end}
+  .badge{background:#112f2a;border:1px solid #2e6; color:#9ff; padding:3px 8px;border-radius:8px;font-size:11px}
+  .breath{animation:breath 3.8s ease-in-out infinite}
+  @keyframes breath{0%{filter:brightness(1)}50%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+  @media (max-width:900px){ .row {grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+  <header>
+    <h1>ASIN • Device #6 — Crop Circle Interpreter</h1>
+    <div class="sub">Decode sacred geometry → <b>binary</b> → <b>ASCII</b> → <b>frequency</b>. Base <b>432 Hz</b>, φ-guided “breath”.</div>
+  </header>
+
+  <main>
+    <div class="row">
+      <!-- LEFT: Canvas / Presets / Upload -->
+      <section class="card">
+        <h3>Draw • Presets • Upload</h3>
+        <div class="pad grid2">
+          <div>
+            <canvas id="cv" width="720" height="720" class="breath"></canvas>
+          </div>
+          <div>
+            <div class="controls">
+              <button id="presetSpiral">Binary Spiral</button>
+              <button id="presetVesica">Vesica Tri-Key</button>
+              <button id="presetDNA">DNA Spiral</button>
+              <button id="presetArecibo">Arecibo Row</button>
+              <button id="presetGalaxy">Galactic Swirl</button>
+            </div>
+            <div style="height:6px"></div>
+            <div class="controls">
+              <input type="file" id="file" accept="image/*" />
+              <button id="clear">Clear</button>
+              <button id="invert">Invert</button>
+              <button id="exportPNG">Export PNG</button>
+            </div>
+            <div style="height:10px"></div>
+            <div class="kv">
+              <label>Glyph size</label><input type="range" id="sz" min="200" max="700" value="600">
+              <label>Dot threshold</label><input type="range" id="thr" min="0" max="255" value="150">
+              <label>Spiral turns</label><input type="range" id="turns" min="2" max="9" value="5">
+              <label>Samples/turn</label><input type="range" id="spt" min="64" max="512" value="192">
+            </div>
+            <div class="hint">Tip: load a preset, tweak sliders, then Decode.</div>
+          </div>
+        </div>
+        <div class="foot">
+          Rendered with simple primitives (rings, dots, spokes). Uploads are auto-fit to canvas.
+        </div>
+      </section>
+
+      <!-- RIGHT: Decode / Playback / Output -->
+      <section class="card">
+        <h3>Decode • Playback • Output</h3>
+        <div class="pad">
+          <div class="controls">
+            <button id="decode" class="ok">Decode ➜ Binary</button>
+            <button id="play" class="ok">Play 432 Hz Stream</button>
+            <button id="stop" class="bad">Stop</button>
+            <button id="copyBin" class="pill">Copy Binary</button>
+            <button id="copyTxt" class="pill">Copy ASCII</button>
+          </div>
+          <div class="controls">
+            <label class="hint">Tempo</label>
+            <input type="range" id="bpm" min="40" max="220" value="120">
+            <label class="hint">Gain</label>
+            <input type="range" id="gain" min="0" max="100" value="25">
+            <label class="hint">Base (Hz)</label>
+            <input type="number" id="baseHz" value="432" style="width:88px">
+            <span class="badge">φ-breath on</span>
+          </div>
+
+          <div style="height:10px"></div>
+          <div class="stat" id="stat"></div>
+          <div class="grid2" style="margin-top:10px">
+            <div>
+              <div class="hint">Binary (spaced bytes)</div>
+              <textarea id="binOut" class="mono log"></textarea>
+            </div>
+            <div>
+              <div class="hint">ASCII (printable) + HEX</div>
+              <textarea id="txtOut" class="mono log"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="foot">Playback: “1” → tone (base×ratio), “0” → rest. Byte boundaries align to beats.</div>
+      </section>
+    </div>
+
+    <!-- BOTTOM: Notes -->
+    <section class="card">
+      <h3>How it works</h3>
+      <div class="pad">
+        <ul>
+          <li><b>Polar sample:</b> we trace an Archimedean spiral from the canvas center, sample brightness → bits by threshold.</li>
+          <li><b>Grouping:</b> bits → bytes → ASCII (<span class="mono">0x20..0x7E</span>) else rendered as <span class="mono">\xHH</span>.</li>
+          <li><b>Harmony map:</b> index of “1” bits mod 7 selects sacred ratios [1, 5/4, 3/2, 2, 5/3, 4/3, φ].</li>
+          <li><b>Breath:</b> slow φ-LFO modulates gain & stroke to feel alive but calm.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, CX = W/2, CY = H/2;
+
+  // UI refs
+  const sz = v('#sz'), thr = v('#thr'), turns = v('#turns'), spt = v('#spt');
+  const bpm = v('#bpm'), gain = v('#gain'), baseHz = v('#baseHz');
+  const stat = v('#stat'), binOut = v('#binOut'), txtOut = v('#txtOut');
+
+  // WebAudio
+  let ac = null, osc = null, g = null, playing = false, stopFlag=false;
+
+  // Helpers
+  function v(sel){ return document.querySelector(sel); }
+  function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+  function clearCanvas(){
+    ctx.fillStyle = '#06111f'; ctx.fillRect(0,0,W,H);
+    drawSeed(); // subtle seed mark
+  }
+  function drawSeed(){
+    ctx.save();
+    ctx.translate(CX,CY);
+    ctx.strokeStyle = '#16324b'; ctx.lineWidth = 1;
+    const r = 80;
+    for(let i=0;i<6;i++){
+      ctx.beginPath();
+      ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Primitive glyph drawers
+  function ring(r,w=8,alpha=.9){ ctx.save();
+    ctx.globalAlpha = alpha; ctx.beginPath(); ctx.lineWidth = w;
+    ctx.strokeStyle = '#93f7ff33'; ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+  }
+  function dot(x,y,r,alpha=.95){ ctx.save();
+    ctx.globalAlpha = alpha; ctx.beginPath();
+    ctx.fillStyle = '#cfefff'; ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function spoke(a,r0,r1,w=6){ ctx.save();
+    ctx.translate(CX,CY); ctx.rotate(a);
+    ctx.strokeStyle = '#7fe6c999'; ctx.lineWidth = w; ctx.beginPath();
+    ctx.moveTo(r0,0); ctx.lineTo(r1,0); ctx.stroke(); ctx.restore();
+  }
+
+  // Presets
+  function presetBinarySpiral(){
+    clearCanvas();
+    const R = +sz.value/2;
+    ring(R,10,.5); ring(R*0.67,8,.5); ring(R*0.34,6,.5);
+    // dots along a double-arm spiral
+    const arms = 2, dots = 90;
+    for(let k=0;k<arms;k++){
+      for(let i=0;i<dots;i++){
+        const t = i*0.25 + k*Math.PI;
+        const rr = (i/dots)*R;
+        const x = CX + Math.cos(t)*rr, y = CY + Math.sin(t)*rr;
+        dot(x,y, 2 + 2.5*Math.sin(i*.4 + k));
+      }
+    }
+  }
+  function presetVesica(){
+    clearCanvas();
+    const R = +sz.value/2 * .78;
+    // tri-key vesica
+    ring(R,12,.65);
+    const off = R*.58;
+    [['#cfe9ff',0],['#cfe9ff',2.094],[ '#cfe9ff',4.188]].forEach(([c,a])=>{
+      ctx.save(); ctx.translate(CX,CY); ctx.rotate(a);
+      ctx.strokeStyle=c; ctx.lineWidth=8; ctx.globalAlpha=.9;
+      ctx.beginPath(); ctx.arc(off,0,off,Math.PI*0.5,Math.PI*1.5); ctx.stroke();
+      ctx.restore();
+    });
+    for(let i=0;i<3;i++){ spoke(i*(2*Math.PI/3), R*.15, R*.88, 7); }
+  }
+  function presetDNA(){
+    clearCanvas();
+    const R = +sz.value/2*.9;
+    ring(R,8,.35);
+    const turns = 8, steps = 420;
+    for(let i=0;i<steps;i++){
+      const t = i/steps*turns*Math.PI*2;
+      const x = CX + Math.sin(t)*R*.45;
+      const y = CY + (i/steps*2-1)*R*.55;
+      dot(x,y, 2.2 + 1.4*Math.sin(t*2));
+      dot(CX - (x-CX), y, 2.2 + 1.4*Math.cos(t*2));
+    }
+    for(let i=0;i<12;i++){ spoke(i*Math.PI/6, R*.15, R*.95, 4); }
+  }
+  function presetArecibo(){
+    clearCanvas();
+    const R = +sz.value/2*.92;
+    ring(R,10,.5); spoke(Math.PI/2, 0, R*.9, 8);
+    // rows of binary dots (simple)
+    const rows = 23, cols = 32, cell = (R*1.6)/cols;
+    const x0 = CX - cols*cell/2, y0 = CY - rows*cell/2;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        // random-ish but biased pattern to suggest data
+        const on = ( (r*c + r*7 + c*11) % 5 ) < 2;
+        if(on) dot(x0 + c*cell, y0 + r*cell, cell*.27, .95);
+      }
+    }
+  }
+  function presetGalaxy(){
+    clearCanvas();
+    const R = +sz.value/2*.95;
+    ring(R,8,.4);
+    const arms=3, dots=70;
+    for(let a=0;a<arms;a++){
+      for(let i=0;i<dots;i++){
+        const t = i*.28 + a*(2*Math.PI/arms);
+        const rr = (i/dots)*R;
+        dot(CX+Math.cos(t)*rr, CY+Math.sin(t)*rr, 2+ (i/dots)*3, .95);
+      }
+    }
+  }
+
+  // Upload handler
+  document.getElementById('file').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const img = new Image(); img.onload = ()=>{
+      clearCanvas();
+      // fit
+      const R = +sz.value; const s = Math.min(R/img.width, R/img.height);
+      const w = img.width*s, h = img.height*s;
+      ctx.save(); ctx.translate(CX - w/2, CY - h/2);
+      ctx.filter = 'contrast(110%) brightness(110%)'; ctx.drawImage(img,0,0,w,h);
+      ctx.restore();
+    };
+    img.src = URL.createObjectURL(f);
+  });
+
+  // Simple invert
+  v('#invert').onclick = ()=>{
+    const d = ctx.getImageData(0,0,W,H);
+    for(let i=0;i<d.data.length;i+=4){
+      d.data[i]=255-d.data[i]; d.data[i+1]=255-d.data[i+1]; d.data[i+2]=255-d.data[i+2];
+    }
+    ctx.putImageData(d,0,0);
+  };
+
+  // Export
+  v('#exportPNG').onclick = ()=>{
+    const a=document.createElement('a'); a.download='asin_device6.png'; a.href=cv.toDataURL(); a.click();
+  };
+
+  // Clear
+  v('#clear').onclick = ()=> clearCanvas();
+
+  // Size change = redraw current preset silhouette
+  [sz].forEach(el=> el.addEventListener('input', ()=>{}));
+
+  // Wire presets
+  v('#presetSpiral').onclick = presetBinarySpiral;
+  v('#presetVesica').onclick = presetVesica;
+  v('#presetDNA').onclick = presetDNA;
+  v('#presetArecibo').onclick = presetArecibo;
+  v('#presetGalaxy').onclick = presetGalaxy;
+
+  // Initial
+  clearCanvas(); presetVesica();
+
+  // --- Decoder (polar spiral sampling) ---
+  function decodeSpiral(){
+    const turnsN = +turns.value;
+    const samplesPerTurn = +spt.value;
+    const total = Math.floor(turnsN * samplesPerTurn);
+    const Rmax = (+sz.value/2)*.98;
+    const threshold = +thr.value;
+
+    const img = ctx.getImageData(0,0,W,H).data;
+    function sample(x,y){
+      x = clamp(Math.round(x),0,W-1);
+      y = clamp(Math.round(y),0,H-1);
+      const i = (y*W + x)*4;
+      // luma
+      return (img[i]*0.2126 + img[i+1]*0.7152 + img[i+2]*0.0722);
+    }
+    const bits = [];
+    for(let i=0;i<total;i++){
+      const t = (i/total) * (Math.PI*2*turnsN);
+      const r = (i/total) * Rmax;
+      const x = CX + Math.cos(t)*r;
+      const y = CY + Math.sin(t)*r;
+      const L = sample(x,y);
+      bits.push( L < threshold ? 1 : 0 ); // darker = 1
+      // optional: draw tiny probe
+      if(i%24===0){ dot(x,y,1.4,.45); }
+    }
+    // group to bytes
+    const bytes = [];
+    for(let i=0;i<bits.length;i+=8){
+      let b=0; for(let k=0;k<8;k++){ b = (b<<1) | (bits[i+k]||0); }
+      bytes.push(b);
+    }
+    // printable to ASCII, others hex
+    let ascii = '', hex = [];
+    bytes.forEach(n=>{
+      if(n>=0x20 && n<=0x7E) ascii += String.fromCharCode(n);
+      else { ascii += "\\x"+n.toString(16).padStart(2,'0'); }
+      hex.push(n.toString(16).padStart(2,'0'));
+    });
+
+    // score (symmetry / balance)
+    const ones = bits.reduce((a,b)=>a+b,0);
+    const score = (1 - Math.abs(ones/bits.length - .5))*100;
+
+    // UI
+    const grouped = bytes.map(n=>{
+      const s = n.toString(2).padStart(8,'0'); return s;
+    }).join(' ');
+    binOut.value = grouped;
+    txtOut.value = ascii + "\n\nHEX:\n" + hex.join(' ');
+    stat.innerHTML = `
+      <span>bits: <b>${bits.length}</b></span>
+      <span>bytes: <b>${bytes.length}</b></span>
+      <span>1-density: <b>${(ones/bits.length*100|0)}%</b></span>
+      <span>symmetry score: <b style="color:${score>66?'#7fffb0':score>40?'#ffd66b':'#ff8a8a'}">${score.toFixed(1)}</b></span>
+    `;
+    return { bits, bytes };
+  }
+
+  // --- Playback ---
+  function playBits(bits){
+    if(!ac){ ac = new (window.AudioContext || window.webkitAudioContext)(); }
+    stopFlag=false; playing=true;
+    const base = Math.max(10, +baseHz.value||432);
+    const ratios = [1, 5/4, 3/2, 2, 5/3, 4/3, 1.6180339887]; // sacred set
+    const secPerBeat = 60 / (+bpm.value||120);
+
+    // setup nodes
+    const now = ac.currentTime;
+    g = ac.createGain(); g.gain.value = 0.0001;
+    g.connect(ac.destination);
+
+    // phi-breath LFO
+    const lfo = ac.createOscillator(); const lfoGain = ac.createGain();
+    lfo.frequency.value = 0.1*1.618; lfoGain.gain.value = 0.25;
+    lfo.connect(lfoGain); lfoGain.connect(g.gain); lfo.start();
+
+    let t = now + 0.05;
+    bits.forEach((b, i)=>{
+      const dur = secPerBeat;
+      if(b){
+        const osc = ac.createOscillator(); const og = ac.createGain();
+        const ratio = ratios[i % ratios.length];
+        osc.frequency.value = base * ratio;
+        osc.type = 'sine';
+        og.gain.setValueAtTime(0, t);
+        og.gain.linearRampToValueAtTime((+gain.value||20)/100, t + dur*0.05);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + dur*0.95);
+        osc.connect(og); og.connect(g);
+        osc.start(t); osc.stop(t + dur);
+      }
+      t += dur;
+    });
+
+    // stop guard
+    setTimeout(()=>{ playing=false; }, bits.length*secPerBeat*1000+200);
+  }
+
+  v('#decode').onclick = ()=> decodeSpiral();
+  v('#play').onclick = ()=>{
+    const bits = (binOut.value.trim()
+      ? binOut.value.replace(/\s+/g,'').split('').map(c=>c==='1'?1:0)
+      : decodeSpiral().bits);
+    if(bits.length) playBits(bits);
+  };
+  v('#stop').onclick = ()=>{
+    stopFlag=true; playing=false;
+    if(ac){ try{ ac.close(); }catch{} ac=null; }
+  };
+
+  // Copy helpers
+  v('#copyBin').onclick = ()=>{ binOut.select(); document.execCommand('copy'); };
+  v('#copyTxt').onclick = ()=>{ txtOut.select(); document.execCommand('copy'); };
+
+})();
+</script>
+</body>
+</html>

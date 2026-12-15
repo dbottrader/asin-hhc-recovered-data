@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN Device #10 · Wave Portal</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#121723cc;--text:#e6edf3;--muted:#9aa7b1}
+  *{box-sizing:border-box} html,body{height:100%;margin:0;background:radial-gradient(1200px 700px at 50% 25%,#151a23,var(--bg));color:var(--text);font-family:system-ui,Segoe UI,Roboto,Inter,Arial,sans-serif}
+  .wrap{display:grid;grid-template-rows:auto 1fr auto;min-height:100%}
+  header{padding:14px 16px;text-align:center} header h1{margin:0 0 4px;font-size:clamp(18px,2vw,22px)} header p{margin:0;color:var(--muted);font-size:13px}
+  .stage{display:grid;place-items:center;padding:12px}
+  canvas{width:min(92vw,1100px);height:min(68vh,720px);border-radius:18px;background:radial-gradient(900px 520px at 50% 40%,#0f1420,#07090e 60%,#05070c);box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 0 40px #000}
+  .panel{margin:10px auto 18px;width:min(92vw,1100px);background:var(--panel);backdrop-filter:blur(10px);border:1px solid #2a3342;border-radius:16px;padding:12px 14px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .control{display:grid;gap:6px;padding:8px 10px;border-radius:12px;background:#0f1420b0;border:1px solid #222a38}
+  .control label{font-size:12px;color:var(--muted);display:flex;gap:8px}
+  .val{font-variant-numeric:tabular-nums;color:#c7d2fe}
+  input[type=range]{width:100%} .row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px}
+  button{border:1px solid #273142;color:var(--text);background:linear-gradient(#1a2130,#121827);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:600}
+  .on{outline:1px solid #2dd4bf;box-shadow:0 0 0 3px #134e4a66 inset}
+  .micro{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ASIN Device #10 · Wave Portal</h1>
+    <p>Lissajous gates · musical ratios · breath & glow · 432/528 blend</p>
+  </header>
+
+  <section class="stage"><canvas id="view"></canvas></section>
+
+  <section class="panel">
+    <div class="grid">
+      <div class="control"><label>ax (X frequency) <span class="val" id="vx">3</span></label><input id="ax" type="range" min="1" max="12" step="1" value="3"/></div>
+      <div class="control"><label>ay (Y frequency) <span class="val" id="vy">2</span></label><input id="ay" type="range" min="1" max="12" step="1" value="2"/></div>
+      <div class="control"><label>Phase φ (deg) <span class="val" id="vph">90</span></label><input id="ph" type="range" min="0" max="360" step="1" value="90"/></div>
+      <div class="control"><label>Point size <span class="val" id="vr">2.5</span></label><input id="r" type="range" min="1" max="6" step="0.1" value="2.5"/></div>
+      <div class="control"><label>Hue drift <span class="val" id="vh">0.45</span></label><input id="h" type="range" min="0" max="2" step="0.01" value="0.45"/></div>
+      <div class="control"><label>Breath (cycles/min) <span class="val" id="vb">5.5</span></label><input id="b" type="range" min="3" max="12" step="0.1" value="5.5"/></div>
+      <div class="control"><label>Spin speed <span class="val" id="vs">0.50</span></label><input id="s" type="range" min="0" max="2" step="0.01" value="0.5"/></div>
+      <div class="control"><label>Samples <span class="val" id="vn">1600</span></label><input id="n" type="range" min="300" max="4000" step="50" value="1600"/></div>
+    </div>
+
+    <div class="row">
+      <div class="buttons">
+        <button id="btn432" class="on">432 Hz</button>
+        <button id="btn528" class="on">528 Hz</button>
+        <button id="snap">Ratio Snap</button>
+        <button id="reset">Reset</button>
+        <button id="pause">Pause</button>
+      </div>
+      <label><input type="checkbox" id="portal" checked/> Portal Mode</label>
+    </div>
+    <div class="micro">Tap once to enable audio · Ratio Snap picks musical pairs (3:2, 4:3, 5:4…) for ax:ay.</div>
+  </section>
+
+  <footer>© ASIN · Device #10</footer>
+</div>
+
+<script>
+(() => {
+  // ===== DOM & labels
+  const el = id => document.getElementById(id), L=(id,v)=>el(id).textContent=v;
+  const AX=el("ax"), AY=el("ay"), PH=el("ph"), R=el("r"), H=el("h"), B=el("b"), S=el("s"), N=el("n"), PORTAL=el("portal");
+  function sync(){ L("vx",AX.value); L("vy",AY.value); L("vph",PH.value); L("vr",(+R.value).toFixed(1)); L("vh",(+H.value).toFixed(2)); L("vb",(+B.value).toFixed(1)); L("vs",(+S.value).toFixed(2)); L("vn",N.value) }
+  ;[AX,AY,PH,R,H,B,S,N].forEach(i=>i.addEventListener("input",sync)); sync();
+
+  // ===== Canvas
+  const C=el("view"), X=C.getContext("2d");
+  function fit(){ const dpr=window.devicePixelRatio||1, rect=C.getBoundingClientRect(); if(!rect.width){C.style.width="min(92vw,1100px)";C.style.height="min(68vh,720px)"}; const r=C.getBoundingClientRect(); C.width=Math.max(600,Math.floor(r.width*dpr)); C.height=Math.max(420,Math.floor(r.height*dpr)) }
+  window.addEventListener("resize",fit); fit();
+
+  // ===== Audio (432/528 blend)
+  const AC=window.AudioContext||window.webkitAudioContext; const a=new AC();
+  const master=a.createGain(); master.gain.value=0.06; master.connect(a.destination);
+  const o432=a.createOscillator(); o432.type="sine"; o432.frequency.value=432; const g432=a.createGain(); g432.gain.value=0; o432.connect(g432).connect(master); o432.start();
+  const o528=a.createOscillator(); o528.type="sine"; o528.frequency.value=528; const g528=a.createGain(); g528.gain.value=0; o528.connect(g528).connect(master); o528.start();
+  window.addEventListener("pointerdown",()=>{ if(a.state!=="running") a.resume(); }, {once:true});
+  function bindBtn(id,g){ el(id).addEventListener("click",e=>{ const on=e.target.classList.toggle("on"); g.gain.linearRampToValueAtTime(on?0.06:0,a.currentTime+0.08); }) }
+  bindBtn("btn432", g432); bindBtn("btn528", g528);
+
+  // ===== Actions
+  const ratios=[[3,2],[4,3],[5,4],[5,3],[7,4],[9,8],[2,1],[12,7]];
+  el("snap").addEventListener("click",()=>{ const [x,y]=ratios[Math.floor(Math.random()*ratios.length)]; AX.value=x; AY.value=y; sync(); });
+  el("reset").addEventListener("click",()=>{ AX.value=3; AY.value=2; PH.value=90; R.value=2.5; H.value=0.45; B.value=5.5; S.value=0.5; N.value=1600; PORTAL.checked=true; sync(); });
+  let run=true; el("pause").addEventListener("click",()=>{ run=!run; el("pause").textContent=run?"Pause":"Play" });
+
+  // ===== Render
+  function tick(t){
+    if(!run){ requestAnimationFrame(tick); return; }
+    const cx=C.width/2, cy=C.height/2, Rmax=Math.min(C.width,C.height)*0.44;
+    X.clearRect(0,0,C.width,C.height);
+
+    // vignette
+    const vg=X.createRadialGradient(cx,cy,Rmax*0.25,cx,cy,Rmax*1.1);
+    vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.6)"); X.fillStyle=vg;
+
+    // portal grid (optional)
+    if(PORTAL.checked){
+      X.save(); X.translate(cx,cy); X.globalCompositeOperation="overlay"; X.strokeStyle="rgba(180,220,255,.12)"; X.lineWidth=1;
+      for(let r=0.18;r<=1.0;r+=0.14){ X.beginPath(); X.arc(0,0,Rmax*r,0,Math.PI*2); X.stroke(); }
+      for(let k=0;k<12;k++){ X.beginPath(); X.moveTo(0,0); X.rotate(Math.PI/6); X.lineTo(Rmax,0); X.stroke(); }
+      X.restore();
+    }
+
+    const ax=parseInt(AX.value,10), ay=parseInt(AY.value,10);
+    const phi=+PH.value*Math.PI/180, size=+R.value, hue=+H.value, bpm=+B.value, spin=+S.value, n=parseInt(N.value,10);
+
+    const breath = 0.18 * Math.sin(t*bpm*Math.PI/30000);
+    const rot = t*0.001*spin;
+
+    // draw samples along param t0 in [0, 2π]
+    X.save(); X.translate(cx,cy);
+    for(let i=0;i<n;i++){
+      const t0 = i/n * Math.PI*2;
+      const x = Math.sin(ax*t0 + phi + rot);
+      const y = Math.sin(ay*t0 + rot);
+      const r = (0.85 + breath) * Rmax;
+
+      const px = x * r;
+      const py = y * r;
+
+      const h = (i*hue*14 + t*0.02) % 360;
+      const l = 50 + 10*Math.sin(i*0.01 + t*0.002);
+
+      // glow
+      const g = X.createRadialGradient(px,py,0,px,py,size*5);
+      g.addColorStop(0,`hsla(${h},100%,${l+12}%,.55)`); g.addColorStop(1,"rgba(0,0,0,0)");
+      X.fillStyle=g; X.beginPath(); X.arc(px,py,size*5,0,Math.PI*2); X.fill();
+
+      // dot
+      X.fillStyle=`hsla(${h},90%,${l}%,.9)`; X.beginPath(); X.arc(px,py,size,0,Math.PI*2); X.fill();
+    }
+    X.restore();
+
+    // overlay vignette
+    X.fillStyle=vg; X.fillRect(0,0,C.width,C.height);
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

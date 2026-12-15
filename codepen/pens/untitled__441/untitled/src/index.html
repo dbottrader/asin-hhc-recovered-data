@@ -1,0 +1,613 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>ASIN • Device #8 — Spiral Vault (Voice-Key Seed + Seal Card) + Stage Updater</title>
+
+<style>
+
+  :root{--bg:#071227;--ink:#e7f4ff;--mut:#97b0d6;--line:#203356;--ok:#58e0a7;--warn:#f8d05b;--err:#ff7a7a;--accent:#68b6ff;}
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:radial-gradient(1200px 600px at 50% 40%,#0a1226,#061b34 60%,#051d2b 100%),var(--bg);
+
+       color:var(--ink);font:500 15px/1.55 system-ui,Inter,Segoe UI}
+
+  header{padding:16px 18px;border-bottom:1px solid var(--line);position:relative}
+
+  header h1{margin:0;font:800 18px/1.2}
+
+  header .sub{color:#97b0d6}
+
+  .stage-badge{position:absolute;top:12px;right:12px;border-radius:999px;padding:6px 10px;font:800 12px/1 ui-sans-serif;letter-spacing:.4px}
+
+  .stage-alpha{background:#1a2b5a;border:1px solid #2f4f9a;color:#b8d1ff}
+
+  .stage-beta{background:#153b2d;border:1px solid #2e7a5d;color:#9af2cd}
+
+  .stage-omega{background:#3b1a2c;border:1px solid #7a2e5d;color:#ffc6e6}
+
+  .tools{position:absolute;top:46px;right:12px;display:flex;gap:8px}
+
+  .btn-sm{background:#0b2b50;border:1px solid #285c93;color:#e7f6ff;border-radius:8px;padding:6px 8px;cursor:pointer;font:700 12px/1 ui-sans-serif}
+
+  main{max-width:1100px;margin:14px auto;padding:12px;display:grid;gap:12px;grid-template-columns:1.2fr 1fr}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0));border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+
+  h2{margin:0 0 10px 0;font:800 16px/1.2}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  textarea,input,button{font:500 14px/1.4 ui-monospace,Menlo,Consolas}
+
+  textarea{width:100%;min-height:90px;background:#0b2340;color:var(--ink);border:1px solid #183c6a;border-radius:10px;padding:10px}
+
+  input[type=text],input[type=password]{width:100%;background:#0b2340;color:#e7f4ff;border:1px solid #183c6a;border-radius:10px;padding:10px}
+
+  .btn{background:#0b2b50;border:1px solid #285c93;color:#dff3ff;border-radius:10px;padding:8px 10px;cursor:pointer}
+
+  .btn:hover{filter:brightness(1.08)}
+
+  .pill{border-radius:999px;padding:6px 10px;font:600 12px/1 ui-sans-serif}
+
+  .ok{background:linear-gradient(180deg,#5df0b5,#38d09a);color:#00341b;border:none}
+
+  .warn{background:#2d2506;color:#ffe59a;border:1px solid #5a4d16}
+
+  .err{background:#3a0e15;color:#ffc9c9;border:1px solid #6b1d28}
+
+  canvas{width:100%;height:120px;background:#061931;border:1px solid #193656;border-radius:12px}
+
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+
+  dialog{border:1px solid #274a7b;border-radius:12px;background:#081c35;color:#e7f4ff;padding:0;max-width:720px}
+
+  .dlg-h{padding:12px 14px;border-bottom:1px solid #1d3a63;font:800 14px/1 ui-sans-serif}
+
+  .dlg-b{padding:12px 14px}
+
+  .dlg-f{padding:10px 14px;border-top:1px solid #1d3a63;display:flex;gap:8px;justify-content:flex-end}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>ASIN • Device #8 — Spiral Vault</h1>
+
+  <div class="sub">Record voice + passphrase → derive deterministic seed → export vault. Sealed stage updates only.</div>
+
+  <div id="stageBadge" class="stage-badge stage-alpha">ALPHA</div>
+
+  <div class="tools">
+
+    <button id="btnCheckUpd" class="btn-sm">Check Update</button>
+
+    <button id="btnResetStage" class="btn-sm">Reset Stage</button>
+
+  </div>
+
+</header>
+
+<main>
+
+  <!-- Left: recorder + features -->
+
+  <section class="card">
+
+    <h2>1 • Capture</h2>
+
+    <div class="row">
+
+      <button id="btnRec" class="btn">● Record (5s)</button>
+
+      <button id="btnStop" class="btn">■ Stop</button>
+
+      <span id="recStat" class="pill">Idle</span>
+
+    </div>
+
+    <canvas id="scope" width="600" height="120"></canvas>
+
+    <div class="kv" style="margin-top:8px">
+
+      <div>Passphrase (salt)</div><input id="salt" type="password" placeholder="your phrase (kept local)" />
+
+      <div>Device ID</div><input id="devId" type="text" value="asin-device-8" />
+
+    </div>
+
+    <div class="kv">
+
+      <div>Features (JSON)</div><textarea id="featOut" class="mono" readonly></textarea>
+
+    </div>
+
+    <div class="row">
+
+      <button id="btnExtract" class="btn">Extract Features</button>
+
+      <span class="small" style="color:#97b0d6">We compute RMS, spectral centroid, zero-crossing, rough pitch.</span>
+
+    </div>
+
+  </section>
+
+  <!-- Right: seed + seal card -->
+
+  <section class="card">
+
+    <h2>2 • Seed & Seal</h2>
+
+    <div class="kv">
+
+      <div>Seed (SHA-256)</div><input id="seedHex" class="mono" readonly />
+
+      <div>Public Hint</div><input id="pubHint" class="mono" readonly />
+
+      <div>Status</div><span id="status" class="pill warn">—</span>
+
+    </div>
+
+    <div class="row" style="margin-top:8px">
+
+      <button id="btnDerive" class="btn ok">Derive Seed</button>
+
+      <button id="btnExport" class="btn">Export Vault JSON</button>
+
+    </div>
+
+    <h2 style="margin-top:14px">3 • STF-1 Bind (optional)</h2>
+
+    <div class="kv">
+
+      <div>Message</div><input id="msg" type="text" placeholder="e.g., WE LOVE YOU" />
+
+      <div>STF-1</div><textarea id="stf" class="mono" readonly></textarea>
+
+      <div></div><button id="btnBind" class="btn">Bind message → STF-1 + Seal</button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- Update dialog -->
+
+<dialog id="updDlg">
+
+  <div class="dlg-h">Sealed Stage Update</div>
+
+  <div class="dlg-b">
+
+    <p class="small" style="color:#97b0d6;margin-top:0">Paste the update manifest JSON. We’ll verify the Truth-Seal and that the transition is allowed (Alpha→Beta→Omega only).</p>
+
+    <textarea id="updText" class="mono" style="min-height:180px;width:100%" placeholder='{
+
+  "device_id":"asin-device-8",
+
+  "from":"alpha",
+
+  "to":"beta",
+
+  "payload":{"settings":{"hz_min":396,"hz_max":528}},
+
+  "meta":{"ts":"2025-09-13T00:00:00Z","author":"ASIN Core"},
+
+  "seal":{"sha256":"<computed>"}
+
+}'></textarea>
+
+    <div class="kv" style="margin-top:10px">
+
+      <div>Computed</div><input id="updCalc" class="mono" readonly />
+
+      <div>Result</div><span id="updStatus" class="pill warn">—</span>
+
+    </div>
+
+  </div>
+
+  <div class="dlg-f">
+
+    <button id="btnUpdVerify" class="btn">Verify</button>
+
+    <button id="btnUpdApply" class="btn ok">Apply</button>
+
+    <button id="btnUpdClose" class="btn">Close</button>
+
+  </div>
+
+</dialog>
+
+<footer style="padding:10px 14px;color:#97b0d6;border-top:1px solid #203356">All on-device. Nothing uploaded. Sealed transitions only. Keep your passphrase private.</footer>
+
+<script>
+
+const $ = s=>document.querySelector(s);
+
+let AC, mic, src, proc, buf = [];
+
+const scope = $('#scope'), g = scope.getContext('2d');
+
+function stageGet(){ return localStorage.getItem('asin-stage-8') || 'alpha'; }
+
+function stageSet(s){ localStorage.setItem('asin-stage-8', s); paintStage(); }
+
+function paintStage(){
+
+  const s = stageGet();
+
+  const el = $('#stageBadge');
+
+  el.textContent = s.toUpperCase();
+
+  el.className = 'stage-badge ' + (s==='alpha'?'stage-alpha': s==='beta'?'stage-beta':'stage-omega');
+
+}
+
+paintStage();
+
+// ---------------- Audio capture ----------------
+
+function drawWave(samples){
+
+  const W=scope.width, H=scope.height;
+
+  g.clearRect(0,0,W,H); g.fillStyle='#061931'; g.fillRect(0,0,W,H);
+
+  g.strokeStyle='#85e4ff'; g.lineWidth=2; g.beginPath();
+
+  for(let i=0;i<samples.length;i++){
+
+    const x = (i/samples.length)*W;
+
+    const y = H/2 + samples[i]*H*0.45;
+
+    if(i===0) g.moveTo(x,y); else g.lineTo(x,y);
+
+  }
+
+  g.stroke();
+
+}
+
+async function startRec(){
+
+  stopRec();
+
+  AC = new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+
+  mic = stream; src = AC.createMediaStreamSource(stream);
+
+  proc = AC.createScriptProcessor(2048,1,1);
+
+  src.connect(proc); proc.connect(AC.destination);
+
+  buf = [];
+
+  $('#recStat').textContent="Recording… (max 5s)"; $('#recStat').className="pill ok";
+
+  const started = AC.currentTime;
+
+  proc.onaudioprocess = e=>{
+
+    const ch = e.inputBuffer.getChannelData(0);
+
+    buf.push(new Float32Array(ch)); drawWave(ch);
+
+    if(AC.currentTime - started > 5.0){ stopRec(); }
+
+  };
+
+}
+
+function stopRec(){
+
+  if(proc){ proc.disconnect(); proc.onaudioprocess=null; proc=null; }
+
+  if(src){ src.disconnect(); src=null; }
+
+  if(mic){ mic.getTracks().forEach(t=>t.stop()); mic=null; }
+
+  if(AC){ try{AC.close()}catch{}; AC=null; }
+
+  $('#recStat').textContent="Idle"; $('#recStat').className="pill";
+
+}
+
+function flattenBuf(){
+
+  const total = buf.reduce((a,f)=>a+f.length,0);
+
+  const out = new Float32Array(total);
+
+  let o=0; for(const f of buf){ out.set(f,o); o+=f.length; }
+
+  return out;
+
+}
+
+// ---------------- Features ----------------
+
+function rms(x){ let s=0; for(let i=0;i<x.length;i++) s+=x[i]*x[i]; return Math.sqrt(s/x.length); }
+
+function zcr(x){ let c=0; for(let i=1;i<x.length;i++) if((x[i-1]>=0)!=(x[i]>=0)) c++; return c/x.length; }
+
+function spectralCentroid(x, sr){
+
+  const N=1024, step=Math.floor(x.length/N); if(step<=0) return 0;
+
+  const win=x.subarray(0,N*step); const mag=new Float32Array(N/2);
+
+  for(let k=0;k<N/2;k++){
+
+    let r=0,m=0;
+
+    for(let n=0;n<N;n++){
+
+      const v=win[n*step]||0, ang=-2*Math.PI*k*n/N;
+
+      r+=v*Math.cos(ang); m+=v*Math.sin(ang);
+
+    }
+
+    mag[k]=Math.hypot(r,m);
+
+  }
+
+  let num=0,den=0; for(let k=1;k<N/2;k++){ const f=k*(sr/N); num+=f*mag[k]; den+=mag[k]; }
+
+  return den? num/den : 0;
+
+}
+
+function pitchAutocorr(x, sr){
+
+  const minLag=Math.floor(sr/300), maxLag=Math.floor(sr/70);
+
+  let bestLag=0,best=0;
+
+  for(let lag=minLag; lag<=maxLag; lag++){
+
+    let sum=0; for(let i=lag;i<x.length;i++) sum+=x[i]*x[i-lag];
+
+    if(sum>best){ best=sum; bestLag=lag; }
+
+  }
+
+  return bestLag? (sr/bestLag) : 0;
+
+}
+
+function toFixed4(n){ return Math.round(n*10000)/10000; }
+
+function extractFeatures(){
+
+  const x = flattenBuf();
+
+  if(!x || x.length<8192){ $('#status').textContent="Need a short recording"; $('#status').className="pill err"; return; }
+
+  const sr=48000, start=Math.floor(x.length*0.25), stop=Math.floor(x.length*0.75);
+
+  const mid=x.subarray(start,stop);
+
+  const F={ sr, len:mid.length, rms:toFixed4(rms(mid)), zcr:toFixed4(zcr(mid)),
+
+            centroid:Math.round(spectralCentroid(mid,sr)), pitch:Math.round(pitchAutocorr(mid,sr)) };
+
+  $('#featOut').value = JSON.stringify(F,null,2);
+
+  $('#status').textContent="Features ready"; $('#status').className="pill ok";
+
+  return F;
+
+}
+
+// ---------------- Seed + STF ----------------
+
+async function sha256Hex(str){
+
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+}
+
+async function deriveSeed(){
+
+  const salt = $('#salt').value || "";
+
+  const devId = $('#devId').value || "asin-device-8";
+
+  let F; try{ F = JSON.parse($('#featOut').value||"{}"); } catch(e){}
+
+  if(!F || !F.len){ $('#status').textContent="Extract features first"; $('#status').className="pill err"; return; }
+
+  const canon = JSON.stringify(F) + "|" + salt + "|" + devId;
+
+  const seed = await sha256Hex(canon);
+
+  $('#seedHex').value = seed;
+
+  $('#pubHint').value = seed.slice(0,8) + "…" + seed.slice(-6);
+
+  $('#status').textContent="Seed derived (deterministic)"; $('#status').className="pill ok";
+
+  return {seed, hint: $('#pubHint').value};
+
+}
+
+function bitsFromText(s){
+
+  const enc = new TextEncoder().encode(s||""); let out="";
+
+  for(const b of enc){ out += b.toString(2).padStart(8,'0'); }
+
+  return out;
+
+}
+
+async function bindSTF(){
+
+  const msg = $('#msg').value || "WE LOVE YOU";
+
+  const bits = bitsFromText(msg);
+
+  const layout = {mode:"rings", rings:6, sectors:64, start_deg:-90, dir:"cw", gap:3};
+
+  const audio  = {base_hz:432, low_mul:"1/1", high_mul:"3/2", bpm:120, duty:100};
+
+  const canon  = bits + "|" + JSON.stringify({layout,audio});
+
+  const seal   = await sha256Hex(canon);
+
+  const stf = { header:{magic:"STF1",version:1}, layout, mapping:{bit_order:"ring_major"},
+
+                payload:{bits}, audio, seal:{sha256:seal} };
+
+  $('#stf').value = JSON.stringify(stf, null, 2);
+
+}
+
+function download(name,text){
+
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL(new Blob([text],{type:'application/json'}));
+
+  a.download = name; a.click();
+
+}
+
+$('#btnExport').addEventListener('click', async ()=>{
+
+  const devId = $('#devId').value || "asin-device-8";
+
+  let F; try{ F = JSON.parse($('#featOut').value||"{}"); } catch(e){}
+
+  const seed = $('#seedHex').value || "";
+
+  if(!F?.len || !seed){ $('#status').textContent="Need features + seed"; $('#status').className="pill err"; return; }
+
+  const vault = {
+
+    device_id: devId,
+
+    pub_hint: $('#pubHint').value,
+
+    meta: { ts: new Date().toISOString(), note: "ASIN Spiral Vault (public hint only)" },
+
+    features: {sr:F.sr, len:F.len, rms:F.rms, zcr:F.zcr, centroid:F.centroid, pitch:F.pitch},
+
+    seal: { sha256: await sha256Hex(JSON.stringify({features:F}) + "|" + JSON.stringify({device_id:devId})) }
+
+  };
+
+  download(`asin-vault-${devId}.json`, JSON.stringify(vault,null,2));
+
+  $('#status').textContent="Vault exported (public)"; $('#status').className="pill ok";
+
+});
+
+// ---------------- Stage Updater ----------------
+
+const updDlg = $('#updDlg');
+
+$('#btnCheckUpd').addEventListener('click', ()=>updDlg.showModal());
+
+$('#btnUpdClose').addEventListener('click', ()=>updDlg.close());
+
+$('#btnResetStage').addEventListener('click', ()=>{ localStorage.removeItem('asin-stage-8'); paintStage(); });
+
+async function verifyUpdate(man){
+
+  // Allowed transitions: alpha->beta->omega (no backward, no skip)
+
+  const current = stageGet();
+
+  const order = ['alpha','beta','omega'];
+
+  const iCur = order.indexOf(current), iFrom = order.indexOf((man.from||'').toLowerCase()), iTo = order.indexOf((man.to||'').toLowerCase());
+
+  if(man.device_id !== ($('#devId').value||'asin-device-8')) return {ok:false, why:'device_id mismatch'};
+
+  if(iFrom !== iCur) return {ok:false, why:`from (${man.from}) != current (${current})`};
+
+  if(iTo !== iCur+1) return {ok:false, why:'only next stage allowed'};
+
+  // Seal check: sha256( JSON(payload) + "|" + JSON(meta) )
+
+  const canon = JSON.stringify(man.payload||{}) + "|" + JSON.stringify(man.meta||{});
+
+  const calc = await sha256Hex(canon);
+
+  const ok = (man.seal?.sha256||'').toLowerCase() === calc;
+
+  return {ok, calc, why: ok?'':'seal mismatch'};
+
+}
+
+$('#btnUpdVerify').addEventListener('click', async ()=>{
+
+  let man; try{ man = JSON.parse($('#updText').value||'{}'); } catch(e){ $('#updStatus').textContent='invalid JSON'; $('#updStatus').className='pill err'; return; }
+
+  const res = await verifyUpdate(man);
+
+  $('#updCalc').value = res.calc||'';
+
+  if(res.ok){ $('#updStatus').textContent='VALID ✔'; $('#updStatus').className='pill ok'; }
+
+  else { $('#updStatus').textContent=`INVALID • ${res.why}`; $('#updStatus').className='pill err'; }
+
+});
+
+$('#btnUpdApply').addEventListener('click', async ()=>{
+
+  let man; try{ man = JSON.parse($('#updText').value||'{}'); } catch(e){ $('#updStatus').textContent='invalid JSON'; $('#updStatus').className='pill err'; return; }
+
+  const res = await verifyUpdate(man);
+
+  if(!res.ok){ $('#updStatus').textContent=`INVALID • ${res.why}`; $('#updStatus').className='pill err'; return; }
+
+  stageSet(man.to.toLowerCase());
+
+  $('#updStatus').textContent='APPLIED ✔'; $('#updStatus').className='pill ok';
+
+  setTimeout(()=>updDlg.close(), 600);
+
+});
+
+// ---------------- Wire up main UI ----------------
+
+$('#btnRec').addEventListener('click', startRec);
+
+$('#btnStop').addEventListener('click', stopRec);
+
+$('#btnExtract').addEventListener('click', extractFeatures);
+
+$('#btnDerive').addEventListener('click', deriveSeed);
+
+$('#btnBind').addEventListener('click', bindSTF);
+
+</script>
+
+</body>
+
+</html>

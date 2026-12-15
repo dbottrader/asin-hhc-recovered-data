@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>🧭🌀⭕🛜🚀</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<meta charset="utf-8"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>ASIN • Spiral Roadmap (Devices 1–15)</title>
+
+<style>
+
+:root{--bg:#071227;--ink:#e6f7ff;--mut:#9fc7dd;--line:#203356;--card:#0b1730}
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% 50%,#0a1226,#060b18);color:var(--ink);font:500 14px/1.6 system-ui}
+
+h1{margin:0;padding:14px 16px;border-bottom:1px solid #203356;font-weight:800}
+
+main{max-width:1100px;margin:14px auto;padding:12px;display:grid;gap:12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:#cfe9ff;text-transform:uppercase}
+
+.pad{padding:12px}
+
+.grid{display:grid;gap:10px}
+
+.two{grid-template-columns:1.2fr .8fr}
+
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+
+button{background:#112330;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);cursor:pointer}
+
+button:hover{background:#173a55}
+
+small,.mut{color:var(--mut)}
+
+#spiral{width:100%;height:520px;background:#020d1f;border:1px solid #223;border-radius:12px;display:block}
+
+.badge{padding:2px 8px;border:1px solid #335;border-radius:999px;background:#061429;color:#9fe2ff;font-size:.8em}
+
+.kv{display:flex;gap:6px;align-items:center}
+
+input,select{background:#071227;border:1px solid var(--line);border-radius:10px;padding:6px 8px;color:var(--ink);font:inherit}
+
+</style>
+
+<h1>ASIN • Spiral Roadmap</h1>
+
+<main>
+
+  <section class="card">
+
+    <h3>Spiral Overview</h3>
+
+    <div class="pad grid two">
+
+      <div>
+
+        <svg id="spiral" viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg" aria-label="spiral roadmap"></svg>
+
+      </div>
+
+      <div>
+
+        <div class="kv" style="margin-bottom:8px">
+
+          <span class="badge">Click a node on the spiral to load details →</span>
+
+        </div>
+
+        <div id="detail" class="pad" style="background:#071a33;border:1px solid #1c2a4b;border-radius:12px">
+
+          <h2 id="d_title" style="margin:.2rem 0">—</h2>
+
+          <p id="d_purpose" class="mut">Select a device on the spiral.</p>
+
+          <ul id="d_points" style="margin:.4rem 0 0 1rem"></ul>
+
+          <p id="d_status" class="badge">Status: —</p>
+
+        </div>
+
+        <div style="margin-top:10px" class="mut">
+
+          Legend: inner rings = foundations (1–4), mid rings = comms/biology (5–8), outer rings = energy/propulsion/healing/sync (9–15).
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h3>Spiral Storage Mini-Spec (STF-1)</h3>
+
+    <div class="pad">
+
+      <p class="mut">We already encode messages as rings/sectors in Device #6. This formalizes it so every app saves/reads the same way:</p>
+
+      <pre style="white-space:pre-wrap;background:#061429;border:1px solid #173050;border-radius:10px;padding:10px;overflow:auto">
+
+STF-1 (Spiral Tape Format v1)
+
+- header.magic      = "STF1"
+
+- header.version    = 1
+
+- layout.mode       = "rings" | "single_spiral"
+
+- layout.rings      = uint16   (e.g., 6)
+
+- layout.sectors    = uint16   (e.g., 64)    // per ring if mode=rings
+
+- layout.start_deg  = float    (e.g., -90)
+
+- layout.dir        = "cw" | "ccw"
+
+- mapping.bit_order = "ring_major" | "sector_major"
+
+- payload.bits      = "0101..."
+
+- audio.base_hz     = float    (e.g., 432)
+
+- audio.low_mul     = string   (e.g., "1" or "6/5")
+
+- audio.high_mul    = string   (e.g., "3/2")
+
+- audio.bpm         = float
+
+- audio.duty        = float (0..100)
+
+- seal.sha256       = SHA-256( payload.bits + "|" + JSON(layout+audio) )
+
+Addressing:
+
+  rings/sectors map to a spiral address:
+
+  addr = { ring:0..R-1, sector:0..S-1 }  → bit index depending on mapping.
+
+SVG/Canvas rendering:
+
+  fill = '1', gap = '0' (or inverted by theme); export carries header JSON in <desc>.
+
+      </pre>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h3>UI ↔ Schematic ↔ Hardware Bridge</h3>
+
+    <div class="pad">
+
+      <ul>
+
+        <li><b>Embedded schematic layer:</b> every device page shows a compact “Hardware” tab with: block diagram (SVG), parts list, and an <i>interface spec</i> (pinout, baud, optical/audio envelopes).</li>
+
+        <li><b>One JSON, three targets:</b> the same STF-1 JSON populates: (a) the UI, (b) a printable SVG mask/PCB overlay, (c) firmware stubs (UART BLE / I2C).</li>
+
+        <li><b>Safety rails:</b> max levels (audio/light), checksum/CRC, and Truth Seal so hardware runs only authentic patterns.</li>
+
+      </ul>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+const devices = [
+
+  {id:1,  name:"Device #1 — Frequency Emitter",      ring:1, theta:10,  status:"Done",
+
+   purpose:"Find the base frequency; gentle 432-family harmonics.",
+
+   points:["Crop link: 1996 Julia Set","Ratios = language of nature","Seed of later chords"]},
+
+  {id:2,  name:"Device #2 — Chord Mandala",          ring:1, theta:60,  status:"Done",
+
+   purpose:"Layer chords into rotating geometry (visual music).",
+
+   points:["Flower/Seed of Life grids","Phase-locked rings","UI shows chord lattice"]},
+
+  {id:3,  name:"Device #3 — Disk Decoder",           ring:1, theta:110, status:"Done",
+
+   purpose:"ASCII ↔ binary ↔ tone; translator between worlds.",
+
+   points:["Chilbolton Arecibo mapping","Packet framing","Export/Import"]},
+
+  {id:4,  name:"Device #4 — Trinity Glyph Lab",      ring:1, theta:160, status:"Done",
+
+   purpose:"Encode messages in trinity/spiral glyphs.",
+
+   points:["Crabwood disk inspiration","Binary-in-rings","Multi-phase visuals"]},
+
+  {id:5,  name:"Device #5 — DNA Resonator",          ring:2, theta:205, status:"Done",
+
+   purpose:"Map base pairs to harmonic ratios; animate helix.",
+
+   points:["Avebury DNA circle","A/T/C/G → 1,4/3,3/2,5/3","PNG + preset + seal"]},
+
+  {id:6,  name:"Device #6 — Spiral Crop Disk",       ring:2, theta:250, status:"Done",
+
+   purpose:"Rings/sectors write system; 2-FSK audio sweep.",
+
+   points:["Binary → spiral storage (STF-1)","PNG/SVG export","Truth Seal sha256"]},
+
+  {id:7,  name:"Device #7 — 2-FSK RX (Mic)",         ring:2, theta:295, status:"Done",
+
+   purpose:"Mic listener with Goertzel; bits → ASCII; seal verify.",
+
+   points:["Round-trip comms","Threshold & BPM lock","Scope meters"]},
+
+  {id:8,  name:"Device #8 — Harmonic Key Vault",     ring:3, theta:330, status:"Planned",
+
+   purpose:"Voiceprint + EM field → key seed; no mnemonics.",
+
+   points:["Mandelbrot recursion","Spectral + HRV entropy","Derive wallet from you"]},
+
+  {id:9,  name:"Device #9 — Energy Harvester",       ring:3, theta:15,  status:"Planned",
+
+   purpose:"Resonant coils + crystal plates harvest patterned energy.",
+
+   points:["Barbell couplers","Audio↔EM transduction","Off-grid nodes"]},
+
+  {id:10, name:"Device #10 — Gravity Lens",          ring:3, theta:60,  status:"Planned",
+
+   purpose:"Torus fields & lattices for lift/anti-gravity prototypes.",
+
+   points:["Calendar/star maps","Field geometry drivers","Safety envelopes"]},
+
+  {id:11, name:"Device #11 — Akashic Synchronizer",  ring:4, theta:100, status:"Planned",
+
+   purpose:"Planetary sync pulses; resilient global memory.",
+
+   points:["Timewheel circles","CRDT-like merge","Redundant seals"]},
+
+  {id:12, name:"Device #12 — Optical Quantum Bridge",ring:4, theta:140, status:"Planned",
+
+   purpose:"Spiral holography on entangled light channels.",
+
+   points:["Optical illusions → modes","Quantum-secure packets","Photon ledger"]},
+
+  {id:13, name:"Device #13 — Harmonic Healer",       ring:4, theta:180, status:"Planned",
+
+   purpose:"Directed frequency sets for tissue/DNA resonance.",
+
+   points:["Clinical presets","Dose duration gates","Consent + logs"]},
+
+  {id:14, name:"Device #14 — Dimensional Doorway",   ring:4, theta:220, status:"Planned",
+
+   purpose:"Recursive geometries modulate conscious state safely.",
+
+   points:["Tesseract cubes","Guided session rails","Aftercare protocol"]},
+
+  {id:15, name:"Device #15 — Harmonic Ark",          ring:5, theta:270, status:"Planned",
+
+   purpose:"Planet-scale field: networked nodes maintain balance.",
+
+   points:["Mandalas with alignments","Epoch beacons","DAO stewardship"]}
+
+];
+
+const svg = document.getElementById('spiral');
+
+function draw(){
+
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const g = (name,attrs)=>{ const n=document.createElementNS('http://www.w3.org/2000/svg',name); for(const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+
+  // rings
+
+  const rings=5, maxR=280, step=maxR/(rings+0.6);
+
+  for(let i=1;i<=rings;i++){
+
+    svg.appendChild(g('circle',{cx:0,cy:0,r:(i*step).toFixed(1),fill:'none',stroke:'#1b2a47','stroke-width':1.2}));
+
+  }
+
+  // nodes
+
+  devices.forEach(d=>{
+
+    const r = d.ring*step, a = (d.theta-90)*Math.PI/180;
+
+    const x = r*Math.cos(a), y = r*Math.sin(a);
+
+    const color = d.status==="Done" ? "#7af5c7" : "#9fd0ff";
+
+    svg.appendChild(g('circle',{cx:x,cy:y,r:8,fill:color,stroke:'#051224','stroke-width':1.5,'data-id':d.id}));
+
+    // label
+
+    const tx = g('text',{x:x+12,y:y+4,fill:'#d9ecff','font-size':'10','font-family':'ui-monospace'}); tx.textContent = d.id;
+
+    svg.appendChild(tx);
+
+  });
+
+  svg.addEventListener('click', e=>{
+
+    const n = e.target; const id = n.getAttribute && n.getAttribute('data-id'); if(!id) return;
+
+    const d = devices.find(x=>x.id==id); if(!d) return;
+
+    document.getElementById('d_title').textContent = d.name;
+
+    document.getElementById('d_purpose').textContent = d.purpose;
+
+    const ul = document.getElementById('d_points'); ul.innerHTML='';
+
+    d.points.forEach(p=>{ const li=document.createElement('li'); li.textContent=p; ul.appendChild(li); });
+
+    document.getElementById('d_status').textContent = "Status: " + d.status;
+
+  });
+
+}
+
+draw();
+
+</script>
+
+</html>
+    
+  </body>
+  
+</html>

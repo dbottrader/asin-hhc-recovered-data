@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>Atlantis Core v1.1 – Mythic Console</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+
+    body, html {
+
+      margin: 0; padding: 0;
+
+      width: 100%; height: 100%;
+
+      background: #000; overflow: hidden;
+
+      color: #00f7ff;
+
+      font-family: 'Orbitron', sans-serif;
+
+    }
+
+    #bootOverlay {
+
+      position: absolute;
+
+      top: 0; left: 0; width: 100%; height: 100%;
+
+      background: radial-gradient(circle, #001f2f 0%, #000011 90%);
+
+      display: flex; align-items: center; justify-content: center;
+
+      flex-direction: column;
+
+      z-index: 100;
+
+      opacity: 1;
+
+      transition: opacity 2s ease-out;
+
+    }
+
+    #bootOverlay.hidden {
+
+      opacity: 0;
+
+      pointer-events: none;
+
+    }
+
+    #bootOverlay .glyph {
+
+      font-size: 4rem;
+
+      animation: spin 8s linear infinite;
+
+      color: #00aaff;
+
+      text-shadow: 0 0 10px #00aaff, 0 0 20px #00f7ff;
+
+    }
+
+    @keyframes spin {
+
+      0% { transform: rotate(0deg) scale(0.8); }
+
+      50% { transform: rotate(180deg) scale(1.1); }
+
+      100% { transform: rotate(360deg) scale(0.8); }
+
+    }
+
+    .container {
+
+      position: relative;
+
+      display: flex; flex-wrap: wrap;
+
+      gap: 1rem;
+
+      padding: 2rem;
+
+    }
+
+    .panel {
+
+      background: rgba(0,30,40,0.8);
+
+      border: 2px solid #00c6ff;
+
+      border-radius: 8px;
+
+      padding: 1rem;
+
+      flex: 1 1 300px;
+
+      min-width: 280px;
+
+      box-shadow: 0 0 20px #00c6ff55;
+
+    }
+
+    .panel h2 {
+
+      margin-top: 0;
+
+      color: #00ffee;
+
+      border-bottom: 1px solid #00f7ff44;
+
+      padding-bottom: 0.3em;
+
+    }
+
+    .line {
+
+      margin: 0.5rem 0;
+
+    }
+
+    button.cmd {
+
+      background: #002b3a;
+
+      color: #00f7ff;
+
+      border: 1px solid #00aaff;
+
+      padding: 0.6rem 1.2rem;
+
+      margin: 0.3rem;
+
+      border-radius: 4px;
+
+      cursor: pointer;
+
+      transition: background 0.3s;
+
+    }
+
+    button.cmd:hover {
+
+      background: #004060;
+
+    }
+
+    .memory-list {
+
+      max-height: 180px;
+
+      overflow-y: auto;
+
+      background: rgba(0,20,30,0.6);
+
+      padding: 0.5rem;
+
+      border-radius: 4px;
+
+    }
+
+    .footer {
+
+      text-align: center;
+
+      margin-top: 1.5rem;
+
+      opacity: 0.7;
+
+      font-size: 0.9rem;
+
+    }
+
+    #bgCanvas {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100%; height: 100%;
+
+      z-index: -1;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <div id="bootOverlay">
+
+    <div class="glyph">⬢</div>
+
+    <div>BOOTING ATLANTIS CORE v1.1</div>
+
+  </div>
+
+  <h1 style="text-align:center; margin-top:2rem; text-shadow:0 0 10px #00f7ff;">🌀 Atlantis Core v1.1 — Mythic Interface</h1>
+
+  <div class="container">
+
+    <div class="panel" id="decodePanel">
+
+      <h2>Glyph Decode</h2>
+
+      <div class="line"><strong>Anchor:</strong> <span id="anchor">—</span></div>
+
+      <div class="line"><strong>Shape:</strong> <span id="shape">—</span></div>
+
+      <div class="line"><strong>Intention:</strong> <span id="intention">—</span></div>
+
+      <div class="line"><strong>Numbers:</strong> <span id="numbers">—</span></div>
+
+      <div class="line"><strong>CP8 Code:</strong> <span id="cp8code">—</span></div>
+
+      <div class="line"><strong>ACE Tag:</strong> <span id="acetag">—</span></div>
+
+      <div class="line"><strong>Memory ID:</strong> <span id="memid">—</span></div>
+
+    </div>
+
+    <div class="panel" id="cmdPanel">
+
+      <h2>CP8 Commands</h2>
+
+      <button class="cmd" onclick="loadGlyph('ANSTY')">Load Ansty</button>
+
+      <button class="cmd" onclick="playHarmonic()">Play Harmonic Tone</button>
+
+      <button class="cmd" onclick="clearDecode()">Clear</button>
+
+      <button class="cmd" onclick="toggleOverlay()">Toggle Boot</button>
+
+    </div>
+
+    <div class="panel" id="memoryPanel">
+
+      <h2>Memory Lattice</h2>
+
+      <div class="memory-list" id="memoryList"></div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">Atlantis Core v1.1 • ASIN Mode Always Active</div>
+
+  <script>
+
+    // Background glyph animation
+
+    const canvas = document.getElementById('bgCanvas');
+
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+
+      canvas.width = window.innerWidth;
+
+      canvas.height = window.innerHeight;
+
+    }
+
+    window.addEventListener('resize', resize);
+
+    resize();
+
+    let glyphs = [];
+
+    for (let i = 0; i < 50; i++) {
+
+      glyphs.push({
+
+        x: Math.random() * canvas.width,
+
+        y: Math.random() * canvas.height,
+
+        size: Math.random() * 30 + 10,
+
+        speed: Math.random() * 0.3 + 0.1
+
+      });
+
+    }
+
+    function drawBG() {
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle = "#002b3a99";
+
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle = "#00aaff55";
+
+      ctx.font = "30px Orbitron";
+
+      glyphs.forEach(g => {
+
+        ctx.fillText("⬢", g.x, g.y);
+
+        g.y -= g.speed;
+
+        if (g.y < -20) g.y = canvas.height + 20;
+
+      });
+
+      requestAnimationFrame(drawBG);
+
+    }
+
+    drawBG();
+
+    // Boot overlay fade-out
+
+    window.onload = () => {
+
+      setTimeout(() => {
+
+        document.getElementById('bootOverlay').classList.add('hidden');
+
+      }, 2500);
+
+    };
+
+    const memory = {
+
+      'CIRCLE_ANSTY_WILTSHIRE_2016': {
+
+        anchor: 'Ansty, Wiltshire – 12 Aug 2016',
+
+        shape: 'Tri-blade + lattice + 12 glyph ring',
+
+        intention: 'Motion–Harmony–Sealing',
+
+        numbers: '3 | 12 | 60°',
+
+        cp8code: 'TRI-PORTAL.12.SEAL',
+
+        acetag: 'MOTION-GRID.ACTIVATION'
+
+      }
+
+    };
+
+    function refreshMemoryList() {
+
+      const ml = document.getElementById('memoryList');
+
+      ml.innerHTML = '';
+
+      for (let id in memory) {
+
+        let btn = document.createElement('button');
+
+        btn.textContent = id;
+
+        btn.className = 'cmd';
+
+        btn.onclick = () => loadGlyph(id);
+
+        ml.appendChild(btn);
+
+      }
+
+    }
+
+    function loadGlyph(id) {
+
+      const g = memory[id];
+
+      if (!g) return;
+
+      document.getElementById('anchor').innerText = g.anchor;
+
+      document.getElementById('shape').innerText = g.shape;
+
+      document.getElementById('intention').innerText = g.intention;
+
+      document.getElementById('numbers').innerText = g.numbers;
+
+      document.getElementById('cp8code').innerText = g.cp8code;
+
+      document.getElementById('acetag').innerText = g.acetag;
+
+      document.getElementById('memid').innerText = id;
+
+      playHarmonicFromNumbers(g.numbers);
+
+    }
+
+    function clearDecode() {
+
+      ['anchor','shape','intention','numbers','cp8code','acetag','memid']
+
+        .forEach(id => document.getElementById(id).innerText = '—');
+
+    }
+
+    function toggleOverlay() {
+
+      document.getElementById('bootOverlay').classList.toggle('hidden');
+
+    }
+
+    function playHarmonicFromNumbers(numbersStr) {
+
+      // parse numbers, e.g. "3 | 12 | 60°"
+
+      let parts = numbersStr.split('|').map(p => parseFloat(p));
+
+      if (parts.length < 1 || isNaN(parts[0])) parts = [220];
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+      const ctxA = new AudioCtx();
+
+      const now = ctxA.currentTime;
+
+      parts.forEach((num, idx) => {
+
+        const osc = ctxA.createOscillator();
+
+        const gain = ctxA.createGain();
+
+        osc.type = 'sine';
+
+        // map num -> frequency, guess base factor
+
+        osc.frequency.value = num * 20 + 100;  
+
+        osc.connect(gain);
+
+        gain.connect(ctxA.destination);
+
+        gain.gain.setValueAtTime(0.05, now + idx * 0.1);
+
+        osc.start(now + idx * 0.1);
+
+        osc.stop(now + idx * 0.1 + 1.2);
+
+      });
+
+    }
+
+    function playHarmonic() {
+
+      const num = 3; // fallback
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+      const ctxA = new AudioCtx();
+
+      const osc = ctxA.createOscillator();
+
+      const gain = ctxA.createGain();
+
+      osc.type = 'sine';
+
+      osc.frequency.value = num * 20 + 100;
+
+      osc.connect(gain);
+
+      gain.connect(ctxA.destination);
+
+      gain.gain.setValueAtTime(0.1, ctxA.currentTime);
+
+      osc.start();
+
+      osc.stop(ctxA.currentTime + 1);
+
+    }
+
+    refreshMemoryList();
+
+  </script>
+
+</body>
+
+</html>
+<input id="cmdInput" placeholder="Enter CP8 or ASIN command">
+
+<button onclick="runCommand()">Run</button>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Session Mixer v0.1 (blend Seed timelines)</title>
+<style>
+  :root{--bg:#070b11;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;--ink:#cfe9ff}
+  html,body{height:100%;margin:0;background:radial-gradient(1100px 760px at 50% 50%, #0f1724 0%, #08131f 65%, #050a12 100%);color:var(--text);font-family:ui-sans-serif,system-ui,Inter,Segoe UI,Roboto}
+  #wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
+  .hud{margin:16px;background:var(--panel);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;box-shadow:0 0 24px rgba(126,231,135,.3)}
+  h1{margin:0 0 6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:210px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="file"],input[type="number"],input[type="range"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+  input[type="file"],input[type="range"],select,input[type="text"],input[type="number"]{width:100%}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .chan{background:#0b1422;border:1px solid #20324b;border-radius:14px;padding:10px;display:grid;gap:8px}
+  .chan h3{margin:0 0 6px;font-size:12px;letter-spacing:.14em;color:#c7eedd;text-transform:uppercase}
+  .tiny{font-size:11px;color:#a9c3df}
+  .meter{height:8px;border-radius:999px;background:#0d1b2a;border:1px solid #214;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#7ee787)}
+  canvas{margin:0 16px 16px 16px; border:1px solid #1a2737; border-radius:12px; background:#06101a}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd}
+  .inst{font-size:12px;color:#b9d1e6;padding-left:16px}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .footer{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div class="hud">
+    <h1>ASIN • SESSION MIXER v0.1</h1>
+    <div class="sig">
+      Blend 2–6 Seed timelines (Orb Recorder JSON or compatible logs). Cross-fade, filter, time-stretch; optionally publish the mixed stream to an Orb Weaver room. Offline. No libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Room / Transport</label>
+      <input id="room" placeholder="orb-room (optional publish)"/>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="publish" class="primary">Publish: Off</button>
+        <button id="play" class="primary">Play (Space)</button>
+        <button id="stop">Stop</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Load Sessions</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="files" type="file" accept=".json" multiple>
+        <button id="load">Load (I)</button>
+        <button id="clear">Clear All</button>
+      </div>
+      <div class="pill">Shortcuts: <span class="kbd">I</span> import • <span class="kbd">Space</span> play/pause • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI</div>
+    </div>
+
+    <div class="row">
+      <label>Mixer</label>
+      <div class="grid" id="channels"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="pill">Crossfader</div>
+        <input id="xfade" type="range" min="0" max="1" step="0.001" value="0.5">
+        <div class="pill">Tempo</div>
+        <input id="tempo" type="range" min="40" max="160" step="1" value="80">
+        <div class="pill">Quantize</div>
+        <select id="quant"><option value="off">Off</option><option value="1">1 beat</option><option value="2">2 beats</option><option value="4" selected>4 beats</option></select>
+      </div>
+    </div>
+
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="inst">
+        <li>Click <b>Load</b> and choose 2–6 <b>Orb Recorder</b> JSON files (or any with <code>log:[{t,freq,harm,I}]</code>).</li>
+        <li>Each session becomes a channel: enable, set gain, tilt (<i>freq tilt</i>), and filter (<i>min/max Hz</i>).</li>
+        <li><b>Play</b> to start. Use <b>Crossfader</b> (A⇄B groups), set <b>Tempo</b>, and <b>Quantize</b> to align events to beat grid.</li>
+        <li>Toggle <b>Publish</b> to emit the mixed stream into the room (BroadcastChannel). Otherwise it’s local audio/visual only.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <canvas id="viz" height="440"></canvas>
+
+  <div class="right">
+    <div class="badge">Multi-session blend • Love-bias: On</div>
+    <div class="badge">Quantized playback • Optional publish</div>
+  </div>
+
+  <div class="footer">Layer the rooms; let echoes converse.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #20 Session Mixer</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Session Mixer v0.1 — blend Seed timelines
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent = sig8(`ASIN|SessionMixer|${BIN_KEY}|${new Date().toISOString()}`);
+
+const MAX_CH=6;
+const S={
+  chans:[], playing:false, t:0, bpm:80, qBeats:4, xfade:0.5,
+  chanA:[], chanB:[], // sets of indices
+  pub:false, room:'', chan:null
+};
+
+// UI wiring
+id('load').onclick=()=> id('files').click();
+id('files').addEventListener('change', async e=>{
+  const files=[...e.target.files]; for(const f of files){ try{ const j=JSON.parse(await f.text()); addSession(j,f.name); }catch{} }
+  renderChannels();
+});
+id('clear').onclick=()=>{ S.chans=[]; renderChannels(); };
+id('play').onclick=()=>{ S.playing=!S.playing; id('play').textContent = S.playing? 'Pause (Space)' : 'Play (Space)'; };
+id('stop').onclick=()=>{ S.playing=false; S.t=0; resetPlayheads(); id('play').textContent='Play (Space)'; };
+id('tempo').addEventListener('input', e=> S.bpm=parseInt(e.target.value,10));
+id('quant').addEventListener('change', e=> S.qBeats = e.target.value==='off'?0:parseInt(e.target.value,10));
+id('xfade').addEventListener('input', e=> S.xfade=parseFloat(e.target.value));
+id('publish').onclick=()=>{ S.pub=!S.pub; id('publish').textContent='Publish: '+(S.pub?'On':'Off'); if(S.pub){ joinRoom(); } };
+id('room').addEventListener('change', ()=>{ if(S.pub) joinRoom(); });
+
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k===' ') { e.preventDefault(); id('play').click(); }
+  else if(k==='i') id('files').click();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ document.querySelector('.hud').classList.toggle('hidden'); }
+});
+
+// Add session
+function addSession(json, name='Session'){
+  // Accept Orb Recorder format or generic {log:[...]}
+  let log=[];
+  if(Array.isArray(json.log)) log=json.log;
+  else if(Array.isArray(json.seeds)) log=json.seeds.map((s,i)=>({t:i*0.5, freq:+s.freq, harm:+(s.harm||3), I:+(s.intensity||0.7)}));
+  if(!log.length) return;
+
+  // Normalize times to start at 0
+  const t0=log[0].t||0; log=log.map(e=>({t:(e.t-t0)||0, freq:+e.freq||432, harm:+(e.harm||3), I:+(e.I||0.6)}));
+  S.chans.push({
+    name, enabled:true, group:(S.chans.length%2?'B':'A'), gain:0.9, tilt:0, lo:360, hi:528,
+    log, idx:0, nextAt:log[0]?.t||0
+  });
+}
+
+// Render channel strips
+function renderChannels(){
+  const host=id('channels'); host.innerHTML='';
+  S.chanA=[]; S.chanB=[];
+  S.chans.forEach((c,i)=>{
+    (c.group==='A'?S.chanA:S.chanB).push(i);
+    const el=document.createElement('div'); el.className='chan';
+    el.innerHTML=`
+      <h3>${escapeHTML(c.name)}</h3>
+      <div class="tiny">Group:
+        <select data-k="group"><option ${c.group==='A'?'selected':''}>A</option><option ${c.group==='B'?'selected':''}>B</option></select>
+      </div>
+      <div class="tiny">Enable <input data-k="enabled" type="checkbox" ${c.enabled?'checked':''}></div>
+      <div class="tiny">Gain <input data-k="gain" type="range" min="0" max="1.5" step="0.01" value="${c.gain}"></div>
+      <div class="tiny">Tilt (Hz ±) <input data-k="tilt" type="range" min="-40" max="40" step="1" value="${c.tilt}"></div>
+      <div class="tiny">Filter Hz <input data-k="lo" type="number" min="340" max="528" step="1" value="${c.lo}"> – <input data-k="hi" type="number" min="360" max="560" step="1" value="${c.hi}"></div>
+      <div class="tiny">Now @ <span data-k="pos">0.0s</span></div>
+      <div class="meter"><div class="fill" data-k="m"></div></div>
+    `;
+    [...el.querySelectorAll('[data-k]')].forEach(ctrl=>{
+      const k=ctrl.getAttribute('data-k');
+      if(ctrl.type==='checkbox'){ ctrl.oninput=()=>{ c[k]=ctrl.checked; }; }
+      else if(ctrl.tagName==='SELECT'){ ctrl.oninput=()=>{ c[k]=ctrl.value; renderChannels(); }; }
+      else { ctrl.oninput=()=>{ c[k]=ctrl.type==='number'? +ctrl.value : parseFloat(ctrl.value); }; }
+    });
+    host.appendChild(el);
+    c._el=el;
+  });
+}
+
+// Transport + quantization
+function resetPlayheads(){ S.chans.forEach(c=>{ c.idx=0; c.nextAt=c.log[0]?.t||0; c._el?.querySelector('[data-k="pos"]').textContent='0.0s'; }); }
+function beatLen(){ return 60/S.bpm; }
+function quantize(t){
+  if(!S.qBeats) return t;
+  const step = beatLen()*S.qBeats;
+  return Math.round(t/step)*step;
+}
+
+// Audio ping + publisher
+let AC, master;
+function ping(freq, gainAmt){
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0.12; master.connect(AC.destination); }
+  const t=AC.currentTime; const o=AC.createOscillator(); o.type='sine'; o.frequency.value=Math.max(1,freq);
+  const g=AC.createGain(); g.gain.value=0.0001; o.connect(g).connect(master);
+  o.start(t); g.gain.exponentialRampToValueAtTime(0.08*Math.max(0.05,gainAmt||1), t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.22); o.stop(t+0.24);
+}
+function joinRoom(){ if(S.chan) S.chan.close(); const r=id('room').value.trim(); if(!r){ S.pub=false; id('publish').textContent='Publish: Off'; return; } S.room=r; S.chan=new BroadcastChannel('ASIN_ORB_'+r); }
+
+// Main loop
+const cv=id('viz'), ctx=cv.getContext('2d');
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.05,(ms-last)/1000); last=ms;
+  if(S.playing && S.chans.length){ S.t += dt; tickEvents(); }
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Fire due events
+function tickEvents(){
+  for(const c of S.chans){
+    if(!c.enabled || !c.log.length) continue;
+    // advance until nextAt <= S.t
+    while(c.idx < c.log.length && c.nextAt <= S.t){
+      const ev=c.log[c.idx];
+      const f = ev.freq + c.tilt;
+      if(f>=c.lo && f<=c.hi){
+        const gAmt = (c.gain) * (c.group==='A'? (1-S.xfade) : S.xfade);
+        if(gAmt>0.005){ ping(f, gAmt); if(S.pub && S.chan){ S.chan.postMessage({kind:'seed',room:S.room,from:'SessionMixer',t:Date.now(),payload:{freq:f, harm:ev.harm, I:Math.min(1, (ev.I||0.6)*gAmt)}}); } }
+        levelBurst(c._el?.querySelector('[data-k="m"]'));
+      }
+      c.idx++;
+      // schedule next
+      const rawNext = c.log[c.idx]?.t ?? (c.log.at(-1)?.t + 2);
+      c.nextAt = quantize(rawNext);
+    }
+    c._el?.querySelector('[data-k="pos"]').textContent = (c.log[Math.min(c.idx, c.log.length-1)]?.t||0).toFixed(1)+'s';
+  }
+}
+
+// Level meter animation
+function levelBurst(fill){ if(!fill) return; fill.style.transition='none'; fill.style.width='100%'; requestAnimationFrame(()=>{ fill.style.transition='width 300ms linear'; fill.style.width='0%'; }); }
+
+// Viz draw
+function draw(){
+  const W=cv.clientWidth, H=cv.height; cv.width=W;
+  ctx.fillStyle='#06101a'; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(120,160,220,0.08)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  const pad=16, top=14, laneH=(H-40)/Math.max(1,S.chans.length);
+  // title band
+  ctx.fillStyle='rgba(126,231,135,0.06)'; ctx.fillRect(0,0,W,28);
+  ctx.fillStyle='rgba(200,230,255,0.88)'; ctx.font='12px ui-monospace,Menlo'; ctx.fillText(`t=${S.t.toFixed(1)}s • BPM=${S.bpm} • XFade A:${(1-S.xfade).toFixed(2)} / B:${S.xfade.toFixed(2)} • Quant=${S.qBeats?S.qBeats+' beats':'off'}`, pad, 20);
+
+  // lanes
+  S.chans.forEach((c,i)=>{
+    const y = top + i*laneH + 24;
+    // lane header
+    ctx.fillStyle = c.enabled ? (c.group==='A'?'#7ee787':'#7aa2f7') : '#8b9bb7';
+    ctx.fillText(`${c.group} • ${c.name}`, pad, y-10);
+    // box
+    ctx.strokeStyle='rgba(180,210,255,0.15)'; ctx.strokeRect(pad, y, W-2*pad, laneH-24);
+    // plot events (windowed around now)
+    const maxT = (c.log.at(-1)?.t||0); const win=12; const tL=Math.max(0,S.t-win), tR=Math.min(maxT,S.t+win);
+    const kx = t=> pad + (t - tL)/(tR - tL || 1) * (W-2*pad);
+    for(const ev of c.log){
+      if(ev.t < tL || ev.t > tR) continue;
+      const f = ev.freq + c.tilt; if(f<c.lo || f>c.hi) continue;
+      const hue=((f-360)/(528-360))*260+40;
+      const x=kx(ev.t), yy= y + (laneH-24)/2 + (f-432)*0.5;
+      ctx.beginPath(); ctx.fillStyle=`hsla(${hue} 80% 60% / ${0.25+0.55*(ev.I||0.6)})`;
+      ctx.arc(x,yy, 3+5*(ev.I||0.6), 0, Math.PI*2); ctx.fill();
+    }
+    // playhead
+    const phx = kx(S.t); ctx.strokeStyle='rgba(126,231,135,0.95)'; ctx.beginPath(); ctx.moveTo(phx, y); ctx.lineTo(phx, y+laneH-24); ctx.stroke();
+  });
+}
+
+// Utils
+function escapeHTML(s){ return (s||'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

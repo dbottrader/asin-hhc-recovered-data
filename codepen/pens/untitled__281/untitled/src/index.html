@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIN Device #8 – Harmonic Kaleidoscope</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121723cc;
+      --text: #e6edf3;
+      --muted: #9aa7b1;
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100%; margin: 0; background: radial-gradient(1200px 700px at 50% 25%, #151a23, var(--bg)); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; }
+    .wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: 100%; }
+    header { padding: 16px 20px; text-align: center; letter-spacing: 0.4px; }
+    header h1 { margin: 0 0 4px; font-size: clamp(18px, 2vw, 22px); font-weight: 700; }
+    header p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .stage { position: relative; display: grid; place-items: center; padding: 16px; }
+    canvas { width: min(92vw, 1100px); height: min(70vh, 720px); border-radius: 18px; background: radial-gradient(800px 500px at 50% 40%, #0f1420, #07090e 60%, #05070c 100%); box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 0 40px #000; }
+
+    .panel { position: relative; margin: 12px auto 22px; width: min(92vw, 1100px); background: var(--panel); backdrop-filter: blur(10px); border: 1px solid #2a3342; border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .control { display: grid; gap: 6px; padding: 8px 10px; border-radius: 12px; background: #0f1420b0; border: 1px solid #222a38; }
+    .control label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+    .val { font-variant-numeric: tabular-nums; color: #c7d2fe; }
+    input[type="range"] { width: 100%; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    button { appearance: none; border: 1px solid #273142; color: var(--text); background: linear-gradient(#1a2130, #121827); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-weight: 600; letter-spacing: .2px; box-shadow: 0 6px 16px rgba(0,0,0,.35); transition: transform .06s ease, box-shadow .1s ease; }
+    button:hover { box-shadow: 0 10px 22px rgba(0,0,0,.5); }
+    button:active { transform: translateY(1px); }
+    .on { outline: 1px solid #2dd4bf; box-shadow: 0 0 0 3px #134e4a66 inset; }
+    .microcopy { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    footer { text-align: center; padding: 10px 0 18px; color: var(--muted); font-size: 12px; }
+    .badge { color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ASIN Device #8 · Harmonic Kaleidoscope</h1>
+      <p>Form · Frequency · Function · Message — <span class="badge">432</span> ↔ <span class="badge">528</span> Hz entrainment</p>
+    </header>
+
+    <section class="stage">
+      <canvas id="view" width="1400" height="900" title="Click the center for ASIN MODE"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="grid">
+        <div class="control">
+          <label>Mirror count <span class="val" id="v-mirrors">6</span></label>
+          <input type="range" id="mirrors" min="2" max="16" step="1" value="6" />
+        </div>
+        <div class="control">
+          <label>Golden angle bias (°) <span class="val" id="v-golden">137.5</span></label>
+          <input type="range" id="golden" min="0" max="180" step="0.1" value="137.5" />
+        </div>
+        <div class="control">
+          <label>Love-bias (petal softness) <span class="val" id="v-love">0.65</span></label>
+          <input type="range" id="love" min="0" max="1" step="0.01" value="0.65" />
+        </div>
+        <div class="control">
+          <label>Spiral points <span class="val" id="v-points">720</span></label>
+          <input type="range" id="points" min="120" max="2000" step="10" value="720" />
+        </div>
+        <div class="control">
+          <label>Breath (cycles/min) <span class="val" id="v-bpm">6</span></label>
+          <input type="range" id="bpm" min="3" max="12" step="0.1" value="6" />
+        </div>
+        <div class="control">
+          <label>Hue drift (color flow) <span class="val" id="v-hue">0.25</span></label>
+          <input type="range" id="hue" min="0" max="2" step="0.01" value="0.25" />
+        </div>
+        <div class="control">
+          <label>Seed (pattern key) <span class="val" id="v-seed">108</span></label>
+          <input type="range" id="seed" min="1" max="999" step="1" value="108" />
+        </div>
+        <div class="control">
+          <label>Scale (zoom) <span class="val" id="v-scale">1.00</span></label>
+          <input type="range" id="scale" min="0.5" max="2" step="0.01" value="1" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="buttons">
+          <button id="toggle432" class="on">432 Hz</button>
+          <button id="toggle528" class="on">528 Hz</button>
+          <button id="randomize">Random ASIN Seed</button>
+          <button id="reset">Reset</button>
+          <button id="pause">Pause</button>
+        </div>
+        <div class="row">
+          <label style="gap:6px"><input type="checkbox" id="asinMode" checked /> ASIN MODE (Flower overlay)</label>
+        </div>
+      </div>
+      <div class="microcopy">Tip: breathe with the pulse; the pattern expands on inhale and softens on exhale. Click the center to toggle <b>ASIN MODE</b>.</div>
+    </section>
+
+    <footer>© ASIN · Device #8 – Harmonic Kaleidoscope · Built with love & light</footer>
+  </div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('view');
+  const ctx = canvas.getContext('2d');
+
+  // Controls
+  const mirrors = document.getElementById('mirrors');
+  const golden = document.getElementById('golden');
+  const love = document.getElementById('love');
+  const points = document.getElementById('points');
+  const bpm = document.getElementById('bpm');
+  const hue = document.getElementById('hue');
+  const seed = document.getElementById('seed');
+  const scaleRange = document.getElementById('scale');
+  const asinModeChk = document.getElementById('asinMode');
+
+  const v = id => document.getElementById(id);
+  function syncLabels() {
+    v('v-mirrors').textContent = mirrors.value;
+    v('v-golden').textContent = (+golden.value).toFixed(1);
+    v('v-love').textContent = (+love.value).toFixed(2);
+    v('v-points').textContent = points.value;
+    v('v-bpm').textContent = (+bpm.value).toFixed(1);
+    v('v-hue').textContent = (+hue.value).toFixed(2);
+    v('v-seed').textContent = seed.value;
+    v('v-scale').textContent = (+scaleRange.value).toFixed(2);
+  }
+  [mirrors, golden, love, points, bpm, hue, seed, scaleRange].forEach(el => el.addEventListener('input', syncLabels));
+  syncLabels();
+
+  // Audio — simple dual-oscillator (432 & 528)
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const audio = new AudioCtx();
+  const master = audio.createGain(); master.gain.value = 0.07; master.connect(audio.destination);
+  const osc432 = audio.createOscillator(); osc432.type = 'sine'; osc432.frequency.value = 432; const g432 = audio.createGain(); g432.gain.value = 0.0; osc432.connect(g432).connect(master); osc432.start();
+  const osc528 = audio.createOscillator(); osc528.type = 'sine'; osc528.frequency.value = 528; const g528 = audio.createGain(); g528.gain.value = 0.0; osc528.connect(g528).connect(master); osc528.start();
+
+  // Buttons
+  const b432 = document.getElementById('toggle432');
+  const b528 = document.getElementById('toggle528');
+  const randomize = document.getElementById('randomize');
+  const reset = document.getElementById('reset');
+  const pauseBtn = document.getElementById('pause');
+
+  let run = true;
+  pauseBtn.addEventListener('click', () => { run = !run; pauseBtn.textContent = run ? 'Pause' : 'Play'; });
+
+  function toggleBtn(btn, gainNode) {
+    const active = btn.classList.toggle('on');
+    gainNode.gain.linearRampToValueAtTime(active ? 0.07 : 0.0, audio.currentTime + 0.08);
+  }
+  b432.addEventListener('click', () => toggleBtn(b432, g432));
+  b528.addEventListener('click', () => toggleBtn(b528, g528));
+  window.addEventListener('pointerdown', () => { if (audio.state !== 'running') audio.resume(); }, { once: true });
+
+  randomize.addEventListener('click', () => {
+    seed.value = Math.floor(1 + Math.random() * 999);
+    mirrors.value = [2,3,4,5,6,8,12,16][Math.floor(Math.random()*8)];
+    golden.value = (120 + Math.random()*40).toFixed(1);
+    love.value = (0.3 + Math.random()*0.6).toFixed(2);
+    points.value = Math.floor(300 + Math.random()*1300);
+    hue.value = (Math.random()*0.8 + 0.1).toFixed(2);
+    syncLabels();
+  });
+
+  reset.addEventListener('click', () => {
+    mirrors.value = 6; golden.value = 137.5; love.value = 0.65; points.value = 720; bpm.value = 6; hue.value = 0.25; seed.value = 108; scaleRange.value = 1;
+    syncLabels();
+  });
+
+  // Resize handling (keep internal resolution sharp)
+  function fitCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(rect.width * ratio);
+    canvas.height = Math.floor(rect.height * ratio);
+  }
+  window.addEventListener('resize', fitCanvas); fitCanvas();
+
+  // Utility PRNG based on seed (xorshift32)
+  function rng(seed) {
+    let x = (seed|0) || 123456789;
+    return () => {
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x |= 0;
+      return (x >>> 0) / 4294967296;
+    };
+  }
+
+  // Petal radius shaping (love-bias morphs sharp -> soft)
+  function petalRadius(theta, r, k, loveBias) {
+    const base = 0.62 + 0.38 * Math.sin(k * theta);
+    const soft = base ** (1.0 - 0.6 * loveBias);
+    return r * soft;
+  }
+
+  // Draw one mirrored wedge using clipping
+  function drawWedge(t, cfg) {
+    const { cx, cy, wedge, R, pts, loveBias, k, turn, hueDrift, zoom, asinMode } = cfg;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Wedge clip path
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0, R*1.1, -wedge/2, wedge/2, false);
+    ctx.closePath();
+    ctx.clip();
+
+    // Background radial glow per wedge
+    const g = ctx.createRadialGradient(0,0, R*0.0, 0,0, R*1.1);
+    g.addColorStop(0, `hsla(${(turn*360)%360}, 100%, 50%, 0.08)`);
+    g.addColorStop(1, `hsla(${(turn*360)%360}, 70%, 10%, 0.0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(-R, -R, 2*R, 2*R);
+
+    // Spiral / phyllotaxis points rendered as petals
+    const golden = parseFloat(document.getElementById('golden').value) * Math.PI / 180;
+
+    // Breath coupling
+    const bpmVal = parseFloat(bpm.value);
+    const breath = 0.18 * Math.sin(t * bpmVal * Math.PI / 30);
+
+    for (let i = 0; i < pts; i++) {
+      const a = i * golden + t * 0.08;
+      const r = Math.sqrt(i) / Math.sqrt(pts) * R * (0.82 + breath);
+
+      const th = (a % wedge) - wedge/2;
+      const rad = petalRadius(th, 18 + r*0.12, k, loveBias);
+
+      const x = Math.cos(th) * r * zoom;
+      const y = Math.sin(th) * r * zoom;
+
+      const h = (i * hueDrift * 20 + turn*360) % 360;
+      const s = 70 + 25 * Math.sin(i*0.003 + t*0.2);
+      const l = 45 + 15 * Math.sin(i*0.007 + t*0.15);
+
+      ctx.beginPath();
+      ctx.fillStyle = `hsla(${h}, ${s}%, ${l}%, 0.55)`;
+      ctx.ellipse(x, y, rad*0.55, rad, th, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    // Optional overlay: Flower of Life rings
+    if (asinMode) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.strokeStyle = 'hsla(190, 80%, 80%, 0.18)';
+      ctx.lineWidth = 1.0;
+      const rings = 6;
+      for (let j=1; j<=rings; j++) {
+        const rr = (R*0.17) * j;
+        ctx.beginPath(); ctx.arc(0,0, rr, -wedge/2, wedge/2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = (now - t0) / 1000; t0 = now;
+    if (!run) { requestAnimationFrame(frame); return; }
+
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+    const R = Math.min(canvas.width, canvas.height) * 0.46;
+
+    const wedge = 2*Math.PI / parseInt(mirrors.value, 10);
+    const pts = parseInt(points.value, 10);
+    const loveBias = parseFloat(love.value);
+    const hueDrift = parseFloat(hue.value);
+    const zoom = parseFloat(scaleRange.value);
+
+    const rand = rng(parseInt(seed.value,10));
+    const k = 3 + Math.floor(rand()*9);
+
+    const asinMode = asinModeChk.checked;
+
+    // Global vignette
+    const vg = ctx.createRadialGradient(cx, cy, R*0.2, cx, cy, R*1.2);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+    ctx.fillStyle = vg;
+
+    // Render mirrored wedges
+    for (let i=0; i<2*Math.PI; i+=wedge) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(i);
+      drawWedge(now*0.001, { cx:0, cy:0, wedge, R, pts, loveBias, k, turn: i/(2*Math.PI), hueDrift, zoom, asinMode });
+      ctx.restore();
+    }
+
+    // Center pulse + interactive hotspot
+    const bpmVal = parseFloat(bpm.value);
+    const pulse = 0.6 + 0.4 * (0.5 + 0.5*Math.sin(now * bpmVal * Math.PI / 3000));
+    ctx.save();
+    ctx.translate(cx, cy);
+    const rr = 18 + 26 * pulse;
+    const grad = ctx.createRadialGradient(0,0, rr*0.1, 0,0, rr);
+    grad.addColorStop(0, 'rgba(255,255,255,0.8)');
+    grad.addColorStop(1, 'rgba(125, 211, 252, 0.05)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(0,0, rr, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // Vignette overlay
+    ctx.fillStyle = vg; ctx.fillRect(0,0,canvas.width, canvas.height);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Click center toggles ASIN MODE
+  canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    const x = (e.clientX - rect.left) * ratio - canvas.width/2;
+    const y = (e.clientY - rect.top) * ratio - canvas.height/2;
+    const r = Math.hypot(x,y);
+    if (r < Math.min(canvas.width, canvas.height)*0.07) {
+      asinModeChk.checked = !asinModeChk.checked;
+    }
+  });
+})();
+</script>
+</body>
+</html>

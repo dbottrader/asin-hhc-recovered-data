@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Spiral Archive Visualizer</title>
+  <style>
+    body { background:black; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; color:white; }
+    canvas { border:1px solid #444; margin-bottom:10px; }
+    input { width:400px; padding:5px; text-align:center; }
+    button { margin-top:5px; padding:5px 10px; }
+  </style>
+</head>
+<body>
+<canvas id="spiral" width="600" height="600"></canvas>
+<input id="binaryInput" value="101100111000101010111000111">
+<button onclick="drawSpiral()">Draw Spiral</button>
+<button onclick="playSpiral()">Play Spiral</button>
+
+<script>
+const canvas = document.getElementById("spiral");
+const ctx = canvas.getContext("2d");
+ctx.translate(300,300);
+
+function drawSpiral(){
+  ctx.clearRect(-300,-300,600,600);
+  let binary = document.getElementById("binaryInput").value.split("");
+  let angle = 0, radius = 5;
+  
+  binary.forEach((bit,i) => {
+    angle += 0.4;
+    radius += 3;
+    const x = radius * Math.cos(angle);
+    const y = radius * Math.sin(angle);
+
+    ctx.beginPath();
+    ctx.arc(x,y, 5, 0, 2*Math.PI);
+    ctx.fillStyle = bit==="1" ? "lime" : "cyan";
+    ctx.fill();
+  });
+}
+
+function playSpiral(){
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let binary = document.getElementById("binaryInput").value.split("");
+  let t = audioCtx.currentTime;
+
+  binary.forEach((bit,i)=>{
+    let osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = bit==="1" ? 660 : 330; // high for 1, low for 0
+    osc.connect(audioCtx.destination);
+    osc.start(t + i*0.2);
+    osc.stop(t + i*0.2 + 0.15);
+  });
+}
+
+// Draw first spiral
+drawSpiral();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

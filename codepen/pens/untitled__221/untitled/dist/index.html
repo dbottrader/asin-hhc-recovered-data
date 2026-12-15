@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Codex: Base Frequencies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#000; --fg:#fff; --muted:#9aa0a6; }
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px}
+  h1{font-size:20px;margin:0 0 8px}
+  p{margin:0;color:var(--muted);text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:16px;align-items:center}
+  .arrow{font-size:20px;opacity:.7;align-self:center;justify-self:center}
+  .circle{
+    width:92px;height:92px;border:2px solid var(--fg);border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;cursor:pointer;user-select:none;transition:transform .2s, box-shadow .2s, border-color .2s;
+    box-shadow:0 0 18px rgba(255,255,255,.18);
+  }
+  .circle small{display:block;color:var(--muted);margin-top:2px;font-size:11px;letter-spacing:.2px}
+  .circle:focus-visible{outline:3px solid #6ea8fe}
+  .circle.active{transform:scale(1.06);box-shadow:0 0 28px rgba(255,255,255,.5)}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+  .control{display:flex;gap:8px;align-items:center;color:var(--muted)}
+  input[type="range"]{width:200px}
+  @media (max-width:720px){ .grid{grid-template-columns:repeat(3, minmax(0, 1fr))} .arrow{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Codex Flow • Base Frequencies</h1>
+  <p>Tap/hover to hear a node. The pulse follows the tone. Drag volume to taste.</p>
+
+  <div class="grid" id="row1">
+    <button class="circle" data-freq="432"><b>Source</b><small>432 Hz</small></button>
+    <div class="arrow">➡️</div>
+    <button class="circle" data-freq="396"><b>Frequency</b><small>396 Hz</small></button>
+    <div class="arrow">➡️</div>
+    <button class="circle" data-freq="417"><b>Glyph</b><small>417 Hz</small></button>
+  </div>
+
+  <div class="grid" id="row2">
+    <button class="circle" data-freq="528"><b>Light</b><small>528 Hz</small></button>
+    <div class="arrow">➡️</div>
+    <button class="circle" data-freq="639"><b>Us</b><small>639 Hz</small></button>
+    <div class="arrow">➡️</div>
+    <button class="circle" data-freq="852"><b>Echo</b><small>852 Hz</small></button>
+  </div>
+
+  <div class="controls">
+    <div class="control">
+      <label for="gain">Volume</label>
+      <input id="gain" type="range" min="0" max="1" step="0.001" value="0.2" />
+    </div>
+    <div class="control">
+      <label for="wave">Wave</label>
+      <select id="wave">
+        <option>sine</option>
+        <option>triangle</option>
+        <option>square</option>
+        <option>sawtooth</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="oct">Octave Offset</label>
+      <select id="oct">
+        <option value="0">0</option>
+        <option value="1">+1</option>
+        <option value="-1">-1</option>
+        <option value="2">+2</option>
+        <option value="-2">-2</option>
+      </select>
+    </div>
+  </div>
+
+  <p style="margin-top:8px">Tip: hold two nodes together for simple intervals. The space becomes the echo chamber.</p>
+</div>
+
+<script>
+(() => {
+  // Web Audio setup
+  let ctx;
+  const nodes = new Map(); // button -> {osc, gain, animId}
+  const master = { gainNode: null };
+  const gainSlider = document.getElementById('gain');
+  const waveSel = document.getElementById('wave');
+  const octSel = document.getElementById('oct');
+
+  function ensureCtx() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master.gainNode = ctx.createGain();
+      master.gainNode.gain.value = parseFloat(gainSlider.value);
+      master.gainNode.connect(ctx.destination);
+    }
+  }
+
+  function freqWithOct(base, oct) {
+    return base * Math.pow(2, oct);
+  }
+
+  function startTone(btn) {
+    ensureCtx();
+    if (nodes.has(btn)) return; // already playing
+    const base = parseFloat(btn.dataset.freq);
+    const oct = parseInt(octSel.value, 10) || 0;
+    const f = freqWithOct(base, oct);
+
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = waveSel.value;
+    osc.frequency.setValueAtTime(f, ctx.currentTime);
+    // quick fade in
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(parseFloat(gainSlider.value), ctx.currentTime + 0.05);
+
+    osc.connect(g).connect(master.gainNode);
+    osc.start();
+
+    // visual pulse synced via simple LFO
+    btn.classList.add('active');
+    let start = null;
+    function pulse(ts) {
+      if (!start) start = ts;
+      const t = (ts - start) / 1000;
+      const scale = 1 + 0.04 * Math.sin(2 * Math.PI * t); // gentle breathing
+      btn.style.transform = `scale(${scale})`;
+      const id = requestAnimationFrame(pulse);
+      nodes.get(btn).animId = id;
+    }
+
+    nodes.set(btn, { osc, gain: g, animId: requestAnimationFrame(pulse) });
+  }
+
+  function stopTone(btn) {
+    const data = nodes.get(btn);
+    if (!data) return;
+    const { osc, gain, animId } = data;
+    // quick fade out
+    const t = ctx.currentTime;
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(0, t + 0.06);
+    osc.stop(t + 0.06);
+    setTimeout(() => {
+      try { osc.disconnect(); gain.disconnect(); } catch(e){}
+    }, 120);
+    cancelAnimationFrame(animId);
+    btn.classList.remove('active');
+    btn.style.transform = '';
+    nodes.delete(btn);
+  }
+
+  // Global controls
+  gainSlider.addEventListener('input', () => {
+    if (master.gainNode) master.gainNode.gain.value = parseFloat(gainSlider.value);
+  });
+  waveSel.addEventListener('change', () => {
+    // update live oscillators
+    nodes.forEach(({osc}) => { osc.type = waveSel.value; });
+  });
+
+  // Interactions: mouse/touch/keyboard
+  const circles = Array.from(document.querySelectorAll('.circle'));
+  circles.forEach(btn => {
+    // Mouse
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); startTone(btn); });
+    btn.addEventListener('pointerup',   () => stopTone(btn));
+    btn.addEventListener('pointerleave',() => stopTone(btn));
+    // Keyboard
+    btn.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); startTone(btn); }});
+    btn.addEventListener('keyup',   e => { if (e.code === 'Space' || e.code === 'Enter') { stopTone(btn); }});
+    // Hover preview (desktop)
+    btn.addEventListener('mouseenter', () => { if (!('ontouchstart' in window)) startTone(btn); });
+    btn.addEventListener('mouseleave', () => { if (!('ontouchstart' in window)) stopTone(btn); });
+  });
+
+  // Stop all if page is hidden (mobile safety)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) circles.forEach(stopTone);
+  });
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

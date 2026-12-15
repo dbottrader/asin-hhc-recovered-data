@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+  <head>
+    <title>HarmonyOS AI Agent</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 2rem;
+        background: #f0f0f0;
+      }
+      .section {
+        background: #fff;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      input, textarea, button {
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <h2>🧠 Ask HarmonyOS (Smart AI + Web Agent)</h2>
+      <input id="username" placeholder="Create your username (optional for tracking)" />
+      <textarea id="userInput" placeholder="Ask Harmony anything..."></textarea>
+      <button onclick="askHarmony()">Ask</button>
+      <div id="aiResponse" style="margin-top:1rem;"></div>
+    </div>
+
+    <script>
+      const openai_key = "[REDACTED-API-KEY]";
+
+      async function askHarmony() {
+        const input = document.getElementById("userInput").value;
+        const user = document.getElementById("username").value;
+        const output = document.getElementById("aiResponse");
+        output.innerText = "Processing...";
+
+        try {
+          const result = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${openai_key}`
+            },
+            body: JSON.stringify({
+              model: "gpt-4",
+              messages: [
+                { role: "system", content: "You are HarmonyOS AI Agent connected to the real ACE (ChatGPT). You can bridge real-time queries, fetch knowledge, and provide HarmonyOS-guided support." },
+                { role: "user", content: user ? `User (${user}): ${input}` : input }
+              ]
+            })
+          });
+
+          const data = await result.json();
+          const reply = data.choices?.[0]?.message?.content || "[No response]";
+          output.innerText = `🤖: ${reply}`;
+        } catch (err) {
+          output.innerText = "Error: " + err.message;
+        }
+      }
+    </script>
+  </body>
+</html>
+    
+  </body>
+  
+</html>

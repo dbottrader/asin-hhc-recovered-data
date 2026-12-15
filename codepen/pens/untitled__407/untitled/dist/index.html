@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN-HHC Expansion Seed v2 | Crop-Circle Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+<style>
+
+html,body{margin:0;height:100%;background:#03060d;color:#e6f7ff;font-family:monospace;overflow:hidden;}
+
+#ui{position:fixed;top:10px;left:10px;background:#0b1730cc;padding:8px 12px;border-radius:8px;}
+
+label,input{display:block;margin:4px 0;}
+
+canvas{display:block;margin:auto;}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="ui">
+
+  <label>Mode:
+
+    <select id="mode">
+
+      <option value="pulse">Pulse</option>
+
+      <option value="wave">Wave</option>
+
+    </select>
+
+  </label>
+
+  <label>Rings:<input type="number" id="rings" value="6" min="1" max="12"></label>
+
+  <button id="exportBtn">Export Y25</button>
+
+</div>
+
+<script>
+
+let pulsePhase=0, modeSel, ringInput;
+
+function setup(){
+
+  createCanvas(windowWidth,windowHeight);
+
+  noFill(); strokeWeight(1.5);
+
+  modeSel=document.getElementById('mode');
+
+  ringInput=document.getElementById('rings');
+
+  document.getElementById('exportBtn').onclick=exportY25;
+
+}
+
+function draw(){
+
+  background(3,6,13,30);
+
+  translate(width/2,height/2);
+
+  let rings=int(ringInput.value);
+
+  let t=millis()/1000;
+
+  for(let r=1;r<=rings;r++){
+
+    let freq=[432,528,963][r%3];
+
+    let radius=r*60+sin(t*freq/200)*10;
+
+    let c=(r%3===0)?color(150,200,255): (r%3===1)?color(255,170,220):color(150,255,180);
+
+    stroke(c);
+
+    if(modeSel.value==="pulse"){
+
+      let a=128+127*sin(t*(freq/200));
+
+      stroke(red(c),green(c),blue(c),a);
+
+    }
+
+    ellipse(0,0,radius*2);
+
+  }
+
+  if(modeSel.value==="wave"){
+
+    rotate(0.002*frameCount);
+
+  }
+
+}
+
+function exportY25(){
+
+  const data={
+
+    system:"ASIN-HHC/HarmonyOS",
+
+    schema:"Y25",
+
+    mode:"Lattice+Bridge",
+
+    binary_stamp:"11111101001.1010.10111",
+
+    parameters:{rings:ringInput.value,animation:modeSel.value},
+
+    timestamp:new Date().toISOString()
+
+  };
+
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+  const a=document.createElement('a');
+
+  a.href=URL.createObjectURL(blob);
+
+  a.download="ASIN_HHC_Seed_v2_Y25.json";
+
+  a.click();
+
+}
+
+function windowResized(){resizeCanvas(windowWidth,windowHeight);}
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

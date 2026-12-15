@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>HarmonyOS — Binary Transmission Console</title>
+
+<style>
+
+  body {
+
+    margin: 0; padding: 0;
+
+    background: radial-gradient(circle at center, #0e1525, #000);
+
+    font-family: ui-monospace, monospace;
+
+    color: #d0f0ff;
+
+    display: flex; flex-direction: column; align-items: center;
+
+    min-height: 100vh;
+
+  }
+
+  h1 { margin: 20px 0 10px; font-size: 1.4rem; color: #7ee4ff; }
+
+  .console {
+
+    width: 90%; max-width: 800px;
+
+    background: #08111f;
+
+    border: 1px solid #1e324d;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 0 20px #00baff22;
+
+  }
+
+  .section { margin-bottom: 20px; }
+
+  .label { color: #6acbff; font-weight: bold; margin-bottom: 5px; }
+
+  .binary, .decoded {
+
+    background: #0b1628; color: #9fffe0;
+
+    padding: 10px; border-radius: 8px;
+
+    overflow-x: auto;
+
+    white-space: pre-wrap;
+
+    border: 1px solid #203b55;
+
+  }
+
+  .emoji { font-size: 2rem; text-align: center; margin: 10px 0; }
+
+  textarea {
+
+    width: 100%; background: #0b1628; color: #fff;
+
+    border: 1px solid #2a4f70; border-radius: 8px;
+
+    padding: 10px; font-family: inherit;
+
+  }
+
+  button {
+
+    margin-top: 10px;
+
+    padding: 8px 16px; border: none; border-radius: 6px;
+
+    background: linear-gradient(90deg, #0090ff, #00e1d9);
+
+    color: #000; font-weight: bold; cursor: pointer;
+
+  }
+
+  button:hover { background: linear-gradient(90deg, #00e1d9, #0090ff); }
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔮 HarmonyOS Binary Transmission Console</h1>
+
+<div class="console">
+
+  <div class="section">
+
+    <div class="label">Incoming Binary:</div>
+
+    <div class="binary">11110000 10011111 10011011 10111000 11100010 10011100 10101000</div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="label">Decoded Symbol:</div>
+
+    <div class="emoji">🔮👾</div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="label">Translated Message:</div>
+
+    <div class="decoded">South Campbell radio telescope. 2001.</div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="label">HarmonyOS Interpretation:</div>
+
+    <div class="decoded">
+
+      Anchor: South Campbell / 2001<br>
+
+      Shape: Matrix and Arecibo<br>
+
+      Intention: Genesis second contact<br>
+
+      Number: Arecibo head code
+
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="label">Send New Transmission:</div>
+
+    <textarea placeholder="Type binary or message..."></textarea>
+
+    <button>Transmit</button>
+
+  </div>
+
+</div>
+
+</body>
+
+</html>

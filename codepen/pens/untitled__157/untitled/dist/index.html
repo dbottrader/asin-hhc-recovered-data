@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #8 — Home Clearing Preset Maker</title>
+<style>
+:root{
+  --bg:#0c1123; --panel:#0f1731; --line:#1c2b4e; --ink:#e6f5ff; --mut:#99c4d9; --accent:#7fe6c9; --good:#8fffc1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #162850 0%, #0c1123 60%, #070b16 100%);color:var(--ink);
+     font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji,Emoji}
+header{padding:18px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+.badge{border:1px solid #2a6; color:#bfffd9; background:#113128; padding:4px 8px; border-radius:10px; font-size:11px}
+input[type="range"]{width:160px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+canvas{display:block;width:100%;max-width:100%;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.log{height:160px;overflow:auto;background:#0b172c;border:1px solid #173553;border-radius:10px;padding:8px;font-size:12px}
+.hint{color:#9ec7d6;font-size:12px}
+@media (max-width:900px){ .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #8 — Home Clearing Preset Maker</h1>
+  <div class="sub">Sample your room → detect spectral peaks → map to sacred ratios → export a balancing preset (JSON) + WAV.</div>
+</header>
+
+<main>
+  <section class="row">
+    <section class="card">
+      <h3>Listen & Analyze</h3>
+      <div class="pad">
+        <canvas id="cv" width="720" height="360"></canvas>
+        <div class="controls" style="margin-top:10px">
+          <button id="start">Start 10s Sample</button>
+          <button id="stop">Stop</button>
+          <span id="status" class="badge">idle</span>
+        </div>
+        <div class="kv" style="margin-top:8px">
+          <label>Sample length (s)</label> <input type="range" id="secs" min="4" max="20" value="10">
+          <label>Peaks to track</label> <input type="range" id="npeaks" min="2" max="8" value="4">
+          <label>Smoothing</label> <input type="range" id="smooth" min="0" max="95" value="70">
+          <label>Noise floor</label> <input type="range" id="floor" min="0" max="60" value="24">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Preset & Render</h3>
+      <div class="pad">
+        <div class="controls">
+          <label class="hint">Base (Hz)</label><input type="number" id="baseHz" value="432" style="width:90px">
+          <label class="hint">Chord gain</label><input type="range" id="gain" min="0" max="100" value="30">
+          <label class="hint">BPM (pulse)</label><input type="range" id="bpm" min="40" max="180" value="72">
+          <label class="hint">WAV length (s)</label><input type="range" id="wavlen" min="10" max="180" value="60">
+        </div>
+        <div class="controls" style="margin-top:8px">
+          <button id="makePreset">Make Preset</button>
+          <button id="renderWav">Render WAV</button>
+          <a id="dlJson" class="button" download="asin_home_clearing_preset.json" style="display:none"></a>
+          <a id="dlWav" class="button" download="asin_home_clearing.wav" style="display:none"></a>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <div class="hint">Detected Peaks (Hz → sacred ratio)</div>
+            <div id="peaksBox" class="mono log"></div>
+          </div>
+          <div>
+            <div class="hint">Generated Preset (JSON)</div>
+            <div id="presetBox" class="mono log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li>We scan live audio with a 2048-bin FFT, average the spectrum over N seconds, and pick the strongest peaks.</li>
+        <li>Each peak is mapped to the nearest sacred ratio from <span class="mono">[1, 5/4, 4/3, 3/2, 5/3, 2, φ]</span> relative to the base.</li>
+        <li>The **balancing chord** uses those mapped ratios with gentle φ-breath envelopes; WAV is rendered offline for clean playback.</li>
+        <li>Intent: wellness/creativity; keep volumes modest. This is not medical advice.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+// ---------- UI ----------
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const statusEl = q('#status');
+const secs = q('#secs'), npeaks = q('#npeaks'), smooth = q('#smooth'), floor = q('#floor');
+const baseHz = q('#baseHz'), gainEl = q('#gain'), bpm = q('#bpm'), wavlen = q('#wavlen');
+const peaksBox = q('#peaksBox'), presetBox = q('#presetBox');
+const dlJson = q('#dlJson'), dlWav = q('#dlWav');
+
+function q(s){ return document.querySelector(s); }
+function clear(){ ctx.fillStyle='#071426'; ctx.fillRect(0,0,cv.width,cv.height); }
+
+// ---------- Analysis state ----------
+let ac=null, mic=null, analyser=null, fft=null, frames=[], raf=null, sampling=false;
+
+const RATIOS = [1, 1.25, 1.3333333333, 1.5, 1.6666666667, 2, 1.6180339887]; // 1, 5/4, 4/3, 3/2, 5/3, 2, φ
+
+// ---------- Start/Stop sampling ----------
+q('#start').onclick = async ()=>{
+  if(sampling) return;
+  if(!ac){ ac = new (window.AudioContext||window.webkitAudioContext)(); }
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  mic = ac.createMediaStreamSource(stream);
+  analyser = ac.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = (+smooth.value)/100;
+  fft = new Uint8Array(analyser.frequencyBinCount);
+  mic.connect(analyser);
+  frames = [];
+  sampling = true;
+  statusEl.textContent = 'sampling…';
+  const ms = (+secs.value||10)*1000;
+  const t0 = performance.now();
+  loop();
+  setTimeout(()=>{ sampling=false; statusEl.textContent='done'; }, ms);
+};
+q('#stop').onclick = ()=>{ sampling=false; cancelAnimationFrame(raf); raf=null; statusEl.textContent='stopped'; };
+
+smooth.oninput = ()=>{ if(analyser){ analyser.smoothingTimeConstant=(+smooth.value)/100; } };
+
+// ---------- Render loop + collect ----------
+function loop(){
+  raf = requestAnimationFrame(loop);
+  if(!analyser) return;
+  analyser.getByteFrequencyData(fft);
+  if(sampling){ frames.push([...fft]); }
+  drawSpectrum(fft);
+}
+
+function drawSpectrum(arr){
+  clear();
+  const W=cv.width,H=cv.height;
+  ctx.strokeStyle='#7fe6c9aa'; ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<arr.length;i++){
+    const x = i/arr.length * W;
+    const y = H - (arr[i]/255)*H;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  }
+  ctx.stroke();
+}
+
+// ---------- Peak picking on averaged spectrum ----------
+function analyzeFrames(){
+  if(!frames.length) return {peaks:[], avg:null};
+  const bins = frames[0].length;
+  const avg = new Float32Array(bins);
+  for(const f of frames){ for(let i=0;i<bins;i++) avg[i]+=f[i]; }
+  for(let i=0;i<bins;i++) avg[i]/=frames.length;
+
+  const nf = +floor.value;
+  const peaks=[];
+  for(let i=2;i<bins-2;i++){
+    const v=avg[i];
+    if(v>avg[i-1] && v>avg[i+1] && v>nf){ peaks.push({bin:i, mag:v}); }
+  }
+  peaks.sort((a,b)=>b.mag-a.mag);
+  // de-duplicate nearby bins
+  const chosen=[];
+  for(const p of peaks){
+    if(chosen.every(c=>Math.abs(c.bin-p.bin)>6)){
+      chosen.push(p);
+      if(chosen.length>=+npeaks.value) break;
+    }
+  }
+  return {peaks:chosen, avg};
+}
+
+// ---------- Map to sacred ratios ----------
+function nearestRatio(mult){
+  let best={ratio:RATIOS[0], d:Math.abs(mult-RATIOS[0])};
+  for(const r of RATIOS){
+    const d=Math.abs(mult-r);
+    if(d<best.d) best={ratio:r,d};
+  }
+  return best;
+}
+
+// ---------- Build preset JSON ----------
+q('#makePreset').onclick = ()=>{
+  const res = analyzeFrames();
+  if(!ac || !res.peaks.length){ alert('No sample data yet. Click “Start 10s Sample”, wait, then “Make Preset”.'); return; }
+
+  const base = +baseHz.value || 432;
+  const binHz = ac.sampleRate / (analyser ? analyser.fftSize : 2048);
+
+  const lines=[];
+  const voices = res.peaks.map(p=>{
+    const hz = p.bin*binHz;
+    const mult = hz/base;
+    const match = nearestRatio(mult);
+    lines.push(`${hz.toFixed(1)} Hz  →  ${match.ratio.toFixed(3)}×  ⇒ ${ (base*match.ratio).toFixed(1)} Hz`);
+    return {ratio:+match.ratio.toFixed(6), target_hz:+(base*match.ratio).toFixed(2), level:0.33};
+  });
+
+  const preset = {
+    record_type:"ASIN::HomeClearingPreset",
+    version:"1.0",
+    base_hz: base,
+    bpm: +bpm.value || 72,
+    voices,
+    envelope: {breath_hz: 0.1*1.618, depth: 0.3, master_gain: (+gainEl.value/100)*0.5 },
+    render_seconds: +wavlen.value || 60,
+    notes: "Generated from room sample; sacred-ratio mapping; gentle φ-breath."
+  };
+
+  // UI
+  peaksBox.textContent = lines.join("\n");
+  presetBox.textContent = JSON.stringify(preset, null, 2);
+
+  // download link (JSON)
+  const blob = new Blob([JSON.stringify(preset,null,2)], {type:'application/json'});
+  dlJson.href = URL.createObjectURL(blob);
+  dlJson.textContent = 'Download JSON';
+  dlJson.style.display='inline-block';
+};
+
+// ---------- Render WAV offline ----------
+q('#renderWav').onclick = async ()=>{
+  if(!presetBox.textContent.trim()){ alert('Make a preset first.'); return; }
+  const preset = JSON.parse(presetBox.textContent);
+  const sr = 44100;
+  const dur = Math.max(5, Math.min(600, preset.render_seconds||60));
+  const off = new OfflineAudioContext(2, sr*dur, sr);
+
+  const master = off.createGain(); master.gain.value = preset.envelope.master_gain||0.2;
+  master.connect(off.destination);
+
+  // LFO for breath (φ)
+  const lfo = off.createOscillator(); lfo.type='sine';
+  const lfoG = off.createGain();
+  lfo.frequency.value = preset.envelope.breath_hz || 0.1618;
+  lfoG.gain.value = preset.envelope.depth || 0.3;
+  lfo.connect(lfoG).connect(master.gain);
+  lfo.start(0);
+
+  // Voices
+  const beat = 60/(preset.bpm||72);
+  (preset.voices||[]).slice(0,6).forEach((v,i)=>{
+    const osc = off.createOscillator(); osc.type='sine';
+    const g = off.createGain(); g.gain.value = 0.0001;
+    osc.frequency.value = v.target_hz || (preset.base_hz*(v.ratio||1));
+    osc.connect(g).connect(master);
+    // gentle BPM-synced pulsing
+    let t=0; while(t<dur){
+      const on = t + i*0.03;
+      g.gain.setValueAtTime(0.0001, on);
+      g.gain.linearRampToValueAtTime((v.level||0.33)* (preset.envelope.master_gain||0.2), on+beat*0.08);
+      g.gain.exponentialRampToValueAtTime(0.0002, on+beat*0.92);
+      t += beat;
+    }
+    osc.start(0); osc.stop(dur);
+  });
+
+  const buffer = await off.startRendering();
+  const wavBlob = bufferToWav(buffer);
+  dlWav.href = URL.createObjectURL(wavBlob);
+  dlWav.textContent = 'Download WAV';
+  dlWav.style.display='inline-block';
+};
+
+// ---------- WAV encoder ----------
+function bufferToWav(buffer){
+  const numOfChan = buffer.numberOfChannels;
+  const length = buffer.length * numOfChan * 2 + 44;
+  const ab = new ArrayBuffer(length);
+  const dv = new DataView(ab);
+  let offset = 0;
+  function writeStr(s){ for(let i=0;i<s.length;i++) dv.setUint8(offset++, s.charCodeAt(i)); }
+  function write16(v){ dv.setUint16(offset, v, true); offset+=2; }
+  function write32(v){ dv.setUint32(offset, v, true); offset+=4; }
+
+  // RIFF header
+  writeStr('RIFF'); write32(length-8); writeStr('WAVE');
+  writeStr('fmt '); write32(16); write16(1); write16(numOfChan); write32(buffer.sampleRate);
+  const byteRate = buffer.sampleRate * numOfChan * 2;
+  write32(byteRate); write16(numOfChan*2); write16(16);
+  writeStr('data'); write32(length-44);
+
+  // interleave
+  const ch = [];
+  for(let i=0;i<numOfChan;i++) ch.push(buffer.getChannelData(i));
+  const interleaved = new Float32Array(buffer.length*numOfChan);
+  let idx=0;
+  for(let i=0;i<buffer.length;i++){
+    for(let c=0;c<numOfChan;c++){ interleaved[idx++] = ch[c][i]; }
+  }
+  // float -> 16-bit
+  for(let i=0;i<interleaved.length;i++){
+    let s = Math.max(-1, Math.min(1, interleaved[i]));
+    dv.setInt16(offset, s<0 ? s*0x8000 : s*0x7FFF, true); offset+=2;
+  }
+  return new Blob([ab], {type:'audio/wav'});
+}
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

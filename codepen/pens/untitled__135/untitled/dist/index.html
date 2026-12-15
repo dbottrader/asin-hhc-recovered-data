@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #8 — Starlight Projector (v8.1, Phone-Friendly)</title>
+<style>
+  :root{--bg:#0b0e13;--ink:#eaf2ff;--muted:#8fa2bf;--line:#23314b;--ok:#99f3d1;--love:#ff66c4}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto}
+  .wrap{max-width:1200px;margin:22px auto;padding:12px}
+  h1{margin:.2rem 0 .6rem 0}
+  .grid{display:grid;gap:14px;grid-template-columns:1.1fr .9fr}
+  .card{background:#121826;border:1px solid #1d2a41;border-radius:14px;padding:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button,input,textarea,select{background:#0f1725;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+  button{cursor:pointer} textarea{min-height:84px;width:100%;font-family:ui-monospace,Consolas}
+  .pill{padding:.25rem .6rem;border:1px solid #2a3a57;border-radius:999px;font-size:.8rem}
+  #stage{position:relative;aspect-ratio:3/2;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#07101e}
+  canvas{display:block;width:100%;height:100%}
+  #glyphSvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  small{color:var(--muted)}
+  .meter{height:10px;border-radius:8px;background:#11192a;border:1px solid #1f2b44;overflow:hidden}
+  .meter>div{height:100%;width:0%;background:linear-gradient(90deg,#73e3bf,#b1ffe3)}
+  .love{color:var(--love)}
+  @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ASIN • Device #8 — <span class="love">Starlight Projector</span> (v8.1)</h1>
+  <small>Now with <b>Glyph Library Dock</b>: paste JSON directly, learn it, and it auto-saves on your phone.</small>
+
+  <div class="grid" style="margin-top:10px">
+    <!-- LEFT: Stage -->
+    <div class="card">
+      <div id="stage">
+        <canvas id="sky" width="1200" height="800" aria-label="starfield"></canvas>
+        <svg id="glyphSvg" viewBox="0 0 1200 800" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button data-act="render">Render</button>
+        <button data-act="animate">Animate</button>
+        <button data-act="freeze">Freeze</button>
+        <button data-act="exportPNG">Export PNG</button>
+        <button data-act="exportSVG">Export SVG</button>
+        <span id="state" class="pill">idle</span>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div style="flex:1">
+          <small>Coherence (balance+symmetry)</small>
+          <div class="meter"><div id="cohBar"></div></div>
+        </div>
+        <span id="cohLabel" class="pill">0%</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Controls -->
+    <div class="card">
+      <h3>Input → Decode</h3>
+      <textarea id="text">WE ARE ONE</textarea>
+      <div class="row">
+        <button data-act="textToBits">Text → Bits</button>
+        <button data-act="clearText">Clear</button>
+        <span id="bitsCount" class="pill">bits: 0</span>
+      </div>
+      <textarea id="bits" placeholder="Or paste 0101…"></textarea>
+
+      <div class="row" style="margin-top:8px">
+        <label>Seed Hz <input id="seedHz" type="number" value="432" style="width:90px"/></label>
+        <label>Love-bias <input id="love" type="range" min="0" max="100" value="60"/></label>
+        <span id="loveVal" class="pill love">60%</span>
+      </div>
+
+      <h3 style="margin-top:10px">Style / Mapping</h3>
+      <div class="row">
+        <select id="constel">
+          <option value="nn">Nearest-Neighbor Path</option>
+          <option value="rings">Polar Rings</option>
+          <option value="grid">Golden Grid</option>
+        </select>
+        <select id="glyphMode">
+          <option value="crop">Crop-Circle Rings</option>
+          <option value="glyph">Glyph Strokes</option>
+          <option value="hex">Hex Lattice</option>
+        </select>
+        <select id="color">
+          <option value="aurora">Aurora</option>
+          <option value="royal">Royal</option>
+          <option value="rose">Rose</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- New: Glyph Library Dock -->
+  <div class="card" style="margin-top:12px">
+    <h3>Glyph Library Dock (paste JSON here)</h3>
+    <small>Phone-safe: paste JSON, tap <b>Learn</b>. It auto-saves locally and loads next time.</small>
+    <textarea id="glyphJson" placeholder='[{"type":"ring","cx":600,"cy":400,"r":120,"weight":1}]'></textarea>
+    <div class="row" style="margin-top:8px">
+      <button data-act="learnFromText">Learn</button>
+      <button data-act="saveGlyphs">Save Locally</button>
+      <button data-act="loadGlyphs">Load Local</button>
+      <button data-act="resetGlyphs">Reset</button>
+      <span id="learnStatus" class="pill">no glyphs loaded</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Decoded Text</h3>
+    <textarea id="decoded" readonly></textarea>
+  </div>
+</div>
+
+<script>
+/* v8.1 — Starlight Projector with Glyph Library Dock (all private scope) */
+(function(){
+  const $=s=>document.querySelector(s), on=(el,ev,fn)=>el.addEventListener(ev,fn);
+  const ENC=new TextEncoder(), DEC=new TextDecoder();
+  const sky=$("#sky"), ctx=sky.getContext("2d"), svg=$("#glyphSvg"), state=$("#state");
+  const cleanBits=s=>(s||"").replace(/[^01]/g,"");
+  const textToBits=t=>[...ENC.encode(t||"")].map(b=>b.toString(2).padStart(8,"0")).join("");
+  const bitsToText=b=>{const c=cleanBits(b), arr=Uint8Array.from((c.match(/.{1,8}/g)||[]).map(x=>parseInt(x,2))); try{return DEC.decode(arr)}catch{return ""}};
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const hash32 = str => { let h=2166136261>>>0; for(let i=0;i<str.length;i++){h^=str.charCodeAt(i); h=(h*16777619)>>>0;} return h; };
+  const prng = (seed)=>{ let x=seed|0||123456789; return ()=>{x^=x<<13; x^=x>>>17; x^=x<<5; return (x>>>0)/4294967296;} };
+  function setStatus(msg){ state.textContent=msg; }
+  function setCoh(p){ $("#cohBar").style.width=Math.round(p*100)+"%"; $("#cohLabel").textContent=Math.round(p*100)+"%"; }
+  function bitCoherence(bits){ const b=cleanBits(bits); if(!b.length) return 0;
+    const ones=[...b].reduce((a,c)=>a+(c==="1"),0)/b.length; const balance=1-Math.abs(ones-0.5)/0.5;
+    const half=Math.floor(b.length/2), L=b.slice(0,half), R=b.slice(-half).split("").reverse().join("");
+    let m=0; for(let i=0;i<half;i++) if(L[i]===R[i]) m++; const sym=half?m/half:0; return 0.6*balance+0.4*sym;
+  }
+  const palettes={ aurora:t=>`hsl(${200+60*t} 70% ${60+20*t}%)`, royal:t=>`hsl(${260+20*t} 70% ${58-8*t}%)`, rose:t=>`hsl(${330-40*t} 75% ${65-10*t}%)` };
+
+  /* ---------- Starfield / Constellations ---------- */
+  function renderStarfield(bits){
+    const seed=hash32(bits.slice(0,512)||"seed"), rnd=prng(seed), love=(+$("#love").value||0)/100;
+    ctx.fillStyle="#07101e"; ctx.fillRect(0,0,sky.width,sky.height);
+    const g=ctx.createRadialGradient(sky.width*.5,sky.height*.6,80, sky.width*.5,sky.height*.6, Math.max(sky.width,sky.height)*.9);
+    g.addColorStop(0,"#0b1a33"); g.addColorStop(1,"#050b17"); ctx.fillStyle=g; ctx.fillRect(0,0,sky.width,sky.height);
+    const count=800, cx=sky.width/2, cy=sky.height/2, R=Math.min(cx,cy)*.95;
+    const bias=r=>{ if(love<=.02) return r; const bands=[.18,.32,.5,.72,.86]; let n=bands.reduce((m,v)=>Math.abs(v-r)<Math.abs(m-r)?v:m,bands[0]); return r*(1-love)+n*love; };
+    for(let i=0;i<count;i++){
+      const a=2*Math.PI*(rnd() + (love>.4? Math.round(rnd()*12)/12*love*.6 : 0));
+      const r=bias(Math.pow(rnd(), .7));
+      const x=cx+Math.cos(a)*R*r, y=cy+Math.sin(a)*R*r, s=(rnd()**2)*2.2 + love*.6;
+      ctx.fillStyle=palettes[$("#color").value](rnd()); ctx.globalAlpha=.9; ctx.fillRect(x,y,s,s);
+    } ctx.globalAlpha=1;
+  }
+  function constellationPoints(bits, mode){
+    const rnd=prng(hash32(bits||"c")), N=24, W=sky.width,H=sky.height,pad=60, pts=[];
+    if(mode==="rings"){ const cx=W/2,cy=H/2,R=Math.min(cx,cy)-pad, rings=6;
+      for(let i=0;i<N;i++){ const ring=Math.floor(rnd()*rings); const a=2*Math.PI*(i/N+(rnd()-.5)*.08); const r=(ring+.6)/rings; pts.push({x:cx+Math.cos(a)*R*r,y:cy+Math.sin(a)*R*r}); } }
+    else if(mode==="grid"){ const cols=6,rows=4;
+      for(let i=0;i<N;i++){ const c=i%cols, r=Math.floor(i/cols); const x=pad+(W-pad*2)*(c+.5)/cols+(rnd()-.5)*18; const y=pad+(H-pad*2)*(r+.5)/rows+(rnd()-.5)*18; pts.push({x,y}); } }
+    else { for(let i=0;i<N;i++) pts.push({x:pad+rnd()*(W-pad*2), y:pad+rnd()*(H-pad*2)}); }
+    return pts;
+  }
+  function nnPath(pts){ if(!pts.length) return []; const used=new Set(), path=[0]; used.add(0);
+    while(path.length<pts.length){ const last=pts[path[path.length-1]]; let best=-1,dmin=1e18;
+      for(let i=0;i<pts.length;i++){ if(used.has(i)) continue; const d=(pts[i].x-last.x)**2+(pts[i].y-last.y)**2; if(d<dmin){dmin=d; best=i;} }
+      used.add(best); path.push(best);
+    } return path;
+  }
+  function drawConstellation(bits){
+    const mode=$("#constel").value, pts=constellationPoints(bits,mode);
+    ctx.fillStyle="#cfe6ff"; for(const p of pts){ ctx.beginPath(); ctx.arc(p.x,p.y,2.2,0,Math.PI*2); ctx.fill(); }
+    const path=nnPath(pts); ctx.strokeStyle="#8ee9c7"; ctx.lineWidth=1.6; ctx.beginPath();
+    if(path.length){ ctx.moveTo(pts[path[0]].x,pts[path[0]].y); for(let i=1;i<path.length;i++){ const p=pts[path[i]]; ctx.lineTo(p.x,p.y);} } ctx.stroke();
+  }
+
+  /* ---------- Glyph painters (SVG) ---------- */
+  function clearSvg(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }
+  function svgEl(tag,attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; }
+  function drawCropCircle(bits){
+    clearSvg(); const W=1200,H=800,cx=W/2,cy=H/2, base=clamp(+$("#seedHz").value||432,20,2e4), love=(+$("#love").value||0)/100;
+    const rings=10, track=24, gap=6, pal=$("#color").value;
+    for(let r=0;r<rings;r++){ const R=80+r*(track+gap)+track/2, sectors=12+Math.floor((r+1)*2 + love*12);
+      for(let s=0;s<sectors;s++){ const i=(r*sectors+s)%bits.length; if(bits[i]!=="1") continue;
+        const a1=2*Math.PI*(s/sectors)-Math.PI/2, a2=2*Math.PI*((s+1)/sectors)-Math.PI/2;
+        const x1=cx+Math.cos(a1)*R, y1=cy+Math.sin(a1)*R, x2=cx+Math.cos(a2)*R, y2=cy+Math.sin(a2)*R;
+        const p=svgEl("path",{d:`M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}`,fill:"none",stroke:palettes[pal](r/(rings-1)),"stroke-width":track,opacity:.72}); svg.appendChild(p);
+      }
+    }
+    svg.appendChild(svgEl("circle",{cx:cx,cy:cy,r:10,fill:"#9fd6ff"}));
+    const label=svgEl("text",{x:cx+14,y:cy+4,fill:"#9fb6d1","font-size":"12"}); label.textContent=Math.round(base)+" Hz"; svg.appendChild(label);
+  }
+  function drawGlyphStrokes(bits){
+    clearSvg(); const W=1200,H=800,cx=W/2,cy=H/2, pal=$("#color").value, love=(+$("#love").value||0)/100;
+    const step=12, turns=120; let a=-Math.PI/2, x=cx, y=cy, t=0;
+    for(let i=0;i<turns;i++){
+      const w=bits.slice(i*8,(i+1)*8), v=parseInt(w||"0",2), da=((v%7)-3)*0.22*(1+love*0.6), len=step*(1+((v>>3)&3)*0.3);
+      const x2=x+Math.cos(a)*len, y2=y+Math.sin(a)*len;
+      svg.appendChild(svgEl("line",{x1:x,y1:y,x2:x2,y2:y2,stroke:palettes[pal]((i%30)/30),"stroke-width":1.8,opacity:.9}));
+      x=x2; y=y2; a+=da; t++; if(t%24===0){ const rot=(love>.5? Math.PI/3 : Math.PI/2); a+=rot; x=cx+Math.cos(a)*((t/24)%2?80:140); y=cy+Math.sin(a)*((t/24)%2?80:140);}
+    }
+  }
+  function drawHexLattice(bits){
+    clearSvg(); const W=1200,H=800,cx=W/2,cy=H/2, pal=$("#color").value, love=(+$("#love").value||0)/100;
+    const r=30, layers=10, step=r*Math.sqrt(3);
+    for(let q=-layers;q<=layers;q++) for(let p=-layers;p<=layers;p++){
+      const x=cx+(p*step+q*step/2), y=cy+(q*1.5*r); if(x<-40||x>W+40||y<-40||y>H+40) continue;
+      const idx=((p+50)<<16)^(q+50), bit=bits[(idx>>>0)%bits.length]; if(bit!=="1") continue;
+      svg.appendChild(svgEl("circle",{cx:x,cy:y,r:r*.92,fill:"none",stroke:palettes[pal]((p*q&63)/63),"stroke-width":1.3,opacity:.45+.3*love}));
+    }
+  }
+
+  /* ---------- Learner (from TextArea + Local Save) ---------- */
+  const LS_KEY="asin_glyphs_json_v1";
+  let learnedSym=0;
+  function scoreGlyphs(arr){
+    // simple symmetry score: weight rings + equal-slope lines; honor "symmetry" hint if present
+    let rings=0, lines=0, equal=0, symHint=0, total=0;
+    for(const s of arr){
+      if(s.type==="ring"){ rings+= (s.weight||1); total++; if(s.symmetry) symHint += Math.min(1, (s.symmetry/12)*0.6); }
+      else if(s.type==="line"){ lines+= (s.weight||1); total++; if(Math.abs((s.x2-s.x1)-(s.y2-s.y1))<1e-3) equal++; }
+      else if(s.symmetry){ symHint += Math.min(1,(s.symmetry/12)*0.4); total++; }
+    }
+    const base = Math.min(1, (rings*0.6 + equal*0.4)/(total||1));
+    return clamp(base + symHint/(total||1), 0, 1);
+  }
+  function learnFromText(){
+    const raw=$("#glyphJson").value.trim();
+    if(!raw){ $("#learnStatus").textContent="empty"; learnedSym=0; return; }
+    try{
+      const arr=JSON.parse(raw);
+      learnedSym = scoreGlyphs(arr);
+      $("#learnStatus").textContent = "learned: "+Math.round(learnedSym*100)+"%";
+    }catch(e){
+      $("#learnStatus").textContent="invalid JSON";
+      learnedSym=0;
+    }
+  }
+  function saveLocal(){ try{ localStorage.setItem(LS_KEY, $("#glyphJson").value||""); $("#learnStatus").textContent="saved locally"; }catch{ $("#learnStatus").textContent="save failed"; } }
+  function loadLocal(){ try{ const v=localStorage.getItem(LS_KEY)||""; if(v){ $("#glyphJson").value=v; $("#learnStatus").textContent="loaded local"; } else { $("#learnStatus").textContent="no local data"; } }catch{ $("#learnStatus").textContent="load failed"; } }
+  function resetLocal(){ try{ localStorage.removeItem(LS_KEY); $("#glyphJson").value=DEFAULT_JSON.trim(); learnedSym=0; $("#learnStatus").textContent="reset to default"; }catch{} }
+
+  /* ---------- Render orchestration ---------- */
+  function renderAll(){
+    const bits = cleanBits($("#bits").value || textToBits($("#text").value||""));
+    $("#bits").value=bits; $("#bitsCount").textContent="bits: "+bits.length; $("#decoded").value=bitsToText(bits);
+    renderStarfield(bits); drawConstellation(bits);
+    const mode=$("#glyphMode").value; if(mode==="crop") drawCropCircle(bits); else if(mode==="glyph") drawGlyphStrokes(bits); else drawHexLattice(bits);
+    const coh=bitCoherence(bits), love=(+$("#love").value||0)/100, boost=clamp(coh*0.8 + love*0.15 + learnedSym*0.2,0,1);
+    setCoh(boost); setStatus("rendered");
+  }
+
+  /* ---------- Animation ---------- */
+  let anim=false, raf=null;
+  function loop(){
+    if(!anim) return;
+    ctx.globalCompositeOperation="lighter"; const pal=$("#color").value, N=60;
+    for(let i=0;i<N;i++){ const x=Math.random()*sky.width, y=Math.random()*sky.height; ctx.fillStyle=palettes[pal](Math.random()); ctx.globalAlpha=.08; ctx.fillRect(x,y,1.5,1.5); }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over"; raf=requestAnimationFrame(loop);
+  }
+
+  /* ---------- Events ---------- */
+  on(document,"input",ev=>{ if(ev.target.id==="love") $("#loveVal").textContent=ev.target.value+"%"; });
+  on(document,"click",ev=>{
+    const a=ev.target.closest("[data-act]")?.getAttribute("data-act"); if(!a) return;
+    if(a==="textToBits"){ $("#bits").value=textToBits($("#text").value||""); $("#bitsCount").textContent="bits: "+cleanBits($("#bits").value).length; $("#decoded").value=bitsToText($("#bits").value); }
+    if(a==="clearText"){ $("#text").value=""; $("#bits").value=""; $("#bitsCount").textContent="bits: 0"; $("#decoded").value=""; }
+    if(a==="render"){ anim=false; cancelAnimationFrame(raf); renderAll(); }
+    if(a==="animate"){ if(!anim){ anim=true; renderAll(); loop(); setStatus("animating"); } }
+    if(a==="freeze"){ anim=false; cancelAnimationFrame(raf); setStatus("frozen"); }
+    if(a==="exportPNG"){ try{ const data=new XMLSerializer().serializeToString(svg); const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(data); const img=new Image(); img.onload=()=>{ ctx.drawImage(img,0,0,sky.width,sky.height); downloadCanvas("starlight.png"); renderAll(); }; img.src=url; }catch{ downloadCanvas("starlight.png"); } }
+    if(a==="exportSVG"){ const data=new XMLSerializer().serializeToString(svg); safeDownload("starlight_glyphs.svg","image/svg+xml",data); }
+    if(a==="learnFromText"){ learnFromText(); renderAll(); }
+    if(a==="saveGlyphs"){ saveLocal(); }
+    if(a==="loadGlyphs"){ loadLocal(); learnFromText(); renderAll(); }
+    if(a==="resetGlyphs"){ resetLocal(); renderAll(); }
+  });
+
+  /* ---------- Downloads ---------- */
+  function downloadCanvas(name){ const a=document.createElement("a"); a.download=name; a.href=sky.toDataURL("image/png"); if(a.click) a.click(); else window.open(a.href,"_blank"); }
+  function safeDownload(filename,mime,dataStr){
+    try{ const blob=new Blob([dataStr],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; if(a.click) a.click(); else window.open(url,"_blank"); setTimeout(()=>URL.revokeObjectURL(url),1200);
+    }catch{ const url="data:"+mime+";charset=utf-8,"+encodeURIComponent(dataStr); window.open(url,"_blank"); }
+  }
+
+  /* ---------- Defaults & Boot ---------- */
+  const DEFAULT_JSON = `
+[
+  {"type":"meta","name":"CC Library mini","notes":"Concentric rings + 12-spoke hints"},
+  {"type":"ring","cx":600,"cy":400,"r":144,"weight":1.0,"symmetry":6},
+  {"type":"ring","cx":600,"cy":400,"r":233,"weight":0.95,"symmetry":12},
+  {"type":"ring","cx":600,"cy":400,"r":314,"weight":0.9,"symmetry":12},
+  {"type":"line","x1":600,"y1":400,"x2":600,"y2":100,"weight":0.95},
+  {"type":"line","x1":600,"y1":400,"x2":874,"y2":400,"weight":0.9},
+  {"type":"line","x1":600,"y1":400,"x2":326,"y2":400,"weight":0.9},
+  {"type":"hint","name":"hex-grid","cell":34,"weight":0.7,"symmetry":6}
+]`.trim();
+
+  // load default into textarea (or local override if present)
+  try{
+    const local = localStorage.getItem(LS_KEY);
+    $("#glyphJson").value = (local && local.trim().length) ? local : DEFAULT_JSON;
+  }catch{ $("#glyphJson").value = DEFAULT_JSON; }
+
+  // learn once on boot
+  learnFromText();
+
+  // initialize text/bits and render
+  $("#bits").value = textToBits($("#text").value||"");
+  $("#bitsCount").textContent = "bits: "+cleanBits($("#bits").value).length;
+  renderAll();
+})();
+</script>
+  <script>
+/* ===== ASIN • Device #8 — v8.2 Stability Patch (mobile-safe taps + robust controls) ===== */
+(function(){
+  const $ = s => document.querySelector(s);
+  const sky = $("#sky");
+  const ctx = sky.getContext("2d");
+  const svg = $("#glyphSvg");
+  const state = $("#state");
+
+  // ---- small utilities (we reuse existing globals if present) ----
+  const cleanBits = s => (s||"").replace(/[^01]/g,"");
+  const ENC = new TextEncoder();
+  const DEC = new TextDecoder();
+  const textToBits = t => [...ENC.encode(t||"")].map(b=>b.toString(2).padStart(8,"0")).join("");
+  const bitsToText = b => {
+    const c = cleanBits(b);
+    const arr = Uint8Array.from((c.match(/.{1,8}/g)||[]).map(x=>parseInt(x,2)));
+    try { return DEC.decode(arr); } catch { return ""; }
+  };
+
+  // expose minimal hooks to existing functions if they exist
+  const renderAll = window.renderAll || (()=>{ /* no-op fallback */ });
+  const downloadCanvas = window.downloadCanvas || (name=>{
+    const a=document.createElement("a"); a.download=name; a.href=sky.toDataURL("image/png");
+    setTimeout(()=>{ if(a.click) a.click(); else window.open(a.href,"_blank"); }, 50);
+  });
+  const safeDownload = window.safeDownload || ((filename,mime,dataStr)=>{
+    try {
+      const blob=new Blob([dataStr],{type:mime});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download=filename;
+      setTimeout(()=>{ if(a.click) a.click(); else window.open(url,"_blank"); URL.revokeObjectURL(url); }, 60);
+    } catch {
+      const url="data:"+mime+";charset=utf-8,"+encodeURIComponent(dataStr);
+      window.open(url,"_blank");
+    }
+  });
+
+  // ---- robust animate/freeze controller ----
+  let anim = false, raf = null;
+  function startAnim(){
+    if (anim) return;
+    anim = true;
+    toggleAnimButtons(true);
+    state.textContent = "animating";
+    loop();
+  }
+  function stopAnim(){
+    anim = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    toggleAnimButtons(false);
+    state.textContent = "frozen";
+  }
+  function loop(){
+    if (!anim) return;
+    // twinkle layer
+    ctx.globalCompositeOperation="lighter";
+    const N=60;
+    for(let i=0;i<N;i++){
+      const x=Math.random()*sky.width, y=Math.random()*sky.height;
+      ctx.fillStyle="rgba(200,255,240,0.08)";
+      ctx.fillRect(x,y,1.5,1.5);
+    }
+    ctx.globalCompositeOperation="source-over";
+    raf = requestAnimationFrame(loop);
+  }
+  function toggleAnimButtons(running){
+    document.querySelectorAll('[data-act="animate"]').forEach(b=>b.disabled=running);
+    document.querySelectorAll('[data-act="freeze"]').forEach(b=>b.disabled=!running);
+  }
+
+  // ---- reliable tap handler (click + pointerup) ----
+  function handleAction(a){
+    if (!a) return;
+
+    if (a==="textToBits"){
+      const t = $("#text").value || "";
+      $("#bits").value = textToBits(t);
+      $("#bitsCount").textContent = "bits: " + cleanBits($("#bits").value).length;
+      $("#decoded").value = bitsToText($("#bits").value);
+      return;
+    }
+    if (a==="clearText"){
+      $("#text").value=""; $("#bits").value=""; $("#decoded").value="";
+      $("#bitsCount").textContent="bits: 0"; return;
+    }
+    if (a==="render"){ stopAnim(); renderAll(); state.textContent="rendered"; return; }
+    if (a==="animate"){ renderAll(); startAnim(); return; }
+    if (a==="freeze"){ stopAnim(); return; }
+
+    if (a==="exportPNG"){
+      // paint SVG on top (if present), then export
+      try{
+        const data = new XMLSerializer().serializeToString(svg);
+        const url = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(data);
+        const img = new Image();
+        img.onload=()=>{ ctx.drawImage(img,0,0,sky.width,sky.height); setTimeout(()=>downloadCanvas("starlight.png"),50); };
+        img.src = url;
+      }catch{ setTimeout(()=>downloadCanvas("starlight.png"),60); }
+      return;
+    }
+    if (a==="exportSVG"){
+      try{
+        const data = new XMLSerializer().serializeToString(svg);
+        setTimeout(()=>safeDownload("starlight_glyphs.svg","image/svg+xml",data),70);
+      }catch{}
+      return;
+    }
+
+    if (a==="randomize"){
+      const t="STAR LOVE "+Math.floor(Math.random()*9999);
+      $("#text").value=t; $("#bits").value=textToBits(t);
+      renderAll(); return;
+    }
+    if (a==="loadLovePreset"){
+      $("#text").value="WE LOVE YOU";
+      $("#bits").value=textToBits("WE LOVE YOU");
+      $("#love").value=80; $("#loveVal").textContent="80%";
+      renderAll(); return;
+    }
+    if (a==="learnFromText" || a==="saveGlyphs" || a==="loadGlyphs" || a==="resetGlyphs"){
+      // let the original functions (from v8.1) handle these; then re-render
+      setTimeout(()=>{ renderAll(); }, 0);
+      return;
+    }
+  }
+
+  function delegate(ev){
+    const el = ev.target.closest("[data-act]");
+    if (!el) return;
+    const act = el.getAttribute("data-act");
+    handleAction(act);
+  }
+
+  // bind both click and pointerup (covers fast taps on mobile)
+  document.addEventListener("click", delegate, {passive:true});
+  document.addEventListener("pointerup", delegate, {passive:true});
+
+  // make sure freeze is in a sane state on load
+  toggleAnimButtons(false);
+})();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

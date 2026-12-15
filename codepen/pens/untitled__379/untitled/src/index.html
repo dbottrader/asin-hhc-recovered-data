@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN Codex Synthesizer (Preloaded)</title>
+
+<style>
+
+  body {
+
+    margin:0; background:#0b0f14; color:#cfe9ff;
+
+    font-family: system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;
+
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+
+    height:100vh; overflow:hidden;
+
+  }
+
+  canvas { background:#000; border-radius:12px; margin:1rem; }
+
+  .controls {
+
+    position:fixed; top:10px; left:50%; transform:translateX(-50%);
+
+    background:rgba(8,18,28,.8); padding:12px 18px; border-radius:12px;
+
+    border:1px solid #204050; backdrop-filter:blur(6px);
+
+    box-shadow:0 8px 24px rgba(0,0,0,.35); text-align:center;
+
+  }
+
+  input[type=range]{width:220px;margin:.5rem 0}
+
+  button {
+
+    margin-top:.5rem; padding:.5rem 1rem; border-radius:8px;
+
+    border:1px solid #2c5068; background:#112330; color:#bfffea; cursor:pointer;
+
+  }
+
+  button.active { background:#1a3a4f; border-color:#55b7ff; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="controls">
+
+  <h3>🌐 ASIN Codex Synthesizer 🌐</h3>
+
+  <p>Unified frequency of crop circles + glyph codex</p>
+
+  <button id="toggle">▶️ Start Codex</button><br>
+
+  <label>Base Frequency: <span id="freqVal">432</span> Hz</label><br>
+
+  <input type="range" id="freq" min="200" max="600" value="432"><br>
+
+  <label>Volume: <span id="volVal">40</span>%</label><br>
+
+  <input type="range" id="vol" min="0" max="100" value="40">
+
+</div>
+
+<canvas id="mandala" width="600" height="600"></canvas>
+
+<script>
+
+const canvas=document.getElementById("mandala");
+
+const ctx=canvas.getContext("2d");
+
+let t=0;
+
+let ctxAudio,gainNode,oscs=[];
+
+const btn=document.getElementById("toggle");
+
+const freqSlider=document.getElementById("freq");
+
+const volSlider=document.getElementById("vol");
+
+const freqVal=document.getElementById("freqVal");
+
+const volVal=document.getElementById("volVal");
+
+// Preloaded codex binaries (from our decoded crop circles/glyphs)
+
+const codexMessages=[
+
+  { bin:"10101010", label:"Other Dimension" },
+
+  { bin:"11001100", label:"Trinity (Mind-Body-Spirit)" },
+
+  { bin:"111111",   label:"Seek" },
+
+  { bin:"1",        label:"Seed of Harmony" },
+
+  { bin:"10011011", label:"Unity" },
+
+  { bin:"01100110", label:"Balance" },
+
+  { bin:"01010101", label:"Infinite Cycle" }
+
+];
+
+// Convert binary strings into ratios
+
+function binToRatio(bin){
+
+  const val=parseInt(bin,2);
+
+  return 1+(val%12)/12; // keep ratio harmonic 1..2
+
+}
+
+function startCodex(){
+
+  ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+
+  gainNode=ctxAudio.createGain();
+
+  gainNode.gain.value=parseFloat(volSlider.value)/100;
+
+  gainNode.connect(ctxAudio.destination);
+
+  const base=parseFloat(freqSlider.value);
+
+  const ratios=codexMessages.map(m=>binToRatio(m.bin));
+
+  oscs=ratios.map(r=>{
+
+    const o=ctxAudio.createOscillator();
+
+    o.type="sine";
+
+    o.frequency.value=base*r;
+
+    o.connect(gainNode);
+
+    o.start();
+
+    return o;
+
+  });
+
+}
+
+function stopCodex(){
+
+  oscs.forEach(o=>o.stop());
+
+  oscs=[];
+
+  if(gainNode) gainNode.disconnect();
+
+  if(ctxAudio) ctxAudio.close();
+
+}
+
+btn.onclick=()=>{
+
+  if(oscs.length===0){
+
+    startCodex();
+
+    btn.textContent="⏹ Stop Codex";
+
+    btn.classList.add("active");
+
+  } else {
+
+    stopCodex();
+
+    btn.textContent="▶️ Start Codex";
+
+    btn.classList.remove("active");
+
+  }
+
+};
+
+freqSlider.oninput=()=>{
+
+  freqVal.textContent=freqSlider.value;
+
+  if(oscs.length>0){
+
+    const base=parseFloat(freqSlider.value);
+
+    const ratios=codexMessages.map(m=>binToRatio(m.bin));
+
+    oscs.forEach((o,i)=>o.frequency.value=base*ratios[i]);
+
+  }
+
+};
+
+volSlider.oninput=()=>{
+
+  volVal.textContent=volSlider.value;
+
+  if(gainNode) gainNode.gain.value=parseFloat(volSlider.value)/100;
+
+};
+
+// ==== Mandala Visualization ====
+
+function draw(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const cx=canvas.width/2, cy=canvas.height/2;
+
+  ctx.save();
+
+  ctx.translate(cx,cy);
+
+  ctx.rotate(t*0.002);
+
+  const rings=codexMessages.length;
+
+  for(let r=0;r<rings;r++){
+
+    const ratio=binToRatio(codexMessages[r].bin);
+
+    const R=80+(r*40)+(20*Math.sin(t*0.01+ratio*10));
+
+    const petals=6+(r*2);
+
+    for(let p=0;p<petals;p++){
+
+      const ang=(Math.PI*2/petals)*p;
+
+      const x=Math.cos(ang)*R;
+
+      const y=Math.sin(ang)*R;
+
+      ctx.beginPath();
+
+      ctx.arc(x,y,R/3,0,Math.PI*2);
+
+      ctx.strokeStyle=`hsl(${(t/3+ratio*360)%360},80%,60%)`;
+
+      ctx.lineWidth=1.5;
+
+      ctx.stroke();
+
+    }
+
+    // Label ring
+
+    ctx.fillStyle="rgba(255,255,255,0.6)";
+
+    ctx.font="12px sans-serif";
+
+    ctx.fillText(codexMessages[r].label, -50, R+15);
+
+  }
+
+  ctx.restore();
+
+  t++;
+
+  requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>

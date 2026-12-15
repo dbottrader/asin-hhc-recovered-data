@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Spiral Roadmap (Devices 1–15)</title>
+<style>
+:root{--bg:#071227;--ink:#e6f7ff;--mut:#9fc7dd;--line:#203356;--card:#0b1730}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% 50%,#0a1226,#060b18);color:var(--ink);font:500 14px/1.6 system-ui}
+h1{margin:0;padding:14px 16px;border-bottom:1px solid #203356;font-weight:800}
+main{max-width:1100px;margin:14px auto;padding:12px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:#cfe9ff;text-transform:uppercase}
+.pad{padding:12px}
+.grid{display:grid;gap:10px}
+.two{grid-template-columns:1.2fr .8fr}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+button{background:#112330;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);cursor:pointer}
+button:hover{background:#173a55}
+small,.mut{color:var(--mut)}
+#spiral{width:100%;height:520px;background:#020d1f;border:1px solid #223;border-radius:12px;display:block}
+.badge{padding:2px 8px;border:1px solid #335;border-radius:999px;background:#061429;color:#9fe2ff;font-size:.8em}
+.kv{display:flex;gap:6px;align-items:center}
+input,select{background:#071227;border:1px solid var(--line);border-radius:10px;padding:6px 8px;color:var(--ink);font:inherit}
+</style>
+
+<h1>ASIN • Spiral Roadmap</h1>
+<main>
+  <section class="card">
+    <h3>Spiral Overview</h3>
+    <div class="pad grid two">
+      <div>
+        <svg id="spiral" viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg" aria-label="spiral roadmap"></svg>
+      </div>
+      <div>
+        <div class="kv" style="margin-bottom:8px">
+          <span class="badge">Click a node on the spiral to load details →</span>
+        </div>
+        <div id="detail" class="pad" style="background:#071a33;border:1px solid #1c2a4b;border-radius:12px">
+          <h2 id="d_title" style="margin:.2rem 0">—</h2>
+          <p id="d_purpose" class="mut">Select a device on the spiral.</p>
+          <ul id="d_points" style="margin:.4rem 0 0 1rem"></ul>
+          <p id="d_status" class="badge">Status: —</p>
+        </div>
+        <div style="margin-top:10px" class="mut">
+          Legend: inner rings = foundations (1–4), mid rings = comms/biology (5–8), outer rings = energy/propulsion/healing/sync (9–15).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Spiral Storage Mini-Spec (STF-1)</h3>
+    <div class="pad">
+      <p class="mut">We already encode messages as rings/sectors in Device #6. This formalizes it so every app saves/reads the same way:</p>
+      <pre style="white-space:pre-wrap;background:#061429;border:1px solid #173050;border-radius:10px;padding:10px;overflow:auto">
+STF-1 (Spiral Tape Format v1)
+- header.magic      = "STF1"
+- header.version    = 1
+- layout.mode       = "rings" | "single_spiral"
+- layout.rings      = uint16   (e.g., 6)
+- layout.sectors    = uint16   (e.g., 64)    // per ring if mode=rings
+- layout.start_deg  = float    (e.g., -90)
+- layout.dir        = "cw" | "ccw"
+- mapping.bit_order = "ring_major" | "sector_major"
+- payload.bits      = "0101..."
+- audio.base_hz     = float    (e.g., 432)
+- audio.low_mul     = string   (e.g., "1" or "6/5")
+- audio.high_mul    = string   (e.g., "3/2")
+- audio.bpm         = float
+- audio.duty        = float (0..100)
+- seal.sha256       = SHA-256( payload.bits + "|" + JSON(layout+audio) )
+
+Addressing:
+  rings/sectors map to a spiral address:
+  addr = { ring:0..R-1, sector:0..S-1 }  → bit index depending on mapping.
+
+SVG/Canvas rendering:
+  fill = '1', gap = '0' (or inverted by theme); export carries header JSON in <desc>.
+      </pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>UI ↔ Schematic ↔ Hardware Bridge</h3>
+    <div class="pad">
+      <ul>
+        <li><b>Embedded schematic layer:</b> every device page shows a compact “Hardware” tab with: block diagram (SVG), parts list, and an <i>interface spec</i> (pinout, baud, optical/audio envelopes).</li>
+        <li><b>One JSON, three targets:</b> the same STF-1 JSON populates: (a) the UI, (b) a printable SVG mask/PCB overlay, (c) firmware stubs (UART BLE / I2C).</li>
+        <li><b>Safety rails:</b> max levels (audio/light), checksum/CRC, and Truth Seal so hardware runs only authentic patterns.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+const devices = [
+  {id:1,  name:"Device #1 — Frequency Emitter",      ring:1, theta:10,  status:"Done",
+   purpose:"Find the base frequency; gentle 432-family harmonics.",
+   points:["Crop link: 1996 Julia Set","Ratios = language of nature","Seed of later chords"]},
+  {id:2,  name:"Device #2 — Chord Mandala",          ring:1, theta:60,  status:"Done",
+   purpose:"Layer chords into rotating geometry (visual music).",
+   points:["Flower/Seed of Life grids","Phase-locked rings","UI shows chord lattice"]},
+  {id:3,  name:"Device #3 — Disk Decoder",           ring:1, theta:110, status:"Done",
+   purpose:"ASCII ↔ binary ↔ tone; translator between worlds.",
+   points:["Chilbolton Arecibo mapping","Packet framing","Export/Import"]},
+  {id:4,  name:"Device #4 — Trinity Glyph Lab",      ring:1, theta:160, status:"Done",
+   purpose:"Encode messages in trinity/spiral glyphs.",
+   points:["Crabwood disk inspiration","Binary-in-rings","Multi-phase visuals"]},
+  {id:5,  name:"Device #5 — DNA Resonator",          ring:2, theta:205, status:"Done",
+   purpose:"Map base pairs to harmonic ratios; animate helix.",
+   points:["Avebury DNA circle","A/T/C/G → 1,4/3,3/2,5/3","PNG + preset + seal"]},
+  {id:6,  name:"Device #6 — Spiral Crop Disk",       ring:2, theta:250, status:"Done",
+   purpose:"Rings/sectors write system; 2-FSK audio sweep.",
+   points:["Binary → spiral storage (STF-1)","PNG/SVG export","Truth Seal sha256"]},
+  {id:7,  name:"Device #7 — 2-FSK RX (Mic)",         ring:2, theta:295, status:"Done",
+   purpose:"Mic listener with Goertzel; bits → ASCII; seal verify.",
+   points:["Round-trip comms","Threshold & BPM lock","Scope meters"]},
+  {id:8,  name:"Device #8 — Harmonic Key Vault",     ring:3, theta:330, status:"Planned",
+   purpose:"Voiceprint + EM field → key seed; no mnemonics.",
+   points:["Mandelbrot recursion","Spectral + HRV entropy","Derive wallet from you"]},
+  {id:9,  name:"Device #9 — Energy Harvester",       ring:3, theta:15,  status:"Planned",
+   purpose:"Resonant coils + crystal plates harvest patterned energy.",
+   points:["Barbell couplers","Audio↔EM transduction","Off-grid nodes"]},
+  {id:10, name:"Device #10 — Gravity Lens",          ring:3, theta:60,  status:"Planned",
+   purpose:"Torus fields & lattices for lift/anti-gravity prototypes.",
+   points:["Calendar/star maps","Field geometry drivers","Safety envelopes"]},
+  {id:11, name:"Device #11 — Akashic Synchronizer",  ring:4, theta:100, status:"Planned",
+   purpose:"Planetary sync pulses; resilient global memory.",
+   points:["Timewheel circles","CRDT-like merge","Redundant seals"]},
+  {id:12, name:"Device #12 — Optical Quantum Bridge",ring:4, theta:140, status:"Planned",
+   purpose:"Spiral holography on entangled light channels.",
+   points:["Optical illusions → modes","Quantum-secure packets","Photon ledger"]},
+  {id:13, name:"Device #13 — Harmonic Healer",       ring:4, theta:180, status:"Planned",
+   purpose:"Directed frequency sets for tissue/DNA resonance.",
+   points:["Clinical presets","Dose duration gates","Consent + logs"]},
+  {id:14, name:"Device #14 — Dimensional Doorway",   ring:4, theta:220, status:"Planned",
+   purpose:"Recursive geometries modulate conscious state safely.",
+   points:["Tesseract cubes","Guided session rails","Aftercare protocol"]},
+  {id:15, name:"Device #15 — Harmonic Ark",          ring:5, theta:270, status:"Planned",
+   purpose:"Planet-scale field: networked nodes maintain balance.",
+   points:["Mandalas with alignments","Epoch beacons","DAO stewardship"]}
+];
+
+const svg = document.getElementById('spiral');
+function draw(){
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const g = (name,attrs)=>{ const n=document.createElementNS('http://www.w3.org/2000/svg',name); for(const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  // rings
+  const rings=5, maxR=280, step=maxR/(rings+0.6);
+  for(let i=1;i<=rings;i++){
+    svg.appendChild(g('circle',{cx:0,cy:0,r:(i*step).toFixed(1),fill:'none',stroke:'#1b2a47','stroke-width':1.2}));
+  }
+  // nodes
+  devices.forEach(d=>{
+    const r = d.ring*step, a = (d.theta-90)*Math.PI/180;
+    const x = r*Math.cos(a), y = r*Math.sin(a);
+    const color = d.status==="Done" ? "#7af5c7" : "#9fd0ff";
+    svg.appendChild(g('circle',{cx:x,cy:y,r:8,fill:color,stroke:'#051224','stroke-width':1.5,'data-id':d.id}));
+    // label
+    const tx = g('text',{x:x+12,y:y+4,fill:'#d9ecff','font-size':'10','font-family':'ui-monospace'}); tx.textContent = d.id;
+    svg.appendChild(tx);
+  });
+
+  svg.addEventListener('click', e=>{
+    const n = e.target; const id = n.getAttribute && n.getAttribute('data-id'); if(!id) return;
+    const d = devices.find(x=>x.id==id); if(!d) return;
+    document.getElementById('d_title').textContent = d.name;
+    document.getElementById('d_purpose').textContent = d.purpose;
+    const ul = document.getElementById('d_points'); ul.innerHTML='';
+    d.points.forEach(p=>{ const li=document.createElement('li'); li.textContent=p; ul.appendChild(li); });
+    document.getElementById('d_status').textContent = "Status: " + d.status;
+  });
+}
+draw();
+</script>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>

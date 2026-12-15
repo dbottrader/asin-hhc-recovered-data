@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN — Spiral Only (Archive + Flower)</title>
+<style>
+  :root{--bg:#000;--fg:#eee;--muted:#9ab;--cyan:#5dd9ff;--lime:#6df36d;--line:#161616}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  header h1{margin:0;font-size:16px}
+  main{padding:12px;display:grid;gap:12px}
+  .card{background:#0b0b0b;border:1px solid var(--line);border-radius:14px;padding:12px}
+  textarea,input[type="text"]{width:100%;background:#070707;color:#ddd;border:1px solid #1c1c1c;border-radius:10px;padding:10px}
+  button{background:#101010;color:#eee;border:1px solid #2a2a2a;border-radius:10px;padding:8px 12px;cursor:pointer}
+  button:hover{border-color:#3a3a3a}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .mini{font-size:12px;color:var(--muted)}
+  canvas{width:100%;height:auto;background:#000;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN — Spiral of Light (Solo)</h1>
+  <span class="mini">0→432 Hz • 1→864 Hz</span>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row">
+      <button id="presetSeal">Seal</button>
+      <button id="presetReset">Reset</button>
+      <button id="presetHello">Hello</button>
+    </div>
+    <textarea id="input" rows="4" placeholder="Paste binary (1010…), hex (0x48656c6c6f), or any text."></textarea>
+    <div class="row">
+      <button id="decode">Decode</button>
+      <span id="msg" class="mini">Waiting…</span>
+    </div>
+    <textarea id="bin" rows="3" placeholder="Binary appears here…" readonly></textarea>
+  </section>
+
+  <section class="card">
+    <canvas id="spiral" width="700" height="700" aria-label="Spiral of Light"></canvas>
+    <div class="row" style="margin-top:8px">
+      <label class="mini">Spiral Step</label><input id="step" type="range" min="0.15" max="0.6" step="0.01" value="0.36">
+      <label class="mini">Radius Gain</label><input id="gain" type="range" min="1.5" max="5" step="0.1" value="3">
+      <label class="mini">Flower</label><input id="flower" type="checkbox" checked>
+      <button id="draw">Draw</button>
+      <button id="play">Play</button>
+      <button id="save">Save PNG</button>
+    </div>
+    <p class="mini">1 = <span style="color:var(--lime)">lime</span> (864 Hz), 0 = <span style="color:var(--cyan)">cyan</span> (432 Hz).</p>
+  </section>
+</main>
+
+<script>
+/* ==== helpers ==== */
+const $=s=>document.querySelector(s);
+function isBin(s){return /^[01\s]+$/.test(s)&&/[01]/.test(s);}
+function hexToBytes(hex){hex=hex.replace(/^0x/i,'').replace(/\s+/g,'');if(hex.length%2)hex='0'+hex;const u=new Uint8Array(hex.length/2);for(let i=0;i<u.length;i++)u[i]=parseInt(hex.slice(i*2,i*2+2),16);return u;}
+const toBin=u8=>Array.from(u8).map(b=>b.toString(2).padStart(8,'0')).join('');
+function normalizeToBin(raw){
+  raw=raw.trim(); if(!raw) return "";
+  if(/^0x[0-9a-fA-F]+(?:\s|$)/.test(raw)){const bytes=hexToBytes(raw); const text=new TextDecoder().decode(bytes); return toBin(new TextEncoder().encode(text));}
+  if(isBin(raw)) return raw.replace(/\s+/g,'');
+  return toBin(new TextEncoder().encode(raw));
+}
+
+/* ==== presets ==== */
+const PRESETS={
+  seal:"111111101010101010101010101010101110001110001110101101101101101110101010101010101011111111",
+  reset:"1010101010101111110000001111111010101010101110001110001110",
+  hello:"Hello, ASIN 🌱 — Love & Light."
+};
+$("#presetSeal").onclick=()=>{$("#input").value=PRESETS.seal;};
+$("#presetReset").onclick=()=>{$("#input").value=PRESETS.reset;};
+$("#presetHello").onclick=()=>{$("#input").value=PRESETS.hello;};
+
+/* ==== decode ==== */
+$("#decode").onclick=()=>{
+  const bin=normalizeToBin($("#input").value);
+  $("#bin").value=bin;
+  $("#msg").textContent=bin?`Decoded ${bin.length} bits.`:"Nothing decoded.";
+  if(bin) draw(bin);
+};
+
+/* ==== spiral render ==== */
+const cv=$("#spiral"), ctx=cv.getContext('2d'); let flowerPhase=0;
+function drawFlower(ctx,cx,cy,R,rows=10){
+  ctx.save(); ctx.translate(cx,cy); ctx.globalAlpha=0.18+0.08*Math.sin(flowerPhase);
+  ctx.strokeStyle="#0a2230"; ctx.lineWidth=1; const step=R/rows;
+  for(let q=-rows;q<=rows;q++){ for(let r=-rows;r<=rows;r++){
+    const x=step*(Math.sqrt(3)*q + Math.sqrt(3)/2*r);
+    const y=step*(3/2*r);
+    if(Math.hypot(x,y) < R*1.05){ ctx.beginPath(); ctx.arc(x,y, step, 0, Math.PI*2); ctx.stroke(); }
+  }} ctx.restore();
+}
+function draw(bin){
+  const w=cv.width,h=cv.height,cx=w/2,cy=h/2; ctx.clearRect(0,0,w,h);
+  if($("#flower").checked){ flowerPhase+=0.08; drawFlower(ctx,cx,cy,300,10); }
+  ctx.save(); ctx.translate(cx,cy);
+  let a=0,r=5; const step=+$("#step").value, gain=+$("#gain").value;
+  for(const bit of bin){
+    a+=step; r+=gain;
+    const x=r*Math.cos(a), y=r*Math.sin(a);
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+    const col = bit==='1' ? "#6df36d" : "#5dd9ff";
+    ctx.fillStyle=col; ctx.shadowColor=col; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+  }
+  ctx.restore();
+}
+$("#draw").onclick=()=>{ const b=$("#bin").value.trim(); if(b) draw(b); };
+
+/* ==== audio ==== */
+const AC = new (window.AudioContext||window.webkitAudioContext)();
+let stopAudio=null;
+function play(bin){
+  if(!bin) return;
+  if(stopAudio) stopAudio();
+  const t0=AC.currentTime+0.03, step=0.13, master=AC.createGain(); master.gain.value=0.11; master.connect(AC.destination);
+  [...bin].forEach((b,i)=>{
+    const f=b==='1'?864:432, o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=f;
+    const st=t0+i*step; g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(1,st+0.02); g.gain.linearRampToValueAtTime(0.0001,st+step-0.02);
+    o.connect(g).connect(master); o.start(st); o.stop(st+step);
+  });
+  stopAudio=()=>master.disconnect();
+}
+$("#play").onclick=()=>{ const b=$("#bin").value.trim(); if(b){ draw(b); play(b);} };
+$("#save").onclick=()=>{ const a=document.createElement('a'); a.download='ASIN_Spiral.png'; a.href=cv.toDataURL('image/png'); a.click(); };
+
+/* ==== warm start ==== */
+$("#input").value=PRESETS.hello; $("#decode").click();
+</script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

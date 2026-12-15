@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN • Codex Hub (Devices Launcher)</title>
+
+<style>
+
+  :root{--bg:#0b0b0c;--fg:#e9eef6;--mut:#9aa3b2;--card:#14161a;--line:#262a33;--accent:#9be7ff}
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Roboto}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+
+  h1{font-size:22px;margin:0 0 6px}
+
+  .mut{color:var(--mut)}
+
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1a1d23;color:var(--fg);font-weight:700;cursor:pointer}
+
+  .btn.ghost{background:transparent}
+
+  textarea{width:100%;min-height:120px;background:#0f1116;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  .pill{padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:#0f1116;color:#cfe3ff;font-size:12px}
+
+  footer{margin-top:14px;color:var(--mut);font-size:12px}
+
+</style>
+
+<div class="wrap">
+
+  <h1>AISN • Codex Hub</h1>
+
+  <div class="mut">Launch any device as a separate window. No installs, no GPU, just play.</div>
+
+  <div class="grid" id="cards"></div>
+
+  <div class="card" style="margin-top:12px">
+
+    <div class="row"><div class="pill">Add Your Own Device</div></div>
+
+    <textarea id="custom" placeholder="Paste a full single-file HTML device here (e.g., DMT ART, Aurora Flow variant, etc.)"></textarea>
+
+    <div class="row">
+
+      <button class="btn" id="launchCustom">Launch Custom</button>
+
+      <button class="btn ghost" id="clearCustom">Clear</button>
+
+    </div>
+
+  </div>
+
+  <footer>Tip: you can “Save as…” each launched window (File → Save Page As) to keep a copy. Works great for CodePen too.</footer>
+
+</div>
+
+<script>
+
+/* ============ BUILT-IN DEVICES (lite editions) ============ */
+
+/* 1) Harmonic Light Chimes — tiny, guaranteed audio */
+
+const APP_CHIMES = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>Harmonic Light Chimes — 432×n</title>
+
+<style>
+
+  html,body{height:100%;margin:0;background:#0b0b0c;color:#e9eef6;font-family:system-ui;display:grid;place-items:center}
+
+  .wrap{width:min(820px,96vw);padding:16px;background:#14161a;border:1px solid #262a33;border-radius:16px}
+
+  .pill{padding:4px 8px;border:1px solid #262a33;border-radius:999px;font-size:12px;color:#cfe3ff;background:#0f1116}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+
+  .pad{height:80px;border-radius:14px;border:1px solid #262a33;background:#1a1d23;display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden}
+
+  .pad .hz{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+
+  .btn{padding:10px 14px;border-radius:10px;border:1px solid #262a33;background:#1a1d23;color:#e9eef6;cursor:pointer;font-weight:700}
+
+  canvas{width:100%;height:140px;background:#0a0c10;border:1px solid #262a33;border-radius:10px;margin-top:12px}
+
+  #overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+
+  #panel{background:#101319;border:1px solid #262a33;padding:18px;border-radius:14px;text-align:center;max-width:340px}
+
+</style>
+
+<div id=overlay><div id=panel><h3>🔊 Unlock Audio</h3><p>Tap once to enable sound.</p><button class=btn id=unlockBtn>Enable</button></div></div>
+
+<div class=wrap>
+
+  <h2 style="margin:0 0 6px">Harmonic Light Chimes</h2>
+
+  <div style="display:flex;gap:10px;align-items:center"><div class=pill>Base: 432 Hz</div><div class=pill id=state>Audio: uninit</div></div>
+
+  <div class=grid id=pads></div>
+
+  <canvas id=scope width=760 height=140></canvas>
+
+</div>
+
+<script>
+
+(()=>{const BASE=432,$=s=>document.querySelector(s),padsEl=$('#pads'),scope=$('#scope'),stateEl=$('#state');
+
+const overlay=$('#overlay'),unlockBtn=$('#unlockBtn');let ctx,master,analyser,timeData,raf;
+
+[1,2,3,4,5,6,7,8].forEach(m=>{const d=document.createElement('div');d.className='pad';d.innerHTML='<div class=hz>'+BASE*m+' Hz</div>';d.onclick=()=>ring(m);padsEl.appendChild(d)});
+
+function ripple(el){const r=document.createElement('div');Object.assign(r.style,{position:'absolute',inset:'-20px',borderRadius:'50%',border:'2px solid #9be7ff',opacity:'0.8',transform:'scale(0.2)',transition:'transform .35s ease,opacity .35s ease'});el.appendChild(r);requestAnimationFrame(()=>{r.style.transform='scale(1)';r.style.opacity='0';});setTimeout(()=>r.remove(),360)}
+
+async function ensure(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);analyser=ctx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.85;master.connect(analyser);timeData=new Uint8Array(analyser.fftSize);scopeLoop()}if(ctx.state!=='running')await ctx.resume();stateEl.textContent='Audio: '+ctx.state}
+
+function scopeLoop(){if(raf)return;const c=scope.getContext('2d'),W=scope.width,H=scope.height;(function loop(){raf=requestAnimationFrame(loop);if(!analyser)return;analyser.getByteTimeDomainData(timeData);c.clearRect(0,0,W,H);c.strokeStyle='#98d0ff';c.lineWidth=2;c.beginPath();for(let i=0;i<timeData.length;i++){const x=i/(timeData.length-1)*W,v=(timeData[i]-128)/128,y=H/2+v*(H*.45);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()})()}
+
+async function ring(m){await ensure();const f=BASE*m;const pad=[...padsEl.children][m-1];ripple(pad);const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=0;o.connect(g);g.connect(master);const t=ctx.currentTime+.02;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.linearRampToValueAtTime(0,t+.25);o.start(t);o.stop(t+.27)}
+
+async function unlock(){await ensure();if(ctx&&ctx.state==='running')overlay.style.display='none'}
+
+unlockBtn.onclick=unlock;['click','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));})();
+
+</script>`;
+
+/* 2) Mandala Kaleido-Synth — compact */
+
+const APP_MANDALA = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>Mandala Kaleido-Synth</title>
+
+<style>
+
+  body{margin:0;background:#0b0b0c;color:#e9eef6;font-family:system-ui;display:grid;place-items:center;height:100vh}
+
+  .wrap{width:min(980px,96vw);padding:14px;background:#14161a;border:1px solid #262a33;border-radius:16px}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .btn{padding:8px 12px;border-radius:10px;border:1px solid #262a33;background:#1a1d23;color:#e9eef6;font-weight:700;cursor:pointer}
+
+  canvas{width:100%;height:420px;background:#0a0c10;border:1px solid #262a33;border-radius:12px;margin-top:8px}
+
+</style>
+
+<div class=wrap>
+
+  <div class=row>
+
+    <button class=btn id=play>Play</button><button class=btn id=stop>Stop</button>
+
+    <label>Tempo <input id=tempo type=range min=40 max=200 value=90></label>
+
+    <label>Slices <input id=slices type=number min=4 max=16 value=8 style="width:70px"></label>
+
+    <label>Rings <input id=rings type=number min=3 max=8 value=6 style="width:70px"></label>
+
+    <button class=btn id=clear>Clear</button><button class=btn id=rand>Random</button>
+
+  </div>
+
+  <canvas id=mandala width=960 height=420></canvas>
+
+</div>
+
+<script>
+
+(()=>{const TAU=Math.PI*2,BASE=432,$=s=>document.querySelector(s),cv=$('#mandala'),cx=cv.getContext('2d');
+
+let S=8,R=6,dots=[],running=false,arm=0,lastCyc=0;function rr(r){const W=cv.width,H=cv.height,cx0=W/2,cy0=H/2,max=Math.min(cx0,cy0)-18;return 28+(max-28)*(r-1)/(R-1)}
+
+function draw(){const W=cv.width,H=cv.height,cx0=W/2,cy0=H/2;cx.clearRect(0,0,W,H);cx.strokeStyle='#223041';for(let r=1;r<=R;r++){cx.beginPath();cx.arc(cx0,cy0,rr(r),0,TAU);cx.stroke()}cx.strokeStyle='#1b2433';for(let i=0;i<S;i++){const a=i*TAU/S;cx.beginPath();cx.moveTo(cx0+Math.cos(a)*rr(1),cy0+Math.sin(a)*rr(1));cx.lineTo(cx0+Math.cos(a)*rr(R),cy0+Math.sin(a)*rr(R));cx.stroke()}if(running){cx.strokeStyle='#9be7ff';cx.lineWidth=2;cx.beginPath();cx.moveTo(cx0,cy0);cx.lineTo(cx0+Math.cos(arm)*rr(R),cy0+Math.sin(arm)*rr(R));cx.stroke()}for(const d of dots){for(let i=0;i<S;i++){const a=d.ang+i*TAU/S;const x=cx0+Math.cos(a)*rr(d.r),y=cy0+Math.sin(a)*rr(d.r);cx.fillStyle='rgba(155,231,255,.12)';cx.beginPath();cx.arc(x,y,10,0,TAU);cx.fill();cx.fillStyle='#9be7ff';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();}}}
+
+let actx,master;async function audio(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();master=actx.createGain();master.gain.value=.22;master.connect(actx.destination)} if(actx.state!=='running')await actx.resume()}
+
+function ping(r){if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=BASE*Math.max(1,Math.min(8,r));g.gain.value=0;o.connect(g);g.connect(master);const t=actx.currentTime+.01;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.015);g.gain.linearRampToValueAtTime(0,t+.14);o.start(t);o.stop(t+.16)}
+
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(running){const bpm=+$('#tempo').value,rev=bpm/60;arm=(arm+TAU*rev*dt)%TAU;const cyc=Math.floor(performance.now()/1000*rev);for(const d of dots){for(let i=0;i<S;i++){const a=(d.ang+i*TAU/S)%TAU;let diff=Math.atan2(Math.sin(arm-a),Math.cos(arm-a));if(Math.abs(diff)<TAU/(S*40)&&cyc!==lastCyc)ping(d.r);}}lastCyc=cyc}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const cx0=cv.width/2,cy0=cv.height/2;const ang=Math.atan2(y-cy0,x-cx0),dist=Math.hypot(x-cx0,y-cy0);let best=1,err=1e9;for(let i=1;i<=R;i++){const d=Math.abs(dist-rr(i));if(d<err){err=d;best=i}}const sec=TAU/S;dots.push({r:best,ang:(ang%sec+sec)%sec})});
+
+$('#play').onclick=async()=>{await audio();running=true};$('#stop').onclick=()=>running=false;$('#clear').onclick=()=>{dots.length=0;draw()};$('#rand').onclick=()=>{dots.length=0;for(let i=0;i<10;i++){dots.push({r:1+Math.floor(Math.random()*R),ang:Math.random()*TAU/S})}draw()};$('#slices').onchange=()=>{S=+$('#slices').value;draw()};$('#rings').onchange=()=>{R=+$('#rings').value;draw()};})();
+
+</script>`;
+
+/* 3) Aurora Flow Painter — compact */
+
+const APP_AURORA = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>Aurora Flow Painter</title>
+
+<style>
+
+  html,body{height:100%;margin:0;background:#05060a}
+
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(1200px 800px at 70% 30%,#0b1020 0%,#06080f 40%,#05060a 100%)}
+
+  .ui{position:fixed;left:12px;top:12px;display:flex;gap:8px;z-index:5}
+
+  .btn{padding:8px 12px;border:1px solid #1c2130;border-radius:12px;background:#121723;color:#e9eef6;font-weight:700}
+
+</style>
+
+<canvas id=c></canvas><div class=ui><button class=btn id=seed>✨ Random</button><button class=btn id=clear>🧹 Clear</button><button class=btn id=save>📷 Save</button></div>
+
+<script>
+
+(()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W=0,H=0,D=window.devicePixelRatio||1;function fit(){W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0)}addEventListener('resize',fit,{passive:true});fit();
+
+let nodes=[];function addNode(x,y){nodes.push({x,y})}
+
+const P=1200,parts=new Array(P).fill(0).map(()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,h:Math.random()*360}));
+
+function field(x,y,t){const s=.001,w=Math.sin((x+y)*s+t*.25),z=Math.cos((x-y)*s*1.2-t*.2);let fx=w*.8+z*.6,fy=z*.8-w*.6;for(const n of nodes){const dx=n.x-x,dy=n.y-y,d2=dx*dx+dy*dy+48,inv=1/d2;fx+=dx*inv*16;fy+=dy*inv*16}return{fx,fy}}
+
+function fade(a){ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(5,6,10,'+a+')';ctx.fillRect(0,0,W,H)}
+
+function draw(p){const ang=Math.atan2(p.vy,p.vx),h=(p.h+ang*30+performance.now()*0.02)%360;ctx.globalCompositeOperation='lighter';ctx.lineWidth=1.4;ctx.strokeStyle='hsla('+h+',80%,60%,.1)';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.8,p.y-p.vy*.8);ctx.stroke()}
+
+let last=performance.now();function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;fade(.06);const t=now*.001;for(const p of parts){const F=field(p.x,p.y,t);p.vx=(p.vx+F.fx)*.965;p.vy=(p.vy+F.fy)*.965;p.x+=p.vx;p.y+=p.vy;if(p.x<-8)p.x=W+8;if(p.x>W+8)p.x=-8;if(p.y<-8)p.y=H+8;if(p.y>H+8)p.y=-8;draw(p);}requestAnimationFrame(tick)}fade(1);requestAnimationFrame(tick);
+
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();addNode(e.clientX-r.left,e.clientY-r.top)});document.getElementById('clear').onclick=()=>{fade(1);nodes.length=0};document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.download='aurora.png';a.href=canvas.toDataURL('image/png');a.click()};document.getElementById('seed').onclick=()=>{nodes.length=0;for(let i=0;i<4;i++){addNode(W*(.2+.6*Math.random()),H*(.2+.6*Math.random()))}};})();
+
+</script>`;
+
+/* 4) DMT ART Interface — compact */
+
+const APP_DMT = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>DMT ART</title>
+
+<style>html,body{margin:0;height:100%;background:#05060a}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(1400px 900px at 60% 35%,#0a1022 0%,#080b16 40%,#05060a 100%)}</style>
+
+<canvas id=c></canvas>
+
+<script>
+
+(()=>{const cv=document.getElementById('c'),cx=cv.getContext('2d');let W=0,H=0,D=window.devicePixelRatio||1;function fit(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}addEventListener('resize',fit,{passive:true});fit();
+
+let strokes=[],drawing=false;cv.addEventListener('pointerdown',e=>{drawing=true;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;strokes.push({h:Math.random(),pts:[{x,y}]})});addEventListener('pointerup',()=>drawing=false,{passive:true});cv.addEventListener('pointermove',e=>{if(!drawing)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;strokes[strokes.length-1].pts.push({x,y})});
+
+function clear(a=1){cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(5,6,10,'+a+')';cx.fillRect(0,0,W,H)}
+
+function col(h){return 'hsl('+((h*360+200)%360)+' 90% 60%)'}
+
+function draw(t){const cx0=W/2,cy0=H/2,k=12,TAU=Math.PI*2,breath=1+.1*Math.sin(t*.0012),rot=t*.00018;clear(.06);
+
+cx.save();cx.translate(cx0,cy0); // backdrop rings
+
+for(let j=0;j<22;j++){const a=j/22*TAU+rot*.6,r=Math.min(cx0,cy0)*(.2+.7*j/22)*breath,x=Math.cos(a)*r,y=Math.sin(a)*r;cx.fillStyle=col((j/22+.2)%1);cx.globalAlpha=.05;cx.beginPath();cx.arc(x,y,12,0,TAU);cx.fill()}cx.restore();cx.globalAlpha=1;
+
+cx.save();cx.translate(cx0,cy0);cx.rotate(rot);cx.globalCompositeOperation='lighter';
+
+for(const s of strokes){if(s.pts.length<2)continue;for(let i=0;i<k;i++){const ang=i*TAU/k;cx.save();cx.rotate(ang);cx.scale(1,(i%2)?-1:1);cx.beginPath();let first=true;for(const p of s.pts){const x=(p.x-cx0)*breath,y=(p.y-cy0)*breath;if(first){cx.moveTo(x,y);first=false}else cx.lineTo(x,y)}cx.strokeStyle=col((s.h+i/k*.2+(t*.00002))%1);cx.lineWidth=3;cx.stroke();cx.restore();}}cx.restore();
+
+requestAnimationFrame(draw)}clear(1);requestAnimationFrame(draw);})();
+
+</script>`;
+
+/* 5) Starlight Resonator — compact */
+
+const APP_STARLIGHT = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>Starlight Resonator</title>
+
+<style>html,body{margin:0;height:100%;background:#000}canvas{display:block;width:100%;height:100%;background:radial-gradient(circle at center,#05060a 0%,#000 100%)}</style>
+
+<canvas id=c></canvas>
+
+<script>
+
+(()=>{const c=document.getElementById('c'),x=c.getContext('2d');let W=0,H=0,D=window.devicePixelRatio||1;function fit(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}addEventListener('resize',fit,{passive:true});fit();
+
+const stars=new Array(500).fill(0).map(()=>({x:(Math.random()-.5)*4,y:(Math.random()-.5)*4,z:Math.random()*4+1}));let res=[];c.addEventListener('click',e=>{const r=c.getBoundingClientRect();res.push({x:(e.clientX-r.left)/W*2-1,y:(e.clientY-r.top)/H*2-1,z:2,p:0})});
+
+function draw(){x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,W,H);for(const s of stars){s.z-=.01;if(s.z<.1){s.x=(Math.random()-.5)*4;s.y=(Math.random()-.5)*4;s.z=4}const k=300/s.z,Sx=s.x*k+W/2,Sy=s.y*k+H/2;x.fillStyle='#fff';x.fillRect(Sx,Sy,1.5,1.5)}for(const r of res){r.p+=.04;const k=300/r.z,Sx=r.x*k+W/2,Sy=r.y*k+H/2;const rad=8+Math.sin(r.p)*6;x.strokeStyle='hsla('+(r.p*60%360)+',100%,70%,.7)';x.beginPath();x.arc(Sx,Sy,rad,0,Math.PI*2);x.stroke()}requestAnimationFrame(draw)}draw();})();
+
+</script>`;
+
+/* 6) DNA Resonator — super-lite (no donate UI, just tones + visual) */
+
+const APP_DNA = `<!doctype html><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+
+<title>DNA Resonator (lite)</title>
+
+<style>body{margin:0;background:#0b0b0c;color:#e9eef6;font-family:system-ui;display:grid;place-items:center;height:100vh}
+
+.wrap{width:min(960px,96vw);background:#14161a;border:1px solid #262a33;border-radius:16px;padding:14px}
+
+.btn{padding:8px 12px;border-radius:10px;border:1px solid #262a33;background:#1a1d23;color:#e9eef6;font-weight:700;cursor:pointer}
+
+label{font-size:12px;color:#9aa3b2}input{background:#0f1116;color:#e9eef6;border:1px solid #262a33;border-radius:10px;padding:8px}
+
+canvas{width:100%;height:200px;background:#0a0c10;border:1px solid #262a33;border-radius:12px;margin-top:8px}</style>
+
+<div class=wrap>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+
+    <label>Seed <input id=seed value="1,0,2,0,3,4,0,5,0,6,7,0,8" style="width:380px"></label>
+
+    <label>Step(ms) <input id=step type=number min=60 max=1000 value=240 style="width:90px"></label>
+
+    <label>Timbre <input id=t type=range min=0 max=1 step=.01 value=0></label>
+
+    <button class=btn id=play>Play</button><button class=btn id=stop>Stop</button>
+
+  </div>
+
+  <canvas id=geo width=940 height=200></canvas>
+
+</div>
+
+<script>
+
+(()=>{const BASE=432,$=s=>document.querySelector(s),seed=$('#seed'),step=$('#step'),timbre=$('#t'),geo=$('#geo'),g=geo.getContext('2d');let ctx,master,scheduled=[],T=0;
+
+function parse(){return (seed.value||'').split(/[^\\d]+/).map(n=>+n||0).map(m=>m?BASE*m:0)}
+
+async function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination)} if(ctx.state!=='running')await ctx.resume()}
+
+function stop(){scheduled.forEach(o=>{try{o.stop()}catch{}});scheduled=[]}
+
+async function play(){await audio();stop();const prog=parse(),wave=+timbre.value<.5?'sine':'triangle',st=Math.max(.06,+step.value/1000);let t=ctx.currentTime+.06;for(const f of prog){const o=ctx.createOscillator(),e=ctx.createGain();o.type=wave;o.frequency.value=f||BASE;o.connect(e);e.connect(master);e.gain.setValueAtTime(0,t);if(f){e.gain.linearRampToValueAtTime(.28,t+.02);e.gain.linearRampToValueAtTime(0,t+st-.02)}o.start(t);o.stop(t+st+.01);scheduled.push(o);t+=st}}
+
+function ring(r){g.beginPath();g.arc(geo.width/2,geo.height/2,r,0,Math.PI*2);g.stroke()}
+
+(function loop(){requestAnimationFrame(loop);g.clearRect(0,0,geo.width,geo.height);g.strokeStyle='#253045';for(let r=20;r<geo.height/2;r+=20)ring(r);T+=.02;const a=5,b=8,R=Math.min(geo.width,geo.height)/3;g.strokeStyle='#9be7ff';g.lineWidth=2;g.beginPath();for(let t=0;t<=Math.PI*2*3;t+=.01){const x=geo.width/2+R*Math.sin(a*t+T*.1),y=geo.height/2+R*Math.sin(b*t+Math.PI/2+T*.12);t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()})();
+
+$('#play').onclick=play;$('#stop').onclick=stop;})();
+
+</script>`;
+
+/* ============ HUB UI ============ */
+
+const APPS = [
+
+  {title:"Harmonic Light Chimes", desc:"Tap pads • 432×(1..8) with scope", html:APP_CHIMES},
+
+  {title:"Mandala Kaleido-Synth", desc:"Symmetry dots • rotating arm sequencer", html:APP_MANDALA},
+
+  {title:"Aurora Flow Painter", desc:"Flow-field particles • node painting", html:APP_AURORA},
+
+  {title:"DMT ART Interface", desc:"Breathing kaleidoscope • draw to mirror", html:APP_DMT},
+
+  {title:"Starlight Resonator", desc:"3D starfield • resonance stars", html:APP_STARLIGHT},
+
+  {title:"DNA Resonator (lite)", desc:"432×n seed player • crystal geometry", html:APP_DNA},
+
+];
+
+const grid = document.getElementById('cards');
+
+for(const app of APPS){
+
+  const div = document.createElement('div');
+
+  div.className = 'card';
+
+  div.innerHTML = `
+
+    <div class="row"><div class="pill">AISN Device</div></div>
+
+    <h3 style="margin:0">${app.title}</h3>
+
+    <div class="mut">${app.desc}</div>
+
+    <div class="row">
+
+      <button class="btn">Launch</button>
+
+      <button class="btn ghost">View Source</button>
+
+    </div>
+
+  `;
+
+  const [launch, view] = div.querySelectorAll('button');
+
+  launch.onclick = ()=> openData(app.html);
+
+  view.onclick   = ()=> showSource(app.html, app.title);
+
+  grid.appendChild(div);
+
+}
+
+function openData(html){
+
+  const url = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+
+  window.open(url, '_blank');
+
+}
+
+function showSource(html, title='Source'){
+
+  const win = window.open('', '_blank');
+
+  win.document.write('<pre style="white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;padding:12px;background:#0b0b0c;color:#e9eef6">'+
+
+    escapeHtml(html)+'</pre>');
+
+  win.document.title = title + ' — Source';
+
+}
+
+function escapeHtml(s){return s.replace(/[&<>]/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m]))}
+
+/* Custom launcher */
+
+document.getElementById('launchCustom').onclick = ()=>{
+
+  const code = document.getElementById('custom').value.trim();
+
+  if(!code) { alert('Paste a full single-file HTML snippet first.'); return; }
+
+  openData(code);
+
+};
+
+document.getElementById('clearCustom').onclick = ()=>{ document.getElementById('custom').value=''; };
+
+</script>
+    
+  </body>
+  
+</html>

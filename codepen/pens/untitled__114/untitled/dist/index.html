@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Field Printer v0.1 (sessions → poster)</title>
+<style>
+  :root{
+    --bg:#0a0f14; --paper:#0b1422; --ink:#e6f1ff; --muted:#9fb3c8; --accent:#7ee787;
+    --grid: #1a2a46;
+  }
+  html,body{height:100%;margin:0;background:#0a0f14;color:var(--ink);font-family:ui-sans-serif,system-ui,Inter,Segoe UI,Roboto}
+  #wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
+  /* HUD */
+  .hud{margin:16px;background:#0e1520cc;backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;box-shadow:0 0 24px rgba(126,231,135,.28)}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:220px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="number"],input[type="range"]{
+    border:1px solid #213045;background:#0d1420;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600
+  }
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+  input[type="file"],input[type="range"],select,input[type="text"],input[type="number"]{width:100%}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font:11px ui-monospace,Menlo,monospace}
+  /* Sheet */
+  #sheetWrap{position:relative;margin:0 16px 16px 16px;overflow:auto;background:radial-gradient(1200px 800px at 50% 50%, #0b1321 0%, #08121c 70%, #050a12 100%);border:1px solid #1a2741;border-radius:16px}
+  #sheet{display:grid;gap:12px;padding:16px}
+  .panel{background:var(--paper);border:1px solid var(--grid);border-radius:14px;padding:12px;display:grid;grid-template-rows:auto 1fr auto;min-height:160px}
+  .panel h3{margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9ffe0}
+  .meta{font-size:11px;color:#a9c3df;margin-bottom:6px}
+  .glyph{width:100%;height:140px;background:radial-gradient(400px 260px at 50% 50%, #0b1524 0%, #08131f 80%);border-radius:10px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#bfe7ff;margin-top:6px}
+  .badge{background:#0d1a2a;border:1px solid #223a57;border-radius:999px;padding:4px 8px}
+  .footer{font-size:10px;color:#7aa2f7aa;margin-top:6px}
+  /* Print */
+  @media print{
+    :root{--paper:#ffffff; --ink:#0a1020; --muted:#334;}
+    body{background:white}
+    .hud{display:none}
+    #sheetWrap{border:none;background:white}
+    .panel{background:white;border:1px solid #ddd}
+    .panel h3{color:#0a1020}
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <!-- HUD -->
+  <div class="hud">
+    <h1>ASIN • FIELD PRINTER v0.1</h1>
+    <div class="sig">
+      Sessions → clean poster/grid. Load JSON from any ASIN device; choose layout, style, and export print/PNG. Offline. No libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import JSON</label>
+      <input id="files" type="file" accept=".json" multiple>
+      <button id="load" class="primary">Load (I)</button>
+    </div>
+
+    <div class="row">
+      <label>Layout</label>
+      <select id="preset">
+        <option value="letter" selected>Letter 8.5×11</option>
+        <option value="a4">A4</option>
+        <option value="tabloid">Tabloid 11×17</option>
+      </select>
+      <div style="display:flex;gap:8px">
+        <select id="theme"><option value="dark" selected>Dark</option><option value="light">Light</option></select>
+        <select id="cols"><option>2</option><option selected>3</option><option>4</option></select>
+        <select id="style"><option value="petal" selected>Petal</option><option value="ring">Ring</option><option value="net">Net</option><option value="helix">Helix</option></select>
+      </div>
+      <button id="clear">Clear</button>
+    </div>
+
+    <div class="row">
+      <label>Export</label>
+      <div class="pill">Print (Ctrl/Cmd+P) • PNG</div>
+      <button id="png" class="primary">Export PNG</button>
+    </div>
+
+    <!-- Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Click <b>Load</b> (or press <span class="kbd">I</span>) and import JSON from Light Room / DNA / Memory Loom / Voice / Gateway / Echo / Dreamcatcher / Orb Weaver / Heart / Breath / Glyph Foundry.</li>
+        <li>Each input becomes a <b>panel</b> (title + glyph + stats). Choose grid <b>columns</b>, visual <b>style</b>, and page size.</li>
+        <li>For <b>Print</b>: switch theme if needed, then use the browser print dialog. For <b>PNG</b>: click Export PNG.</li>
+        <li>Shortcuts: <span class="kbd">I</span> import • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide HUD.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <!-- SHEET -->
+  <div id="sheetWrap">
+    <div id="sheet"></div>
+  </div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Field Printer v0.1 (sessions → poster/grid)
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig8(`ASIN|FieldPrinter|${BIN_KEY}|${new Date().toISOString()}`);
+
+const S={ items:[], cols:3, style:'petal', theme:'dark', size:'letter' };
+byId('cols').addEventListener('change',e=>{S.cols=parseInt(e.target.value,10); layout();});
+byId('style').addEventListener('change',e=>{S.style=e.target.value; redraw();});
+byId('preset').addEventListener('change',e=>{S.size=e.target.value; layout();});
+byId('theme').addEventListener('change',e=>toggleTheme(e.target.value));
+byId('clear').addEventListener('click',()=>{S.items=[]; redraw();});
+
+byId('load').onclick = ()=> byId('files').click();
+byId('files').addEventListener('change', async e=>{
+  const files=[...e.target.files];
+  for(const f of files){ try{ const txt=await f.text(); absorb(JSON.parse(txt), f.name); }catch{} }
+  redraw();
+});
+
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='i') byId('files').click();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ document.querySelector('.hud').classList.toggle('hidden'); }
+});
+
+function toggleTheme(t){
+  S.theme=t;
+  if(t==='light'){
+    document.documentElement.style.setProperty('--paper','#ffffff');
+    document.documentElement.style.setProperty('--ink','#0a1020');
+    document.documentElement.style.setProperty('--muted','#334');
+    document.body.style.background='#ffffff';
+  } else {
+    document.documentElement.style.setProperty('--paper','#0b1422');
+    document.documentElement.style.setProperty('--ink','#e6f1ff');
+    document.documentElement.style.setProperty('--muted','#9fb3c8');
+    document.body.style.background='#0a0f14';
+  }
+}
+
+/* Ingest any ASIN JSON flavor and coerce → {label,freq,harm,intensity,meta:{...}} */
+function absorb(j, name='JSON'){
+  const meta = { device:j.device||'ASIN', when:j.t||j.time||new Date().toISOString(), source:name };
+  if(j.state?.freq){ addItem(j.label||j.device||name, +j.state.freq, +(j.state.harmonics??3), +(j.state.intensity??0.7), meta); return; }
+  if(Array.isArray(j.seeds) && j.seeds.length){
+    j.seeds.forEach(s=> addItem(s.label||j.device||name, +s.freq, +(s.harm??s.harmonics??3), +(s.intensity??0.7), meta));
+    return;
+  }
+  if(Array.isArray(j.threads) && j.threads.length){
+    const f=avg(j.threads.map(t=>+t.freq||432)), h=avg(j.threads.map(t=>+t.harm||3)), I=avg(j.threads.map(t=>+t.intensity||0.7));
+    addItem(j.device||'Loom', f,h,I, meta); return;
+  }
+  if(Array.isArray(j.log) && j.log.length){
+    const f=avg(j.log.map(x=>+x.freq||432)), I=avg(j.log.map(x=>+x.strength||0.7));
+    addItem(j.device||'Echo', f,3,I, meta); return;
+  }
+  if(j.channels?.length){
+    j.channels.forEach(ch=> addItem(ch.label||'Channel', +ch.freq, +(ch.harm||3), +(ch.intensity||0.7), meta));
+    return;
+  }
+  // Fallback
+  addItem(j.device||name, 432, 3, 0.7, meta);
+}
+function addItem(label,freq,harm,intensity,meta){
+  if(!isFinite(freq)) return;
+  S.items.push({ id:safeId(label)+'-'+sig8(label+freq), label, freq:+freq, harm:+harm, intensity:+intensity, meta });
+}
+function safeId(s){ return (s||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function avg(a){ return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length); }
+function hueFromFreq(f){ return ( (f-360)/(528-360)*260 + 40 ); }
+function seedColor(f,mode){ const hue=hueFromFreq(f); if(S.theme==='light' || mode==='light') return `hsl(${hue} 70% 45%)`; return `hsl(${hue} 80% 60%)`; }
+
+/* Layout & render */
+function layout(){
+  const sheet=$('#sheet');
+  const sizes={letter:[816,1056], a4:[794,1123], tabloid:[1584,1224]}; // px at ~96dpi, landscape safe
+  const [W,H]=sizes[S.size]; sheet.style.width=W+'px'; sheet.style.minHeight=H+'px';
+  sheet.style.gridTemplateColumns = `repeat(${S.cols}, minmax(0,1fr))`;
+}
+layout();
+
+function redraw(){
+  const sheet=$('#sheet'); sheet.innerHTML='';
+  S.items.forEach((it,idx)=>{
+    const card=document.createElement('div'); card.className='panel';
+    // Head
+    card.innerHTML = `<h3>${escapeHTML(it.label)}</h3>
+      <div class="meta">${it.meta.device||'ASIN'} — ${new Date(it.meta.when||Date.now()).toLocaleString()} • ${escapeHTML(it.meta.source||'')}</div>`;
+    // Glyph (SVG)
+    const svg = glyph(it, S.style);
+    const box=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    box.setAttribute('viewBox','0 0 160 160'); box.classList.add('glyph'); box.innerHTML=svg;
+    card.appendChild(box);
+    // Stats
+    const stats=document.createElement('div'); stats.className='stats';
+    stats.innerHTML = `
+      <div class="badge">Hz ${it.freq.toFixed(1)}</div>
+      <div class="badge">×${it.harm.toFixed(2)}</div>
+      <div class="badge">I ${it.intensity.toFixed(2)}</div>
+      <div class="badge" style="border-color:#305">${freqKey(it.freq)}</div>`;
+    card.appendChild(stats);
+    // Footer
+    const tag=document.createElement('div'); tag.className='footer';
+    tag.textContent = `ID ${it.id} • Key 11111101001.1001.1001`;
+    card.appendChild(tag);
+    sheet.appendChild(card);
+  });
+}
+
+/* Minimal glyph engine (petal / ring / net / helix) */
+function glyph(seed, style){
+  const s=160, c=s/2, R=s*0.42, col=seedColor(seed.freq);
+  const outline = (S.theme==='light')? col : col;
+  const ink = (S.theme==='light')? '#0a1320' : '#eaf7ff';
+  const rays = 22;
+
+  const ring=(r,w,a)=>`<circle cx="${c}" cy="${c}" r="${r}" stroke="${a}" stroke-width="${w}" fill="none"/>`;
+  const line=(x1,y1,x2,y2,w,a)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const bez=p=>`<path d="M ${p[0].x} ${p[0].y} C ${p[1].x} ${p[1].y} ${p[2].x} ${p[2].y} ${p[3].x} ${p[3].y}" stroke="${outline}" stroke-width="1.6" fill="none"/>`;
+
+  let inner='';
+  inner+= ring(R,1,ink+'33');
+
+  if(style==='petal'){
+    for(let i=0;i<rays;i++){
+      const a0=(i/rays)*Math.PI*2, rr=R*(0.5+0.5*seed.intensity);
+      const x1=c+Math.cos(a0)*rr, y1=c+Math.sin(a0)*rr;
+      const x2=c+Math.cos(a0+Math.PI/rays)*rr, y2=c+Math.sin(a0+Math.PI/rays)*rr;
+      inner += bez([{x:x1,y:y1},{x:c+(x1-c)*0.2,y:c+(y1-c)*0.2},{x:c+(x2-c)*0.2,y:c+(y2-c)*0.2},{x:x2,y:y2}]);
+    }
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.10 + 0.03*seed.harm)}" fill="${outline}"/>`;
+  }
+  else if(style==='ring'){
+    const count=3 + Math.round(seed.harm);
+    for(let i=0;i<count;i++) inner += ring(R*(0.35 + 0.12*i*(1+0.6*seed.intensity)), 1.2, outline);
+    for(let i=0;i<rays;i+=Math.round(rays/8)){ const a=(i/rays)*Math.PI*2; inner += line(c,c,c+Math.cos(a)*R,c+Math.sin(a)*R,1.2, outline+'bb'); }
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.05 + 0.02*seed.harm)}" fill="${outline}"/>`;
+  }
+  else if(style==='net'){
+    for(let i=0;i<rays;i++){
+      const a0=(i/rays)*Math.PI*2, a1=((i+1)/rays)*Math.PI*2;
+      const rr=R*(0.8 - 0.4*seed.intensity);
+      const k=0.35 + 0.25*(seed.freq/528);
+      const p0={x:c+Math.cos(a0)*rr, y:c+Math.sin(a0)*rr};
+      const p3={x:c+Math.cos(a1)*rr, y:c+Math.sin(a1)*rr};
+      const p1={x:c+Math.cos(a0+Math.PI/2)*R*k, y:c+Math.sin(a0+Math.PI/2)*R*k};
+      const p2={x:c+Math.cos(a1-Math.PI/2)*R*k, y:c+Math.sin(a1-Math.PI/2)*R*k};
+      inner += bez([p0,p1,p2,p3]);
+    }
+    inner += ring(R,1, outline+'aa');
+  }
+  else if(style==='helix'){
+    const turns = 3 + Math.round(seed.harm*1.5);
+    const amp = R*0.55; const k = seed.intensity*0.8+0.2;
+    for(let t=0;t<turns;t++){
+      const a0=(t/turns)*Math.PI*2, a1=((t+0.5)/turns)*Math.PI*2;
+      const p0={x:c+Math.cos(a0)*amp*k, y:c+Math.sin(a0)*amp*k};
+      const p1={x:c+Math.cos(a0+Math.PI/2)*R*0.25, y:c+Math.sin(a0+Math.PI/2)*R*0.25};
+      const p2={x:c+Math.cos(a1-Math.PI/2)*R*0.25, y:c+Math.sin(a1-Math.PI/2)*R*0.25};
+      const p3={x:c+Math.cos(a1)*amp*(1-k), y:c+Math.sin(a1)*amp*(1-k)};
+      inner += bez([p0,p1,p2,p3]);
+    }
+    inner += ring(R*0.7,1,outline);
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.06 + 0.02*seed.harm)}" fill="${outline}"/>`;
+  }
+
+  return inner;
+}
+
+/* Helpers */
+function escapeHTML(s){ return (s||'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+function freqKey(f){
+  const n=Math.round(12*Math.log2(f/432));
+  const names=['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];
+  const idx=((n%12)+12)%12; return names[idx];
+}
+
+/* PNG export: rasterize the visible sheet into a PNG */
+byId('png').addEventListener('click', async ()=>{
+  const el = byId('sheetWrap');
+  // Clone to SVG foreignObject for rasterization
+  const w = el.clientWidth, h = Math.max(el.clientHeight, 800);
+  const xml = new XMLSerializer().serializeToString(renderAsSVG(el, w, h));
+  const blob = new Blob([xml], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const img = new Image(); img.onload = ()=>{
+    const scale = Math.min(1.8, 2000/w); // cap to avoid huge memory
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(w*scale); canvas.height = Math.floor(h*scale);
+    const ctx = canvas.getContext('2d'); ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img, 0,0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download=`ASIN_FieldPrinter_${Date.now()}.png`; a.click();
+  };
+  img.src = url;
+});
+function renderAsSVG(node, w, h){
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  svg.setAttribute('width', w); svg.setAttribute('height', h);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const fo = document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+  fo.setAttribute('x','0'); fo.setAttribute('y','0'); fo.setAttribute('width', w); fo.setAttribute('height', h);
+  const clone=node.cloneNode(true); // approximate
+  // ensure fonts/colors inline
+  fo.appendChild(clone); svg.appendChild(fo); return svg;
+}
+
+// initial
+toggleTheme('dark'); redraw();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

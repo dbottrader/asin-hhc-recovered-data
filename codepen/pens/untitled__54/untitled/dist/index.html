@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Crystal Data Sheet – Generator + Reader</title>
+
+  <style>
+
+    :root{
+
+      --bg:#0b0b0c;--fg:#f1f1f1;--mut:#b9bbc2;--card:#141417;--line:#2a2b30;--accent:#8bd3ff;
+
+      --good:#2ecc71;--warn:#f39c12;--bad:#e74c3c;
+
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{height:100%}
+
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial}
+
+    .wrap{max-width:1100px;margin:0 auto;padding:20px}
+
+    h1{font-size:22px;margin:8px 0 16px;letter-spacing:.2px}
+
+    .mut{color:var(--mut)}
+
+    .row{display:flex;flex-wrap:wrap;gap:16px}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+    .card h2{font-size:16px;margin:0 0 12px}
+
+    .col{flex:1 1 360px}
+
+    button,input,select,textarea{background:#0f0f12;color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+
+    button{cursor:pointer}
+
+    button.primary{background:var(--accent);color:#001018;border:none}
+
+    button.ghost{background:transparent;border:1px dashed var(--line)}
+
+    label{font-size:12px;color:var(--mut);display:block;margin:8px 0 6px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill, 156px);gap:12px}
+
+    .tile{background:#000;padding:8px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+
+    .kv{display:grid;grid-template-columns:140px 1fr;gap:4px;font-size:13px}
+
+    .kv div:nth-child(odd){color:var(--mut)}
+
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin-right:6px;font-size:12px;color:var(--mut)}
+
+    .ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+
+    .hr{height:1px;background:var(--line);margin:14px 0}
+
+    .small{font-size:12px}
+
+    .footer{opacity:.8;margin-top:18px}
+
+    .hidden{display:none}
+
+    .tabs{display:flex;gap:8px;margin:10px 0 0}
+
+    .tabs button{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0e0e11}
+
+    .tabs button.active{background:var(--accent);color:#001018;border-color:transparent}
+
+    canvas{image-rendering:pixelated}
+
+    .print-note{font-size:12px;color:var(--mut)}
+
+    @media print{
+
+      body{background:#fff;color:#000}
+
+      .wrap{max-width:none}
+
+      .card{box-shadow:none;border:1px solid #aaa}
+
+      .no-print{display:none !important}
+
+      .tile{page-break-inside:avoid}
+
+    }
+
+  </style>
+
+  <!-- QR encode & decode libs from CDN (works in CodePen) -->
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <h1>Crystal Data Sheet <span class="mut">— Generator + Reader</span></h1>
+
+    <div class="tabs no-print">
+
+      <button class="tabBtn active" data-tab="gen">Generator</button>
+
+      <button class="tabBtn" data-tab="read">Reader</button>
+
+      <button class="tabBtn" data-tab="help">Help</button>
+
+    </div><!-- GENERATOR -->
+
+<section id="gen" class="row" role="region" aria-label="Generator">
+
+  <div class="card col">
+
+    <h2>1) Select File & Options</h2>
+
+    <label>File</label>
+
+    <input id="file" type="file" />
+
+    <div class="row" style="margin-top:8px">
+
+      <div style="flex:1 1 220px">
+
+        <label>Password (optional, AES‑GCM)</label>
+
+        <input id="password" type="password" placeholder="Leave blank for no encryption" />
+
+      </div>
+
+      <div style="flex:0 0 180px">
+
+        <label>Chunk size (bytes)</label>
+
+        <input id="chunkSize" type="number" value="800" min="200" max="2400" />
+
+      </div>
+
+      <div style="flex:0 0 220px">
+
+        <label>QR size (pixels)</label>
+
+        <input id="qrSize" type="number" value="140" min="100" max="300" />
+
+      </div>
+
+    </div>
+
+    <div class="row" style="margin-top:8px">
+
+      <div style="flex:0 0 220px">
+
+        <label>ECC level</label>
+
+        <select id="ecc">
+
+          <option value="L">L (low)</option>
+
+          <option value="M" selected>M (med)</option>
+
+          <option value="Q">Q (quartile)</option>
+
+          <option value="H">H (high)</option>
+
+        </select>
+
+      </div>
+
+      <div style="flex:1 1 auto;display:flex;align-items:flex-end;gap:8px">
+
+        <button id="generate" class="primary">Generate Crystal Sheet</button>
+
+        <button id="clear" class="ghost" type="button">Clear</button>
+
+      </div>
+
+    </div>
+
+    <div id="status" class="small mut" style="margin-top:10px">Idle.</div>
+
+    <div class="hr"></div>
+
+    <h2>2) Manifest</h2>
+
+    <div id="manifest" class="kv small"></div>
+
+  </div>
+
+  <div class="card col">
+
+    <h2>3) Data Tiles (print / engrave)</h2>
+
+    <div id="tiles" class="grid"></div>
+
+    <div class="print-note">Tip: Use a light background when printing; these are sized for 140–200px per tile with margins for laser engraving alignment. The manifest includes the SHA‑256 you can verify after readback.</div>
+
+  </div>
+
+</section>
+
+<!-- READER -->
+
+<section id="read" class="row hidden" role="region" aria-label="Reader">
+
+  <div class="card col">
+
+    <h2>Scan Tiles (Camera)</h2>
+
+    <div class="row">
+
+      <div style="flex:1 1 260px">
+
+        <label>Camera</label>
+
+        <select id="cameraSelect"></select>
+
+      </div>
+
+      <div style="display:flex;align-items:flex-end;gap:8px">
+
+        <button id="startCam" class="primary">Start</button>
+
+        <button id="stopCam" class="ghost">Stop</button>
+
+      </div>
+
+    </div>
+
+    <video id="video" playsinline muted style="width:100%;max-height:320px;border-radius:12px;margin-top:10px;border:1px solid var(--line)"></video>
+
+    <canvas id="vcan" class="hidden"></canvas>
+
+    <div id="scanStatus" class="small mut" style="margin-top:8px">Camera idle.</div>
+
+    <div class="hr"></div>
+
+    <h2>Collected Chunks</h2>
+
+    <div id="chunksList" class="small"></div>
+
+    <div class="row" style="margin-top:8px">
+
+      <button id="assemble" class="primary">Assemble File</button>
+
+      <button id="dlAssembled" class="ghost">Download</button>
+
+    </div>
+
+  </div>
+
+  <div class="card col">
+
+    <h2>Load Photos (Optional)</h2>
+
+    <label>Upload photo(s) of tiles</label>
+
+    <input id="tilePhotos" type="file" accept="image/*" multiple />
+
+    <div id="photoResults" class="small" style="margin-top:8px"></div>
+
+    <div class="hr"></div>
+
+    <h2>Recovered Manifest</h2>
+
+    <div id="rxManifest" class="kv small"></div>
+
+  </div>
+
+</section>
+
+<!-- HELP -->
+
+<section id="help" class="row hidden" role="region" aria-label="Help">
+
+  <div class="card col">
+
+    <h2>How it works</h2>
+
+    <p class="small">This page turns any file into encrypted, error‑tolerant QR tiles with a manifest (filename, size, total chunks, and SHA‑256). Print or laser‑etch the tiles onto/into a crystal. The Reader scans tiles by camera or photos, collects chunks, verifies the manifest, and reassembles the file.</p>
+
+    <ul class="small">
+
+      <li><b>Encryption:</b> AES‑GCM via WebCrypto. A random salt + IV are embedded in the manifest & each chunk header.</li>
+
+      <li><b>Integrity:</b> SHA‑256 of the <i>ciphertext</i> for readback verification.</li>
+
+      <li><b>ECC:</b> QR code internal ECC (choose L/M/Q/H). For harsh surfaces use Q or H.</li>
+
+      <li><b>Capacity tips:</b> Try 600–1200 byte chunks for reliable scanning. Use larger QR size for higher success.</li>
+
+      <li><b>Two‑track trick:</b> You can print two tile pages—one for 0° (no polarizer) and one for 90° (with a polarizer) to simulate “two layers.”</li>
+
+    </ul>
+
+    <p class="small footer">Made for AISN “Crystal” storage. Keep the manifest card with the crystal. If you forget the password, the data cannot be recovered.</p>
+
+  </div>
+
+</section>
+
+  </div><script>
+
+// --- helpers
+
+const $ = sel => document.querySelector(sel);
+
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+const enc = new TextEncoder();
+
+const dec = new TextDecoder();
+
+function bufToHex(buf){
+
+  const v = new Uint8Array(buf); let s = "";
+
+  for (let i=0;i<v.length;i++){ s += v[i].toString(16).padStart(2,'0'); }
+
+  return s;
+
+}
+
+function hexToBuf(hex){
+
+  const len = hex.length/2; const v = new Uint8Array(len);
+
+  for(let i=0;i<len;i++){ v[i] = parseInt(hex.substr(i*2,2),16); }
+
+  return v.buffer;
+
+}
+
+function b64enc(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+
+function b64dec(str){ return new Uint8Array([...atob(str)].map(c=>c.charCodeAt(0))).buffer; }
+
+function humanSize(n){
+
+  const u=['B','KB','MB','GB']; let i=0; let x=n; while(x>=1024&&i<u.length-1){x/=1024;i++;}
+
+  return x.toFixed( (i?1:0) )+" "+u[i];
+
+}
+
+function setStatus(s){ $('#status').textContent=s; }
+
+function kv(el, pairs){
+
+  el.innerHTML = '';
+
+  for(const [k,v] of pairs){
+
+    const kd = document.createElement('div'); kd.textContent = k;
+
+    const vd = document.createElement('div'); vd.className='mono'; vd.textContent = v;
+
+    el.appendChild(kd); el.appendChild(vd);
+
+  }
+
+}
+
+// --- crypto pipeline
+
+async function sha256(buf){ return await crypto.subtle.digest('SHA-256', buf); }
+
+async function deriveKey(password, salt){
+
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+
+  return await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:100000, hash:'SHA-256'}, keyMat, {name:'AES-GCM', length:256}, true, ['encrypt','decrypt']);
+
+}
+
+async function aesEncrypt(buf, password){
+
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+
+  const key = await deriveKey(password, salt);
+
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, buf);
+
+  return { ct, salt, iv };
+
+}
+
+async function aesDecrypt(ctBuf, password, salt, iv){
+
+  const key = await deriveKey(password, salt);
+
+  return await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ctBuf);
+
+}
+
+// --- QR tiling
+
+function makeChunkHeader(meta){
+
+  // minimal header JSON, then a separator and base64 data
+
+  // Keep header short; include magic, i, n, sha256, salt, iv, fname
+
+  return {
+
+    m:'CRYSTAL1', i:meta.i, n:meta.n, sha:meta.sha, salt:meta.salt, iv:meta.iv, fn:meta.fn
+
+  };
+
+}
+
+async function generateTiles(file, password, chunkSize, qrPx, ecc){
+
+  const buf = await file.arrayBuffer();
+
+  let payloadBuf = buf; let encUsed = false; let saltHex='', ivHex='';
+
+  if (password && password.length>0){
+
+    const {ct, salt, iv} = await aesEncrypt(buf, password);
+
+    payloadBuf = ct; encUsed = true; saltHex = bufToHex(salt); ivHex = bufToHex(iv);
+
+  }
+
+  const sha = bufToHex(await sha256(payloadBuf));
+
+  const total = Math.ceil(payloadBuf.byteLength / chunkSize);
+
+  const tiles = [];
+
+  const u8 = new Uint8Array(payloadBuf);
+
+  for(let i=0;i<total;i++){
+
+    const off = i*chunkSize;
+
+    const slice = u8.slice(off, Math.min(off+chunkSize, u8.length));
+
+    const head = makeChunkHeader({i, n: total, sha, salt: saltHex, iv: ivHex, fn: file.name});
+
+    const packet = JSON.stringify(head) + "\n" + btoa(String.fromCharCode(...slice));
+
+    tiles.push(packet);
+
+  }
+
+  const manifest = {
+
+    version: 'CRYSTAL1', filename:file.name, size:file.size, encrypted: encUsed,
+
+    salt: saltHex, iv: ivHex, sha256: sha, chunks: total, chunkSize
+
+  };
+
+  // render tiles
+
+  const grid = $('#tiles'); grid.innerHTML='';
+
+  const canvases = [];
+
+  for(let i=0;i<tiles.length;i++){
+
+    const tileWrap = document.createElement('div'); tileWrap.className='tile';
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = qrPx; canvas.height = qrPx; tileWrap.appendChild(canvas);
+
+    grid.appendChild(tileWrap); canvases.push(canvas);
+
+  }
+
+  // encode sequentially to avoid UI jank
+
+  for(let i=0;i<tiles.length;i++){
+
+    setStatus(`Encoding ${i+1}/${tiles.length} ...`);
+
+    await new Promise((resolve,reject)=>{
+
+      QRCode.toCanvas(canvases[i], tiles[i], {width: qrPx, errorCorrectionLevel: ecc}, function (err) {
+
+        if (err) reject(err); else resolve();
+
+      });
+
+    });
+
+  }
+
+  setStatus(`Done. Generated ${tiles.length} tile(s).`);
+
+  kv($('#manifest'), [
+
+    ['Filename', file.name],
+
+    ['Size', humanSize(file.size)],
+
+    ['Encrypted', encUsed? 'yes' : 'no'],
+
+    ['Chunks', String(total)],
+
+    ['Chunk size', chunkSize+' bytes'],
+
+    ['ECC', ecc],
+
+    ['SHA-256', manifest.sha256]
+
+  ]);
+
+  return { manifest, tiles };
+
+}
+
+// --- Reader logic
+
+let readerState = {
+
+  chunks: new Map(),
+
+  need: 0,
+
+  manifest: null,
+
+  stream: null,
+
+};
+
+function ingestPacket(text){
+
+  try{
+
+    const idx = text.indexOf('\n');
+
+    if(idx<0) return {ok:false, why:'no header'};
+
+    const head = JSON.parse(text.slice(0, idx));
+
+    if(head.m !== 'CRYSTAL1') return {ok:false, why:'bad magic'};
+
+    const dataB64 = text.slice(idx+1);
+
+    const bytes = new Uint8Array([...atob(dataB64)].map(c=>c.charCodeAt(0)));
+
+    readerState.chunks.set(head.i, bytes);
+
+    readerState.need = head.n;
+
+    readerState.manifest = head;
+
+    renderChunksList();
+
+    return {ok:true, head};
+
+  }catch(e){ return {ok:false, why:e.message}; }
+
+}
+
+function renderChunksList(){
+
+  const el = $('#chunksList');
+
+  const got = readerState.chunks.size; const need = readerState.need;
+
+  el.innerHTML = `<div>Collected <b>${got}</b> / ${need||'?'} chunks</div>`;
+
+  const list = Array.from(readerState.chunks.keys()).sort((a,b)=>a-b);
+
+  el.innerHTML += `<div class="small mut">${list.length?('Indices: '+list.join(', ')):'(none)'}</div>`;
+
+  if(readerState.manifest){
+
+    kv($('#rxManifest'), [
+
+      ['Filename', readerState.manifest.fn || '(unknown)'],
+
+      ['Chunks (expected)', String(readerState.need)],
+
+      ['SHA-256 (target)', readerState.manifest.sha]
+
+    ]);
+
+  }
+
+}
+
+async function assembleFile(){
+
+  if(!readerState.need || readerState.chunks.size !== readerState.need){
+
+    alert('Need all chunks before assembling.'); return null;
+
+  }
+
+  const parts = [];
+
+  for(let i=0;i<readerState.need;i++) parts.push(readerState.chunks.get(i));
+
+  const totalLen = parts.reduce((s,a)=>s+a.length,0);
+
+  const out = new Uint8Array(totalLen);
+
+  let off=0; for(const p of parts){ out.set(p, off); off+=p.length; }
+
+  // verify hash
+
+  const sha = bufToHex(await sha256(out.buffer));
+
+  const target = readerState.manifest.sha;
+
+  if(sha !== target){ alert('Hash mismatch! Data may be corrupted.'); }
+
+  return out.buffer;
+
+}
+
+function downloadBlob(buf, name){
+
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL(new Blob([buf]));
+
+  a.download = name || 'recovered.bin';
+
+  a.click(); URL.revokeObjectURL(a.href);
+
+}
+
+// camera
+
+async function listCameras(){
+
+  const devices = await navigator.mediaDevices.enumerateDevices();
+
+  const cams = devices.filter(d=>d.kind==='videoinput');
+
+  const sel = $('#cameraSelect'); sel.innerHTML='';
+
+  cams.forEach((c,i)=>{
+
+    const o = document.createElement('option'); o.value=c.deviceId; o.textContent = c.label || `Camera ${i+1}`; sel.appendChild(o);
+
+  });
+
+}
+
+async function startCamera(){
+
+  await listCameras();
+
+  const id = $('#cameraSelect').value || undefined;
+
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: id?{exact:id}:undefined } });
+
+  readerState.stream = stream;
+
+  const v = $('#video'); v.srcObject = stream; await v.play();
+
+  $('#scanStatus').textContent = 'Scanning... point at a tile.';
+
+  scanLoop();
+
+}
+
+function stopCamera(){
+
+  const v = $('#video'); v.pause(); v.srcObject = null;
+
+  if(readerState.stream){ readerState.stream.getTracks().forEach(t=>t.stop()); }
+
+  $('#scanStatus').textContent = 'Camera stopped.';
+
+}
+
+function scanLoop(){
+
+  const v = $('#video'); const c = $('#vcan'); const ctx = c.getContext('2d');
+
+  const step = () => {
+
+    if(v.readyState === v.HAVE_ENOUGH_DATA){
+
+      c.width = v.videoWidth; c.height = v.videoHeight;
+
+      ctx.drawImage(v, 0,0,c.width,c.height);
+
+      const img = ctx.getImageData(0,0,c.width,c.height);
+
+      const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+
+      if(code && code.data){
+
+        const res = ingestPacket(code.data);
+
+        $('#scanStatus').textContent = res.ok? `Got chunk ${res.head.i+1}/${res.head.n}` : `Decode error: ${res.why}`;
+
+      }
+
+    }
+
+    if(readerState.stream){ requestAnimationFrame(step); }
+
+  };
+
+  requestAnimationFrame(step);
+
+}
+
+// photo decode
+
+$('#tilePhotos').addEventListener('change', async (e)=>{
+
+  const out = $('#photoResults'); out.textContent='';
+
+  const files = Array.from(e.target.files);
+
+  for(const f of files){
+
+    const url = URL.createObjectURL(f);
+
+    const img = new Image(); img.src = url; await img.decode();
+
+    const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+
+    c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img,0,0);
+
+    const id = ctx.getImageData(0,0,c.width,c.height);
+
+    const code = jsQR(id.data, id.width, id.height);
+
+    if(code && code.data){
+
+      const res = ingestPacket(code.data);
+
+      out.innerHTML += `<div>Photo <b>${f.name}</b>: ${res.ok?`OK (chunk ${res.head.i+1}/${res.head.n})`:`Failed (${res.why})`}</div>`;
+
+    } else {
+
+      out.innerHTML += `<div>Photo <b>${f.name}</b>: no QR found</div>`;
+
+    }
+
+    URL.revokeObjectURL(url);
+
+  }
+
+});
+
+// UI wiring
+
+$('.tabBtn[data-tab="gen"]').addEventListener('click',()=>showTab('gen'));
+
+$('.tabBtn[data-tab="read"]').addEventListener('click',()=>showTab('read'));
+
+$('.tabBtn[data-tab="help"]').addEventListener('click',()=>showTab('help'));
+
+function showTab(id){
+
+  $$('.tabBtn').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+
+  ['gen','read','help'].forEach(x=>$('#'+x).classList.toggle('hidden', x!==id));
+
+}
+
+$('#clear').addEventListener('click',()=>{ $('#tiles').innerHTML=''; $('#manifest').innerHTML=''; setStatus('Idle.'); });
+
+$('#generate').addEventListener('click', async ()=>{
+
+  const f = $('#file').files[0]; if(!f){ alert('Choose a file first.'); return; }
+
+  try{
+
+    setStatus('Preparing...');
+
+    const res = await generateTiles(f, $('#password').value, parseInt($('#chunkSize').value,10), parseInt($('#qrSize').value,10), $('#ecc').value);
+
+    window.__CRYSTAL_LAST__ = res; // stash for debugging
+
+  }catch(e){ console.error(e); alert('Error: '+e.message); setStatus('Error.'); }
+
+});
+
+$('#startCam').addEventListener('click', startCamera);
+
+$('#stopCam').addEventListener('click', stopCamera);
+
+$('#assemble').addEventListener('click', async ()=>{
+
+  try{
+
+    const buf = await assembleFile();
+
+    if(!buf) return;
+
+    const head = readerState.manifest;
+
+    if(head.salt && head.iv && $('#password').value){
+
+      // try decrypt if password present in Generator tab (reuse input)
+
+      try{
+
+        const plain = await aesDecrypt(buf, $('#password').value, new Uint8Array(hexToBuf(head.salt)), new Uint8Array(hexToBuf(head.iv)) );
+
+        window.__CRYSTAL_RECOVERED__ = plain;
+
+        alert('Decryption success. Click Download to save.');
+
+      }catch(e){ alert('Decryption failed: '+e.message); window.__CRYSTAL_RECOVERED__ = buf; }
+
+    } else {
+
+      window.__CRYSTAL_RECOVERED__ = buf;
+
+    }
+
+  }catch(e){ alert('Assemble error: '+e.message); }
+
+});
+
+$('#dlAssembled').addEventListener('click', ()=>{
+
+  const buf = window.__CRYSTAL_RECOVERED__ || null;
+
+  if(!buf){ alert('Nothing assembled yet.'); return; }
+
+  const name = (readerState.manifest && readerState.manifest.fn) ? 'recovered_'+readerState.manifest.fn : 'recovered.bin';
+
+  downloadBlob(buf, name);
+
+});
+
+// init
+
+(async ()=>{
+
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ await listCameras(); }
+
+})();
+
+</script></body>
+
+</html>
+    
+  </body>
+  
+</html>

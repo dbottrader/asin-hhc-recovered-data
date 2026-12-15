@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN Device #8 · Harmonic Kaleidoscope · v1.0</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#121723cc;--text:#e6edf3;--muted:#9aa7b1}
+  *{box-sizing:border-box} html,body{height:100%;margin:0;background:radial-gradient(1200px 700px at 50% 25%,#151a23,var(--bg));color:var(--text);font-family:system-ui,Segoe UI,Roboto,Inter,Arial,sans-serif}
+  .wrap{display:grid;grid-template-rows:auto 1fr auto;min-height:100%}
+  header{padding:16px 20px;text-align:center} header h1{margin:0 0 4px;font-size:clamp(18px,2vw,22px)} header p{margin:0;color:var(--muted);font-size:13px}
+  .stage{display:grid;place-items:center;padding:16px}
+  canvas{width:min(92vw,1100px);height:min(70vh,720px);border-radius:18px;background:radial-gradient(800px 500px at 50% 40%,#0f1420,#07090e 60%,#05070c);box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 0 40px #000}
+  .panel{margin:12px auto 22px;width:min(92vw,1100px);background:var(--panel);backdrop-filter:blur(10px);border:1px solid #2a3342;border-radius:16px;padding:14px 16px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .control{display:grid;gap:6px;padding:8px 10px;border-radius:12px;background:#0f1420b0;border:1px solid #222a38}
+  .control label{font-size:12px;color:var(--muted);display:flex;gap:8px}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .val{font-variant-numeric:tabular-nums;color:#c7d2fe} input[type=range]{width:100%}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px}
+  button{border:1px solid #273142;color:var(--text);background:linear-gradient(#1a2130,#121827);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
+  .on{outline:1px solid #2dd4bf;box-shadow:0 0 0 3px #134e4a66 inset}
+  .microcopy{margin-top:8px;font-size:12px;color:var(--muted);text-align:center}
+  footer{text-align:center;padding:10px 0 18px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ASIN Device #8 · Harmonic Kaleidoscope</h1>
+    <p>Form · Frequency · Function · Message — 432 ↔ 528 Hz entrainment</p>
+  </header>
+
+  <section class="stage">
+    <canvas id="view" width="1400" height="900" title="Click the center for ASIN MODE"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="grid">
+      <div class="control"><label>Mirror count <span class="val" id="v-m">6</span></label><input type="range" id="m" min="2" max="16" step="1" value="6"/></div>
+      <div class="control"><label>Golden angle bias (°) <span class="val" id="v-ga">137.5</span></label><input type="range" id="ga" min="0" max="180" step="0.1" value="137.5"/></div>
+      <div class="control"><label>Love-bias (softness) <span class="val" id="v-lv">0.65</span></label><input type="range" id="lv" min="0" max="1" step="0.01" value="0.65"/></div>
+      <div class="control"><label>Spiral points <span class="val" id="v-p">720</span></label><input type="range" id="p" min="120" max="2000" step="10" value="720"/></div>
+      <div class="control"><label>Breath (cycles/min) <span class="val" id="v-b">6</span></label><input type="range" id="b" min="3" max="12" step="0.1" value="6"/></div>
+      <div class="control"><label>Hue drift <span class="val" id="v-h">0.25</span></label><input type="range" id="h" min="0" max="2" step="0.01" value="0.25"/></div>
+      <div class="control"><label>Seed <span class="val" id="v-s">108</span></label><input type="range" id="s" min="1" max="999" step="1" value="108"/></div>
+      <div class="control"><label>Scale <span class="val" id="v-z">1.00</span></label><input type="range" id="z" min="0.5" max="2" step="0.01" value="1"/></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="buttons">
+        <button id="btn432" class="on">432 Hz</button>
+        <button id="btn528" class="on">528 Hz</button>
+        <button id="rnd">Random ASIN Seed</button>
+        <button id="rst">Reset</button>
+        <button id="pause">Pause</button>
+      </div>
+      <label style="gap:6px"><input type="checkbox" id="asin" checked/> ASIN MODE</label>
+    </div>
+    <div class="microcopy">Tap once to enable audio • Click center to toggle ASIN MODE</div>
+  </section>
+
+  <footer>© ASIN · Device #8</footer>
+</div>
+
+<script>
+(() => {
+  const C = document.getElementById("view"), X = C.getContext("2d");
+  const el = id => document.getElementById(id), lab = (id,v)=>el(id).textContent=v;
+  const M=el("m"), GA=el("ga"), LV=el("lv"), P=el("p"), B=el("b"), H=el("h"), S=el("s"), Z=el("z"), AS=el("asin");
+  function sync(){ lab("v-m",M.value); lab("v-ga",(+GA.value).toFixed(1)); lab("v-lv",(+LV.value).toFixed(2)); lab("v-p",P.value); lab("v-b",(+B.value).toFixed(1)); lab("v-h",(+H.value).toFixed(2)); lab("v-s",S.value); lab("v-z",(+Z.value).toFixed(2)) }
+  ;[M,GA,LV,P,B,H,S,Z].forEach(e=>e.addEventListener("input",sync)); sync();
+
+  // audio
+  const AC = window.AudioContext||window.webkitAudioContext; const a=new AC();
+  const master=a.createGain(); master.gain.value=0.07; master.connect(a.destination);
+  const o432=a.createOscillator(); o432.frequency.value=432; const g432=a.createGain(); g432.gain.value=0; o432.connect(g432).connect(master); o432.start();
+  const o528=a.createOscillator(); o528.frequency.value=528; const g528=a.createGain(); g528.gain.value=0; o528.connect(g528).connect(master); o528.start();
+  window.addEventListener("pointerdown",()=>{ if(a.state!=="running") a.resume(); },{once:true});
+  const btn = (id, g)=>el(id).addEventListener("click", e=>{ e.target.classList.toggle("on"); g.gain.linearRampToValueAtTime(e.target.classList.contains("on")?0.07:0, a.currentTime+0.08) });
+  btn("btn432", g432); btn("btn528", g528);
+
+  el("rnd").addEventListener("click", ()=>{ S.value=Math.floor(1+Math.random()*999); M.value=[2,3,4,5,6,8,12,16][Math.floor(Math.random()*8)]; GA.value=(120+Math.random()*40).toFixed(1); LV.value=(0.3+Math.random()*0.6).toFixed(2); P.value=Math.floor(300+Math.random()*1300); H.value=(Math.random()*0.8+0.1).toFixed(2); sync(); });
+  el("rst").addEventListener("click", ()=>{ M.value=6; GA.value=137.5; LV.value=0.65; P.value=720; B.value=6; H.value=0.25; S.value=108; Z.value=1; sync(); });
+
+  function fit(){ const r=window.devicePixelRatio||1, R=C.getBoundingClientRect(); C.width=Math.floor(R.width*r); C.height=Math.floor(R.height*r) } window.addEventListener("resize",fit); fit();
+
+  function rng(s){ let x=(s|0)||123456789; return ()=>{ x^=x<<13; x^=x>>>17; x^=x<<5; x|=0; return (x>>>0)/4294967296; } }
+  function petal(th, r, k, lv){ const base=0.62+0.38*Math.sin(k*th); const soft=base**(1-0.6*lv); return r*soft }
+
+  let run=true; el("pause").addEventListener("click",()=>{ run=!run; el("pause").textContent=run?"Pause":"Play" });
+
+  C.addEventListener("click", e=>{ const R=C.getBoundingClientRect(), dpr=window.devicePixelRatio||1, x=(e.clientX-R.left)*dpr-C.width/2, y=(e.clientY-R.top)*dpr-C.height/2; if(Math.hypot(x,y)<Math.min(C.width,C.height)*0.07) AS.checked=!AS.checked });
+
+  let t0=performance.now();
+  function tick(now){
+    if(!run){ requestAnimationFrame(tick); return }
+    X.clearRect(0,0,C.width,C.height);
+    const cx=C.width/2, cy=C.height/2, R=Math.min(C.width,C.height)*0.46;
+    const wedge=2*Math.PI/parseInt(M.value,10), pts=parseInt(P.value,10), lv=parseFloat(LV.value), hd=parseFloat(H.value), zoom=parseFloat(Z.value), asin=AS.checked;
+    const rand=rng(parseInt(S.value,10)); const k=3+Math.floor(rand()*9);
+    const vg=X.createRadialGradient(cx,cy,R*0.2,cx,cy,R*1.2); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.6)');
+
+    for(let i=0;i<2*Math.PI;i+=wedge){
+      X.save(); X.translate(cx,cy); X.rotate(i);
+      drawWedge(now*0.001,{wedge,R,pts,lv,k,turn:i/(2*Math.PI),hd,zoom,asin}); X.restore();
+    }
+
+    // center pulse
+    const bpm=parseFloat(B.value), pulse=0.6+0.4*(0.5+0.5*Math.sin(now*bpm*Math.PI/3000));
+    X.save(); X.translate(cx,cy); const rr=18+26*pulse; const g=X.createRadialGradient(0,0,rr*0.1,0,0,rr); g.addColorStop(0,'rgba(255,255,255,.8)'); g.addColorStop(1,'rgba(125,211,252,.05)'); X.fillStyle=g; X.beginPath(); X.arc(0,0,rr,0,Math.PI*2); X.fill(); X.restore();
+
+    X.fillStyle=vg; X.fillRect(0,0,C.width,C.height);
+    requestAnimationFrame(tick);
+  }
+
+  function drawWedge(t,cfg){
+    const{wedge,R,pts,lv,k,turn,hd,zoom,asin}=cfg;
+    X.save(); X.beginPath(); X.moveTo(C.width/2,C.height/2); X.arc(C.width/2,C.height/2,R*1.1,-wedge/2+0,wedge/2,false); X.closePath(); X.clip();
+    X.translate(C.width/2,C.height/2);
+
+    const g=X.createRadialGradient(0,0,R*0.0,0,0,R*1.1); g.addColorStop(0,`hsla(${(turn*360)%360},100%,50%,.08)`); g.addColorStop(1,`hsla(${(turn*360)%360},70%,10%,0)`); X.fillStyle=g; X.fillRect(-R,-R,2*R,2*R);
+
+    const ga=parseFloat(GA.value)*Math.PI/180, bpm=parseFloat(B.value), breath=0.18*Math.sin(t*bpm*Math.PI/30);
+    for(let i=0;i<pts;i++){
+      const a=i*ga+t*0.08, r=Math.sqrt(i)/Math.sqrt(pts)*R*(0.82+breath), th=(a%wedge)-wedge/2, rad=petal(th,18+r*0.12,k,lv);
+      const x=Math.cos(th)*r*zoom, y=Math.sin(th)*r*zoom;
+      const h=(i*hd*20+turn*360)%360, s=70+25*Math.sin(i*0.003+t*0.2), l=45+15*Math.sin(i*0.007+t*0.15);
+      X.beginPath(); X.fillStyle=`hsla(${h},${s}%,${l}%,.55)`; X.ellipse(x,y,rad*0.55,rad,th,0,Math.PI*2); X.fill();
+    }
+    if(asin){ X.save(); X.globalCompositeOperation='overlay'; X.strokeStyle='hsla(190,80%,80%,.18)'; X.lineWidth=1; for(let j=1;j<=6;j++){ const rr=(R*0.17)*j; X.beginPath(); X.arc(0,0,rr,-wedge/2,wedge/2); X.stroke() } X.restore() }
+    X.restore();
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASIN Binary Date Visualizer</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #111, #000);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #8af;
+      margin-bottom: 0.5em;
+    }
+    input {
+      padding: 0.5em;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+    }
+    button {
+      margin-top: 1em;
+      padding: 0.5em 1em;
+      border: none;
+      border-radius: 8px;
+      background: #38f;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    #visual {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg {
+      width: 300px;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ASIN Binary Date Visualizer</h1>
+  <p>Enter a date to generate its harmonic binary key and visual glyph.</p>
+  <input type="date" id="dateInput" />
+  <button onclick="generateBinary()">Generate</button>  <div id="output"></div>
+  <div id="visual"></div>  <script>
+    function generateBinary() {
+      const date = new Date(document.getElementById('dateInput').value);
+      if (isNaN(date)) return alert('Please select a valid date');
+
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+
+      const yBin = year.toString(2);
+      const mBin = month.toString(2);
+      const dBin = day.toString(2);
+
+      const binaryKey = `${yBin}.${mBin}.${dBin}`;
+      document.getElementById('output').innerHTML = `<h2>${binaryKey}</h2>`;
+
+      drawGlyph(yBin, mBin, dBin);
+    }
+
+    function drawGlyph(yBin, mBin, dBin) {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+
+      const rings = [yBin, mBin, dBin];
+      const colors = ['#4af', '#8f8', '#f88'];
+
+      rings.forEach((bits, i) => {
+        const radius = 100 - i * 30;
+        const total = bits.length;
+        const angleStep = (2 * Math.PI) / total;
+
+        for (let j = 0; j < total; j++) {
+          const angle = j * angleStep;
+          const x = 150 + radius * Math.cos(angle);
+          const y = 150 + radius * Math.sin(angle);
+
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', x);
+          dot.setAttribute('cy', y);
+          dot.setAttribute('r', bits[j] === '1' ? 6 : 3);
+          dot.setAttribute('fill', bits[j] === '1' ? colors[i] : '#333');
+          svg.appendChild(dot);
+        }
+      });
+
+      const container = document.getElementById('visual');
+      container.innerHTML = '';
+      container.appendChild(svg);
+    }
+  </script></body>
+</html>

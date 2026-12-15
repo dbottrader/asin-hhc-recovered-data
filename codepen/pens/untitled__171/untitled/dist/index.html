@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN Device #5 — Harmonic Bridge Transceiver (432×n + Brainwave Tremolo)</title>
+
+<style>
+
+  :root{--bg:#0b0b0c;--fg:#eef1f6;--mut:#9aa3b2;--card:#14161a;--line:#262a33}
+
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--fg)}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:18px}
+
+  h1{font-size:22px;margin:0 0 4px} .mut{color:var(--mut)}
+
+  .grid{display:grid;gap:12px;grid-template-columns:1.2fr .8fr}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+
+  label{font-size:12px;color:var(--mut)}
+
+  input[type="text"],input[type="number"],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0f1116;color:var(--fg)}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1a1d23;color:var(--fg);cursor:pointer;font-weight:600}
+
+  .btn.ghost{background:transparent}
+
+  .pill{padding:3px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:#cfe3ff;background:#0f1116}
+
+  .small{font-size:12px}
+
+  canvas{background:#0a0c10;border:1px solid var(--line);border-radius:10px}
+
+  #scope{width:100%;height:140px} #spec{width:100%;height:140px}
+
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+
+</style>
+
+<div class="wrap">
+
+  <h1>AISN Device #5 — Harmonic Bridge Transceiver</h1>
+
+  <div class="mut">432×n harmonic tones + brainwave-driven tremolo (AM). Keep it clean, keep it harmonic. ⚡</div>
+
+  <div class="grid" style="margin-top:10px">
+
+    <div class="card">
+
+      <div class="row">
+
+        <div class="pill">BASE: <span class="kbd">432 Hz</span></div>
+
+        <div class="pill" id="audioState">Audio: uninit</div>
+
+      </div>
+
+      <div class="row" style="margin-top:8px">
+
+        <div style="flex:1">
+
+          <label>Seed (multipliers; 0 = rest)</label>
+
+          <input id="seed" type="text" value="1,0,2,0,3,0,4,5,0,6,0,7,0,8">
+
+        </div>
+
+      </div>
+
+      <div class="row" style="margin-top:8px">
+
+        <div style="flex:1">
+
+          <label>Brainwave (Hz) — Alpha/Theta</label>
+
+          <input id="bw" type="range" min="4" max="20" step="0.1" value="10">
+
+          <div class="small"><span id="bwVal">10.0</span> Hz</div>
+
+        </div>
+
+        <div style="flex:1">
+
+          <label>Coherence (tremolo depth)</label>
+
+          <input id="coh" type="range" min="0" max="1" step="0.01" value="0.6">
+
+          <div class="small"><span id="cohVal">0.60</span></div>
+
+        </div>
+
+        <div style="flex:1">
+
+          <label>Step length (ms)</label>
+
+          <input id="step" type="number" min="60" max="1000" step="10" value="220">
+
+        </div>
+
+      </div>
+
+      <div class="row" style="margin-top:10px">
+
+        <button class="btn" id="play">Play</button>
+
+        <button class="btn ghost" id="stop">Stop</button>
+
+        <button class="btn" id="test">Harmonic Test (432×1..8)</button>
+
+        <span class="small">Gate: frequencies must be exact multiples of <span class="kbd">432 Hz</span>.</span>
+
+      </div>
+
+      <div class="row" style="margin-top:10px">
+
+        <div style="flex:1">
+
+          <div class="small">Oscilloscope</div>
+
+          <canvas id="scope" width="480" height="140"></canvas>
+
+        </div>
+
+        <div style="flex:1">
+
+          <div class="small">Spectrum</div>
+
+          <canvas id="spec" width="480" height="140"></canvas>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="small">How the Bridge works</div>
+
+      <ul class="small">
+
+        <li>Seed → <span class="kbd">[m1,m2,...]</span> where each <span class="kbd">m</span> is an integer (0 = rest).</li>
+
+        <li>Plays tones at <span class="kbd">432×m</span> Hz (harmonic gate).</li>
+
+        <li>Brainwave slider creates a <b>tremolo LFO</b> at 4–20 Hz (Theta–Alpha).</li>
+
+        <li>Coherence sets tremolo depth (0–1). Frequency stays harmonic; only amplitude moves.</li>
+
+      </ul>
+
+      <div class="small">Tip: start with <span class="kbd">1,0,2,0,3</span> then explore <span class="kbd">1,3,5,8,13</span> (Fibonacci) or Venus-5 patterns.</div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+(() => {
+
+  // --- Elements
+
+  const $ = s => document.querySelector(s);
+
+  const seedEl = $('#seed'), bwEl = $('#bw'), cohEl = $('#coh'), stepEl = $('#step');
+
+  const bwVal = $('#bwVal'), cohVal = $('#cohVal'), audioBadge = $('#audioState');
+
+  const scopeCan = $('#scope'), specCan = $('#spec');
+
+  const BASE = 432;
+
+  // --- Audio
+
+  let ctx, master, analyser, timeData, freqData, raf, lfo, lfoGain;
+
+  let playing = false, scheduled = [];
+
+  function setBadge() {
+
+    audioBadge.textContent = 'Audio: ' + (ctx ? ctx.state : 'uninit');
+
+  }
+
+  async function ensureAudio() {
+
+    if (!ctx) {
+
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+      master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+
+      // LFO path: lfo -> lfoGain -> master.gain.gain (amplitude modulation)
+
+      lfo = ctx.createOscillator(); lfo.type = 'sine';
+
+      lfoGain = ctx.createGain(); lfoGain.gain.value = 0; // depth set dynamically
+
+      lfo.connect(lfoGain);
+
+      lfoGain.connect(master.gain);
+
+      lfo.start();
+
+      analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.85;
+
+      const split = ctx.createGain(); master.connect(split); split.connect(analyser);
+
+      timeData = new Uint8Array(analyser.fftSize);
+
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+
+      startScopes();
+
+    }
+
+    if (ctx.state !== 'running') await ctx.resume();
+
+    setBadge();
+
+  }
+
+  function startScopes() {
+
+    if (raf) return;
+
+    const sCtx = scopeCan.getContext('2d');
+
+    const fCtx = specCan.getContext('2d');
+
+    const Wt = scopeCan.width, Ht = scopeCan.height;
+
+    const Wf = specCan.width, Hf = specCan.height;
+
+    (function loop(){
+
+      raf = requestAnimationFrame(loop);
+
+      if (!analyser) return;
+
+      // scope
+
+      analyser.getByteTimeDomainData(timeData);
+
+      sCtx.clearRect(0,0,Wt,Ht);
+
+      sCtx.fillStyle = '#0a0c10'; sCtx.fillRect(0,0,Wt,Ht);
+
+      sCtx.strokeStyle = '#98d0ff'; sCtx.lineWidth = 2; sCtx.beginPath();
+
+      for (let i=0;i<timeData.length;i++){
+
+        const x = i/(timeData.length-1)*Wt;
+
+        const v = (timeData[i]-128)/128;
+
+        const y = Ht/2 + v*(Ht*0.45);
+
+        i ? sCtx.lineTo(x,y) : sCtx.moveTo(x,y);
+
+      }
+
+      sCtx.stroke();
+
+      // spectrum
+
+      analyser.getByteFrequencyData(freqData);
+
+      fCtx.clearRect(0,0,Wf,Hf);
+
+      fCtx.fillStyle = '#0a0c10'; fCtx.fillRect(0,0,Wf,Hf);
+
+      const barW = Wf / freqData.length * 2.0;
+
+      fCtx.fillStyle = '#b6f7be';
+
+      for (let i=0;i<freqData.length;i++){
+
+        const h = (freqData[i]/255)*(Hf-6), x = i*barW, y = Hf-h;
+
+        fCtx.fillRect(x,y,barW-1,h);
+
+      }
+
+      fCtx.strokeStyle = '#252a36'; fCtx.beginPath(); fCtx.moveTo(0,Hf-0.5); fCtx.lineTo(Wf,Hf-0.5); fCtx.stroke();
+
+    })();
+
+  }
+
+  function parseSeed() {
+
+    return (seedEl.value||'')
+
+      .split(/[^-\d]+/)
+
+      .map(s => s.trim())
+
+      .filter(s => s.length)
+
+      .map(n => Number(n)|0)
+
+      .map(n => Math.max(0, n)); // no negatives
+
+  }
+
+  function buildProgram() {
+
+    const mults = parseSeed();
+
+    // gate: only integer multiples; 0 = rest
+
+    return mults.map(m => m ? BASE*m : 0);
+
+  }
+
+  function isHarmonic(program){
+
+    const eps = 1e-6;
+
+    for (const f of program) {
+
+      if (f===0) continue;
+
+      if (Math.abs(f/BASE - Math.round(f/BASE)) > eps) return false;
+
+    }
+
+    return true;
+
+  }
+
+  function stop() {
+
+    playing = false;
+
+    scheduled.forEach(n => { try{ n.stop(); }catch(e){} });
+
+    scheduled = [];
+
+  }
+
+  async function play(program, stepMs) {
+
+    await ensureAudio();
+
+    stop(); playing = true;
+
+    // set LFO from UI
+
+    const bwHz = Number(bwEl.value);
+
+    const depth = Number(cohEl.value); // 0..1
+
+    lfo.frequency.setValueAtTime(bwHz, ctx.currentTime);
+
+    // master.gain is around 0.22; we swing +/- depth*0.22 around it:
+
+    lfoGain.gain.setValueAtTime(depth*0.22, ctx.currentTime);
+
+    let t = ctx.currentTime + 0.06;
+
+    const step = Math.max(0.06, Number(stepMs)/1000);
+
+    for (const f of program) {
+
+      const osc = ctx.createOscillator();
+
+      const env = ctx.createGain();
+
+      env.gain.value = 0;
+
+      osc.type = 'sine';
+
+      osc.frequency.value = f>0 ? f : BASE; // silence via envelope if rest
+
+      osc.connect(env); env.connect(master);
+
+      env.gain.setValueAtTime(0, t);
+
+      if (f>0) {
+
+        env.gain.linearRampToValueAtTime(0.28, t+0.02);
+
+        env.gain.linearRampToValueAtTime(0.0, t+step-0.02);
+
+      } else {
+
+        env.gain.setValueAtTime(0.0, t+step-0.02);
+
+      }
+
+      osc.start(t); osc.stop(t+step+0.01);
+
+      scheduled.push(osc);
+
+      t += step;
+
+    }
+
+  }
+
+  // --- UI wiring
+
+  $('#play').onclick = async () => {
+
+    const program = buildProgram();
+
+    if (!program.length) return alert('Enter at least one multiplier.');
+
+    if (!isHarmonic(program)) return alert('Disharmonic: only integers (0 = rest).');
+
+    await play(program, stepEl.value);
+
+  };
+
+  $('#stop').onclick = stop;
+
+  $('#test').onclick = async () => {
+
+    const program = [1,0,2,0,3,0,4,0,5,0,6,0,7,0,8].map(m => m? BASE*m : 0);
+
+    await play(program, 200);
+
+  };
+
+  ['pointerdown','touchstart','keydown','click'].forEach(ev =>
+
+    window.addEventListener(ev, async () => { await ensureAudio(); }, {passive:true})
+
+  );
+
+  // displays
+
+  const upd = () => { bwVal.textContent = Number(bwEl.value).toFixed(1); cohVal.textContent = Number(cohEl.value).toFixed(2); setBadge(); };
+
+  ['input','change'].forEach(ev => { bwEl.addEventListener(ev, upd); cohEl.addEventListener(ev, upd); stepEl.addEventListener(ev, upd); });
+
+  upd();
+
+})();
+
+</script>
+    
+  </body>
+  
+</html>

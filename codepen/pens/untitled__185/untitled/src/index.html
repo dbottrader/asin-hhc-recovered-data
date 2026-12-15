@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<title>ASIN Image→Frequency Lab (v0.1)</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<style>
+
+  body{margin:0;background:#0b0f14;color:#cfe9ff;font-family:system-ui,Segoe UI,Roboto,Apple Color Emoji;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100vh}
+
+  .panel{margin-top:10px;background:rgba(8,18,28,.85);border:1px solid #204050;border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:860px;width:96%}
+
+  input[type=text],textarea{width:100%;background:#112330;border:1px solid #2c5068;color:#cfe9ff;border-radius:8px;padding:8px}
+
+  button{padding:.45rem .8rem;border-radius:8px;border:1px solid #2c5068;background:#112330;color:#cfe9ff;cursor:pointer}
+
+  button.active{background:#1a3a4f;border-color:#55b7ff}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+
+  .mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px}
+
+  canvas{background:#000;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="panel">
+
+    <h3>🧭 ASIN Image→Frequency Lab (v0.1)</h3>
+
+    <div class="row">
+
+      <label>Binary (from glyph/circle):</label>
+
+      <input id="bin" type="text" value="10101010 11001100 111111 1" />
+
+      <button id="play">▶️ Play</button>
+
+      <button id="stop">⏹ Stop</button>
+
+    </div>
+
+    <div class="row">
+
+      <label>Base Frequency:</label>
+
+      <input id="base" type="text" value="432" style="width:100px" />
+
+      <label>Volume:</label>
+
+      <input id="vol" type="text" value="0.35" style="width:80px" />
+
+    </div>
+
+    <div class="row">
+
+      <button id="export">⬇️ Export Record</button>
+
+    </div>
+
+    <div class="row">
+
+      <pre id="hash" class="mono" style="flex:1;white-space:pre-wrap"></pre>
+
+    </div>
+
+  </div>
+
+  <canvas id="viz" width="720" height="520"></canvas>
+
+<script>
+
+const binEl = document.getElementById('bin');
+
+const baseEl = document.getElementById('base');
+
+const volEl = document.getElementById('vol');
+
+const playBtn = document.getElementById('play');
+
+const stopBtn = document.getElementById('stop');
+
+const exportBtn = document.getElementById('export');
+
+const hashOut = document.getElementById('hash');
+
+const cvs = document.getElementById('viz');
+
+const ctx = cvs.getContext('2d');
+
+let AC, gain, oscs=[]; let t=0;
+
+function sanitizeBits(s){
+
+  return s.replace(/[^01]/g,''); // strip spaces/non-binary
+
+}
+
+function codesToRatios(text){
+
+  const chunks = text.trim().split(/\s+/).map(sanitizeBits).filter(Boolean);
+
+  const ratios = chunks.map(b=>{
+
+    const v = parseInt(b||'0',2);
+
+    return 1 + (v % 12)/12; // 1..2 range
+
+  });
+
+  return {chunks, ratios};
+
+}
+
+function geometryHashFromBins(chunks){
+
+  // Minimal, symbolic hash (we'll expand later)
+
+  const circles = 7; // seed-of-life base assumption for v0.1
+
+  const petals = chunks.length;
+
+  const rot = Math.max(6, petals);
+
+  const φ = (1+Math.sqrt(5))/2;
+
+  const out = {
+
+    version:"1.0",
+
+    counts:{circle:circles, lines:petals*8, polygon:0},
+
+    ratios_detected:[{name:"phi",value:+φ.toFixed(3),tolerance:0.01}],
+
+    symmetry:{rotational:rot, mirror_axes:rot%2?0:rot/2, chiral:false},
+
+    frequencies:{base_hz:+baseEl.value, overtones_hz:[]},
+
+    checksum:`gh1:p${petals}|rot${rot}|${baseEl.value}`
+
+  };
+
+  return out;
+
+}
+
+function start(){
+
+  const base = +baseEl.value || 432;
+
+  const vol = Math.max(0, Math.min(1, +volEl.value||0.35)) * 0.8; // safe cap
+
+  const {chunks, ratios} = codesToRatios(binEl.value);
+
+  const gh = geometryHashFromBins(chunks);
+
+  gh.frequencies.overtones_hz = ratios.map(r=>+(base*r).toFixed(2));
+
+  hashOut.textContent = JSON.stringify(gh,null,2);
+
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+
+  gain = AC.createGain(); gain.gain.value = vol; gain.connect(AC.destination);
+
+  oscs = ratios.map(r=>{
+
+    const o = AC.createOscillator();
+
+    o.type="sine"; o.frequency.value = base*r;
+
+    o.connect(gain);
+
+    o.start();
+
+    return o;
+
+  });
+
+}
+
+function stop(){
+
+  oscs.forEach(o=>{ try{o.stop()}catch(_){}}); oscs=[];
+
+  if (gain) gain.disconnect();
+
+  if (AC) AC.close();
+
+}
+
+playBtn.onclick = ()=>{ if (!oscs.length) start(); };
+
+stopBtn.onclick = ()=>{ stop(); };
+
+exportBtn.onclick = ()=>{
+
+  const record = {
+
+    record_type:"ASIN::AncientTech",
+
+    id:`at::codex::${Date.now()}`,
+
+    geometry_hash: JSON.parse(hashOut.textContent||'{}'),
+
+    encodings: { binary: binEl.value.trim().split(/\s+/) },
+
+    notes: "v0.1 quick analyzer; expand with full vector pipeline later."
+
+  };
+
+  const blob = new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
+
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+
+  a.download='asin_codon_record.json'; a.click(); URL.revokeObjectURL(a.href);
+
+};
+
+// Visual
+
+function draw(){
+
+  const w=cvs.width,h=cvs.height, cx=w/2, cy=h/2;
+
+  ctx.clearRect(0,0,w,h);
+
+  const {chunks, ratios} = codesToRatios(binEl.value);
+
+  const rings = Math.max(1, ratios.length);
+
+  ctx.save();
+
+  ctx.translate(cx,cy);
+
+  ctx.rotate(t*0.002);
+
+  for(let r=0;r<rings;r++){
+
+    const ratio = ratios[r] || 1;
+
+    const R = 70 + r*35 + 15*Math.sin(t*0.01 + ratio*8);
+
+    const petals = 6 + r*2;
+
+    for(let p=0;p<petals;p++){
+
+      const ang = (Math.PI*2/petals)*p;
+
+      const x=Math.cos(ang)*R, y=Math.sin(ang)*R;
+
+      ctx.beginPath();
+
+      ctx.arc(x,y,R/3,0,Math.PI*2);
+
+      ctx.strokeStyle = `hsl(${(t/3+ratio*360)%360},85%,60%)`;
+
+      ctx.lineWidth=1.4;
+
+      ctx.stroke();
+
+    }
+
+    // label
+
+    ctx.save();
+
+    ctx.rotate(-t*0.002);
+
+    ctx.fillStyle="rgba(255,255,255,0.7)";
+
+    ctx.font="12px system-ui, sans-serif";
+
+    ctx.fillText((chunks[r]||'').slice(0,24), -40, R+14);
+
+    ctx.restore();
+
+  }
+
+  ctx.restore();
+
+  t++; requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>

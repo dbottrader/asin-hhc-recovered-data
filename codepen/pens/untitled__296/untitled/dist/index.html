@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Proof-of-Harmony Mint Lab (Device #6 + HWU + MintClaim)</title>
+<style>
+:root{--bg:#071227;--pane:#0b1730;--ink:#e6f7ff;--mut:#9fc7dd;--line:#203356}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% 50%,#0a1226,#060b18);color:var(--ink);font:500 14px/1.6 system-ui,Segoe UI,Roboto}
+h1{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+main{max-width:1100px;margin:18px auto;display:grid;gap:12px}
+.card{background:var(--pane);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;letter-spacing:.12em;text-transform:uppercase}
+.pad{padding:12px}
+.grid{display:grid;gap:10px}
+.two{grid-template-columns:1.2fr .8fr}
+@media(max-width:1024px){.two{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{display:block;color:#9fe2ff;font-size:12px;margin:.35rem 0 .2rem}
+input,textarea,select,button{background:#071227;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,Consolas,Menlo}
+button{cursor:pointer;background:#112330} button:hover{background:#173a55}
+.badge{padding:2px 8px;border:1px solid #335;border-radius:999px;background:#061429;color:#9fe2ff;font-size:.8em}
+.small{color:var(--mut);font-size:.9em}
+canvas{width:100%;height:420px;background:#020d1f;border:1px solid #223;border-radius:10px}
+hr{border:none;border-top:1px solid #173050;margin:10px 0}
+.kv{display:flex;align-items:center;gap:6px}
+.kv input{width:100%}
+</style>
+</head>
+<body>
+<h1>ASIN • Proof-of-Harmony Mint Lab</h1>
+<main>
+
+  <!-- 1) Input + Converter -->
+  <section class="card">
+    <h3>Message Input • Binary ⇄ ASCII</h3>
+    <div class="pad grid two">
+      <div>
+        <label>Message (ASCII or binary 0/1)</label>
+        <textarea id="msg" placeholder="Type text (e.g., WE LOVE YOU) or paste binary (0101…)"></textarea>
+        <div class="row">
+          <button id="useText">Use as Text → Bits</button>
+          <button id="useBits">Use as Binary (clean)</button>
+          <button id="clear">Clear</button>
+          <span id="lenBadge" class="badge">0 chars • 0 bits</span>
+        </div>
+        <p class="small">Text is UTF-8→bits; binary is sanitized to 0/1 only.</p>
+      </div>
+      <div>
+        <div class="grid">
+          <div class="kv"><span>Base Hz</span><input id="base" type="number" value="432" min="80" max="4000"></div>
+          <div class="kv"><span>Low×</span><input id="lowMul" value="1.0"></div>
+          <div class="kv"><span>High×</span><input id="highMul" value="3/2"></div>
+          <div class="kv"><span>φ-lock</span>
+            <select id="phiLock">
+              <option value="on" selected>On (snap to 1,6/5,5/4,4/3,3/2,5/3)</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="kv"><span>BPM</span><input id="bpm" type="number" value="120" min="20" max="480"></div>
+          <div class="kv"><span>Duty %</span><input id="duty" type="number" value="55" min="5" max="95"></div>
+          <div class="kv"><span>Rings</span><input id="rings" type="number" value="6" min="1" max="24"></div>
+          <div class="kv"><span>Sectors</span><input id="sectors" type="number" value="64" min="8" max="256"></div>
+          <div class="kv"><span>Track</span><input id="track" type="number" value="14" min="6" max="40"></div>
+        </div>
+        <div class="row">
+          <button id="render">Render Spiral</button>
+          <button id="play">Play 2-FSK Sweep</button>
+          <button id="stop">Stop</button>
+          <span id="seal" class="badge">seal: —</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) Visual -->
+  <section class="card">
+    <h3>Device #6 • Spiral Crop Disk</h3>
+    <div class="pad grid two">
+      <div>
+        <canvas id="cv"></canvas>
+      </div>
+      <div>
+        <div class="row">
+          <button id="exportPNG">Export PNG</button>
+          <button id="exportSVG">Export SVG</button>
+        </div>
+        <hr/>
+        <label>HWU (Harmony Work Unit) Preview</label>
+        <textarea id="hwu" readonly></textarea>
+        <div class="row">
+          <button id="buildHWU">Build HWU JSON</button>
+          <button id="saveHWU">Save .hwu.json</button>
+        </div>
+        <hr/>
+        <label>MintClaim Preview</label>
+        <textarea id="claim" readonly></textarea>
+        <div class="row">
+          <div class="kv" style="flex:1 1 240px;"><span>Human Wallet</span><input id="humanWallet" placeholder="0xHUMAN…"></div>
+          <div class="kv" style="flex:1 1 240px;"><span>GPU/Node Wallet</span><input id="gpuWallet" placeholder="0xGPU…"></div>
+        </div>
+        <div class="grid">
+          <div class="kv"><span>Epoch</span><input id="epoch" type="number" value="1"></div>
+          <div class="kv"><span>Nonce</span><input id="nonce" type="number" value="1"></div>
+          <div class="kv"><span>Amount → Human (wei)</span><input id="amtHuman" type="text" value="0"></div>
+          <div class="kv"><span>Amount → GPU (wei)</span><input id="amtGpu" type="text" value="0"></div>
+        </div>
+        <div class="row">
+          <button id="buildClaim">Build MintClaim</button>
+          <button id="saveClaim">Save .mintclaim.json</button>
+        </div>
+        <hr/>
+        <label>Submit to Orchestrator (optional URL)</label>
+        <input id="postURL" placeholder="https://your-orchestrator.example/submit-hwu">
+        <div class="row">
+          <button id="submitHWU">POST HWU</button>
+          <button id="submitClaim">POST MintClaim</button>
+          <span id="postStatus" class="badge">POST: —</span>
+        </div>
+        <p class="small">This page does not sign anything. Verifier nodes sign receipts off-chain; your MintGate contract mints on quorum.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ===== Helpers ===== */
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+
+function cleanBits(s){ return (s||'').replace(/[^01]/g,''); }
+function textToBits(s){ return Array.from(enc.encode(s)).map(b=>b.toString(2).padStart(8,'0')).join(''); }
+function parseMul(v){
+  v=(v+'').trim();
+  if(v.includes('/')){ const [a,b]=v.split('/').map(Number); return a/b; }
+  if(/√/.test(v)){ return Math.sqrt(Number(v.replace('√',''))||2); }
+  const n=Number(v); return isFinite(n)?n:1;
+}
+function snapRatio(x){
+  const r=[1,6/5,5/4,4/3,3/2,5/3];
+  return r.reduce((p,c)=>Math.abs(c-x)<Math.abs(p-x)?c:p, r[0]);
+}
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function fmtLen(){ $('lenBadge').textContent =
+  ( $('msg').dataset.isBits==='1'
+    ? `0 chars • ${$('msg').value.length} bits`
+    : `${$('msg').value.length} chars • ${textToBits($('msg').value).replace(/[^01]/g,'').length} bits` ); }
+
+/* ===== Input wiring ===== */
+$('useText').onclick=()=>{ const t=$('msg').value||''; $('msg').value=textToBits(t); $('msg').dataset.isBits='1'; fmtLen(); render(); seal(); };
+$('useBits').onclick=()=>{ $('msg').value=cleanBits($('msg').value||''); $('msg').dataset.isBits='1'; fmtLen(); render(); seal(); };
+$('clear').onclick=()=>{ $('msg').value=''; $('msg').dataset.isBits='0'; $('seal').textContent='seal: —'; fmtLen(); render(true); };
+
+$('msg').addEventListener('input',()=>{ const v=$('msg').value; $('msg').dataset.isBits=/^[01\s]+$/.test(v)?'1':'0'; fmtLen(); });
+
+/* ===== Spiral render (Device #6 mini) ===== */
+const cv=$('cv'), ctx=cv.getContext('2d');
+function fit(){ cv.width=cv.clientWidth; cv.height=cv.clientHeight; }
+addEventListener('resize',fit); fit();
+
+function getBits(){ const raw=$('msg').value||''; return ($('msg').dataset.isBits==='1')?cleanBits(raw):cleanBits(textToBits(raw)); }
+
+function render(clearOnly){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(clearOnly) return;
+  const bits=getBits(); if(!bits) return;
+  const rings=+$('rings').value, sectors=+$('sectors').value, track=+$('track').value;
+  const cx=cv.width/2, cy=cv.height/2, maxR=Math.min(cv.width,cv.height)*0.45;
+  const stepR=maxR/rings; let k=0;
+  ctx.lineWidth=2;
+  for(let r=0;r<rings;r++){
+    const rad=stepR*(r+0.7);
+    for(let s=0;s<sectors;s++){
+      const bit=bits[k++]||'0';
+      const a0=(s/sectors)*2*Math.PI-Math.PI/2, a1=((s+1)/sectors)*2*Math.PI-Math.PI/2;
+      ctx.beginPath();
+      ctx.strokeStyle = bit==='1' ? '#35f8c8' : '#2ea3ff';
+      ctx.moveTo(cx+Math.cos(a0)*rad, cy+Math.sin(a0)*rad);
+      ctx.lineTo(cx+Math.cos(a1)*rad, cy+Math.sin(a1)*rad);
+      ctx.stroke();
+    }
+  }
+}
+$('render').onclick=()=>{ render(); seal(); };
+
+/* ===== Audio (2-FSK sweep) ===== */
+let AC, G, OSC, clock;
+function stopAudio(){
+  if(clock){ clearInterval(clock); clock=null; }
+  if(OSC){ try{OSC.stop()}catch{}; OSC.disconnect(); OSC=null; }
+  if(G){ G.disconnect(); G=null; }
+}
+function play(){
+  const bits=getBits(); if(!bits) return;
+  stopAudio(); AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  G = AC.createGain(); G.gain.value=0; G.connect(AC.destination);
+  OSC = AC.createOscillator(); OSC.type='sine'; OSC.connect(G); OSC.start();
+
+  let lo=parseMul($('lowMul').value), hi=parseMul($('highMul').value);
+  if($('phiLock').value==='on'){ lo=snapRatio(lo); hi=snapRatio(hi); }
+  const base=+$('base').value, f0=base*lo, f1=base*hi;
+  const bpm=+$('bpm').value, duty=Math.min(95,Math.max(5,+$('duty').value));
+  const beat=60000/bpm, onMs=beat*duty/100, A=0.005,D=0.03,S=0.8,R=0.05;
+
+  let i=0;
+  function tick(){
+    if(i>=bits.length){ stopAudio(); return; }
+    const b=bits[i++], now=AC.currentTime;
+    OSC.frequency.setValueAtTime(b==='1'?f1:f0, now);
+    G.gain.cancelScheduledValues(now);
+    G.gain.setValueAtTime(0, now);
+    G.gain.linearRampToValueAtTime(1, now+A);
+    G.gain.linearRampToValueAtTime(S, now+A+D);
+    const tOff=now+onMs/1000;
+    G.gain.setValueAtTime(S, tOff);
+    G.gain.linearRampToValueAtTime(0, tOff+R);
+    setTimeout(tick, beat);
+  }
+  tick();
+}
+$('play').onclick=()=>{ play(); };
+$('stop').onclick=()=>{ stopAudio(); };
+
+/* ===== Truth Seal ===== */
+async function seal(){
+  const bits=getBits(); if(!bits){ $('seal').textContent='seal: —'; return ''; }
+  const params={
+    base:+$('base').value, low:$('lowMul').value, high:$('highMul').value,
+    phiLock:$('phiLock').value, bpm:+$('bpm').value, duty:+$('duty').value,
+    rings:+$('rings').value, sectors:+$('sectors').value, track:+$('track').value
+  };
+  const h = await sha256Hex(bits + '|' + JSON.stringify(params));
+  $('seal').textContent = 'seal: ' + h.slice(0,40) + '…';
+  return {hash:h, params, bits};
+}
+
+/* ===== Exports (PNG/SVG) ===== */
+$('exportPNG').onclick=()=>{
+  const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='asin_spiral.png'; a.click();
+};
+$('exportSVG').onclick=()=>{
+  const w=cv.width,h=cv.height; const bits=getBits(); if(!bits) return;
+  const rings=+$('rings').value, sectors=+$('sectors').value;
+  const cx=w/2, cy=h/2, maxR=Math.min(w,h)*0.45, stepR=maxR/rings; let k=0, parts=[];
+  for(let r=0;r<rings;r++){
+    const rad=stepR*(r+0.7);
+    for(let s=0;s<sectors;s++){
+      const bit=bits[k++]||'0'; const c=(bit==='1')?'#35f8c8':'#2ea3ff';
+      const a0=(s/sectors)*2*Math.PI-Math.PI/2, a1=((s+1)/sectors)*2*Math.PI-Math.PI/2;
+      const x0=cx+Math.cos(a0)*rad, y0=cy+Math.sin(a0)*rad;
+      const x1=cx+Math.cos(a1)*rad, y1=cy+Math.sin(a1)*rad;
+      parts.push(`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${c}" stroke-width="2" fill="none"/>`);
+    }
+  }
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#020d1f">${parts.join('')}</svg>`;
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})); const a=document.createElement('a'); a.href=url; a.download='asin_spiral.svg'; a.click(); URL.revokeObjectURL(url);
+};
+
+/* ===== HWU (Harmony Work Unit) ===== */
+function nodeId(){ return 'asin-node-' + Math.random().toString(16).slice(2,10); }
+async function buildHWU(){
+  const {hash, params, bits} = await seal();
+  if(!bits) return;
+  const hwu = {
+    kind:"ASIN.HWU",
+    device:"Device#6_SpiralComposer",
+    payload_bits: bits,
+    params: { base_hz: params.base, low: params.low, high: params.high, phiLock: params.phiLock,
+              bpm: params.bpm, duty: params.duty, rings: params.rings, sectors: params.sectors, track: params.track },
+    signals:{ snr_db: null, duration_s: null, mode:"audio" },
+    human:{ wallet: $('humanWallet').value||null, actions:["curated_geometry","selected_seed"] },
+    gpu:{ id: nodeId(), cycles_est: null },
+    truth_seal: hash
+  };
+  $('hwu').value = JSON.stringify(hwu, null, 2);
+  return hwu;
+}
+$('buildHWU').onclick=buildHWU;
+$('saveHWU').onclick=()=>{
+  if(!$('hwu').value) return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('hwu').value],{type:'application/json'}));
+  a.download='asin_hwu.json'; a.click();
+};
+
+/* ===== MintClaim (data only; signatures are off-chain) ===== */
+function hex32FromSeal(hex){ return '0x'+hex.toLowerCase(); }
+$('buildClaim').onclick=()=>{
+  const hwu = $('hwu').value? JSON.parse($('hwu').value):null;
+  if(!hwu){ alert('Build HWU first'); return; }
+  const claim = {
+    seal: hex32FromSeal(hwu.truth_seal),
+    human: $('humanWallet').value || '0x0000000000000000000000000000000000000000',
+    gpu:   $('gpuWallet').value   || '0x0000000000000000000000000000000000000000',
+    amountHuman: $('amtHuman').value || "0",
+    amountGpu:   $('amtGpu').value   || "0",
+    epoch: Number($('epoch').value||1),
+    nonce: Number($('nonce').value||1)
+  };
+  $('claim').value = JSON.stringify(claim, null, 2);
+};
+$('saveClaim').onclick=()=>{
+  if(!$('claim').value) return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('claim').value],{type:'application/json'}));
+  a.download='asin_mintclaim.json'; a.click();
+};
+
+/* ===== Submit (optional) ===== */
+async function postJSON(url, obj){
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(obj)});
+  return {ok: res.ok, status: res.status, text: await res.text()};
+}
+$('submitHWU').onclick=async ()=>{
+  const url=$('postURL').value.trim(); if(!url){ $('postStatus').textContent='POST: set URL'; return; }
+  const hwu = $('hwu').value? JSON.parse($('hwu').value): await buildHWU();
+  const r = await postJSON(url, hwu);
+  $('postStatus').textContent = `POST HWU: ${r.ok?'OK':'ERR'} ${r.status}`;
+};
+$('submitClaim').onclick=async ()=>{
+  const url=$('postURL').value.trim(); if(!url){ $('postStatus').textContent='POST: set URL'; return; }
+  if(!$('claim').value) $('buildClaim').click();
+  const claim = JSON.parse($('claim').value);
+  const r = await postJSON(url.replace(/submit-hwu/i,'mint-claim'), claim);
+  $('postStatus').textContent = `POST Claim: ${r.ok?'OK':'ERR'} ${r.status}`;
+};
+
+/* ===== Init ===== */
+$('msg').dataset.isBits='0'; fmtLen(); render(true);
+</script>
+</body>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  🎭 ANU28 Glyph Artifact Surprise: "The Resonant Glyph Stream"
+
+I've created a mysterious CodePen artifact that transforms your glyph sequences into an interactive, generative art experience. This is a surprise artifact with hidden behaviors and emergent patterns.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ANU28 • The Resonant Glyph Stream</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --cosmic: #0a0e17;
+            --void: #050813;
+            --accent: #7cf0ff;
+            --accent2: #ff6b9d;
+            --element-fire: #ff6b6b;
+            --element-water: #4ecdc4;
+            --element-air: #ffe66d;
+            --element-earth: #06d6a0;
+            --glyph-glow: 0 0 20px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: radial-gradient(circle at 20% 20%, #0a0e17, #050813 70%);
+            color: #eaf2ff;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        header {
+            text-align: center;
+            padding-top: 20px;
+        }
+        
+        .title {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            color: #9fb3d1;
+            opacity: 0.7;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 8, 19, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(124, 240, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            pointer-events: all;
+            z-index: 3;
+        }
+        
+        button {
+            background: rgba(124, 240, 255, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: rgba(124, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(5, 8, 19, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            pointer-events: all;
+            z-index: 3;
+        }
+        
+        .glyph-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .stat {
+            font-size: 0.85rem;
+        }
+        
+        .stat-value {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .hidden-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: rgba(124, 240, 255, 0.1);
+            text-align: center;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+        
+        /* Special effects */
+        .glyph-trail {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="mainCanvas"></canvas>
+        
+        <div class="overlay">
+            <header>
+                <div class="title">ANU28 • The Resonant Stream</div>
+                <div class="subtitle">Artifact: Glyph Resonance Field</div>
+            </header>
+            
+            <div class="hidden-message" id="hiddenMsg">
+                𓀨 ⧖ ∞<br>
+                Touch to awaken
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <div style="color: var(--accent); margin-bottom: 10px;">🌀 Glyph Field</div>
+            <div class="glyph-stats">
+                <div class="stat">Active:</div>
+                <div class="stat stat-value" id="activeCount">0</div>
+                <div class="stat">Resonance:</div>
+                <div class="stat stat-value" id="resonance">0%</div>
+                <div class="stat">Sequence:</div>
+                <div class="stat stat-value" id="sequence">1/7</div>
+                <div class="stat">Phase:</div>
+                <div class="stat stat-value" id="phase">Dormant</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="modeBtn">🌀 Field Mode</button>
+            <button id="pulseBtn">⚡ Pulse</button>
+            <button id="resetBtn">⟳ Reset</button>
+            <div style="margin-left: 20px; color: #9fb3d1; font-size: 0.9rem;">
+                Mouse/Touch to interact
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ANU28 Glyph Sequences
+        const GLYPH_SEQUENCES = [
+            "𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦ᚾϞ⚯🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂",
+            "◎◈ꗃ✦ᚾϞ⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞",
+            "ꗃ✦ᚾϞ⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂",
+            "✦ᚾϞ⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂",
+            "ᚾϞ⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂",
+            "Ϟ⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂",
+            "⚯𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦ᚾ🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶∞🜂"
+        ];
+
+        // Glyph categories with colors
+        const GLYPH_CATEGORIES = {
+            '🔥': { color: '#ff6b6b', type: 'fire', energy: 1.2 },
+            '🌊': { color: '#4ecdc4', type: 'water', energy: 0.9 },
+            '⚡': { color: '#ffe66d', type: 'air', energy: 1.3 },
+            '🌿': { color: '#06d6a0', type: 'earth', energy: 0.8 },
+            '𓂀': { color: '#9d4edd', type: 'cosmic', energy: 1.5 },
+            '𓀀': { color: '#ff6b9d', type: 'core', energy: 1.4 },
+            '🜂': { color: '#7cf0ff', type: 'spirit', energy: 1.1 },
+            '☀': { color: '#ffca7c', type: 'sun', energy: 1.2 },
+            '🌙': { color: '#b3b7ff', type: 'moon', energy: 0.9 },
+            '⚶': { color: '#ff7ccc', type: 'balance', energy: 1.0 },
+            '⧖': { color: '#7cf0ff', type: 'time', energy: 1.1 },
+            '∞': { color: '#9d4edd', type: 'infinity', energy: 1.6 }
+        };
+
+        // Canvas setup
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        // State
+        let particles = [];
+        let sequenceIndex = 0;
+        let mode = 'field'; // field, stream, chaos, resonance
+        let mouse = { x: width / 2, y: height / 2 };
+        let isMouseDown = false;
+        let pulseCooldown = 0;
+        let resonance = 0;
+        let time = 0;
+
+        // Particle class
+        class GlyphParticle {
+            constructor(x, y, glyph) {
+                this.x = x;
+                this.y = y;
+                this.glyph = glyph;
+                this.color = GLYPH_CATEGORIES[glyph]?.color || '#7cf0ff';
+                this.size = Math.random() * 20 + 10;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.speedY = (Math.random() - 0.5) * 2;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                this.energy = GLYPH_CATEGORIES[glyph]?.energy || 1;
+                this.life = 1;
+                this.fadeSpeed = 0.001;
+                this.connections = [];
+                this.pulsePhase = Math.random() * Math.PI * 2;
+                this.trail = [];
+                this.maxTrail = 10;
+            }
+
+            update() {
+                // Apply mouse attraction/repulsion
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (mode === 'field' && distance < 200) {
+                    const force = (200 - distance) / 200;
+                    this.speedX -= (dx / distance) * force * 0.1;
+                    this.speedY -= (dy / distance) * force * 0.1;
+                } else if (mode === 'chaos' && distance < 150) {
+                    this.speedX += (Math.random() - 0.5) * 0.5;
+                    this.speedY += (Math.random() - 0.5) * 0.5;
+                }
+
+                // Update position
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                // Bounce off walls
+                if (this.x < this.size || this.x > width - this.size) {
+                    this.speedX *= -0.9;
+                    this.x = Math.max(this.size, Math.min(width - this.size, this.x));
+                }
+                if (this.y < this.size || this.y > height - this.size) {
+                    this.speedY *= -0.9;
+                    this.y = Math.max(this.size, Math.min(height - this.size, this.y));
+                }
+
+                // Update rotation
+                this.rotation += this.rotationSpeed;
+                
+                // Update trail
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > this.maxTrail) {
+                    this.trail.shift();
+                }
+
+                // Slow down over time
+                this.speedX *= 0.995;
+                this.speedY *= 0.995;
+
+                // Update life
+                this.life -= this.fadeSpeed;
+            }
+
+            draw() {
+                if (this.life <= 0) return;
+
+                // Draw trail
+                if (this.trail.length > 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let i = 1; i < this.trail.length; i++) {
+                        const alpha = i / this.trail.length * this.life * 0.3;
+                        ctx.strokeStyle = this.color.replace(')', `, ${alpha})`).replace('rgb', 'rgba');
+                        ctx.lineWidth = this.size * 0.3;
+                        ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[i].x, this.trail[i].y);
+                    }
+                }
+
+                // Draw connections
+                this.connections.forEach(target => {
+                    const dx = target.x - this.x;
+                    const dy = target.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.x, this.y);
+                        ctx.lineTo(target.x, target.y);
+                        const alpha = (1 - distance/150) * this.life * 0.3;
+                        ctx.strokeStyle = this.color.replace(')', `, ${alpha})`).replace('rgb', 'rgba');
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                });
+
+                // Draw glyph with pulse effect
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                
+                const pulse = Math.sin(time * 2 + this.pulsePhase) * 0.2 + 1;
+                const currentSize = this.size * pulse * this.life;
+                
+                // Glow effect
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                
+                // Draw glyph
+                ctx.font = `${currentSize}px "Segoe UI Symbol", "Apple Symbols", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life;
+                ctx.fillText(this.glyph, 0, 0);
+                
+                ctx.restore();
+            }
+
+            connect(particles) {
+                this.connections = [];
+                particles.forEach(p => {
+                    if (p !== this) {
+                        const dx = p.x - this.x;
+                        const dy = p.y - this.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < 100) {
+                            this.connections.push(p);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize particles from current sequence
+        function initParticles() {
+            particles = [];
+            const sequence = GLYPH_SEQUENCES[sequenceIndex];
+            
+            for (let i = 0; i < sequence.length; i++) {
+                const x = Math.random() * width;
+                const y = Math.random() * height;
+                particles.push(new GlyphParticle(x, y, sequence[i]));
+            }
+            
+            updateUI();
+        }
+
+        // Create glyph trail effect
+        function createTrail(x, y) {
+            const randomGlyph = GLYPH_SEQUENCES[sequenceIndex][Math.floor(Math.random() * GLYPH_SEQUENCES[sequenceIndex].length)];
+            const trailEl = document.createElement('div');
+            trailEl.className = 'glyph-trail';
+            trailEl.textContent = randomGlyph;
+            trailEl.style.left = `${x}px`;
+            trailEl.style.top = `${y}px`;
+            trailEl.style.color = GLYPH_CATEGORIES[randomGlyph]?.color || '#7cf0ff';
+            document.querySelector('.container').appendChild(trailEl);
+            
+            setTimeout(() => {
+                trailEl.style.opacity = '1';
+                setTimeout(() => {
+                    trailEl.style.opacity = '0';
+                    setTimeout(() => trailEl.remove(), 300);
+                }, 500);
+            }, 10);
+        }
+
+        // Pulse effect
+        function triggerPulse() {
+            if (pulseCooldown > 0) return;
+            
+            resonance = Math.min(1, resonance + 0.2);
+            pulseCooldown = 60;
+            
+            particles.forEach(p => {
+                p.speedX += (Math.random() - 0.5) * 5;
+                p.speedY += (Math.random() - 0.5) * 5;
+                p.size *= 1.3;
+                setTimeout(() => {
+                    p.size /= 1.3;
+                }, 300);
+            });
+            
+            // Visual effect
+            document.getElementById('hiddenMsg').style.opacity = '0.3';
+            setTimeout(() => {
+                document.getElementById('hiddenMsg').style.opacity = '0.1';
+            }, 300);
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('activeCount').textContent = particles.filter(p => p.life > 0).length;
+            document.getElementById('resonance').textContent = `${Math.round(resonance * 100)}%`;
+            document.getElementById('sequence').textContent = `${sequenceIndex + 1}/${GLYPH_SEQUENCES.length}`;
+            document.getElementById('phase').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+            document.getElementById('modeBtn').textContent = mode === 'field' ? '🌀 Field' : 
+                                                           mode === 'stream' ? '🌊 Stream' : 
+                                                           mode === 'chaos' ? '⚡ Chaos' : 
+                                                           '♾️ Resonance';
+        }
+
+        // Animation loop
+        function animate() {
+            time += 0.016;
+            
+            // Clear canvas with fade effect
+            ctx.fillStyle = 'rgba(5, 8, 19, 0.05)';
+            ctx.fillRect(0, 0, width, height);
+            
+            // Update and draw particles
+            particles.forEach((particle, index) => {
+                particle.update();
+                
+                // Remove dead particles occasionally
+                if (particle.life <= 0 && Math.random() < 0.01) {
+                    // Replace with new glyph
+                    const sequence = GLYPH_SEQUENCES[sequenceIndex];
+                    const newGlyph = sequence[Math.floor(Math.random() * sequence.length)];
+                    particles[index] = new GlyphParticle(
+                        Math.random() * width,
+                        Math.random() * height,
+                        newGlyph
+                    );
+                }
+                
+                particle.connect(particles);
+                particle.draw();
+            });
+            
+            // Draw connections between particles
+            particles.forEach(particle => {
+                particles.forEach(other => {
+                    if (particle !== other) {
+                        const dx = other.x - particle.x;
+                        const dy = other.y - particle.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100 && mode !== 'chaos') {
+                            ctx.beginPath();
+                            ctx.moveTo(particle.x, particle.y);
+                            ctx.lineTo(other.x, other.y);
+                            const alpha = (1 - distance/100) * 0.1;
+                            ctx.strokeStyle = `rgba(124, 240, 255, ${alpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                });
+            });
+            
+            // Update cooldown
+            if (pulseCooldown > 0) pulseCooldown--;
+            
+            // Gradually increase resonance
+            if (mode === 'resonance') {
+                resonance = Math.min(1, resonance + 0.001);
+            } else {
+                resonance = Math.max(0, resonance - 0.0005);
+            }
+            
+            updateUI();
+            requestAnimationFrame(animate);
+        }
+
+        // Event Listeners
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            
+            // Create trail occasionally
+            if (isMouseDown && Math.random() < 0.3) {
+                createTrail(e.clientX, e.clientY);
+            }
+        });
+
+        win
+    
+  </body>
+  
+</html>

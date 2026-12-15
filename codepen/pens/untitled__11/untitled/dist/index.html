@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Project Three — 2-FSK Transceiver + Live Decoder</title>
+<style>
+:root{
+  --bg:#0b1320;--ink:#e6f1ff;--ink2:#9fd4ff;--line:#1a2a46;--good:#1ecb8f;--warn:#ffb454;--bad:#ff6b6b;
+  --card:#0f1b33;--mut:#7aa8d6;
+  font:500 14px/1.45 system-ui,Segoe UI,Roboto,Apple Color Emoji; color:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+h1{font:700 18px/1.2 system-ui;margin:0}
+small{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px}
+.row{display:grid;gap:12px}
+@media(min-width:880px){ .row{grid-template-columns:1fr 1fr} }
+label{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px}
+input[type=number],input[type=text],textarea,select{
+  width:100%;padding:8px 10px;background:#0a1428;color:var(--ink);
+  border:1px solid #173158;border-radius:8px;outline:none;
+}
+textarea{min-height:110px;resize:vertical}
+button{background:#112330;color:var(--ink);border:1px solid #2b4b70;border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+kbd{background:#122138;border:1px solid #1e3b5e;border-radius:6px;padding:1px 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{padding:2px 8px;border-radius:999px;border:1px solid #284b7a;background:#0f213d;color:#9fd4ff;font-size:12px}
+.ok{color:#b1ffd8;border-color:#17694e;background:#0c2d24}
+.warn{color:#ffe1b3;border-color:#7a5a18;background:#2a210d}
+canvas{width:100%;height:140px;background:#081025;border:1px solid #162846;border-radius:8px}
+footer{padding:14px;color:#7aa8d6}
+.code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px}
+</style>
+
+<header>
+  <h1>ASIN • Project Three — 2-FSK Transceiver + Live Decoder</h1>
+  <span class="badge ok">Goertzel + Symbol Timing</span>
+  <small>Seed 432 Hz ethos • truth-first</small>
+</header>
+
+<div class="row">
+  <section class="box">
+    <h3>Transmit (Speaker)</h3>
+    <div class="grid2">
+      <div><label>Low Hz (bit 0)</label><input id="f0" type="number" value="1200" step="1"></div>
+      <div><label>High Hz (bit 1)</label><input id="f1" type="number" value="2200" step="1"></div>
+      <div><label>Baud (bits/s)</label><input id="baud" type="number" value="100" step="1"></div>
+      <div><label>Level</label><input id="level" type="number" value="0.25" min="0" max="1" step="0.01"></div>
+    </div>
+    <label>Custom payload (UTF-8). Optional JSON ok.</label>
+    <textarea id="txPayload">HELLO FROM ASIN</textarea>
+    <div class="grid2">
+      <button id="txHello">TX Test ("HELLO")</button>
+      <button id="txCustom">TX Custom</button>
+    </div>
+    <p class="code">Frame = <strong>0x55×20</strong> preamble + <strong>LEN(2)</strong> + UTF-8 + <strong>CRC32(4)</strong></p>
+  </section>
+
+  <section class="box">
+    <h3>Receive (Mic) • Live Decoder</h3>
+    <div class="grid2">
+      <button id="rxStart">Start RX</button>
+      <button id="rxStop">Stop</button>
+    </div>
+    <label>Scope (power @ f0/f1)</label>
+    <canvas id="scope"></canvas>
+    <label>Decoded Text</label>
+    <textarea id="rxText" readonly></textarea>
+    <div class="grid2">
+      <div><span class="badge" id="lock">Unlocked</span></div>
+      <div style="text-align:right"><span class="badge">BER approx: <span id="ber">–</span></span></div>
+    </div>
+  </section>
+</div>
+
+<section class="box">
+  <h3>Packet Tools</h3>
+  <div class="grid2">
+    <div>
+      <label>Export Last TX as .asinpkt</label>
+      <button id="exportBtn">Export Current</button>
+    </div>
+    <div>
+      <label>Import .asinpkt</label>
+      <input id="importFile" type="file" accept=".asinpkt,application/json">
+    </div>
+  </div>
+  <pre id="pktView" class="code" style="white-space:pre-wrap;margin-top:10px"></pre>
+</section>
+
+<footer>© ASIN • Harmony • Love & Light • Base 432 ethos</footer>
+
+<script>
+// ---------- Utilities ----------
+const enc = new TextEncoder(), dec = new TextDecoder();
+function crc32(bytes){
+  let c=~0>>>0;
+  for (let b of bytes){
+    c ^= b;
+    for(let i=0;i<8;i++) c = (c>>>1) ^ (0xedb88320 & -(c & 1));
+  }
+  return (~c)>>>0;
+}
+function u16(n){ return [n>>8 & 255, n & 255]; }
+function hex(n,len=8){ return ('00000000'+n.toString(16)).slice(-len); }
+function download(name, text){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ---------- Audio ----------
+let actx, outGain, analyser, mic, rafId;
+const scope = document.getElementById('scope');
+const sctx = scope.getContext('2d');
+
+// TX: synth 2-FSK by scheduling Oscillators per-bit
+async function txBits(bits, f0, f1, baud, level){
+  if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  if(!outGain){ outGain = actx.createGain(); outGain.gain.value = level; outGain.connect(actx.destination); }
+  const dt = 1/baud, T0 = actx.currentTime + 0.05;
+  let t = T0;
+  for(const bit of bits){
+    const osc = actx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = bit?f1:f0;
+    const g = actx.createGain(); g.gain.setValueAtTime(level,t); g.gain.linearRampToValueAtTime(0.0001, t+dt);
+    osc.connect(g).connect(outGain);
+    osc.start(t); osc.stop(t+dt);
+    t += dt;
+  }
+}
+
+// Build frame: preamble 0x55*20 + LEN(2) + payload + CRC32(4)
+function buildFrame(txt){
+  const body = enc.encode(txt);
+  const len = u16(body.length);
+  const header = new Uint8Array(20).fill(0x55);
+  const tmp = new Uint8Array(len.length + body.length);
+  tmp.set(len,0); tmp.set(body,2);
+  const crc = crc32(tmp);
+  const frame = new Uint8Array(header.length + tmp.length + 4);
+  frame.set(header,0); frame.set(tmp,header.length);
+  frame.set([crc>>>24 &255, crc>>>16 &255, crc>>>8 &255, crc &255], header.length+tmp.length);
+  return frame;
+}
+
+// Convert bytes → bit array MSB-first
+function bytesToBits(bytes){
+  const bits = [];
+  for (const b of bytes)
+    for(let i=7;i>=0;i--) bits.push((b>>i)&1);
+  return bits;
+}
+
+// ---------- RX: Goertzel + symbol timing ----------
+// Physics/Math notes (short):
+// • 2-FSK detection via Goertzel over window N ≈ Fs/baud.
+// • PLL-lite: we integrate energy over sliding windows and make a bit decision every symbol period.
+// • Lock metric = (|P1-P0|)/(P1+P0). BER proxy uses wrong-edge rate.
+let rx = {
+  running:false, Fs:0, N:0, f0:1200, f1:2200, baud:100,
+  buf: new Float32Array(4096),
+  symTime:0, symIdx:0, bitBuf:[], bytes:[], lock:0, wrong:0, total:0,
+};
+function goertzelPwr(x, k){
+  let s0=0,s1=0,s2=0;
+  const w = 2*Math.cos(2*Math.PI*k/x.length);
+  for(let n=0;n<x.length;n++){
+    s0 = x[n] + w*s1 - s2;
+    s2 = s1; s1 = s0;
+  }
+  const p = s1*s1 + s2*s2 - w*s1*s2;
+  return p;
+}
+async function startRX(){
+  if(rx.running) return;
+  if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  mic = actx.createMediaStreamSource(stream);
+  analyser = actx.createAnalyser(); analyser.fftSize = 2048;
+  mic.connect(analyser);
+  rx.Fs = actx.sampleRate;
+  rx.baud = Number(document.getElementById('baud').value)||100;
+  rx.f0 = Number(document.getElementById('f0').value)||1200;
+  rx.f1 = Number(document.getElementById('f1').value)||2200;
+  rx.N = Math.max(128, Math.round(rx.Fs / rx.baud)); // samples per symbol
+  rx.symTime = rx.N / rx.Fs;
+  rx.bitBuf.length = 0; rx.bytes.length = 0; rx.wrong = 0; rx.total = 0;
+  document.getElementById('rxText').value = '';
+  rx.running = true;
+  loopRX();
+}
+function stopRX(){ rx.running=false; cancelAnimationFrame(rafId); }
+
+function drawScope(p0,p1){
+  sctx.clearRect(0,0,scope.width,scope.height);
+  const w = scope.width, h = scope.height;
+  sctx.fillStyle="#081025"; sctx.fillRect(0,0,w,h);
+  sctx.strokeStyle="#214d86"; sctx.strokeRect(0,0,w-1,h-1);
+  const L = Math.min(p0.length, 240);
+  sctx.strokeStyle="#9fd4ff"; sctx.beginPath();
+  for(let i=0;i<L;i++) sctx.lineTo(i*(w/L), h- Math.min(1,p0[i]/(p0[i]+p1[i]+1e-12))*h);
+  sctx.stroke();
+  sctx.strokeStyle="#1ecb8f"; sctx.beginPath();
+  for(let i=0;i<L;i++) sctx.lineTo(i*(w/L), h- Math.min(1,p1[i]/(p0[i]+p1[i]+1e-12))*h);
+  sctx.stroke();
+}
+
+function loopRX(){
+  if(!rx.running) return;
+  const N = rx.N, Fs = rx.Fs, f0 = rx.f0, f1 = rx.f1;
+  let p0Arr=[], p1Arr=[];
+  // pull time-domain data
+  const td = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(td);
+
+  // slide by N samples chunks (symbol period)
+  for(let off=0; off+N <= td.length; off += N){
+    const win = td.subarray(off, off+N);
+    // normalized Hann window to reduce spectral leakage
+    for(let i=0;i<win.length;i++) win[i] *= 0.5*(1 - Math.cos(2*Math.PI*i/(N-1)));
+    const k0 = Math.round(N * f0 / Fs);
+    const k1 = Math.round(N * f1 / Fs);
+    const p0 = goertzelPwr(win, k0);
+    const p1 = goertzelPwr(win, k1);
+    p0Arr.push(p0); p1Arr.push(p1);
+    const bit = (p1>p0)?1:0;
+    rx.total++;
+    // lock metric
+    const m = Math.abs(p1-p0)/(p1+p0+1e-9);
+    rx.lock = rx.lock*0.8 + m*0.2;
+
+    // simple framing: detect preamble 0x55 stream (01010101...)
+    rx.bitBuf.push(bit);
+    // once we have multiples of 8, assemble bytes
+    while(rx.bitBuf.length>=8){
+      let b=0; for(let i=0;i<8;i++) b = (b<<1) | rx.bitBuf.shift();
+      rx.bytes.push(b);
+      // check rolling window for twenty 0x55
+      if(rx.bytes.length>=24){
+        const tail = rx.bytes.slice(-24);
+        const preOk = tail.slice(0,20).every(v=>v===0x55);
+        if(preOk){
+          // read LEN(2)
+          if(tail.length>=22){
+            const len = (tail[20]<<8) | tail[21];
+            // try to collect body+CRC after preamble
+            const need = 20 + 2 + len + 4;
+            if(rx.bytes.length >= need){
+              const start = rx.bytes.length - need + 20; // position of LEN
+              const lenH = rx.bytes[start], lenL = rx.bytes[start+1];
+              const body = rx.bytes.slice(start+2, start+2+len);
+              const crcArr = rx.bytes.slice(start+2+len, start+2+len+4);
+              const tmp = new Uint8Array([lenH,lenL, ...body]);
+              const got = (crcArr[0]<<24)|(crcArr[1]<<16)|(crcArr[2]<<8)|crcArr[3];
+              const exp = crc32(tmp)>>>0;
+              if(got===exp){
+                const txt = dec.decode(new Uint8Array(body));
+                document.getElementById('rxText').value += txt + "\n";
+                document.getElementById('lock').textContent = 'Locked';
+                document.getElementById('lock').className = 'badge ok';
+                // reset buffer after good frame
+                rx.bytes.length = 0; rx.bitBuf.length = 0;
+              } else {
+                rx.wrong++;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  drawScope(p0Arr,p1Arr);
+  document.getElementById('ber').textContent =
+    rx.total? (rx.wrong/rx.total).toFixed(3) : '–';
+  if(rx.lock>0.3){
+    document.getElementById('lock').textContent = 'Acquiring…';
+    document.getElementById('lock').className = 'badge warn';
+  } else {
+    document.getElementById('lock').textContent = 'Unlocked';
+    document.getElementById('lock').className = 'badge';
+  }
+  rafId = requestAnimationFrame(loopRX);
+}
+
+// ---------- UI wire-up ----------
+const txHello = document.getElementById('txHello');
+const txCustom = document.getElementById('txCustom');
+const rxStart = document.getElementById('rxStart');
+const rxStop = document.getElementById('rxStop');
+const exportBtn = document.getElementById('exportBtn');
+const importFile = document.getElementById('importFile');
+const pktView = document.getElementById('pktView');
+
+let lastFrame = null;
+
+txHello.onclick = async ()=>{
+  const frame = buildFrame("HELLO");
+  lastFrame = frame;
+  const bits = bytesToBits(frame);
+  await txBits(bits, +f0.value, +f1.value, +baud.value, +level.value);
+  pktView.textContent = JSON.stringify({type:"asinpkt", ts:Date.now(), payload:"HELLO", crc:"0x"+hex(crc32(new Uint8Array([0,5, ...enc.encode("HELLO")]))), note:"TX Test"}, null, 2);
+};
+txCustom.onclick = async ()=>{
+  const txt = document.getElementById('txPayload').value || '';
+  const frame = buildFrame(txt);
+  lastFrame = frame;
+  const bits = bytesToBits(frame);
+  await txBits(bits, +f0.value, +f1.value, +baud.value, +level.value);
+  const lenBytes = u16(enc.encode(txt).length);
+  const tmp = new Uint8Array([...lenBytes, ...enc.encode(txt)]);
+  pktView.textContent = JSON.stringify({type:"asinpkt", ts:Date.now(), payload:txt, crc:"0x"+hex(crc32(tmp))}, null, 2);
+};
+rxStart.onclick = startRX;
+rxStop.onclick = stopRX;
+
+exportBtn.onclick = ()=>{
+  if(!lastFrame){ alert("Nothing to export yet. Transmit once."); return; }
+  const len = (lastFrame[20]<<8)|lastFrame[21];
+  const body = lastFrame.slice(22,22+len);
+  const tmp = new Uint8Array([lastFrame[20],lastFrame[21], ...body]);
+  const pkg = {type:"asinpkt", ts:Date.now(), len, payload: dec.decode(body), crc:"0x"+hex(crc32(tmp))};
+  download("packet.asinpkt", JSON.stringify(pkg,null,2));
+};
+importFile.onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const txt = await f.text();
+  pktView.textContent = txt;
+  try{
+    const j = JSON.parse(txt);
+    if(j.payload){
+      document.getElementById('txPayload').value = j.payload;
+    }
+  }catch{}
+};
+
+// Fix canvas backing size
+function fitCanvas(){
+  scope.width = scope.clientWidth * devicePixelRatio;
+  scope.height = scope.clientHeight * devicePixelRatio;
+}
+addEventListener('resize', fitCanvas); fitCanvas();
+</script>
+</html>
+    
+  </body>
+  
+</html>

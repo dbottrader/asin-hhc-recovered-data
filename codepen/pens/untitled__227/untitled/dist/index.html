@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Green Eye Temple — 528 Hz</title>
+  <!-- A‑Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <style>
+    html,body{margin:0;height:100%;background:#000;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    #ui{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1200px 800px at 50% 50%,rgba(0,255,140,.08),transparent 60%),#000;color:#eafff3;z-index:10}
+    #ui.hidden{display:none}
+    .btn{appearance:none;border:0;border-radius:9999px;padding:14px 22px;font-weight:700;letter-spacing:.3px;background:#22c55e;color:#04120a;cursor:pointer;box-shadow:0 8px 24px rgba(34,197,94,.35);transition:transform .12s ease, box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(34,197,94,.5)}
+    .hint{margin-top:10px;font-size:.9rem;color:#b9ffdf;opacity:.85;text-align:center}
+    .credit{position:fixed;left:12px;bottom:10px;color:#6ee7b7;font-size:.8rem;opacity:.7;z-index:9}
+  </style>
+</head>
+<body>
+  <!-- Start overlay (required to unlock audio in browsers) -->
+  <div id="ui">
+    <div style="text-align:center">
+      <button id="start" class="btn">Enter • Start 528 Hz</button>
+      <div class="hint">Gaze at the green eye for ~2 seconds to open the portal.<br/>Move your head to look around. Click/tap to recenter.</div>
+    </div>
+  </div>
+  <div class="credit">Green Eye Temple • 528 Hz • Gaze to enter wormhole</div>  <a-scene background="color: #03130a" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true">
+    <!-- Camera with fused cursor (gaze trigger) -->
+    <a-entity id="rig">
+      <a-entity id="cam" camera look-controls wasd-controls position="0 1.6 0">
+        <a-entity id="cursor" cursor="fuse: true; fuseTimeout: 2000" position="0 0 -1" 
+                  geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.015"
+                  material="color: #eafff3; shader: flat; opacity: .9"></a-entity>
+      </a-entity>
+    </a-entity><!-- Soft ambient + key light for gentle glow -->
+<a-entity light="type: ambient; intensity: 0.35; color: #aaffcc"></a-entity>
+<a-entity light="type: point; intensity: 1.15; distance: 30; color: #44ff99" position="0 2 4"></a-entity>
+
+<!-- FLOOR: subtle flower-of-life suggestion using rings -->
+<a-entity id="fol" position="0 1.3 -3" rotation="-90 0 0">
+  <!-- center ring -->
+  <a-ring radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.45; metalness:0; roughness:.6"></a-ring>
+  <!-- six surrounding rings -->
+  <a-entity>
+    <a-ring position="0 0.85 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+    <a-ring position="0 -0.85 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+    <a-ring position="0.736 -0.425 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+    <a-ring position="-0.736 0.425 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+    <a-ring position="0.736 0.425 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+    <a-ring position="-0.736 -0.425 0" radius-inner="0.85" radius-outer="0.9" color="#2de38f" material="opacity:.26"></a-ring>
+  </a-entity>
+</a-entity>
+
+<!-- GREEN EYE (heart-sight) -->
+<a-entity id="eye" position="0 1.6 -3">
+  <!-- sclera halo -->
+  <a-entity geometry="primitive: ring; radiusInner: 0.6; radiusOuter: 0.9" 
+            material="color: #78ffc8; emissive: #0f4; emissiveIntensity: .35; metalness: 0; roughness: .9; opacity:.9"></a-entity>
+  <!-- iris -->
+  <a-entity geometry="primitive: ring; radiusInner: 0.28; radiusOuter: 0.58" 
+            material="color: #13e38d; emissive: #19aa6f; emissiveIntensity: .45;"></a-entity>
+  <!-- pupil -->
+  <a-entity geometry="primitive: circle; radius: 0.22" material="color: #03130a; opacity: .98"></a-entity>
+  <!-- vertical eye shape hint -->
+  <a-entity geometry="primitive: ring; radiusInner: 0.86; radiusOuter: 0.9" rotation="0 0 90" material="color:#19aa6f; opacity:.35"></a-entity>
+
+  <!-- breathing pulse synced symbolically to 5.28s (not literal 528Hz) -->
+  <a-animation attribute="scale" from="1 1 1" to="1.08 1.08 1.08" direction="alternate" dur="5280" repeat="indefinite" easing="easeInOutSine"></a-animation>
+  <!-- soft glow fade -->
+  <a-animation attribute="components.material.material.emissiveIntensity" from="0.25" to="0.6" direction="alternate" dur="5280" repeat="indefinite" easing="easeInOutSine"></a-animation>
+</a-entity>
+
+<!-- WORMHOLE GROUP (initially hidden) -->
+<a-entity id="wormhole" visible="false">
+  <a-sky color="#000910"></a-sky>
+  <!-- Tunnel: a stack of animated rings moving toward the user -->
+  <a-entity id="tunnel" position="0 1.6 -6"></a-entity>
+  <!-- gentle star field -->
+  <a-entity id="stars"></a-entity>
+</a-entity>
+
+  </a-scene>  <script>
+    // ——— Simple 528 Hz tone via WebAudio (safe, controllable) ———
+    let audioCtx, osc, gain;
+    function startTone(){
+      if(audioCtx) return;
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      osc = audioCtx.createOscillator();
+      gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, audioCtx.currentTime); // 528 Hz
+      // gentle volume
+      gain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 2.0);
+
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+    }
+
+    // UI start (unlocks audio + gives a calm entry)
+    document.getElementById('start').addEventListener('click', ()=>{
+      startTone();
+      document.getElementById('ui').classList.add('hidden');
+    });
+
+    // ——— Build wormhole content once scene is ready ———
+    const scene = document.querySelector('a-scene');
+    scene.addEventListener('loaded', ()=>{
+      const tunnel = document.getElementById('tunnel');
+      const stars = document.getElementById('stars');
+
+      // Create rings for the tunnel
+      const RINGS = 22;
+      for(let i=0;i<RINGS;i++){
+        const ring = document.createElement('a-ring');
+        const z = -i*2; // stacked along -Z
+        ring.setAttribute('radius-inner', 0.65);
+        ring.setAttribute('radius-outer', 0.7);
+        ring.setAttribute('color', '#39ffb6');
+        ring.setAttribute('material', 'opacity:0.55; side:double');
+        ring.setAttribute('position', `0 0 ${z}`);
+        ring.setAttribute('rotation', `0 0 ${i*13}`);
+        // animation: move forward then reset
+        ring.setAttribute('animation__move', {
+          property:'position', from:`0 0 ${z}`, to:`0 0 2`, dur: 3800 + i*45, easing:'linear', loop:true
+        });
+        ring.setAttribute('animation__fade', {
+          property:'material.opacity', from:0.15, to:0.85, dir:'alternate', dur: 1200 + i*33, loop:true, easing:'easeInOutSine'
+        });
+        tunnel.appendChild(ring);
+      }
+
+      // Simple star field
+      const STARCOUNT = 200;
+      for(let s=0;s<STARCOUNT;s++){
+        const star = document.createElement('a-sphere');
+        const x = (Math.random()-0.5)*30;
+        const y = Math.random()*8 + 0.5;
+        const z = -Math.random()*40 - 4;
+        const r = Math.random()*0.03 + 0.01;
+        star.setAttribute('position', `${x} ${y} ${z}`);
+        star.setAttribute('radius', r);
+        star.setAttribute('color', '#d8fff2');
+        star.setAttribute('material', 'opacity:0.85');
+        star.setAttribute('animation', {
+          property:'material.opacity', dir:'alternate', from:0.3, to:0.95, dur: 800 + Math.random()*1800, loop:true, easing:'easeInOutSine'
+        });
+        stars.appendChild(star);
+      }
+    });
+
+    // ——— Gaze trigger: look at the eye for ~2s to open the portal ———
+    const eye = document.getElementById('eye');
+    const wormhole = document.getElementById('wormhole');
+    const fol = document.getElementById('fol');
+
+    // Make the eye interactive
+    eye.setAttribute('class', 'clickable');
+    eye.setAttribute('event-set__enter', '');
+
+    const cursor = document.getElementById('cursor');
+    let fused = false;
+    cursor.addEventListener('fusing', ()=>{ fused = true; });
+    cursor.addEventListener('mouseleave', ()=>{ fused = false; });
+
+    // When user "clicks" (after fuse), open portal
+    eye.addEventListener('click', ()=>{
+      if(!fused) return; // only on gaze fuse
+      openPortal();
+    });
+
+    function openPortal(){
+      // fade out eye + flower, fade in wormhole
+      const sceneEl = document.querySelector('a-scene');
+      // background shift
+      sceneEl.setAttribute('background', 'color: #000610');
+
+      // hide temple visuals with quick fade
+      eye.setAttribute('animation__fade', {property:'opacity', from:1, to:0, dur:900, easing:'easeOutQuad'});
+      fol.setAttribute('animation__fade', {property:'opacity', from:1, to:0, dur:900, easing:'easeOutQuad'});
+
+      setTimeout(()=>{
+        eye.setAttribute('visible', 'false');
+        fol.setAttribute('visible', 'false');
+        wormhole.setAttribute('visible', 'true');
+      }, 920);
+    }
+
+    // Clean up audio on page unload
+    window.addEventListener('beforeunload', ()=>{
+      try{ osc && osc.stop(); audioCtx && audioCtx.close(); }catch(e){}
+    });
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

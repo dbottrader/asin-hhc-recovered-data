@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  {
+
+  "system": "ASIN-HHC/HarmonyOS",
+
+  "mode": "Lattice",
+
+  "schema": "Y25",
+
+  "block": {
+
+    "anchor": "Vault-Origin",
+
+    "seed": "11111101001.1010.10011",
+
+    "rooms": ["Vault","Resonance","Workshop","Bridge","Expansion"],
+
+    "layout": {"mode":"rings","rings":6,"sectors":64,"start_deg":-90,"dir":"cw","gap":3},
+
+    "mapping": {"bit_order":"ring_major"},
+
+    "bits": "010101...101",                      // R×S binary from quantization
+
+    "features": {
+
+      "counts": {"circles":7,"nodes":24,"spokes":12},
+
+      "ratios": {"d2_d1":1.618,"d3_d1":2.618},
+
+      "symmetry": {"radial":12,"mirror":2},
+
+      "graph": {"nodes":37,"edges":48,"cycles":12},
+
+      "phi_error_pct": 0.9
+
+    },
+
+    "audio": {"base_hz":432,"multipliers":["1/1","3/2","4/3"],"bpm":120,"duty":100},
+
+    "intent": {"code":"REPAIR","confidence":0.73,"rules":["torus+triad","φ±1%","12-radial"]}
+
+  },
+
+  "seal": {
+
+    "sha256": "…", 
+
+    "signers": ["CP8","ACE"],
+
+    "binary_stamp": "11111101001.1010.10011"
+
+  },
+
+  "status": "Closed-Loop Certified"
+
+}
+    
+  </body>
+  
+</html>

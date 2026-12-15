@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN — Starter v0 (Clean Restart)</title>
+<style>
+  :root{--bg:#0b0d10;--card:#131720;--line:#283047;--ink:#e7eefc;--muted:#9fb6d1;--ok:#91ffb4;--warn:#ffb27a}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Inter,Arial}
+  .wrap{max-width:900px;margin:24px auto;padding:16px}
+  .card{background:#131720;border:1px solid #1d2330;border-radius:14px;padding:14px;margin-bottom:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button{background:#0f172a;color:var(--ink);border:1px solid #2a344d;border-radius:10px;padding:10px 14px;cursor:pointer}
+  button:hover{border-color:#3b4766;transform:translateY(-1px)}
+  input,textarea{background:#0f1320;color:#e7eefc;border:1px solid #2a344d;border-radius:10px;padding:8px;font-family:ui-monospace,Consolas}
+  textarea{width:100%;min-height:80px}
+  .pill{padding:.2rem .6rem;border:1px solid #32405d;border-radius:999px;font-size:.85rem}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+  #miniLog{font-size:12px;white-space:pre-wrap;background:#0f1320;border:1px solid #2a344d;border-radius:12px;padding:8px;max-height:22vh;overflow:auto}
+  svg{width:100%;height:auto;border:1px solid #283047;border-radius:12px;background:#0f1320}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h2>ASIN — Starter v0</h2>
+    <div class="row">
+      <label>Seed Hz</label><input id="seedHz" type="number" value="432" style="max-width:120px"/>
+      <span id="status" class="pill">ready</span>
+      <button data-act="hardReset">Hard Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Inputs</h3>
+    <textarea id="inText">WE LOVE YOU</textarea>
+    <div class="row">
+      <button data-act="useText">Use Text</button>
+      <button data-act="clear">Clear</button>
+      <span id="bitInfo" class="pill">bits: —</span>
+    </div>
+    <textarea id="bits" placeholder="bit stream appears here…"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>Playback</h3>
+    <div class="row">
+      <button data-act="play">Play</button>
+      <button data-act="stop">Stop</button>
+      <span id="flash" class="pill">Flash: off</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Portal (demo)</h3>
+    <svg id="portal" viewBox="0 0 320 320"></svg>
+    <div class="row">
+      <button data-act="portalStart">Start</button>
+      <button data-act="portalStop">Stop</button>
+      <span id="portalState" class="pill">idle</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Seal</h3>
+    <div class="row">
+      <button data-act="computeSeal">Compute</button>
+      <button data-act="downloadBundle">Download JSON</button>
+    </div>
+    <div id="decoded" class="pill">Decoded: —</div>
+    <textarea id="bundle" readonly></textarea>
+  </div>
+
+  <div class="card">
+    <h3>Console</h3>
+    <div id="miniLog"></div>
+  </div>
+</div>
+
+<script>
+/* Clean-scope controller (IIFE) */
+(function(){
+  const $ = s => document.querySelector(s);
+  const on = (el,ev,fn)=>el.addEventListener(ev,fn);
+  const log = m => { const el=$("#miniLog"); const t=new Date().toLocaleTimeString(); el.textContent+=`[${t}] ${m}\n`; el.scrollTop=el.scrollHeight; };
+  const setStatus=(msg,ok=true)=>{ const el=$("#status"); el.textContent=msg; el.className="pill "+(ok?"ok":"warn"); };
+  const cleanBits=s=>(s||"").replace(/[^01]/g,"");
+  const textToBinary=t=>[...new TextEncoder().encode(t||"")].map(b=>b.toString(2).padStart(8,"0")).join("");
+  const binaryToText=b=>{const c=cleanBits(b), bytes=c.match(/.{1,8}/g)||[];const arr=Uint8Array.from(bytes.map(x=>parseInt(x,2)));try{return new TextDecoder().decode(arr)}catch{return""}};
+  const sha256Hex=async s=>{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")};
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const seedHz=()=>clamp(parseFloat($("#seedHz").value)||432,50,4000);
+  const padBits=(bits,min=256)=>{let b=cleanBits(bits); if(!b) b=textToBinary($("#inText").value||"WE LOVE YOU"); while(b.length<min)b+=b; return b.slice(0,min)};
+  const updateBitInfo=()=>{ $("#bitInfo").textContent=`bits: ${cleanBits($("#bits").value).length}` };
+
+  /* audio */
+  let ACtx=null, osc=null, noise=null, gain=null;
+  function audioPlay(){
+    ACtx ||= new (window.AudioContext||window.webkitAudioContext)();
+    const t=ACtx.currentTime, base=clamp(seedHz(),100,1200);
+    osc=ACtx.createOscillator(); osc.type="sine"; osc.frequency.setValueAtTime(base,t);
+    gain=ACtx.createGain(); gain.gain.setValueAtTime(0.001,t);
+    const buf=ACtx.createBuffer(1,ACtx.sampleRate*2,ACtx.sampleRate);
+    const ch=buf.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1)*0.02;
+    noise=ACtx.createBufferSource(); noise.buffer=buf; noise.loop=true;
+    osc.connect(gain).connect(ACtx.destination); noise.connect(gain);
+    gain.gain.linearRampToValueAtTime(0.28,t+0.2); osc.start(); noise.start();
+    $("#flash").textContent="Flash: on";
+  }
+  function audioStop(){
+    if(!ACtx) return; const t=ACtx.currentTime;
+    try{ gain?.gain.linearRampToValueAtTime(0.001,t+0.25); osc?.stop(t+0.28); noise?.stop(t+0.28);}catch{}
+    $("#flash").textContent="Flash: off";
+  }
+  function audioDispose(){ try{audioStop(); ACtx?.close();}catch{} ACtx=osc=noise=gain=null; }
+
+  /* portal */
+  let raf=null;
+  function drawPortal(){
+    const svg=$("#portal"); while(svg.firstChild) svg.removeChild(svg.firstChild);
+    const W=320,H=320,cx=W/2,cy=H/2,R=120,k=(Math.sin(Date.now()/300)+1)/2;
+    const ring=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    ring.setAttribute("cx",cx); ring.setAttribute("cy",cy); ring.setAttribute("r",R*(0.85+0.1*k));
+    ring.setAttribute("fill","none"); ring.setAttribute("stroke","#8ee9c7"); ring.setAttribute("stroke-width","4");
+    ring.setAttribute("opacity",0.4+0.4*k); svg.appendChild(ring);
+    const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    dot.setAttribute("cx",cx); dot.setAttribute("cy",cy); dot.setAttribute("r",5); dot.setAttribute("fill","#9fd6ff"); svg.appendChild(dot);
+  }
+  function portalStart(){ if(raf) return; $("#portalState").textContent="running"; (function loop(){ drawPortal(); raf=requestAnimationFrame(loop); })(); }
+  function portalStop(){ if(!raf) return; cancelAnimationFrame(raf); raf=null; $("#portalState").textContent="stopped"; }
+  function portalDispose(){ portalStop(); const svg=$("#portal"); while(svg.firstChild) svg.removeChild(svg.firstChild); }
+
+  /* downloads (mobile-safe) */
+  function download(name, mime, data){
+    try{ const blob=new Blob([data],{type:mime}); const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download=name; if(a.click) a.click(); else window.open(url,"_blank");
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }catch{ const url="data:"+mime+";charset=utf-8,"+encodeURIComponent(data); window.open(url,"_blank"); }
+  }
+
+  /* delegated click handler */
+  on(document,"click", async ev=>{
+    const a = ev.target.closest("[data-act]")?.getAttribute("data-act"); if(!a) return;
+
+    try{
+      if(a==="hardReset"){ portalDispose(); audioDispose(); $("#bits").value=""; $("#inText").value=""; updateBitInfo(); setStatus("reset",true); return; }
+      if(a==="useText"){ $("#bits").value=textToBinary($("#inText").value||"WE LOVE YOU"); updateBitInfo(); setStatus("text→bits",true); return; }
+      if(a==="clear"){ $("#inText").value=""; $("#bits").value=""; updateBitInfo(); setStatus("cleared",true); return; }
+      if(a==="play"){ audioPlay(); setStatus("playing",true); return; }
+      if(a==="stop"){ audioStop(); setStatus("stopped",true); return; }
+      if(a==="portalStart"){ portalStart(); setStatus("portal on",true); return; }
+      if(a==="portalStop"){ portalStop(); setStatus("portal off",true); return; }
+      if(a==="computeSeal"){
+        const bits=padBits($("#bits").value);
+        const bundle={header:{magic:"STF1",version:1},layout:{seed_hz:seedHz()},data:{bits}};
+        const json=JSON.stringify(bundle,null,2); $("#bundle").value=json;
+        const seal=await sha256Hex(json);
+        $("#decoded").textContent='Decoded: "'+binaryToText(bits)+'"';
+        setStatus("Seal: "+seal.slice(0,16)+"…",true); return;
+      }
+      if(a==="downloadBundle"){ download("stf1_bundle.json","application/json", $("#bundle").value||"{}"); setStatus("bundle out",true); return; }
+    }catch(err){ setStatus("error",false); log("❌ "+(err?.message||err)); }
+  });
+
+  /* boot */
+  on(document,"DOMContentLoaded",()=>{
+    $("#bits").value = textToBinary($("#inText").value||"WE LOVE YOU");
+    updateBitInfo(); setStatus("ready",true); log("✅ starter ready");
+  });
+
+  /* global error taps */
+  window.addEventListener("error",e=>{ setStatus("script error",false); log("❌ "+e.message); });
+  window.addEventListener("unhandledrejection",e=>{ setStatus("promise error",false); log("❌ "+e.reason); });
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+  <head>
+    <title>HarmonyOS AI Agent</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 2rem;
+        background: radial-gradient(ellipse at center, #0a0a0a 0%, #1a1a1a 100%);
+        color: #f0f0f0;
+        background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flower-of-Life%2C-color.svg/1920px-Flower-of-Life%2C-color.svg.png');
+        background-size: cover;
+        background-blend-mode: overlay;
+      }
+      .section {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+      }
+      input, textarea, button, select {
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+      }
+      .branding {
+        font-weight: bold;
+        color: #00ffcc;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      .creator-signature {
+        text-align: center;
+        font-size: 0.9rem;
+        margin-top: 2rem;
+        color: #aaa;
+      }
+      .wallet-button {
+        background-color: #00ffcc;
+        color: #000;
+        font-weight: bold;
+        padding: 1rem;
+        font-size: 1.2rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        text-align: center;
+        cursor: pointer;
+      }
+      .wallet-button:hover {
+        background-color: #00ffaa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="branding">🔺 ASIN-HHC™ | HarmonyOS™ Token Gateway</div>
+      <input id="username" placeholder="Create your username (optional for tracking)" />
+      <textarea id="userInput" placeholder="Ask Harmony anything..." rows="8"></textarea>
+      <input type="file" id="fileInput" accept="image/*" />
+      <button onclick="askHarmony()">Ask Harmony</button>
+      <div id="aiResponse" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="section">
+      <div class="branding">🪙 Redeem HHC Token</div>
+      <input type="text" id="tokenInput" placeholder="Paste your SHA or Token Image Link here" />
+      <button onclick="redeemToken()">Submit Token</button>
+      <div id="tokenResponse" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="wallet-button">💠 HHC Wallet Access</div>
+
+    <div class="creator-signature">🌸 HarmonyOS™ by CP8 — All rights reserved. 💠</div>
+
+    <script>
+      const openai_key = "[REDACTED-API-KEY]";
+
+      async function askHarmony() {
+        const input = document.getElementById("userInput").value;
+        const user = document.getElementById("username").value;
+        const output = document.getElementById("aiResponse");
+        output.innerText = "Processing...";
+
+        try {
+          const result = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${openai_key}`
+            },
+            body: JSON.stringify({
+              model: "gpt-4",
+              messages: [
+                { role: "system", content: "You are HarmonyOS AI Agent connected to the real ACE (ChatGPT). You can bridge real-time queries, fetch knowledge, and provide HarmonyOS-guided support." },
+                { role: "user", content: user ? `User (${user}): ${input}` : input }
+              ]
+            })
+          });
+
+          const data = await result.json();
+          const reply = data.choices?.[0]?.message?.content || "[No response]";
+          output.innerText = `🤖: ${reply}`;
+        } catch (err) {
+          output.innerText = "Error: " + err.message;
+        }
+      }
+
+      function redeemToken() {
+        const token = document.getElementById("tokenInput").value;
+        const display = document.getElementById("tokenResponse");
+        display.innerText = `Token '${token}' submitted. ✅ Your HarmonyOS credits will be reviewed and processed.`;
+      }
+    </script>
+  </body>
+</html>
+    
+  </body>
+  
+</html>

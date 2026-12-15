@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASIN • Device #8 — Quantum Key Wallet (Prototype)</title>
+<style>
+:root{--bg:#071227;--ink:#e6f7ff;--mut:#9fd7dd;--line:#203356;--card:#0b1730;--pill:#112330;--pillb:#143a5a}
+*{box-sizing:border-box} body{margin:0;background:#061020;color:var(--ink);font:500 14px/1.6 system-ui,Segoe UI,Roboto}
+header{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:800}
+main{max-width:1100px;margin:14px auto;padding:12px;display:grid;gap:12px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+h2{margin:0 0 8px 0} .grid{display:grid;gap:12px} .cols-2{grid-template-columns:1fr 1fr}
+label{display:block;font-weight:700;margin:.25rem 0 .35rem;color:var(--mut)}
+input[type="number"],input[type="text"],textarea,select{width:100%;background:#0f2144;border:1px solid #18335f;color:var(--ink);padding:10px;border-radius:9px}
+button{display:inline-flex;gap:.5rem;align-items:center;padding:.55rem .9rem;border-radius:9px;background:#0e1f3f;border:1px solid #1c3a69;color:#cfe9ff;cursor:pointer}
+button.primary{background:#12395f;border-color:#1a5a94}
+small.mut{color:var(--mut)} .code{background:#0c1b35;border:1px solid #17305a;border-radius:8px;padding:10px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace}
+.badge{font:700 11px/1 ui-monospace;padding:.35rem .5rem;border-radius:6px;border:1px solid #274a7b;background:#0d2143}
+.canvas{width:100%;height:120px;background:#06142a;border:1px solid #193159;border-radius:8px}
+.warn{color:#ffd87a}
+</style>
+</head>
+<body>
+<header>ASIN • Device #8 — Quantum Key Wallet <span class="badge">voice→features→PBKDF2→256-bit</span></header>
+<main class="grid cols-2">
+
+<section class="section">
+  <h2>Capture • Features • Seed</h2>
+  <label>Mic</label>
+  <div class="grid" style="grid-template-columns:auto auto auto">
+    <button id="start" class="primary">Start Recording (5s)</button>
+    <button id="stop">Stop</button>
+    <div id="recStatus" class="badge">idle</div>
+  </div>
+  <div id="osc" class="canvas"></div>
+
+  <div class="grid cols-2" style="margin-top:8px">
+    <div>
+      <label>PIN / passphrase (optional)</label>
+      <input id="pin" type="text" placeholder="(optional)"/>
+    </div>
+    <div>
+      <label>Seed Hz (e.g., 432)</label>
+      <input id="seedHz" type="number" value="432" min="396" max="528" step="1"/>
+    </div>
+  </div>
+  <div class="grid cols-2">
+    <div>
+      <label>PBKDF2 rounds</label>
+      <input id="rounds" type="number" value="4096" min="1000" step="1"/>
+    </div>
+    <div>
+      <label>Salt mode</label>
+      <select id="saltMode">
+        <option value="voice">Voice features</option>
+        <option value="voice+pin" selected>Voice + PIN</option>
+        <option value="voice+hz">Voice + SeedHz</option>
+        <option value="voice+pin+hz">Voice + PIN + SeedHz</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:auto auto">
+    <button id="derive" class="primary">Derive Key</button>
+    <button id="clear">Clear</button>
+  </div>
+  <small class="mut">Prototype: do not use for real funds yet. For demos and research only.</small>
+</section>
+
+<section class="section">
+  <h2>Key • Export (STF-1 Vault)</h2>
+  <label>Feature Digest (SHA-256 of feature vector)</label>
+  <input id="featHash" type="text" readonly>
+  <label>Key (hex-256)</label>
+  <textarea id="keyHex" class="code" rows="3" readonly></textarea>
+  <label>Key (Base32 / 32 chars)</label>
+  <input id="keyB32" type="text" readonly>
+
+  <hr>
+  <h3>STF-1 Vault (bundle)</h3>
+  <small class="mut">Encodes the key as bits inside an STF-1 payload with minimal header + seal.</small>
+  <pre id="vault" class="code">{}</pre>
+  <div class="grid" style="grid-template-columns:auto auto auto">
+    <button id="copyHex">Copy hex</button>
+    <button id="copyB32">Copy base32</button>
+    <button id="copyVault" class="primary">Copy Vault JSON</button>
+  </div>
+  <p class="warn">⚠ Security note: this prototype keeps everything **in memory** and never uploads. Still, treat outputs as sensitive.</p>
+</section>
+
+<section class="section" style="grid-column:1/-1">
+  <h2>How it works</h2>
+  <ol>
+    <li>Record ~5s audio (mono 44.1k). Window into 256 frames.</li>
+    <li>For each frame compute features: RMS, zero-crossings, spectral centroid (8 bands).</li>
+    <li>Quantize to bytes → SHA-256(featureBytes) = <em>feature hash</em>.</li>
+    <li>PBKDF2-HMAC-SHA-256(secret=feature hash, salt = voice/PIN/Hz per selection, rounds=N) → 32-byte key.</li>
+    <li>Key → hex & Base32. Also wrapped into **STF-1** bundle with Truth Seal for authenticity.</li>
+  </ol>
+</section>
+
+</main>
+
+<script>
+const $ = s=>document.querySelector(s);
+const oscDiv = $('#osc');
+let media, ctx, src, analyser, dataArr, scriptNode, recording=false, chunks=[], audioCtx;
+
+const NFFT = 1024, SR = 44100, CAPTURE_MS = 5000;
+
+function drawOsc(samples){
+  // simple line render
+  const w = oscDiv.clientWidth, h = oscDiv.clientHeight;
+  oscDiv.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"></svg>`;
+  const svg = oscDiv.firstChild;
+  let path = '';
+  for(let i=0;i<samples.length;i++){
+    const x = (i/(samples.length-1))*w;
+    const y = h/2 - samples[i]*h*0.45;
+    path += (i? 'L':'M')+x.toFixed(1)+','+y.toFixed(1);
+  }
+  svg.innerHTML = `<path d="${path}" stroke="#5bd0ff" stroke-width="1" fill="none"/>`;
+}
+
+async function startRec(){
+  if(recording) return;
+  recording = true; $('#recStatus').textContent='recording…';
+  media = await navigator.mediaDevices.getUserMedia({audio:true});
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  ctx = audioCtx;
+  src = audioCtx.createMediaStreamSource(media);
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  dataArr = new Float32Array(analyser.fftSize);
+  src.connect(analyser);
+  // capture raw into buffer
+  const recNode = audioCtx.createScriptProcessor(4096,1,1);
+  let captured = [];
+  recNode.onaudioprocess = e=>{
+    if(!recording) return;
+    const ch = e.inputBuffer.getChannelData(0);
+    captured.push(new Float32Array(ch));
+    analyser.getFloatTimeDomainData(dataArr);
+    drawOsc(dataArr); // live view
+  };
+  src.connect(recNode); recNode.connect(audioCtx.destination);
+  setTimeout(async ()=>{
+    // flatten
+    const total = captured.reduce((a,c)=>a+c.length,0);
+    const buf = new Float32Array(total);
+    let o=0; for(const c of captured){ buf.set(c,o); o+=c.length; }
+    recording=false; $('#recStatus').textContent='done';
+    // feature pipeline
+    const feat = extractFeatures(buf, SR);
+    const featBytes = new Uint8Array(feat.flatMap(f=>numToBytes(f)));
+    const featHash = await sha256Hex(featBytes);
+    $('#featHash').value = featHash;
+    // auto-derive once captured
+    deriveKey(featHash);
+    // cleanup
+    recNode.disconnect(); src.disconnect(); media.getTracks().forEach(t=>t.stop());
+  }, CAPTURE_MS);
+}
+
+function stopRec(){
+  if(!recording) return;
+  recording=false; $('#recStatus').textContent='stopped';
+  if(media) media.getTracks().forEach(t=>t.stop());
+}
+
+function extractFeatures(buf, sr){
+  // frame into 256 slices
+  const frames = 256;
+  const hop = Math.max(1, Math.floor(buf.length/frames));
+  const feats = [];
+  for(let i=0;i<frames;i++){
+    const s = i*hop, e = Math.min(buf.length, s+hop);
+    const frame = buf.subarray(s,e);
+    feats.push( rms(frame), zcr(frame), ...centroidBands(frame, sr, 8) );
+  }
+  return feats;
+}
+function rms(x){ let s=0; for(const v of x){ s+=v*v } return Math.sqrt(s/x.length) }
+function zcr(x){ let c=0, prev=x[0]; for(let i=1;i<x.length;i++){ if((x[i]>=0)!==(prev>=0)) c++; prev=x[i]; } return c/x.length }
+function centroidBands(x, sr, bands){
+  // naive DFT magnitude (coarse): sample every k across frame
+  const N = Math.min(1024, x.length);
+  const mags = new Float32Array(N/2);
+  for(let k=1;k<mags.length;k++){
+    let re=0, im=0;
+    for(let n=0;n<N;n++){ const a = 2*Math.PI*n*k/N; re+=x[n]*Math.cos(a); im-=x[n]*Math.sin(a); }
+    mags[k]=Math.hypot(re,im);
+  }
+  // split into bands and take centroid index
+  const seg = Math.floor(mags.length/bands);
+  const out=[];
+  for(let b=0;b<bands;b++){
+    const a = b*seg, z = (b===bands-1? mags.length : a+seg);
+    let sum=0, wsum=0;
+    for(let i=a;i<z;i++){ const m=mags[i]; sum+=m; wsum+=m*i; }
+    const c = sum>0 ? wsum/sum : 0;
+    out.push(c/(mags.length)); // normalize 0..1
+  }
+  return out;
+}
+function numToBytes(x){
+  // quantize 0..1 float into 2 bytes (0..65535). For zcr may exceed small values; clamp.
+  const v = Math.max(0, Math.min(1, x));
+  const n = Math.round(v*65535);
+  return [ (n>>8)&255, n&255 ];
+}
+
+/* crypto helpers */
+async function sha256Hex(bufOrStr){
+  let data;
+  if (bufOrStr instanceof Uint8Array) data = bufOrStr;
+  else data = new TextEncoder().encode(bufOrStr);
+  const d = await crypto.subtle.digest('SHA-256', data);
+  return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function pbkdf2(secretHex, saltStr, rounds){
+  const keyData = Uint8Array.from(secretHex.match(/.{2}/g).map(h=>parseInt(h,16)));
+  const key = await crypto.subtle.importKey('raw', keyData, {name:'PBKDF2'}, false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    {name:'PBKDF2', hash:'SHA-256', salt:new TextEncoder().encode(saltStr), iterations:rounds},
+    key, 256
+  );
+  const arr = new Uint8Array(bits);
+  const hex = [...arr].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const b32 = toBase32(arr);
+  return {hex, b32};
+}
+function toBase32(bytes){
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let out='', buffer=0, bits=0;
+  for(const b of bytes){
+    buffer=(buffer<<8)|b; bits+=8;
+    while(bits>=5){ out += alphabet[(buffer>>(bits-5))&31]; bits-=5; }
+  }
+  if(bits>0) out += alphabet[(buffer<<(5-bits))&31];
+  return out.slice(0,32);
+}
+
+/* Vault (STF-1) */
+async function makeVault(hexKey){
+  const bits = [...hexKey.match(/.{2}/g)].map(h=>parseInt(h,16).toString(2).padStart(8,'0')).join('');
+  const layout={mode:"rings",rings:6,sectors:64,start_deg:-90,dir:"cw",gap:3};
+  const audio={base_hz:+$('#seedHz').value,low_mul:"1/1",high_mul:"3/2",bpm:120,duty:100};
+  const header={magic:"STF1",version:1};
+  const mapping={bit_order:"ring_major"};
+  const seal = await sha256Hex(bits + "|" + JSON.stringify({layout,audio}));
+  return {
+    header, layout, mapping, payload:{bits}, audio, seal:{sha256:seal},
+    wallet:{ type:"voice_kdf_pbkdf2_sha256", rounds:+$('#rounds').value, salt_mode:$('#saltMode').value }
+  };
+}
+
+/* Orchestration */
+async function deriveKey(featureHash){
+  const hz = String($('#seedHz').value||"");
+  const pin = $('#pin').value||"";
+  const mode = $('#saltMode').value;
+  const rounds = Math.max(1000, +$('#rounds').value);
+  const saltStr = (mode==="voice")? featureHash
+    : (mode==="voice+pin")? (featureHash+"|"+pin)
+    : (mode==="voice+hz")? (featureHash+"|"+hz)
+    : (featureHash+"|"+pin+"|"+hz);
+  const {hex,b32} = await pbkdf2(featureHash, saltStr, rounds);
+  $('#keyHex').textContent = hex;
+  $('#keyB32').value = b32;
+  const vault = await makeVault(hex);
+  $('#vault').textContent = JSON.stringify(vault,null,2);
+}
+
+/* UI */
+$('#start').onclick = startRec;
+$('#stop').onclick = stopRec;
+$('#derive').onclick = ()=>{ const fh=$('#featHash').value; if(fh) deriveKey(fh); else alert("Record first to compute features."); };
+$('#clear').onclick = ()=>{ $('#featHash').value=''; $('#keyHex').textContent=''; $('#keyB32').value=''; $('#vault').textContent='{}'; $('#pin').value=''; };
+$('#copyHex').onclick = ()=>copyText($('#keyHex').textContent);
+$('#copyB32').onclick = ()=>copyText($('#keyB32').value);
+$('#copyVault').onclick = ()=>copyText($('#vault').textContent);
+
+function copyText(t){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+</script>
+</body><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+  </script>
+</html>
