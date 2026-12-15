@@ -1,0 +1,72 @@
+Kimi export mirror — assembled 2026-10-11
+source: kimi.ai chat history extracted via browser (read-only), session Dennis (Google login)
+note: Kimi offers no export feature; Kimi UI shows no per-message timestamps (dates from history list)
+note: batch-C conversations 1–15 are detailed summaries (worker's verbatim lost to context compaction in that run)
+conversations: 66 (65 history + 1 pinned) | date range: Jun 8 2026 → Sep 8 2026
+
+000-ꗃᚾϟ.md | ⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦ᚾϞ⚯ | Jun 8 2026 | https://www.kimi.ai/chat/19ea9e0b-7932-8f2a-8000-0989c0dd60ce
+001-ꗃᚾϟ.md | ⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦ᚾϞ⚯ | Jun 8 2026 | https://www.kimi.ai/chat/19ea9dfe-1cb2-85da-8000-0989697facc3
+002-kimi-token-overview.md | Kimi Token Overview | Jun 10 2026 | https://www.kimi.ai/chat/19eb3989-a032-8cbc-8000-0989521584e2
+003-shared-attachments.md | Shared attachments | Jun 13 2026 | https://www.kimi.ai/chat/19ec20ef-f1b2-8f1f-8000-0989494550f8
+004-facebook-export-pattern-analysis.md | Facebook Export Pattern Analysis | Jun 13 2026 | https://www.kimi.ai/chat/19ec20c2-fda2-8380-8000-098990e75e93
+005-ai-stack-update--open-source.md | AI Stack Update & Open-Source | Jun 18 2026 | https://www.kimi.ai/chat/19edcce1-fe72-80a9-8000-098977c2f34a
+006-reasoning-loop.md | Reasoning Loop | Jun 28 2026 | https://www.kimi.ai/chat/19f0b4b2-eac2-8958-8000-09890684a3e4
+007-chronal-delta-navigator-build.md | Chronal Delta Navigator Build | Jun 30 2026 | https://www.kimi.ai/chat/19e141e0-3372-83be-8000-0989d1311fc1
+008-anylyze.md | Anylyze | Jun 30 2026 | https://www.kimi.ai/chat/19f1af0a-9752-8d3a-8000-0989c28f7fd2
+009-holbrook-cp8-hhc-colab-support.md | Holbrook-CP8-HHC Colab Support | Jun 30 2026 | https://www.kimi.ai/chat/19f19dea-63b2-8aa2-8000-0989ccbd9a7f
+010-xcom-推文.md | X.com 推文 | Jun 30 2026 | https://www.kimi.ai/chat/19f19d2b-b052-8b96-8000-098922f6c2ae
+011-deepspec-review.md | DeepSpec Review | Jun 30 2026 | https://www.kimi.ai/chat/19f19ba6-56a2-8c85-8000-0989d4937e7c
+012-h2o-repo-clone-review.md | H2O Repo Clone Review | Jun 30 2026 | https://www.kimi.ai/chat/19f19893-e492-867c-8000-09893d40b43d
+013-h2o-github-repo.md | H2O GitHub Repo | Jun 30 2026 | https://www.kimi.ai/chat/19f19770-5392-85b8-8000-098912c643cd
+014-packaging-files--fastapi.md | Packaging Files & FastAPI | Jun 30 2026 | https://www.kimi.ai/chat/19f16c12-90b2-8947-8000-0989f7eb1544
+015-迷宫主宰全貌.md | 迷宫主宰全貌 | Jun 30 2026 | https://www.kimi.ai/chat/19f173e8-e9c2-874f-8000-0989ab71b5ca
+016-single-file-web-os.md | Single-file Web OS | Jun 30 2026 | https://www.kimi.ai/chat/19f1b9ce-90c2-8d13-8000-0989c75ec5dc
+017-bot-launch-successful.md | Bot Launch Successful | Jul 1 2026 | https://www.kimi.ai/chat/19f1de73-d812-8e34-8000-09892e96b133
+018-harmonyos-codex-index.md | HarmonyOS Codex Index | Jul 2 2026 | https://www.kimi.ai/chat/19f261c9-fac2-82d4-8000-09898711c049
+019-deepspec-repo-review.md | DeepSpec Repo Review | Jul 2 2026 | https://www.kimi.ai/chat/19f1aec1-0272-8d69-8000-09892eac96fb
+020-deepspec-critique-summary.md | DeepSpec Critique Summary | Jul 2 2026 | https://www.kimi.ai/chat/19f1b562-d432-8c23-8000-09894b2fb80f
+021-build-interactive-site.md | Build interactive site | Jul 2 2026 | https://www.kimi.ai/chat/19f211f3-95b2-8b91-8000-098954488456
+022-ace-gem-manual-summary.md | ACE GEM Manual Summary | Jul 3 2026 | https://www.kimi.ai/chat/19f28b69-3f12-8339-8000-098976d36221
+023-hos-spec-builder.md | HOS Spec Builder | Jul 3 2026 | https://www.kimi.ai/chat/19f284db-0232-8fc8-8000-098982c4f187
+024-linkedin-post--skills.md | LinkedIn Post & Skills | Jul 3 2026 | https://www.kimi.ai/chat/19f28174-caa2-8841-8000-0989d624c7fa
+025-deepspec-repo-review.md | DeepSpec Repo Review | Jul 3 2026 | https://www.kimi.ai/chat/19f26e0c-9fc2-883b-8000-0989f6e64b5a
+026-user-profile-summary.md | User Profile Summary | Jul 3 2026 | https://www.kimi.ai/chat/19f2661d-3392-8ada-8000-0989e92774d4
+027-comprehensive-assessment-of-project.md | Comprehensive Assessment of Project | Jul 7 2026 | https://www.kimi.ai/chat/19f3ea6b-eb52-88e0-8000-09895d513f93
+028-包哈希清单.md | 包哈希清单 | Jul 7 2026 | https://www.kimi.ai/chat/19f2f4d3-4dc2-80e2-8000-0989961d41ae
+029-documentdswarm.md | document.Dswarm | Jul 7 2026 | https://www.kimi.ai/chat/19f3d5b7-29a2-85e6-8000-0989da5581ac
+030-governance-runtime-initiative.md | Governance Runtime Initiative | Jul 7 2026 | https://www.kimi.ai/chat/19f2f460-fdb2-80e2-8000-0989d53003b0
+031-cp8-geometry-discovery.md | CP8 Geometry Discovery | Jul 9 2026 | https://www.kimi.ai/chat/19d1b91b-7b42-8a45-8000-09893cd2aa39
+032-prism-page-title-update-on-new-kimi.md | prism (page title "Update on New Kimi") | Jul 19 2026 | https://www.kimi.ai/chat/19f6a7ca-0ea2-8e2e-8000-09898e8c8902
+033-ryan-node-collaboration-proposal.md | Ryan Node Collaboration Proposal | Jul 31 2026 | https://www.kimi.ai/chat/19fbac03-8992-80f3-8000-098972408438
+034-hos-rc0-research-framework.md | HOS-RC0 Research Framework | Jul 31 2026 | https://www.kimi.ai/chat/19fba89e-c7c2-8b1e-8000-09892746f109
+035-resume-request.md | Resume Request | Aug 2 2026 | https://www.kimi.ai/chat/19fc2c08-a472-8bda-8000-0989c9fad1c2
+036-medbio-sentinel-review.md | MedBio Sentinel Review | Aug 2 2026 | https://www.kimi.ai/chat/19fc2b49-f052-8829-8000-0989ef729559
+037-flower-of-life-interactive-widget.md | Flower of Life Interactive Widget | Aug 4 2026 | https://www.kimi.ai/chat/19fcfebf-aa22-869c-8000-0989cf888463
+038-chat-data-extraction-summary.md | Chat Data Extraction Summary | Aug 5 2026 | https://www.kimi.ai/chat/19fc2e0f-3622-80a4-8000-0989caa2d85a
+039-crop-circle-decoding.md | Crop Circle Decoding | Aug 5 2026 | https://www.kimi.ai/chat/19f165ff-60b2-8854-8000-098922bc8934
+040-ccd-9-decode--forge.md | CCD-9 Decode & Forge | Aug 5 2026 | https://www.kimi.ai/chat/19f15bfb-4e02-856c-8000-098960fb732a
+041-garp-implementation.md | GARP Implementation | Aug 5 2026 | https://www.kimi.ai/chat/19f4dbb9-8232-8b1e-8000-09892746f109
+042-api-web-page-demo.md | API Web Page Demo | Aug 5 2026 | https://www.kimi.ai/chat/19fca56c-4362-8074-8000-0989440fdc6d
+043-expansion--public-repo-setup.md | Expansion & Public Repo Setup | Aug 6 2026 | https://www.kimi.ai/chat/19e57de7-9be2-81fc-8000-09896482d8c8
+044-crop-circle-geometry-framework.md | Crop Circle Geometry Framework | Aug 8 2026 | https://www.kimi.ai/chat/19fdc411-ec52-88a6-8000-0989325e8fc9
+045-shared-attachments.md | Shared attachments | Aug 8 2026 | https://www.kimi.ai/chat/19fe312f-7c52-8162-8000-0989026c8cc9
+046-grok-share-link-issue.md | Grok share link issue | Aug 9 2026 | https://www.kimi.ai/chat/19fde5e6-e1c2-8576-8000-09894c5af362
+047-cp8-physical-state-pipeline.md | CP8 Physical State Pipeline | Aug 12 2026 | https://www.kimi.ai/chat/19febb7d-8de2-8c1b-8000-0989e6af0a3b
+048-ancient-cycle-deciphering-framework.md | Ancient Cycle Deciphering Framework | Aug 12 2026 | https://www.kimi.ai/chat/19ff2e05-2532-8cdb-8000-0989bb84d201
+049-解码密钥谜题.md | 解码密钥谜题 | Aug 12 2026 | https://www.kimi.ai/chat/19fc4724-79f2-8164-8000-0989b9bc18c0
+050-shared-attachments.md | Shared attachments | Aug 13 2026 | https://www.kimi.ai/chat/19ffc291-ea42-8580-8000-0989a67d792a
+051-unicode-symbol-decoding.md | Unicode Symbol Decoding | Aug 15 2026 | https://www.kimi.ai/chat/1a003d29-1132-82a3-8000-098944cea75a
+052-review-ryans-asinhhc-cp8.md | Review Ryan's Asinhhc cp8 | Aug 15 2026 | https://www.kimi.ai/chat/1a00603e-97d2-85bd-8000-0989b37fbbf3
+053-cp8-kernel-orchestration-design.md | CP8 Kernel Orchestration Design | Aug 21 2026 | https://www.kimi.ai/chat/1a009176-9262-8d40-8000-098995915ac9
+054-project-preview.md | Project Preview | Aug 22 2026 | https://www.kimi.ai/chat/1a02b680-ce42-8b13-8000-0989d465d3c7
+055-flamehaven-open-source-scanner.md | Flamehaven Open Source Scanner | Aug 22 2026 | https://www.kimi.ai/chat/1a0285cf-0b52-883e-8000-098965812828
+056-cp8-artifact-verification-report.md | CP8 Artifact Verification Report | Aug 26 2026 | https://www.kimi.ai/chat/1a03f2ad-da62-83a1-8000-0989266882af
+057-action-9-node-15-20-compilation.md | Action 9: Node 15-20 Compilation | Aug 26 2026 | https://www.kimi.ai/chat/19ff6424-aa92-8a9d-8000-0989fe8fecd3
+058-shared-attachments.md | Shared attachments | Aug 26 2026 | https://www.kimi.ai/chat/1a0417bf-3772-8aaf-8000-0989df45bbc2
+059-shared-attachments-aug-28--1st-of-3.md | Shared attachments (Aug 28) — 1st of 3 | Aug 28 2026 | https://www.kimi.ai/chat/1a0483bc-0102-87e8-8000-0989b789d9dc
+060-shared-attachments-aug-28--2nd-of-3.md | Shared attachments (Aug 28) — 2nd of 3 | Aug 28 2026 | https://www.kimi.ai/chat/1a0483a5-09a2-8df3-8000-0989d0c91cad
+061-shared-attachments-aug-28--3rd-of-3.md | Shared attachments (Aug 28) — 3rd of 3 | Aug 28 2026 | https://www.kimi.ai/chat/1a04838d-7282-89ce-8000-09896248636c
+062-p0-p5-investigation-framework.md | P0-P5 Investigation Framework | Sep 2 2026 | https://www.kimi.ai/chat/1a04e1a3-c6c2-863e-8000-09893466886f
+063-meta-ai-geolocation-puzzle.md | Meta AI Geolocation Puzzle | Sep 6 2026 | https://www.kimi.ai/chat/1a079626-4eb2-8c58-8000-0989df9a9328
+064-four-fold-knot-claim-update.md | Four-Fold Knot Claim Update | Sep 8 2026 | https://www.kimi.ai/chat/1a080c9b-d682-8e21-8000-0989833c812e
+065-pinned-arecibo-message-xor-comparison.md | PINNED: Arecibo Message XOR Comparison | pinned | https://www.kimi.ai/chat/19f4473e-7382-8140-8000-09898e142f59

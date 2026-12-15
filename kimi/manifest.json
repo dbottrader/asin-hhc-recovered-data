@@ -1,0 +1,525 @@
+{
+  "generated": "2026-12-15",
+  "conversations_oct": 66,
+  "conversations_nov30": 144,
+  "distinct_urls": 146,
+  "files": 85,
+  "bytes": 1355595,
+  "redactions": {
+    "email": 26,
+    "cp8live": 11
+  },
+  "rescan_hits": {},
+  "manifest": [
+    {
+      "path": "chats-oct/000-ꗃᚾϟ.md",
+      "bytes": 386,
+      "sha256": "4e01d2186fab09d8b39debf521bc83b0a2cefcec2496d4eb9cc2b2c0c37e3b39",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/001-ꗃᚾϟ.md",
+      "bytes": 386,
+      "sha256": "c79c9c6c0da0550bbff934c2a8072d66dba499cb442502328ac1e9a3f4d10567",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/002-kimi-token-overview.md",
+      "bytes": 400,
+      "sha256": "7fcccc13c3e2f81f6621b89d183b2d7011b551f5aca8b2e9c3e979255f61e0db",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/003-shared-attachments.md",
+      "bytes": 430,
+      "sha256": "9341fab92440367ecdde3913211807cbb339ec1fb829c4e1b98ec5f42eeca025",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/004-facebook-export-pattern-analysis.md",
+      "bytes": 631,
+      "sha256": "04826f4a0c6070b2a0c4938221192a56b84ff7dcaf55cf39508a1c9f9dc6d847",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/005-ai-stack-update--open-source.md",
+      "bytes": 924,
+      "sha256": "77bb69926fc2c360da856ae315f16cb4e19544a797c707baf33bb613d93822fa",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/006-reasoning-loop.md",
+      "bytes": 925,
+      "sha256": "2dade947562bc14c5eacc606fe356ba7c8709883947e8168fff7b98f9911ba79",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/007-chronal-delta-navigator-build.md",
+      "bytes": 1724,
+      "sha256": "708f6383d7566ad47873e84b41372e9d45e42c4d2f0329c1045d1ed9ce6c9b50",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/008-anylyze.md",
+      "bytes": 1065,
+      "sha256": "812959acd71de1125ad95dc37a8dd32ceebae4d28070cee35ef91c079e7f0b30",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/009-holbrook-cp8-hhc-colab-support.md",
+      "bytes": 904,
+      "sha256": "de86c7f02bb722c544f079b3e579dc793e1db972655e658831f9541fb65c85fe",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/010-xcom-推文.md",
+      "bytes": 389,
+      "sha256": "9db7ddc0479b68800b55f57d369dfb9fa38a13ab9b727bd768b0ae56e8befeeb",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/011-deepspec-review.md",
+      "bytes": 588,
+      "sha256": "9b851536a82d0a9f4219a588b8eaed5426d5c6040a50fc2117f2e31c95005f19",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/012-h2o-repo-clone-review.md",
+      "bytes": 546,
+      "sha256": "b6a60852e68ccdf210e8bd8ae1e1f84e75c5b40cedc511be066b1d52480e4eec",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/013-h2o-github-repo.md",
+      "bytes": 299,
+      "sha256": "c9f8c40718a226f6cb665399d20a29e1f43f61f98f0effb53695811eb5220876",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/014-packaging-files--fastapi.md",
+      "bytes": 500,
+      "sha256": "8fb9265450b0d69dd400c4584d13ad5010bd7df98aacee33050769f36ae4bf38",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/015-迷宫主宰全貌.md",
+      "bytes": 459,
+      "sha256": "d55b55ab94b76f59e6cbd7dd8c4951ee40c93b0869da3aeaf0971962dc7a40fe",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/016-single-file-web-os.md",
+      "bytes": 2118,
+      "sha256": "d4696aaee1d8814e73b3552bfa0125e806b61ebb921e90b8d03ba0cc9f07b6b3",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/017-bot-launch-successful.md",
+      "bytes": 418,
+      "sha256": "b9efb41fdb8aadaa64ab6d899e87291b518e2acd34b7f68029ddd48a2ad401b1",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/018-harmonyos-codex-index.md",
+      "bytes": 382,
+      "sha256": "a54a68d671104c2682b863d4f235dbfa606e28e8d115cfa2604fb2be3fb6cef0",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/019-deepspec-repo-review.md",
+      "bytes": 427,
+      "sha256": "5ebb9e2d942c4adcea7a7aa627ec5d1b02177bb1ec4ce373bb9f95b6932c13f0",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/020-deepspec-critique-summary.md",
+      "bytes": 600,
+      "sha256": "13124968328586b22e78ac5b4aa372e9d5935e114090d3b3b4f0281d140695b3",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/021-build-interactive-site.md",
+      "bytes": 305,
+      "sha256": "099883c4d28606ab603a85eda557ce25989ad1ed7f547f283fe6b1dca6a70015",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/022-ace-gem-manual-summary.md",
+      "bytes": 413,
+      "sha256": "88222f04eb59c961eddea47997353e87aa87e4071e30110ff94a34b3dd64fbc8",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/023-hos-spec-builder.md",
+      "bytes": 366,
+      "sha256": "40715310130578eea232d277fe67debba3274727e8a73e886ad2752f25a3bae7",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/024-linkedin-post--skills.md",
+      "bytes": 296,
+      "sha256": "2ba40e87014aa8da50bf5c8aaa043f6657b34fd38a6f95ca1b9ea3a3160e4fde",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/025-deepspec-repo-review.md",
+      "bytes": 320,
+      "sha256": "6664c89e8c973b07ccfeac6033b4d85c7ae284582b461b57da3c6a13535df57e",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/026-user-profile-summary.md",
+      "bytes": 450,
+      "sha256": "c2e96fd42dcd47fb0d5e73dc36aecafd146a081d2ca0656d8c27166de2d67e97",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/027-comprehensive-assessment-of-project.md",
+      "bytes": 388,
+      "sha256": "28147ca463d316e3b9615adc11137719b98fd9d49d6ad9826652741d1c4bd6d6",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/028-包哈希清单.md",
+      "bytes": 325,
+      "sha256": "6b28c9893dd9257bdfeea9a3d1f199b25808decfbac2a4d95b80ff42ea54d179",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/029-documentdswarm.md",
+      "bytes": 364,
+      "sha256": "2b579d72ac3e0c0392be6660ba80ca95a3c2a1957002a7932628ed528c980cb8",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/030-governance-runtime-initiative.md",
+      "bytes": 442,
+      "sha256": "0beeadf0ba085588a433a75e68021345f560851602b59da689287eeea0bfa45a",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/031-cp8-geometry-discovery.md",
+      "bytes": 402,
+      "sha256": "735033cb9aa5db469a85ffd453ba13acf2e52875cbe20269118a3b07650b25c3",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/032-prism-page-title-update-on-new-kimi.md",
+      "bytes": 1160,
+      "sha256": "8936ccb3cb1e59dd856814bb882bbee713a89708267ec7d6632f3dc00c534958",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/033-ryan-node-collaboration-proposal.md",
+      "bytes": 820,
+      "sha256": "af317dfc331ce116f19ddcf5663fcc87cec2d85df76beeae7c99f10d0bd0564b",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/034-hos-rc0-research-framework.md",
+      "bytes": 865,
+      "sha256": "3aa58162ab924b2d285b744e8c005972d60ac76a04829281b1dedd8e0981357e",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/035-resume-request.md",
+      "bytes": 715,
+      "sha256": "41b6022a8965acd15617637c42bc4c3b8932c0e6a4a838d5a37520561d6705fd",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/036-medbio-sentinel-review.md",
+      "bytes": 590,
+      "sha256": "406382b03760bfa8e69a5d6d3c55905197b0727c02a8ccaffe3ff337e3581de0",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/037-flower-of-life-interactive-widget.md",
+      "bytes": 1370,
+      "sha256": "05a02e131c17017da262b5c5ebcbdfb4c6d635c21f667b347bcda2d11ba69ff4",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/038-chat-data-extraction-summary.md",
+      "bytes": 798,
+      "sha256": "23b73ae11dec032bb2a59ba6417359c79d4675db83b451d017eed012e35dd503",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/039-crop-circle-decoding.md",
+      "bytes": 890,
+      "sha256": "e36399dc3373084896e494fbd1c2204b0ea8e7c9aa5a7da4b3becca896cd25ca",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/040-ccd-9-decode--forge.md",
+      "bytes": 1491,
+      "sha256": "17e8d5f2206173877b224d100fc650d47472c55178a19a5dc01645fb36dd486e",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/041-garp-implementation.md",
+      "bytes": 931,
+      "sha256": "361a11b71aa33c469bbb702c5d832defc61ab264c1f3bcf3697e95bcb078c159",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/042-api-web-page-demo.md",
+      "bytes": 847,
+      "sha256": "6fc881ed6adb900071a490461ee99db29c0b7f9ed9eb20a0750d93742a09c8ad",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/043-expansion--public-repo-setup.md",
+      "bytes": 1257,
+      "sha256": "3e4c9da5a1883a51e5ac0bf4bdada8fba2ec089431ca4d7005778e2810d61f7a",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/044-crop-circle-geometry-framework.md",
+      "bytes": 3280,
+      "sha256": "07fe4919a1f91cc6f6688c48b3fbd709e2e633716fd675af78017f2886b7d93f",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/045-shared-attachments.md",
+      "bytes": 861,
+      "sha256": "ecee950cf84ab7d1bb24435f5f3af55b093aca2e68741ce4cc2e21e4bd16b2e4",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/046-grok-share-link-issue.md",
+      "bytes": 442,
+      "sha256": "291c7c59ccbdfe7ffafbe78a1115c58801928b414a7ab611cd8bc9395f3b38ad",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/047-cp8-physical-state-pipeline.md",
+      "bytes": 921,
+      "sha256": "6cf39396a459bf5250b2d5413ed226007007783b2b4a8a0a4b2a1c2c802a98e2",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/048-ancient-cycle-deciphering-framework.md",
+      "bytes": 2358,
+      "sha256": "ea5df23f0e73ddec6d341415f3a1a6ebb6a3d626cd18f2bc2813ac1736194cbf",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/049-解码密钥谜题.md",
+      "bytes": 1662,
+      "sha256": "c870fa21c4090d31ab98c00c4fa096d3f4ce29815c3034fc2509e2a18c8dddc2",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/050-shared-attachments.md",
+      "bytes": 396,
+      "sha256": "f1163f33d87cac21501e99e6172b4fc1040f7a42f04890eff63a100196c0508c",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/051-unicode-symbol-decoding.md",
+      "bytes": 672,
+      "sha256": "e96110f62a19d1360ccb64a9721c872d814182fb0f464dec42f3bce4967f67b1",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/052-review-ryans-asinhhc-cp8.md",
+      "bytes": 761,
+      "sha256": "ee00bd826842b112cda414a0fa1de8694b2162fd5f9f2aff53c4707e40574cff",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/053-cp8-kernel-orchestration-design.md",
+      "bytes": 902,
+      "sha256": "e661a624e14c945be817f2563bcf46e596f620cf4efa770ba8c24ad80e1df6ef",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/054-project-preview.md",
+      "bytes": 521,
+      "sha256": "8aac8d3b0edc3f2ba6030ec9818e7ede511a112dc788ea701a51e85e53250409",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/055-flamehaven-open-source-scanner.md",
+      "bytes": 810,
+      "sha256": "ab8d7111e3780db7bb9eed404b8639cde7a82a63b1c40aac4d8fee8ebaf5ab5b",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/056-cp8-artifact-verification-report.md",
+      "bytes": 1061,
+      "sha256": "31dc494ec75bb9262e301a684b61f04ec10ab9ad625d697764fd9035762a650b",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/057-action-9-node-15-20-compilation.md",
+      "bytes": 939,
+      "sha256": "3a71af3d34e65b08673206fa69ba13757bd337a86f62edee4992eac62cd2cdba",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/058-shared-attachments.md",
+      "bytes": 485,
+      "sha256": "55e7abd965f20a4a437c40035fffe2bdee8f2aff00f0198c977b83c206067c97",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/059-shared-attachments-aug-28--1st-of-3.md",
+      "bytes": 436,
+      "sha256": "3b6d68841bfcc3785e9523289dc6b5ec235c458fa4887602bad20c87e03d028a",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/060-shared-attachments-aug-28--2nd-of-3.md",
+      "bytes": 436,
+      "sha256": "17cb2141b8d19be683dbd04ed2f53f69425d260a54ceb778900909a9fdca2eb5",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/061-shared-attachments-aug-28--3rd-of-3.md",
+      "bytes": 436,
+      "sha256": "ba56aea3351794e37ed657af85c299fe63a9ecad5ede874101f440534311054c",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/062-p0-p5-investigation-framework.md",
+      "bytes": 1144,
+      "sha256": "d32f09011b02b130d7f4805489b4205b88bf7b833faf8ae7b8e31c39a67a8245",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/063-meta-ai-geolocation-puzzle.md",
+      "bytes": 610,
+      "sha256": "e1b813beda7a9dce6b2fe3471c52cf6b25cf23b22248a4cfa12226399f34cc4e",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/064-four-fold-knot-claim-update.md",
+      "bytes": 686,
+      "sha256": "35e368c56cffa8e6bdcceb120826e230b0b20e8a1b0312d4c55f968aee96a45e",
+      "redacted": false
+    },
+    {
+      "path": "chats-oct/065-pinned-arecibo-message-xor-comparison.md",
+      "bytes": 1592,
+      "sha256": "710c4dadf4b5ac0b20accf40368d941ed64131f4aa7a61a72254e8ce31a93866",
+      "redacted": false
+    },
+    {
+      "path": "INVENTORY.txt",
+      "bytes": 9442,
+      "sha256": "2464b6736ed86520be23814f3590920c0b41dfa05cbdf43f097e9a56547f8954",
+      "redacted": false
+    },
+    {
+      "path": "nov30/IMPORTANT-DATA.md",
+      "bytes": 228413,
+      "sha256": "0ea2653c486bfac4eee829913e5c23da0136dec654706990fd3b09eaf9023309",
+      "redacted": true
+    },
+    {
+      "path": "nov30/README.md",
+      "bytes": 9959,
+      "sha256": "087e77c1a49b375ee9d97e237f0467ae25af0e1bb74e036b0c84e1fa88e17831",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-02-raw.txt",
+      "bytes": 63021,
+      "sha256": "e1de4096a14ab68cd0c4a1632de9ca9fb04f37330bf45dcd8478b6976a38e5c1",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-03-raw.txt",
+      "bytes": 81316,
+      "sha256": "a7dde742eeff5dbdc290f2dab4d052ed751ff9d38d17b8ce6a30fe1566563721",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-04-raw.txt",
+      "bytes": 174335,
+      "sha256": "410859b4745b89822ee844270c43042a1bf7c32ab1bce449a1383bd5fd44b40e",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-05-raw.txt",
+      "bytes": 147593,
+      "sha256": "2b1eb47340f4624a35750d5dd4ee544ec25c8baad394af4193acaa918d1f28b6",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-06-raw.txt",
+      "bytes": 23647,
+      "sha256": "ec288a6b4f340d76c648c8e9a2d18626d95abf22ce7bcaedf61a068ae78bd1a3",
+      "redacted": false
+    },
+    {
+      "path": "nov30/batch-07-raw.txt",
+      "bytes": 31954,
+      "sha256": "c2ca0d369382eaf642d6529059de021b0d0202853aeb5096c8c050e7cb07d9b4",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-08-raw.txt",
+      "bytes": 29264,
+      "sha256": "cea1cd3b9f64f7e36f6b0a0e61b567d5bdc5e12609e1a83f6032b4b50d4f85c5",
+      "redacted": false
+    },
+    {
+      "path": "nov30/batch-09-raw.txt",
+      "bytes": 41277,
+      "sha256": "ec732ece804539fcd0014ff295d8f4729d65813b87e4e6b1984cacd712359894",
+      "redacted": false
+    },
+    {
+      "path": "nov30/batch-10-raw.txt",
+      "bytes": 130708,
+      "sha256": "0a1d81d145ace2637f8faa688fabf8d4805ea6b0216e1daf87f48ed57260cfaf",
+      "redacted": false
+    },
+    {
+      "path": "nov30/batch-11-raw.txt",
+      "bytes": 25032,
+      "sha256": "0b59aeffd2fb7dc0c602a29ca8c1539e69fb8f9b4780f235a6b9dd2004d94ab0",
+      "redacted": false
+    },
+    {
+      "path": "nov30/batch-12-raw.txt",
+      "bytes": 36635,
+      "sha256": "65291c5636e7f46b3c19c8b214fd350c4ee46fca21393af660f250cf81a98044",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-13-raw.txt",
+      "bytes": 28928,
+      "sha256": "43f85b37ed1984c8f3ad21facc51178d2c48358bf5db3c35ae779a57025a71f0",
+      "redacted": true
+    },
+    {
+      "path": "nov30/batch-14-raw.txt",
+      "bytes": 162120,
+      "sha256": "c497ad144a421b8e860f835ed6ecab9a5d87e04291fc5dcd00e43e66874afbf4",
+      "redacted": true
+    },
+    {
+      "path": "nov30/kernel-chat-and-inventory-raw.txt",
+      "bytes": 53615,
+      "sha256": "d63c85b33c3ce8bfebf47cb3409b491ac7423c78cf06c500ab539fe6b6cccdca",
+      "redacted": true
+    },
+    {
+      "path": "archive/kimi-archive.json",
+      "bytes": 12122,
+      "sha256": "d639b130dacf1cf271c432c3e1f8039f2f1f03545aae2c9210f821c52cbffed4",
+      "redacted": false
+    },
+    {
+      "path": "archive/kimi-archive.html",
+      "bytes": 14497,
+      "sha256": "a2b0e1c511af3b83caa65e030a20fe9ef197e110ecbdea66afe350c722d0ba67",
+      "redacted": false
+    }
+  ]
+}
