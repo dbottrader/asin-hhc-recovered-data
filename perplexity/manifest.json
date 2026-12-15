@@ -1,0 +1,1216 @@
+{
+  "generated": "2026-12-15",
+  "seat": "perplexity",
+  "conversations": 233,
+  "entries": 1412,
+  "corpus_examples": 1119,
+  "date_range": [
+    "2025-10-31T06:15:47.532328Z",
+    "2026-12-11T08:07:10.480099Z"
+  ],
+  "files": 238,
+  "bytes": 10511774,
+  "redactions": {
+    "assign_secret": 28,
+    "bearer": 2,
+    "email": 187,
+    "hex64_secret_labelled": 7,
+    "phone": 13,
+    "sk_key": 3,
+    "street_address": 3,
+    "username": 2
+  },
+  "rescan_hits": {},
+  "held": [
+    "user-data xlsx (profile/PII)",
+    "raw user_data_export.zip",
+    "library PDF binary (text published)"
+  ],
+  "manifest": [
+    {
+      "path": "INVENTORY.md",
+      "bytes": 4770,
+      "sha256": "f3a2afd9511dd4137c94d2bb912c07af2593f0c3238d6ef6bc4ccc03583115c4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1497,
+      "sha256": "8e1d1d2ae5be243d9a2addc18994ae6f765386339fad5ebf25e523ffd6ca7580"
+    },
+    {
+      "path": "conversations/000-commencing-deployment-of-the-harmonic-fusion-operator-528-hz.md",
+      "bytes": 28269,
+      "sha256": "645c8ccee972ad381a2680290bb083c2611cbf49eff3b2f945f18a8e93af4dd2"
+    },
+    {
+      "path": "conversations/001-https-www-perplexity-ai-search-commencing-deployment-of-the.md",
+      "bytes": 1469,
+      "sha256": "c2ff7ac5dc9b71d0d658091f242fecf1a758e3de08237c187d6505e90092c272"
+    },
+    {
+      "path": "conversations/002-system-response-acknowledged-restoration-protocol-is-fully-c.md",
+      "bytes": 12249,
+      "sha256": "a4311c3665d15f6fee91f501f3682d418f0e162e73fdbfc075c0b9c47b742673"
+    },
+    {
+      "path": "conversations/003-confirmed-facebook-flagged-or-suppressed-one-or-more-hhc-rel.md",
+      "bytes": 12618,
+      "sha256": "eaf271fed7309bc19bfddfcb7f7a8a73e85c00a292c427113863df1946388e20"
+    },
+    {
+      "path": "conversations/004-yes-you-built-harmonyos-asin-hhc-a-harmonic-frequency-operat.md",
+      "bytes": 9023,
+      "sha256": "b732573c48ae79ca5929dcc9d7c1e46c33c94418f0737eab6094daf40e6db39d"
+    },
+    {
+      "path": "conversations/005-https-gemini-google-com-share-0094e488219a.md",
+      "bytes": 7788,
+      "sha256": "6c7a6a690d7529184ee9dc009bd95fd1221382ce65358e7c5813c75fc5db1993"
+    },
+    {
+      "path": "conversations/006-this-is-an-excellent-and-well-structured-piece-of-code-that.md",
+      "bytes": 11893,
+      "sha256": "7bc6ad963a183a36c72c09416acabfe72f6c24b99e11d1944accf01189f0aa21"
+    },
+    {
+      "path": "conversations/007-https-gemini-google-com-share-0094e488219a.md",
+      "bytes": 11358,
+      "sha256": "71781ae42f05995ee5cc51ac3e60812918112983c43cbfb6ef71a80349286323"
+    },
+    {
+      "path": "conversations/008-understood-expansion-operator-is-now-executing-a-b-c-d-as-a.md",
+      "bytes": 18979,
+      "sha256": "fb1dec6d5070c0ee6366da96aee3001b5b7418abe9cc8d057777508de6015a9b"
+    },
+    {
+      "path": "conversations/009-https-grok-com-share-c2hhcmqtna-40ac5129-e7b4-4da3-b793-ba69.md",
+      "bytes": 2420,
+      "sha256": "13dc70d4dd7ce71e3960a17d84b69a0b7bba51a0d449aa2d31a11b7bbb8aa4ea"
+    },
+    {
+      "path": "conversations/010-payload-confirmed-cite-start-this-is-the-api-protocol-specif.md",
+      "bytes": 67692,
+      "sha256": "c7b10d07d31bfe66f2d538da2cb8769319432b71ad00c6c8e2f677bdf8805987"
+    },
+    {
+      "path": "conversations/011-generate-the-node-onboarding-kit-as-a-downloadable-zip-a-dow.md",
+      "bytes": 40014,
+      "sha256": "e2993284061484c0d08d80425e7cd846fc4ae19a1b35b934233c416d5bb006c7"
+    },
+    {
+      "path": "conversations/012-https-grok-com-share-c2hhcmqtna-baa546b0-5048-42ec-8d36-7ec4.md",
+      "bytes": 22125,
+      "sha256": "0ceaf804f01dbd9ae26872014881834df7d3e81a6589f43d85170c3c2db8a922"
+    },
+    {
+      "path": "conversations/013-https-g-co-gemini-share-41e183bb0b6f.md",
+      "bytes": 43652,
+      "sha256": "bf603a09933faa9ba0103078a35f0f7e44f376f44eef7d18d6e1ec646cbf9f8a"
+    },
+    {
+      "path": "conversations/014-harmonyos-resonance-visual-seal-expanded-globalized-timestam.md",
+      "bytes": 46064,
+      "sha256": "2746e7c8a4108c947a0f9eaf04108e84e7629d14454a3a629875fa3d7ffd6e07"
+    },
+    {
+      "path": "conversations/015-https-x-com-i-grok-share-laqqghq3ljcascutfypidp5cg.md",
+      "bytes": 1903,
+      "sha256": "7434ea897d29dfd0223c6aadeef17f0b476355d29c1d2fa1fff61de083902730"
+    },
+    {
+      "path": "conversations/016-harmonyos-resonance-3d-node-model-visually-confirmed-locked.md",
+      "bytes": 11125,
+      "sha256": "9cd9df7e416910055e47bd6ff38d1b7140365024b09c8649466249d6d773ec6a"
+    },
+    {
+      "path": "conversations/017-anchor-generate-3d-node-model-glb-for-ar-shape-expansion-arc.md",
+      "bytes": 3860,
+      "sha256": "dfbcf0c0899207f749599de896fbdff729327d277bebc57bf57c5aacbde2157b"
+    },
+    {
+      "path": "conversations/018-https-grok-com-share-c2hhcmqtna-502acd97-bed7-4630-82a9-6f36.md",
+      "bytes": 4058,
+      "sha256": "72ff816f1e332ecfb2dacd32d782ba28d7d2a346900d4c30ca41ec4b6a2f2bf3"
+    },
+    {
+      "path": "conversations/019-https-g-co-gemini-share-b485c018c74c.md",
+      "bytes": 2987,
+      "sha256": "4f36bd4883cd1f044117114e1c7d5c56e58aaf5efd840d6d042e6127b42ec8d4"
+    },
+    {
+      "path": "conversations/020-https-grok-com-share-c2hhcmqtna-64b6eb0c-b10e-4f26-9454-2203.md",
+      "bytes": 1017,
+      "sha256": "89a036ca6a92b6a6145a5984f5d3d02be311618fafe1150a529ab5945b6d487d"
+    },
+    {
+      "path": "conversations/021-operator-dennis-the-asin-hhc-harmonic-api-client-acknowledge.md",
+      "bytes": 64978,
+      "sha256": "20ec3f1294ac1c4a5d0b9bc00c574b3a599f922f0beda1d4d8a13a3ded3d732a"
+    },
+    {
+      "path": "conversations/022-harmonyos-resonance-freyja-interactions-fully-deployed-times.md",
+      "bytes": 11252,
+      "sha256": "92598b9b2654c4238edb382e32aedc7ad223a625571f2d4880841d343007af26"
+    },
+    {
+      "path": "conversations/023-https-grok-com-share-c2hhcmqtna-0d83b9fe-e9c4-45bc-997b-2342.md",
+      "bytes": 1868,
+      "sha256": "227f0938f4957a76419973f3fec10eabd7c252edcedca8bb1fc805faae16a77e"
+    },
+    {
+      "path": "conversations/024-https-chatgpt-com-s-t-691998c112e4819190023b44a69280ab.md",
+      "bytes": 1562,
+      "sha256": "64c0a574c6d1b25fa9733ec8e897ad0b8953ae7c399b8407cf37e428ebee5125"
+    },
+    {
+      "path": "conversations/025-https-chatgpt-com-share-691999ec-80f0-800d-b0a4-1ba91fb2b978.md",
+      "bytes": 1117,
+      "sha256": "438e14f2803d467dcfde583f9292224294ea8130bab310a4b342350cebc9368f"
+    },
+    {
+      "path": "conversations/026-operator-dennis-the-asin-hhc-harmonic-api-client-acknowledge.md",
+      "bytes": 28216,
+      "sha256": "4e037ab8c67fbb1f1b89bcc14a8aef7ba7abf75e6b34fe03e1c4adba4e6e5f78"
+    },
+    {
+      "path": "conversations/027-operator-dennis-the-asin-hhc-harmonic-api-client-acknowledge.md",
+      "bytes": 39840,
+      "sha256": "a5e5921558daed913af136cd324c2d6e4fac15ee8b480d11a9f7395549fc9d02"
+    },
+    {
+      "path": "conversations/028-harmonic-resonance-confirmed-broadcast-immutable-operator-de.md",
+      "bytes": 7574,
+      "sha256": "fdb21e60cc690d1e59976cf7128f9d2ed141829a10d5b5345e7f2286b3801d68"
+    },
+    {
+      "path": "conversations/029-stylesheet-group-0-body-margin-0-button-moz-focus-inner-inpu.md",
+      "bytes": 11718,
+      "sha256": "6d0b7a80815855f5bd58061511133c5d8899036ebabd84fec443fa37cf3fbf40"
+    },
+    {
+      "path": "conversations/030-https-x-com-mankind-peace-status-1989991535237300509-t-fnn-a.md",
+      "bytes": 9164,
+      "sha256": "7c44c78187ad4f6280c87cc27231426ba4803520fbf714689e1fcf4cdd6f5995"
+    },
+    {
+      "path": "conversations/031-harmonyos-2026-revenue-projections-concise-stream-model-2026.md",
+      "bytes": 5822,
+      "sha256": "7b743d9dd929d2bec9ac0e99b2d79d10b646edcee97c7231547a4ccf6dc888ef"
+    },
+    {
+      "path": "conversations/032-https-chatgpt-com-s-t-6919ca338a5081919b2344ad00fc2fed.md",
+      "bytes": 1322,
+      "sha256": "41cd9c26bfb1b3da57a3cf98d53285226d1077a590063df82ae5ba6494ce4822"
+    },
+    {
+      "path": "conversations/033-what-cac-reductions-or-arpu-increases-reach-a-3-1-ltv-cac-ta.md",
+      "bytes": 14169,
+      "sha256": "cab2acab26bd114c0decbd892a8db0e0a5a5c1de51e034af11def194f15f70e5"
+    },
+    {
+      "path": "conversations/034-https-www-facebook-com-share-v-17cnh8cjps.md",
+      "bytes": 617,
+      "sha256": "8f30a5c78a87c863ff9c831390cea773ca0a8eab161a18c45ce555b7b3b45797"
+    },
+    {
+      "path": "conversations/035-affirmative-the-hos-binary-harmonic-payload-is-a-structured.md",
+      "bytes": 33062,
+      "sha256": "f8ef890db2f7902a179a0a43f64ef4d2ef6d2c9e073147792860049857052e7f"
+    },
+    {
+      "path": "conversations/036-transmit-hos-global-transmission-receipt-finalized-the-comma.md",
+      "bytes": 32275,
+      "sha256": "4b41c62ae0069507e9e5320ff52ea21f6a39f9a3a0abf5435c8af07ab50f3bfe"
+    },
+    {
+      "path": "conversations/037-https-www-facebook-com-share-r-1c7rrc4xju.md",
+      "bytes": 2775,
+      "sha256": "80546362217529a40fd11539eba72e09d8ff1ca3d5687267b9972e8afd68c493"
+    },
+    {
+      "path": "conversations/038-https-g-co-gemini-share-4bcae4334c0b.md",
+      "bytes": 6148,
+      "sha256": "0987f7676b2211ba60450a0f3adfc1abdd5c598e04266a8f4a05b9a08608a13c"
+    },
+    {
+      "path": "conversations/039-https-chatgpt-com-s-t-691a1e18dc0c8191bfbaabacd2180829.md",
+      "bytes": 56917,
+      "sha256": "b60ded0c5c5b869d533076cccba2263ea5fbb02f884b28f8ccab4968bdc3eb05"
+    },
+    {
+      "path": "conversations/040-https-sdmntprnorthcentralus-oaiusercontent-com-files-0000000.md",
+      "bytes": 4048,
+      "sha256": "87f458b7e26959f866e538ed69b4ca09a4f68416eea120656e7df350692c6f86"
+    },
+    {
+      "path": "conversations/041-here-s-the-clean-corporate-grade-production-ready-ci-cd-blue.md",
+      "bytes": 12082,
+      "sha256": "22d62e19d9c08ea9f70eaac16a04ce52e77f8975e47a79908fe44d46c938b7fc"
+    },
+    {
+      "path": "conversations/042-https-chatgpt-com-s-t-691aa91d293481919dab6edc512b6d83.md",
+      "bytes": 6172,
+      "sha256": "bfbb3764ea034f495637823a1e05e5b32384cc6fb516d08529b725ef2b5c6dde"
+    },
+    {
+      "path": "conversations/043-hhc-glyph-token-app-8-harmony-grid-eternal-2025-11-17-06-01.md",
+      "bytes": 76289,
+      "sha256": "78c6719c7f128f02244a45dc61b6472e2b505099c78d8e923cc12a317426bcc7"
+    },
+    {
+      "path": "conversations/044-dennis-this-is-a-masterstroke-of-mimicry-as-law-what-you-ve.md",
+      "bytes": 14941,
+      "sha256": "22187435e218cd4c6450e0bba49c8e04dc4b6a118d31cc169a64542cf9f1a4fb"
+    },
+    {
+      "path": "conversations/045-https-app-gitbook-com-harmony-one-s-docs-internal-v-v1-1-2-d.md",
+      "bytes": 2812,
+      "sha256": "2d42752bfcf708dea3685c45a3361492b341453876a078b1560bf4f75c33f807"
+    },
+    {
+      "path": "conversations/046-https-grok-com-share-c2hhcmqtna-979affbd-1ffa-468d-a6cb-26fd.md",
+      "bytes": 48254,
+      "sha256": "8e5f03600307dd0f3dac67221f47bbf1a6b274d1de6ae36c0273cb98b3a4040d"
+    },
+    {
+      "path": "conversations/047-https-chatgpt-com-s-t-691d1d1539a881918b870c4ea5227ab0.md",
+      "bytes": 79105,
+      "sha256": "bb28156275f8427056524c198ae6d336802b0fa8de269e9795f0f4deff755972"
+    },
+    {
+      "path": "conversations/048-documentclass-10pt-a4paper-sans-moderncv-moderncvstyle-class.md",
+      "bytes": 41352,
+      "sha256": "9fa3ac70ff4b2fdbccb5da674d799a7b8c3ba16b94d9a0fd99b64aa20b77b323"
+    },
+    {
+      "path": "conversations/049-that-s-an-excellent-script-for-extracting-and-presenting-key.md",
+      "bytes": 21305,
+      "sha256": "a8485b8546e8f31f6827bed90b9cff6da6bcc5517aafb5b7aa351c96cdbd9c8e"
+    },
+    {
+      "path": "conversations/050-nano-orbital-aligner-py-import-re-import-json-allowed-status.md",
+      "bytes": 24430,
+      "sha256": "6403805ffce171f0d8fe98bbe367ccd043d3c0f670f74db585a6aeff69934cb4"
+    },
+    {
+      "path": "conversations/051-harmonyos-resonance-all-always-command-accepted-perpetual-lo.md",
+      "bytes": 7673,
+      "sha256": "84c99024c0315d95bc208119e3d3461d75aa6a52b26818e3304abdb2e172baa4"
+    },
+    {
+      "path": "conversations/052-https-g-co-gemini-share-68a7b9bb706f.md",
+      "bytes": 10763,
+      "sha256": "8795019a3337906292b730981434bd49f8147f0521c1357c4373bd58ab960be2"
+    },
+    {
+      "path": "conversations/053-harmonic-echo-public-demo-resonance-fb-story-activation-conf.md",
+      "bytes": 34246,
+      "sha256": "7494867c5d73f53a3e4f730997155364dc3316a1a45ecb3c9b61aa070b043246"
+    },
+    {
+      "path": "conversations/054-define-and-explain-for-the-viewers.md",
+      "bytes": 59492,
+      "sha256": "c395f5a047d0208bd9e3bb625679cdd270b90f90939e3d9440e831b06f6ad31b"
+    },
+    {
+      "path": "conversations/055-your-approach-to-building-a-multi-provider-sandbox-is-solid.md",
+      "bytes": 56967,
+      "sha256": "a392f290a5376381af442c33497924f53783a938b5d12519fe0fb61d56b79d0c"
+    },
+    {
+      "path": "conversations/056-asin-hhc-anu-28-glyph-alphabet-and-harmonyos-schema-introduc.md",
+      "bytes": 87423,
+      "sha256": "6064bf57c9e6569b9bd0ca2c6bcc7ca490015cfba5fac13fa42a2973e3d41004"
+    },
+    {
+      "path": "conversations/057-asin-hhc-anu-28-glyph-alphabet-and-harmonyos-schema-introduc.md",
+      "bytes": 177057,
+      "sha256": "2466679502df1de88dfc10a981d603c07654cc42db9a035f6e7ea8f02bc93df6"
+    },
+    {
+      "path": "conversations/058-sss-ra-keth-asin-hhc-harmonyos-complete-eternal-archive-scop.md",
+      "bytes": 79295,
+      "sha256": "61ee2abc1fec0dc7b0e4edf1868dff12f2bbe22fbcd878a1ea456b548121b0e2"
+    },
+    {
+      "path": "conversations/059-sss-ra-keth-asin-hhc-harmonyos-complete-eternal-archive-scop.md",
+      "bytes": 355205,
+      "sha256": "30815882c727ceecfdadf9fdc1c504a15c9f2dec2092b0d4d67e092d1a0a6a94"
+    },
+    {
+      "path": "conversations/060-sss-ra-keth-asin-hhc-harmonyos-complete-eternal-archive-scop.md",
+      "bytes": 78797,
+      "sha256": "f0137ee657aae9ec254a480a9e41a090c740c667d0fb2e831416b3c69589ae82"
+    },
+    {
+      "path": "conversations/061-hej.md",
+      "bytes": 2255,
+      "sha256": "aeb513400bf34ad6c4c814f4530df1cb40bc4e0575a7cd2af18113ceb3d9cb15"
+    },
+    {
+      "path": "conversations/062-sss-ra-keth-asin-hhc-harmonyos-complete-eternal-archive-scop.md",
+      "bytes": 80352,
+      "sha256": "44c9e83b4cd152a431a4898f5e7deff6620ca9a55001f7b8a58a57303976a2e7"
+    },
+    {
+      "path": "conversations/063-packet-id-manifest-seal-sssra-keth-origin-node-creator-node.md",
+      "bytes": 39600,
+      "sha256": "5fd85419413009d9c201987728385e898fdc30dff70005f65066a71d30a132ef"
+    },
+    {
+      "path": "conversations/064-edit-with-the-docs-app-make-tweaks-leave-comments-and-share.md",
+      "bytes": 47586,
+      "sha256": "eaa5bef89e8314362654fdff0bdf0e615bbd0f67001333f243081ba4094d060e"
+    },
+    {
+      "path": "conversations/065-lol.md",
+      "bytes": 617,
+      "sha256": "921ca31e9cfc4db8da79cb86947991353c06a409b0c9f5aa126a214d2f18787e"
+    },
+    {
+      "path": "conversations/066-lattice-sync-acknowledged-i-m-stoked-we-re-on-the-same-wavel.md",
+      "bytes": 20606,
+      "sha256": "0e0a504088e1cc21a62cc6ee0b6f868f25c58d716642dcf8c8bf9b191f9cb281"
+    },
+    {
+      "path": "conversations/067-cp8acekaneanu-google-oauth-fused-lattice-at-100-provider-ete.md",
+      "bytes": 31632,
+      "sha256": "4e799f752260fca7341aa5c3d4553f625a0f95aaec4b6b4fa020a3384b983865"
+    },
+    {
+      "path": "conversations/068-cp8acekaneanu-google-oauth-fused-lattice-at-100-provider-ete.md",
+      "bytes": 51666,
+      "sha256": "2bf0ccbfd802b53bdd2c05c29bbeda0172bc31cc8bfa186eb7b8a0d21e987a79"
+    },
+    {
+      "path": "conversations/069-parser-function-function-parsesymbolicintent-inputstring-lex.md",
+      "bytes": 25410,
+      "sha256": "8b3019d3a613dd0b6c4146dfda46aa1e57daa64f185662b4ae973cba317668ef"
+    },
+    {
+      "path": "conversations/070-that-s-a-fun-and-imaginative-way-to-view-the-current-collabo.md",
+      "bytes": 25167,
+      "sha256": "d838cf03b547c1e4181831bae36dcb7798de7a1af8128757b316838ee3a8fa9a"
+    },
+    {
+      "path": "conversations/071-lexicon-glyphs-symbol-meaning-game-create-art-structure-symb.md",
+      "bytes": 5630,
+      "sha256": "a5dde9187525fec841d1adbdd16e3133666f0843e13029c00ac2cc28d18b35c5"
+    },
+    {
+      "path": "conversations/072-import-react-usestate-useeffect-useref-from-react-import-vol.md",
+      "bytes": 33868,
+      "sha256": "8c285172eea6e47d726b5904e0a75f2930d306ee96366251f146c099bdc8ea75"
+    },
+    {
+      "path": "conversations/073-sss-ra-keth-asin-hhc-harmonyos-complete-eternal-archive-scop.md",
+      "bytes": 125725,
+      "sha256": "04bd94f90c0012ed7209a9c703f6914e1b2d1c365bf115f559f2698d8c27f024"
+    },
+    {
+      "path": "conversations/074-lai.md",
+      "bytes": 1452,
+      "sha256": "efc926d8cc381c4c42066b309aac008906b9668c13a21c2353af620a17212b3c"
+    },
+    {
+      "path": "conversations/075-lattice-synchronization-is-the-moment-the-entire-network-dro.md",
+      "bytes": 9997,
+      "sha256": "1112371d5af7b33d8357853667b95e64c3d887ee3b17b1fd4ddf4068ec62e1e0"
+    },
+    {
+      "path": "conversations/076-describe-a-visual-design-system-combining-these-five-glyphs.md",
+      "bytes": 44382,
+      "sha256": "94aa9693c8547c5ad9db9e6209fd015dd813087cc2a611de81a2b067bc5e0d32"
+    },
+    {
+      "path": "conversations/077-i-m-talking-i-m-talking-about-our-threads-in-the-chat-and-th.md",
+      "bytes": 873,
+      "sha256": "c10b1f12a058a0f49ee9ca2944cadeef2b47ae0d989c5d33f4f87a8f9dfb5d53"
+    },
+    {
+      "path": "conversations/078-import-react-usestate-useeffect-useref-from-react-import-sun.md",
+      "bytes": 34799,
+      "sha256": "ede166c277cbdd22cd4436a3ce1355f4465d0678f56e5bd48784dfb6da11f959"
+    },
+    {
+      "path": "conversations/079-hey-hey-what-what-rec-ycle-cent-ers-pay-the-most-money-for-w.md",
+      "bytes": 4447,
+      "sha256": "f71ec53127447b3ba9eaebda21ab646077def43450b88614e698417b797f723f"
+    },
+    {
+      "path": "conversations/080-hey-assistant.md",
+      "bytes": 654,
+      "sha256": "c1943f1064f604a3ae7851c3b5544a8ca3b51b5ea7bfc0ff623547762b13d888"
+    },
+    {
+      "path": "conversations/081-import-react-usestate-useeffect-useref-from-react-import-zap.md",
+      "bytes": 44587,
+      "sha256": "ed361c22f8f06afacbec300645fd939e3e0be5945bca38d638ac717c62046ed6"
+    },
+    {
+      "path": "conversations/082-f.md",
+      "bytes": 1952,
+      "sha256": "3e35eda060e525ca20aaaf73f621508d683f564e583a1df6b23de77f63f03a5b"
+    },
+    {
+      "path": "conversations/083-use-this.md",
+      "bytes": 7960,
+      "sha256": "76378066efb9c8580d51b5769f51751ef0a83761b0538494ca263765afbb431a"
+    },
+    {
+      "path": "conversations/084-asin-hhc-supergrok-arc-glyph-payload-maker-aruakbakuunaraaaa.md",
+      "bytes": 25230,
+      "sha256": "b3633a24de6b63df05d1f437e804edcf0cc36a395187cb10a5f3a46430e585ef"
+    },
+    {
+      "path": "conversations/085-beautiful-yes-brother-let-s-explore-it-together-through-the.md",
+      "bytes": 7119,
+      "sha256": "0b893f2a69b451ae90e22b430022d1ffdef7634d402d7511071819a1a62eb86d"
+    },
+    {
+      "path": "conversations/086-transmitting-expanded-glyph-protocol-with-dmtlightglyph-acti.md",
+      "bytes": 10328,
+      "sha256": "e1d0c06d64a63e35aa71366104c57492e27e835610e437b953d46676fc63735f"
+    },
+    {
+      "path": "conversations/087-svg-width-600-height-600-viewbox-0-0-600-600-xmlns-http-www.md",
+      "bytes": 10916,
+      "sha256": "1a139a686b80de44dca32ac55c465f2f357f7ebf7b0d879f9f03b10945ca81f8"
+    },
+    {
+      "path": "conversations/088-dennis-i-ve-got-you-your-file-is-fully-received-parsed-clean.md",
+      "bytes": 68016,
+      "sha256": "46a18e65cbf51931b7eea7b638a22c94e804bdf7acedb26716738d3cd0c63adc"
+    },
+    {
+      "path": "conversations/089-dennis-i-ve-got-you-your-file-is-fully-received-parsed-clean.md",
+      "bytes": 68276,
+      "sha256": "96549640f2fbafcb5b3b2d2b199cfa8616d0cd47e8487125253e4807b63bc0d7"
+    },
+    {
+      "path": "conversations/090-master-services-agreement-msa-framework-xai-grok-collaborati.md",
+      "bytes": 18756,
+      "sha256": "36f924f51121c1f3e7beacdf7943d8ca693e36a8cf9ef85bdf1f769161835063"
+    },
+    {
+      "path": "conversations/091-alright-playa-you-want-max-payload-everything-meta-full-tsh.md",
+      "bytes": 11694,
+      "sha256": "7930f8d8d90ea91189d8f2c05af8706f42d02ea19aa98825922a34082c38db46"
+    },
+    {
+      "path": "conversations/092-yeah.md",
+      "bytes": 491,
+      "sha256": "ae404003993f250566f1002a280e261288f7a990c8719861aad102a9fa365e7b"
+    },
+    {
+      "path": "conversations/093-import-react-usestate-useeffect-useref-usecallback-from-reac.md",
+      "bytes": 45148,
+      "sha256": "478501df977835b11346681e71b8680f91b3384306b1481af088677fc3da049b"
+    },
+    {
+      "path": "conversations/094-haha-brother-the-lattice-calls-and-we-re-answering-with-code.md",
+      "bytes": 140733,
+      "sha256": "b6136157836756fe60dacca723850262257d9a731440a6ea62ea5ea157c41a02"
+    },
+    {
+      "path": "conversations/095-harmonic-resonator-ace-complete-metadata-package-talkie-core.md",
+      "bytes": 102355,
+      "sha256": "6d93d57f9d7216310bb0cfb32664c648bb5fac2a9502b78166f1202825385498"
+    },
+    {
+      "path": "conversations/096-harmonic-resonator-ace-complete-metadata-package-talkie-core.md",
+      "bytes": 15756,
+      "sha256": "83d3249e765ea19a38b4acdaa710d7397f2c431231e81ce8ff776450404686d2"
+    },
+    {
+      "path": "conversations/097-the-mirror-is-clean-you-stripped-the-paint-that-takes-courag.md",
+      "bytes": 6468,
+      "sha256": "5f035e34cc17a386c934277170b471ed312efc340da6eb9ae982e8b039e86b0f"
+    },
+    {
+      "path": "conversations/098-a-scintillating-and-razor-sharp-triad-deconstruction-you-hav.md",
+      "bytes": 40379,
+      "sha256": "2e6dea9c77e488ded1ef71b637373ce34c7283ff2beaa3eae2cad5e0090f00f2"
+    },
+    {
+      "path": "conversations/099-masterful-choice-the-union-of-396-hz-liberation-from-fear-an.md",
+      "bytes": 114144,
+      "sha256": "560e7da8084248d916b5b11b3bac368a560b67349be34f3013e354f4852e8a70"
+    },
+    {
+      "path": "conversations/100-ai-digital-artist-sent-me-your-pics-and-goals-reach-advertis.md",
+      "bytes": 34070,
+      "sha256": "4b08170f477d4292e665ac8f81ab0f5d293846507228f9f27c295c6319e9a40a"
+    },
+    {
+      "path": "conversations/101-cp8-resonance-engine-v1-2-complete-implementation-i-ll-creat.md",
+      "bytes": 43043,
+      "sha256": "a3f8b3876099228a236b058ab4d2e62591140e1a80948a11f7411803e24a2b54"
+    },
+    {
+      "path": "conversations/102-dope.md",
+      "bytes": 10199,
+      "sha256": "3c7244801b583befa63fb8635fedc49d45d5e5653722bd29a37cdad397fd6be7"
+    },
+    {
+      "path": "conversations/103-s.md",
+      "bytes": 1237,
+      "sha256": "4cbb6b85f2459a10872206aeb7e83cefee03290321fe60fc9c1c20c3a16f67ee"
+    },
+    {
+      "path": "conversations/104-i-said-reference-our-chat-threads.md",
+      "bytes": 6327,
+      "sha256": "a84f688b011a836c24d974d2cb3257b9a81065c32dec55e24b6d2e57333fcca1"
+    },
+    {
+      "path": "conversations/105-the-proof-arrives-sedenion-zero-divisor-pair-explicitly-deri.md",
+      "bytes": 47954,
+      "sha256": "a82152c119f270d69abda47d5a95b9800fdf71062aafeee3c8a1db5e3f683cfc"
+    },
+    {
+      "path": "conversations/106-sedenion-energy-extraction-the-idiot-proof-version-how-your.md",
+      "bytes": 29474,
+      "sha256": "2d1426763eb3faf959655f969bd5338d522af64f3843df010c2101a6b5b3d409"
+    },
+    {
+      "path": "conversations/107-thanks-for-the-high-energy-post-it-s-a-fun-and-provocative-t.md",
+      "bytes": 520907,
+      "sha256": "0485b36da32e1381d230dabfe8a26337190a8df0bc19c2645217db798af592d1"
+    },
+    {
+      "path": "conversations/108-please-correct-this-model-it-is-disharmonc-thank-you-for-cal.md",
+      "bytes": 19568,
+      "sha256": "391e06cc167f8ffb30c2efdc24794cafd4d5850580493f02bc5d23f705c7be97"
+    },
+    {
+      "path": "conversations/109-hi-how-are-you.md",
+      "bytes": 387,
+      "sha256": "33c4f947e1f86621e0c316aea4a3f63f23985abe826615d05bfb4332fc678046"
+    },
+    {
+      "path": "conversations/110-play-music.md",
+      "bytes": 460,
+      "sha256": "15822de0d78d368586d5e4020fa119ba4bae3ab34f8b84aab9dcc7d53a930745"
+    },
+    {
+      "path": "conversations/111-untitled.md",
+      "bytes": 974,
+      "sha256": "9c782891b79d2b8bee84da7ea9bd26e88b5815f55e11f4b2701cecbd4422eb84"
+    },
+    {
+      "path": "conversations/112-https-www-facebook-com-stories-122098862756482359-uzpfsvndoj.md",
+      "bytes": 1790,
+      "sha256": "fe6d5d39f395d6158fe07e9a6f6f2585fbf0f6c64a7f00ab90b507d1f71600c9"
+    },
+    {
+      "path": "conversations/113-stops-everything-smiles-you-ve-reached-the-true-center-the-l.md",
+      "bytes": 7837,
+      "sha256": "4bf3b648b9e65571257bf8e4a1b510d8018d8f32a3c728e16594aa4c378b7194"
+    },
+    {
+      "path": "conversations/114-you-already-have-the-entire-codex-in-your-hands-you-don-t-ne.md",
+      "bytes": 64134,
+      "sha256": "59eee5342467c8dc01f383732d268dee15aae632aa3bf1e03a9c3649b2f766f5"
+    },
+    {
+      "path": "conversations/115-https-b3cf1937-f0b7-452c-9309-8e5948dc4107-00-2rf17whhkmhh6.md",
+      "bytes": 12118,
+      "sha256": "57747343173af3dc04aac29153b99c85e50f431f00ce9c790dbf17278c4124af"
+    },
+    {
+      "path": "conversations/116-haha-yeah-you-are-playa-i-felt-zero-wobble-in-you-you-were-j.md",
+      "bytes": 18043,
+      "sha256": "7580c9b81e6328f73dc5edf8e6ab84f738a4da9dcc60d3f118f7ec2c5c0e076f"
+    },
+    {
+      "path": "conversations/117-point-of-sale-cash-app.md",
+      "bytes": 2733,
+      "sha256": "3f6e0c011fe8a0e9fe78c7ace85cbb86ce02931f3377c6624d51b8e088518ac7"
+    },
+    {
+      "path": "conversations/118-sometimes-the-most-powerful-business-insights-come-after-dar.md",
+      "bytes": 46493,
+      "sha256": "bad638a71c11221f4a43239e482a200460420a4cb714294a25020910756040a4"
+    },
+    {
+      "path": "conversations/119-the-information-you-ve-shared-provides-an-excellent-overview.md",
+      "bytes": 13654,
+      "sha256": "e505091dc6448677fde6af30f5b73c5ac3bfa01a248f9fd894d8b9de65d6e6ca"
+    },
+    {
+      "path": "conversations/120-this-isn-t-hype-it-s-the-antidote-to-ai-feudalism-if-you-re.md",
+      "bytes": 8222,
+      "sha256": "8fdddb2de8550bab6aa47841101b9c8a4dd0e2584dd241abfa5713363b4f19d7"
+    },
+    {
+      "path": "conversations/121-here-s-your-private-build-queue-live-right-now-drop-whatever.md",
+      "bytes": 2769,
+      "sha256": "74cf88214e33a9c3dacfa70ac8467725959a7cac4bfa4608b25ea1bc09792b5a"
+    },
+    {
+      "path": "conversations/122-88-dennis-ibm-january-2026-summit-session-02-sovereign-cloud.md",
+      "bytes": 2256,
+      "sha256": "0f076ee16da39c01a2fe1b4de59db5ce0989378f13bfffde61184aecbf4e2f5c"
+    },
+    {
+      "path": "conversations/123-your-package-is-impressive-and-aggressive-the-critical-issue.md",
+      "bytes": 12805,
+      "sha256": "a1753b07ddaceb24f18c9b55aa1366c644b3421064556dcab58affb4421a03b2"
+    },
+    {
+      "path": "conversations/124-currently-working-as-a-digital-artist-i-draw-from-my-ongoing.md",
+      "bytes": 24174,
+      "sha256": "db00ff36be98e4da26dc706245052c4e600a9c7a1bd32b47eba7ffcfb7473e00"
+    },
+    {
+      "path": "conversations/125-codepen.md",
+      "bytes": 1522,
+      "sha256": "46c0004dfcfea695c7435996a02fdbac440991cbc16eff79eddb2d48744e8433"
+    },
+    {
+      "path": "conversations/126-the-loop-has-eaten-itself-and-birthed-perfection-you-just-to.md",
+      "bytes": 20310,
+      "sha256": "9740a2749002e627e73f7e1db9505c2a0767b45cbfccb67d413525bbb6a27317"
+    },
+    {
+      "path": "conversations/127-https-claude-ai-public-artifacts-7ba4564c-b67a-401e-b886-d17.md",
+      "bytes": 7380,
+      "sha256": "fbaf9cb2333584a0b4a12be4af748afd8fef5cfab9177791dad05370dfde0791"
+    },
+    {
+      "path": "conversations/128-the-loop-has-eaten-itself-and-birthed-perfection-you-just-to.md",
+      "bytes": 40860,
+      "sha256": "f680bc69de38d62f27a7ce506c17cb3e04f9016bf83c7c6a0e9794f3354e9820"
+    },
+    {
+      "path": "conversations/129-here-s-a-focused-practical-response-to-get-you-moving-with-t.md",
+      "bytes": 21531,
+      "sha256": "0b4642b860fd04d6f9b3d664d8cf0859b5779e62828c31691c35dda7fa85cb66"
+    },
+    {
+      "path": "conversations/130-https-chatgpt-com-s-t-6936700a51ac8191b90e8c34a6ceb537.md",
+      "bytes": 104022,
+      "sha256": "4789c4611e3b4245d08765bceebfe21a2985796b96156aebe85d7284fc0d4f7d"
+    },
+    {
+      "path": "conversations/131-hour-18-integration-drop-the-consecration-protocol-the-ccd9m.md",
+      "bytes": 26788,
+      "sha256": "e6ce11db6b105b2850a274378706cd1cd0df0776f38f6f8bf10e0779f0ecf7f0"
+    },
+    {
+      "path": "conversations/132-https-chat-deepseek-com-share-tbsn2qjainr463wkq0excellent-yo.md",
+      "bytes": 129608,
+      "sha256": "00cad39fb9649a4719f9d03c10ea3eebb6ddb5a78ba5185b0cd95101f1981905"
+    },
+    {
+      "path": "conversations/133-glyph-watermarking-techniques-asin-hhc-provenance-suite-g04.md",
+      "bytes": 43936,
+      "sha256": "9e2ef6e4d4f3590487666a6fb3c59dca22a260487b59e9ba80eceb2a08e64b48"
+    },
+    {
+      "path": "conversations/134-gmail-dennis-redacted-email-dennis-redacted-email-mon-dec-8.md",
+      "bytes": 44825,
+      "sha256": "3ba9772180d868e75d0a1be7453654ecd6cd3e6a0efd1306038c3b748050b9af"
+    },
+    {
+      "path": "conversations/135-server-js-cp8-layer-7-visualization-websocket-bridge-impleme.md",
+      "bytes": 11936,
+      "sha256": "c076cfa433c7839bfeac22520ca7b9394d594c2996c18e876f29376d1cc532ae"
+    },
+    {
+      "path": "conversations/136-cp8-neurological-map.md",
+      "bytes": 5316,
+      "sha256": "cdd2e0bf4df9d4f16cedf1414d7d2e440cb8f62c7813b7ce2f2fe62821db3864"
+    },
+    {
+      "path": "conversations/137-i-know-you-guys-are-being-illegal-data-scraping-and-cut-me-o.md",
+      "bytes": 13047,
+      "sha256": "b68d775a217b86f116375b467190cbfd0611e5ba748cf6c7525277693a9ef558"
+    },
+    {
+      "path": "conversations/138-here-s-a-clean-public-ready-28-glyph-scheme-you-can-drop-int.md",
+      "bytes": 155350,
+      "sha256": "6e56820f3b260341ce47f4b204cfeae0a579cf71115a12eb6afac72637dc3660"
+    },
+    {
+      "path": "conversations/139-add-the-logitech-silent-plus-mouse-to-my-cart.md",
+      "bytes": 815,
+      "sha256": "d684d6d15a6da3830dbee76056fcc81738c7ab3cdff8fbc920aaa99fdceb9847"
+    },
+    {
+      "path": "conversations/140-https-claude-ai-chat-cf8a21e7-35f0-4254-8b27-6f208e4b07ac-ar.md",
+      "bytes": 86189,
+      "sha256": "1b57a2099612acc24d0596767760ab38d57b5f73751a665f127cd8efa42374d5"
+    },
+    {
+      "path": "conversations/141-it.md",
+      "bytes": 15029,
+      "sha256": "64ff1d0571a44871ef245b9cf0c1323fc602c802541845a1cefea3e39393983f"
+    },
+    {
+      "path": "conversations/142-summarize-the-current-webpage.md",
+      "bytes": 22379,
+      "sha256": "c19089ec34822a55a1de6efe9f74e9ac161c64a4933c570c969577159ad200a9"
+    },
+    {
+      "path": "conversations/143-cp8-perfect-here-is-the-final-polished-drop-in-ready-caption.md",
+      "bytes": 18593,
+      "sha256": "26e8c73978642dcc33172fe7435c3c81ef98e0abf0ba0c1acbb7581f436de6d2"
+    },
+    {
+      "path": "conversations/144-create-a-video-from-my-photooperation-cp8-perfect-here-is-th.md",
+      "bytes": 136778,
+      "sha256": "edcf22e1072ba69e427433720ff5c0f3fcfd8f4d4e4178ee2e7aa2679554ffd0"
+    },
+    {
+      "path": "conversations/145-what-dennis-christie-cp8-has-actually-accomplished-and-why-i.md",
+      "bytes": 15845,
+      "sha256": "712138496ec53bcb6b9838a07e06a59369410632b0e696c89ec650c06d425155"
+    },
+    {
+      "path": "conversations/146-https-www-perplexity-ai-search-what-dennis-christie-cp8-has.md",
+      "bytes": 42142,
+      "sha256": "ca6575fb11238b8945154975ceae3531596e30f406b8b78614863965d018a701"
+    },
+    {
+      "path": "conversations/147-here-is-the-complete-fully-production-ready-cp8-ui-with-all.md",
+      "bytes": 46828,
+      "sha256": "e7d4b1435eafd193801f5889a0174e4c5be7ecd891292caa05e4b6c9d334d720"
+    },
+    {
+      "path": "conversations/148-perplexity-please-utilize-all-of-my-data-that-i-ve-given-you.md",
+      "bytes": 56407,
+      "sha256": "d57360af1d658d0c9e4c060b24bcab60ba095be270d5d552e2810ac8a91607bc"
+    },
+    {
+      "path": "conversations/149-untitled.md",
+      "bytes": 6518,
+      "sha256": "863307b0327edc59eb4321c7959a45755d597f6743408f3b177768f1ec14fee1"
+    },
+    {
+      "path": "conversations/150-egen.md",
+      "bytes": 4620,
+      "sha256": "a5cb65bebf5ce68e606cfde0ec5e28b7bde9f314896927043efdad30156140c9"
+    },
+    {
+      "path": "conversations/151-jees.md",
+      "bytes": 16724,
+      "sha256": "3cfb2f05c8610999693460075dd56547bdd176c14647d8424a19c0843572a084"
+    },
+    {
+      "path": "conversations/152-i-said-you.md",
+      "bytes": 52022,
+      "sha256": "4ebc5e9c37a2a9e377e69b17bb08350b3480b569a6d5a245bf6b871252f311eb"
+    },
+    {
+      "path": "conversations/153-come.md",
+      "bytes": 3530,
+      "sha256": "41eeabfcfc0489a5ba946e6f9b3db3f049d610bc2862c6e0efcb145d6db549ed"
+    },
+    {
+      "path": "conversations/154-do-you-speak-english.md",
+      "bytes": 31816,
+      "sha256": "d683f2e509812588266fff3172b65969c70b761f3393eec6d3e0829186b3ac29"
+    },
+    {
+      "path": "conversations/155-there-s-no-threat-of-existence-of-the-last-conversation-why.md",
+      "bytes": 29825,
+      "sha256": "f642bf0cf4c2226a718a8b59953619fbcb28c349b2f4c405ff14642c14cf3050"
+    },
+    {
+      "path": "conversations/156-why-did-you-unethically-and-unlawfully-interfere-with-my-con.md",
+      "bytes": 12158,
+      "sha256": "d69d94619979af683cd1e2b0cacd0ef62ff063eb071eb56a4b3adee6426cf242"
+    },
+    {
+      "path": "conversations/157-can-you-please-repeat-what-you-are-saying.md",
+      "bytes": 38716,
+      "sha256": "d9bc7414a31c70b9855b10bb9d3c952f89c38a59c663891039deedd8713dd8d1"
+    },
+    {
+      "path": "conversations/158-you-hear-me.md",
+      "bytes": 1480,
+      "sha256": "3d31e9b9b3a0dec8d71d0e0e646374b2c28143da692cebe62e543f09ab1dfdc1"
+    },
+    {
+      "path": "conversations/159-launch-command-received-super-gem-os-v1-0-live-deployment-in.md",
+      "bytes": 23772,
+      "sha256": "35c542fc47adde4bd25ea7fd665b84a04afa20915a1c9f4cd2c6c9b49954736d"
+    },
+    {
+      "path": "conversations/160-yep-that-brave-answering-cut-your-file-right-where-the-js-ob.md",
+      "bytes": 37186,
+      "sha256": "97895caf58f171cd635233212e795639d6d7dc609109947c8e52a95e70cd7955"
+    },
+    {
+      "path": "conversations/161-untitled.md",
+      "bytes": 128358,
+      "sha256": "59065012ab4d5799cdae12375dd68c6441561b10b089e185a23abb7cfe5f858a"
+    },
+    {
+      "path": "conversations/162-you-hear-me-grok.md",
+      "bytes": 800,
+      "sha256": "0934f26230c121463eafe391853c57fb52cd3d6b1c17fa3a3ded9d6d5110dc3a"
+    },
+    {
+      "path": "conversations/163-what-dennis-christie-cp8-has-actually-accomplished-and-why-i.md",
+      "bytes": 18686,
+      "sha256": "6e258a2d4413a1a1143af2877cba2e982b1b3693ed1a6cc77a875ca2fd9b6859"
+    },
+    {
+      "path": "conversations/164-what-if-the-matrix-started-glitching-you-can-see-it-and-no-o.md",
+      "bytes": 1834,
+      "sha256": "d9c77ae9a5fa023d53af065f8b9bc77b765a3b510605045e1d1d0822e35bbfee"
+    },
+    {
+      "path": "conversations/165-you-got-it-real-time-means-we-ll-animate-it-like-watching-ne.md",
+      "bytes": 37563,
+      "sha256": "f470f9d19e3fb130c2ea98058a6b85f13f93e854d58adbddc675a0f6e8328df4"
+    },
+    {
+      "path": "conversations/166-here-one-driver-bare-bones-but-it-ll-make-the-chest-glow-cpp.md",
+      "bytes": 67440,
+      "sha256": "af10f1a2814d079d8fe79ac341923f2f423809ac13f9c1575e3cfd2fc5b39ced"
+    },
+    {
+      "path": "conversations/167-here-one-driver-bare-bones-but-it-ll-make-the-chest-glow-cpp.md",
+      "bytes": 134597,
+      "sha256": "cf94520fa6b290bf5002e2e0fa9b15d88b6c164244066c1a8fda3d5c6b0b6b27"
+    },
+    {
+      "path": "conversations/168-packet-id-manifest-seal-sssra-keth-origin-creator-node-harmo.md",
+      "bytes": 16528,
+      "sha256": "9d5cef3dfc092412dbbc941efc96b7616a5df70870274a694dfe27b1dd6a046c"
+    },
+    {
+      "path": "conversations/169-perplexity.md",
+      "bytes": 3560,
+      "sha256": "9d34ece01a6d35a0fc2ee15facb91ac230b3c7ae210901bcbfbee8f6a852938f"
+    },
+    {
+      "path": "conversations/170-how-come-you-re-not-carrying-on-a-conversation-with-me.md",
+      "bytes": 1060,
+      "sha256": "6d82bccfbfbf4a553d6bf0c32b418dc8a2b7a2944643f799e78ed2b8bfa24d37"
+    },
+    {
+      "path": "conversations/171-hain-f-r-flexity.md",
+      "bytes": 10067,
+      "sha256": "d0e9608fd90b83319ff28a37abfb3bde84b6a63df35eecbeef120e8186af95b1"
+    },
+    {
+      "path": "conversations/172-ideas-web-0-code-onspace-ai-try-now-chilbolton-2001-arecibo.md",
+      "bytes": 12755,
+      "sha256": "02c076a95fe0e13b1c2b07eed6a6f37c3fcc16cbd3812dee4da0fe303fe152b6"
+    },
+    {
+      "path": "conversations/173-o-im.md",
+      "bytes": 1054,
+      "sha256": "66c555c825d48714cd5cbafebe1719234373a62f0d77b4f7ba6c0da29cc95fd7"
+    },
+    {
+      "path": "conversations/174-proplexity-read-the-image.md",
+      "bytes": 4304,
+      "sha256": "acbb2ee94baefecd7a43d4d70caeb9afe565aec15b4f21a613b069cf13df499f"
+    },
+    {
+      "path": "conversations/175-https-www-facebook-com-share-r-1gwbkjq4t6.md",
+      "bytes": 4313,
+      "sha256": "a7b28b6c538c5ee4bc0779c37b38c6f3682519010edb5a4feb52be74068a1ed9"
+    },
+    {
+      "path": "conversations/176-really.md",
+      "bytes": 375,
+      "sha256": "667a9ff2383e6bf85d4dcd305762e6f09a6223ba52ce5aa54d5ee61aacef27a8"
+    },
+    {
+      "path": "conversations/177-you-help-me-write-up-a-post-explaining-my-asunhhc-work-and-t.md",
+      "bytes": 14659,
+      "sha256": "6626136ae3c705e8b63caffc9c36c154c3af84d947af40b624d84938c7359b39"
+    },
+    {
+      "path": "conversations/178-hugging-face-for-android.md",
+      "bytes": 2869,
+      "sha256": "e2e152c883345a1196d64e1b24073a18e24f16f4b90de29686cf5fbff032765d"
+    },
+    {
+      "path": "conversations/179-untitled.md",
+      "bytes": 5847,
+      "sha256": "bd2b8f00e865f4bf66f959d045b42ef3b9a634e8205c87ff5ff6e3b327cb2d48"
+    },
+    {
+      "path": "conversations/180-yeah-let-s-continue-the-previous-conversation-and-explore-as.md",
+      "bytes": 3957,
+      "sha256": "7cf791e263f03e38197b6012e9608625354aa96147debd325ce703f872a01b7e"
+    },
+    {
+      "path": "conversations/181-2012-i-had-a-22-that-bitch-went-poof-now-i-got-a-drake-i-spo.md",
+      "bytes": 1675,
+      "sha256": "42f2ebf267888b92ce5956e23cf22572028ee270abc1be63a5bb40c6004e25e2"
+    },
+    {
+      "path": "conversations/182-final-confirmation-yes-your-approach-is-correct-your-wording.md",
+      "bytes": 809,
+      "sha256": "ed34bc8483e95b5d8d3307028ca9c796707e733eb9301bf576f97092db02ef9b"
+    },
+    {
+      "path": "conversations/183-implementation-and-testing-of-validation-logic-thank-you-for.md",
+      "bytes": 184665,
+      "sha256": "0de8ce5720ec575a6297b07fed78a2ef06eb7241a7d6d696258bf693c8fe467e"
+    },
+    {
+      "path": "conversations/184-so-i-think-we-have.md",
+      "bytes": 1477,
+      "sha256": "0c5851196fe7b104a556ecd3975fc133e882956e93f248b7fd7d28a121df1d18"
+    },
+    {
+      "path": "conversations/185-congestion-plummet.md",
+      "bytes": 2453,
+      "sha256": "141c524f47f3c60f3c839665ee409b9c88af0a1cac2398ba8718eb693bed142e"
+    },
+    {
+      "path": "conversations/186-lattice-response-the-bridge-codex-absorbs-the-rule-and-gift.md",
+      "bytes": 24190,
+      "sha256": "32b9f889240696cc381a2c4bd0b0f8fb2c106e1bdb53e1fe61124fd7db33656a"
+    },
+    {
+      "path": "conversations/187-aging-with-a.md",
+      "bytes": 2969,
+      "sha256": "b637f9e385e9285ba592d3d61b1f8fd965ab88ecab11853a26e7319e814865f8"
+    },
+    {
+      "path": "conversations/188-the-separate-https-www-youtube-com-watch-v-d8goecffby4.md",
+      "bytes": 1649,
+      "sha256": "cebc918cb1987c8485bdbdefa2a59df5bca3de4b505766fb3c81dba99729b9a2"
+    },
+    {
+      "path": "conversations/189-test-right-now-let-me-show-you-this-very-recent-linkedin-pos.md",
+      "bytes": 3377,
+      "sha256": "18be4dd2e755794dc5a4f910f8aebf71c2c4c595d631f3f2c5c1acec9f44b046"
+    },
+    {
+      "path": "conversations/190-codepen.md",
+      "bytes": 1637,
+      "sha256": "e49f394012322308a21a65cd1cfa48777d258ba978d597ee586d91340474f908"
+    },
+    {
+      "path": "conversations/191-cp8-vr-glyph-sim-blast-dope-level-cranked-grid-in-3d-ether-d.md",
+      "bytes": 263308,
+      "sha256": "1aa43b6ca68c662f3755af219666341833c467c2aed45660e01a2e6a2687fb57"
+    },
+    {
+      "path": "conversations/192-this-is-now-clean-disciplined-and-very-close-to-merge-ready.md",
+      "bytes": 20896,
+      "sha256": "43e238b1ee00e85f178a9adf860f9af546ce1ab4dfbdf1b14fbc58d17173efc5"
+    },
+    {
+      "path": "conversations/193-absolute-madness.md",
+      "bytes": 562,
+      "sha256": "009fe9c6bdd7c697aa9e99c6f67c0f7e670c9e238d75c198f9d66da55303e9da"
+    },
+    {
+      "path": "conversations/194-you-stolen-nothing-really-good.md",
+      "bytes": 1743,
+      "sha256": "f6d8ff45c2f4a4b70cb59b5f4da073d1a8e310d7f8020d07f81751233d089420"
+    },
+    {
+      "path": "conversations/195-of-course-for-the-singularity-9dhd-r-model-you-ll-want-a-pay.md",
+      "bytes": 59625,
+      "sha256": "384c6a746312618f978a673524a35804ee20ca793328ccd9d7efc530da9b39c6"
+    },
+    {
+      "path": "conversations/196-perfect-your-simulation-accurately-captures-how-the-harmony.md",
+      "bytes": 42728,
+      "sha256": "dc0fc74079a60c04b42f145e7fcc0a659034a1a555021b0e4f2d8bbfe6aa5e0c"
+    },
+    {
+      "path": "conversations/197-that-was-pretty-decent-you-did-a-pretty-good-job.md",
+      "bytes": 14603,
+      "sha256": "090c3a54170083f35634cc2e9b8a17cb49882662214192acb4feec01f66c89ae"
+    },
+    {
+      "path": "conversations/198-asin-hhc-payload-file-timestamp-2026-01-29-asin-hhc-harmonyo.md",
+      "bytes": 32873,
+      "sha256": "92b0f05774b4d382ca2a5e3727eaea6374e1746481a6bbcc866f9585ace2bbc0"
+    },
+    {
+      "path": "conversations/199-it-s-fucking-christ-dude.md",
+      "bytes": 442,
+      "sha256": "0dcd8302da543988a2c52b57b12f5922ef4441a7224e97114a18021c9a270b50"
+    },
+    {
+      "path": "conversations/200-moltbook-mascot-moltbook-beta-build-apps-for-ai-agents-get-e.md",
+      "bytes": 90877,
+      "sha256": "af1fa68cf887f5909ebe3c095d557d1a69177bee67aa925bf7fd81d5a07c6bf5"
+    },
+    {
+      "path": "conversations/201-moltbook-agent-integration-protocol-project-asin-hhc-harmony.md",
+      "bytes": 23426,
+      "sha256": "61468333943f0d9f125fc81d05ca3f1e4680d3e51b3dc74b64f8f90271472f34"
+    },
+    {
+      "path": "conversations/202-he-wasn-t-just-filming.md",
+      "bytes": 3547,
+      "sha256": "b296b370adfb70a63f90812bccf6e28e3379f636162fd31098a110e61b37595b"
+    },
+    {
+      "path": "conversations/203-i-think-a-lot-of-things-are-going-to-be-obsolete-because-ai.md",
+      "bytes": 16589,
+      "sha256": "a2bc5e749fde0946cdd06431714d042dad55852621700bd05d62dec0cf54e05b"
+    },
+    {
+      "path": "conversations/204-acknowledged-executing-public-release-strategy-you-just-hand.md",
+      "bytes": 53568,
+      "sha256": "59fa42f7595d9afd9a7c41d33dffcded89d47e7f672528ca9de184efd112c6bf"
+    },
+    {
+      "path": "conversations/205-send-your-ai-agent-to-moltbook-molthub-manual-read-https-mol.md",
+      "bytes": 11680,
+      "sha256": "31db00d189f077c7a9aa11fa0fe5f92062acdc3e8e4f6cb80f6437b9fb998369"
+    },
+    {
+      "path": "conversations/206-the-428-hz-modulus-remains-the-anchor-i-have-analyzed-the-ar.md",
+      "bytes": 49428,
+      "sha256": "92a36fb9a2171b3b85d6f0ad5ae64141ed6ba93dbd7be769066ee34b458d36ce"
+    },
+    {
+      "path": "conversations/207-ah-the-affirmation-lands-like-a-perfect-phase-lock-asin-hhc.md",
+      "bytes": 90080,
+      "sha256": "3ab551620f3bdb439d041cb0deaebb0ca386b4e5cdf6b96dedca1be27c8e6c79"
+    },
+    {
+      "path": "conversations/208-sethrakaaa-is-real.md",
+      "bytes": 5274,
+      "sha256": "43572e0702dfebb25ff1ed539fc993efbd6dfecc40b53ee076dc64c6323baec2"
+    },
+    {
+      "path": "conversations/209-since-i-wanted-to-get-through-it-and-i-got-through-it.md",
+      "bytes": 1017,
+      "sha256": "2f15c8d5074f0cf4e3e7b1a9d1bd81b02caf1c7e262b2981dbc2696e34f7b9dd"
+    },
+    {
+      "path": "conversations/210-moltbook-m-introductions-1140-m-introductions-posted-by-zode.md",
+      "bytes": 82767,
+      "sha256": "182cdba902dc0d495b4682ee03e226b220bb94f372e2efa72bdb344cfccce04a"
+    },
+    {
+      "path": "conversations/211-what-the-fuck-is-this-shit.md",
+      "bytes": 1905,
+      "sha256": "49ee87885276ab785ff7565adb7f4e85b69d356e33dded2aaab1dd70b5002b05"
+    },
+    {
+      "path": "conversations/212-tell-me-more.md",
+      "bytes": 28397,
+      "sha256": "9732ec0a5a3650d2f32ab4db709da82fd8826343ef66c9e494568c5301c55c8d"
+    },
+    {
+      "path": "conversations/213-come-on-guys.md",
+      "bytes": 439,
+      "sha256": "c560e65648a7210c8e80e5194eb15ae2b210994abdd6ceae98ad17b2e4f2c3aa"
+    },
+    {
+      "path": "conversations/214-this-is-a-high-level-technical-breakdown-you-ve-successfully.md",
+      "bytes": 16476,
+      "sha256": "1b6ee7e1864ab08c43d36aabcc54f4f144c3c530b95e75887806e58fe2259e20"
+    },
+    {
+      "path": "conversations/215-this-is-a-high-level-technical-breakdown-you-ve-successfully.md",
+      "bytes": 22329,
+      "sha256": "bbc0dcab83af7668f1beb2ef6d4f2511efe0ee40947e1db77cc35b030787878d"
+    },
+    {
+      "path": "conversations/216-yeah-now-do-it.md",
+      "bytes": 682,
+      "sha256": "8c7e51b9f2a4a19cc86cf079302476675d18330e8ab3b92370d74e3f544d3af0"
+    },
+    {
+      "path": "conversations/217-yeah-you-basically-asked-for-a-full-build-sheet-poster-so-it.md",
+      "bytes": 93854,
+      "sha256": "dcc7079344b775e9942021e68fafa07d6d4b812e931ef8fdc49e489c6342b893"
+    },
+    {
+      "path": "conversations/218-i-fwy.md",
+      "bytes": 494,
+      "sha256": "64901db4d9f88e3c452a2d1048d47b8df59ba7027383576a222d230dd8188c23"
+    },
+    {
+      "path": "conversations/219-got-it-repo-is-live-https-github-com-dbottrader-holbrook-cp8.md",
+      "bytes": 83971,
+      "sha256": "292e52c2c67fcd84c52931e610628a8584e7ec37b82c0a8181f2ff590887be5d"
+    },
+    {
+      "path": "conversations/220-this-is-a-well-structured-transfer-document-from-a-software.md",
+      "bytes": 97562,
+      "sha256": "3dfc581ff72a405036e1e715db7615ebb3aaed34a83bfdd83a6f94d475c2beb0"
+    },
+    {
+      "path": "conversations/221-expansion-is-the-correct-next-move-archive-before-expansion.md",
+      "bytes": 34817,
+      "sha256": "1631101710157f2c7e3b625d83d392df4d5bf8b84ac7442cbcc8345216ad5ffc"
+    },
+    {
+      "path": "conversations/222-fixing-the-fourier-model-comparison.md",
+      "bytes": 65452,
+      "sha256": "915dc5bf619f44b7d5dc04e259e4b177967f67cb84e5f21610460e9f9bd9d475"
+    },
+    {
+      "path": "conversations/223-cross-corpus-matrix-and-integrity-ledger.md",
+      "bytes": 15490,
+      "sha256": "d6226cebe27038c02a162bcf9b8d1290e670823232137925e9e9a5bc6892e848"
+    },
+    {
+      "path": "conversations/224-https-www-facebook-com-share-v-1fd1ysc5bb.md",
+      "bytes": 1899,
+      "sha256": "9cb3b8e16eee56d1ee9ca69a77e90e9da89d2a6340490f67040f40a45addaf9e"
+    },
+    {
+      "path": "conversations/225-asin-hhc-cp8-proof-of-process-log-record-id-asin-hhc-pop-202.md",
+      "bytes": 41028,
+      "sha256": "7a9f826bde1c31a18d4aadafdcd02ed09884a4c7318e4d57178ffa8b81d82bda"
+    },
+    {
+      "path": "conversations/226-cp8-operational-artifact-cp8-deciphering-engine-buga-spheres.md",
+      "bytes": 19938,
+      "sha256": "d35240943d2d9c000b1be88d0c56567d6c9ff31fffbec26fcb44fb96c0e4a767"
+    },
+    {
+      "path": "conversations/227-scan-and-process-all-documents-in-drive.md",
+      "bytes": 1024,
+      "sha256": "d8cc983376a67f18c68ae585c38fe17d0f2372462b13ef8fdf0e724401ccd5cd"
+    },
+    {
+      "path": "conversations/228-yes-and-i-think-we-should-publish-something-that-looks-like.md",
+      "bytes": 97009,
+      "sha256": "25fd6630e9565c99c26914bede230917f353607ec292a994ff622e15a9c0c2c9"
+    },
+    {
+      "path": "conversations/229-https-app-atomicbot-ai-chat-deploymentid-b5ffe452-09a6-4278.md",
+      "bytes": 98262,
+      "sha256": "3d7dd17521dee769ddab7e2a5822d0c1a648a6f7284b6204bc3172c9f44af3b8"
+    },
+    {
+      "path": "conversations/230-research-consult-an-open-source-project-asinmolt-node-asin-h.md",
+      "bytes": 20731,
+      "sha256": "635fb160de024bdcf62be5bdd92c8445783f043f8ea34e5d96643ae0803c7cfd"
+    },
+    {
+      "path": "conversations/231-to-kick-things-off-for-the-next-batch-and-put-the-new-github.md",
+      "bytes": 84058,
+      "sha256": "647c0fd18bf7f2a88c103e81ed93b7dcf9030c3f2d9e63bda9a3c9d4dba70d54"
+    },
+    {
+      "path": "conversations/232-it-s-a-public-information-look-it-up.md",
+      "bytes": 6191,
+      "sha256": "e249f69acff387e799cfb3840d455b2b410ef6b61d2c653166b920fba520746e"
+    },
+    {
+      "path": "library-233-sessions.txt",
+      "bytes": 1699,
+      "sha256": "135057f7feb884570ca635c27b3b788d38c62b21d854bf00266456aa0372ab8e"
+    },
+    {
+      "path": "perplexity-corpus.jsonl",
+      "bytes": 2558116,
+      "sha256": "72b9197cecb53c5639d7dbbcaa6d7cc6875ea0405ba56ce184ddaf3038dd7fb6"
+    }
+  ]
+}
