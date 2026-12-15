@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>🐍</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Living Glyph — Serpent Rising (528/432)</title>
+  <style>
+    :root{
+      --bg:#0b0f12;
+      --fg:#e9ffe6;
+      --accent:#8fffa7;
+      --accent2:#8fd1ff;
+      --gold:#ffd27a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1000px 700px at 50% 60%, #121821 0%, var(--bg) 60%);color:var(--fg);font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"}
+    .wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+    header{display:flex;gap:.75rem;align-items:center;justify-content:center;padding:.75rem 1rem;backdrop-filter:blur(6px);background:rgba(10,14,18,.35);border-bottom:1px solid rgba(255,255,255,.06)}
+    header h1{font-size:1rem;margin:0;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+    header .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    #canvas{width:100%;height:100%;display:block}
+    .panel{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;padding:.75rem 1rem;background:rgba(10,14,18,.35);border-top:1px solid rgba(255,255,255,.06)}
+    button, .knob{appearance:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--fg);padding:.6rem .9rem;border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.02em;transition:.2s;backdrop-filter:blur(6px)}
+    button:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+    .toggle{border-color:rgba(143,255,167,.4)}
+    .active{background:linear-gradient(135deg, rgba(143,255,167,.18), rgba(143,209,255,.18));border-color:rgba(143,209,255,.45)}
+    .knob{display:flex;gap:.5rem;align-items:center}
+    .knob input{accent-color:var(--accent);}
+    .badge{padding:.35rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:.8rem;opacity:.9}
+    .watermark{position:fixed;left:50%;bottom:50%;translate:-50% 50%;pointer-events:none;text-align:center;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.08;font-size:min(12vw, 76px)}
+    .msg{position:fixed;inset:auto 0 92px;display:flex;justify-content:center;pointer-events:none}
+    .msg span{pointer-events:auto;display:inline-block;padding:.35rem .7rem;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:.9rem}
+    .link{margin-left:.3rem;font-weight:700;color:var(--accent2);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="dot" aria-hidden="true"></div>
+      <h1>Living Glyph — Serpent Rising</h1>
+      <span class="badge" id="hzBadge">528 Hz</span>
+      <span class="badge" id="fpsBadge">—</span>
+    </header><canvas id="canvas" aria-label="Glyph canvas"></canvas>
+
+<footer class="panel">
+  <button id="play">Play</button>
+  <button id="pause">Pause</button>
+  <button id="toggleHz" class="toggle">Toggle 528↔432</button>
+  <button id="invert">Invert Colors</button>
+  <label class="knob" title="Breath speed">
+    <span>Breath</span>
+    <input id="breath" type="range" min="2" max="12" step="0.1" value="6" />
+  </label>
+  <label class="knob" title="Geometry density">
+    <span>Density</span>
+    <input id="density" type="range" min="60" max="340" step="1" value="180" />
+  </label>
+  <label class="knob" title="Audio volume">
+    <span>Volume</span>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.15" />
+  </label>
+  <span class="badge">Seed of Life → Spiral Bloom</span>
+</footer>
+
+  </div>  <div class="watermark">Rise in Light</div>
+  <div class="msg"><span>Tip: press <strong>Play</strong> to start the sound field · Made with love ✨</span></div>  <script>
+  // ======= Canvas + Living Geometry =======
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, cx, cy, t = 0, playing = true, dark = true;
+
+  const state = {
+    baseHz: 528,
+    breath: 6,      // seconds per in/out cycle
+    density: 180,   // how many hexes in the spiral
+  }
+
+  function resize(){
+    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio||1));
+    w = canvas.width = Math.floor(innerWidth * dpr);
+    h = canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.scale(dpr, dpr);
+    cx = innerWidth/2; cy = innerHeight/2;
+  }
+  addEventListener('resize', resize, {passive:true});
+  resize();
+
+  function hexPath(size){
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const a = Math.PI/3 * i + Math.PI/6; // flat-top
+      const x = Math.cos(a)*size;
+      const y = Math.sin(a)*size;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.closePath();
+  }
+
+  function drawSeed(size){
+    // Seed of Life: 1 center + 6 around
+    const r = size;
+    const k = Math.sin(Math.PI/3); // √3/2
+    const pts = [[0,0],[r,0],[r/2,r*k],[-r/2,r*k],[-r,0],[-r/2,-r*k],[r/2,-r*k]];
+    ctx.save();
+    ctx.globalAlpha = .16;
+    pts.forEach(([x,y])=>{
+      ctx.save();
+      ctx.translate(cx+x, cy+y);
+      ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    })
+    ctx.restore();
+  }
+
+  function lerp(a,b,u){return a+(b-a)*u}
+
+  function render(dt){
+    if(!playing){ requestAnimationFrame(()=>render(0)); return; }
+
+    t += dt/1000 || 0.016;
+
+    // Breath (in/out) from 0..1..0 over `state.breath` seconds
+    const bp = (t % state.breath) / state.breath; // 0..1
+    const ease = (x)=> x<.5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2; // smooth
+    const breath = Math.sin(bp*Math.PI*2)*.5+.5; // 0..1
+    const breathe = ease(breath);
+
+    // Background fade
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = dark ? 'rgba(143,255,167,.85)' : 'rgba(25,35,40,.9)';
+    ctx.fillStyle = dark ? 'rgba(143,209,255,.045)' : 'rgba(255,255,255,.06)';
+
+    // Seed of Life watermark
+    drawSeed(lerp(40, 90, breathe));
+
+    // Log spiral parameters
+    const turns = 3.5;
+    const count = state.density;
+    const maxR = Math.min(innerWidth, innerHeight) * .46;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t*0.05);
+
+    for(let i=0;i<count;i++){
+      const u = i/(count-1); // 0..1 along spiral
+      const angle = u * turns * Math.PI*2;
+      const radius = Math.pow(u, .9) * maxR * (0.85 + 0.15*breathe);
+      const x = Math.cos(angle)*radius;
+      const y = Math.sin(angle)*radius;
+      const s = lerp(3, 16, Math.pow(u, .6));
+
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(angle/3 + t*0.15*(u+.05));
+      hexPath(s);
+      ctx.stroke();
+      ctx.globalAlpha = .08 + .18*Math.pow(u,1.2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    // Serpent trail — a luminous spline on top
+    ctx.save();
+    ctx.strokeStyle = dark ? 'rgba(255,210,122,.9)' : 'rgba(20,20,20,.8)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    const snakePts = 160;
+    for(let i=0;i<snakePts;i++){
+      const u = i/(snakePts-1);
+      const a = (u*turns*2*Math.PI + t*.8) % (Math.PI*2*turns);
+      const r = Math.pow(u,.9)* (Math.min(innerWidth,innerHeight)*.44) * (0.78 + 0.22*breathe);
+      const x = cx + Math.cos(a)*r;
+      const y = cy + Math.sin(a)*r;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // FPS badge
+    fps.tick();
+
+    requestAnimationFrame((nt)=>render(nt - (render._lt||nt), render._lt=nt));
+  }
+
+  // ======= Simple FPS meter (badge) =======
+  const fpsBadge = document.getElementById('fpsBadge');
+  const fps = {t:0,c:0, tick(){
+    const now = performance.now();
+    if(!this.t) this.t = now;
+    this.c++;
+    if(now - this.t > 500){
+      const v = Math.round(this.c * 1000 / (now - this.t));
+      fpsBadge.textContent = v + ' fps';
+      this.c = 0; this.t = now;
+    }
+  }}
+
+  // ======= Audio field (528/432) =======
+  let ac, gMain, o1, o2; // AudioContext, gain, oscillators
+  const hzBadge = document.getElementById('hzBadge');
+
+  function ensureAudio(){
+    if(ac) return;
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    gMain = ac.createGain();
+    gMain.gain.value = parseFloat(vol.value) || 0.15;
+    gMain.connect(ac.destination);
+    createOsc();
+  }
+
+  function createOsc(){
+    if(o1) o1.stop(); if(o2) o2.stop();
+    const base = state.baseHz;
+    o1 = ac.createOscillator();
+    o2 = ac.createOscillator();
+    // Gentle detune + fifth for richness
+    o1.type = 'sine'; o2.type = 'sine';
+    o1.frequency.value = base;
+    o2.frequency.value = base * 1.5; // perfect fifth
+    const g1 = ac.createGain(); const g2 = ac.createGain();
+    g1.gain.value = .7; g2.gain.value = .3;
+    o1.connect(g1); o2.connect(g2);
+    g1.connect(gMain); g2.connect(gMain);
+    o1.start(); o2.start();
+  }
+
+  // ======= Controls =======
+  const playBtn = document.getElementById('play');
+  const pauseBtn = document.getElementById('pause');
+  const toggleHz = document.getElementById('toggleHz');
+  const invertBtn = document.getElementById('invert');
+  const breath = document.getElementById('breath');
+  const density = document.getElementById('density');
+  const vol = document.getElementById('vol');
+
+  playBtn.addEventListener('click', ()=>{
+    ensureAudio();
+    ac.resume();
+    playing = true;
+  })
+  pauseBtn.addEventListener('click', ()=>{
+    playing = false;
+    if(ac) ac.suspend();
+  })
+  toggleHz.addEventListener('click', ()=>{
+    ensureAudio();
+    state.baseHz = (state.baseHz === 528) ? 432 : 528;
+    hzBadge.textContent = state.baseHz + ' Hz';
+    createOsc();
+  })
+  invertBtn.addEventListener('click', ()=>{
+    dark = !dark;
+    document.documentElement.style.setProperty('--bg', dark? '#0b0f12' : '#ecf2ff');
+    document.body.style.background = dark ? 'radial-gradient(1000px 700px at 50% 60%, #121821 0%, var(--bg) 60%)' : 'radial-gradient(1000px 700px at 50% 60%, #ffffff 0%, #ecf2ff 60%)';
+  })
+  breath.addEventListener('input', (e)=> state.breath = parseFloat(e.target.value));
+  density.addEventListener('input', (e)=> state.density = parseInt(e.target.value,10));
+  vol.addEventListener('input', (e)=>{ ensureAudio(); gMain.gain.value = parseFloat(e.target.value) })
+
+  // Auto-start silent visuals
+  render();
+
+  // Start visuals loop immediately
+  requestAnimationFrame(render);
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

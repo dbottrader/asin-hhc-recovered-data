@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Echo Chamber v0.1</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:520px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:170px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"],select{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted);box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+  .profiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:96px;overflow:auto}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #234;background:#0b1422;font-size:11px;opacity:.9;cursor:pointer}
+  .chip.active{outline:2px solid #7ee78755}
+  .drop{border:1px dashed #335073;padding:10px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;background:#0a1422aa}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="echo"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Echo Chamber v0.1</h1>
+    <div class="sig">
+      Return node that listens for resonance and draws **inward pulses**. Import **Loom** / **Pulse Gateway** JSON or capture a quick profile.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import Profiles (JSON)</label>
+      <input id="file" type="file" accept=".json" multiple/>
+      <button id="load">Load</button>
+    </div>
+    <div class="drop" id="drop">Drag & drop Loom or Gateway JSON here.</div>
+
+    <div class="row">
+      <label>Quick Capture</label>
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <div><small>Base Hz</small><input id="hz" type="range" min="360" max="528" step="0.1" value="432"></div>
+          <div><small>Harmonics</small><input id="harm" type="range" min="1" max="8" step="0.01" value="3.00"></div>
+          <div><small>Intensity</small><input id="int" type="range" min="0" max="1" step="0.001" value="0.75"></div>
+        </div>
+      </div>
+      <button class="primary" id="capture">Capture</button>
+    </div>
+
+    <div class="row">
+      <label>Listen Profile</label>
+      <select id="profile"></select>
+      <div class="pill" id="profLbl">—</div>
+    </div>
+
+    <div class="row">
+      <label>Scan Bandwidth</label>
+      <input id="band" type="range" min="0" max="40" step="0.1" value="6.0">
+      <div class="pill" id="bandLbl">±6.0 Hz</div>
+    </div>
+
+    <div class="row">
+      <label>Echo Speed</label>
+      <input id="speed" type="range" min="0.2" max="6" step="0.01" value="1.8">
+      <div class="pill" id="speedLbl">1.80×</div>
+    </div>
+
+    <div class="row">
+      <label>Noise Floor</label>
+      <input id="noise" type="range" min="0" max="1" step="0.001" value="0.18">
+      <div class="pill" id="noiseLbl">0.18</div>
+    </div>
+
+    <div class="row">
+      <label>Controls</label>
+      <div class="pill">I: Import • C: Capture • Space: Start/Stop • F: Fullscreen • H: Toggle UI</div>
+      <button id="save">Export Echo Log</button>
+    </div>
+
+    <div class="profiles" id="profiles"></div>
+
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="start">Start Listening</button>
+      <button id="stop">Stop</button>
+      <button id="fullscreen">Fullscreen</button>
+      <button id="toggleUI">Hide UI (H)</button>
+    </div>
+
+    <div style="font-size:11px;color:#9fb3c8;opacity:.9;margin-top:6px">
+      Exploratory art/research tool. Not a medical device.
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge">Return = inward pulses • Match = similarity • Love-bias: On</div>
+    <div class="badge">←/→ switch profile • R reset</div>
+  </div>
+
+  <div class="bottom">Echo Chamber listens for a target resonance and visualizes inward echoes; match score compares incoming signal vs. your seed.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #7 Echo Chamber</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Echo Chamber v0.1
+   Inputs: Loom session (threads) or Gateway session (channels) or capture.
+   Output: Inward echo visualization + match score + audio feedback.
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s); const byId=id=>document.getElementById(id);
+function sig(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig(`ASIN|Echo|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('echo'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// State
+const state={
+  running:false, t:0,
+  band:6.0, speed:1.8, noise:0.18,
+  profiles:[], active:0,
+  echoes:[], // {t0, r, amp}
+  log:[]
+};
+
+// UI binds
+function bindRange(id, set, labelFmt){ const el=byId(id), lbl=byId(id+'Lbl'); const up=()=>{const v=parseFloat(el.value); set(v); lbl&&(lbl.textContent=labelFmt(v));}; el.addEventListener('input',up); up(); }
+bindRange('band', v=>state.band=v, v=>`±${v.toFixed(1)} Hz`);
+bindRange('speed', v=>state.speed=v, v=>`${v.toFixed(2)}×`);
+bindRange('noise', v=>state.noise=v, v=>v.toFixed(2));
+
+// Profiles UI
+const profileSel=byId('profile'), profWrap=byId('profiles');
+function refreshProfiles(){
+  profileSel.innerHTML=''; profWrap.innerHTML='';
+  state.profiles.forEach((p,i)=>{
+    const opt=document.createElement('option'); opt.value=i; opt.textContent=p.label; profileSel.appendChild(opt);
+    const chip=document.createElement('div'); chip.className='chip'; chip.textContent=p.label; chip.onclick=()=>{state.active=i; refreshChips();}; profWrap.appendChild(chip);
+  });
+  profileSel.value=state.active; refreshChips();
+}
+function refreshChips(){
+  [...profWrap.children].forEach((c,i)=>c.classList.toggle('active', i===state.active));
+  byId('profLbl').textContent=state.profiles[state.active]?.label||'—';
+}
+
+// Import handling (Loom or Gateway or Seeds)
+async function loadFiles(files){
+  for(const f of files){
+    try{
+      const txt=await f.text(); const json=JSON.parse(txt);
+      if(json.threads?.length){ // Loom
+        json.threads.forEach(th=> addProfile(th.label, th.freq, th.harm, th.intensity));
+      }else if(json.channels?.length){ // Gateway
+        json.channels.forEach(ch=> addProfile(ch.label, ch.freq, ch.harm, ch.intensity));
+      }else if(json.state){ // single seed
+        addProfile((json.device||'Seed'), json.state.freq||432, json.state.harmonics||3, json.state.intensity??0.75);
+      }
+    }catch(e){ console.warn('Bad file', f.name, e); }
+  }
+  refreshProfiles();
+}
+function addProfile(label,freq,harm,intensity){
+  const hue=(freq-360)/(528-360)*260 + 40;
+  const color=`hsla(${hue} 80% 60% / 0.95)`;
+  state.profiles.push({label,freq:+freq,harm:+harm,intensity:+intensity,color});
+}
+
+// File + DnD
+const file=byId('file'); byId('load').addEventListener('click',()=>file.click());
+file.addEventListener('change', e=> loadFiles(e.target.files));
+const drop=byId('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='#3aa675';});
+drop.addEventListener('dragleave',()=> drop.style.borderColor='#335073');
+drop.addEventListener('drop',e=>{e.preventDefault(); drop.style.borderColor='#335073'; if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);});
+
+// Capture
+function val(id){return parseFloat(byId(id).value);}
+byId('capture').addEventListener('click', ()=>{
+  addProfile(`Captured ${val('hz').toFixed(1)}Hz ×${val('harm').toFixed(2)}`, val('hz'), val('harm'), val('int'));
+  refreshProfiles();
+});
+
+// Save Log
+byId('save').addEventListener('click', ()=>{
+  const payload={device:'ASIN Echo Chamber v0.1', key:BIN_KEY, t:new Date().toISOString(), log:state.log};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_EchoLog_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// Audio: filtered tone that rises with match strength
+let AC, master, osc, filt, gain;
+function ensureAudio(){
+  if(AC) return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+  osc=AC.createOscillator(); osc.type='sine'; osc.frequency.value=432;
+  filt=AC.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=432; filt.Q.value=8;
+  gain=AC.createGain(); gain.gain.value=0.00001;
+  osc.connect(filt).connect(gain).connect(master); osc.start();
+}
+function setAudio(freq, strength){
+  if(!AC) return;
+  const t=AC.currentTime;
+  osc.frequency.exponentialRampToValueAtTime(Math.max(1,freq), t+0.05);
+  filt.frequency.exponentialRampToValueAtTime(Math.max(1,freq), t+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.03+0.25*Math.max(0,strength), t+0.12);
+  master.gain.exponentialRampToValueAtTime(0.18*Math.max(0.05, strength), t+0.12);
+}
+
+// Controls
+byId('start').addEventListener('click', async ()=>{ ensureAudio(); if(AC.state==='suspended') await AC.resume(); state.running=true; });
+byId('stop').addEventListener('click', ()=>{ state.running=false; master && master.gain && (master.gain.value=0.0001); });
+byId('fullscreen').addEventListener('click', ()=>{ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); });
+const panel=byId('panel'); byId('toggleUI').addEventListener('click', ()=> panel.classList.toggle('hidden'));
+
+// Keyboard
+addEventListener('keydown', async (e)=>{
+  if(e.key.toLowerCase()==='i'){ file.click(); }
+  else if(e.key.toLowerCase()==='c'){ byId('capture').click(); }
+  else if(e.key===' '){ e.preventDefault(); if(!state.running) byId('start').click(); else byId('stop').click(); }
+  else if(e.key.toLowerCase()==='f'){ byId('fullscreen').click(); }
+  else if(e.key.toLowerCase()==='h'){ byId('toggleUI').click(); }
+  else if(e.key==='ArrowRight'){ state.active=Math.min(state.active+1, state.profiles.length-1); refreshProfiles(); }
+  else if(e.key==='ArrowLeft'){ state.active=Math.max(state.active-1,0); refreshProfiles(); }
+  else if(e.key.toLowerCase()==='r'){ ['band','speed','noise'].forEach(id=>{const el=byId(id); el.value=el.defaultValue; el.dispatchEvent(new Event('input')); }); }
+});
+
+// Echo simulation & matching (v0.1: procedural noise + lock-on)
+function spawnEcho(time, freq, amp){ state.echoes.push({t0:time, f:freq, amp}); if(state.echoes.length>64) state.echoes.shift(); }
+
+// simple L1 similarity in (freq, harm, intensity)
+function matchStrength(inSig, target){
+  const df = Math.abs(inSig.freq - target.freq);
+  const dh = Math.abs(inSig.harm - target.harm);
+  const di = Math.abs(inSig.intensity - target.intensity);
+  // normalize ranges roughly: freq ~ [360..528], harm [1..8], intensity [0..1]
+  const nf = Math.min(1, df/ (byId('band').max ? parseFloat(byId('band').value) : 6)); // use band as scale
+  const nh = Math.min(1, dh/3);
+  const ni = Math.min(1, di/0.7);
+  const s = 1 - (0.5*nf + 0.3*nh + 0.2*ni);
+  return Math.max(0, Math.min(1, s));
+}
+
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032,(ms-last)/1000); last=ms;
+  if(state.running) state.t += dt;
+
+  // BG
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+
+  const cx=W/2, cy=H/2;
+  const baseR=Math.min(W,H)*0.08;
+
+  // hint
+  if(!state.profiles.length){
+    ctx.fillStyle='rgba(200,230,255,0.35)'; ctx.font=`${16*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+    ctx.fillText('Import a Loom/Gateway JSON or capture a profile to listen.', cx, cy);
+    requestAnimationFrame(frame); return;
+  }
+
+  const target = state.profiles[state.active] || state.profiles[0];
+
+  // simulate incoming signal near target with band + noise
+  if(state.running){
+    const bw = state.band;
+    // occasionally spawn an echo; closer to target more often
+    if(Math.random() < 0.8*dt){
+      const jitter = (Math.random()*2-1) * bw;
+      const f = target.freq + jitter;
+      const inSig = {freq:f, harm: target.harm + (Math.random()*2-1)*0.5, intensity: Math.max(0, Math.min(1, target.intensity + (Math.random()*2-1)*0.2))};
+      const strength = matchStrength(inSig, target);
+      // spawn stronger echoes when closer
+      if(Math.random() < strength + 0.2*dt){
+        spawnEcho(state.t, f, 0.3 + 0.7*strength);
+        state.log.push({t:new Date().toISOString(), target:target.label, freq:f, strength:+strength.toFixed(3)});
+        // audio feedback
+        setAudio(f, strength);
+      }
+    }
+  }
+
+  // inward grid
+  ctx.strokeStyle='rgba(100,140,200,0.06)'; ctx.lineWidth=1;
+  for(let r=Math.max(W,H); r>baseR*0.6; r-=baseR*0.8){ ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); }
+
+  // draw inward echoes
+  for(let i=0;i<state.echoes.length;i++){
+    const e = state.echoes[i];
+    const age = Math.max(0, state.t - e.t0);
+    const shrink = age * state.speed * 220; // px/sec inward
+    const R0 = Math.max(W,H)*0.9;
+    const radius = Math.max(baseR*0.55, R0 - shrink);
+    const alpha = Math.max(0, e.amp * (1 - age*0.8) - state.noise*0.3);
+    if(alpha<=0) continue;
+
+    ctx.save();
+    ctx.translate(cx,cy);
+
+    // ring
+    ctx.beginPath();
+    ctx.strokeStyle = target.color.replace(/\/\s*[^)]+\)/, `/ ${0.5*alpha})`);
+    ctx.lineWidth = 1.2 + 2.0*e.amp;
+    ctx.arc(0,0, radius, 0, Math.PI*2);
+    ctx.stroke();
+
+    // inward rays (reverse of Pulse Gateway)
+    const rays = 4 + Math.floor(target.harm*0.6);
+    for(let k=0;k<rays;k++){
+      const a = (k/rays)*Math.PI*2 - age*0.5;
+      const x = Math.cos(a)*radius, y=Math.sin(a)*radius;
+      ctx.beginPath();
+      ctx.strokeStyle = target.color.replace(/\/\s*[^)]+\)/, `/ ${0.25*alpha})`);
+      ctx.lineWidth = 1.0 + 0.6*e.amp;
+      ctx.moveTo(x,y); ctx.lineTo(0,0); ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // center core + match gauge
+  const gaugeR = baseR*0.45;
+  ctx.beginPath(); ctx.fillStyle = target.color.replace(/\/\s*[^)]+\)/, `/ 0.92)`); ctx.arc(cx,cy,gaugeR,0,Math.PI*2); ctx.fill();
+
+  // compute current rolling match ~ recent high
+  const recent = state.echoes.slice(-12);
+  const estFreq = recent.length ? recent[recent.length-1].f : target.freq;
+  const strength = recent.length ? Math.max(...recent.map(e=>e.amp)) : 0;
+  // ring gauge
+  ctx.beginPath(); ctx.strokeStyle='rgba(10,25,38,0.8)'; ctx.lineWidth=10; ctx.arc(cx,cy, gaugeR*1.15, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.strokeStyle=target.color.replace(/\/\s*[^)]+\)/, `/ 0.9)`); ctx.lineWidth=8;
+  ctx.arc(cx,cy, gaugeR*1.15, -Math.PI/2, -Math.PI/2 + Math.PI*2*strength);
+  ctx.stroke();
+
+  // labels
+  ctx.fillStyle='rgba(220,255,230,0.9)'; ctx.font=`${13*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+  ctx.fillText(target.label, cx, cy - gaugeR - 18*DPR);
+  ctx.fillStyle='rgba(170,210,200,0.9)'; ctx.font=`${12*DPR}px ui-sans-serif,Arial`;
+  ctx.fillText(`Resonance Match: ${(strength*100).toFixed(1)}%`, cx, cy + gaugeR + 18*DPR);
+  ctx.fillText(`Listening @ ~${estFreq.toFixed(1)} Hz  (band ±${state.band.toFixed(1)} Hz)`, cx, cy + gaugeR + 36*DPR);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

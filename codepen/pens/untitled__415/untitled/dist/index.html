@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weavin Web — Private Bot (Final)</title>
+<style>
+  body{margin:0;font-family:sans-serif;background:#0b0f14;color:#e7f0ff}
+  .wrap{max-width:960px;margin:auto;padding:20px}
+  .glass{background:#10151cbb;border:1px solid #1b2532;border-radius:12px;padding:12px;margin-bottom:12px}
+  .chat{height:60vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+  .msg{display:flex}.me .bubble{background:#0f1a24}.bot .bubble{background:#0d141b}
+  .bubble{padding:10px 14px;border-radius:12px;white-space:pre-wrap}
+  .row{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glass">
+    <h2>Weavin Web — Private Bot</h2>
+    <p>Adapters: <b>mock</b> (offline, no key), <b>openai</b> (needs API key), <b>webhook</b> (custom relay).</p>
+    <button id="settingsBtn">Settings</button>
+    <button id="exportBtn">Export Chat</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+  <div class="glass chat" id="chat"></div>
+  <div class="glass row">
+    <input id="prompt" placeholder="Type..." style="flex:1">
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center">
+  <div class="glass" style="max-width:500px;width:90%">
+    <h3>Settings</h3>
+    <label>Adapter<select id="adapterSel"><option>mock</option><option>openai</option><option>webhook</option></select></label><br>
+    <label>API Key<input id="apiKey" placeholder="sk-..." type="password"></label><br>
+    <label>Webhook URL<input id="webhookUrl" placeholder="https://relay.example.com"></label><br>
+    <button id="saveSettings">Save</button>
+    <button onclick="modal.style.display='none'">Close</button>
+  </div>
+</div>
+
+<script>
+const chat=document.getElementById('chat'),prompt=document.getElementById('prompt');
+const modal=document.getElementById('modal');
+let log=JSON.parse(localStorage.getItem('weavin.log')||'[]');
+let settings=JSON.parse(localStorage.getItem('weavin.set')||'{}');
+function render(){chat.innerHTML='';log.forEach(x=>{let d=document.createElement('div');d.className='msg '+x.role;let b=document.createElement('div');b.className='bubble';b.textContent=x.content;d.appendChild(b);chat.appendChild(d)});chat.scrollTop=chat.scrollHeight}
+function push(role,content){log.push({role,content});localStorage.setItem('weavin.log',JSON.stringify(log));render()}
+render();
+document.getElementById('sendBtn').onclick=async()=>{let t=prompt.value.trim();if(!t)return;prompt.value='';push('me',t);if((settings.adapter||'mock')==='mock'){push('bot','Echo: '+t);return}if(settings.adapter==='openai'){if(!settings.apiKey){push('bot','Missing API key.');return}try{let r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+settings.apiKey},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'user',content:t}]})});let j=await r.json();push('bot',j.choices[0].message.content)}catch(e){push('bot','Error: '+e)}}if(settings.adapter==='webhook'){try{let r=await fetch(settings.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:t,log})});let j=await r.json();push('bot',j.output||JSON.stringify(j))}catch(e){push('bot','Error: '+e)}}};
+document.getElementById('settingsBtn').onclick=()=>{modal.style.display='flex';document.getElementById('adapterSel').value=settings.adapter||'mock';document.getElementById('apiKey').value=settings.apiKey||'';document.getElementById('webhookUrl').value=settings.webhookUrl||''};
+document.getElementById('saveSettings').onclick=()=>{settings.adapter=document.getElementById('adapterSel').value;settings.apiKey=document.getElementById('apiKey').value;settings.webhookUrl=document.getElementById('webhookUrl').value;localStorage.setItem('weavin.set',JSON.stringify(settings));modal.style.display='none'};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({settings,log},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='weavin-log.json';a.click()};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('Clear chat?')){log=[];localStorage.removeItem('weavin.log');render()}};
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

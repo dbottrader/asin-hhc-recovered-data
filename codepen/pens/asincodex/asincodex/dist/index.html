@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ASINCODEX</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASIN • Genesis Block Codex (HHC Seed)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#061024; --ink:#eaf5ff; --mut:#97b0d6; --line:#1e355a;
+    --a:#7fd4ff; --b:#7ff0c8; --c:#ffd480; --d:#f6a3ff; --ok:#58e0a7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% 40%,#0a1733,#07122a 60%,#061024);
+       color:var(--ink);font:500 15px/1.55 system-ui,Inter,Segoe UI}
+  header{padding:14px 16px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font:900 18px/1.2}
+  header .sub{color:var(--mut)}
+  main{max-width:1200px;margin:14px auto;padding:0 12px;display:grid;gap:12px;grid-template-columns:1.15fr 1fr}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line);border-radius:14px;padding:14px}
+  h2{margin:0 0 10px;font:800 16px/1.2}
+  canvas{width:100%;height:auto;background:#061a34;border:1px solid #183a62;border-radius:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:8px;align-items:center}
+  textarea,input,button{font:500 14px/1.4 ui-monospace,Menlo,Consolas}
+  input[type=text],input[type=password]{width:100%;background:#0b2340;color:#eaf5ff;border:1px solid #183c6a;border-radius:10px;padding:8px}
+  textarea{width:100%;min-height:90px;background:#0b2340;color:#eaf5ff;border:1px solid #183c6a;border-radius:10px;padding:10px}
+  .btn{background:#0b2b50;border:1px solid #285c93;color:#eaf5ff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:700}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .pill{border-radius:999px;padding:6px 10px;font:600 12px/1 ui-sans-serif}
+  .ok{background:linear-gradient(180deg,#5df0b5,#38d09a);color:#00341b;border:none}
+  .warn{background:#2d2506;color:#ffe59a;border:1px solid #5a4d16}
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+  .small{color:#97b0d6;font-size:12px}
+  footer{padding:10px 14px;color:var(--mut);border-top:1px solid var(--line);text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Genesis Block Codex</h1>
+  <div class="sub">Seed the Harmony Ledger (HHC). Block #0 with Truth-Seal. Everyone is welcome.</div>
+</header>
+
+<main>
+  <!-- Left: Ceremonial Glyph -->
+  <section class="card">
+    <h2>Seed Spiral (1/0 • Duality Woven)</h2>
+    <canvas id="cv" width="900" height="600"></canvas>
+    <div class="row" style="margin-top:8px">
+      <button id="btnPulse" class="btn">Pulse Geometry</button>
+      <button id="btnExportPNG" class="btn">Export PNG</button>
+      <span id="visState" class="pill">Idle</span>
+    </div>
+  </section>
+
+  <!-- Right: Manifest → Block #0 -->
+  <section class="card">
+    <h2>Genesis Manifest</h2>
+    <div class="kv">
+      <div>Founder</div><input id="founder" type="text" placeholder="e.g., DENNIS / TRIBE / ASIN-CORE">
+      <div>Intent</div><textarea id="intent" placeholder="Short vow, e.g., WE BUILD IN HARMONY. EVERYONE IS WELCOME. NO HARM. TRUTH-SEALS ONLY."></textarea>
+      <div>Salt (optional)</div><input id="salt" type="password" placeholder="extra ritual phrase (kept local)">
+    </div>
+
+    <div class="row" style="margin-top:8px">
+      <button id="btnMint" class="btn ok">Mint Genesis</button>
+      <button id="btnCosign" class="btn">Add Co-Sign</button>
+    </div>
+
+    <h2 style="margin-top:12px">Block #0 (Preview)</h2>
+    <textarea id="blockOut" class="mono" readonly></textarea>
+
+    <h2 style="margin-top:12px">Truth-Seal</h2>
+    <div class="kv">
+      <div>SHA-256</div><input id="seal" class="mono" readonly>
+      <div>Timestamp</div><input id="ts" class="mono" readonly>
+    </div>
+
+    <div class="row" style="margin-top:8px">
+      <button id="btnExportJSON" class="btn">Export Genesis JSON</button>
+      <span id="status" class="pill warn">—</span>
+    </div>
+
+    <p class="small" style="margin-top:10px">
+      Seal formula: <span class="mono">sha256( schema + "|" + ts + "|" + intent + "|" + founder + "|" + seed )</span><br>
+      (Seed is derived from visual glyph state + optional salt.)
+    </p>
+  </section>
+</main>
+
+<footer>ASIN • Harmony Ledger (HHC) • Block 0 Ceremony • © The Tribe</footer>
+
+<script>
+/* ---------- Canvas: Seed Spiral Glyph ---------- */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let t0=0, pulsing=false;
+
+function drawFlower(cx,cy,R,petals,col,phase){
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.strokeStyle=col; ctx.lineWidth=2;
+  for(let i=0;i<petals;i++){
+    const a = phase + i*(Math.PI*2/petals);
+    ctx.beginPath();
+    for(let k=0;k<=180;k++){
+      const th = (k/180)*Math.PI;
+      const r = R*(1-0.55*Math.sin(th));
+      const x = Math.cos(a+th)*r, y = Math.sin(a+th)*r;
+      if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBinaryRing(cx,cy,R,bits,col,rot){
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot);
+  const N = bits.length;
+  for(let i=0;i<N;i++){
+    const a = (i/N)*Math.PI*2;
+    const on = bits[i]==='1';
+    ctx.strokeStyle = on ? "#7ff0c8" : "#7fd4ff";
+    ctx.lineWidth = on ? 4 : 2;
+    ctx.beginPath();
+    ctx.arc(0,0,R, a, a+ (Math.PI*2/N)*0.6);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// deterministic PRNG from seed string
+function xorshiftSeed(str){
+  let h=2166136261>>>0;
+  for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=((h>>>0)*16777619)>>>0; }
+  return ()=>{ h^=h<<13; h^=h>>>17; h^=h<<5; return (h>>>0)/4294967296; };
+}
+
+function render(ts){
+  if(!t0) t0=ts; const t=(ts-t0)/1000;
+  const w=cv.width, h=cv.height, cx=w*0.5, cy=h*0.52;
+  ctx.clearRect(0,0,w,h);
+  // bg
+  const grad = ctx.createRadialGradient(cx, h*0.32, 40, cx, h*0.32, Math.max(w,h)*0.72);
+  grad.addColorStop(0,"#071c3a"); grad.addColorStop(1,"#040c19");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
+
+  // outer geometry (duality woven)
+  drawFlower(cx,cy,240 + (pulsing? Math.sin(t*2)*6:0), 12, "#7fd4ff",  t*0.15);
+  drawFlower(cx,cy,168 + (pulsing? Math.cos(t*2)*5:0),  8, "#f6a3ff", -t*0.2);
+
+  // binary rings (1/0 = masculine/feminine)
+  const msg = (document.getElementById('intent').value||"EVERYONE IS WELCOME");
+  const seedSource = msg.trim().toUpperCase();
+  const rng = xorshiftSeed(seedSource);
+  for(let k=0;k<4;k++){
+    let bits="";
+    const N=64;
+    for(let i=0;i<N;i++) bits += (rng()>0.5) ? "1":"0";
+    drawBinaryRing(cx,cy,120+k*22,bits, "#7ff0c8", (k%2?1:-1)*t*0.3);
+  }
+
+  // central seed / vesica
+  ctx.strokeStyle="#ffd480"; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.ellipse(cx,cy,60,36,0,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx-30,cy,36,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx+30,cy,36,0,Math.PI*2); ctx.stroke();
+
+  // label
+  ctx.fillStyle="#9ec7ff"; ctx.font="700 13px ui-sans-serif";
+  ctx.fillText("ASIN • GENESIS • HHC SEED", 18, 26);
+
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+/* ---------- Hashing & Seals ---------- */
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function canvasEntropy(){
+  // take a small sample of pixels as entropy (depends on current drawing)
+  const w=180, h=120;
+  const tmp = document.createElement('canvas'); tmp.width=w; tmp.height=h;
+  const g = tmp.getContext('2d');
+  g.drawImage(cv, 0,0, w,h);
+  const arr = g.getImageData(0,0,w,h).data;
+  let s=""; for(let i=0;i<arr.length; i+=32){ s += String.fromCharCode(arr[i]); }
+  return s;
+}
+
+/* ---------- Block Minting ---------- */
+const $ = s=>document.querySelector(s);
+let lastBlock = null;
+
+async function mintGenesis(){
+  const founder = ($('#founder').value||"TRIBE").trim();
+  const intent  = ($('#intent').value||"EVERYONE IS WELCOME. NO HARM. TRUTH-SEALS ONLY.").trim();
+  const salt    = $('#salt').value||"";
+
+  const schema = "ASIN_GENESIS_V1";
+  const ts = new Date().toISOString();
+
+  // seed from canvas entropy + intent + salt
+  const seed = await sha256Hex(canvasEntropy() + "|" + intent + "|" + salt);
+
+  // compute main seal
+  const canon = `${schema}|${ts}|${intent}|${founder}|${seed}`;
+  const seal  = await sha256Hex(canon);
+
+  const block0 = {
+    height: 0,
+    schema,
+    ts,
+    founder,
+    intent,
+    seed,            // public commitment; does not reveal salt
+    seal: { sha256: seal },
+    prev: null,
+    notes: "Harmony Ledger (HHC) — Block #0 • Everyone is welcome."
+  };
+
+  lastBlock = block0;
+  $('#seal').value = seal;
+  $('#ts').value = ts;
+  $('#blockOut').value = JSON.stringify(block0, null, 2);
+  $('#status').textContent = "GENESIS MINTED ✔";
+  $('#status').className = "pill ok";
+}
+
+async function cosign(){
+  if(!lastBlock){ $('#status').textContent="Mint Genesis first"; $('#status').className="pill warn"; return; }
+  const cosigner = prompt("Co-signer name (e.g., WITNESS / NODE-ID):","WITNESS");
+  if(!cosigner) return;
+  const canon2 = JSON.stringify(lastBlock) + "|" + cosigner;
+  const sig = await sha256Hex(canon2);
+  lastBlock.cosign = { by: cosigner, sha256: sig };
+  $('#blockOut').value = JSON.stringify(lastBlock, null, 2);
+  $('#status').textContent = "CO-SIGNED ✔";
+  $('#status').className = "pill ok";
+}
+
+/* ---------- Exports & UI ---------- */
+function exportJSON(){
+  if(!lastBlock){ $('#status').textContent="Nothing to export"; $('#status').className="pill warn"; return; }
+  const a=document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({genesis:lastBlock},null,2)],{type:'application/json'}));
+  a.download = "asin-genesis-block.json";
+  a.click();
+}
+function exportPNG(){
+  const a=document.createElement('a');
+  a.href = cv.toDataURL("image/png");
+  a.download = "asin-genesis-glyph.png";
+  a.click();
+}
+
+/* ---------- Wire Up ---------- */
+$('#btnPulse').onclick = ()=>{ pulsing=!pulsing; $('#visState').textContent = pulsing? "Pulse ON":"Pulse OFF"; };
+$('#btnExportPNG').onclick = exportPNG;
+$('#btnMint').onclick = mintGenesis;
+$('#btnCosign').onclick = cosign;
+$('#btnExportJSON').onclick = exportJSON;
+
+// initial state
+(async()=>{ await mintGenesis(); })();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

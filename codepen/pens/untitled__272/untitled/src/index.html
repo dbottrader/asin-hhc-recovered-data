@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Pulse Gateway v0.1</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:480px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:160px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"],select{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted);box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+  .channels{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:96px;overflow:auto}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #234;background:#0b1422;font-size:11px;opacity:.9;cursor:pointer}
+  .chip.active{outline:2px solid #7ee78755}
+  .drop{border:1px dashed #335073;padding:10px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;background:#0a1422aa}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gate"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Pulse Gateway v0.1</h1>
+    <div class="sig">
+      Broadcasts resonance threads outward as concentric wave pulses. Import a **Memory Loom** session or capture a quick seed.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import Loom Session</label>
+      <input id="file" type="file" accept=".json"/>
+      <button id="load">Load</button>
+    </div>
+    <div class="drop" id="drop">Drag & drop a Loom JSON (or multiple seeds) here.</div>
+
+    <div class="row">
+      <label>Quick Capture</label>
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <div><small>Base Hz</small><input id="hz" type="range" min="360" max="528" step="0.1" value="432"></div>
+          <div><small>Harmonics</small><input id="harm" type="range" min="1" max="8" step="0.01" value="3.00"></div>
+          <div><small>Intensity</small><input id="int" type="range" min="0" max="1" step="0.001" value="0.75"></div>
+        </div>
+      </div>
+      <button class="primary" id="capture">Capture</button>
+    </div>
+
+    <div class="row">
+      <label>Channel</label>
+      <select id="channel"></select>
+      <div class="pill" id="chanLbl">—</div>
+    </div>
+
+    <div class="row">
+      <label>Pulse Speed</label>
+      <input id="speed" type="range" min="0.2" max="6" step="0.01" value="2.0">
+      <div class="pill" id="speedLbl">2.00×</div>
+    </div>
+
+    <div class="row">
+      <label>Decay / Falloff</label>
+      <input id="decay" type="range" min="0.2" max="1.5" step="0.01" value="0.6">
+      <div class="pill" id="decayLbl">0.60</div>
+    </div>
+
+    <div class="row">
+      <label>Emission Density</label>
+      <input id="density" type="range" min="1" max="12" step="1" value="6">
+      <div class="pill" id="densLbl">6/radial</div>
+    </div>
+
+    <div class="row">
+      <label>Mode</label>
+      <select id="mode">
+        <option value="radial" selected>Radial Waves</option>
+        <option value="spiral">Spiral Broadcast</option>
+        <option value="ripple">Ripple (Water)</option>
+      </select>
+      <div class="pill">pattern</div>
+    </div>
+
+    <div class="row">
+      <label>Controls</label>
+      <div class="pill">I: Import • C: Capture • Space: Play/Pause • F: Fullscreen • H: Toggle UI</div>
+      <button id="save">Save Gateway</button>
+    </div>
+
+    <div class="channels" id="channels"></div>
+
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="play">Play</button>
+      <button id="pause">Pause</button>
+      <button id="fullscreen">Fullscreen</button>
+      <button id="toggleUI">Hide UI (H)</button>
+    </div>
+
+    <div style="font-size:11px;color:#9fb3c8;opacity:.9;margin-top:6px">
+      Exploratory art/research tool. Not a medical device.
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge">Broadcast = projection • Channel = thread • Love-bias: On</div>
+    <div class="badge">←/→ switch channel • R reset</div>
+  </div>
+
+  <div class="bottom">Pulse Gateway projects the selected thread as outward pulses; audio overtone stack locks to the emission pattern.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #6 Pulse Gateway</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Pulse Gateway v0.1
+   Inputs: Memory Loom sessions or captured seeds.
+   Output: Visual + audio broadcast pulses derived from channel params.
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s); const byId=id=>document.getElementById(id);
+
+// Signature
+function sig(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig(`ASIN|Pulse|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('gate'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// State
+const state={
+  playing:true, t:0,
+  speed:2.0, decay:0.6, density:6, mode:'radial',
+  channels:[], active:0
+};
+
+// UI binds
+function bindRange(id, cb, fmt=v=>v){ const el=byId(id), lbl=byId(id+'Lbl'); const up=()=>{const v=(id==='density')?parseInt(el.value,10):parseFloat(el.value); cb(v); lbl&&(lbl.textContent=(id==='speed')?v.toFixed(2)+'×':(id==='decay')?v.toFixed(2):(id==='density')?v+'/radial':v);}; el.addEventListener('input',up); up(); }
+bindRange('speed', v=>state.speed=v);
+bindRange('decay', v=>state.decay=v);
+bindRange('density', v=>state.density=v);
+byId('mode').addEventListener('change', e=> state.mode=e.target.value);
+
+// Channels list
+const chanSel=byId('channel'), chanWrap=byId('channels');
+function refreshChannels(){
+  chanSel.innerHTML=''; chanWrap.innerHTML='';
+  state.channels.forEach((c,idx)=>{
+    const opt=document.createElement('option'); opt.value=idx; opt.textContent=c.label; chanSel.appendChild(opt);
+    const chip=document.createElement('div'); chip.className='chip'; chip.textContent=c.label; chip.onclick=()=>{state.active=idx; chanSel.value=idx; refreshChips(); focusAudio();}; chanWrap.appendChild(chip);
+  });
+  chanSel.value=state.active; byId('chanLbl').textContent=state.channels[state.active]?.label||'—'; refreshChips();
+}
+function refreshChips(){
+  [...chanWrap.children].forEach((c,i)=>c.classList.toggle('active', i===state.active));
+  byId('chanLbl').textContent=state.channels[state.active]?.label||'—';
+}
+chanSel.addEventListener('change', ()=>{ state.active=parseInt(chanSel.value,10)||0; refreshChips(); focusAudio(); });
+
+// Import Loom session
+async function loadFiles(files){
+  for(const f of files){
+    try{
+      const txt=await f.text(); const json=JSON.parse(txt);
+      if(json.threads?.length){ // Loom session
+        json.threads.forEach(th=> addChannel(th.label, th.freq, th.harm, th.intensity));
+      }else if(json.state){ // single seed
+        addChannel((json.device||'Seed'), json.state.freq||432, json.state.harmonics||3, json.state.intensity??0.75);
+      }
+    }catch(e){ console.warn('Bad file', f.name, e); }
+  }
+  refreshChannels(); focusAudio();
+}
+function addChannel(label,freq,harm,intensity){
+  const hue = (freq-360)/(528-360)*260 + 40;
+  const color = `hsla(${hue} 80% 60% / 0.95)`;
+  state.channels.push({label,freq:+freq,harm:+harm,intensity:+intensity,color, pulses:[]});
+}
+
+// File + DnD
+const file=byId('file'); byId('load').addEventListener('click',()=>file.click());
+file.addEventListener('change', e=> loadFiles(e.target.files));
+const drop=byId('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='#3aa675';});
+drop.addEventListener('dragleave',()=> drop.style.borderColor='#335073');
+drop.addEventListener('drop',e=>{e.preventDefault(); drop.style.borderColor='#335073'; if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);});
+
+// Capture
+function val(id){return parseFloat(byId(id).value);}
+byId('capture').addEventListener('click', ()=>{
+  addChannel(`Captured ${val('hz').toFixed(1)}Hz ×${val('harm').toFixed(2)}`, val('hz'), val('harm'), val('int'));
+  refreshChannels(); focusAudio();
+});
+
+// Save state
+byId('save').addEventListener('click', ()=>{
+  const payload={device:'ASIN Pulse Gateway v0.1', key:BIN_KEY, t:new Date().toISOString(), channels:state.channels.map(({label,freq,harm,intensity})=>({label,freq,harm,intensity})), params:{speed:state.speed,decay:state.decay,density:state.density,mode:state.mode}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_PulseGateway_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// Audio
+let AC, master, base, stack=[];
+function ensureAudio(){
+  if(AC) return;
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+  base=AC.createOscillator(); base.type='sine'; base.frequency.value=432;
+  const g=AC.createGain(); g.gain.value=0.00001; base.connect(g).connect(master); base.start(); stack.push({o:base,g, mult:1});
+  for(let i=2;i<=8;i++){ const o=AC.createOscillator(); o.type='sine'; const gg=AC.createGain(); gg.gain.value=0.00001; o.connect(gg).connect(master); o.start(); stack.push({o,g:gg,mult:i}); }
+}
+function focusAudio(){
+  if(!AC || !state.channels.length) return;
+  const th = state.channels[state.active] || state.channels[0];
+  const t=AC.currentTime;
+  stack.forEach(({o,g,mult})=>{
+    o.frequency.exponentialRampToValueAtTime(Math.max(1, th.freq*mult), t+0.05);
+    const act = mult <= Math.max(1, Math.floor(th.harm));
+    const target = (act? 0.06:0.00001) * Math.max(0.05, th.intensity);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.00001,target), t+0.08);
+  });
+  const masterTarget = state.playing ? (0.22*Math.max(0.05, th.intensity)) : 0.0001;
+  master.gain.exponentialRampToValueAtTime(masterTarget, t+0.12);
+}
+
+// Playback controls
+byId('play').addEventListener('click', async ()=>{ ensureAudio(); if(AC.state==='suspended') await AC.resume(); state.playing=true; focusAudio(); });
+byId('pause').addEventListener('click', ()=>{ state.playing=false; focusAudio(); });
+byId('fullscreen').addEventListener('click', ()=>{ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); });
+const panel=byId('panel'); byId('toggleUI').addEventListener('click',()=> panel.classList.toggle('hidden'));
+
+// Keyboard
+addEventListener('keydown', async (e)=>{
+  if(e.key.toLowerCase()==='i'){ file.click(); }
+  else if(e.key.toLowerCase()==='c'){ byId('capture').click(); }
+  else if(e.key===' '){ e.preventDefault(); if(!state.playing) byId('play').click(); else byId('pause').click(); }
+  else if(e.key.toLowerCase()==='f'){ byId('fullscreen').click(); }
+  else if(e.key.toLowerCase()==='h'){ byId('toggleUI').click(); }
+  else if(e.key==='ArrowRight'){ state.active=Math.min(state.active+1, state.channels.length-1); refreshChips(); focusAudio(); }
+  else if(e.key==='ArrowLeft'){ state.active=Math.max(state.active-1,0); refreshChips(); focusAudio(); }
+  else if(e.key.toLowerCase()==='r'){ ['speed','decay','density'].forEach(id=>{const el=byId(id); el.value=el.defaultValue; el.dispatchEvent(new Event('input'));}); }
+});
+
+// Pulse model
+function spawnPulse(ch, time){
+  ch.pulses.push({t0:time, r0:0});
+  if(ch.pulses.length>64) ch.pulses.shift();
+}
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032,(ms-last)/1000); last=ms;
+  if(state.playing) state.t+=dt;
+
+  // BG
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+
+  const cx=W/2, cy=H/2;
+  const baseR = Math.min(W,H)*0.08;
+  const ch = state.channels[state.active];
+
+  // hint if no channel
+  if(!ch){
+    ctx.fillStyle='rgba(200,230,255,0.35)'; ctx.font=`${16*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+    ctx.fillText('Import a Loom session or capture a seed to broadcast.', cx, cy);
+    requestAnimationFrame(frame); return;
+  }
+
+  // emission cadence ~ freq & speed
+  const cadence = Math.max(0.25, 1.5 / (state.speed * (ch.freq/432)));
+  if((state.t % cadence) < dt){ spawnPulse(ch, state.t); focusAudio(); }
+
+  // radial grid
+  ctx.strokeStyle='rgba(100,140,200,0.06)'; ctx.lineWidth=1;
+  for(let r=baseR;r<Math.max(W,H); r+=baseR*0.8){ ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); }
+
+  // draw pulses
+  const pulses = ch.pulses;
+  for(let i=0;i<pulses.length;i++){
+    const p=pulses[i];
+    const age = Math.max(0, state.t - p.t0);
+    const growth = age * state.speed * 220; // px/sec
+    const radius = baseR + growth;
+
+    // decay
+    const alpha = Math.max(0, 1 - age * state.decay);
+    if(alpha<=0) continue;
+
+    // choose visual mode
+    ctx.save();
+    ctx.translate(cx,cy);
+
+    if(state.mode==='radial'){
+      // n rays per ring
+      const rays = state.density;
+      for(let k=0;k<rays;k++){
+        const a = (k/rays)*Math.PI*2 + age*0.8;
+        const x = Math.cos(a)*radius, y=Math.sin(a)*radius;
+        ctx.beginPath(); ctx.strokeStyle = ch.color.replace(/\/\s*[^)]+\)/, `/ ${0.25*alpha})`);
+        ctx.lineWidth = 1.2 + ch.harm*0.3;
+        ctx.moveTo(0,0); ctx.lineTo(x,y); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.strokeStyle = ch.color.replace(/\/\s*[^)]+\)/, `/ ${0.55*alpha})`);
+      ctx.lineWidth = 1.6 + ch.intensity*2.0;
+      ctx.arc(0,0, radius, 0, Math.PI*2); ctx.stroke();
+    } else if(state.mode==='spiral'){
+      ctx.beginPath();
+      const turns = 3 + ch.harm*0.6;
+      const steps = 240;
+      for(let s=0;s<=steps;s++){
+        const t = s/steps * turns * Math.PI*2 + age*0.8;
+        const r = radius * (s/steps);
+        const x = Math.cos(t)*r, y = Math.sin(t)*r;
+        if(s===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle = ch.color.replace(/\/\s*[^)]+\)/, `/ ${0.6*alpha})`); ctx.lineWidth=1.8; ctx.stroke();
+    } else { // ripple
+      ctx.beginPath(); ctx.strokeStyle = ch.color.replace(/\/\s*[^)]+\)/, `/ ${0.55*alpha})`);
+      ctx.lineWidth = 1.4 + ch.intensity*1.4;
+      ctx.arc(0,0, radius*(1+0.06*Math.sin(age*4 + radius*0.01)), 0, Math.PI*2); ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // center core
+  ctx.beginPath(); ctx.fillStyle = ch.color.replace(/\/\s*[^)]+\)/, `/ 0.85)`); ctx.arc(cx,cy, baseR*0.25, 0, Math.PI*2); ctx.fill();
+
+  // label
+  ctx.fillStyle='rgba(180,220,255,0.8)'; ctx.font=`${12*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+  ctx.fillText(ch.label, cx, cy + baseR*0.55);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Keep audio in sync
+setInterval(()=> focusAudio(), 1200);
+</script>
+</body>
+</html>

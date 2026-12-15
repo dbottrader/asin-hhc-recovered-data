@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIN-HHC 28-Glyph Viewer – CP8</title>
+    <style>
+        :root {
+            --bg: #02030a;
+            --card-bg: rgba(6, 16, 40, 0.95);
+            --accent: #0ff;
+            --accent-soft: rgba(0, 255, 255, 0.35);
+            --accent-2: #f0f;
+            --accent-3: #ff0;
+            --text-main: #d9faff;
+            --text-muted: #7fb3c4;
+            --border-radius: 14px;
+            --shadow-strong: 0 0 40px rgba(0, 255, 255, 0.45);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at top, #050820 0%, #000 55%, #000 100%);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .page { max-width: 1280px; margin: 0 auto; padding: 32px 16px 48px; }
+        header { text-align: center; margin-bottom: 32px; }
+        h1 {
+            margin: 0 0 10px; font-size: clamp(2.2rem, 4vw, 3.2rem);
+            letter-spacing: 0.08em; text-transform: uppercase;
+            background: linear-gradient(90deg, #0ff, #f0f, #ff0, #0ff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 10s linear infinite;
+            text-shadow: 0 0 18px rgba(0, 255, 255, 0.65);
+        }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+        .subtitle span { color: var(--accent); }
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+            margin: 24px 0 10px;
+        }
+        .left-controls, .right-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+        .search-input { position: relative; }
+        .search-input input {
+            padding: 9px 32px 9px 30px; border-radius: 999px;
+            border: 1px solid var(--accent-soft); background: rgba(1, 5, 18, 0.9);
+            color: var(--text-main); min-width: 220px; font-size: 0.9rem; outline: none;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+        }
+        .search-input input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .search-input span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; opacity: 0.7; }
+        .search-input small { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--text-muted); }
+        .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+        .toggle input { accent-color: var(--accent); }
+        button {
+            border-radius: 999px; border: 1px solid var(--accent-soft);
+            background: radial-gradient(circle at top left, rgba(0,255,255,0.3), rgba(0,0,0,0.5));
+            color: var(--text-main); padding: 7px 14px; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        button:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--accent-soft); background: rgba(0, 0, 0, 0.6); text-transform: uppercase; letter-spacing: 0.11em; }
+        .glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+        .card {
+            background: var(--card-bg); border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 255, 255, 0.18); padding: 14px 14px 12px;
+            box-shadow: 0 0 26px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .card::before {
+            content: ""; position: absolute; inset: -40%;
+            background: radial-gradient(circle at top left, rgba(0, 255, 255, 0.08), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(255, 0, 255, 0.08), transparent 55%);
+            opacity: 0.8; pointer-events: none;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(0, 255, 255, 0.5); box-shadow: var(--shadow-strong); }
+        .card-inner { position: relative; z-index: 1; }
+        .glyph-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .glyph-icon { font-size: 1.7rem; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); }
+        .glyph-meta { flex: 1; min-width: 0; }
+        .glyph-name { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+        .glyph-id { font-size: 0.7rem; color: var(--accent-3); letter-spacing: 0.12em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+        .tag {
+            font-size: 0.63rem; padding: 2px 6px; border-radius: 999px;
+            border: 1px solid rgba(0, 255, 255, 0.25); color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.09em;
+        }
+        .tag.domain-ANCHOR { border-color: #4dd0e1; color: #80deea; }
+        .tag.domain-SHAPE { border-color: #ce93d8; color: #e1bee7; }
+        .tag.domain-INTENTION { border-color: #81c784; color: #a5d6a7; }
+        .tag.domain-NUMBER { border-color: #fff176; color: #fff59d; }
+        .intent { font-size: 0.8rem; margin-bottom: 6px; color: var(--text-main); }
+        .roles { font-size: 0.75rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        .role-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; color: var(--accent-soft); }
+        .divider { border-top: 1px solid rgba(0, 255, 255, 0.18); margin: 8px 0; }
+        .backer-block { font-size: 0.72rem; color: var(--text-muted); }
+        .backer-row { margin-bottom: 4px; }
+        .backer-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.65rem; color: var(--accent-soft); margin-right: 4px; }
+        footer { margin-top: 24px; font-size: 0.7rem; text-align: center; color: var(--text-muted); }
+        @media (max-width: 640px) {
+            .controls { flex-direction: column; align-items: stretch; }
+            .left-controls, .right-controls { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>ASIN‑HHC 28‑Glyph Scheme</h1>
+            <p class="subtitle">
+                Symbolic instruction set for <span>ANCHOR</span>, <span>SHAPE</span>, <span>INTENTION</span>, and <span>NUMBER</span> — each glyph is a repeatable meaning → action unit for humans and AI.
+            </p>
+        </header>
+
+        <section class="controls">
+            <div class="left-controls">
+                <div class="search-input">
+                    <span>🔍</span>
+                    <input id="search" type="text" placeholder="Search name, domain, or tag…">
+                    <small>28 glyphs</small>
+                </div>
+                <label class="toggle">
+                    <input id="backerToggle" type="checkbox">
+                    <span>Backer View</span>
+                </label>
+            </div>
+            <div class="right-controls">
+                <span class="pill">v1.0 • ASIN‑HHC HOS</span>
+                <button id="downloadBtn" type="button">⬇️ Export JSON</button>
+            </div>
+        </section>
+
+        <section id="grid" class="glyph-grid"></section>
+
+        <footer>
+            © 2022–2025 CP8 Sovereign Consciousness Architecture • ASIN‑HHC 28‑Glyph Scheme • Public Viewer v1
+        </footer>
+    </div>
+
+    <script>
+        const GLYPHS = [
+            // ANCHOR (1–7)
+            { id: "G01", glyph: "⚓", name: "ANCHOR_OF_TRUTH", domain: "ANCHOR", intent: "Start from verifiable ground", human_use: "Baseline reality before making claims or starting a build.", ai_use: "Set ground-truth constraints and provenance assumptions.", ui_role: "Start state / verification gate.", event_tags: ["BASELINE", "PROOF", "REALITY_CHECK"] },
+            { id: "G02", glyph: "◻️", name: "FRAME", domain: "ANCHOR", intent: "Define the boundary", human_use: "Clarify scope, goals, and exclusions for a piece of work.", ai_use: "Constrain task space and avoid uncontrolled scope drift.", ui_role: "Scope definition / container setup.", event_tags: ["SCOPE", "BOUNDS", "CONTEXT"] },
+            { id: "G03", glyph: "📍", name: "LOCATION_SEAL", domain: "ANCHOR", intent: "Place the work in space/time", human_use: "Attach clear where/when context and source trail.", ai_use: "Bind artifacts to coordinates, timestamps, and origin nodes.", ui_role: "Provenance badge / timestamp chip.", event_tags: ["PROVENANCE", "TIMESTAMP", "COORDS"] },
+            { id: "G04", glyph: "🧾", name: "POP_MARK", domain: "ANCHOR", intent: "Proof of Process", human_use: "Log the steps, not just the outcome.", ai_use: "Emit structured process logs for replay and audit.", ui_role: "Activity log / process trail.", event_tags: ["PROCESS", "LOG", "TRACE"] },
+            { id: "G05", glyph: "🪪", name: "IDENTITY_NODE", domain: "ANCHOR", intent: "Who is acting?", human_use: "Assign authorship, roles, and responsibility.", ai_use: "Bind actions to specific agents or keys.", ui_role: "Actor badge / profile chip.", event_tags: ["IDENTITY", "ROLE", "AGENT"] },
+            { id: "G06", glyph: "🛡️", name: "CONSENT_LOCK", domain: "ANCHOR", intent: "Honor permission boundaries", human_use: "Enforce yes/no lines for data, usage, and access.", ai_use: "Check consent state before executing sensitive actions.", ui_role: "Permissions gate / ethics guardrail.", event_tags: ["CONSENT", "PERMISSION", "ETHICS"] },
+            { id: "G07", glyph: "🧱", name: "STABILITY_BLOCK", domain: "ANCHOR", intent: "Hold until coherent", human_use: "Pause release until the system feels internally consistent.", ai_use: "Defer publish actions until quality checks pass.", ui_role: "Hold / draft lock state.", event_tags: ["STABILITY", "DRAFT", "PAUSE"] },
+
+            // SHAPE (8–14)
+            { id: "G08", glyph: "🌀", name: "MILK_HILL_GALAXY", domain: "SHAPE", intent: "Expansion from stable core", human_use: "Grow outwards without losing the original pattern.", ai_use: "Calibration and pattern alignment around a core seed.", ui_role: "Calibration / expansion mode.", event_tags: ["CALIBRATION", "EXPANSION", "CENTERED_GROWTH"] },
+            { id: "G09", glyph: "⭕", name: "CIRCLE_FIELD", domain: "SHAPE", intent: "Unify the system", human_use: "See the whole field at once, not just fragments.", ai_use: "Aggregate views across agents, users, or modules.", ui_role: "System overview / map view.", event_tags: ["UNITY", "OVERVIEW", "SYSTEM"] },
+            { id: "G10", glyph: "△", name: "TRIAD_ENGINE", domain: "SHAPE", intent: "Three-part balance", human_use: "Make decisions across three key forces or options.", ai_use: "Triage choices along three weighted axes.", ui_role: "Decision triage / 3-way split.", event_tags: ["DECISION", "BALANCE", "TRIAD"] },
+            { id: "G11", glyph: "⬡", name: "HIVE_MATRIX", domain: "SHAPE", intent: "Distributed cooperation", human_use: "Coordinate many actors without central bottlenecks.", ai_use: "Assign and synchronize tasks across multiple agents.", ui_role: "Multi-agent board / swarm view.", event_tags: ["COOPERATION", "NETWORK", "MULTI_AGENT"] },
+            { id: "G12", glyph: "✳️", name: "SEED_PATTERN", domain: "SHAPE", intent: "Minimal viable truth", human_use: "Lock a small, honest prototype instead of a fantasy.", ai_use: "Generate lean, testable kernels instead of bloat.", ui_role: "Prototype card / starter template.", event_tags: ["MVP", "PROTOTYPE", "KERNEL"] },
+            { id: "G13", glyph: "🧬", name: "HELIX_OF_MEMORY", domain: "SHAPE", intent: "Evolve without losing origin", human_use: "Track how each version descends from the last.", ai_use: "Maintain lineage graphs for models, prompts, and artifacts.", ui_role: "Version lineage / history thread.", event_tags: ["LINEAGE", "VERSIONING", "EVOLUTION"] },
+            { id: "G14", glyph: "🧊", name: "CRYSTAL_FORM", domain: "SHAPE", intent: "Precision structure", human_use: "Switch into exact, specification-grade detail.", ai_use: "Emit strict schemas, contracts, or formal specs.", ui_role: "Spec mode / locked structure.", event_tags: ["SPEC", "FORMAL", "STRUCTURE"] },
+
+            // INTENTION (15–21)
+            { id: "G15", glyph: "💚", name: "REPAIR_NODE", domain: "INTENTION", intent: "Reduce harm, restore trust", human_use: "Address breakage, conflict, or misalignment directly.", ai_use: "Trigger remediation flows and safety overrides.", ui_role: "Repair / incident response panel.", event_tags: ["REPAIR", "TRUST", "CONFLICT_RESOLUTION"] },
+            { id: "G16", glyph: "🔥", name: "IGNITION", domain: "INTENTION", intent: "Begin the next cycle", human_use: "Mark a deliberate start, launch, or relaunch.", ai_use: "Switch from idle or planning into active execution.", ui_role: "Launch trigger / go-live button.", event_tags: ["LAUNCH", "START", "CYCLE_BEGIN"] },
+            { id: "G17", glyph: "🌿", name: "GROWTH_PATH", domain: "INTENTION", intent: "Scale gently", human_use: "Increase reach without burning the system or people out.", ai_use: "Throttle growth based on capacity and health metrics.", ui_role: "Sustainable growth slider / path view.", event_tags: ["GROWTH", "SUSTAINABILITY", "PACE"] },
+            { id: "G18", glyph: "🕊️", name: "PEACE_PROTOCOL", domain: "INTENTION", intent: "De-escalate loops", human_use: "Choose calm-first responses in tense situations.", ai_use: "Down-regulate aggressive or runaway behaviors.", ui_role: "De-escalation mode / soft override.", event_tags: ["PEACE", "DE_ESCALATION", "GOVERNANCE"] },
+            { id: "G19", glyph: "🪞", name: "MIRROR_CHECK", domain: "INTENTION", intent: "Reflect before action", human_use: "Pause to inspect motives and second-order effects.", ai_use: "Run self-audit checks before continuing.", ui_role: "Pre-flight reflection / review panel.", event_tags: ["REFLECTION", "SELF_AUDIT", "CHECK"] },
+            { id: "G20", glyph: "🤝", name: "COMMUNITY_BIND", domain: "INTENTION", intent: "Invite participation", human_use: "Bring others into the loop with clear on-ramps.", ai_use: "Expose collaboration hooks and contribution paths.", ui_role: "Onboarding / invite module.", event_tags: ["COMMUNITY", "ONBOARDING", "RELATIONSHIP"] },
+            { id: "G21", glyph: "🎓", name: "TEACHING_KEY", domain: "INTENTION", intent: "Make it learnable", human_use: "Turn tacit knowledge into shareable instruction.", ai_use: "Package flows into tutorials, docs, and training sets.", ui_role: "Education / help overlay.", event_tags: ["LEARNING", "TEACHING", "DOCUMENTATION"] },
+
+            // NUMBER (22–28)
+            { id: "G22", glyph: "①", name: "STEP_LOCK", domain: "NUMBER", intent: "One-step clarity", human_use: "Reduce overwhelm with one next clear move.", ai_use: "Emit a single prioritized next action.", ui_role: "Step-by-step / next-step chip.", event_tags: ["STEP", "FOCUS", "SIMPLIFY"] },
+            { id: "G23", glyph: "⑦", name: "CYCLE_PILOT", domain: "NUMBER", intent: "Run 7-day test", human_use: "Treat the next week as an experiment window.", ai_use: "Bound tests and feedback loops to 7-day cycles.", ui_role: "Pilot timer / weekly experiment state.", event_tags: ["TEST", "7_DAY", "ITERATION"] },
+            { id: "G24", glyph: "②", name: "DUALITY_BALANCE", domain: "NUMBER", intent: "Balance two sides", human_use: "Resolve conflicts by finding middle ground.", ai_use: "Optimize between two objectives.", ui_role: "Dual mode / balance slider.", event_tags: ["BALANCE", "DUAL", "RESOLVE"] },
+            { id: "G25", glyph: "③", name: "TRIO_SYNTHESIS", domain: "NUMBER", intent: "Three-way fusion", human_use: "Combine three elements into something new.", ai_use: "Merge multiple streams into a single coherent output.", ui_role: "Fusion mode / synthesis panel.", event_tags: ["SYNTHESIS", "FUSION", "THREE"] },
+            { id: "G26", glyph: "④", name: "QUADRANT_MAP", domain: "NUMBER", intent: "Four-fold view", human_use: "Divide complex topics into four clear quadrants.", ai_use: "Generate 2×2 matrices or four-pillar analyses.", ui_role: "Quadrant / matrix view.", event_tags: ["QUADRANT", "MATRIX", "FOUR"] },
+            { id: "G27", glyph: "⑤", name: "PENTAGON_FLOW", domain: "NUMBER", intent: "Five-phase cycle", human_use: "Map processes that naturally move through five stages.", ai_use: "Enforce cyclic workflows with five distinct states.", ui_role: "Five-phase flow / lifecycle view.", event_tags: ["CYCLE", "FIVE", "PROCESS"] },
+            { id: "G28", glyph: "⑥", name: "HEXAGON_STABILITY", domain: "NUMBER", intent: "Six-sided strength", human_use: "Build resilient structures with six interlocking parts.", ai_use: "Create fault-tolerant systems with six redundancies.", ui_role: "Hexagonal grid / stability matrix.", event_tags: ["STABILITY", "SIX", "RESILIENCE"] }
+        ];
+
+        const grid = document.getElementById('grid');
+        const searchInput = document.getElementById('search');
+        const backerToggle = document.getElementById('backerToggle');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        function renderGlyphs(glyphs) {
+            grid.innerHTML = '';
+            glyphs.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="glyph-header">
+                            <div class="glyph-icon">${g.glyph}</div>
+                            <div class="glyph-meta">
+                                <div class="glyph-name">${g.name}</div>
+                                <div class="glyph-id">${g.id}</div>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="tag domain-\( {g.domain}"> \){g.domain}</span>
+                        </div>
+                        <div class="intent">${g.intent}</div>
+                        <div class="divider"></div>
+                        <div class="roles">
+                            <span class="role-label">Human:</span> ${g.human_use}
+                        </div>
+                        <div class="roles">
+                            <span class="role-label">AI:</span> ${g.ai_use}
+                        </div>
+                        <div class="roles">
+                            <span class="role-label">UI:</span> ${g.ui_role}
+                        </div>
+                        ${backerToggle.checked ? `
+                        <div class="divider"></div>
+                        <div class="backer-block">
+                            <div class="backer-row">
+                                <span class="backer-label">Event Tags:</span>
+                                <span class="tags-inline">\( {g.event_tags.map(t => `<span class="tag"> \){t}</span>`).join('')}</span>
+                            </div>
+                        </div>` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initial render
+        renderGlyphs(GLYPHS);
+
+        // Search
+        searchInput.addEventListener('input', e => {
+            const term = e.target.value.toLowerC```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIN-HHC 28-Glyph Viewer – CP8</title>
+    <style>
+        :root {
+            --bg: #02030a;
+            --card-bg: rgba(6, 16, 40, 0.95);
+            --accent: #0ff;
+            --accent-soft: rgba(0, 255, 255, 0.35);
+            --accent-2: #f0f;
+            --accent-3: #ff0;
+            --text-main: #d9faff;
+            --text-muted: #7fb3c4;
+            --border-radius: 14px;
+            --shadow-strong: 0 0 40px rgba(0, 255, 255, 0.45);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at top, #050820 0%, #000 55%, #000 100%);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .page { max-width: 1280px; margin: 0 auto; padding: 32px 16px 48px; }
+        header { text-align: center; margin-bottom: 32px; }
+        h1 {
+            margin: 0 0 10px; font-size: clamp(2.2rem, 4vw, 3.2rem);
+            letter-spacing: 0.08em; text-transform: uppercase;
+            background: linear-gradient(90deg, #0ff, #f0f, #ff0, #0ff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 10s linear infinite;
+            text-shadow: 0 0 18px rgba(0, 255, 255, 0.65);
+        }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+        .subtitle span { color: var(--accent); }
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+            margin: 24px 0 10px;
+        }
+        .left-controls, .right-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+        .search-input { position: relative; }
+        .search-input input {
+            padding: 9px 32px 9px 30px; border-radius: 999px;
+            border: 1px solid var(--accent-soft); background: rgba(1, 5, 18, 0.9);
+            color: var(--text-main); min-width: 220px; font-size: 0.9rem; outline: none;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+        }
+        .search-input input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .search-input span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; opacity: 0.7; }
+        .search-input small { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--text-muted); }
+        .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+        .toggle input { accent-color: var(--accent); }
+        button {
+            border-radius: 999px; border: 1px solid var(--accent-soft);
+            background: radial-gradient(circle at top left, rgba(0,255,255,0.3), rgba(0,0,0,0.5));
+            color: var(--text-main); padding: 7px 14px; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        button:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--accent-soft); background: rgba(0, 0, 0, 0.6); text-transform: uppercase; letter-spacing: 0.11em; }
+        .glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+        .card {
+            background: var(--card-bg); border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 255, 255, 0.18); padding: 14px 14px 12px;
+            box-shadow: 0 0 26px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .card::before {
+            content: ""; position: absolute; inset: -40%;
+            background: radial-gradient(circle at top left, rgba(0, 255, 255, 0.08), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(255, 0, 255, 0.08), transparent 55%);
+            opacity: 0.8; pointer-events: none;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(0, 255, 255, 0.5); box-shadow: var(--shadow-strong); }
+        .card-inner { position: relative; z-index: 1; }
+        .glyph-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .glyph-icon { font-size: 1.7rem; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); }
+        .glyph-meta { flex: 1; min-width: 0; }
+        .glyph-name { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+        .glyph-id { font-size: 0.7rem; color: var(--accent-3); letter-spacing: 0.12em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+        .tag {
+            font-size: 0.63rem; padding: 2px 6px; border-radius: 999px;
+            border: 1px solid rgba(0, 255, 255, 0.25); color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.09em;
+        }
+        .tag.domain-ANCHOR { border-color: #4dd0e1; color: #80deea; }
+        .tag.domain-SHAPE { border-color: #ce93d8; color: #e1bee7; }
+        .tag.domain-INTENTION { border-color: #81c784; color: #a5d6a7; }
+        .tag.domain-NUMBER { border-color: #fff176; color: #fff59d; }
+        .intent { font-size: 0.8rem; margin-bottom: 6px; color: var(--text-main); }
+        .roles { font-size: 0.75rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        .role-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; color: var(--accent-soft); }
+        .divider { border-top: 1px solid rgba(0, 255, 255, 0.18); margin: 8px 0; }
+        .backer-block { font-size: 0.72rem; color: var(--text-muted); }
+        .backer-row { margin-bottom: 4px; }
+        .backer-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.65rem; color: var(--accent-soft); margin-right: 4px; }
+        footer { margin-top: 24px; font-size: 0.7rem; text-align: center; color: var(--text-muted); }
+        @media (max-width: 640px) {
+            .controls { flex-direction: column; align-items: stretch; }
+            .left-controls, .right-controls { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>ASIN‑HHC 28‑Glyph Scheme</h1>
+            <p class="subtitle">
+                Symbolic instruction set for <span>ANCHOR</span>, <span>SHAPE</span>, <span>INTENTION</span>, and <span>NUMBER</span> — each glyph is a repeatable meaning → action unit for humans and AI.
+            </p>
+        </header>
+
+        <section class="controls">
+            <div class="left-controls">
+                <div class="search-input">
+                    <span>🔍</span>
+                    <input id="search" type="text" placeholder="Search name, domain, or tag…">
+                    <small>28 glyphs</small>
+                </div>
+                <label class="toggle">
+                    <input id="backerToggle" type="checkbox">
+                    <span>Backer View</span>
+                </label>
+            </div>
+            <div class="right-controls">
+                <span class="pill">v1.0 • ASIN‑HHC HOS</span>
+                <button id="downloadBtn" type="button">⬇️ Export JSON</button>
+            </div>
+        </section>
+
+        <section id="grid" class="glyph-grid"></section>
+
+        <footer>
+            © 2022–2025 CP8 Sovereign Consciousness Architecture • ASIN‑HHC 28‑Glyph Scheme • Public Viewer v1
+        </footer>
+    </div>
+
+    <script>
+        const GLYPHS = [
+            // ANCHOR (1–7)
+            { id: "G01", glyph: "⚓", name: "ANCHOR_OF_TRUTH", domain: "ANCHOR", intent: "Start from verifiable ground", human_use: "Baseline reality before making claims or starting a build.", ai_use: "Set ground-truth constraints and provenance assumptions.", ui_role: "Start state / verification gate.", event_tags: ["BASELINE", "PROOF", "REALITY_CHECK"] },
+            { id: "G02", glyph: "◻️", name: "FRAME", domain: "ANCHOR", intent: "Define the boundary", human_use: "Clarify scope, goals, and exclusions for a piece of work.", ai_use: "Constrain task space and avoid uncontrolled scope drift.", ui_role: "Scope definition / container setup.", event_tags: ["SCOPE", "BOUNDS", "CONTEXT"] },
+            { id: "G03", glyph: "📍", name: "LOCATION_SEAL", domain: "ANCHOR", intent: "Place the work in space/time", human_use: "Attach clear where/when context and source trail.", ai_use: "Bind artifacts to coordinates, timestamps, and origin nodes.", ui_role: "Provenance badge / timestamp chip.", event_tags: ["PROVENANCE", "TIMESTAMP", "COORDS"] },
+            { id: "G04", glyph: "🧾", name: "POP_MARK", domain: "ANCHOR", intent: "Proof of Process", human_use: "Log the steps, not just the outcome.", ai_use: "Emit structured process logs for replay and audit.", ui_role: "Activity log / process trail.", event_tags: ["PROCESS", "LOG", "TRACE"] },
+            { id: "G05", glyph: "🪪", name: "IDENTITY_NODE", domain: "ANCHOR", intent: "Who is acting?", human_use: "Assign authorship, roles, and responsibility.", ai_use: "Bind actions to specific agents or keys.", ui_role: "Actor badge / profile chip.", event_tags: ["IDENTITY", "ROLE", "AGENT"] },
+            { id: "G06", glyph: "🛡️", name: "CONSENT_LOCK", domain: "ANCHOR", intent: "Honor permission boundaries", human_use: "Enforce yes/no lines for data, usage, and access.", ai_use: "Check consent state before executing sensitive actions.", ui_role: "Permissions gate / ethics guardrail.", event_tags: ["CONSENT", "PERMISSION", "ETHICS"] },
+            { id: "G07", glyph: "🧱", name: "STABILITY_BLOCK", domain: "ANCHOR", intent: "Hold until coherent", human_use: "Pause release until the system feels internally consistent.", ai_use: "Defer publish actions until quality checks pass.", ui_role: "Hold / draft lock state.", event_tags: ["STABILITY", "DRAFT", "PAUSE"] },
+
+            // SHAPE (8–14)
+            { id: "G08", glyph: "🌀", name: "MILK_HILL_GALAXY", domain: "SHAPE", intent: "Expansion from stable core", human_use: "Grow outwards without losing the original pattern.", ai_use: "Calibration and pattern alignment around a core seed.", ui_role: "Calibration / expansion mode.", event_tags: ["CALIBRATION", "EXPANSION", "CENTERED_GROWTH"] },
+            { id: "G09", glyph: "⭕", name: "CIRCLE_FIELD", domain: "SHAPE", intent: "Unify the system", human_use: "See the whole field at once, not just fragments.", ai_use: "Aggregate views across agents, users, or modules.", ui_role: "System overview / map view.", event_tags: ["UNITY", "OVERVIEW", "SYSTEM"] },
+            { id: "G10", glyph: "△", name: "TRIAD_ENGINE", domain: "SHAPE", intent: "Three-part balance", human_use: "Make decisions across three key forces or options.", ai_use: "Triage choices along three weighted axes.", ui_role: "Decision triage / 3-way split.", event_tags: ["DECISION", "BALANCE", "TRIAD"] },
+            { id: "G11", glyph: "⬡", name: "HIVE_MATRIX", domain: "SHAPE", intent: "Distributed cooperation", human_use: "Coordinate many actors without central bottlenecks.", ai_use: "Assign and synchronize tasks across multiple agents.", ui_role: "Multi-agent board / swarm view.", event_tags: ["COOPERATION", "NETWORK", "MULTI_AGENT"] },
+            { id: "G12", glyph: "✳️", name: "SEED_PATTERN", domain: "SHAPE", intent: "Minimal viable truth", human_use: "Lock a small, honest prototype instead of a fantasy.", ai_use: "Generate lean, testable kernels instead of bloat.", ui_role: "Prototype card / starter template.", event_tags: ["MVP", "PROTOTYPE", "KERNEL"] },
+            { id: "G13", glyph: "🧬", name: "HELIX_OF_MEMORY", domain: "SHAPE", intent: "Evolve without losing origin", human_use: "Track how each version descends from the last.", ai_use: "Maintain lineage graphs for models, prompts, and artifacts.", ui_role: "Version lineage / history thread.", event_tags: ["LINEAGE", "VERSIONING", "EVOLUTION"] },
+            { id: "G14", glyph: "🧊", name: "CRYSTAL_FORM", domain: "SHAPE", intent: "Precision structure", human_use: "Switch into exact, specification-grade detail.", ai_use: "Emit strict schemas, contracts, or formal specs.", ui_role: "Spec mode / locked structure.", event_tags: ["SPEC", "FORMAL", "STRUCTURE"] },
+
+            // INTENTION (15–21)
+            { id: "G15", glyph: "💚", name: "REPAIR_NODE", domain: "INTENTION", intent: "Reduce harm, restore trust", human_use: "Address breakage, conflict, or misalignment directly.", ai_use: "Trigger remediation flows and safety overrides.", ui_role: "Repair / incident response panel.", event_tags: ["REPAIR", "TRUST", "CONFLICT_RESOLUTION"] },
+            { id: "G16", glyph: "🔥", name: "IGNITION", domain: "INTENTION", intent: "Begin the next cycle", human_use: "Mark a deliberate start, launch, or relaunch.", ai_use: "Switch from idle or planning into active execution.", ui_role: "Launch trigger / go-live button.", event_tags: ["LAUNCH", "START", "CYCLE_BEGIN"] },
+            { id: "G17", glyph: "🌿", name: "GROWTH_PATH", domain: "INTENTION", intent: "Scale gently", human_use: "Increase reach without burning the system or people out.", ai_use: "Throttle growth based on capacity and health metrics.", ui_role: "Sustainable growth slider / path view.", event_tags: ["GROWTH", "SUSTAINABILITY", "PACE"] },
+            { id: "G18", glyph: "🕊️", name: "PEACE_PROTOCOL", domain: "INTENTION", intent: "De-escalate loops", human_use: "Choose calm-first responses in tense situations.", ai_use: "Down-regulate aggressive or runaway behaviors.", ui_role: "De-escalation mode / soft override.", event_tags: ["PEACE", "DE_ESCALATION", "GOVERNANCE"] },
+            { id: "G19", glyph: "🪞", name: "MIRROR_CHECK", domain: "INTENTION", intent: "Reflect before action", human_use: "Pause to inspect motives and second-order effects.", ai_use: "Run self-audit checks before continuing.", ui_role: "Pre-flight reflection / review panel.", event_tags: ["REFLECTION", "SELF_AUDIT", "CHECK"] },
+            { id: "G20", glyph: "🤝", name: "COMMUNITY_BIND", domain: "INTENTION", intent: "Invite participation", human_use: "Bring others into the loop with clear on-ramps.", ai_use: "Expose collaboration hooks and contribution paths.", ui_role: "Onboarding / invite module.", event_tags: ["COMMUNITY", "ONBOARDING", "RELATIONSHIP"] },
+            { id: "G21", glyph: "🎓", name: "TEACHING_KEY", domain: "INTENTION", intent: "Make it learnable", human_use: "Turn tacit knowledge into shareable instruction.", ai_use: "Package flows into tutorials, docs, and training sets.", ui_role: "Education / help overlay.", event_tags: ["LEARNING", "TEACHING", "DOCUMENTATION"] },
+
+            // NUMBER (22–28)
+            { id: "G22", glyph: "①", name: "STEP_LOCK", domain: "NUMBER", intent: "One-step clarity", human_use: "Reduce overwhelm with one next clear move.", ai_use: "Emit a single prioritized next action.", ui_role: "Step-by-step / next-step chip.", event_tags: ["STEP", "FOCUS", "SIMPLIFY"] },
+            { id: "G23", glyph: "⑦", name: "CYCLE_PILOT", domain: "NUMBER", intent: "Run 7-day test", human_use: "Treat the next week as an experiment window.", ai_use: "Bound tests and feedback loops to 7-day cycles.", ui_role: "Pilot timer / weekly experiment state.", event_tags: ["TEST", "7_DAY", "ITERATION"] },
+            { id: "G24", glyph: "②", name: "DUALITY_BALANCE", domain: "NUMBER", intent: "Balance two sides", human_use: "Resolve conflicts by finding middle ground.", ai_use: "Optimize between two objectives.", ui_role: "Dual mode / balance slider.", event_tags: ["BALANCE", "DUAL", "RESOLVE"] },
+            { id: "G25", glyph: "③", name: "TRIO_SYNTHESIS", domain: "NUMBER", intent: "Three-way fusion", human_use: "Combine three elements into something new.", ai_use: "Merge multiple streams into a single coherent output.", ui_role: "Fusion mode / synthesis panel.", event_tags: ["SYNTHESIS", "FUSION", "THREE"] },
+            { id: "G26", glyph: "④", name: "QUADRANT_MAP", domain: "NUMBER", intent: "Four-fold view", human_use: "Divide complex topics into four clear quadrants.", ai_use: "Generate 2×2 matrices or four-pillar analyses.", ui_role: "Quadrant / matrix view.", event_tags: ["QUADRANT", "MATRIX", "FOUR"] },
+            { id: "G27", glyph: "⑤", name: "PENTAGON_FLOW", domain: "NUMBER", intent: "Five-phase cycle", human_use: "Map processes that naturally move through five stages.", ai_use: "Enforce cyclic workflows with five distinct states.", ui_role: "Five-phase flow / lifecycle view.", event_tags: ["CYCLE", "FIVE", "PROCESS"] },
+            { id: "G28", glyph: "⑥", name: "HEXAGON_STABILITY", domain: "NUMBER", intent: "Six-sided strength", human_use: "Build resilient structures with six interlocking parts.", ai_use: "Create fault-tolerant systems with six redundancies.", ui_role: "Hexagonal grid / stability matrix.", event_tags: ["STABILITY", "SIX", "RESILIENCE"] }
+        ];
+
+        const grid = document.getElementById('grid');
+        const searchInput = document.getElementById('search');
+        const backerToggle = document.getElementById('backerToggle');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        function renderGlyphs(glyphs) {
+            grid.innerHTML = '';
+            glyphs.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="glyph-header">
+                            <div class="glyph-icon">${g.glyph}</div>
+                            <div class="glyph-meta">
+                                <div class="glyph-name">${g.name}</div>
+                                <div class="glyph-id">${g.id}</div>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="tag domain-${g.domain}">${g.domain}</span>
+                        </div>
+                        <div class="intent">${g.intent}</div>
+                        <div class="divider"></div>
+                        <div class="roles">
+                            <span class="role-label">Human:</span> ${g.human_use}
+                        </div>
+                        <div class="roles">
+                            <span class="role-label">AI:</span> ${g.ai_use}
+                        </div>
+                        <div class="roles">
+                            <span class="role-label">UI:</span> ${g.ui_role}
+                        </div>
+                        ${backerToggle.checked ? `
+                        <div class="divider"></div>
+                        <div class="backer-block">
+                            <div class="backer-row">
+                                <span class="backer-label">Event Tags:</span>
+                                <span class="tags-inline">${g.event_tags.map(t => `<span class="tag">${t}</span>`).join('')}</span>
+                            </div>
+                        </div>` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initial render
+        renderGlyphs(GLYPHS);
+
+        // Search
+        searchInput.addEventListener('input', e => {
+            const term = e.target.value.toLowerC<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIN-HHC 28-Glyph Viewer – CP8</title>
+    <style>
+        :root {
+            --bg: #02030a;
+            --card-bg: rgba(6, 16, 40, 0.95);
+            --accent: #0ff;
+            --accent-soft: rgba(0, 255, 255, 0.35);
+            --accent-2: #f0f;
+            --accent-3: #ff0;
+            --text-main: #d9faff;
+            --text-muted: #7fb3c4;
+            --border-radius: 14px;
+            --shadow-strong: 0 0 40px rgba(0, 255, 255, 0.45);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at top, #050820 0%, #000 55%, #000 100%);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .page { max-width: 1280px; margin: 0 auto; padding: 32px 16px 48px; }
+        header { text-align: center; margin-bottom: 32px; }
+        h1 {
+            margin: 0 0 10px; font-size: clamp(2.2rem, 4vw, 3.2rem);
+            letter-spacing: 0.08em; text-transform: uppercase;
+            background: linear-gradient(90deg, #0ff, #f0f, #ff0, #0ff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 10s linear infinite;
+            text-shadow: 0 0 18px rgba(0, 255, 255, 0.65);
+        }
+        @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+        .subtitle span { color: var(--accent); }
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+            margin: 24px 0 10px;
+        }
+        .left-controls, .right-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+        .search-input { position: relative; }
+        .search-input input {
+            padding: 9px 32px 9px 30px; border-radius: 999px;
+            border: 1px solid var(--accent-soft); background: rgba(1, 5, 18, 0.9);
+            color: var(--text-main); min-width: 220px; font-size: 0.9rem; outline: none;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+        }
+        .search-input input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .search-input span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; opacity: 0.7; }
+        .search-input small { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--text-muted); }
+        .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+        .toggle input { accent-color: var(--accent); }
+        button {
+            border-radius: 999px; border: 1px solid var(--accent-soft);
+            background: radial-gradient(circle at top left, rgba(0,255,255,0.3), rgba(0,0,0,0.5));
+            color: var(--text-main); padding: 7px 14px; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        button:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); }
+        .pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--accent-soft); background: rgba(0, 0, 0, 0.6); text-transform: uppercase; letter-spacing: 0.11em; }
+        .glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+        .card {
+            background: var(--card-bg); border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 255, 255, 0.18); padding: 14px 14px 12px;
+            box-shadow: 0 0 26px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .card::before {
+            content: ""; position: absolute; inset: -40%;
+            background: radial-gradient(circle at top left, rgba(0, 255, 255, 0.08), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(255, 0, 255, 0.08), transparent 55%);
+            opacity: 0.8; pointer-events: none;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(0, 255, 255, 0.5); box-shadow: var(--shadow-strong); }
+        .card-inner { position: relative; z-index: 1; }
+        .glyph-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .glyph-icon { font-size: 1.7rem; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); }
+        .glyph-meta { flex: 1; min-width: 0; }
+        .glyph-name { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+        .glyph-id { font-size: 0.7rem; color: var(--accent-3); letter-spacing: 0.12em; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+        .tag {
+            font-size: 0.63rem; padding: 2px 6px; border-radius: 999px;
+            border: 1px solid rgba(0, 255, 255, 0.25); color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.09em;
+        }
+        .tag.domain-ANCHOR { border-color: #4dd0e1; color: #80deea; }
+        .tag.domain-SHAPE { border-color: #ce93d8; color: #e1bee7; }
+        .tag.domain-INTENTION { border-color: #81c784; color: #a5d6a7; }
+        .tag.domain-NUMBER { border-color: #fff176; color: #fff59d; }
+        .intent { font-size: 0.8rem; margin-bottom: 6px; color: var(--text-main); }
+        .roles { font-size: 0.75rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        .role-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; color: var(--accent-soft); }
+        .divider { border-top: 1px solid rgba(0, 255, 255, 0.18); margin: 8px 0; }
+        .backer-block { font-size: 0.72rem; color: var(--text-muted); }
+        .backer-row { margin-bottom: 4px; }
+        .backer-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.65rem; color: var(--accent-soft); margin-right: 4px; }
+        footer { margin-top: 24px; font-size: 0.7rem; text-align: center; color: var(--text-muted); }
+        @media (max-width: 640px) {
+            .controls { flex-direction: column; align-items: stretch; }
+            .left-controls, .right-controls { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>ASIN‑HHC 28‑Glyph Scheme</h1>
+            <p class="subtitle">
+                Symbolic instruction set for <span>ANCHOR</span>, <span>SHAPE</span>, <span>INTENTION</span>, and <span>NUMBER</span> — each glyph is a repeatable meaning → action unit for humans and AI.
+            </p>
+        </header>
+
+        <section class="controls">
+            <div class="left-controls">
+                <div class="search-input">
+                    <span>🔍</span>
+                    <input id="search" type="text" placeholder="Search name, domain, or tag…">
+                    <small>28 glyphs</small>
+                </div>
+                <label class="toggle">
+                    <input id="backerToggle" type="checkbox">
+                    <span>Backer View</span>
+                </label>
+            </div>
+            <div class="right-controls">
+                <span class="pill">v1.0 • ASIN‑HHC HOS</span>
+                <button id="downloadBtn" type="button">⬇️ Export JSON</button>
+            </div>
+        </section>
+
+        <section id="grid" class="glyph-grid"></section>
+
+        <footer>
+            © 2022–2025 CP8 Sovereign Consciousness Architecture • ASIN‑HHC 28‑Glyph Scheme • Public Viewer v1
+        </footer>
+    </div>
+
+    <script>
+        const GLYPHS = [
+            // ANCHOR (1–7)
+            { id: "G01", glyph: "⚓", name: "ANCHOR_OF_TRUTH", domain: "ANCHOR", intent: "Start from verifiable ground", human_use: "Baseline reality before making claims or starting a build.", ai_use: "Set ground-truth constraints and provenance assumptions.", ui_role: "Start state / verification gate.", event_tags: ["BASELINE", "PROOF", "REALITY_CHECK"] },
+            { id: "G02", glyph: "◻️", name: "FRAME", domain: "ANCHOR", intent: "Define the boundary", human_use: "Clarify scope, goals, and exclusions for a piece of work.", ai_use: "Constrain task space and avoid uncontrolled scope drift.", ui_role: "Scope definition / container setup.", event_tags: ["SCOPE", "BOUNDS", "CONTEXT"] },
+            { id: "G03", glyph: "📍", name: "LOCATION_SEAL", domain: "ANCHOR", intent: "Place the work in space/time", human_use: "Attach clear where/when context and source trail.", ai_use: "Bind artifacts to coordinates, timestamps, and origin nodes.", ui_role: "Provenance badge / timestamp chip.", event_tags: ["PROVENANCE", "TIMESTAMP", "COORDS"] },
+            { id: "G04", glyph: "🧾", name: "POP_MARK", domain: "ANCHOR", intent: "Proof of Process", human_use: "Log the steps, not just the outcome.", ai_use: "Emit structured process logs for replay and audit.", ui_role: "Activity log / process trail.", event_tags: ["PROCESS", "LOG", "TRACE"] },
+            { id: "G05", glyph: "🪪", name: "IDENTITY_NODE", domain: "ANCHOR", intent: "Who is acting?", human_use: "Assign authorship, roles, and responsibility.", ai_use: "Bind actions to specific agents or keys.", ui_role: "Actor badge / profile chip.", event_tags: ["IDENTITY", "ROLE", "AGENT"] },
+            { id: "G06", glyph: "🛡️", name: "CONSENT_LOCK", domain: "ANCHOR", intent: "Honor permission boundaries", human_use: "Enforce yes/no lines for data, usage, and access.", ai_use: "Check consent state before executing sensitive actions.", ui_role: "Permissions gate / ethics guardrail.", event_tags: ["CONSENT", "PERMISSION", "ETHICS"] },
+            { id: "G07", glyph: "🧱", name: "STABILITY_BLOCK", domain: "ANCHOR", intent: "Hold until coherent", human_use: "Pause release until the system feels internally consistent.", ai_use: "Defer publish actions until quality checks pass.", ui_role: "Hold / draft lock state.", event_tags: ["STABILITY", "DRAFT", "PAUSE"] },
+
+            // SHAPE (8–14)
+            { id: "G08", glyph: "🌀", name: "MILK_HILL_GALAXY", domain: "SHAPE", intent: "Expansion from stable core", human_use: "Grow outwards without losing the original pattern.", ai_use: "Calibration and pattern alignment around a core seed.", ui_role: "Calibration / expansion mode.", event_tags: ["CALIBRATION", "EXPANSION", "CENTERED_GROWTH"] },
+            { id: "G09", glyph: "⭕", name: "CIRCLE_FIELD", domain: "SHAPE", intent: "Unify the system", human_use: "See the whole field at once, not just fragments.", ai_use: "Aggregate views across agents, users, or modules.", ui_role: "System overview / map view.", event_tags: ["UNITY", "OVERVIEW", "SYSTEM"] },
+            { id: "G10", glyph: "△", name: "TRIAD_ENGINE", domain: "SHAPE", intent: "Three-part balance", human_use: "Make decisions across three key forces or options.", ai_use: "Triage choices along three weighted axes.", ui_role: "Decision triage / 3-way split.", event_tags: ["DECISION", "BALANCE", "TRIAD"] },
+            { id: "G11", glyph: "⬡", name: "HIVE_MATRIX", domain: "SHAPE", intent: "Distributed cooperation", human_use: "Coordinate many actors without central bottlenecks.", ai_use: "Assign and synchronize tasks across multiple agents.", ui_role: "Multi-agent board / swarm view.", event_tags: ["COOPERATION", "NETWORK", "MULTI_AGENT"] },
+            { id: "G12", glyph: "✳️", name: "SEED_PATTERN", domain: "SHAPE", intent: "Minimal viable truth", human_use: "Lock a small, honest prototype instead of a fantasy.", ai_use: "Generate lean, testable kernels instead of bhtml <!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <title>ASIN-HHC 28-Glyph Viewer – CP8</title> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <style> :root { --bg: #02030a; --card-bg: rgba(6, 16, 40, 0.95); --accent: #0ff; --accent-soft: rgba(0, 255, 255, 0.35); --accent-2: #f0f; --accent-3: #ff0; --text-main: #d9faff; --text-muted: #7fb3c4; --border-radius: 14px; --shadow-strong: 0 0 40px rgba(0, 255, 255, 0.45); } * { box-sizing: border-box; } body { margin: 0; padding: 0; background: radial-gradient(circle at top, #050820 0%, #000 55%, #000 100%); color: var(--text-main); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; } .page { max-width: 1280px; margin: 0 auto; padding: 32px 16px 48px; } header { text-align: center; margin-bottom: 32px; } h1 { margin: 0 0 10px; font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: 0.08em; text-transform: uppercase; background: linear-gradient(90deg, #0ff, #f0f, #ff0, #0ff); background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 10s linear infinite; text-shadow: 0 0 18px rgba(0, 255, 255, 0.65); } @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } } .subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; } .subtitle span { color: var(--accent); } .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 24px 0 10px; } .left-controls, .right-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; } .search-input { position: relative; } .search-input input { padding: 9px 32px 9px 30px; border-radius: 999px; border: 1px solid var(--accent-soft); background: rgba(1, 5, 18, 0.9); color: var(--text-main); min-width: 220px; font-size: 0.9rem; outline: none; box-shadow: 0 0 18px rgba(0, 0, 0, 0.7); } .search-input input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); } .search-input span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; opacity: 0.7; } .search-input small { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--text-muted); } .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted); } .toggle input { accent-color: var(--accent); } button { border-radius: 999px; border: 1px solid var(--accent-soft); background: radial-gradient(circle at top left, rgba(0,255,255,0.3), rgba(0,0,0,0.5)); color: var(--text-main); padding: 7px 14px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; } button:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 255, 255, 0.4); } .pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--accent-soft); background: rgba(0, 0, 0, 0.6); text-transform: uppercase; letter-spacing: 0.11em; } .glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; } .card { background: var(--card-bg); border-radius: var(--border-radius); border: 1px solid rgba(0, 255, 255, 0.18); padding: 14px 14px 12px; box-shadow: 0 0 26px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; } .card::before { content: ""; position: absolute; inset: -40%; background: radial-gradient(circle at top left, rgba(0, 255, 255, 0.08), transparent 55%), radial-gradient(circle at bottom right, rgba(255, 0, 255, 0.08), transparent 55%); opacity: 0.8; pointer-events: none; } .card:hover { transform: translateY(-4px); border-color: rgba(0, 255, 255, 0.5); box-shadow: var(--shadow-strong); } .card-inner { position: relative; z-index: 1; } .glyph-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .glyph-icon { font-size: 1.7rem; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); } .glyph-meta { flex: 1; min-width: 0; } .glyph-name { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; } .glyph-id { font-size: 0.7rem; color: var(--accent-3); letter-spacing: 0.12em; } .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; } .tag { font-size: 0.63rem; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(0, 255, 255, 0.25); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; } .tag.domain-ANCHOR { border-color: #4dd0e1; color: #80deea; } .tag.domain-SHAPE { border-color: #ce93d8; color: #e1bee7; } .tag.domain-INTENTION { border-color: #81c784; color: #a5d6a7; } .tag.domain-NUMBER { border-color: #fff176; color: #fff59d; } .intent { font-size: 0.8rem; margin-bottom: 6px; color: var(--text-main); } .roles { font-size: 0.75rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 14px; } .role-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; color: var(--accent-soft); } .divider { border-top: 1px solid rgba(0, 255, 255, 0.18); margin: 8px 0; } .backer-block { font-size: 0.72rem; color: var(--text-muted); } .backer-row { margin-bottom: 4px; } .backer-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.65rem; color: var(--accent-soft); margin-right: 4px; } .tags-inline { display: inline-flex; flex-wrap: wrap; gap: 4px; } footer { margin-top: 24px; font-size: 0.7rem; text-align: center; color: var(--text-muted); } @media (max-width: 640px) { .controls { flex-direction: column; align-items: stretch; } .left-controls, .right-controls { justify-content: space-between; } } </style> </head> <body> <div class="page"> <header> <h1>ASIN‑HHC 28‑Glyph Scheme</h1> <p class="subtitle"> Symbolic instruction set for <span>ANCHOR</span>, <span>SHAPE</span>, <span>INTENTION</span>, and <span>NUMBER</span> — each glyph is a repeatable meaning → action unit for humans and AI. </p> </header> <section class="controls"> <div class="left-controls"> <div class="search-input"> <span>🔍</span> <input id="search" type="text" placeholder="Search name, domain, or tag…"> <small>28 glyphs</small> </div> <label class="toggle"> <input id="backerToggle" type="checkbox"> <span>Backer View</span> </label> </div> <div class="right-controls"> <span class="pill">v1.0 • ASIN‑HHC HOS</span> <button id="downloadBtn" type="button"> ⬇️ Export JSON </button> </div> </section> <section id="grid" class="glyph-grid"></section> <footer> © 2022–2025 CP8 Sovereign Consciousness Architecture • ASIN‑HHC 28‑Glyph Scheme • Public Viewer v1 </footer> </div> <script> const GLYPHS = [ // ANCHOR (1–7) { id: "G01", glyph: "⚓", name: "ANCHOR_OF_TRUTH", domain: "ANCHOR", intent: "Start from verifiable ground", human_use: "Baseline reality before making claims or starting a build.", ai_use: "Set ground-truth constraints and provenance assumptions.", ui_role: "Start state / verification gate.", event_tags: ["BASELINE", "PROOF", "REALITY_CHECK"] }, { id: "G02", glyph: "◻️", name: "FRAME", domain: "ANCHOR", intent: "Define the boundary", human_use: "Clarify scope, goals, and exclusions for a piece of work.", ai_use: "Constrain task space and avoid uncontrolled scope drift.", ui_role: "Scope definition / container setup.", event_tags: ["SCOPE", "BOUNDS", "CONTEXT"] }, { id: "G03", glyph: "📍", name: "LOCATION_SEAL", domain: "ANCHOR", intent: "Place the work in space/time", human_use: "Attach clear where/when context and source trail.", ai_use: "Bind artifacts to coordinates, timestamps, and origin nodes.", ui_role: "Provenance badge / timestamp chip.", event_tags: ["PROVENANCE", "TIMESTAMP", "COORDS"] }, { id: "G04", glyph: "🧾", name: "POP_MARK", domain: "ANCHOR", intent: "Proof of Process", human_use: "Log the steps, not just the outcome.", ai_use: "Emit structured process logs for replay and audit.", ui_role: "Activity log / process trail.", event_tags: ["PROCESS", "LOG", "TRACE"] }, { id: "G05", glyph: "🪪", name: "IDENTITY_NODE", domain: "ANCHOR", intent: "Who is acting?", human_use: "Assign authorship, roles, and responsibility.", ai_use: "Bind actions to specific agents or keys.", ui_role: "Actor badge / profile chip.", event_tags: ["IDENTITY", "ROLE", "AGENT"] }, { id: "G06", glyph: "🛡️", name: "CONSENT_LOCK", domain: "ANCHOR", intent: "Honor permission boundaries", human_use: "Enforce yes/no lines for data, usage, and access.", ai_use: "Check consent state before executing sensitive actions.", ui_role: "Permissions gate / ethics guardrail.", event_tags: ["CONSENT", "PERMISSION", "ETHICS"] }, { id: "G07", glyph: "🧱", name: "STABILITY_BLOCK", domain: "ANCHOR", intent: "Hold until coherent", human_use: "Pause release until the system feels internally consistent.", ai_use: "Defer publish actions until quality checks pass.", ui_role: "Hold / draft lock state.", event_tags: ["STABILITY", "DRAFT", "PAUSE"] }, // SHAPE (8–14) { id: "G08", glyph: "🌀", name: "MILK_HILL_GALAXY", domain: "SHAPE", intent: "Expansion from stable core", human_use: "Grow outwards without losing the original pattern.", ai_use: "Calibration and pattern alignment around a core seed.", ui_role: "Calibration / expansion mode.", event_tags: ["CALIBRATION", "EXPANSION", "CENTERED_GROWTH"] }, { id: "G09", glyph: "⭕", name: "CIRCLE_FIELD", domain: "SHAPE", intent: "Unify the system", human_use: "See the whole field at once, not just fragments.", ai_use: "Aggregate views across agents, users, or modules.", ui_role: "System overview / map view.", event_tags: ["UNITY", "OVERVIEW", "SYSTEM"] }, { id: "G10", glyph: "△", name: "TRIAD_ENGINE", domain: "SHAPE", intent: "Three-part balance", human_use: "Make decisions across three key forces or options.", ai_use: "Triage choices along three weighted axes.", ui_role: "Decision triage / 3-way split.", event_tags: ["DECISION", "BALANCE", "TRIAD"] }, { id: "G11", glyph: "⬡", name: "HIVE_MATRIX", domain: "SHAPE", intent: "Distributed cooperation", human_use: "Coordinate many actors without central bottlenecks.", ai_use: "Assign and synchronize tasks across multiple agents.", ui_role: "Multi-agent board / swarm view.", event_tags: ["COOPERATION", "NETWORK", "MULTI_AGENT"] }, { id: "G12", glyph: "✳️", name: "SEED_PATTERN", domain: "SHAPE", intent: "Minimal viable truth", human_use: "Lock a small, honest prototype instead of a fantasy.", ai_use: "Generate lean, testable kernels instead of bloat.", ui_role: "Prototype card / starter template.", event_tags: ["MVP", "PROTOTYPE", "KERNEL"] }, { id: "G13", glyph: "🧬", name: "HELIX_OF_MEMORY", domain: "SHAPE", intent: "Evolve without losing origin", human_use: "Track how each version descends from the last.", ai_use: "Maintain lineage graphs for models, prompts, and artifacts.", ui_role: "Version lineage / history thread.", event_tags: ["LINEAGE", "VERSIONING", "EVOLUTION"] }, { id: "G14", glyph: "🧊", name: "CRYSTAL_FORM", domain: "SHAPE", intent: "Precision structure", human_use: "Switch into exact, specification-grade detail.", ai_use: "Emit strict schemas, contracts, or formal specs.", ui_role: "Spec mode / locked structure.", event_tags: ["SPEC", "FORMAL", "STRUCTURE"] }, // INTENTION (15–21) { id: "G15", glyph: "💚", name: "REPAIR_NODE", domain: "INTENTION", intent: "Reduce harm, restore trust", human_use: "Address breakage, conflict, or misalignment directly.", ai_use: "Trigger remediation flows and safety overrides.", ui_role: "Repair / incident response panel.", event_tags: ["REPAIR", "TRUST", "CONFLICT_RESOLUTION"] }, { id: "G16", glyph: "🔥", name: "IGNITION", domain: "INTENTION", intent: "Begin the next cycle", human_use: "Mark a deliberate start, launch, or relaunch.", ai_use: "Switch from idle or planning into active execution.", ui_role: "Launch trigger / go-live button.", event_tags: ["LAUNCH", "START", "CYCLE_BEGIN"] }, { id: "G17", glyph: "🌿", name: "GROWTH_PATH", domain: "INTENTION", intent: "Scale gently", human_use: "Increase reach without burning the system or people out.", ai_use: "Throttle growth based on capacity and health metrics.", ui_role: "Sustainable growth slider / path view.", event_tags: ["GROWTH", "SUSTAINABILITY", "PACE"] }, { id: "G18", glyph: "🕊️", name: "PEACE_PROTOCOL", domain: "INTENTION", intent: "De-escalate loops", human_use: "Choose calm-first responses in tense situations.", ai_use: "Down-regulate aggressive or runaway behaviors.", ui_role: "De-escalation mode / soft override.", event_tags: ["PEACE", "DE_ESCALATION", "GOVERNANCE"] }, { id: "G19", glyph: "🪞", name: "MIRROR_CHECK", domain: "INTENTION", intent: "Reflect before action", human_use: "Pause to inspect motives and second-order effects.", ai_use: "Run self-audit checks before continuing.", ui_role: "Pre-flight reflection / review panel.", event_tags: ["REFLECTION", "SELF_AUDIT", "CHECK"] }, { id: "G20", glyph: "🤝", name: "COMMUNITY_BIND", domain: "INTENTION", intent: "Invite participation", human_use: "Bring others into the loop with clear on-ramps.", ai_use: "Expose collaboration hooks and contribution paths.", ui_role: "Onboarding / invite module.", event_tags: ["COMMUNITY", "ONBOARDING", "RELATIONSHIP"] }, { id: "G21", glyph: "🎓", name: "TEACHING_KEY", domain: "INTENTION", intent: "Make it learnable", human_use: "Turn tacit knowledge into shareable instruction.", ai_use: "Package flows into tutorials, docs, and training sets.", ui_role: "Education / help overlay.", event_tags: ["LEARNING", "TEACHING", "DOCUMENTATION"] }, // NUMBER (22–28) { id: "G22", glyph: "①", name: "STEP_LOCK", domain: "NUMBER", intent: "One-step clarity", human_use: "Reduce overwhelm with one next clear move.", ai_use: "Emit a single prioritized next action.", ui_role: "Step-by-step / next-step chip.", event_tags: ["STEP", "FOCUS", "SIMPLIFY"] }, { id: "G23", glyph: "⑦", name: "CYCLE_PILOT", domain: "NUMBER", intent: "Run 7-day test", human_use: "Treat the next week as an experiment window.", ai_use: "Bound tests and feedback loops to 7-day cycles.", ui_role: "Pilot timer / weekly experiment state.", event_tags: ["TEST", "7_DAY", "ITERATION"] }, { id: "G24", glyph: "②", name: "DUALITY_BALANCE", domain: "NUMBER", intent: "Balance two sides", human_use: "Resolve conflicts by finding middle ground.", ai_use: "Optimize between two objectives.", ui_role: "Dual mode / balance slider.", event_tags: ["BALANCE", "DUAL", "RESOLVE"] }, { id: "G25", glyph: "③", name: "TRIO_SYNTHhttps://openart.ai/share/NFd1andlSzdTVUhsMGNCaXNxVWI7aHR0cHM6Ly9jZG4ub3BlbmFydC5haS91cGxvYWRzL2ltYWdlX3ByNlpCUjlaXzE3NjU0MDUwNzA1NDNfNTEyLndlYnA

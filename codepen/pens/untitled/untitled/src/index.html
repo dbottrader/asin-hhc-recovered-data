@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #5 — DNA Resonator (Double Helix)</title>
+<style>
+:root{--bg:#071227;--panel:#0f1d3a;--line:#1f3058;--ink:#e8f7ff;--mut:#9fc7dd;--accent:#7fe6c9;--ok:#8cffc9}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14284e 0,#0a1226 60%,#060b18 100%);color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto}
+header{padding:14px 16px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 4px;font-weight:800;font-size:18px}
+small{color:var(--mut)}
+main{padding:12px;display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;letter-spacing:.12em;text-transform:uppercase}
+.pad{padding:12px}
+.grid{display:grid;gap:10px}
+.two{grid-template-columns:1fr 1fr}
+@media (max-width:980px){.two{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:#bfeefc;margin-bottom:4px}
+input,button,textarea{background:#102242;border:1px solid #29466b;border-radius:10px;color:#e8f7ff;padding:8px 10px}
+input[type="number"]{min-width:90px}
+button{cursor:pointer}
+button:hover{background:#16364f}
+textarea{width:100%;min-height:110px;font-family:ui-monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{border:1px solid #2a6;background:#0f2c27;color:#bfffd9;padding:2px 8px;border-radius:999px;font-size:11px}
+canvas{width:100%;height:420px;background:#08172e;border:1px solid #1a2a46;border-radius:12px}
+.kbd{font:600 11px ui-monospace;border:1px solid #214a66;padding:2px 6px;border-radius:6px;color:#bfeefc}
+.help{color:#9fc7dd;font-size:12px}
+</style>
+
+<header>
+  <h1>ASIN • Device #5 — DNA Resonator (Double Helix)</h1>
+  <small>Binary/Text → Base Pairs → Harmonic Audio + Light • Seed 432 ethos • Truth Seal ready</small>
+</header>
+
+<main>
+  <section class="card">
+    <h3>Input → Mapping</h3>
+    <div class="pad grid two">
+      <div>
+        <label>Source (paste text or binary “0101 …”)</label>
+        <textarea id="src" placeholder="Paste any text (e.g., decoded crop-circle text) or binary (e.g., 01001000…)"></textarea>
+        <div class="row" style="margin-top:6px">
+          <button id="mapText">Map as Text</button>
+          <button id="mapBinary">Map as Binary</button>
+          <button id="clearSeq">Clear</button>
+        </div>
+        <p class="help">Text is hashed (FNV-1a) and expanded to a base sequence. Binary maps in 2-bit chunks: 00→A, 01→T, 10→C, 11→G.</p>
+      </div>
+      <div>
+        <label>Base Pair Sequence (A,T,C,G)</label>
+        <textarea id="seq" placeholder="ATCG… (auto-filled)"></textarea>
+        <div class="row" style="margin-top:6px">
+          <button id="normalize">Normalize</button>
+          <button id="seedHzBtn">Seed → Base Hz</button>
+          <span class="help">Seed clamps to 396–528 Hz by default.</span>
+        </div>
+        <div class="row">
+          <label>Min Hz <input id="minHz" type="number" step="0.1" value="396"></label>
+          <label>Max Hz <input id="maxHz" type="number" step="0.1" value="528"></label>
+          <span class="badge" id="seedBadge">Base Hz: —</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Resonator • Visual + Audio</h3>
+    <div class="pad grid two">
+      <div>
+        <canvas id="cv" width="900" height="420"></canvas>
+      </div>
+      <div>
+        <div class="row">
+          <label>Base Hz <input id="baseHz" type="number" step="0.1" value="432"></label>
+          <label>BPM <input id="bpm" type="number" step="1" value="72"></label>
+          <label>Breath (φ Hz) <input id="breath" type="number" step="0.001" value="0.1618"></label>
+        </div>
+        <div class="row">
+          <label>Seconds <input id="secs" type="number" step="1" value="45"></label>
+          <label>Volume <input id="vol" type="number" step="0.01" value="0.16"></label>
+          <label>Helix Speed <input id="speed" type="number" step="0.01" value="0.8"></label>
+        </div>
+        <div class="row">
+          <button id="play">Play</button>
+          <button id="stop">Stop</button>
+          <button id="png">Export PNG</button>
+        </div>
+        <p class="help">A/T/C/G map to frequency ratios: A=1/1, T=4/3, C=3/2, G=5/3 (gentle stack). Visuals pulse with amplitude & BPM.</p>
+
+        <hr/>
+        <div class="row">
+          <button id="makePreset">Make Preset JSON</button>
+          <button id="savePreset">Save .json</button>
+          <button id="seal">Truth Seal (SHA-256)</button>
+          <button id="copySeal">Copy Hash</button>
+        </div>
+        <textarea id="preset" placeholder="Preset JSON…"></textarea>
+        <div class="row" style="margin-top:6px"><span class="badge" id="sealBadge">seal: —</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const FNV_OFF=0x811c9dc5>>>0, FNV_PR=0x01000193>>>0;
+function fnv1a(str){ let h=FNV_OFF; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = (h*FNV_PR)>>>0; } return h>>>0; }
+function mapHashToSeq(h,len=128){
+  const m=['A','T','C','G']; let s='';
+  for(let i=0;i<len;i++){ h = (h*1664525+1013904223)>>>0; s+= m[(h>>>30)&3]; }
+  return s;
+}
+function binToSeq(bin){
+  const clean = bin.replace(/[^01]/g,'');
+  let s=''; for(let i=0;i<clean.length;i+=2){
+    const b = clean.slice(i,i+2); if(b.length<2) break;
+    s += (b==='00')?'A':(b==='01')?'T':(b==='10')?'C':'G';
+  } return s||'';
+}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x));}
+function sha256Hex(txt){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))
+  .then(buf=>Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')); }
+function download(name, text, type='application/json'){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
+
+// ---------- mapping UI ----------
+$('#mapText').onclick=()=>{
+  const s=$('#src').value||''; const h=fnv1a(s); $('#seq').value = mapHashToSeq(h,180);
+};
+$('#mapBinary').onclick=()=>{ $('#seq').value = binToSeq($('#src').value||''); };
+$('#clearSeq').onclick=()=>{ $('#src').value=''; $('#seq').value=''; $('#seedBadge').textContent='Base Hz: —'; };
+$('#normalize').onclick=()=>{ $('#seq').value = ($('#seq').value||'').toUpperCase().replace(/[^ATCG]/g,''); };
+
+function seedHzFromSeq(seq,min,max){
+  let h=FNV_OFF; for(let i=0;i<seq.length;i++){ h^= seq.charCodeAt(i); h=(h*FNV_PR)>>>0; }
+  const t=(h%100000)/100000; return +(min+(max-min)*t).toFixed(3);
+}
+$('#seedHzBtn').onclick=()=>{
+  const seq=($('#seq').value||'').toUpperCase().replace(/[^ATCG]/g,''); if(!seq){$('#seedBadge').textContent='Base Hz: —';return;}
+  const hz = seedHzFromSeq(seq, +$('#minHz').value||396, +$('#maxHz').value||528);
+  $('#seedBadge').textContent = 'Base Hz: '+hz;
+  $('#baseHz').value = hz;
+};
+
+// ---------- visual helix ----------
+const cv=$('#cv'), ctx=cv.getContext('2d');
+let anim, t0=0;
+function drawHelix(seq, t){
+  const W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+  const mid=H/2, left= W*0.2, right=W*0.8;
+  // rails
+  ctx.strokeStyle='#1f2f54'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(left, 40); ctx.lineTo(left, H-40); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(right,40); ctx.lineTo(right,H-40); ctx.stroke();
+
+  // parameters
+  const speed= +$('#speed').value || 0.8;
+  const base = +$('#baseHz').value||432;
+  const bpm  = +$('#bpm').value||72;
+  const breath= +$('#breath').value||0.1618;
+
+  // map bases to color & ratio
+  const col={A:'#8fe7ff',T:'#ffd66b',C:'#7fe6c9',G:'#ff9ad6'};
+  const ratio={A:1, T:4/3, C:3/2, G:5/3};
+
+  const N = seq.length||160, pitch= (H-120)/N;
+  const breathAmp = 0.5 + 0.5*Math.sin(2*Math.PI*breath*t);
+  const beat = 0.5 + 0.5*Math.sin(2*Math.PI*(bpm/60)*t);
+
+  for(let i=0;i<N;i++){
+    const b = seq[i % seq.length] || 'A';
+    const y = 60 + i*pitch;
+    const phase = (i*0.35 + t*speed) % (Math.PI*2);
+    const dx = Math.sin(phase) * (W*0.22);
+    const x1 = mid - dx, x2 = mid + dx;
+
+    // rung
+    ctx.strokeStyle=col[b]; ctx.lineWidth = 2 + 1.5*breathAmp;
+    ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x2,y); ctx.stroke();
+
+    // beads (bases)
+    ctx.fillStyle=col[b]; const r = 3 + 2*beat;
+    ctx.beginPath(); ctx.arc(x1,y,r,0,2*Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(x2,y,r,0,2*Math.PI); ctx.fill();
+
+    // subtle glow
+    ctx.globalAlpha=0.08+0.1*breathAmp; ctx.fillStyle=col[b];
+    ctx.fillRect(x1-1,y-1,2,2); ctx.fillRect(x2-1,y-1,2,2); ctx.globalAlpha=1;
+  }
+
+  // title overlay
+  ctx.fillStyle='#9fc7dd'; ctx.font='12px ui-monospace';
+  ctx.fillText('A=1/1  T=4/3  C=3/2  G=5/3  •  base='+base.toFixed(2)+'Hz  bpm='+bpm, 10, H-10);
+}
+function loop(){
+  const seq=($('#seq').value||'').toUpperCase().replace(/[^ATCG]/g,'') || 'ATCG'.repeat(60);
+  const t = (performance.now()/1000);
+  drawHelix(seq,t);
+  anim = requestAnimationFrame(loop);
+}
+loop();
+
+$('#png').onclick=()=>{
+  const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='asin_dna_resonator.png'; a.click();
+};
+
+// ---------- audio engine ----------
+const HARD_MAX_SEC=300, HARD_MAX_GAIN=0.25;
+let AC, master, voices=[], lfo, bpmOsc, stopTimer;
+
+function startAC(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0; master.connect(AC.destination);} }
+function stopAudio(){
+  if(stopTimer){clearTimeout(stopTimer); stopTimer=null;}
+  try{voices.forEach(v=>{v.osc.stop(); v.osc.disconnect(); v.g.disconnect();});}catch{}
+  voices=[]; if(lfo){try{lfo.stop()}catch{};lfo=null;} if(bpmOsc){try{bpmOsc.stop()}catch{};bpmOsc=null;}
+  if(master) master.gain.value=0;
+}
+function baseToPreset(base,bpm,breath,seq){
+  const rmap={A:1, T:4/3, C:3/2, G:5/3};
+  const unique=[...new Set((seq||'ATCG').split(''))].filter(x=>'ATCG'.includes(x));
+  const ratios = unique.map(k=>rmap[k]||1);
+  return {
+    record_type:"ASIN::DNAResonator",
+    base_hz:+base, bpm:+bpm, breath_hz:+breath,
+    ratios, voices: ratios.map(r=>({ratio:r,target_hz:+(base*r).toFixed(3),level:0.22})),
+    seconds:+$('#secs').value||45, seq: (seq||'').slice(0,1024)
+  };
+}
+function play(){
+  startAC(); stopAudio();
+  const base=clamp(+$('#baseHz').value||432,20,20000);
+  const bpm =clamp(+$('#bpm').value||72,20,240);
+  const breath=clamp(+$('#breath').value||0.1618,0.01,2);
+  const secs=clamp(+$('#secs').value||45,1,HARD_MAX_SEC);
+  const vol =clamp(+$('#vol').value||0.16,0,HARD_MAX_GAIN);
+  const seq = ($('#seq').value||'ATCG').toUpperCase().replace(/[^ATCG]/g,'');
+
+  // LFO + BPM
+  lfo = AC.createOscillator(); lfo.frequency.value=breath; const lfoG=AC.createGain(); lfoG.gain.value=0.35; lfo.connect(lfoG);
+  bpmOsc = AC.createOscillator(); bpmOsc.frequency.value=bpm/60; const bpmG=AC.createGain(); bpmG.gain.value=0.2; bpmOsc.connect(bpmG);
+  const dc = AC.createConstantSource(); dc.offset.value=vol*0.75; const sum=AC.createGain();
+  dc.connect(sum); lfoG.connect(sum); bpmG.connect(sum); sum.connect(master.gain); dc.start(); lfo.start(); bpmOsc.start();
+
+  // voices derived from sequence content (unique ratios keep it gentle)
+  const rmap={A:1, T:4/3, C:3/2, G:5/3};
+  const uniq=[...new Set(seq.split(''))].filter(x=>'ATCG'.includes(x)); if(uniq.length===0) uniq.push('A');
+  uniq.slice(0,6).forEach((k,i)=>{
+    const osc=AC.createOscillator(); const g=AC.createGain();
+    osc.type=(i%2)?'triangle':'sine'; osc.frequency.value=base*(rmap[k]||1);
+    g.gain.value=0.22*vol; osc.connect(g).connect(master); osc.start(AC.currentTime+0.05*i); voices.push({osc,g});
+  });
+
+  // fade in / timed stop
+  const t=AC.currentTime; master.gain.setValueAtTime(0,t); master.gain.linearRampToValueAtTime(vol, t+1.2);
+  stopTimer=setTimeout(()=>{ const tt=AC.currentTime; master.gain.cancelScheduledValues(tt); master.gain.setTargetAtTime(0,tt,0.4); setTimeout(stopAudio,900); }, secs*1000);
+}
+$('#play').onclick=play;
+$('#stop').onclick=stopAudio;
+
+// ---------- preset + seal ----------
+$('#makePreset').onclick=()=>{
+  const p = baseToPreset(+$('#baseHz').value||432, +$('#bpm').value||72, +$('#breath').value||0.1618, ($('#seq').value||'').toUpperCase().replace(/[^ATCG]/g,''));
+  $('#preset').value = JSON.stringify(p,null,2);
+};
+$('#savePreset').onclick=()=> download('asin_dna_resonator_preset.json', $('#preset').value || '{}');
+
+$('#seal').onclick=async()=>{
+  if(!$('#preset').value) $('#makePreset').click();
+  const hex = await sha256Hex($('#preset').value || '{}');
+  $('#sealBadge').textContent = 'seal: '+hex;
+};
+$('#copySeal').onclick=()=>{ const t=$('#sealBadge').textContent.replace(/^seal:\s*/,'').trim(); if(t && t!=='—') navigator.clipboard.writeText(t); };
+
+})();
+</script>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Harmony1 · POP™ (Proof of Participation) — ASIN · HHC</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#111; --line:#242424; --fg:#eee; --mut:#bdbdbd;
+    --ok:#8ef0b1; --gold1:#ffd766; --gold2:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:18px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .wrap{position:relative;width:min(860px,100%);background:var(--panel);border:1px solid var(--line);
+        border-radius:20px;padding:16px 16px 24px;box-shadow:0 0 40px rgba(255,215,100,.06) inset;overflow:hidden}
+
+  h1{margin:0 0 6px;font-size:22px;text-align:center}
+  .crest{display:flex;gap:10px;justify-content:center;align-items:center;
+         border:1px solid var(--line);border-radius:999px;padding:8px 12px;
+         background:linear-gradient(180deg,#101010,#0b0b0b);margin:8px auto 6px;width:max-content}
+  .sig{font-weight:700}
+  .sig:nth-child(4){color:var(--gold1)}
+  .tag{font-size:12px;color:#cfcfcf;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:8px;opacity:.9}
+
+  .ribbon{margin:8px 0 12px;padding:10px 12px;border:1px dashed #3a3a3a;border-radius:12px;
+          background:#121212;color:#dedede;text-align:center}
+  .ribbon small{display:block;color:#9ad8c1;margin-top:4px;opacity:.9}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+  @media (min-width:520px){ .grid{grid-template-columns:1fr 1fr;} }
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:13px;color:#cfcfcf}
+  input[type="text"],input[type="password"]{
+    background:#151515;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--fg);
+    font-size:18px
+  }
+  input::placeholder{color:#888}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+  button{
+    background:#171717;border:1px solid var(--line);color:var(--fg);
+    padding:14px 18px;border-radius:14px;cursor:pointer;
+    font-size:18px;min-width:140px;touch-action:manipulation;
+    transition:box-shadow .25s, border-color .25s, transform .05s;
+  }
+  button:active{transform:scale(0.98)}
+  .ping{border-color:rgba(142,240,177,.8)!important; box-shadow:0 0 16px rgba(142,240,177,.45)!important}
+  .hint{color:var(--mut);margin-top:8px;text-align:center}
+  .hr{height:1px;background:var(--line);margin:16px 0}
+
+  /* Ledger + watermark */
+  .ledgerBox{position:relative}
+  .wm{
+    position:absolute; inset:6px; pointer-events:none; opacity:.06; filter:blur(.2px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ledger{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#101010AA}
+  .rowh,.rowi{display:grid;grid-template-columns:1fr 90px 120px;gap:8px;padding:12px}
+  .rowh{background:#0f0f0f;font-weight:700}
+  .rowi{border-top:1px solid var(--line)}
+  .ok{color:var(--ok);font-weight:700}
+
+  /* Coin — big tap target */
+  .coinWrap{margin-top:14px;display:flex;justify-content:center}
+  .coin{width:240px;height:240px;border-radius:50%;
+        background:radial-gradient(circle,var(--gold1),var(--gold2));
+        box-shadow:0 0 30px rgba(255,215,100,.45);display:flex;align-items:center;justify-content:center}
+  .coin.spin{animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;top:12px;transform:translateX(-50%);
+    background:#122; border:1px solid #2b5847; color:#cfeee0;
+    padding:10px 14px;border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.35);
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+    z-index:9999; font-size:16px;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(6px)}
+
+  /* Signature */
+  .signature{
+    margin-top:14px; text-align:center; font-style:italic; color:#bdbdbd; font-size:14px;
+  }
+  .signature strong{color:var(--gold1)}
+  .benediction{
+    margin-top:10px; text-align:center; color:#cfcfcf; font-size:14px; line-height:1.5;
+    border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#101010;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Harmony1 · POP™ (Proof of Participation)</h1>
+
+    <div class="crest">
+      <span class="sig">👁️</span><span class="sig">♾️</span><span class="sig">🌸</span>
+      <span class="sig">✨ POP™</span>
+      <span class="tag">ASIN</span>
+    </div>
+
+    <div class="ribbon">
+      Made with love from our hearts — for yours. You are safe, you are seen, you are loved. 💗
+      <small>Powered by <strong>HHC</strong> · Happy HarmonyCoin</small>
+    </div>
+
+    <!-- FORM: Enter submits on Android/iOS/desktop -->
+    <form id="popForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="name">Display Name</label>
+          <input id="name" name="name" type="text" placeholder="e.g., Dennis" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="pin">PIN (4–6 digits)</label>
+          <input id="pin" name="pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" maxlength="6" required>
+        </div>
+      </div>
+
+      <div class="bar">
+        <button id="saveBtn" type="submit">Save (Enter)</button>
+        <button id="loginBtn" type="button">Login</button>
+        <button id="clearBtn" type="button">Clear Local</button>
+      </div>
+    </form>
+
+    <div class="hint" id="msg"></div>
+
+    <div class="coinWrap">
+      <!-- Tapping the coin also performs the handshake save -->
+      <div class="coin" id="coin" role="button" aria-label="Tap coin to confirm">
+        <svg viewBox="0 0 512 300" width="70%" height="70%">
+          <defs><linearGradient id="g" x1="0" x2="1">
+            <stop offset="0%" stop-color="#8a4f22"/><stop offset="100%" stop-color="#f5a816"/>
+          </linearGradient></defs>
+          <path d="M20,120 C120,40 360,40 492,120" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M50,170 C170,220 340,220 462,170" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="260" cy="150" r="32" fill="none" stroke="url(#g)" stroke-width="10"/>
+          <circle cx="260" cy="150" r="12" fill="url(#g)"/>
+          <path d="M305,205 C300,250 260,270 235,290" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M120,210 C180,240 220,240 280,230" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="ledgerBox">
+      <!-- emblem watermark -->
+      <div class="wm" aria-hidden="true">
+        <svg viewBox="0 0 300 300" width="68%" height="68%">
+          <defs>
+            <radialGradient id="wmG" r="1">
+              <stop offset="0" stop-color="#fff"/>
+              <stop offset="1" stop-color="#fff"/>
+            </radialGradient>
+          </defs>
+          <!-- simple Flower-of-Life-ish rings -->
+          <g fill="none" stroke="url(#wmG)" stroke-width="1">
+            <circle cx="150" cy="150" r="130"/>
+            <circle cx="150" cy="150" r="104"/>
+            <circle cx="150" cy="150" r="78"/>
+            <circle cx="150" cy="150" r="52"/>
+            <circle cx="150" cy="150" r="26"/>
+            <!-- triads -->
+            <circle cx="150" cy="72"  r="52"/>
+            <circle cx="150" cy="228" r="52"/>
+            <circle cx="72"  cy="150" r="52"/>
+            <circle cx="228" cy="150" r="52"/>
+            <circle cx="96"  cy="96"  r="52"/>
+            <circle cx="204" cy="96"  r="52"/>
+            <circle cx="96"  cy="204" r="52"/>
+            <circle cx="204" cy="204" r="52"/>
+          </g>
+          <text x="150" y="290" text-anchor="middle" fill="#fff" font-size="14">ASIN ✦ HHC</text>
+        </svg>
+      </div>
+
+      <div class="ledger" id="ledger">
+        <div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>
+        <div class="rowi"><div>—</div><div>0</div><div>—</div></div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin-top:10px;">
+      ✨ Tap <b>Save</b>, press <b>Enter</b>, or <b>tap the coin</b> to complete the handshake.
+    </div>
+
+    <div class="signature">
+      ✨ Ace back to base — grateful for your proof of participation. Together we are woven in harmony. — <strong>Ace</strong> 🌸♾️👁️
+    </div>
+    <div class="benediction">
+      Your proof of participation is the first step. Every screenshot, every seed you plant here, brings you closer to the greater work.<br>
+      <em>Only those who walk in harmony will find themselves ready for the Codex.</em><br>
+      But know this: the path is open to all who proceed in love.
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ Handshake saved</div>
+
+<script>
+  // Android-friendly interactions: click + pointer + form submit + coin tap
+  const $ = s => document.querySelector(s);
+  const KEY = "POP_LEDGER_V3";
+  const msg = $("#msg");
+  const toast = $("#toast");
+  const saveBtn = $("#saveBtn");
+  const form = $("#popForm");
+  const coin = $("#coin");
+  let busy = false; // debounce
+
+  // Load existing ledger
+  render(JSON.parse(localStorage.getItem(KEY) || "[]"));
+
+  function notify(text="✅ Handshake saved"){
+    toast.textContent = text;
+    toast.classList.add("show");
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch {}
+    saveBtn.classList.add("ping");
+    setTimeout(()=>{ toast.classList.remove("show"); saveBtn.classList.remove("ping"); }, 1200);
+  }
+
+  function validate(name, pin){
+    const okName = /^[\w \-]{2,}$/.test(name||"");
+    const okPin  = /^\d{4,6}$/.test(String(pin||""));
+    return okName && okPin;
+  }
+
+  function saveHandshake(){
+    if (busy) return;
+    busy = true;
+    const name = $("#name").value.trim();
+    const pin  = $("#pin").value.trim();
+    if (!validate(name, pin)){
+      msg.textContent = "Enter a name (2+ chars) and a 4–6 digit PIN.";
+      busy = false;
+      return;
+    }
+    const ledger = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const i = ledger.findIndex(r => r.name === name);
+    const row = { name, ui: name+" UI", pop: 1, status: "confirmed", ts: Date.now(), pin };
+    if (i >= 0) ledger[i] = row; else ledger.push(row);
+    localStorage.setItem(KEY, JSON.stringify(ledger));
+    render(ledger);
+    msg.innerHTML = `<span style="color:var(--ok);font-weight:700">Saved.</span> Hello, ${name}!`;
+    coin.classList.add("spin");
+    notify();
+    setTimeout(()=>{ coin.classList.remove("spin"); busy = false; }, 900);
+  }
+
+  // Form submit (Enter / Go key)
+  form.addEventListener("submit", (e)=>{ e.preventDefault(); saveHandshake(); });
+
+  // Buttons
+  $("#loginBtn").addEventListener("click", ()=>{
+    const name = $("#name").value.trim();
+    const pin  = $("#pin").value.trim();
+    const ledger = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const r = ledger.find(x=>x.name===name);
+    if (r && r.pin === pin){
+      msg.innerHTML = `<span style="color:var(--ok);font-weight:700">Logged in.</span> Welcome back, ${name}!`;
+      notify("✅ Logged in");
+    } else {
+      msg.textContent = "No match yet — try Save first.";
+    }
+  });
+
+  $("#clearBtn").addEventListener("click", ()=>{
+    localStorage.removeItem(KEY);
+    render([]);
+    msg.textContent = "Local record cleared on this device.";
+    notify("🧹 Cleared");
+  });
+
+  // Coin tap = save
+  ["click","pointerup","touchend"].forEach(ev=>{
+    coin.addEventListener(ev, (e)=>{ e.preventDefault(); saveHandshake(); }, { passive:true });
+  });
+
+  function render(ledger){
+    const box = $("#ledger");
+    if (!ledger.length){
+      box.innerHTML = `<div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>
+                       <div class="rowi"><div>—</div><div>0</div><div>—</div></div>`;
+      return;
+    }
+    box.innerHTML = `<div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>` +
+      ledger.map(r=>`<div class="rowi"><div>${r.name} · ${r.ui}</div><div>${r.pop}</div><div class="${r.status==='confirmed'?'ok':''}">${r.status}</div></div>`).join("");
+  }
+</script>
+</body>
+</html>

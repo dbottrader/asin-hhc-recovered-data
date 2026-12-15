@@ -1,0 +1,255 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>ASIN • Portal Workbench + Codex</title>
+
+<style>
+
+:root{ --bg:#070d16; --panel:#0f1930; --line:#1f2b4a; --ink:#e8f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --gold:#ffd66b; }
+
+*{box-sizing:border-box}
+
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);
+
+     color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+
+.app{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+
+.aside{border-right:1px solid var(--line);padding:16px 14px;overflow:auto;max-height:100vh}
+
+.logo{font-size:18px;font-weight:800;letter-spacing:.2px;margin-bottom:8px}
+
+.nav{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+
+.nav button{all:unset;display:flex;gap:8px;align-items:center;background:#0f1a33;border:1px solid #1c2b4e;
+
+  padding:10px 12px;border-radius:12px;cursor:pointer;transition:box-shadow .8s ease}
+
+.nav button:hover{background:#132447}
+
+.nav button.active{outline:2px solid #2e7;background:#0f2531;box-shadow:0 0 18px 2px rgba(127,230,201,0.25)}
+
+.tag{font-size:10px;color:#bfffe1;border:1px solid #2e7;border-radius:999px;padding:2px 6px;margin-left:auto}
+
+.codex h1{margin:0 0 6px;font-size:18px}
+
+.codex .ghost{color:#97b7c6;font-size:12px;margin-bottom:6px}
+
+.codex h2{margin:14px 0 6px;font-size:14px;color:#cfe9ff;letter-spacing:.08em;text-transform:uppercase}
+
+.codex ul, .codex ol{margin:6px 0 10px 18px}
+
+.codex li{margin:3px 0}
+
+.codex details{background:#0f1a33;border:1px solid #1c2b4e;border-radius:10px;overflow:hidden}
+
+.codex details summary{cursor:pointer;padding:8px 10px;color:#bfeefc}
+
+.codex .vid{padding:8px 10px}
+
+.main{padding:14px 14px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;animation:breath 8s ease-in-out infinite}
+
+@keyframes breath{0%{box-shadow:0 0 0 0 rgba(127,230,201,0.05)}50%{box-shadow:0 0 22px 2px rgba(127,230,201,0.15)}100%{box-shadow:0 0 0 0 rgba(127,230,201,0.05)}}
+
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+
+.pad{padding:12px}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+button.btn{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+
+button.btn:hover{background:#173347}
+
+.info{color:#9ec7d6;font-size:12px}
+
+#frame{width:100%;height:74vh;border:1px solid #1a2a46;border-radius:12px;background:#081529}
+
+.kbd{font:600 11px ui-monospace,Consolas,Menlo,monospace;color:#bfeefc;border:1px solid #214a66;padding:2px 6px;border-radius:6px;margin-left:6px}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="aside">
+
+    <div class="logo">ASIN • Portal Workbench + Codex</div>
+
+    <section class="codex">
+
+      <h1>ASIN Master Codex — Portal Edition</h1>
+
+      <p class="ghost">A living manuscript + device lab. Harmony over disharmony.</p>
+
+      <h2>Core Law</h2>
+
+      <ul><li>Harmony seeks balance across geometry, frequency, and behavior.</li></ul>
+
+      <h2>Design Laws</h2>
+
+      <ol>
+
+        <li>Dual Unity (1/0, linear/cyclic) in balance.</li>
+
+        <li>Sacred Ratios: {1, 5/4, 4/3, 3/2, 5/3, 2, φ, √2, √3}.</li>
+
+        <li>Primitives: seed/flower-of-life, vesica, stars, rings, spirals.</li>
+
+        <li>Breath Dynamics: φ-rate amplitude LFO; BPM pulses.</li>
+
+        <li>Safe-Share: private by default, seal before circulate.</li>
+
+        <li>Truth before Power: integrity → then effect.</li>
+
+      </ol>
+
+      <details class="tutorial" open>
+
+        <summary>🎬 Tutorial</summary>
+
+        <div class="vid">
+
+          <iframe width="100%" height="220"
+
+            src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+
+            title="ASIN Portal Tutorial" frameborder="0"
+
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+
+            allowfullscreen></iframe>
+
+        </div>
+
+      </details>
+
+      <h2>Quickstart</h2>
+
+      <ol>
+
+        <li>Select a device (← / → hotkeys switch tabs).</li>
+
+        <li>Truth Seal Pro (#10.2) can sign/verify/bundle everything.</li>
+
+        <li>Print Proof Sheet → Save as PDF.</li>
+
+      </ol>
+
+    </section>
+
+    <div class="nav" id="nav"></div>
+
+  </aside>
+
+  <main class="main">
+
+    <section class="card">
+
+      <h3 id="title">Device</h3>
+
+      <div class="pad">
+
+        <div class="controls">
+
+          <button class="btn" id="openNew">Open Device in New Tab</button>
+
+          <span class="info" id="hint">—</span>
+
+          <span class="kbd">Hotkeys: ← / →</span>
+
+        </div>
+
+        <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-pointer-lock"></iframe>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+
+(()=>{ 
+
+  const devices = [
+
+    { id:'dev6',  name:'Device #6 — Crop Circle Interpreter (mini)', hint:'Decode geometry → binary → ASCII.', html:`<!doctype html><meta charset=utf-8><title>Device #6 — Mini</title><style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}.row{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}canvas{width:100%;background:#081529;border:1px solid #1a2a46;border-radius:12px}button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}textarea{width:100%;height:140px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}</style><div class=p><h3>Device #6 — Crop Circle Interpreter (mini)</h3><div class=row><div><canvas id=cv width=640 height=640></canvas><div style="margin-top:8px"><button id=spiral>Binary Spiral</button> <button id=decode>Decode</button></div></div><div><div>Binary</div><textarea id=bin></textarea><div>ASCII</div><textarea id=txt></textarea></div></div></div><script>const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,CX=W/2,CY=H/2;function clear(){ctx.fillStyle='#061327';ctx.fillRect(0,0,W,H);}function dot(x,y,r){ctx.beginPath();ctx.fillStyle='#cfefff';ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}function preset(){clear();const R=280;for(let k=0;k<2;k++){for(let i=0;i<120;i++){const t=i*.25+k*Math.PI;const r=i/120*R;dot(CX+Math.cos(t)*r,CY+Math.sin(t)*r,2+1.5*Math.sin(i*.3));}}}function decode(){const turns=6,spt=160,total=turns*spt,R=300,thr=90;const img=ctx.getImageData(0,0,W,H).data;const bits=[];function samp(x,y){x=Math.max(0,Math.min(W-1,Math.round(x)));y=Math.max(0,Math.min(H-1,Math.round(y)));const i=(y*W+x)*4;return img[i]*.2126+img[i+1]*.7152+img[i+2]*.0722;}for(let i=0;i<total;i++){const t=(i/total)*(Math.PI*2*turns), r=(i/total)*R;const L=samp(CX+Math.cos(t)*r,CY+Math.sin(t)*r);bits.push(L<thr?1:0);}const bytes=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let k=0;k<8;k++){b=(b<<1)|(bits[i+k]||0);}bytes.push(b);}const bin=bytes.map(n=>n.toString(2).padStart(8,'0')).join(' ');document.getElementById('bin').value=bin;let ascii='';bytes.forEach(n=> ascii += (n>=32&&n<=126)?String.fromCharCode(n):'\\\\x'+n.toString(16).padStart(2,'0'));document.getElementById('txt').value=ascii;}document.getElementById('spiral').onclick=preset;document.getElementById('decode').onclick=decode;preset();<\/script>` }
+
+  ];
+
+  const $=s=>document.querySelector(s);
+
+  const nav=$('#nav'), title=$('#title'), hint=$('#hint'), frame=$('#frame'), openBtn=$('#openNew');
+
+  let curr=0;
+
+  devices.forEach((d,i)=>{
+
+    const btn=document.createElement('button');
+
+    btn.innerHTML=`<span>${d.name}</span><span class="tag">${d.id}</span>`;
+
+    btn.onclick=()=>select(i);
+
+    nav.appendChild(btn);
+
+  });
+
+  function select(i){
+
+    nav.children[curr]?.classList.remove('active');
+
+    curr=(i+devices.length)%devices.length;
+
+    nav.children[curr].classList.add('active');
+
+    title.textContent=devices[curr].name;
+
+    hint.textContent=devices[curr].hint;
+
+    frame.srcdoc=devices[curr].html;
+
+  }
+
+  window.addEventListener('keydown',e=>{
+
+    if(e.key==='ArrowRight'){select(curr+1);}
+
+    else if(e.key==='ArrowLeft'){select(curr-1);}
+
+  });
+
+  openBtn.onclick=()=>{
+
+    const w=window.open('','_blank');
+
+    if(!w){alert('Popup blocked.');return;}
+
+    w.document.open();w.document.write(devices[curr].html);w.document.close();
+
+  };
+
+  select(curr);
+
+})();
+
+</script>
+
+</body>
+
+</html>

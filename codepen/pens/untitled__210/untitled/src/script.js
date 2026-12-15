@@ -1,0 +1,1 @@
+const HHC_TOKEN_ADDRESS = "0xYourHHCTokenAddressHere";

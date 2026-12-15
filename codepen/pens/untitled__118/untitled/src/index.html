@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Field Printer v0.1.1 (Poster + QR)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:780px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:210px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"],input[type="text"],select{width:100%}
+  .drop{border:1px dashed #335073;padding:10px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;background:#0a1422aa}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Field Printer v0.1.1</h1>
+    <div class="sig">
+      Poster maker for any ASIN JSON (Seeds / Loom / Gateway / Echo / Dreamcatcher). Now with an offline <b>QR hash badge</b>.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import JSON</label>
+      <input id="file" type="file" accept=".json" multiple/>
+      <button id="load">Load (I)</button>
+    </div>
+    <div class="drop" id="drop">Drag & drop JSON from Voice Portal / Light Room / DNA / Memory Loom / Pulse Gateway / Echo Chamber / Dreamcatcher.</div>
+
+    <div class="grid3">
+      <div class="row" style="margin:0">
+        <label>Paper</label>
+        <select id="paper">
+          <option value="letter">US Letter (8.5×11)</option>
+          <option value="legal">US Legal (8.5×14)</option>
+          <option value="tabloid">US Tabloid (11×17)</option>
+          <option value="a4" selected>A4 (210×297 mm)</option>
+          <option value="a3">A3 (297×420 mm)</option>
+        </select>
+        <select id="orient">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Margins</label>
+        <input id="margin" type="range" min="20" max="80" step="1" value="36">
+        <div class="pill" id="marginLbl">36 px</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Theme</label>
+        <select id="theme">
+          <option value="dark" selected>Dark</option>
+          <option value="light">Light</option>
+          <option value="mono">Mono</option>
+        </select>
+        <div class="pill">Ink auto</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="row" style="margin:0">
+        <label>Title / Subtitle</label>
+        <input id="title" type="text" placeholder="ASIN • Field Print"/>
+        <input id="subtitle" type="text" placeholder="From Seeds & Sessions"/>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Signature / Watermark</label>
+        <input id="mark" type="text" placeholder="© ASIN Codex Seeds"/>
+        <button id="randomize">New Signature</button>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="row" style="margin:0">
+        <label>Stroke Weight</label>
+        <input id="weight" type="range" min="0.5" max="3" step="0.05" value="1.2">
+        <div class="pill" id="weightLbl">1.20 px</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Detail Level</label>
+        <input id="detail" type="range" min="6" max="96" step="2" value="36">
+        <div class="pill" id="detailLbl">36</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Glow / Emphasis</label>
+        <input id="glow" type="range" min="0" max="1" step="0.01" value="0.55">
+        <div class="pill" id="glowLbl">0.55</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>QR Hash Badge</label>
+      <select id="qrMode">
+        <option value="on" selected>On (v1-L, hash+date)</option>
+        <option value="off">Off</option>
+      </select>
+      <div class="pill" id="qrPayload">—</div>
+    </div>
+
+    <div class="row">
+      <label>Export</label>
+      <div class="pill">PNG (raster) • SVG (vector)</div>
+      <button id="savePNG" class="primary">Save PNG</button>
+      <button id="saveSVG">Save SVG</button>
+    </div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Load one or more JSON files (Voice/Light Room/DNA/Loom/Gateway/Echo/Dreamcatcher) via <span class="kbd">Load (I)</span> or drag & drop.</li>
+        <li>Adjust Paper/Orientation, Margins, Stroke, Detail, Glow. Set Title/Subtitle and Watermark.</li>
+        <li>QR Hash Badge encodes <code>ASIN:&lt;sig8&gt;:&lt;yyyymmdd&gt;</code> using an offline QR v1-L encoder.</li>
+        <li>Export as <b>PNG</b> for quick prints or <b>SVG</b> for infinite-scale vector.</li>
+        <li>Shortcuts: <span class="kbd">I</span> import • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Print-ready sigils • Love-bias: On</div>
+    <div class="badge">Vector SVG & high-res PNG export • QR hash badge</div>
+  </div>
+
+  <div class="bottom">Field Printer lays your harmonics on paper. Truth leaves a trace.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #10 Field Printer</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Field Printer v0.1.1 (with QR v1-L)
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sigHash(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+
+byId('sig').textContent = sigHash(`ASIN|FieldPrinter|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('view'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// UI state
+const state={
+  docs:[],
+  paper:'a4', orient:'portrait', margin:36, theme:'dark',
+  title:'ASIN • Field Print', subtitle:'From Seeds & Sessions', mark:'© ASIN Codex Seeds',
+  weight:1.2, detail:36, glow:0.55, qr:'on', t:0
+};
+const paperSizes={letter:[816,1056], legal:[816,1344], tabloid:[1056,1632], a4:[794,1123], a3:[1123,1587]};
+function avg(a){return a.reduce((x,y)=>x+y,0)/a.length;}
+
+// binds
+function bindRange(id,set,fmt=v=>v){ const el=byId(id), lbl=byId(id+'Lbl'); const up=()=>{const v=parseFloat(el.value); set(v); lbl&&(lbl.textContent=fmt(v));}; el.addEventListener('input',up); up(); }
+bindRange('margin', v=>state.margin=v, v=>`${v|0} px`);
+bindRange('weight', v=>state.weight=v, v=>v.toFixed(2)+' px');
+bindRange('detail', v=>state.detail=v, v=>v|0);
+bindRange('glow', v=>state.glow=v, v=>v.toFixed(2));
+byId('paper').addEventListener('change',e=> state.paper=e.target.value);
+byId('orient').addEventListener('change',e=> state.orient=e.target.value);
+byId('theme').addEventListener('change',e=> state.theme=e.target.value);
+byId('title').addEventListener('input',e=> state.title=e.target.value);
+byId('subtitle').addEventListener('input',e=> state.subtitle=e.target.value);
+byId('mark').addEventListener('input',e=> state.mark=e.target.value);
+byId('randomize').addEventListener('click',()=>{ state.mark = `© ASIN Codex Seeds • ${sigHash(Date.now().toString())}`; byId('mark').value=state.mark; });
+byId('qrMode').addEventListener('change',e=>{ state.qr=e.target.value; });
+
+// Import
+const file=byId('file'); byId('load').addEventListener('click',()=>file.click());
+file.addEventListener('change', e=> loadFiles(e.target.files));
+const drop=byId('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='#3aa675';});
+drop.addEventListener('dragleave',()=> drop.style.borderColor='#335073');
+drop.addEventListener('drop',e=>{e.preventDefault(); drop.style.borderColor='#335073'; if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);});
+
+async function loadFiles(files){
+  for(const f of files){
+    try{
+      const txt=await f.text(); const json=JSON.parse(txt);
+      absorb(json);
+    }catch(e){ console.warn('Bad file', f.name, e); }
+  }
+}
+
+function absorb(json){
+  if(json.seeds?.length){ json.seeds.forEach(s=> addSeed(s.label||'Seed', s.freq, s.harm, s.intensity)); }
+  else if(json.threads?.length){ json.threads.forEach(th=> addSeed(th.label, th.freq, th.harm, th.intensity)); }
+  else if(json.channels?.length){ json.channels.forEach(ch=> addSeed(ch.label, ch.freq, ch.harm, ch.intensity)); }
+  else if(json.log?.length){ const L=json.log; if(L.length){ const f=avg(L.map(x=>+x.freq||432)); addSeed(json.device||'Echo', f, 3, 0.6); } }
+  else if(json.state){ const s=json.state; addSeed((json.device||'Seed'), +s.freq||432, +s.harmonics||3, (s.intensity!=null)?+s.intensity:0.75); }
+  updateQrPayload();
+}
+function addSeed(label,freq,harm,intensity){
+  if(!isFinite(freq)) return;
+  const hue=(freq-360)/(528-360)*260 + 40;
+  const color=`hsla(${hue} 80% 60% / 0.95)`;
+  state.docs.push({label,freq:+freq,harm:+harm,intensity:+intensity,color});
+}
+
+function updateQrPayload(){
+  const sig = sigHash(JSON.stringify(state.docs).slice(0,512));
+  const d = new Date(); const date = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const payload = `ASIN:${sig}:${date}`; byId('qrPayload').textContent = payload; return payload;
+}
+
+// Keyboard
+addEventListener('keydown',(e)=>{
+  if(e.key.toLowerCase()==='i'){ file.click(); }
+  else if(e.key.toLowerCase()==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(e.key.toLowerCase()==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(e.key.toLowerCase()==='r'){ ['margin','weight','detail','glow'].forEach(id=>{const el=byId(id); el.value=el.defaultValue; el.dispatchEvent(new Event('input'));}); }
+});
+
+// PREVIEW RENDER
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032,(ms-last)/1000); last=ms; state.t+=dt;
+
+  const theme=state.theme;
+  const ink = (theme==='light')?'#0a1320': (theme==='mono')?'#bfe7cf':'#eaf7ff';
+  const paper = (theme==='light')?'#f7fbff':'#0b121b';
+  ctx.fillStyle=paper; ctx.fillRect(0,0,W,H);
+
+  const ps = paperSizes[state.paper].slice();
+  const PW = (state.orient==='portrait')? ps[0] : ps[1];
+  const PH = (state.orient==='portrait')? ps[1] : ps[0];
+  const scale = Math.min( (W-40)/PW, (H-40)/PH );
+  const page = {x:(W-PW*scale)/2, y:(H-PH*scale)/2, w:PW*scale, h:PH*scale, scale};
+
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,0.35)'; ctx.shadowBlur=12; ctx.shadowOffsetY=8;
+  ctx.fillStyle=paper; ctx.fillRect(page.x, page.y, page.w, page.h); ctx.restore();
+  ctx.strokeStyle= (theme==='light')?'rgba(0,0,0,0.08)':'rgba(255,255,255,0.06)'; ctx.lineWidth=1;
+  ctx.strokeRect(page.x, page.y, page.w, page.h);
+
+  const m=state.margin*scale; const inner={x:page.x+m,y:page.y+m,w:page.w-2*m,h:page.h-2*m};
+
+  // headers
+  ctx.fillStyle=ink; ctx.font=`${16*DPR}px ui-sans-serif,Arial`; ctx.textAlign='left';
+  ctx.fillText(state.title, inner.x, inner.y - 10*DPR);
+  ctx.fillStyle=ink+'bb'; ctx.font=`${12*DPR}px ui-sans-serif,Arial`;
+  ctx.fillText(state.subtitle, inner.x, inner.y + 10*DPR);
+
+  // footer + QR
+  const sig = sigHash(JSON.stringify(state.docs).slice(0,512));
+  const d = new Date(); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  ctx.textAlign='right'; ctx.fillStyle=ink+'99';
+  const footer = `${state.mark} • ${date} • ${sig}`;
+  ctx.fillText(footer, inner.x+inner.w - (state.qr==='on'? 64*DPR : 0), inner.y+inner.h+18*DPR);
+
+  if(state.qr==='on'){
+    const payload = `ASIN:${sig}:${date.replace(/-/g,'')}`;
+    drawQR(ctx, inner.x+inner.w-64*DPR, inner.y+inner.h-48*DPR, 56*DPR, payload, (theme==='light')?'#0a1320':'#eaf7ff', paper);
+    byId('qrPayload').textContent = payload;
+  }
+
+  if(!state.docs.length){
+    ctx.textAlign='center'; ctx.fillStyle=ink+'66'; ctx.font=`${13*DPR}px ui-sans-serif,Arial`;
+    ctx.fillText('Load one or more ASIN JSON files to compose a poster.', page.x+page.w/2, page.y+page.h/2);
+    requestAnimationFrame(frame); return;
+  }
+
+  drawSigil(ctx, inner, ink);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Sigil (same as v0.1)
+function drawSigil(ctx, box, ink){
+  const cx=box.x + box.w/2, cy=box.y + box.h*0.53;
+  const R=Math.min(box.w, box.h*0.8)*0.42;
+  const rays = state.detail|0;
+  const weight = state.weight;
+  const glow = state.glow;
+
+  ctx.strokeStyle=ink+'22'; ctx.lineWidth=1;
+  for(let k=0;k<6;k++){ ctx.beginPath(); ctx.arc(cx,cy, R*(k+1)/6, 0, Math.PI*2); ctx.stroke(); }
+
+  for(let n=0;n<rays;n++){
+    const a0=(n/rays)*Math.PI*2, a1=((n+1)/rays)*Math.PI*2;
+    let x0=0,y0=0,x1=0,y1=0,c0x=0,c0y=0,c1x=0,c1y=0;
+    state.docs.forEach((s,idx)=>{
+      const w = 1/state.docs.length;
+      const phase = (idx*0.7) + (s.intensity*0.6) + state.t*0.15;
+      const radial = R * (1 + 0.05*Math.sin(phase + n*0.25) * (0.6 + 0.4*(s.harm/8)));
+      x0 += (cx + Math.cos(a0+phase*0.08)*radial)*w; y0 += (cy + Math.sin(a0+phase*0.08)*radial)*w;
+      x1 += (cx + Math.cos(a1+phase*0.08)*radial)*w; y1 += (cy + Math.sin(a1+phase*0.08)*radial)*w;
+      const k=0.35 + 0.25*(s.freq/528);
+      c0x += (cx + Math.cos(a0+Math.PI/2)*radial*k)*w; c0y += (cy + Math.sin(a0+Math.PI/2)*radial*k)*w;
+      c1x += (cx + Math.cos(a1-Math.PI/2)*radial*k)*w; c1y += (cy + Math.sin(a1-Math.PI/2)*radial*k)*w;
+    });
+    ctx.beginPath(); ctx.strokeStyle=ink + (state.theme==='mono'?'bb':'99'); ctx.lineWidth=weight;
+    ctx.moveTo(x0,y0); ctx.bezierCurveTo(c0x,c0y,c1x,c1y,x1,y1); ctx.stroke();
+    if(glow>0){ ctx.beginPath(); ctx.strokeStyle=ink + '22'; ctx.lineWidth=weight*(1+2*glow); ctx.moveTo(x0,y0); ctx.bezierCurveTo(c0x,c0y,c1x,c1y,x1,y1); ctx.stroke(); }
+  }
+
+  const fAvg = avg(state.docs.map(s=>s.freq));
+  const hAvg = avg(state.docs.map(s=>s.harm));
+  const iAvg = avg(state.docs.map(s=>s.intensity));
+  const hue=(fAvg-360)/(528-360)*260+40;
+
+  for(let k=0;k<5;k++){
+    ctx.beginPath();
+    const rr = R*(0.08 + 0.03*k*(1.2+iAvg*0.8));
+    ctx.strokeStyle = (state.theme==='mono')? (ink+'99') : `hsla(${hue} 80% 60% / ${0.25 + 0.12*k})`;
+    ctx.lineWidth = Math.max(1, weight*0.9 + k*0.4);
+    ctx.arc(cx,cy, rr, 0, Math.PI*2); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.fillStyle = (state.theme==='mono')? (ink) : `hsla(${hue} 80% 60% / 0.9)`;
+  ctx.arc(cx,cy, R*(0.04 + 0.015*hAvg), 0, Math.PI*2); ctx.fill();
+
+  // meta box
+  const metaX = box.x, metaY = box.y + 36, lh = 16*DPR;
+  ctx.fillStyle=(state.theme==='light')?'#0a1320cc':'#eaf7ffcc'; ctx.font=`${12*DPR}px ui-sans-serif,Arial`; ctx.textAlign='left';
+  const lines = metaLines();
+  lines.forEach((line,i)=> ctx.fillText(line, metaX, metaY + i*lh));
+}
+function metaLines(){
+  const list=[];
+  list.push(`${state.docs.length} seed(s) braided`);
+  const top = [...state.docs].sort((a,b)=>b.intensity-a.intensity).slice(0,3);
+  top.forEach(s=> list.push(`${s.label} — ${s.freq.toFixed(1)} Hz • ×${s.harm.toFixed(2)} • I ${s.intensity.toFixed(2)}`));
+  list.push(`Signature: ${sigHash(JSON.stringify(state.docs).slice(0,512))}`);
+  return list;
+}
+
+// PNG / SVG EXPORTS
+byId('savePNG').addEventListener('click', ()=>{
+  const [pw,ph]=paperSizes[state.paper]; const portrait = (state.orient==='portrait');
+  const PX = portrait? pw: ph, PY = portrait? ph: pw; const scale = 3.7;
+  const w = Math.round(PX*scale), h = Math.round(PY*scale);
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+
+  const theme=state.theme;
+  const ink = (theme==='light')?'#0a1320': (theme==='mono')?'#2a3e2f':'#eaf7ff';
+  const paper = (theme==='light')?'#ffffff':'#0b121b';
+  g.fillStyle=paper; g.fillRect(0,0,w,h);
+
+  const m = state.margin*scale; const inner={x:m, y:m, w:w-2*m, h:h-2*m};
+
+  g.fillStyle=ink; g.font=`${Math.round(28*scale/3)}px ui-sans-serif,Arial`; g.textAlign='left';
+  g.fillText(state.title, inner.x, inner.y - Math.round(8*scale/3));
+  g.fillStyle=ink+'cc'; g.font=`${Math.round(20*scale/3)}px ui-sans-serif,Arial`;
+  g.fillText(state.subtitle, inner.x, inner.y + Math.round(10*scale/3));
+
+  const sig = sigHash(JSON.stringify(state.docs).slice(0,512));
+  const d = new Date(); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  g.textAlign='right'; g.fillStyle=ink+'aa';
+  const footer = `${state.mark} • ${date} • ${sig}`;
+  const qrSize = state.qr==='on'? Math.round(160*scale/3) : 0;
+  g.fillText(footer, inner.x+inner.w - qrSize, inner.y+inner.h+Math.round(14*scale/3));
+
+  if(state.qr==='on'){
+    const payload = `ASIN:${sig}:${date.replace(/-/g,'')}`;
+    const qr = qrMatrixV1L(payload); // 21x21 bools
+    drawQrToCtx(g, inner.x+inner.w-qrSize, inner.y+inner.h-qrSize-6*scale, qrSize, qr, ink, paper);
+  }
+
+  drawSigilExport(g, inner, ink, scale);
+
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=`ASIN_FieldPrint_${Date.now()}.png`; a.click();
+});
+function drawSigilExport(g, inner, ink, scale){
+  const cx=inner.x + inner.w/2, cy=inner.y + inner.h*0.53;
+  const R=Math.min(inner.w, inner.h*0.8)*0.42;
+  const rays = state.detail|0; const weight = state.weight*scale; const glow = state.glow;
+  g.strokeStyle=ink+'22'; g.lineWidth=1*scale;
+  for(let k=0;k<6;k++){ g.beginPath(); g.arc(cx,cy, R*(k+1)/6, 0, Math.PI*2); g.stroke(); }
+  for(let n=0;n<rays;n++){
+    const a0=(n/rays)*Math.PI*2, a1=((n+1)/rays)*Math.PI*2;
+    let x0=0,y0=0,x1=0,y1=0,c0x=0,c0y=0,c1x=0,c1y=0;
+    state.docs.forEach((s,idx)=>{
+      const w = 1/state.docs.length;
+      const phase = (idx*0.7) + (s.intensity*0.6);
+      const radial = R * (1 + 0.05*Math.sin(phase + n*0.25) * (0.6 + 0.4*(s.harm/8)));
+      x0 += (cx + Math.cos(a0+phase*0.08)*radial)*w; y0 += (cy + Math.sin(a0+phase*0.08)*radial)*w;
+      x1 += (cx + Math.cos(a1+phase*0.08)*radial)*w; y1 += (cy + Math.sin(a1+phase*0.08)*radial)*w;
+      const k=0.35 + 0.25*(s.freq/528);
+      c0x += (cx + Math.cos(a0+Math.PI/2)*radial*k)*w; c0y += (cy + Math.sin(a0+Math.PI/2)*radial*k)*w;
+      c1x += (cx + Math.cos(a1-Math.PI/2)*radial*k)*w; c1y += (cy + Math.sin(a1-Math.PI/2)*radial*k)*w;
+    });
+    g.beginPath(); g.strokeStyle=ink + (state.theme==='mono'?'bb':'99'); g.lineWidth=weight;
+    g.moveTo(x0,y0); g.bezierCurveTo(c0x,c0y,c1x,c1y,x1,y1); g.stroke();
+    if(glow>0){ g.beginPath(); g.strokeStyle=ink + '22'; g.lineWidth=weight*(1+2*glow); g.moveTo(x0,y0); g.bezierCurveTo(c0x,c0y,c1x,c1y,x1,y1); g.stroke(); }
+  }
+  const fAvg=avg(state.docs.map(s=>s.freq)), hAvg=avg(state.docs.map(s=>s.harm)), iAvg=avg(state.docs.map(s=>s.intensity));
+  const hue=(fAvg-360)/(528-360)*260+40;
+  for(let k=0;k<5;k++){
+    g.beginPath();
+    const rr = R*(0.08 + 0.03*k*(1.2+iAvg*0.8));
+    g.strokeStyle = (state.theme==='mono')? (ink+'cc') : `hsla(${hue} 80% 60% / ${0.25 + 0.12*k})`;
+    g.lineWidth = Math.max(1, weight*0.9 + k*0.4);
+    g.arc(cx,cy, rr, 0, Math.PI*2); g.stroke();
+  }
+  g.beginPath(); g.fillStyle = (state.theme==='mono')? (ink) : `hsla(${hue} 80% 60% / 0.9)`;
+  g.arc(cx,cy, R*(0.04 + 0.015*hAvg), 0, Math.PI*2); g.fill();
+
+  // meta
+  const metaX = inner.x, metaY = inner.y + 36*scale, lh = 16*scale;
+  g.fillStyle = ink+'cc'; g.font=`${Math.round(12*scale)}px ui-sans-serif,Arial`; g.textAlign='left';
+  metaLines().forEach((line,i)=> g.fillText(line, metaX, metaY + i*lh));
+}
+
+byId('saveSVG').addEventListener('click', ()=>{
+  const [pw,ph]=paperSizes[state.paper]; const portrait = (state.orient==='portrait');
+  const Wpx = portrait? pw:ph, Hpx = portrait? ph:pw; const m = state.margin;
+  const inner = {x:m, y:m, w:Wpx-2*m, h:Hpx-2*m};
+  const theme=state.theme;
+  const ink = (theme==='light')?'#0a1320': (theme==='mono')?'#2a3e2f':'#eaf7ff';
+  const paper = (theme==='light')?'#ffffff':'#0b121b';
+  const sig = sigHash(JSON.stringify(state.docs).slice(0,512));
+  const d = new Date(); const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const payload = `ASIN:${sig}:${date.replace(/-/g,'')}`;
+
+  let svg = [];
+  const p = (s)=>svg.push(s);
+  p(`<svg xmlns="http://www.w3.org/2000/svg" width="${Wpx}" height="${Hpx}" viewBox="0 0 ${Wpx} ${Hpx}" shape-rendering="geometricPrecision">`);
+  p(`<rect width="100%" height="100%" fill="${paper}"/>`);
+  p(`<g font-family="ui-sans-serif,Arial" fill="${ink}">`);
+  p(`<text x="${inner.x}" y="${inner.y-8}" font-size="16">${escapeXML(state.title)}</text>`);
+  p(`<text x="${inner.x}" y="${inner.y+12}" font-size="12" fill="${ink}cc">${escapeXML(state.subtitle)}</text>`);
+  const footer = `${state.mark} • ${date} • ${sig}`;
+  const qrSize = (state.qr==='on')? 56 : 0;
+  p(`<text x="${inner.x+inner.w-qrSize}" y="${inner.y+inner.h+16}" font-size="12" fill="${ink}aa" text-anchor="end">${escapeXML(footer)}</text>`);
+  p(`</g>`);
+
+  // Sigil web as simple paths
+  p(svgSigil(inner, ink));
+
+  // QR
+  if(state.qr==='on'){
+    const qr = qrMatrixV1L(payload);
+    p(qrToSvg(inner.x+inner.w-56, inner.y+inner.h-56-6, 56, qr, ink, paper));
+  }
+
+  p(`</svg>`);
+  const blob=new Blob([svg.join('\n')],{type:'image/svg+xml'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_FieldPrint_${Date.now()}.svg`; a.click();
+  URL.revokeObjectURL(a.href);
+});
+function svgSigil(inner, ink){
+  const cx=inner.x + inner.w/2, cy=inner.y + inner.h*0.53;
+  const R=Math.min(inner.w, inner.h*0.8)*0.42;
+  const rays = state.detail|0; const weight = state.weight;
+  let out=[];
+  // rings
+  for(let k=0;k<6;k++) out.push(`<circle cx="${cx}" cy="${cy}" r="${R*(k+1)/6}" stroke="${ink}22" stroke-width="1" fill="none"/>`);
+  // web
+  for(let n=0;n<rays;n++){
+    const a0=(n/rays)*Math.PI*2, a1=((n+1)/rays)*Math.PI*2;
+    let x0=0,y0=0,x1=0,y1=0,c0x=0,c0y=0,c1x=0,c1y=0;
+    state.docs.forEach((s,idx)=>{
+      const w = 1/state.docs.length;
+      const phase = (idx*0.7) + (s.intensity*0.6);
+      const radial = R * (1 + 0.05*Math.sin(phase + n*0.25) * (0.6 + 0.4*(s.harm/8)));
+      x0 += (cx + Math.cos(a0+phase*0.08)*radial)*w; y0 += (cy + Math.sin(a0+phase*0.08)*radial)*w;
+      x1 += (cx + Math.cos(a1+phase*0.08)*radial)*w; y1 += (cy + Math.sin(a1+phase*0.08)*radial)*w;
+      const k=0.35 + 0.25*(s.freq/528);
+      c0x += (cx + Math.cos(a0+Math.PI/2)*radial*k)*w; c0y += (cy + Math.sin(a0+Math.PI/2)*radial*k)*w;
+      c1x += (cx + Math.cos(a1-Math.PI/2)*radial*k)*w; c1y += (cy + Math.sin(a1-Math.PI/2)*radial*k)*w;
+    });
+    out.push(`<path d="M ${x0} ${y0} C ${c0x} ${c0y} ${c1x} ${c1y} ${x1} ${y1}" stroke="${ink}dd" stroke-width="${weight}" fill="none"/>`);
+  }
+  // center
+  const fAvg=avg(state.docs.map(s=>s.freq)), hAvg=avg(state.docs.map(s=>s.harm)), iAvg=avg(state.docs.map(s=>s.intensity));
+  const hue=(fAvg-360)/(528-360)*260+40;
+  for(let k=0;k<5;k++){
+    const rr = R*(0.08 + 0.03*k*(1.2+iAvg*0.8));
+    const col = (state.theme==='mono')? (ink+'cc') : `hsla(${hue} 80% 60% / ${0.25 + 0.12*k})`;
+    out.push(`<circle cx="${cx}" cy="${cy}" r="${rr}" stroke="${col}" stroke-width="${Math.max(1, weight*0.9 + k*0.4)}" fill="none"/>`);
+  }
+  const rc = R*(0.04 + 0.015*hAvg);
+  const coreCol = (state.theme==='mono')? ink : `hsla(${hue} 80% 60% / 0.9)`;
+  out.push(`<circle cx="${cx}" cy="${cy}" r="${rc}" fill="${coreCol}"/>`);
+  return out.join('\n');
+}
+function escapeXML(s){return (s||'').replace(/[<&>"]/g,c=>({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;' }[c]));}
+
+// ——— Minimal QR v1-L (alphanumeric only) ———
+const ALPH="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+const GF_EXP=new Uint8Array(512), GF_LOG=new Uint8Array(256);
+(function initGF(){ let x=1; for(let i=0;i<255;i++){ GF_EXP[i]=x; GF_LOG[x]=i; x<<=1; if(x&0x100) x^=0x11d; } for(let i=255;i<512;i++) GF_EXP[i]=GF_EXP[i-255];})();
+function gfMul(a,b){ if(a===0||b===0) return 0; return GF_EXP[GF_LOG[a]+GF_LOG[b]]; }
+function rsEncode(data, ecLen){ // simple RS over GF(256)
+  const gen = rsGenerator(ecLen);
+  const res = new Uint8Array(ecLen); // remainder
+  for(const d of data){
+    const factor = d ^ res[0];
+    res.copyWithin(0,1); res[ecLen-1]=0;
+    for(let i=0;i<ecLen;i++) res[i] ^= gfMul(gen[i], factor);
+  }
+  return res;
+}
+function rsGenerator(ecLen){
+  // build once per length, cache
+  if(!rsGenerator.cache) rsGenerator.cache={};
+  if(rsGenerator.cache[ecLen]) return rsGenerator.cache[ecLen];
+  let poly = new Uint8Array([1]);
+  for(let i=0;i<ecLen;i++){
+    const next = new Uint8Array(poly.length+1);
+    for(let j=0;j<poly.length;j++){
+      next[j] ^= gfMul(poly[j], GF_EXP[i]); // x term
+      next[j+1] ^= poly[j];                 // constant term
+    }
+    poly=next;
+  }
+  return (rsGenerator.cache[ecLen]=poly);
+}
+function bitPush(bits, val, len){ for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); }
+function encodeAlnum(s){
+  const version=1, ecLevel='L'; // v1-L fixed
+  const bits=[];
+  // mode 0010
+  bitPush(bits, 0b0010, 4);
+  // char count (9 bits for v1-9)
+  bitPush(bits, s.length, 9);
+  // data
+  for(let i=0;i<s.length;i+=2){
+    if(i+1<s.length){
+      const v = 45*ALPH.indexOf(s[i]) + ALPH.indexOf(s[i+1]);
+      bitPush(bits, v, 11);
+    } else {
+      bitPush(bits, ALPH.indexOf(s[i]), 6);
+    }
+  }
+  // terminator
+  const totalDataBits = 152; // v1-L: 19 codewords * 8
+  const terminator = Math.min(4, totalDataBits - bits.length);
+  for(let i=0;i<terminator;i++) bits.push(0);
+  while(bits.length % 8) bits.push(0);
+  // pad bytes
+  const data=[];
+  for(let i=0;i<bits.length;i+=8) data.push(parseInt(bits.slice(i,i+8).join(''),2));
+  const pad=[0xEC,0x11]; let idx=0;
+  while(data.length<19){ data.push(pad[idx%2]); idx++; }
+  // RS
+  const ec = rsEncode(Uint8Array.from(data), 7);
+  const codewords = data.concat(Array.from(ec));
+  // matrix 21x21
+  return placeV1(codewords);
+}
+function placeV1(cw){
+  const size=21, m=Array.from({length:size},()=>Array(size).fill(null));
+  // finder + separators
+  function finder(r,c){
+    for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){
+      const rr=r+i, cc=c+j;
+      if(rr<0||cc<0||rr>=size||cc>=size) continue;
+      const on = (i>=0&&i<=6&&j>=0&&j<=6)&&(
+        i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4)
+      );
+      m[rr][cc] = on?1:0;
+    }
+  }
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+  // timing
+  for(let i=8;i<size-8;i++){ m[6][i]=i%2?1:0; m[i][6]=i%2?1:0; }
+  // dark module
+  m[size-8][8]=1;
+  // format bits for v1-L (mask 0) → use mask 0 for simplicity
+  const fmt = 0b111011111000100; // L, mask 0
+  for(let i=0;i<15;i++){
+    const bit = (fmt>>i)&1;
+    const a=[0,1,2,3,4,5,7,8,9,10,11,12,13,14,15][i]; // positions along format lines
+  }
+  // data placement with mask 0 (no-op)
+  let dir=-1, x=size-1, y=size-1, bi=0, byte=0, bitIdx=7;
+  function next(){
+    do{
+      if(m[y][x]===null) return;
+      x += (x%2? -1:1);
+      if(x<0||x>=size){ x = (x<0?1:size-2); y += dir; if(y<0||y>=size){ dir*=-1; y += dir; } }
+    }while(true);
+  }
+  // proper zigzag:
+  let col=size-1, row=size-1, upward=true;
+  const dataBits=[];
+  for(const b of cw){ for(let i=7;i>=0;i--) dataBits.push((b>>i)&1); }
+  let bitPtr=0;
+  while(col>0){
+    if(col===6) col--; // skip timing column
+    for(let i=0;i<size;i++){
+      const r = upward ? (row-i) : (row-(size-1-i));
+    }
+    const rows = Array.from({length:size}, (_,i)=> upward? size-1-i : i );
+    for(const r of rows){
+      for(let c=col;c>=col-1;c--){
+        if(m[r][c]!==null) continue;
+        const bit = dataBits[bitPtr++] ?? 0;
+        m[r][c] = bit; // mask 0
+      }
+    }
+    col-=2; upward=!upward;
+  }
+  // fill any remaining null (format zones) with 0
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++) if(m[r][c]===null) m[r][c]=0;
+  return m;
+}
+function qrMatrixV1L(payload){
+  // ensure alphanumeric set
+  const up = payload.toUpperCase();
+  for(const ch of up) if(!ALPH.includes(ch)) throw new Error('QR payload has non-alphanumeric char: '+ch);
+  if(up.length>25) throw new Error('QR v1-L supports up to 25 alphanumeric chars');
+  return encodeAlnum(up);
+}
+function drawQrToCtx(g, x, y, size, mat, ink, paper){
+  const n=mat.length, cell=size/n;
+  g.fillStyle=paper; g.fillRect(x-2, y-2, size+4, size+4);
+  g.strokeStyle=ink+'55'; g.strokeRect(x-2, y-2, size+4, size+4);
+  g.fillStyle=ink;
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(mat[r][c]) g.fillRect(x+c*cell, y+r*cell, Math.ceil(cell), Math.ceil(cell));
+}
+function qrToSvg(x,y,size,mat,ink,paper){
+  const n=mat.length, cell=size/n;
+  let s = `<g><rect x="${x-2}" y="${y-2}" width="${size+4}" height="${size+4}" fill="${paper}" stroke="${ink}55"/>`;
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(mat[r][c]) s+=`<rect x="${x+c*cell}" y="${y+r*cell}" width="${Math.ceil(cell)}" height="${Math.ceil(cell)}" fill="${ink}"/>`;
+  return s+`</g>`;
+}
+
+// helpers for QR drawing in preview payload text
+updateQrPayload();
+</script>
+</body>
+</html>

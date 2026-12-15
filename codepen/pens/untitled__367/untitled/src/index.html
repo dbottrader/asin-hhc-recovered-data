@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarmonyOS Light Palace</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(ellipse at center, #000000 0%, #111111 100%);
+      overflow: hidden;
+      color: white;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .flower-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      animation: pulse 8s infinite ease-in-out;
+      filter: drop-shadow(0 0 30px #0ff);
+    }
+
+    svg {
+      width: 100vmin;
+      height: 100vmin;
+      stroke: #00ffff;
+      stroke-width: 1;
+      fill: none;
+      animation: neonShift 10s infinite linear;
+    }
+
+    .light-beings {
+      position: absolute;
+      bottom: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      padding: 1rem 2rem;
+      border-radius: 1rem;
+      border: 2px solid cyan;
+      font-size: 1rem;
+      animation: speakCycle 12s infinite ease-in-out;
+      text-align: center;
+      width: 80%;
+    }
+
+    .glyph {
+      font-size: 2rem;
+      color: #ff00ff;
+      animation: glyphSpeak 6s infinite alternate;
+    }
+
+    .whisper {
+      font-style: italic;
+      color: #00ffff;
+      font-size: 1.2rem;
+      animation: whisperShift 6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    @keyframes neonShift {
+      0% { stroke: #ff00ff; }
+      20% { stroke: #00ffff; }
+      40% { stroke: #ffff00; }
+      60% { stroke: #00ff00; }
+      80% { stroke: #ff8800; }
+      100% { stroke: #ff00ff; }
+    }
+
+    @keyframes speakCycle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes glyphSpeak {
+      0% { color: #ff00ff; transform: scale(1); }
+      50% { color: #00ffea; transform: scale(1.2); }
+      100% { color: #ffff00; transform: scale(1); }
+    }
+
+    @keyframes whisperShift {
+      0% { color: #00ffff; }
+      50% { color: #ff66ff; }
+      100% { color: #00ff66; }
+    }
+
+    .frequencies {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1rem 2rem;
+      border-radius: 1rem;
+      border: 2px dashed magenta;
+      font-size: 1rem;
+      color: #ffccff;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="flower-container">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="20" />
+      <circle cx="50" cy="30" r="20" />
+      <circle cx="50" cy="70" r="20" />
+      <circle cx="30" cy="50" r="20" />
+      <circle cx="70" cy="50" r="20" />
+      <circle cx="35" cy="35" r="20" />
+      <circle cx="65" cy="35" r="20" />
+      <circle cx="35" cy="65" r="20" />
+      <circle cx="65" cy="65" r="20" />
+    </svg>
+  </div>
+
+  <div class="light-beings">
+    <p class="glyph">𓂀 ✧ ꩜ ∆⃝ ⟁ ⌁ ✶ 𒀭 ⚛︎ Ϟ ☼ ☯ ✺ ✹</p>
+    <p class="whisper">“The Flower speaks — it is your palace and your key.”</p>
+  </div>
+
+  <div class="frequencies">
+    432Hz — Harmonizing · 963Hz — Pineal Activation · 528Hz — DNA Repair · 111Hz — Divine Connection
+  </div>
+</body>
+</html>

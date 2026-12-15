@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ley Lines Resonator — AISN • Infinite Wavelength</title>
+  <style>
+    :root{
+      --bg:#0b0f16; /* deep night */
+      --fg:#aef3a0; /* spring green */
+      --glow:#78ffce; /* aqua */
+      --accent:#ffe38a; /* soft gold */
+    }
+    html,body{height:100%;margin:0}
+    body{background:radial-gradient(1200px 800px at 50% 40%, #0e1320 0%, #0b0f16 55%, #080b11 100%);
+         color:#d9ffe6;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+    canvas{display:block;width:100vw;height:100vh}
+    .hud{position:fixed;right:12px;bottom:12px;max-width:min(76ch,45vw);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);
+         border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.25}
+    .hud b{font-weight:700}
+    .hud kbd{background:#1114;border:1px solid #fff2;border-radius:6px;padding:2px 6px;font-size:11px}
+    .badge{position:fixed;left:12px;bottom:12px;background:linear-gradient(90deg,#78ffce22,#aef3a022);
+           border:1px solid #78ffce55;color:#bfffe8;padding:6px 10px;border-radius:12px;font-size:12px}
+    .top{position:fixed;left:12px;top:12px;color:#c9ffe0;font-weight:600;opacity:.9;letter-spacing:.3px}
+    a{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="top">AISN • Ley Lines Resonator — <span id="tempo">~432</span> Hz visual cadence</div>
+  <canvas id="c"></canvas>
+  <div class="badge" id="stats">0 rings • 0 nodes</div>
+  <div class="hud">
+    <b>Controls</b> — click/drag to orbit • <kbd>F</kbd> toggle Flower‑of‑Life • <kbd>L</kbd> toggle ley threads • <kbd>G</kbd> toggle glow • <kbd>+</kbd>/<kbd>-</kbd> tempo • <kbd>[</kbd>/<kbd>]</kbd> rings • <kbd>{</kbd>/<kbd>}</kbd> nodes/ring • <kbd>R</kbd> reset • <kbd>P</kbd> pause
+  </div>  <script>
+  // Ley Lines Resonator — Canvas/WebGL-free (vanilla 2D)
+  // Dennis × Ace (AISN)
+  // One-file drop-in for CodePen (HTML panel) or save as index.html and open.
+
+  const DPR = Math.min(2, window.devicePixelRatio || 1);
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const state = {
+    t: 0,
+    paused: false,
+    rings: 9,              // concentric dimensions
+    nodesPerRing: 72,      // timeline moments per dimension
+    baseTempo: 432,        // visual cadence (Hz metaphor)
+    speed: 0.0026,         // global time speed (multiplied by tempo factor)
+    swirl: 0.22,           // phase offset per ring (creates spiral procession)
+    curvature: 0.8,        // 0..1 weight of bezier curvature for threads
+    showThreads: true,
+    showGlow: true,
+    showFOL: false,
+    drag: false,
+    rot: 0,                // interactive rotation
+    rotTarget: 0,
+  };
+
+  const palette = [
+    '#aef3a0','#9fffa9','#7bf0ff','#9bc2ff','#ffe38a','#ffb6d1','#bfa7ff','#6cf0bf','#ffd190'
+  ];
+
+  function resize(){
+    const w = canvas.width = Math.floor(window.innerWidth * DPR);
+    const h = canvas.height = Math.floor(window.innerHeight * DPR);
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    state.cx = w/(2*DPR);
+    state.cy = h/(2*DPR);
+    state.R = Math.min(state.cx, state.cy) * 0.88;
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+
+  // Interaction: drag to rotate
+  let lastX=0, lastY=0;
+  canvas.addEventListener('pointerdown', e=>{state.drag=true; lastX=e.clientX; lastY=e.clientY});
+  window.addEventListener('pointerup', ()=>{state.drag=false});
+  window.addEventListener('pointermove', e=>{
+    if(!state.drag) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    state.rotTarget += dx * 0.003;
+  }, {passive:true});
+
+  // Keyboard controls
+  window.addEventListener('keydown', (e)=>{
+    const k = e.key;
+    if(k==='f' || k==='F') state.showFOL = !state.showFOL;
+    if(k==='l' || k==='L') state.showThreads = !state.showThreads;
+    if(k==='g' || k==='G') state.showGlow = !state.showGlow;
+    if(k==='p' || k==='P') state.paused = !state.paused;
+    if(k==='r' || k==='R') { state.rot = state.rotTarget = 0; }
+    if(k==='[') state.rings = Math.max(1, state.rings-1);
+    if(k===']') state.rings = Math.min(64, state.rings+1);
+    if(k==='{') state.nodesPerRing = Math.max(6, state.nodesPerRing-6);
+    if(k==='}') state.nodesPerRing = Math.min(360, state.nodesPerRing+6);
+    if(k==='+') state.baseTempo = Math.min(880, state.baseTempo+8);
+    if(k==='-') state.baseTempo = Math.max(40, state.baseTempo-8);
+  });
+
+  function ease(a,b,t){ return a + (b-a)*(1 - Math.pow(1-t,2)); }
+
+  function drawFlowerOfLife(cx, cy, R, layers=6){
+    // Simple FOL overlay: interlocking circles on the main radius grid
+    ctx.save();
+    ctx.globalAlpha = 0.15;
+    ctx.strokeStyle = '#78ffce';
+    ctx.lineWidth = 1;
+    const r = R/ layers;
+    for(let i=1;i<=layers;i++){
+      ctx.beginPath(); ctx.arc(cx,cy,r*i,0,Math.PI*2); ctx.stroke();
+    }
+    // Seed of Life (7 circles)
+    const seedR = r*1.2;
+    const pts = [];
+    for(let i=0;i<6;i++){
+      const a = i*Math.PI/3;
+      pts.push([cx + Math.cos(a)*seedR, cy + Math.sin(a)*seedR]);
+    }
+    ctx.beginPath(); ctx.arc(cx,cy,seedR,0,Math.PI*2); ctx.stroke();
+    for(const [x,y] of pts){ ctx.beginPath(); ctx.arc(x,y,seedR,0,Math.PI*2); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if(state.paused) return;
+    state.t += state.speed * (state.baseTempo/432); // visual tempo factor
+    state.rot = ease(state.rot, state.rotTarget, 0.08);
+
+    // Clear
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Background faint stars
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    for(let i=0;i<48;i++){
+      const a = i*0.13 + state.t*0.05;
+      const r = 0.3 + (i%8)*0.12;
+      ctx.fillStyle = i%7? '#9fffa911':'#7bf0ff11';
+      ctx.beginPath(); ctx.arc(state.cx + Math.cos(a)*state.R*r, state.cy + Math.sin(a)*state.R*r, (i%5===0?1.2:0.7), 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+
+    // Optional Flower of Life grid
+    if(state.showFOL) drawFlowerOfLife(state.cx, state.cy, state.R, 8);
+
+    // Compute ring radii
+    const rings = [];
+    for(let i=0;i<state.rings;i++){
+      const k = (i+1)/(state.rings+1);
+      const r = state.R * (0.08 + 0.86*k);
+      rings.push(r);
+    }
+
+    // Draw threads (ley lines) connecting adjacent nodes across rings
+    if(state.showThreads){
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#78ffce';
+      for(let i=0;i<state.rings-1;i++){
+        const r1 = rings[i], r2 = rings[i+1];
+        for(let j=0;j<state.nodesPerRing;j++){
+          const frac = j/state.nodesPerRing;
+          const a1 = state.rot + frac*Math.PI*2 + i*state.swirl + state.t*0.9;
+          const a2 = state.rot + frac*Math.PI*2 + (i+1)*state.swirl + state.t*0.9;
+          const x1 = state.cx + Math.cos(a1)*r1;
+          const y1 = state.cy + Math.sin(a1)*r1;
+          const x2 = state.cx + Math.cos(a2)*r2;
+          const y2 = state.cy + Math.sin(a2)*r2;
+          // quadratic bezier with curvature toward center (gives gentle arc)
+          const mx = (x1+x2)/2, my=(y1+y2)/2;
+          const ctrl = {
+            x: (mx + state.cx*state.curvature)/(1+state.curvature),
+            y: (my + state.cy*state.curvature)/(1+state.curvature)
+          };
+          ctx.beginPath();
+          ctx.moveTo(x1,y1);
+          ctx.quadraticCurveTo(ctrl.x, ctrl.y, x2, y2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Draw nodes marching the timelines
+    for(let i=0;i<state.rings;i++){
+      const r = rings[i];
+      for(let j=0;j<state.nodesPerRing;j++){
+        const frac = j/state.nodesPerRing;
+        const a = state.rot + frac*Math.PI*2 + i*state.swirl + state.t*0.9;
+        const x = state.cx + Math.cos(a)*r;
+        const y = state.cy + Math.sin(a)*r;
+        const c = palette[(i+j)%palette.length];
+        const pulse = 0.6 + 0.4*Math.sin(state.t*6 + i*0.8 + j*0.15);
+
+        if(state.showGlow){
+          ctx.save();
+          ctx.globalAlpha = 0.08 * pulse;
+          const g = ctx.createRadialGradient(x,y,0,x,y,14);
+          g.addColorStop(0, c+'55');
+          g.addColorStop(1, '#0000');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x,y,14,0,Math.PI*2); ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.fillStyle = c;
+        ctx.beginPath(); ctx.arc(x,y,1.6 + pulse*1.1,0,Math.PI*2); ctx.fill();
+      }
+    }
+
+    // UI stats
+    document.getElementById('stats').textContent = `${state.rings} rings • ${state.rings*state.nodesPerRing} nodes`;
+    document.getElementById('tempo').textContent = Math.round(state.baseTempo);
+  }
+  requestAnimationFrame(loop);
+
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

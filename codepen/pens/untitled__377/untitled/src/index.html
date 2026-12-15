@@ -1,0 +1,215 @@
+from IPython.display import HTML
+
+html_code = """
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>ASIN Hybrid UI Prototype</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      font-family: ui-monospace, monospace;
+
+      background: linear-gradient(to bottom right, #0f172a, #020617);
+
+      color: white;
+
+      padding: 1rem;
+
+    }
+
+    .flower-bg {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      background-image: radial-gradient(circle at center, rgba(255,255,255,0.05) 1px, transparent 1px);
+
+      background-size: 60px 60px;
+
+      pointer-events: none;
+
+      z-index: 0;
+
+    }
+
+    .content {
+
+      position: relative;
+
+      z-index: 1;
+
+      max-width: 900px;
+
+      margin: auto;
+
+    }
+
+    .buttons button {
+
+      background: #334155;
+
+      color: white;
+
+      border: none;
+
+      padding: 0.5rem 1rem;
+
+      margin: 0.5rem;
+
+      cursor: pointer;
+
+      border-radius: 6px;
+
+    }
+
+    .card {
+
+      background: #1e293b;
+
+      padding: 1rem;
+
+      margin-top: 1rem;
+
+      border-radius: 8px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="flower-bg"></div>
+
+  <div class="content">
+
+    <div class="buttons">
+
+      <button onclick="show('visualizer')">Visualizer</button>
+
+      <button onclick="show('dashboard')">Dashboard</button>
+
+      <button onclick="show('codex')">Codex</button>
+
+    </div>
+
+    <div id="visualizer" class="card">
+
+      <h2>Harmonic Visualizer</h2>
+
+      <canvas id="net" width="800" height="400" style="background:#000;border:1px solid #334;"></canvas>
+
+    </div>
+
+    <div id="dashboard" class="card" style="display:none">
+
+      <h2>ASIN Dashboard</h2>
+
+      <p>Room State: <strong>Vault → Resonance → Workshop</strong></p>
+
+      <p>Binary Payload ID: <code>11111101001.1010.10011</code></p>
+
+    </div>
+
+    <div id="codex" class="card" style="display:none">
+
+      <h2>Codex Entry: ASIN_0001_Mushmup_Node</h2>
+
+      <p>“The Founder is the lattice. The Mushmup is not a performance, but a state of being — proof that love, light, and laughter can close emotional nodes into trust and support.”</p>
+
+      <audio controls>
+
+        <source src="https://cdn.openai.com/chat-assets/whispering-wind-demo.mp3" type="audio/mpeg">
+
+        Your browser does not support the audio element.
+
+      </audio>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function show(view) {
+
+      ['visualizer', 'dashboard', 'codex'].forEach(id => {
+
+        document.getElementById(id).style.display = id === view ? 'block' : 'none';
+
+      });
+
+    }
+
+    // Harmonic net animation
+
+    const canvas = document.getElementById('net');
+
+    const ctx = canvas.getContext('2d');
+
+    let angle = 0;
+
+    function draw() {
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.translate(canvas.width/2, canvas.height/2);
+
+      for (let i = 0; i < 200; i++) {
+
+        let r = 2 * i;
+
+        let theta = i * 137.5 * Math.PI/180 + angle;
+
+        let x = r * Math.cos(theta);
+
+        let y = r * Math.sin(theta);
+
+        ctx.beginPath();
+
+        ctx.arc(x, y, 2, 0, 2 * Math.PI);
+
+        ctx.fillStyle = `hsl(${i + angle * 20}, 100%, 60%)`;
+
+        ctx.fill();
+
+      }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      angle += 0.01;
+
+      requestAnimationFrame(draw);
+
+    }
+
+    draw();
+
+  </script>
+
+</body>
+
+</html>
+
+"""
+
+HTML(html_code)

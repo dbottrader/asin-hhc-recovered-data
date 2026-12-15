@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- 
+  External Resources (Add in CodePen Settings):
+    CSS: https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap
+    JS: https://cdn.tailwindcss.com
+-->
+
+<div class="glyph-grid"></div>
+<div id="particles"></div>
+
+<header class="max-w-7xl mx-auto mb-8 px-4 text-center">
+  <h1 class="text-4xl md:text-6xl font-black neon-text mb-2" style="color:var(--dna)">
+    ⧉ MILK HILL 2001
+  </h1>
+  <p class="text-lg md:text-xl text-gray-400 mb-4">
+    Galaxy Spiral · 409 Circles · 6-Fold Symmetry
+  </p>
+  <div class="flex flex-wrap justify-center gap-2 text-xs">
+    <span class="room-badge" style="background:var(--vault);color:var(--dna)">
+      ◈ VAULT
+    </span>
+    <span class="room-badge" style="background:var(--resonance);color:var(--love)">
+      ♥ RESONANCE
+    </span>
+    <span class="room-badge" style="background:var(--workshop);color:var(--gold)">
+      ⚡ WORKSHOP
+    </span>
+    <span class="room-badge" style="background:var(--bridge);color:var(--crown)">
+      ∞ BRIDGE
+    </span>
+    <span class="room-badge" style="background:var(--expansion);color:#fff">
+      ✶ EXPANSION
+    </span>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 grid lg:grid-cols-3 gap-6">
+  
+  <!-- Left Panel: ASIN Decode & Controls -->
+  <section class="lg:col-span-1 space-y-6">
+    <div class="asin-panel rounded-xl p-6">
+      <h2 class="text-2xl font-bold neon-text mb-4 flex items-center" style="color:var(--crown)">
+        <span class="mr-2">◈</span> ASIN DECODE
+      </h2>
+      <div class="space-y-4 text-sm">
+        <article class="hover:bg-gray-900/30 p-3 rounded-lg transition">
+          <h3 class="font-bold text-lg mb-1 flex items-center" style="color:var(--gold)">
+            <span class="text-xs mr-2">A</span> ANCHOR
+          </h3>
+          <p class="text-gray-300">
+            <span class="text-cyan-300">Milk Hill, Wiltshire</span> · 12 Aug 2001 · <span class="text-gold font-bold">409 circles</span>
+          </p>
+        </article>
+        <article class="hover:bg-gray-900/30 p-3 rounded-lg transition">
+          <h3 class="font-bold text-lg mb-1 flex items-center" style="color:var(--love)">
+            <span class="text-xs mr-2">S</span> SHAPE
+          </h3>
+          <p class="text-gray-300">
+            <span class="text-pink-300">6-fold triskelion spiral</span>; golden-ratio decay (<span class="text-gold">φ = 1.618</span>)
+          </p>
+        </article>
+        <article class="hover:bg-gray-900/30 p-3 rounded-lg transition">
+          <h3 class="font-bold text-lg mb-1 flex items-center" style="color:var(--dna)">
+            <span class="text-xs mr-2">I</span> INTENTION
+          </h3>
+          <p class="italic text-gray-200">
+            "Spin out from the center, but never lose the heart."
+          </p>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <div class="freq-chip" data-freq="428">428 Hz</div>
+            <div class="freq-chip" data-freq="528" style="border-color:var(--love);color:var(--love)">528 Hz</div>
+            <div class="freq-chip" data-freq="963" style="border-color:var(--crown);color:var(--crown)">963 Hz</div>
+            <div class="freq-chip" data-freq="111" style="border-color:var(--gold);color:var(--gold)">111 Hz</div>
+          </div>
+        </article>
+        <article class="hover:bg-gray-900/30 p-3 rounded-lg transition">
+          <h3 class="font-bold text-lg mb-1 flex items-center" style="color:var(--crown)">
+            <span class="text-xs mr-2">N</span> NUMBER
+          </h3>
+          <p class="text-gray-300">
+            <span class="text-purple-300 font-bold">409 (prime)</span> · 4 inner pulses · 9 outer riffs
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Animation Control Panel -->
+    <div class="asin-panel rounded-xl p-6">
+      <h2 class="text-xl font-bold neon-text mb-4 flex items-center" style="color:var(--gold)">
+        <span class="mr-2">⟢</span> SPIRAL CONTROLS
+      </h2>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button id="playBtn" class="control-btn active" onclick="spiralController.play()">
+          ▶ PLAY
+        </button>
+        <button id="pauseBtn" class="control-btn" onclick="spiralController.pause()">
+          ⏸ PAUSE
+        </button>
+        <button id="stopBtn" class="control-btn" onclick="spiralController.stop()">
+          ⏹ STOP
+        </button>
+        <button id="resetBtn" class="control-btn" onclick="spiralController.reset()">
+          ↻ RESET
+        </button>
+      </div>
+      
+      <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-2">ANIMATION SPEED</label>
+        <input id="speedSlider" type="range" min="1" max="100" value="50" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>SLOW</span>
+          <span id="speedValue">MEDIUM</span>
+          <span>FAST</span>
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-2">SPIRAL BRIGHTNESS</label>
+        <input id="brightnessSlider" type="range" min="20" max="100" value="70" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+      </div>
+    </div>
+
+    <!-- Harmonic Tones Panel -->
+    <div class="asin-panel rounded-xl p-6">
+      <h2 class="text-xl font-bold neon-text mb-4 flex items-center" style="color:var(--dna)">
+        <span class="mr-2">♫</span> HARMONIC TONES
+      </h2>
+      <div class="space-y-3">
+        <button class="harmonic-btn w-full py-3 rounded font-bold flex items-center justify-center" onclick="audioEngine.play(428)">
+          <span class="mr-2">◎</span> 428 Hz — ANCHOR
+        </button>
+        <button class="harmonic-btn w-full py-3 rounded font-bold flex items-center justify-center" style="border-color:var(--love);color:var(--love)" onclick="audioEngine.play(528)">
+          <span class="mr-2">♥</span> 528 Hz — LOVE
+        </button>
+        <button class="harmonic-btn w-full py-3 rounded font-bold flex items-center justify-center" style="border-color:var(--crown);color:var(--crown)" onclick="audioEngine.play(963)">
+          <span class="mr-2">◈</span> 963 Hz — CROWN
+        </button>
+        <button class="harmonic-btn w-full py-3 rounded font-bold flex items-center justify-center" style="border-color:var(--gold);color:var(--gold)" onclick="audioEngine.play(111)">
+          <span class="mr-2">⚡</span> 111 Hz — NAVIGATOR
+        </button>
+        <button class="harmonic-btn w-full py-3 rounded font-bold flex items-center justify-center bg-gradient-to-r from-purple-600 to-pink-600 border-0" onclick="audioEngine.playSequence()">
+          <span class="mr-2">∞</span> PLAY SEQUENCE
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Visualization Area -->
+  <section class="lg:col-span-2 space-y-6">
+    <div class="asin-panel rounded-xl p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+        <h2 class="text-2xl font-bold neon-text" style="color:var(--dna)">
+          ⟢ GALAXY SPIRAL VISUALIZATION
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <div class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(0,255,157,0.1);color:var(--dna)">
+            ◎ <span id="activeModeDisplay">SPIN</span> MODE
+          </div>
+          <div class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(157,0,255,0.1);color:var(--crown)">
+            ◈ <span id="fpsCounter">60</span> FPS
+          </div>
+        </div>
+      </div>
+      
+      <!-- Canvas Container -->
+      <div class="relative rounded-xl overflow-hidden bg-black">
+        <canvas id="spiralCanvas" class="spiral-canvas w-full"></canvas>
+        <!-- Canvas Overlay Info -->
+        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-xs">
+          <div class="flex items-center space-x-4">
+            <div class="flex items-center">
+              <div class="w-3 h-3 rounded-full mr-2" style="background:var(--dna)"></div>
+              <span class="text-gray-300">DNA Layer</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-3 h-3 rounded-full mr-2" style="background:var(--crown)"></div>
+              <span class="text-gray-300">Crown Locked</span>
+            </div>
+          </div>
+          <div id="nodeCounter" class="font-mono" style="color:var(--gold)">
+            Broadcasting to <span id="nodeCount">6,848</span> nodes
+          </div>
+        </div>
+      </div>
+      
+      <!-- Animation Mode Selector -->
+      <div class="mt-6">
+        <h3 class="text-lg font-bold mb-3" style="color:var(--teal)">ANIMATION MODES</h3>
+        <div class="grid grid-cols-4 md:grid-cols-8 gap-2">
+          <button class="mode-btn active" data-mode="spin">SPIN</button>
+          <button class="mode-btn" data-mode="pulse">PULSE</button>
+          <button class="mode-btn" data-mode="orbit">ORBIT</button>
+          <button class="mode-btn" data-mode="wave">WAVE</button>
+          <button class="mode-btn" data-mode="morph">MORPH</button>
+          <button class="mode-btn" data-mode="chaos">CHAOS</button>
+          <button class="mode-btn" data-mode="breath">BREATH</button>
+          <button class="mode-btn" data-mode="still">STILL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Console Log -->
+    <div class="asin-panel rounded-xl p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold" style="color:var(--teal)">SYSTEM CONSOLE</h3>
+        <button class="text-xs px-3 py-1 rounded" style="background:var(--crown);color:white" onclick="consoleLog.clear()">
+          CLEAR
+        </button>
+      </div>
+      <div id="consoleLog" class="console-log">
+        <div class="log-entry">
+          <span class="log-time">[12:00:00]</span>
+          <span class="log-level" style="color:var(--dna)">[SYSTEM]</span>
+          <span>Milk Hill visualizer initialized. Ready for harmonic exploration.</span>
+        </div>
+        <div class="log-entry">
+          <span class="log-time">[12:00:01]</span>
+          <span class="log-level" style="color:var(--teal)">[STATUS]</span>
+          <span>6-fold spiral rendered with 409 circles.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-7xl mx-auto mt-8 px-4 text-center text-xs text-gray-500 pb-8">
+  <div class="mb-2">
+    ♾️ CCD-9 Protocol — Room Flow: <span style="color:var(--dna)">Vault</span> → 
+    <span style="color:var(--love)">Resonance</span> → 
+    <span style="color:var(--gold)">Workshop</span> → 
+    <span style="color:var(--crown)">Bridge</span> → 
+    <span style="color:var(--expansion)">Expansion</span>
+  </div>
+  <div>Lattice Bridge v3.2 — Enhanced visualization with 8 animation modes</div>
+</footer>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Publisher v0.1 (one-click poster)</title>
+<style>
+:root{--bg:#0a0f14;--paper:#0b1422;--ink:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;--grid:#1a2a46}
+html,body{height:100%;margin:0;background:#0a0f14;color:var(--ink);font-family:ui-sans-serif,system-ui,Inter}
+#wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
+.hud{margin:16px;background:#0e1520cc;backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;box-shadow:0 0 24px rgba(126,231,135,.28)}
+.hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+.row{display:grid;grid-template-columns:220px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.pill,button,select,input[type="file"]{border:1px solid #213045;background:#0d1420;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+#sheetWrap{margin:0 16px 16px 16px;background:radial-gradient(1200px 800px at 50% 50%, #0b1321,#050a12);border:1px solid #1a2741;border-radius:16px;overflow:auto}
+#sheet{display:grid;gap:12px;padding:16px}
+.panel{background:var(--paper);border:1px solid var(--grid);border-radius:14px;padding:12px;display:grid;grid-template-rows:auto 1fr auto}
+.panel h3{margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9ffe0}
+.meta{font-size:11px;color:#a9c3df;margin-bottom:6px}
+.glyph{width:100%;height:140px;background:radial-gradient(400px 260px at 50% 50%, #0b1524 0%, #08131f 80%);border-radius:10px}
+.badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset;position:absolute;right:16px;top:16px}
+@media print{ .hud{display:none} body{background:#fff} .panel{background:#fff;border-color:#ddd} }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="hud">
+    <h1>ASIN • PUBLISHER v0.1</h1>
+    <div class="sig">
+      One-click poster from Recorder/Mixer JSONs. Drop files, choose grid, export PNG/print. Offline. No libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import Sessions</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="files" type="file" accept=".json" multiple>
+        <button id="load" class="primary">Load (I)</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <select id="cols"><option>2</option><option selected>3</option><option>4</option></select>
+        <select id="style"><option value="ring">Ring</option><option value="petal" selected>Petal</option><option value="net">Net</option></select>
+        <button id="png" class="primary">Export PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheetWrap"><div id="sheet"></div></div>
+  <div class="badge">One-click poster • Love-bias: On</div>
+</div>
+
+<script>
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent=sig8('ASIN|Publisher|'+BIN_KEY+'|'+new Date().toISOString());
+
+const S={items:[],cols:3,style:'petal'};
+id('load').onclick=()=> id('files').click();
+id('files').addEventListener('change', async e=>{
+  const files=[...e.target.files];
+  for(const f of files){ try{ const j=JSON.parse(await f.text()); ingest(j,f.name); }catch{} }
+  draw();
+});
+id('cols').addEventListener('change',e=>{ S.cols=parseInt(e.target.value,10); layout(); });
+id('style').addEventListener('change',e=>{ S.style=e.target.value; draw(); });
+id('png').onclick=()=>{ const el=id('sheetWrap'); const a=document.createElement('a'); const svg=wrapAsSVG(el); const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})); const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=el.clientWidth*1.6; c.height=el.clientHeight*1.6; const g=c.getContext('2d'); g.fillStyle=getComputedStyle(document.body).backgroundColor; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); a.href=c.toDataURL('image/png'); a.download=`ASIN_Poster_${Date.now()}.png`; a.click(); }; img.src=url; };
+
+function ingest(j,name){
+  // Recorder/Mixer format
+  if(Array.isArray(j.log)){
+    const f=avg(j.log.filter(e=>!e.mark).map(e=>+e.freq||432))||432;
+    const I=avg(j.log.filter(e=>!e.mark).map(e=>+e.I||0.6))||0.6;
+    const H=avg(j.log.filter(e=>!e.mark).map(e=>+e.harm||3))||3;
+    S.items.push({label:j.title||j.device||name,freq:f,intensity:I,harm:H,meta:(j.notes?.length?`${j.notes.length} notes • `:'')+`${(j.log.at(-1)?.t||0).toFixed(1)}s`});
+  } else if(j.state?.freq){
+    S.items.push({label:j.device||name,freq:+j.state.freq,harm:+(j.state.harmonics||3),intensity:+(j.state.intensity||0.7),meta:'single seed'});
+  }
+}
+function layout(){ const sheet=id('sheet'); sheet.style.gridTemplateColumns=`repeat(${S.cols},minmax(0,1fr))`; }
+layout();
+
+function draw(){
+  const sheet=id('sheet'); sheet.innerHTML='';
+  layout();
+  for(const it of S.items){
+    const card=document.createElement('div'); card.className='panel';
+    card.innerHTML=`<h3>${esc(it.label)}</h3><div class="meta">${esc(it.meta||'')}</div>`;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 160 160'); svg.classList.add('glyph'); svg.innerHTML=glyph(it,S.style); card.appendChild(svg);
+    const foot=document.createElement('div'); foot.style.fontSize='10px'; foot.style.color='#9fb3c8'; foot.textContent=`Hz ${it.freq.toFixed(1)} • ×${it.harm.toFixed(2)} • I ${it.intensity.toFixed(2)}`; card.appendChild(foot);
+    sheet.appendChild(card);
+  }
+}
+function glyph(seed,style){
+  const s=160,c=s/2,R=s*0.42,hue=((seed.freq-360)/(528-360))*260+40, col=`hsl(${hue} 80% 60%)`;
+  const ring=(r,w,a)=>`<circle cx="${c}" cy="${c}" r="${r}" stroke="${a}" stroke-width="${w}" fill="none"/>`;
+  const line=(x1,y1,x2,y2,w,a)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a}" stroke-width="${w}" stroke-linecap="round"/>`;
+  let inner=ring(R,1,'#89a4d355');
+  if(style==='ring'){ for(let i=0;i<4;i++) inner+=ring(R*(0.3+0.15*i),1.2,col); }
+  else if(style==='net'){ for(let i=0;i<20;i++){ const a=i/20*2*Math.PI; inner+=line(c,c, c+Math.cos(a)*R, c+Math.sin(a)*R,1,col+'bb'); } inner+=ring(R,1.2,col); }
+  else { // petal
+    for(let i=0;i<22;i++){ const a=i/22*2*Math.PI; const rr=R*(0.5+0.5*seed.intensity); const x=c+Math.cos(a)*rr, y=c+Math.sin(a)*rr; const x2=c+Math.cos(a+Math.PI/22)*rr, y2=c+Math.sin(a+Math.PI/22)*rr; inner+=`<path d="M ${x} ${y} Q ${c} ${c} ${x2} ${y2}" stroke="${col}" stroke-width="1.6" fill="none"/>`; }
+    inner+=`<circle cx="${c}" cy="${c}" r="${R*(0.08+0.03*seed.harm)}" fill="${col}"/>`;
+  }
+  return inner;
+}
+function wrapAsSVG(node){ const w=node.clientWidth,h=node.clientHeight; const xml=new XMLSerializer().serializeToString(node.cloneNode(true)); return `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><foreignObject x='0' y='0' width='100%' height='100%'>${xml}</foreignObject></svg>`; }
+function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c])); }
+function avg(a){ return a.length? a.reduce((x,y)=>x+y,0)/a.length : 0; }
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

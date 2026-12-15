@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  # === ASIN • Skills-First Flyer — 4K Generator (Ubuntu) ===
+set -e
+
+# 1) Folder + deps
+mkdir -p ~/HarmonyFlyers/skills-first && cd ~/HarmonyFlyers/skills-first
+if ! command -v inkscape >/dev/null 2>&1; then
+  sudo apt-get update -y
+  sudo apt-get install -y inkscape fonts-noto fonts-dejavu
+fi
+
+# 2) Write the master SVG (resolution-independent)
+cat > skills-first.svg <<'SVG'
+<!-- ASIN/Harmony • Skills First Flyer • SVG master (3840x2160 layout grid) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <!-- Flower of Life background pattern -->
+    <pattern id="fol" x="0" y="0" width="120" height="104" patternUnits="userSpaceOnUse" patternTransform="translate(0,0)">
+      <g opacity="0.08" stroke="#FFE9B8" stroke-width="2" fill="none">
+        <circle cx="60" cy="52" r="52"/>
+        <circle cx="0" cy="52" r="52"/>
+        <circle cx="120" cy="52" r="52"/>
+        <circle cx="30" cy="0" r="52"/>
+        <circle cx="90" cy="0" r="52"/>
+        <circle cx="30" cy="104" r="52"/>
+        <circle cx="90" cy="104" r="52"/>
+      </g>
+    </pattern>
+
+    <!-- Soft vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
+      <stop offset="65%" stop-color="#0b0e18" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0e18" stop-opacity="0.7"/>
+    </radialGradient>
+
+    <!-- Gold gradient -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE9B8"/>
+      <stop offset="100%" stop-color="#F2C572"/>
+    </linearGradient>
+
+    <!-- Subtle glow -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Icon glyphs (simple inline paths) -->
+    <g id="icon-hammer" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -22 l44 0 l18 18 l-18 18 l-44 0 z"/>
+      <path d="M32 14 l0 70"/>
+    </g>
+    <g id="icon-shovel" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -30 Q20 -40 40 -30 L24 -10 L-24 -10 Z"/>
+      <path d="M8 -10 L8 60"/>
+    </g>
+    <g id="icon-wrench" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-40 20 L40 -20"/>
+      <path d="M40 -20 a20 20 0 1 0 -28 28"/>
+    </g>
+    <g id="icon-brush" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-40 20 C-10 10 10 -10 40 -20"/>
+      <path d="M-40 20 L-50 50 Q-10 60 10 40 Z" fill="white" stroke="none"/>
+    </g>
+    <g id="icon-leaf" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 50 C-30 30 -30 -30 0 -50 C30 -30 30 30 0 50 Z"/>
+      <path d="M0 -50 L0 50"/>
+    </g>
+    <g id="icon-heart" fill="white" stroke="none">
+      <path d="M0 20 C-30 -10 -50 -20 -50 -45 C-50 -60 -35 -70 -22 -70 C-10 -70 0 -62 0 -52 C0 -62 10 -70 22 -70 C35 -70 50 -60 50 -45 C50 -20 30 -10 0 20 Z"/>
+    </g>
+  </defs>
+
+  <!-- Background: deep blue + FOL -->
+  <rect width="100%" height="100%" fill="#0b0e18"/>
+  <rect width="100%" height="100%" fill="url(#fol)"/>
+  <rect width="100%" height="100%" fill="url(#vignette)"/>
+
+  <!-- Header -->
+  <g font-family="Noto Sans, DejaVu Sans, system-ui, sans-serif">
+    <text x="50%" y="200" text-anchor="middle" font-size="120" fill="url(#gold)" filter="url(#glow)">
+      Build With Us — Skills First, Not Money
+    </text>
+  </g>
+
+  <!-- Centerpiece ring -->
+  <g transform="translate(1920,1080)">
+    <!-- Outer ring -->
+    <circle r="640" fill="none" stroke="url(#gold)" stroke-width="8" opacity="0.6"/>
+    <!-- Inner core -->
+    <circle r="360" fill="#141a2a" stroke="url(#gold)" stroke-width="10" filter="url(#glow)"/>
+    <circle r="340" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4" />
+
+    <!-- Core label -->
+    <g font-family="Noto Sans, DejaVu Sans, system-ui, sans-serif" text-anchor="middle">
+      <text x="0" y="-20" font-size="110" fill="white" font-weight="700">Skills First</text>
+      <text x="0" y="80" font-size="44" fill="#E9E9F1" opacity="0.9">
+        Hands • Hearts • Minds • Momentum
+      </text>
+    </g>
+
+    <!-- Icons around the core -->
+    <g transform="translate(0,-460)"><use href="#icon-hammer"/></g>
+    <g transform="translate(400,-220) rotate(20)"><use href="#icon-shovel"/></g>
+    <g transform="translate(460,100) rotate(10)"><use href="#icon-wrench"/></g>
+    <g transform="translate(260,380) rotate(8)"><use href="#icon-brush"/></g>
+    <g transform="translate(-260,380) rotate(-8)"><use href="#icon-leaf"/></g>
+    <g transform="translate(-460,100) rotate(-10)"><use href="#icon-heart"/></g>
+    <g transform="translate(-400,-220) rotate(-20)"><use href="#icon-hammer"/></g>
+
+    <!-- Outer ring labels -->
+    <g font-family="Noto Sans, DejaVu Sans, system-ui, sans-serif" fill="white" font-size="54" opacity="0.92">
+      <text x="0" y="-720" text-anchor="middle">Materials</text>
+      <text x="640" y="-40" text-anchor="middle">Free Finds</text>
+      <text x="0" y="680" text-anchor="middle">Shares</text>
+      <text x="-640" y="-40" text-anchor="middle">Donations</text>
+    </g>
+
+    <!-- Tick marks on outer ring -->
+    <g stroke="white" stroke-opacity="0.35" stroke-width="6">
+      <line x1="0" y1="-640" x2="0" y2="-610"/>
+      <line x1="555" y1="-320" x2="530" y2="-305"/>
+      <line x1="640" y1="0" x2="610" y2="0"/>
+      <line x1="555" y1="320" x2="530" y2="305"/>
+      <line x1="0" y1="640" x2="0" y2="610"/>
+      <line x1="-555" y1="320" x2="-530" y2="305"/>
+      <line x1="-640" y1="0" x2="-610" y2="0"/>
+      <line x1="-555" y1="-320" x2="-530" y2="-305"/>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="Noto Sans, DejaVu Sans, system-ui, sans-serif" text-anchor="middle" fill="#E9E9F1">
+    <text x="50%" y="1990" font-size="56">Harmony Center • CP8 🌞❤️⚓</text>
+    <text x="50%" y="2050" font-size="34" fill="#CFCFE4" opacity="0.9">
+      We were taught money comes first. Harmony says: people first — money follows.
+    </text>
+  </g>
+</svg>
+SVG
+
+# 3) Render 4K + 1080p PNGs
+inkscape skills-first.svg --export-type=png --export-filename skills-first-4k.png -w 3840 -h 2160
+inkscape skills-first.svg --export-type=png --export-filename skills-first-1080p.png -w 1920 -h 1080
+
+echo "Done! Files created:"
+ls -lh skills-first*.png
+    
+  </body>
+  
+</html>

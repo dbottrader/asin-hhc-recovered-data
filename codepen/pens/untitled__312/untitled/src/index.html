@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>ASIN — Tri-Portal in Twelve</title>
+
+<style>
+
+  body {
+
+    margin: 0;
+
+    height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: radial-gradient(circle at center, #000 0%, #111 100%);
+
+    overflow: hidden;
+
+  }.circle { position: relative; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle at center, #0a0a0a 30%, #1a1a1a 100%); box-shadow: 0 0 40px rgba(0,255,200,0.3); animation: slowspin 90s linear infinite; }
+
+/* 12 glyph nodes around the ring */ .glyph { position: absolute; width: 16px; height: 16px; background: radial-gradient(circle, #0ff 0%, #033 70%); border-radius: 50%; top: 0; left: 50%; transform-origin: center 190px; animation: glow 5s ease-in-out infinite alternate; }
+
+@keyframes glow { from { filter: drop-shadow(0 0 4px #0ff); } to { filter: drop-shadow(0 0 15px #0ff); } }
+
+/* Three rotating blades */ .blades { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: spin 20s linear infinite; }
+
+.blade { position: absolute; width: 150px; height: 60px; background: radial-gradient(circle at left, #0ff 0%, transparent 80%); border-radius: 100% 0 0 100%; transform-origin: left center; opacity: 0.7; }
+
+.blade:nth-child(1) { transform: rotate(0deg); } .blade:nth-child(2) { transform: rotate(120deg); } .blade:nth-child(3) { transform: rotate(240deg); }
+
+/* Triangular lattice using pseudo-grid */ .lattice { position: absolute; top: 50%; left: 50%; width: 320px; height: 320px; transform: translate(-50%, -50%); background-image: repeating-linear-gradient(60deg, rgba(0,255,255,0.05) 0px, rgba(0,255,255,0.05) 1px, transparent 1px, transparent 20px), repeating-linear-gradient(-60deg, rgba(0,255,255,0.05) 0px, rgba(0,255,255,0.05) 1px, transparent 1px, transparent 20px); border-radius: 50%; }
+
+@keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+@keyframes slowspin { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } } </style>
+
+</head>
+
+<body>
+
+  <div class="circle" id="asinCircle">
+
+    <div class="lattice"></div>
+
+    <div class="blades">
+
+      <div class="blade"></div>
+
+      <div class="blade"></div>
+
+      <div class="blade"></div>
+
+    </div>
+
+  </div><script>
+
+  const circle = document.getElementById('asinCircle');
+
+  const numGlyphs = 12;
+
+  for (let i = 0; i < numGlyphs; i++) {
+
+    const g = document.createElement('div');
+
+    g.className = 'glyph';
+
+    g.style.transform = `rotate(${(360 / numGlyphs) * i}deg) translate(-50%, 0)`;
+
+    circle.appendChild(g);
+
+  }
+
+</script></body>
+
+</html>

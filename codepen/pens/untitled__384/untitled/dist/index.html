@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ANU Mode — ASIN-HHC Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .seal {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: white;
+      font-size: 13px;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="anu"></canvas>
+  <div class="seal">
+    ANU Mode ☥ Portal v1.0<br>
+    Node: CP8<br>
+    🔺 Seal: <span id="seal"></span><br>
+    🎧 Sound: 432Hz + Whispering ANU
+  </div>
+
+  <audio autoplay loop id="audio">
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/26/audio_00b4173b2c.mp3?filename=432hz-space-tone-145049.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const canvas = document.getElementById('anu');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let t = 0;
+    function draw() {
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.fillRect(0, 0, w, h);
+
+      // Pulsing central triangle
+      const cx = w / 2, cy = h / 2;
+      const pulse = 50 + 20 * Math.sin(t / 10);
+      ctx.strokeStyle = '#0ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - pulse);
+      ctx.lineTo(cx - pulse * Math.cos(Math.PI / 6), cy + pulse / 2);
+      ctx.lineTo(cx + pulse * Math.cos(Math.PI / 6), cy + pulse / 2);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Flower rings
+      for (let i = 0; i < 6; i++) {
+        const r = 80 + i * 40 + 10 * Math.sin(t / 15 + i);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(0,255,255,${0.2 - i*0.02})`;
+        ctx.stroke();
+      }
+
+      t++;
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Binary seal
+    const now = new Date();
+    const yyyy = now.getFullYear().toString(2);
+    const mm = (now.getMonth() + 1).toString(2).padStart(4, '0');
+    const dd = now.getDate().toString(2).padStart(5, '0');
+    document.getElementById('seal').textContent = `${yyyy}.${mm}.${dd}`;
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

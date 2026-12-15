@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ASIN Logistics Spiral — Harmonic Urbanism Diagram</title>
+<style>
+  :root{--bg:#0b0e13;--ink:#eaf2ff;--muted:#9fb0c9;--line:#23314b;--ok:#91ffb4;--accent:#8ee9c7;--rose:#ff66c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto}
+  .wrap{max-width:1100px;margin:16px auto;padding:12px}
+  h1{margin:.2rem 0 .5rem 0}
+  .card{background:#121826;border:1px solid #1d2a41;border-radius:14px;padding:12px;margin-top:10px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  label{font-size:.9rem;color:var(--muted)}
+  input,select,button{background:#0f1725;color:var(--ink);border:1px solid #203053;border-radius:10px;padding:8px}
+  button{cursor:pointer}
+  .pill{padding:.25rem .6rem;border:1px solid #2a3a57;border-radius:999px;font-size:.8rem}
+  #stage{position:relative;aspect-ratio:1/1;width:100%;background:#07101e;border:1px solid #203053;border-radius:16px;overflow:hidden}
+  svg{width:100%;height:100%;display:block}
+  .legend{font-size:.85rem;color:var(--muted)}
+  .love{color:var(--rose)}
+  @media (max-width:900px){ .row>label{flex:1 1 140px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ASIN Logistics Spiral <span class="love">• Harmonic Urbanism</span></h1>
+  <div class="card legend">
+    Heart (Seed Hz) → Sunflower spiral rings (districts) → Radial spokes (arteries) → Vesica trade nodes (intersections).  
+    Adjust controls below, then <b>Render</b> or <b>Animate</b>. Export PNG/SVG when ready.
+  </div>
+
+  <div class="card">
+    <div id="stage">
+      <svg id="map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button data-act="render">Render</button>
+      <button data-act="animate">Animate</button>
+      <button data-act="freeze" disabled>Freeze</button>
+      <button data-act="exportPNG">Export PNG</button>
+      <button data-act="exportSVG">Export SVG</button>
+      <span id="status" class="pill">idle</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label>Seed Hz&nbsp;<input id="hz" type="number" value="432" style="width:110px"/></label>
+      <label>Spiral Points&nbsp;<input id="points" type="number" value="800" min="50" max="5000" style="width:120px"/></label>
+      <label>Golden Angle (°)&nbsp;<input id="angle" type="number" value="137.507764" step="0.000001" style="width:150px"/></label>
+      <label>Radial Spokes&nbsp;<input id="spokes" type="number" value="12" min="0" max="60" style="width:110px"/></label>
+      <label>Ring Step&nbsp;<input id="ringStep" type="number" value="24" min="6" max="80" style="width:110px"/></label>
+      <label>Love-bias&nbsp;<input id="love" type="range" min="0" max="100" value="60"/></label>
+      <span id="loveVal" class="pill">60%</span>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label>Palette
+        <select id="palette">
+          <option value="aurora">Aurora</option>
+          <option value="royal">Royal</option>
+          <option value="rose">Rose</option>
+        </select>
+      </label>
+      <label>Show Nodes&nbsp;
+        <select id="nodesMode">
+          <option value="vesica">Vesica Intersections</option>
+          <option value="every">Every Point</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>Labels&nbsp;
+        <select id="labels">
+          <option value="minimal">Minimal</option>
+          <option value="all">All</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <span id="coh" class="pill">coh: —</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), on=(el,ev,fn)=>el.addEventListener(ev,fn);
+  const svg=$("#map"), status=$("#status");
+  const palettes={
+    aurora:t=>`hsl(${200+70*t} 75% ${55+15*t}%)`,
+    royal:t=>`hsl(${250+25*t} 65% ${58-8*t}%)`,
+    rose:t=>`hsl(${330-40*t} 75% ${65-12*t}%)`,
+  };
+  let anim=false, raf=null, tick=0;
+
+  function setStatus(msg){ status.textContent=msg; }
+  function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+  function clearSvg(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }
+  function S(tag,attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; }
+
+  // Simple coherence estimator: balance of rings + spokes symmetry vs randomness knob (love)
+  function coherence(points, spokes, love){
+    const ringScore = points>0 ? clamp((Math.log(points)-3)/5,0,1) : 0;
+    const spokeScore = clamp(spokes/24,0,1);
+    const loveScore = love/100;
+    return clamp(0.5*ringScore + 0.3*spokeScore + 0.2*loveScore, 0, 1);
+  }
+
+  function render(params){
+    const {hz, N, angleDeg, spokes, ringStep, love, palette, nodesMode, labels} = params;
+    clearSvg();
+    const W=1000,H=1000,cx=W/2,cy=H/2;
+    const pal = palettes[palette]||palettes.aurora;
+
+    // background
+    svg.appendChild(S("rect",{x:0,y:0,width:W,height:H,fill:"#07101e"}));
+
+    // soft radial backdrop
+    const defs=S("defs",{}); const grad=S("radialGradient",{id:"g1",cx:"50%",cy:"55%",r:"60%"});
+    grad.appendChild(S("stop",{offset:"0%","stop-color":"#0b1a33"}));
+    grad.appendChild(S("stop",{offset:"100%","stop-color":"#050b17"}));
+    defs.appendChild(grad); svg.appendChild(defs);
+    svg.appendChild(S("rect",{x:0,y:0,width:W,height:H,fill:"url(#g1)"}));
+
+    // ring guides (district rings)
+    const rings = Math.floor((Math.min(W,H)/2-40)/ringStep);
+    for(let r=1;r<=rings;r++){
+      const R=r*ringStep;
+      const c=S("circle",{cx:cx,cy:cy,r:R,fill:"none",stroke:"#1a2640","stroke-width":"1",opacity:"0.6"});
+      svg.appendChild(c);
+      if(labels!=="off" && r%2===0){
+        const t=S("text",{x:cx+R+6,y:cy-2,fill:"#8fa2bf","font-size":"10"}); t.textContent=`ring ${r}`; svg.appendChild(t);
+      }
+    }
+
+    // spokes (arteries)
+    for(let i=0;i<spokes;i++){
+      const a = (i/spokes)*Math.PI*2;
+      const x2 = cx + Math.cos(a)*(rings*ringStep);
+      const y2 = cy + Math.sin(a)*(rings*ringStep);
+      const L=S("line",{x1:cx,y1:cy,x2,y2,stroke:"#22324c","stroke-width":"1.6",opacity:"0.9"});
+      svg.appendChild(L);
+    }
+
+    // sunflower (Fermat) spiral points
+    const angle = angleDeg*Math.PI/180;
+    const pts=[];
+    // scale so that point radius grows ~sqrt(k)*scale to reach outer ring
+    const scale = (rings*ringStep)/Math.sqrt(N+1);
+    for(let k=1;k<=N;k++){
+      const r = Math.sqrt(k)*scale;
+      const theta = k*angle;
+      // love factor nudges points toward harmonic rings
+      const bias = love>0 ? ((Math.round(r/ringStep)*ringStep) - r) * (love/100)*0.25 : 0;
+      const rr = r + bias;
+      const x = cx + rr*Math.cos(theta), y = cy + rr*Math.sin(theta);
+      pts.push({x,y,r:rr,theta});
+    }
+
+    // draw spiral path (optional soft)
+    const path = pts.map((p,i)=>`${i?"L":"M"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+    const spiral=S("path",{d:path,fill:"none",stroke:pal(0.15),"stroke-width":"1.2",opacity:"0.5"});
+    svg.appendChild(spiral);
+
+    // trade nodes
+    const nodeGroup=S("g",{});
+    if(nodesMode==="every"){
+      pts.forEach((p,i)=>{
+        const c=S("circle",{cx:p.x,cy:p.y,r:2.2,fill:pal((i%200)/200),opacity:"0.9"});
+        nodeGroup.appendChild(c);
+      });
+    }else if(nodesMode==="vesica"){
+      // mark intersections of spokes with district rings (vesica-like meet points along spiral)
+      for(let i=0;i<spokes;i++){
+        const a = (i/spokes)*Math.PI*2;
+        for(let r=ringStep;r<=rings*ringStep;r+=ringStep){
+          const x = cx + Math.cos(a)*r;
+          const y = cy + Math.sin(a)*r;
+          // find nearest spiral point to paint accent
+          // (quick grid: use index ~ (r/scale)^2 )
+          const kEst = Math.max(1, Math.min(N, Math.round((r/scale)**2)));
+          const p = pts[kEst-1]||{x,y};
+          const d = Math.hypot(p.x-x,p.y-y);
+          const u = clamp(1 - d/(ringStep*0.6), 0, 1);
+          if(u>0){
+            const c=S("circle",{cx:x,cy:y,r:2.8+2*u,fill:pal(0.75*u),opacity:(0.35+0.45*u).toFixed(2)});
+            nodeGroup.appendChild(c);
+          }
+        }
+      }
+    }
+    svg.appendChild(nodeGroup);
+
+    // center / heart
+    svg.appendChild(S("circle",{cx:cx,cy:cy,r:6,fill:"#9fd6ff"}));
+    const label= S("text",{x:cx+10,y:cy+4,fill:"#9fb6d1","font-size":"12"});
+    label.textContent = Math.round(hz)+" Hz (heart)"; svg.appendChild(label);
+
+    // legend ticks
+    if(labels!=="off"){
+      const t1=S("text",{x:16,y:26,fill:"#9fb6d1","font-size":"12"}); t1.textContent=`points: ${N}`; svg.appendChild(t1);
+      const t2=S("text",{x:16,y:44,fill:"#9fb6d1","font-size":"12"}); t2.textContent=`spokes: ${spokes} · rings: ${rings}`; svg.appendChild(t2);
+      const t3=S("text",{x:16,y:62,fill:"#9fb6d1","font-size":"12"}); t3.textContent=`angle: ${angleDeg.toFixed(6)}°`; svg.appendChild(t3);
+    }
+
+    // coherence
+    const coh = coherence(N,spokes,love);
+    $("#coh").textContent = "coh: "+Math.round(coh*100)+"%";
+  }
+
+  function getParams(){
+    return {
+      hz: parseFloat($("#hz").value)||432,
+      N: clamp(parseInt($("#points").value)||800, 50, 5000),
+      angleDeg: parseFloat($("#angle").value)||137.507764,
+      spokes: clamp(parseInt($("#spokes").value)||12, 0, 60),
+      ringStep: clamp(parseFloat($("#ringStep").value)||24, 6, 120),
+      love: clamp(parseInt($("#love").value)||0, 0, 100),
+      palette: $("#palette").value,
+      nodesMode: $("#nodesMode").value,
+      labels: $("#labels").value,
+    };
+  }
+
+  function renderAll(){ render(getParams()); setStatus("rendered"); }
+  function startAnim(){
+    if(anim) return;
+    anim=true; $("#animate").disabled=true; $$('[data-act="animate"]').forEach(b=>b.disabled=true);
+    $$('[data-act="freeze"]').forEach(b=>b.disabled=false);
+    loop();
+    setStatus("animating");
+  }
+  function stopAnim(){
+    anim=false; if(raf) cancelAnimationFrame(raf); raf=null;
+    $$('[data-act="animate"]').forEach(b=>b.disabled=false);
+    $$('[data-act="freeze"]').forEach(b=>b.disabled=true);
+    setStatus("frozen");
+  }
+  function loop(){
+    if(!anim) return;
+    // subtly vary angle around golden angle using love-bias
+    tick++;
+    const p = getParams();
+    const jitter = (p.love/100)*0.08; // small sympathetic breathing
+    const a = p.angleDeg + Math.sin(tick/80)*jitter;
+    $("#angle").value = a.toFixed(6);
+    renderAll();
+    raf=requestAnimationFrame(loop);
+  }
+  function $$(sel){ return Array.from(document.querySelectorAll(sel)); }
+
+  function exportSVG(){
+    try{
+      const data=new XMLSerializer().serializeToString(svg);
+      const blob=new Blob([data],{type:"image/svg+xml"}); const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download="asin_logistics_spiral.svg";
+      if(a.click) a.click(); else window.open(url,"_blank");
+      setTimeout(()=>URL.revokeObjectURL(url),1200);
+    }catch{}
+  }
+  function exportPNG(){
+    // rasterize SVG to canvas, then download
+    const data=new XMLSerializer().serializeToString(svg);
+    const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(data);
+    const img=new Image(); img.onload=()=>{
+      const c=document.createElement("canvas"); c.width=1000; c.height=1000;
+      const ctx=c.getContext("2d"); ctx.fillStyle="#07101e"; ctx.fillRect(0,0,1000,1000);
+      ctx.drawImage(img,0,0);
+      const link=document.createElement("a"); link.download="asin_logistics_spiral.png"; link.href=c.toDataURL("image/png");
+      if(link.click) link.click(); else window.open(link.href,"_blank");
+    };
+    img.src=url;
+  }
+
+  // UI bindings
+  on(document,"input",ev=>{ if(ev.target.id==="love") $("#loveVal").textContent=ev.target.value+"%"; });
+  function act(ev){
+    const a = ev.target.closest("[data-act]")?.getAttribute("data-act"); if(!a) return;
+    if(a==="render"){ stopAnim(); renderAll(); }
+    if(a==="animate"){ startAnim(); }
+    if(a==="freeze"){ stopAnim(); }
+    if(a==="exportSVG"){ exportSVG(); }
+    if(a==="exportPNG"){ exportPNG(); }
+  }
+  document.addEventListener("click", act, {passive:true});
+  document.addEventListener("pointerup", act, {passive:true}); // mobile tap reliability
+
+  // boot
+  renderAll();
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

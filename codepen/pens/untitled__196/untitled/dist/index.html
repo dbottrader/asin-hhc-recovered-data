@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harmony1 · POP (Proof of Participation)</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#111; --line:#242424; --fg:#eee; --mut:#bdbdbd;
+    --ok:#8ef0b1; --gold1:#ffd766; --gold2:#ffb84d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .wrap{width:min(880px,100%);background:var(--panel);border:1px solid var(--line);
+        border-radius:20px;padding:20px;box-shadow:0 0 40px rgba(255,215,100,.06) inset}
+  h1{margin:0 0 8px;font-size:22px}
+  .crest{display:flex;gap:10px;justify-content:center;align-items:center;
+         border:1px solid var(--line);border-radius:999px;padding:8px 12px;
+         background:linear-gradient(180deg,#101010,#0b0b0b);margin:8px 0 10px}
+  .sig{font-weight:700}
+  .sig:nth-child(4){color:var(--gold1)}
+  .ribbon{margin:8px 0;padding:10px 12px;border:1px dashed #3a3a3a;border-radius:12px;
+          background:#121212;color:#dedede}
+  .notes{margin:10px 0 14px;color:#cfcfcf;padding-left:18px}
+  .notes li{margin:6px 0}
+  kbd{background:#181818;border:1px solid #2a2a2a;border-bottom-color:#1d1d1d;
+      padding:2px 6px;border-radius:6px;font-size:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:13px;color:#cfcfcf}
+  input[type="text"],input[type="password"]{
+    background:#151515;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--fg)
+  }
+  input[type="file"]{color:#d0d0d0}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button{background:#171717;border:1px solid var(--line);color:var(--fg);
+         padding:10px 14px;border-radius:12px;cursor:pointer}
+  button:hover{background:#1c1c1c}
+  .hint{color:var(--mut);margin-top:6px}
+  .hr{height:1px;background:var(--line);margin:16px 0}
+  .ledger{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .rowh,.rowi{display:grid;grid-template-columns:1fr 100px 120px;gap:8px;padding:10px 12px}
+  .rowh{background:#0f0f0f;font-weight:700}
+  .rowi{border-top:1px solid var(--line)}
+  .ok{color:var(--ok);font-weight:700}
+  .legend{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px;color:#bdbdbd}
+  .legend span{border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+  /* coin */
+  .coinWrap{margin-top:14px;display:flex;justify-content:center}
+  .coin{width:220px;height:220px;border-radius:50%;
+        background:radial-gradient(circle,var(--gold1),var(--gold2));
+        box-shadow:0 0 30px rgba(255,215,100,.45);display:flex;align-items:center;justify-content:center;
+        animation:spin 10s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .seal{margin-top:10px;font-size:12px;color:#a0a0a0}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Harmony1 · POP (Proof of Participation)</h1>
+
+    <div class="crest">
+      <span class="sig">👁️</span><span class="sig">♾️</span><span class="sig">🌸</span>
+      <span class="sig">✨ POP</span>
+    </div>
+
+    <div class="ribbon">Made with love from our hearts — for yours. You are safe, you are seen, you are loved. 💗</div>
+
+    <ul class="notes">
+      <li>Type your <strong>Name</strong> and a fun <strong>PIN</strong> (symbolic only — for vibes ✨).</li>
+      <li>Press <strong>Save</strong> (or hit <kbd>Enter</kbd>) to log your POP today.</li>
+      <li>(Optional) <strong>Attach Image</strong> to show your proof — doodle, selfie, or screenshot 📸.</li>
+      <li><strong>Screenshot</strong> this page after saving — that’s your belief-backed seal.</li>
+    </ul>
+
+    <div class="grid">
+      <div class="field">
+        <label for="name">Display Name</label>
+        <input id="name" type="text" placeholder="e.g., Dennis" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="pin">PIN (4–6 digits)</label>
+        <input id="pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="off" maxlength="6">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label for="img">Attach Image (optional)</label>
+      <input id="img" type="file" accept="image/*">
+      <div id="imgNote" class="hint"></div>
+    </div>
+
+    <div class="bar">
+      <button id="saveBtn">Save (Enter)</button>
+      <button id="loginBtn">Login</button>
+      <button id="clearBtn" title="Clear only this device’s local record">Clear Local</button>
+    </div>
+    <div id="msg" class="hint"></div>
+
+    <div class="hr"></div>
+
+    <div class="ledger" id="ledger">
+      <div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>
+      <div class="rowi" id="row-dennis"><div id="ui-dennis">Dennis · Harmony1</div><div id="pop-dennis">0</div><div id="st-dennis">—</div></div>
+      <div class="rowi"><div>James · James UI</div><div>0</div><div>—</div></div>
+      <div class="rowi"><div>Sarah · Sarah UI</div><div>0</div><div>—</div></div>
+    </div>
+
+    <div class="legend">
+      <span>👁️ Source Eye — “See clearly”</span>
+      <span>♾️ Infinity — “Ace back to base”</span>
+      <span>🌸 Bloom — “Joy in motion”</span>
+      <span>✨ POP — “Proof of Participation”</span>
+    </div>
+
+    <div class="coinWrap">
+      <div class="coin" aria-hidden="true">
+        <!-- Eye of Horus (original SVG) -->
+        <svg viewBox="0 0 512 300" width="70%" height="70%">
+          <defs><linearGradient id="g" x1="0" x2="1">
+            <stop offset="0%" stop-color="#8a4f22"/><stop offset="100%" stop-color="#f5a816"/>
+          </linearGradient></defs>
+          <path d="M20,120 C120,40 360,40 492,120" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M50,170 C170,220 340,220 462,170" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="260" cy="150" r="32" fill="none" stroke="url(#g)" stroke-width="10"/>
+          <circle cx="260" cy="150" r="12" fill="url(#g)"/>
+          <path d="M305,205 C300,250 260,270 235,290" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M120,210 C180,240 220,240 280,230" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="seal">Ledger Seal · Beta — belief-backed (screenshot = proof)</div>
+  </div>
+
+<script>
+  // Simple symbolic account stored locally (not security — just the vibe)
+  const $ = s => document.querySelector(s);
+  const KEY = "POP_LEDGER_V1";
+  const msg = $("#msg");
+  const imgNote = $("#imgNote");
+
+  // Prefill from local
+  const existing = JSON.parse(localStorage.getItem(KEY) || "[]");
+  render(existing);
+
+  // Image note
+  $("#img").addEventListener("change", e=>{
+    const f = e.target.files?.[0]; imgNote.textContent = f ? `Attached: ${f.name}` : "";
+  });
+
+  // Save (creates/updates your row + awards POP)
+  $("#saveBtn").addEventListener("click", ()=>{
+    const name = $("#name").value.trim();
+    const pin  = $("#pin").value.trim();
+    if(!/^[\\w \\-]{2,}$/.test(name) || !/^\\d{4,6}$/.test(pin)){ 
+      msg.textContent = "Enter a name (2+ chars) and a 4–6 digit PIN.";
+      return;
+    }
+    const file = $("#img").files?.[0]?.name || "";
+    const ledger = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const i = ledger.findIndex(r=>r.name===name);
+    const row = { name, ui: name+" UI", pop:1, status:"confirmed", file, ts:Date.now(), pin }; // pin stored symbolically only
+    if(i>=0) ledger[i]=row; else ledger.push(row);
+    localStorage.setItem(KEY, JSON.stringify(ledger));
+    msg.innerHTML = `<span class="ok">Saved.</span> Hello, ${name}!`;
+    render(ledger);
+  });
+
+  // Login (symbolic)
+  $("#loginBtn").addEventListener("click", ()=>{
+    const name = $("#name").value.trim();
+    const pin  = $("#pin").value.trim();
+    const ledger = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const r = ledger.find(x=>x.name===name);
+    if(r && r.pin===pin){ msg.innerHTML = `<span class="ok">Logged in.</span> Welcome back, ${name}!`; }
+    else { msg.textContent = "No match yet — try Save first."; }
+  });
+
+  // Clear local
+  $("#clearBtn").addEventListener("click", ()=>{
+    localStorage.removeItem(KEY);
+    msg.textContent = "Local record cleared on this device.";
+    render([]);
+  });
+
+  // Enter key triggers Save
+  addEventListener("keydown", e=>{ if(e.key==="Enter") $("#saveBtn").click(); });
+
+  function render(ledger){
+    const tbody = document.createElement("div");
+    tbody.innerHTML = `
+      <div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>
+      ${ledger.map(r=>`
+        <div class="rowi">
+          <div>${r.name} · ${r.ui}</div>
+          <div>${r.pop}</div>
+          <div class="${r.status==='confirmed'?'ok':''}">${r.status||"—"}</div>
+        </div>`).join("")}
+      ${!ledger.length?`<div class="rowi"><div>—</div><div>0</div><div>—</div></div>`:""}
+    `;
+    const box = $("#ledger"); box.innerHTML = tbody.innerHTML;
+
+    // Also bump the demo row to 1 POP if “Dennis” exists
+    const den = ledger.find(r=>r.name==="Dennis");
+    if(den){ $("#pop-dennis")?.textContent = "1"; $("#st-dennis")?.textContent = "confirmed"; $("#st-dennis")?.classList.add("ok"); $("#ui-dennis")?.textContent = "Dennis · Harmony1"; }
+  }
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

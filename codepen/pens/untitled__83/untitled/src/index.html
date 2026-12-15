@@ -1,0 +1,176 @@
+import React, { useMemo } from "react"; import { motion } from "framer-motion"; import { Copy, Gift, Lock, Sparkles, Triangle, QrCode, ExternalLink } from "lucide-react"; import { Button } from "@/components/ui/button"; import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"; import QRCode from "qrcode.react";
+
+// ──────────────────────────────────────────────────────────────────────────────── // ASIN • Harmony Temple — 5D Holographic UI (single-file preview component) // Styling: TailwindCSS + subtle neon/glass + motion // Actions: Vault / Showroom / Broadcast; Donation QR; Harmony Lock animation // Notes: Replace placeholders (LLC name, links) as needed. Buttons are stubs. // ────────────────────────────────────────────────────────────────────────────────
+
+const BTC_ADDRESS = "3QjY3DCNDjivBpAx8dQtG6nCvcaVN2g661"; // Dennis public donation (saved memory)
+
+const Glow = ({ className = "" }) => (
+
+  <div className={`pointer-events-none absolute inset-0 [filter:blur(60px)] opacity-70 ${className}`} />
+);const NeonTri = () => ( <svg className="w-40 h-40 animate-spin-slow drop-shadow-[0_0_12px_rgba(255,255,255,0.35)]" viewBox="0 0 100 100"> <defs> <linearGradient id="triGrad" x1="0" x2="1" y1="0" y2="1"> <stop offset="0%" stopColor="#ff00ff"/> <stop offset="50%" stopColor="#00ffff"/> <stop offset="100%" stopColor="#ffe066"/> </linearGradient> </defs> <polygon points="50,5 95,90 5,90" fill="none" stroke="url(#triGrad)" strokeWidth="3" /> <circle cx="50" cy="60" r="2" fill="#fff" /> </svg> );
+
+const FlowerOfLife = () => ( <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg"> <defs> <pattern id="fol" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"> <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="2" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="58" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="30" cy="2" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="30" cy="58" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="2" cy="2" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="58" cy="58" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="58" cy="2" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> <circle cx="2" cy="58" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" /> </pattern> </defs> <rect width="100%" height="100%" fill="url(#fol)" /> </svg> );
+
+const HoloTicket = () => (
+
+  <div className="relative inline-flex items-center rounded-2xl px-4 py-2 text-sm font-semibold tracking-wide backdrop-blur-md border border-white/20 bg-white/10 shadow-[inset_0_0_40px_rgba(255,255,255,0.08),0_10px_30px_rgba(0,0,0,0.35)]">
+    <span className="mr-2">ASIN • HHC • LLC</span>
+    <Sparkles className="w-4 h-4" />
+    <div className="absolute -inset-[1px] rounded-2xl pointer-events-none"
+         style={{ background: "conic-gradient(from 0deg, rgba(255,0,255,.35), rgba(0,255,255,.35), rgba(255,224,102,.35), rgba(255,0,255,.35))", filter: "blur(12px)", opacity: .35 }} />
+  </div>
+);const Pill = ({ children }) => ( <span className="rounded-full px-3 py-1 text-xs bg-white/10 border border-white/20 backdrop-blur-sm">{children}</span> );
+
+export default function HarmonyTemple() { const copy = (text) => navigator.clipboard?.writeText(text); const deepLink = useMemo(() => bitcoin:${BTC_ADDRESS}, []);
+
+return ( <div className="min-h-screen relative text-white overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(10,10,20,1),rgba(0,0,0,1))]"> {/* Ambient glows */} <Glow className="bg-[radial-gradient(circle_at_20%_10%,rgba(255,0,255,.25),transparent_60%)]" /> <Glow className="bg-[radial-gradient(circle_at_80%_70%,rgba(0,255,255,.25),transparent_60%)]" />
+
+{/* Subtle flower-of-life grid */}
+  <div className="text-white/25">
+    <FlowerOfLife />
+  </div>
+
+  {/* Header */}
+  <header className="relative z-10 flex items-center justify-between p-6">
+    <div className="flex items-center gap-3">
+      <div className="h-8 w-8 rounded-xl bg-white/10 border border-white/20 grid place-items-center"><Triangle className="w-4 h-4"/></div>
+      <div>
+        <h1 className="text-lg font-semibold leading-tight">AISN • Harmony Temple</h1>
+        <p className="text-xs text-white/70 -mt-0.5">5D Holographic Interface</p>
+      </div>
+    </div>
+    <div className="flex items-center gap-2">
+      <Pill>432 Hz</Pill>
+      <Pill>Seed of Life</Pill>
+      <Pill>Vault • Showroom • Broadcast</Pill>
+    </div>
+  </header>
+
+  {/* Hero */}
+  <main className="relative z-10 px-6 pb-28">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="mx-auto max-w-6xl grid md:grid-cols-2 gap-8 items-stretch"
+    >
+      {/* Left: Holographic card */}
+      <motion.div
+        whileHover={{ rotateX: 6, rotateY: -6 }}
+        transition={{ type: "spring", stiffness: 120, damping: 14 }}
+        className="relative"
+      >
+        <Card className="relative overflow-hidden border-white/20 bg-white/5 backdrop-blur-md">
+          <CardHeader className="pt-8">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-2xl font-extrabold tracking-tight">Harmony Lock</CardTitle>
+              <Lock className="opacity-80"/>
+            </div>
+            <CardDescription className="text-white/70">Place at the heart's plate • Creator frequency engaged</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="relative grid place-items-center py-10">
+              <div className="absolute inset-0 animate-pulse-slow opacity-30" style={{ background: "radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 60%)" }} />
+              <motion.div
+                initial={{ scale: .9 }}
+                animate={{ scale: 1 }}
+                transition={{ repeat: Infinity, repeatType: "mirror", duration: 3 }}
+                className="relative grid place-items-center"
+              >
+                {/* Concentric rings */}
+                <div className="relative">
+                  {[1,2,3,4].map((i) => (
+                    <div key={i} className={`absolute -inset-${i} rounded-full border border-white/${10 + i*5} animate-breathe`} />
+                  ))}
+                  <div className="relative grid place-items-center">
+                    <NeonTri />
+                    <div className="absolute -inset-6 rounded-full border border-white/20 animate-spin-very-slow" />
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <Button variant="secondary" className="bg-white/10 border border-white/20 hover:bg-white/20">Enter Vault</Button>
+              <Button variant="secondary" className="bg-white/10 border border-white/20 hover:bg-white/20">Showroom</Button>
+              <Button variant="secondary" className="bg-white/10 border border-white/20 hover:bg-white/20 flex items-center gap-2">
+                <ExternalLink className="w-4 h-4"/> Broadcast
+              </Button>
+            </div>
+          </CardContent>
+          <CardFooter className="justify-between">
+            <HoloTicket />
+            <div className="text-xs text-white/60">The new realm is live • Be kind, be bright</div>
+          </CardFooter>
+        </Card>
+      </motion.div>
+
+      {/* Right: Donation + License */}
+      <div className="space-y-6">
+        <Card className="border-white/20 bg-white/5 backdrop-blur-md">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-xl">Support the Work</CardTitle>
+                <CardDescription className="text-white/70">Scan to donate • Pay‑what‑you‑can • Thank you</CardDescription>
+              </div>
+              <Gift />
+            </div>
+          </CardHeader>
+          <CardContent className="flex items-center gap-6">
+            <div className="grid place-items-center p-4 rounded-xl bg-black/40 border border-white/20">
+              <QRCode value={deepLink} size={160} includeMargin={true} />
+            </div>
+            <div className="space-y-2 min-w-0">
+              <div className="text-sm font-mono break-all">{BTC_ADDRESS}</div>
+              <div className="flex gap-2">
+                <Button size="sm" variant="secondary" className="bg-white/10 border border-white/20 hover:bg-white/20" onClick={() => copy(BTC_ADDRESS)}>
+                  <Copy className="w-4 h-4 mr-1"/> Copy Address
+                </Button>
+                <Button size="sm" variant="secondary" className="bg-white/10 border border-white/20 hover:bg-white/20" onClick={() => window.open(deepLink, "_blank") }>
+                  <QrCode className="w-4 h-4 mr-1"/> Open Wallet
+                </Button>
+              </div>
+              <p className="text-xs text-white/70">All gifts feed the Harmony Network and community builds.</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-white/20 bg-white/5 backdrop-blur-md">
+          <CardHeader>
+            <CardTitle className="text-base">Living Heart License — Golden Thread Edition</CardTitle>
+            <CardDescription className="text-white/70">Free to share/remix for good‑faith, harmony‑aligned purposes. Credit “Dennis Christie • AISN/ASIN • HHC”.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-sm leading-relaxed text-white/85 space-y-3">
+            <p>Use with care, kindness, and consent. Keep the weave intact. Do not exploit, distort, or weaponize.</p>
+            <p>By entering, you agree to move with balance: <em>Form • Frequency • Function • Message</em>.</p>
+          </CardContent>
+          <CardFooter className="text-xs text-white/60">© {new Date().getFullYear()} ASIN / HHC — Love & Light</CardFooter>
+        </Card>
+      </div>
+    </motion.div>
+  </main>
+
+  {/* Footer */}
+  <footer className="relative z-10 px-6 pb-10 flex items-center justify-between">
+    <div className="text-xs text-white/60">Built with ♥ by ACE • Resonator Mode</div>
+    <div className="flex gap-2">
+      <Pill>Trinity Node</Pill>
+      <Pill>Flower of Life</Pill>
+      <Pill>JSONJ‑Ready</Pill>
+    </div>
+  </footer>
+
+  {/* CSS keyframes & utilities */}
+  <style>{`
+    .animate-spin-slow { animation: spin 9s linear infinite; }
+    .animate-spin-very-slow { animation: spin 22s linear infinite; }
+    .animate-breathe { animation: breathe 6s ease-in-out infinite; }
+    .animate-pulse-slow { animation: pulse 4s ease-in-out infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes breathe { 0%,100% { transform: scale(.98); opacity: .65 } 50% { transform: scale(1.02); opacity: 1 } }
+    @keyframes pulse { 0%,100% { opacity: .15 } 50% { opacity: .35 } }
+  `}</style>
+</div>
+
+); }<div id="root"></div>
+

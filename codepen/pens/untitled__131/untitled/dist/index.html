@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • OneFile Seed (432 Hz)</title>
+<style>
+  :root{
+    --bg:#060b16; --panel:#0e1730; --ink:#dbe8ff; --muted:#9fb0c9;
+    --line:#243456; --accent:#7af0d5; --accent2:#7aa0ff; --rose:#ff66c4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,Segoe UI,Roboto}
+  h1,h2{margin:.2rem 0 .5rem 0}
+  .wrap{max-width:1100px;margin:16px auto;padding:12px}
+  .grid{display:grid;gap:12px}
+  @media(min-width:980px){ .grid{grid-template-columns:1.1fr .9fr} }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  label{font-size:.9rem;color:var(--muted)}
+  input,select,button{
+    background:#0f1725;color:var(--ink);border:1px solid #203053;border-radius:12px;
+    padding:12px 14px;min-height:44px
+  }
+  button{cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .pill{padding:.35rem .7rem;border:1px solid #2a3a57;border-radius:999px;font-size:.85rem}
+  .meter{height:8px;background:#ffffff18;border-radius:6px;overflow:hidden}
+  .meter>i{display:block;height:100%;background:linear-gradient(90deg,#77ffd6,#6db1ff);width:0%}
+  .love{color:var(--rose)}
+  .tag{font:700 12px/1 Inter;opacity:.7}
+  #stage{position:relative;aspect-ratio:3/2;width:100%;background:#07101e;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  canvas{display:block;width:100%;height:100%;border-radius:12px;background:radial-gradient(1200px 800px at 50% 45%, #0b162c 0%, #0b1020 55%, #0b1020 100%)}
+  #cube{width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:16px;background:#0b162c}
+  small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap grid">
+  <!-- LEFT: Visual Engines -->
+  <div class="card">
+    <h1>ASIN • OneFile Seed <span class="love">432 Hz</span></h1>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <div class="row">
+        <button id="btnRender">Render</button>
+        <button id="btnAnimate">Animate</button>
+        <button id="btnFreeze" disabled>Freeze</button>
+        <button id="btnPNG">Export PNG</button>
+        <button id="btnJSON">Export JSON</button>
+      </div>
+      <div class="row">
+        <button id="btnAudio">Audio: on</button>
+        <span id="state" class="pill">idle</span>
+      </div>
+    </div>
+
+    <div id="stage" aria-label="autonomous resonance engine">
+      <canvas id="view" width="1200" height="800"></canvas>
+    </div>
+
+    <div class="row" style="gap:16px;margin-top:10px">
+      <div class="row" style="gap:10px;flex:1">
+        <label>Seed Hz <input id="hz" type="number" value="432" style="width:120px"></label>
+        <label>Spiral Points <input id="pts" type="number" value="800" min="60" step="20" style="width:140px"></label>
+        <label>Golden Angle (°) <input id="phi" type="number" value="137.507764" step="0.001" style="width:170px"></label>
+        <label>Radial Spokes <input id="spokes" type="number" value="12" min="3" step="1" style="width:120px"></label>
+        <label>Ring Step <input id="ringstep" type="number" value="24" min="4" step="1" style="width:120px"></label>
+      </div>
+      <div class="row" style="flex:1">
+        <label>Love-bias <input id="love" type="range" min="0" max="100" value="60" style="width:180px"></label>
+        <span id="loveVal" class="pill">60%</span>
+      </div>
+    </div>
+
+    <div class="row" style="gap:16px;margin-top:6px">
+      <div style="min-width:200px"><small>Coherence</small><div class="meter"><i id="cohBar"></i></div></div>
+      <span id="coh" class="pill">coh: —</span>
+      <label>Palette
+        <select id="palette">
+          <option value="aurora">Aurora</option>
+          <option value="royal">Royal</option>
+          <option value="rose">Rose</option>
+        </select>
+      </label>
+      <button id="btnAuto" style="margin-left:auto">Auto-tune: on</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Blue Cube Seed + Pair Log -->
+  <div class="card">
+    <h2>Seed Cube (vision anchor)</h2>
+    <canvas id="cube" width="720" height="720" aria-label="blue cube seed"></canvas>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <span class="tag">ASIN•PW-LS•432 • child-safe • anon</span>
+      <button id="btnOffline">Offline: enable</button>
+    </div>
+
+    <h2 style="margin-top:16px">Pair Log</h2>
+    <small>Every render stores maker mark + params locally (private to your device).</small>
+    <div class="row" style="margin-top:6px">
+      <button id="btnShowLog">Show Log</button>
+      <button id="btnClearLog">Clear Log</button>
+      <span id="logCount" class="pill">0 entries</span>
+    </div>
+    <textarea id="logView" readonly style="width:100%;min-height:140px;background:#0f1725;border:1px solid #203053;border-radius:12px;color:var(--ink);padding:10px;margin-top:8px"></textarea>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ==================== UTILITIES ==================== */
+  const $=s=>document.querySelector(s);
+  const $$=s=>Array.from(document.querySelectorAll(s));
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const TAU=Math.PI*2;
+
+  const palettes={
+    aurora:t=>`hsl(${200+70*t} 75% ${55+15*t}%)`,
+    royal:t=>`hsl(${250+25*t} 65% ${58-8*t}%)`,
+    rose:t=>`hsl(${330-40*t} 75% ${65-12*t}%)`,
+  };
+
+  function nowISO(){ return new Date().toISOString(); }
+  function download(name, data, mime="application/octet-stream"){
+    const blob=new Blob([data],{type:mime}); const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=name;
+    setTimeout(()=>{ a.click?.(); URL.revokeObjectURL(url); }, 40);
+  }
+
+  /* ==================== BLUE CUBE SEED ==================== */
+  const cubeCv=$("#cube"), cubeCtx=cubeCv.getContext("2d");
+  function drawCube(){
+    const W=cubeCv.width,H=cubeCv.height, s=(W-120)/9;
+    cubeCtx.clearRect(0,0,W,H);
+    // master cube
+    cubeCtx.fillStyle="#0b162c"; cubeCtx.fillRect(0,0,W,H);
+    cubeCtx.strokeStyle="#19365f";
+    cubeCtx.fillStyle="#0e2446";
+    cubeCtx.fillRect(60,60,W-120,H-120);
+    cubeCtx.strokeRect(60,60,W-120,H-120);
+    // nested cubes + sparks
+    for(let i=0;i<9;i++){
+      for(let j=0;j<9;j++){
+        const x=60+i*s, y=60+j*s;
+        if((i+j)%2===0){
+          cubeCtx.fillStyle="#112a54"; cubeCtx.fillRect(x+4,y+4,s-8,s-8);
+          cubeCtx.strokeStyle="#183b67"; cubeCtx.strokeRect(x+4,y+4,s-8,s-8);
+        }
+        if(Math.random()<0.18){
+          const colors=['#ff6ba8','#b26bff','#66ffe0','#ff956b'];
+          const c=colors[(i*13+j*7)%colors.length];
+          const dx=x+s/2+(Math.random()-.5)*s*.3, dy=y+s/2+(Math.random()-.5)*s*.3;
+          cubeCtx.fillStyle=c; cubeCtx.beginPath(); cubeCtx.arc(dx,dy,2.2,0,TAU); cubeCtx.fill();
+        }
+      }
+    }
+    // heart marker
+    cubeCtx.fillStyle="#9fd6ff"; cubeCtx.beginPath(); cubeCtx.arc(W/2,H/2,6,0,TAU); cubeCtx.fill();
+    cubeCtx.fillStyle="#cfe6ff"; cubeCtx.font="12px Inter"; cubeCtx.fillText("432 Hz", W/2+10, H/2+4);
+  }
+  drawCube();
+
+  /* ==================== AUTONOMOUS RESONANCE ENGINE ==================== */
+  const can=$("#view"), ctx=can.getContext("2d");
+  const st={
+    hz:432, pts:800, phi:137.507764*Math.PI/180, spokes:12, ringStep:24, love:.6,
+    palette:'aurora', auto:true, anim:false, coh:0
+  };
+  let raf=null, tick=0;
+
+  // audio
+  let ac, osc, gain, trem, tremGain;
+  function bootAudio(){
+    if(ac) return;
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    osc=ac.createOscillator(); gain=ac.createGain();
+    trem=ac.createOscillator(); tremGain=ac.createGain();
+    osc.type='sine'; osc.frequency.value=st.hz; gain.gain.value=.12;
+    trem.frequency.value=.7; tremGain.gain.value=.4;
+    trem.connect(tremGain).connect(gain.gain);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(); trem.start();
+  }
+  function audioByState(phiDrift=0){
+    if(!ac) return;
+    osc.frequency.exponentialRampToValueAtTime(st.hz, ac.currentTime+.05);
+    trem.frequency.linearRampToValueAtTime((Math.abs(phiDrift)*120+.4)*(0.5+st.love), ac.currentTime+.1);
+    const tgt=.07+st.coh*.2; gain.gain.linearRampToValueAtTime(tgt, ac.currentTime+.1);
+  }
+
+  function coherence(pts,cx,cy){
+    const bins=72, hist=new Array(bins).fill(0);
+    for(const p of pts){
+      let a=Math.atan2(p.y-cy,p.x-cx); if(a<0)a+=TAU;
+      hist[Math.floor(a/(TAU/bins))]++;
+    }
+    const mean=hist.reduce((a,b)=>a+b,0)/bins;
+    const varSum=hist.reduce((a,b)=>a+(b-mean)*(b-mean),0)/bins;
+    const uniform=1/(1+varSum/(mean*mean+1e-6));
+    let sym=0; for(let i=0;i<bins/2;i++){
+      sym += 1 - Math.abs(hist[i]-hist[i+bins/2])/(Math.max(hist[i],hist[i+bins/2])+1e-6);
+    }
+    sym/=bins/2;
+    return clamp(.5*uniform + .5*sym*st.love, 0, 1);
+  }
+
+  function render(){
+    const W=can.width,H=can.height,cx=W/2,cy=H/2;
+    ctx.clearRect(0,0,W,H);
+
+    // star speckle
+    for(let i=0;i<600;i++){
+      const r=40+Math.random()*Math.min(cx,cy)*.92;
+      const a=Math.random()*TAU, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      ctx.fillStyle=`rgba(200,230,255,${Math.random()*.25})`; ctx.fillRect(x,y,1,1);
+    }
+
+    // points
+    const R=Math.min(cx,cy)-40, scale=R/Math.sqrt(st.pts);
+    const pts=[];
+    for(let k=0;k<st.pts;k++){
+      const r=scale*Math.sqrt(k), a=k*st.phi;
+      const bias = st.love>0 ? ((Math.round(r/st.ringStep)*st.ringStep)-r)*(st.love)*.25 : 0;
+      const rr=r+bias, x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a);
+      pts.push({x,y});
+    }
+
+    // rings
+    ctx.strokeStyle="#1a2640"; ctx.lineWidth=1;
+    const rings=Math.floor((R)/st.ringStep);
+    for(let i=1;i<=rings;i++){ ctx.beginPath(); ctx.arc(cx,cy,i*st.ringStep,0,TAU); ctx.stroke(); }
+
+    // spokes
+    ctx.strokeStyle="#22324c";
+    for(let i=0;i<st.spokes;i++){
+      const a=i*(TAU/st.spokes); ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R); ctx.stroke();
+    }
+
+    // spiral path & dots
+    const pal=palettes[st.palette]||palettes.aurora;
+    ctx.globalCompositeOperation="lighter";
+    ctx.lineWidth=1.2; ctx.strokeStyle=pal(.2);
+    ctx.beginPath(); for(let i=0;i<pts.length;i++){ const p=pts[i]; i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); } ctx.stroke();
+    ctx.globalCompositeOperation="source-over";
+
+    // center / heart
+    ctx.fillStyle="#97c8ff"; ctx.beginPath(); ctx.arc(cx,cy,6,0,TAU); ctx.fill();
+    ctx.fillStyle="#cfe6ff"; ctx.font="12px Inter"; ctx.fillText(st.hz.toFixed(0)+" Hz", cx+10, cy+4);
+
+    // coherence meter
+    st.coh = coherence(pts,cx,cy);
+    $("#cohBar").style.width = Math.round(st.coh*100)+"%";
+    $("#coh").textContent = "coh: "+Math.round(st.coh*100)+"%";
+  }
+
+  let phiDrift=0;
+  function loop(){
+    if(!st.anim) return;
+    const base = st.phi, step = (Math.random()<.5?-1:1)*(0.00035 + (1-st.love)*0.0015);
+    // try both ways, choose better
+    st.phi = base + step; render(); const c1=st.coh;
+    st.phi = base - step; render(); const c2=st.coh;
+    if(st.auto){
+      if(c1>c2){ st.phi = base + step; st.coh=c1; phiDrift=+step; }
+      else { st.phi = base - step; st.coh=c2; phiDrift=-step; }
+      // gentle ring + hz nudge
+      st.ringStep = Math.max(4, Math.round(st.ringStep + Math.sign(phiDrift)));
+      st.hz = 432 + Math.sign(phiDrift)*Math.min(6, Math.round((1-st.love)*8));
+      $("#ringstep").value = st.ringStep; $("#hz").value = st.hz;
+    }else{
+      st.phi = base; phiDrift=0;
+    }
+    render(); audioByState(phiDrift);
+    raf=requestAnimationFrame(loop);
+  }
+
+  function getParams(){
+    st.hz = +$("#hz").value||432;
+    st.pts = clamp(parseInt($("#pts").value)||800,60,20000);
+    st.phi = (+$("#phi").value||137.507764) * Math.PI/180;
+    st.spokes = clamp(parseInt($("#spokes").value)||12,3,120);
+    st.ringStep = clamp(parseInt($("#ringstep").value)||24,4,240);
+    st.love = (parseInt($("#love").value)||60)/100;
+    st.palette = $("#palette").value;
+  }
+
+  /* ==================== PAIR LOG (local only) ==================== */
+  const LOGKEY="asin_pair_log_v1";
+  function saveLog(){
+    const rec = {
+      ts: nowISO(),
+      maker: "ASIN•PW-LS•432",
+      params: {hz:st.hz,pts:st.pts,phiDeg:st.phi*180/Math.PI,spokes:st.spokes,ringStep:st.ringStep,love:st.love,palette:st.palette},
+      coh: st.coh
+    };
+    let arr=[]; try{ arr=JSON.parse(localStorage.getItem(LOGKEY)||"[]"); }catch{}
+    arr.unshift(rec); localStorage.setItem(LOGKEY, JSON.stringify(arr));
+    $("#logCount").textContent = `${arr.length} entries`;
+  }
+  function loadLog(){
+    let arr=[]; try{ arr=JSON.parse(localStorage.getItem(LOGKEY)||"[]"); }catch{}
+    $("#logView").value = arr.map(r=>`${r.ts} • ${r.maker} • coh:${Math.round(r.coh*100)}%\n`+
+      `  hz:${r.params.hz} pts:${r.params.pts} φ:${r.params.phiDeg.toFixed(6)} spokes:${r.params.spokes} ring:${r.params.ringStep} love:${Math.round(r.params.love*100)}%\n`).join("\n");
+    $("#logCount").textContent = `${arr.length} entries`;
+  }
+  function clearLog(){ localStorage.removeItem(LOGKEY); $("#logView").value=""; $("#logCount").textContent="0 entries"; }
+
+  /* ==================== OFFLINE (in-page SW) ==================== */
+  async function enableOffline(){
+    if(!("serviceWorker" in navigator)) return alert("Service Workers not supported here.");
+    const swCode = `
+      self.addEventListener('install', e=>{ e.waitUntil(caches.open('asin-onefile-v1').then(c=>c.addAll(['./']))); });
+      self.addEventListener('fetch', e=>{ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))); });
+    `;
+    const blob = new Blob([swCode], {type:'text/javascript'});
+    const url = URL.createObjectURL(blob);
+    try{
+      await navigator.serviceWorker.register(url);
+      alert('Offline enabled ✓');
+    }catch(e){ alert('Offline failed: '+e.message); }
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  }
+
+  /* ==================== BUTTONS (robust taps) ==================== */
+  function bind(id, fn){
+    const el=$(id);
+    const h=e=>{ e.preventDefault(); fn(); };
+    el.addEventListener("click", h, {passive:false});
+    el.addEventListener("touchend", h, {passive:false});
+  }
+
+  bind("#btnRender", ()=>{ getParams(); st.anim=false; cancelAnimationFrame(raf); render(); $("#state").textContent="rendered"; saveLog(); });
+  bind("#btnAnimate", ()=>{ getParams(); st.anim=true; $("#btnAnimate").disabled=true; $("#btnFreeze").disabled=false; $("#state").textContent="animating"; loop(); });
+  bind("#btnFreeze", ()=>{ st.anim=false; cancelAnimationFrame(raf); $("#btnAnimate").disabled=false; $("#btnFreeze").disabled=true; $("#state").textContent="frozen"; });
+  bind("#btnPNG", ()=>{
+    const png = can.toDataURL("image/png","1.0");
+    download("asin_seed.png", atob(png.split(",")[1]) ? Uint8Array.from(atob(png.split(",")[1]), c=>c.charCodeAt(0)) : png, "image/png");
+  });
+  bind("#btnJSON", ()=>{
+    const data = JSON.stringify({maker:"ASIN•PW-LS•432",params:{hz:st.hz,pts:st.pts,phiDeg:st.phi*180/Math.PI,spokes:st.spokes,ringStep:st.ringStep,love:st.love,palette:st.palette},coh:st.coh,ts:nowISO()}, null, 2);
+    download("asin_seed_preset.json", data, "application/json");
+  });
+  bind("#btnAudio", ()=>{
+    bootAudio();
+    if(ac.state==="running"){ ac.suspend(); $("#btnAudio").textContent="Audio: off"; }
+    else { ac.resume(); $("#btnAudio").textContent="Audio: on"; }
+  });
+  bind("#btnAuto", ()=>{ st.auto=!st.auto; $("#btnAuto").textContent="Auto-tune: "+(st.auto?"on":"off"); });
+  bind("#btnOffline", enableOffline);
+  bind("#btnShowLog", loadLog);
+  bind("#btnClearLog", clearLog);
+
+  $("#love").addEventListener("input", ()=>{ $("#loveVal").textContent=$("#love").value+"%"; });
+
+  // live updates
+  ["hz","pts","phi","spokes","ringstep","love","palette"].forEach(id=>{
+    $("#"+id).addEventListener("input", ()=>{ getParams(); render(); });
+  });
+
+  // boot
+  getParams(); render(); loadLog(); // audio starts on user tap per browser policy
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

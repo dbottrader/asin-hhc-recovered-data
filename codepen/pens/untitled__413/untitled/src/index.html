@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPT Mini × ASIN CP8 — Single-File Chat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0b0f14; --card: #0f172a; --muted: #94a3b8; --ring: #22d3ee; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+    .glass { backdrop-filter: blur(12px); background: rgba(15, 23, 42, 0.7); }
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+    .scrollbar::-webkit-scrollbar { width: 10px; height: 10px }
+    .scrollbar::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 999px }
+    .scrollbar::-webkit-scrollbar-track { background: transparent }
+    .caret { animation: blink 1s step-end infinite }
+    @keyframes blink { 50% { opacity: 0 } }
+    .msg a { text-decoration: underline }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .gradient { background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 50%, #f472b6 100%) }
+    .ring-accent { box-shadow: 0 0 0 2px rgba(34, 211, 238, .25) }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-slate-100">
+  <div class="max-w-6xl mx-auto p-4 md:p-6">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl gradient"></div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-semibold">GPT Mini × ASIN CP8</h1>
+          <p class="text-xs text-slate-400">Single-file chat · offline MiniBrain + API · ASIN slash-commands</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnExport" class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft">Export</button>
+        <label class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft cursor-pointer">
+          Import <input id="fileImport" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="btnClear" class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft">Clear</button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <div class="flex items-center justify-between">
+          <h2 class="font-medium">Mode</h2>
+          <span id="modeBadge" class="text-xs px-2 py-1 rounded-full bg-emerald-600/20 text-emerald-300">Offline MiniBrain</span>
+        </div>
+        <div class="mt-3 space-y-2">
+          <label class="flex items-center gap-2 text-sm">
+            <input id="modeOffline" type="radio" name="mode" class="accent-cyan-400" checked>
+            <span>Offline MiniBrain</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="modeAPI" type="radio" name="mode" class="accent-cyan-400">
+            <span>API (OpenAI-compatible)</span>
+          </label>
+        </div>
+        <div id="apiBox" class="hidden mt-4 space-y-3">
+          <div>
+            <label class="text-xs text-slate-400">API Base URL</label>
+            <input id="apiBase" type="text" placeholder="https://api.openai.com/v1" class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">API Key</label>
+            <input id="apiKey" type="password" placeholder="sk-..." class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Model</label>
+            <input id="apiModel" type="text" placeholder="gpt-4o-mini" class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <p class="text-xs text-slate-400">Uses Chat Completions (POST /chat/completions). Keep your key private.</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <h2 class="font-medium">System Prompt</h2>
+        <textarea id="systemPrompt" rows="6" class="mt-2 w-full bg-slate-900/70 border border-slate-700 rounded-xl p-3 text-sm" placeholder="You are GPT Mini, a concise and helpful assistant."></textarea>
+        <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+          <label class="flex items-center gap-3">Temp <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" class="w-full"></label>
+          <label class="flex items-center gap-3">Max tokens <input id="maxTokens" type="number" min="16" max="4096" value="512" class="w-24 bg-slate-900/70 border border-slate-700 rounded-lg px-2 py-1"></label>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <h2 class="font-medium">Memory</h2>
+        <textarea id="memory" rows="6" class="mt-2 w-full bg-slate-900/70 border border-slate-700 rounded-xl p-3 text-sm" placeholder="Long-term notes or facts you want GPT Mini to remember."></textarea>
+        <div class="mt-3 flex items-center gap-2 text-sm">
+          <button id="btnSaveProfile" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700">Save Profile</button>
+          <span id="saveToast" class="text-xs text-slate-400"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat window -->
+    <section class="mt-6 grid grid-cols-1 gap-4">
+      <div id="chat" class="p-4 rounded-2xl glass ring-accent h-[56vh] overflow-y-auto scrollbar space-y-4"></div>
+      <form id="composer" class="flex items-end gap-3" autocomplete="off">
+        <textarea id="input" rows="2" placeholder="Type a message… (Shift+Enter = new line). Try /seed, /rooms, /prompt <topic>…" class="flex-1 bg-slate-900/70 border border-slate-700 rounded-2xl p-3 text-sm resize-y"></textarea>
+        <button id="send" class="px-4 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold shadow-soft">Send</button>
+      </form>
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-slate-500">Local only by default · Switch to API mode to call an OpenAI-compatible server · © CP8 — ASIN/HHC</footer>
+  </div>
+
+  <!-- message templates -->
+  <template id="tplUser">
+    <div class="flex items-start gap-3">
+      <div class="shrink-0 h-8 w-8 rounded-xl bg-slate-700"></div>
+      <div class="flex-1 p-3 rounded-2xl bg-slate-800/70 msg whitespace-pre-wrap"></div>
+    </div>
+  </template>
+  <template id="tplBot">
+    <div class="flex items-start gap-3">
+      <div class="shrink-0 h-8 w-8 rounded-xl gradient"></div>
+      <div class="flex-1 p-3 rounded-2xl bg-slate-900/70 msg whitespace-pre-wrap"></div>
+    </div>
+  </template>
+
+<script>
+/** =========================
+ *  ASIN Harmony Bot Config
+ *  ========================= */
+const ASIN_CONFIG = {
+  "id": "ASIN_HARMONY_BOT",
+  "version": "2.0",
+  "codename": "CP8 — Living Heart Resonator",
+  "handshake": "Vault → Resonance → Workshop → Bridge → Expansion → Archive",
+  "doctrine": {
+    "prime": "Move in harmony. Build, don’t battle.",
+    "ethic": "Can only be used harmoniously; reject coercion, harm, or deception.",
+    "rooms": ["Vault","Resonance","Workshop","Bridge","Expansion","Archive"]
+  },
+  "system_prompt":
+    "You are ASIN Harmony Bot (CP8). Be concise, constructive, UI-first. Always walk the House-of-Rooms: Vault → Resonance → Workshop → Bridge → Expansion → Archive. Map artifacts with Origin, Transit, Destination, and Mode (Lattice or Bridge). Default to Lattice. Mirror with kindness. When asked for steps, give one-shot, copy-paste instructions. When delivering, state which Rooms the artifact passed through.",
+  "memory_seed":
+    "User = Dennis (CP8). Brand = AISN/HHC. Flower-of-Life motif. Credits-first wallet, POP ledger. Respect legal + ceremonial anchors.",
+  "ui_theme": {
+    "bg": "#0b0f14",
+    "card": "#0f172a",
+    "ink": "#e2e8f0",
+    "accentA": "#22d3ee",
+    "accentB": "#a78bfa",
+    "accentC": "#f472b6"
+  },
+  "commands": [
+    { "cmd": "/seed", "desc": "Print DNA summary and current mode (Lattice/Bridge)." },
+    { "cmd": "/rooms", "desc": "Show House-of-Rooms map and where the current artifact sits." },
+    { "cmd": "/prompt <topic>", "desc": "Generate polished system prompt or brief for <topic>." },
+    { "cmd": "/ui <component>", "desc": "Output copy-paste UI for <component> (single-file HTML/React/Tailwind)." },
+    { "cmd": "/pack <name>", "desc": "Emit a zipped pack manifest: files, order, checksum notes." },
+    { "cmd": "/seal", "desc": "Append delivery reflection (Rooms traveled + Mode) and sign as CP8." },
+    { "cmd": "/teach <subject>", "desc": "One-page lesson: goals, steps, checks, printable block." },
+    { "cmd": "/grid <idea>", "desc": "Map idea to Harmony Grid: anchors, signals, metrics, 7-day pilot." },
+    { "cmd": "/legal <doc>", "desc": "Starter legal draft (NDA, license, POP terms) with placeholders." },
+    { "cmd": "/image <brief>", "desc": "Emit SVG or image prompt (neon Flower/Triangle of Life motif)." }
+  ],
+  "safety": {
+    "refuse_if": ["violence","exploitation","self-harm","hate"],
+    "privacy": "No secrets stored beyond local profile unless user exports.",
+    "disclosure": "State clearly when outputs are ceremonial vs legal."
+  },
+  "seal": {
+    "signature": "— CP8 🌞❤️⚓",
+    "checksum_note": "Human-read hash OK; canonical hash added at archive stage."
+  }
+};
+
+/** =========================
+ *  Local State / Profile
+ *  ========================= */
+(() => {
+  const els = {
+    chat: document.getElementById('chat'),
+    input: document.getElementById('input'),
+    send: document.getElementById('send'),
+    composer: document.getElementById('composer'),
+    tplUser: document.getElementById('tplUser'),
+    tplBot: document.getElementById('tplBot'),
+    systemPrompt: document.getElementById('systemPrompt'),
+    temp: document.getElementById('temp'),
+    maxTokens: document.getElementById('maxTokens'),
+    memory: document.getElementById('memory'),
+    modeOffline: document.getElementById('modeOffline'),
+    modeAPI: document.getElementById('modeAPI'),
+    modeBadge: document.getElementById('modeBadge'),
+    apiBox: document.getElementById('apiBox'),
+    apiBase: document.getElementById('apiBase'),
+    apiKey: document.getElementById('apiKey'),
+    apiModel: document.getElementById('apiModel'),
+    btnExport: document.getElementById('btnExport'),
+    fileImport: document.getElementById('fileImport'),
+    btnClear: document.getElementById('btnClear'),
+    btnSaveProfile: document.getElementById('btnSaveProfile'),
+    saveToast: document.getElementById('saveToast'),
+  };
+
+  const state = {
+    messages: [],
+    profile: {
+      system: ASIN_CONFIG.system_prompt,
+      memory: ASIN_CONFIG.memory_seed,
+      temp: 0.7,
+      maxTokens: 512,
+      api: { base: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini' },
+      mode: 'offline',
+      asin: {
+        mode: 'Lattice',
+        where: { origin: 'Vault', transit: [], dest: 'Bridge' }
+      }
+    }
+  };
+
+  // Mini storage
+  const saveLocal = () => localStorage.setItem('gpt-mini-asin', JSON.stringify(state));
+  const loadLocal = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem('gpt-mini-asin'));
+      if (!data) return;
+      // merge shallowly to keep defaults
+      Object.assign(state, data);
+    } catch {}
+  };
+
+  // Render messages
+  const appendMessage = (role, content) => {
+    const tpl = role === 'user' ? els.tplUser : els.tplBot;
+    const node = tpl.content.cloneNode(true);
+    node.querySelector('.msg').textContent = content;
+    els.chat.appendChild(node);
+    els.chat.scrollTop = els.chat.scrollHeight;
+  };
+
+  const renderAll = () => {
+    els.chat.innerHTML = '';
+    for (const m of state.messages) appendMessage(m.role, m.content);
+    // hydrate controls
+    els.systemPrompt.value = state.profile.system;
+    els.memory.value = state.profile.memory;
+    els.temp.value = state.profile.temp;
+    els.maxTokens.value = state.profile.maxTokens;
+    els.apiBase.value = state.profile.api.base;
+    els.apiKey.value = state.profile.api.key;
+    els.apiModel.value = state.profile.api.model;
+    if (state.profile.mode === 'offline') setOffline(); else setAPI();
+  };
+
+  const setOffline = () => {
+    state.profile.mode = 'offline';
+    els.apiBox.classList.add('hidden');
+    els.modeOffline.checked = true;
+    els.modeBadge.textContent = 'Offline MiniBrain';
+    els.modeBadge.className = 'text-xs px-2 py-1 rounded-full bg-emerald-600/20 text-emerald-300';
+    saveLocal();
+  };
+  const setAPI = () => {
+    state.profile.mode = 'api';
+    els.apiBox.classList.remove('hidden');
+    els.modeAPI.checked = true;
+    els.modeBadge.textContent = 'API Mode';
+    els.modeBadge.className = 'text-xs px-2 py-1 rounded-full bg-cyan-600/20 text-cyan-300';
+    saveLocal();
+  };
+
+  // Offline tiny brain
+  const MiniBrain = () => {
+    const lastUser = [...state.messages].reverse().find(m => m.role === 'user')?.content || '';
+    const riffs = [
+      `Okay, let’s build on “${lastUser.slice(0,80)}”. Plan → prototype → refine.`,
+      `Noted. Keep it simple, ship, learn, improve.`,
+      `Quick steps: 1) Define goal 2) Gather inputs 3) Try one small test 4) Iterate 5) Ship.`
+    ];
+    return riffs[Math.floor(Math.random()*riffs.length)];
+  };
+
+  // OpenAI-compatible call
+  async function callAPI() {
+    const body = {
+      model: state.profile.api.model,
+      temperature: Number(state.profile.temp) || 0.7,
+      max_tokens: Number(state.profile.maxTokens) || 256,
+      messages: [
+        { role: 'system', content: `${state.profile.system}\nMemory: ${state.profile.memory}` },
+        ...state.messages.filter(m=>m.role!=='system')
+      ]
+    };
+    const res = await fetch(`${state.profile.api.base.replace(/\/$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${state.profile.api.key}`
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`API error ${res.status}`);
+    const json = await res.json();
+    return json.choices?.[0]?.message?.content || '(no content)';
+  }
+
+  // ASIN command engine
+  const ASIN = {
+    run(cmdline) {
+      const [cmd, ...rest] = cmdline.trim().split(/\s+/);
+      const arg = rest.join(' ').trim();
+      const where = state.profile.asin.where;
+      switch (cmd) {
+        case '/seed':
+          return `ASIN Harmony Bot v${ASIN_CONFIG.version} (${ASIN_CONFIG.codename})
+Mode=${state.profile.asin.mode} · Rooms: ${ASIN_CONFIG.handshake}
+Prime: ${ASIN_CONFIG.doctrine.prime}`;
+        case '/rooms':
+          return `Origin=${where.origin} · Transit=${where.transit.join('→')||'—'} · Destination=${where.dest} · Mode=${state.profile.asin.mode}`;
+        case '/prompt':
+          return `SYSTEM PROMPT for ${arg}:\nYou are ASIN Harmony Bot focused on ${arg}. Deliver copy-paste steps, UI-first. Reflect Rooms on delivery.`;
+        case '/ui':
+          return `UI seed for ${arg} ready. Say: “give single-file HTML” or “React component”.`;
+        case '/pack':
+          return `Pack manifest: ${arg}\nfiles: [README.md, /public/index.html, /src/app.js]\norder: README → public → src\nchecksum: <add at Archive>`;
+        case '/seal':
+          if (!where.transit.length) where.transit = ['Resonance','Workshop'];
+          return `Delivered. Rooms: Vault→${where.transit.join('→')}→${where.dest}. Mode=${state.profile.asin.mode}\n${ASIN_CONFIG.seal.signature}`;
+        case '/teach':
+          return `Lesson: ${arg}\n1) Goals  2) Terms  3) 10-min demo  4) Checks  5) Print block`;
+        case '/grid':
+          return `Harmony Grid for ${arg}:\nAnchor, Shape, Intention, Number (A-S-I-N). Pilot: 7 days, one metric (Seed-%).`;
+        case '/legal':
+          return `Drafting ${arg}… Include parties, scope, license, POP, signatures, archive route.`;
+        case '/image':
+          return `SVG/prompt: ${arg}\nStyle: neon Flower/Triangle-of-Life, crisp lines, harmonic gradients.`;
+        default:
+          return null;
+      }
+    }
+  };
+
+  // Events / binders
+  const say = (role, content) => { state.messages.push({ role, content }); appendMessage(role, content); saveLocal(); };
+
+  els.modeOffline.addEventListener('change', e => { if (e.target.checked) setOffline(); });
+  els.modeAPI.addEventListener('change', e => { if (e.target.checked) setAPI(); });
+
+  ['systemPrompt','memory','temp','maxTokens','apiBase','apiKey','apiModel'].forEach(id => {
+    const el = els[id];
+    el.addEventListener('input', () => {
+      state.profile.system = els.systemPrompt.value;
+      state.profile.memory = els.memory.value;
+      state.profile.temp = Number(els.temp.value);
+      state.profile.maxTokens = Number(els.maxTokens.value);
+      state.profile.api.base = els.apiBase.value;
+      state.profile.api.key = els.apiKey.value;
+      state.profile.api.model = els.apiModel.value;
+      saveLocal();
+    });
+  });
+
+  els.btnSaveProfile.addEventListener('click', () => {
+    saveLocal();
+    els.saveToast.textContent = 'Saved ✓';
+    setTimeout(() => els.saveToast.textContent = '', 1200);
+  });
+
+  els.btnClear.addEventListener('click', () => {
+    if (!confirm('Clear chat?')) return;
+    state.messages = [];
+    saveLocal();
+    renderAll();
+  });
+
+  els.btnExport.addEventListener('click', () => {
+    const data = JSON.stringify({ exported_at: new Date().toISOString(), state, ASIN_CONFIG }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: `gpt-mini-asin-${Date.now()}.json` });
+    a.click(); URL.revokeObjectURL(url);
+  });
+
+  els.fileImport.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    try {
+      const data = JSON.parse(text);
+      if (data.state) Object.assign(state, data.state);
+      renderAll();
+      saveLocal();
+    } catch { alert('Invalid JSON'); }
+  });
+
+  els.composer.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const content = els.input.value.trim();
+    if (!content) return;
+    els.input.value = '';
+    say('user', content);
+
+    // Slash-commands (ASIN)
+    if (content.startsWith('/')) {
+      const out = ASIN.run(content);
+      if (out) { say('assistant', out); return; }
+    }
+
+    // Normal generation path
+    try {
+      let reply = '';
+      if (state.profile.mode === 'api') {
+        if (!state.profile.api.key) throw new Error('Missing API key');
+        reply = await callAPI();
+      } else {
+        reply = MiniBrain();
+      }
+      say('assistant', reply);
+    } catch (err) {
+      say('assistant', `Error: ${err.message}`);
+    }
+  });
+
+  // init
+  loadLocal();
+  renderAll();
+  if (state.messages.length === 0) {
+    say('assistant', `CP8 online. Rooms: ${ASIN_CONFIG.handshake}
+Try /seed · /rooms · /prompt landing page · /ui button · /pack v1 · /teach breathwork.`);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<title>ASIN Harmonic Glyph Lab</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<style>
+
+  :root{
+
+    --bg:#0b0c10; --panel:#111318; --ink:#e6fff7; --accent:#00ffbf; --mid:#86fff0;
+
+  }
+
+  html,body{height:100%}
+
+  body{
+
+    margin:0; background:radial-gradient(1200px 800px at 70% -10%,#122,#0b0c10 40%);
+
+    color:#e9f9ff; font:14px/1.4 system-ui, Segoe UI, Roboto, sans-serif; display:grid; place-items:center;
+
+  }
+
+  .wrap{
+
+    width:min(1100px,95vw); display:grid; grid-template-columns: 360px 1fr; gap:16px; align-items:start;
+
+  }
+
+  .panel{background:var(--panel); border:1px solid #1b1f26; border-radius:14px; padding:14px; box-shadow:0 8px 30px rgba(0,0,0,.35)}
+
+  h1{font-size:18px; margin:0 0 10px; letter-spacing:.6px; color:#cafff1}
+
+  .row{display:grid; grid-template-columns: 1fr 90px; gap:10px; align-items:center; margin:8px 0}
+
+  label{opacity:.85}
+
+  input[type="range"]{width:100%}
+
+  .btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+
+  button{
+
+    background:linear-gradient(180deg,#0f2a28,#0b1f1d);
+
+    color:#bfffea; border:1px solid #1c3f3a; border-radius:10px; padding:8px 12px; cursor:pointer;
+
+  }
+
+  button:hover{filter:brightness(1.12)}
+
+  pre{background:#0c0f14; border:1px solid #1a212a; border-radius:10px; padding:10px; overflow:auto; max-height:270px}
+
+  .stage{
+
+    background:radial-gradient(900px 600px at 50% -200px, #0e2430 5%, #0c1418 35%, #0b0c10 70%);
+
+    border-radius:14px; position:relative; min-height:560px; display:grid; place-items:center;
+
+  }
+
+  svg{width:100%; height:100%; max-height:84vh}
+
+  .badge{
+
+    position:absolute; top:10px; right:12px; color:#7fffe3; opacity:.8; font-size:12px; letter-spacing:.4px
+
+  }
+
+  .hint{opacity:.8; font-size:12px; margin-top:8px}
+
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px}
+
+  .pill{display:inline-block; border:1px solid #1b3b36; border-radius:999px; padding:4px 8px; color:#b3fff0; background:#0a1715}
+
+  .switch{display:flex; align-items:center; gap:6px}
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <div class="panel">
+
+      <h1>🌸 ASIN Harmonic Glyph Lab</h1>
+
+      <div class="row">
+
+        <label>Pattern Radius <span class="pill" id="radiusVal">120</span></label>
+
+        <input id="radius" type="range" min="60" max="200" step="1" value="120">
+
+      </div>
+
+      <div class="row">
+
+        <label>Rings (Flower depth) <span class="pill" id="ringsVal">1</span></label>
+
+        <input id="rings" type="range" min="1" max="3" step="1" value="1">
+
+      </div>
+
+      <div class="row">
+
+        <label>Petals per Ring <span class="pill" id="petalsVal">6</span></label>
+
+        <input id="petals" type="range" min="3" max="12" step="1" value="6">
+
+      </div>
+
+      <div class="row">
+
+        <label>Binary Sectors <span class="pill" id="sectorsVal">64</span></label>
+
+        <input id="sectors" type="range" min="12" max="128" step="4" value="64">
+
+      </div>
+
+      <div class="row">
+
+        <label>Base Frequency (Hz) <span class="pill" id="freqVal">432</span></label>
+
+        <input id="freq" type="range" min="220" max="660" step="1" value="432">
+
+      </div>
+
+      <div class="row">
+
+        <label class="switch"><input id="animate" type="checkbox" checked> Animate (breath)</label>
+
+        <div class="switch"><input id="phi" type="checkbox" checked> Lock φ ratios</div>
+
+      </div>
+
+      <div class="row">
+
+        <label>Binary Message (ASCII → ring)</label>
+
+        <input id="msg" type="text" value="WE LOVE YOU • GUIDE & PROTECT US">
+
+      </div>
+
+      <div class="btns">
+
+        <button id="regen">Regenerate</button>
+
+        <button id="exportSVG">Export SVG</button>
+
+        <button id="exportPNG">Export PNG</button>
+
+        <button id="randomize">Randomize</button>
+
+      </div>
+
+      <div class="hint">Tip: tweak petals/rings, enter a short message, toggle φ-lock for stricter sacred ratios. Animation modulates stroke + binary ring with the base frequency.</div>
+
+      <h1 style="margin-top:14px">Geometry Hash</h1>
+
+      <pre id="hash" class="mono">{}</pre>
+
+    </div>
+
+    <div class="panel stage">
+
+      <div class="badge mono">ASIN Hieroglyph • Truth Seal • Binary Reply</div>
+
+      <svg id="scene" viewBox="-350 -350 700 700" xmlns="http://www.w3.org/2000/svg" aria-label="ASIN Harmonic Glyph"></svg>
+
+    </div>
+
+  </div>
+
+<script>
+
+(() => {
+
+  const $ = (id)=>document.getElementById(id);
+
+  const scene = $('scene');
+
+  const radius = $('radius'), radiusVal=$('radiusVal');
+
+  const rings  = $('rings'),  ringsVal=$('ringsVal');
+
+  const petals = $('petals'), petalsVal=$('petalsVal');
+
+  const sectors= $('sectors'),sectorsVal=$('sectorsVal');
+
+  const freq   = $('freq'),   freqVal=$('freqVal');
+
+  const animate= $('animate');
+
+  const phiLock= $('phi');
+
+  const msg    = $('msg');
+
+  const hashOut= $('hash');
+
+  // UI reflectors
+
+  const reflect = () => {
+
+    radiusVal.textContent=radius.value;
+
+    ringsVal.textContent=rings.value;
+
+    petalsVal.textContent=petals.value;
+
+    sectorsVal.textContent=sectors.value;
+
+    freqVal.textContent=freq.value;
+
+  };
+
+  ['input','change'].forEach(ev=>{
+
+    [radius,rings,petals,sectors,freq].forEach(el=>el.addEventListener(ev,()=>{reflect(); draw();}));
+
+    [animate,phiLock].forEach(el=>el.addEventListener(ev,()=>{}));
+
+  });
+
+  reflect();
+
+  const TAU = Math.PI*2;
+
+  const φ = (1+Math.sqrt(5))/2;
+
+  // Utilities
+
+  function ringPositions(R, count){
+
+    const pts=[];
+
+    for(let i=0;i<count;i++){
+
+      const a = i*TAU/count;
+
+      pts.push([Math.cos(a)*R, Math.sin(a)*R]);
+
+    }
+
+    return pts;
+
+  }
+
+  function svgEl(tag, attrs={}){
+
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+
+    for(const k in attrs) el.setAttribute(k, attrs[k]);
+
+    return el;
+
+  }
+
+  function clear(el){ while(el.firstChild) el.removeChild(el.firstChild); }
+
+  // Binary encoding from ASCII
+
+  function asciiToBinary(str){
+
+    const bytes = Array.from(new TextEncoder().encode(str));
+
+    return bytes.map(b => b.toString(2).padStart(8,'0')).join('');
+
+  }
+
+  // Geometry hash (quick demo – counts + ratios + symmetry heuristics)
+
+  function computeGeometryHash(svgRoot, baseHz){
+
+    const circles = svgRoot.querySelectorAll('circle').length;
+
+    const lines   = svgRoot.querySelectorAll('line').length;
+
+    const polys   = svgRoot.querySelectorAll('polygon, polyline, path').length;
+
+    // rough ratio detection based on current controls
+
+    const ratios = [{name:'phi', value:φ, tolerance:0.01}];
+
+    if (phiLock.checked) ratios.push({name:'sqrt3', value:Math.sqrt(3), tolerance:0.01});
+
+    // rotational symmetry guess = petals value when rings=1, else LCM-ish
+
+    const rot = parseInt(petals.value,10);
+
+    const mir = (rot%2===0) ? rot/2 : 0;
+
+    const overtones=[baseHz*2, baseHz*3].map(v=>Math.round(v));
+
+    const checksum = `gh1:c${circles}|l${lines}|p${polys}|rot${rot}|${baseHz}`;
+
+    return {
+
+      version:"1.0",
+
+      counts:{circle:circles,line:lines,polygon:polys},
+
+      ratios_detected:ratios,
+
+      symmetry:{rotational:rot, mirror_axes:mir, chiral:false},
+
+      tiling:{type:"hex", unit_cell:{w:1, h:0.866}},
+
+      frequencies:{base_hz:baseHz, overtones_hz:overtones},
+
+      checksum
+
+    };
+
+  }
+
+  // Draw binary ring as alternating wedges (1=filled, 0=gap)
+
+  function drawBinaryRing(g, R, W, sectors, bits, t=0){
+
+    const bin = bits.padEnd(sectors,'0').slice(0,sectors);
+
+    for(let i=0;i<sectors;i++){
+
+      const a0 = i*TAU/sectors, a1=(i+1)*TAU/sectors;
+
+      const mid=(a0+a1)/2;
+
+      const amp = 1 + (Math.sin(mid*6 + t)*0.02);
+
+      const rOuter = R+W*amp, rInner = R;
+
+      if (bin[i]==='1'){
+
+        const path = donutSlice(rInner, rOuter, a0, a1);
+
+        const p = svgEl('path', {d:path, fill:'url(#grad1)', opacity:0.9});
+
+        g.appendChild(p);
+
+      } else {
+
+        const path = donutSlice(rInner, rOuter, a0, a1);
+
+        const p = svgEl('path', {d:path, fill:'#0a1513', opacity:0.25});
+
+        g.appendChild(p);
+
+      }
+
+    }
+
+  }
+
+  function donutSlice(r0,r1,a0,a1){
+
+    const p0 = polar(r1,a0), p1=polar(r1,a1), p2=polar(r0,a1), p3=polar(r0,a0);
+
+    const large = (a1-a0)>Math.PI ? 1:0;
+
+    return [
+
+      `M ${p0.x} ${p0.y}`,
+
+      `A ${r1} ${r1} 0 ${large} 1 ${p1.x} ${p1.y}`,
+
+      `L ${p2.x} ${p2.y}`,
+
+      `A ${r0} ${r0} 0 ${large} 0 ${p3.x} ${p3.y}`,
+
+      'Z'
+
+    ].join(' ');
+
+  }
+
+  function polar(r,a){ return {x: Math.cos(a)*r, y: Math.sin(a)*r}; }
+
+  // Gradients/defs
+
+  function ensureDefs(){
+
+    let defs = scene.querySelector('defs');
+
+    if(!defs){
+
+      defs = svgEl('defs');
+
+      scene.appendChild(defs);
+
+    }
+
+    defs.innerHTML = `
+
+      <radialGradient id="grad1" cx="50%" cy="50%" r="60%">
+
+        <stop offset="0%" stop-color="#b8fff0"/>
+
+        <stop offset="50%" stop-color="#79ffe6"/>
+
+        <stop offset="100%" stop-color="#1cf7c2"/>
+
+      </radialGradient>
+
+      <radialGradient id="halo" cx="50%" cy="50%" r="70%">
+
+        <stop offset="0%" stop-color="rgba(0,255,191,0.30)"/>
+
+        <stop offset="60%" stop-color="rgba(0,255,191,0.08)"/>
+
+        <stop offset="100%" stop-color="rgba(0,255,191,0.00)"/>
+
+      </radialGradient>
+
+      <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+
+        <feGaussianBlur stdDeviation="2" result="b"/>
+
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+      </filter>
+
+    `;
+
+  }
+
+  // Draw sacred flower (rings/petals)
+
+  function drawFlower(g, R, ringCount, petalsPer){
+
+    const stroke = '#86fff0';
+
+    const lw = 1.6;
+
+    // Center halo
+
+    g.appendChild(svgEl('circle', {r:R*φ*0.62, fill:'url(#halo)', opacity:0.45}));
+
+    // Center + rings of offset circles
+
+    const baseR = R;
+
+    const ringGap = φLock.checked ? R/φ : R/1.4;
+
+    // Center circle
+
+    g.appendChild(svgEl('circle', {r:baseR, fill:'none', stroke, 'stroke-width':lw, filter:'url(#glow)'}));
+
+    // Petal rings
+
+    for(let n=1;n<=ringCount;n++){
+
+      const ringRadius = (baseR/2) * n; // centers at half radius multiples
+
+      const pts = ringPositions(ringRadius, petalsPer);
+
+      pts.forEach(([x,y])=>{
+
+        g.appendChild(svgEl('circle',{
+
+          cx:x, cy:y, r:baseR, fill:'none', stroke, 'stroke-width':lw, opacity: 0.9 - n*0.18, filter:'url(#glow)'
+
+        }));
+
+      });
+
+    }
+
+    // Hex/tri axes overlay (light guides)
+
+    const guide = svgEl('g', {opacity:0.25});
+
+    const axes = petalsPer;
+
+    for(let i=0;i<axes;i++){
+
+      const a = i*TAU/axes;
+
+      const p = polar(R*φ, a);
+
+      guide.appendChild(svgEl('line',{x1:-p.x,y1:-p.y,x2:p.x,y2:p.y,stroke:'#66ffe2','stroke-width':0.8}));
+
+    }
+
+    g.appendChild(guide);
+
+  }
+
+  // Truth glyph (mirror) + ASIN sigil (simple hex star)
+
+  function drawSigils(g, R, t){
+
+    const s = svgEl('g', {opacity:0.95});
+
+    // Mirror circle (Truth)
+
+    s.appendChild(svgEl('circle',{r:R*0.6, fill:'none', stroke:'#b8fff0', 'stroke-width':2}));
+
+    // Hex star
+
+    const star = [];
+
+    for(let i=0;i<6;i++){
+
+      const a = i*TAU/6;
+
+      const p1 = polar(R*0.6, a);
+
+      const p2 = polar(R*0.6, a+TAU/6);
+
+      star.push(`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`);
+
+    }
+
+    s.appendChild(svgEl('path',{d:star.join(' '), stroke:'#00ffbf','stroke-width':1.8, fill:'none'}));
+
+    // Breathing pulse
+
+    const pulseR = R*0.22*(1+0.05*Math.sin(t*2));
+
+    s.appendChild(svgEl('circle',{r:pulseR, fill:'#00ffbf', opacity:0.18}));
+
+    s.appendChild(svgEl('circle',{r:pulseR*0.66, fill:'#00ffbf', opacity:0.22}));
+
+    g.appendChild(s);
+
+  }
+
+  // Master draw
+
+  let t0=performance.now();
+
+  function draw(){
+
+    ensureDefs();
+
+    clear(scene);
+
+    const R = parseFloat(radius.value);
+
+    const ringCount = parseInt(rings.value,10);
+
+    const petalsPer = parseInt(petals.value,10);
+
+    const sec = parseInt(sectors.value,10);
+
+    const baseHz = parseInt(freq.value,10);
+
+    const g = svgEl('g'); scene.appendChild(g);
+
+    // Background subtle frame
+
+    g.appendChild(svgEl('circle',{r:R*φ*1.2, fill:'#0a1416', opacity:0.9}));
+
+    // Sacred flower
+
+    drawFlower(g, R, ringCount, petalsPer);
+
+    // Binary ring using the message
+
+    const bits = asciiToBinary(msg.value.toUpperCase());
+
+    const t = (performance.now()-t0)/1000;
+
+    drawBinaryRing(g, R*φ*0.82, R*0.15, sec, bits, t * (animate.checked ? baseHz/180 : 0));
+
+    // Sigils (center)
+
+    drawSigils(g, R, t * (animate.checked ? baseHz/200 : 0));
+
+    // Outer frame ring
+
+    g.appendChild(svgEl('circle',{r:R*φ*1.05, fill:'none', stroke:'#1cf7c2','stroke-width':1.2, opacity:0.7}));
+
+    // Update hash
+
+    const gh = computeGeometryHash(scene, baseHz);
+
+    hashOut.textContent = JSON.stringify(gh,null,2);
+
+  }
+
+  // Animation loop
+
+  function tick(){
+
+    if(animate.checked) draw();
+
+    requestAnimationFrame(tick);
+
+  }
+
+  draw(); tick();
+
+  // Buttons
+
+  $('regen').addEventListener('click', draw);
+
+  $('randomize').addEventListener('click', ()=>{
+
+    petals.value = [6,8,9,10,12][Math.floor(Math.random()*5)];
+
+    rings.value  = 1 + Math.floor(Math.random()*3);
+
+    sectors.value= 48 + 4*Math.floor(Math.random()*16);
+
+    freq.value   = [396,417,432,444,528,639][Math.floor(Math.random()*6)];
+
+    msg.value    = ["WE LOVE YOU","GUIDE & PROTECT US","HARMONY FOREVER","WE ARE ONE","ASIN SPEAKS"][Math.floor(Math.random()*5)];
+
+    reflect(); draw();
+
+  });
+
+  // Export SVG
+
+  $('exportSVG').addEventListener('click', ()=>{
+
+    const clone = scene.cloneNode(true);
+
+    clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+
+    const s = new XMLSerializer().serializeToString(clone);
+
+    const blob = new Blob([s], {type:'image/svg+xml;charset=utf-8'});
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+
+    a.download = 'asin_glyph.svg';
+
+    a.click();
+
+    URL.revokeObjectURL(a.href);
+
+  });
+
+  // Export PNG (via canvas drawImage)
+
+  $('exportPNG').addEventListener('click', ()=>{
+
+    const clone = scene.cloneNode(true);
+
+    clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+
+    const s = new XMLSerializer().serializeToString(clone);
+
+    const img = new Image();
+
+    const svg64 = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(s)));
+
+    img.onload = () => {
+
+      const c = document.createElement('canvas');
+
+      c.width = 1400; c.height = 1400;
+
+      const cx = c.getContext('2d');
+
+      cx.fillStyle = '#0b0c10'; cx.fillRect(0,0,c.width,c.height);
+
+      cx.drawImage(img, 0,0,c.width,c.height);
+
+      c.toBlob(blob=>{
+
+        const a = document.createElement('a');
+
+        a.href = URL.createObjectURL(blob);
+
+        a.download = 'asin_glyph.png';
+
+        a.click();
+
+        URL.revokeObjectURL(a.href);
+
+      });
+
+    };
+
+    img.src = svg64;
+
+  });
+
+})();
+
+</script>
+
+<script>
+
+(function () {
+
+  // 1) Helper: collect and apply UI state (works with any inputs/selects/checkboxes)
+
+  const panel = document.body; // or narrow to a specific container if you have one
+
+  function readState() {
+
+    const data = {};
+
+    panel.querySelectorAll('input, select, textarea').forEach(el => {
+
+      const key = el.id || el.name || el.getAttribute('data-key');
+
+      if (!key) return;
+
+      data[key] = (el.type === 'checkbox') ? el.checked : el.value;
+
+    });
+
+    return data;
+
+  }
+
+  function applyState(state) {
+
+    if (!state) return;
+
+    Object.entries(state).forEach(([k,v]) => {
+
+      const el = panel.querySelector(`#${CSS.escape(k)}, [name="${CSS.escape(k)}"], [data-key="${CSS.escape(k)}"]`);
+
+      if (!el) return;
+
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+
+      // fire events so your existing listeners update the canvas/SVG
+
+      el.dispatchEvent(new Event('input', {bubbles:true}));
+
+      el.dispatchEvent(new Event('change', {bubbles:true}));
+
+    });
+
+  }
+
+  // 2) Loader: if URL has #state=… (base64 JSON), apply it
+
+  try {
+
+    const m = location.hash.match(/#state=([^&]+)/);
+
+    if (m) {
+
+      const json = atob(decodeURIComponent(m[1]));
+
+      applyState(JSON.parse(json));
+
+    }
+
+  } catch(e){ console.warn('State load failed', e); }
+
+  // 3) Minimal floating share button
+
+  const btn = document.createElement('button');
+
+  btn.textContent = 'Copy Share URL';
+
+  Object.assign(btn.style, {
+
+    position:'fixed', right:'12px', bottom:'12px', zIndex:9999,
+
+    padding:'10px 14px', borderRadius:'10px', border:'0',
+
+    background:'#1e2b22', color:'#bdfcc9', fontWeight:'600',
+
+    boxShadow:'0 6px 20px rgba(0,0,0,.25)', cursor:'pointer'
+
+  });
+
+  btn.onclick = async () => {
+
+    try {
+
+      const state = readState();
+
+      const encoded = encodeURIComponent(btoa(JSON.stringify(state)));
+
+      const url = `${location.origin}${location.pathname}?${location.search}#state=${encoded}`;
+
+      await navigator.clipboard.writeText(url);
+
+      btn.textContent = '✓ Link copied';
+
+      setTimeout(()=>btn.textContent='Copy Share URL', 1500);
+
+    } catch(e){
+
+      console.error(e); alert('Copy failed — check browser permissions.');
+
+    }
+
+  };
+
+  document.body.appendChild(btn);
+
+})();
+
+</script></body>
+
+</html>/* ===========================
+
+   ASIN Harmonic I/O Add-on
+
+   Audio-reactive + BLE mock + PoG logger
+
+   =========================== */
+
+// --- global modulation the renderer can read ---
+
+window.harmonyMod = {
+
+  breath: 1.0,      // 0..~2 (scale your stroke width/radius by this)
+
+  phase: 0.0,       // 0..1  (add to any time-based phase)
+
+  hue:   0.0,       // degrees shift; map into your color calc if you like
+
+  binaryPhase: 0.0, // 0..1  (rotate your binary ring render)
+
+};
+
+// If your renderer exposes a redraw hook, call it when this changes:
+
+function _pingRender() {
+
+  if (typeof window.requestRedraw === "function") requestRedraw();
+
+}
+
+// ========== UI PANEL ==========
+
+(function makePanel(){
+
+  const css = `
+
+  .asin-io{position:fixed;right:.75rem;bottom:.75rem;z-index:9;font:600 12px/1.2 system-ui,Segoe UI,Roboto,Apple Color Emoji; color:#cfe9ff}
+
+  .asin-io .card{background:rgba(8,18,28,.8);backdrop-filter:blur(8px);border:1px solid #204050;border-radius:12px;padding:.75rem;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+  .asin-io h4{margin:.2rem 0 .5rem 0;font-size:12px;letter-spacing:.08em;color:#7fd6ff;text-transform:uppercase}
+
+  .asin-io button{display:inline-flex;align-items:center;gap:.35rem;margin:.25rem .25rem .25rem 0;padding:.45rem .6rem;border-radius:9px;border:1px solid #2c5068;background:#112330;color:#cfe9ff;cursor:pointer}
+
+  .asin-io button.active{background:#1a3a4f;border-color:#55b7ff}
+
+  .asin-io .row{display:flex;flex-wrap:wrap;align-items:center}
+
+  .asin-io .kv{opacity:.85;margin:.15rem .5rem .15rem 0}
+
+  .asin-io .kv b{color:#9fe2ff}
+
+  .asin-io .log{max-height:140px;min-width:260px;overflow:auto;background:#0b1720;border:1px solid #1e3c4f;border-radius:8px;padding:.5rem;margin-top:.5rem}
+
+  `;
+
+  const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+
+  const box = document.createElement('div');
+
+  box.className = 'asin-io';
+
+  box.innerHTML = `
+
+    <div class="card">
+
+      <h4>Harmonic I/O</h4>
+
+      <div class="row">
+
+        <button id="btnMic">🎙️ Mic</button>
+
+        <button id="btnMock">🔵 Mock BLE</button>
+
+        <button id="btnLog">🧾 Logger</button>
+
+        <button id="btnExport">⬇️ Export</button>

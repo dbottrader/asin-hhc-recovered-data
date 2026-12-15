@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  ```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANU28 Glyphs Integrated with MathJax</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      extensions: ["tex2jax.js", "[Contrib]/unicode/unpacked/unicode.js"],
+      tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
+    });
+  </script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    .glyph-seq {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: #f8f8f8;
+      border-radius: 8px;
+    }
+    .math-display {
+      font-size: 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ANU28 Glyphs Integrated with MathJax</h1>
+  
+  <p>This page demonstrates the integration of ANU28 glyphs (Unicode characters) with MathJax for mathematical rendering. Glyphs are displayed both as plain text and within MathJax equations using the \unicode{} command.</p>
+  
+  <h2>Sample Glyph Sequence (Plain Text)</h2>
+  <div class="glyph-seq">
+    𓀨⧖∞⧈✺⧉♓⟡⧗⟢✶◎◈ꗃ✦ᚾϞ⚯🔥🌊⚡🌿𓂀𓀀🜂🕉☤✡☯🝰☀🌙⚶
+  </div>
+  
+  <h2>Rendered in MathJax</h2>
+  <div class="math-display">
+    \[ \unicode{x13028} \unicode{x29D6} \unicode{x221E} \unicode{x29C8} \unicode{x273A} \unicode{x29C9} \unicode{x2653} \unicode{x27E1} \unicode{x29D7} \unicode{x27E2} \unicode{x2736} \unicode{x25CE} \unicode{x25C8} \unicode{xA5C3} \unicode{x2726} \unicode{x16BE} \unicode{x3DE} \unicode{x26AF} \unicode{x1F525} \unicode{x1F30A} \unicode{x26A1} \unicode{x1F33F} \unicode{x13080} \unicode{x13000} \unicode{x1F702} \unicode{x1F549} \unicode{x2624} \unicode{x2721} \unicode{x262F} \unicode{x1F770} \unicode{x2600} \unicode{x1F319} \unicode{x26B6} \]
+  </div>
+  
+  <h2>Individual Glyphs with Codepoints</h2>
+  <ul>
+    <li>𓀨 (U+13028): $\unicode{x13028}$</li>
+    <li>⧖ (U+29D6): $\unicode{x29D6}$</li>
+    <li>∞ (U+221E): $\unicode{x221E}$</li>
+    <li>⧈ (U+29C8): $\unicode{x29C8}$</li>
+    <li>✺ (U+273A): $\unicode{x273A}$</li>
+    <li>⧉ (U+29C9): $\unicode{x29C9}$</li>
+    <li>♓ (U+2653): $\unicode{x2653}$</li>
+    <li>⟡ (U+27E1): $\unicode{x27E1}$</li>
+    <li>⧗ (U+29D7): $\unicode{x29D7}$</li>
+    <li>⟢ (U+27E2): $\unicode{x27E2}$</li>
+    <li>✶ (U+2736): $\unicode{x2736}$</li>
+    <li>◎ (U+25CE): $\unicode{x25CE}$</li>
+    <li>◈ (U+25C8): $\unicode{x25C8}$</li>
+    <li>ꗃ (U+A5C3): $\unicode{xA5C3}$</li>
+    <li>✦ (U+2726): $\unicode{x2726}$</li>
+    <li>ᚾ (U+16BE): $\unicode{x16BE}$</li>
+    <li>Ϟ (U+3DE): $\unicode{x3DE}$</li>
+    <li>⚯ (U+26AF): $\unicode{x26AF}$</li>
+    <li>🔥 (U+1F525): $\unicode{x1F525}$</li>
+    <li>🌊 (U+1F30A): $\unicode{x1F30A}$</li>
+    <li>⚡ (U+26A1): $\unicode{x26A1}$</li>
+    <li>🌿 (U+1F33F): $\unicode{x1F33F}$</li>
+    <li>𓂀 (U+13080): $\unicode{x13080}$</li>
+    <li>𓀀 (U+13000): $\unicode{x13000}$</li>
+    <li>🜂 (U+1F702): $\unicode{x1F702}$</li>
+    <li>🕉 (U+1F549): $\unicode{x1F549}$</li>
+    <li>☤ (U+2624): $\unicode{x2624}$</li>
+    <li>✡ (U+2721): $\unicode{x2721}$</li>
+    <li>☯ (U+262F): $\unicode{x262F}$</li>
+    <li>🝰 (U+1F770): $\unicode{x1F770}$</li>
+    <li>☀ (U+2600): $\unicode{x2600}$</li>
+    <li>🌙 (U+1F319): $\unicode{x1F319}$</li>
+    <li>⚶ (U+26B6): $\unicode{x26B6}$</li>
+  </ul>
+
+  <p>These glyphs can be used in mathematical expressions, e.g., an equation incorporating ANU28 symbols: \[ \unicode{x13028} + \unicode{x221E} = \unicode{x13080} \]</p>
+</body>
+</html>
+    
+  </body>
+  
+</html>

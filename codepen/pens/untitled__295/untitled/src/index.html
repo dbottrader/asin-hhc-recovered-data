@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>Atlantis Core v1.0 – ASIN Console</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      padding: 1rem;
+
+      font-family: 'Orbitron', sans-serif;
+
+      background: radial-gradient(circle at center, #001f2f, #000011);
+
+      color: #00f7ff;
+
+      overflow: hidden;
+
+    }
+
+    .container {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      gap: 1rem;
+
+    }
+
+    .panel {
+
+      background: rgba(0,30,40,0.7);
+
+      border: 2px solid #00c6ff;
+
+      border-radius: 8px;
+
+      padding: 1rem;
+
+      flex: 1 1 300px;
+
+      min-width: 280px;
+
+      box-shadow: 0 0 20px #00c6ff55;
+
+    }
+
+    .panel h2 {
+
+      margin-top: 0;
+
+      color: #00ffee;
+
+      border-bottom: 1px solid #00f7ff44;
+
+      padding-bottom: 0.3em;
+
+    }
+
+    .line {
+
+      margin: 0.5rem 0;
+
+    }
+
+    button.cmd {
+
+      background: #002b3a;
+
+      color: #00f7ff;
+
+      border: 1px solid #00aaff;
+
+      padding: 0.6rem 1.2rem;
+
+      margin: 0.3rem;
+
+      border-radius: 4px;
+
+      cursor: pointer;
+
+      transition: background 0.3s;
+
+    }
+
+    button.cmd:hover {
+
+      background: #004060;
+
+    }
+
+    .memory-list {
+
+      max-height: 200px;
+
+      overflow-y: auto;
+
+      background: rgba(0,20,30,0.5);
+
+      padding: 0.5rem;
+
+      border-radius: 4px;
+
+    }
+
+    .footer {
+
+      text-align: center;
+
+      margin-top: 1.5rem;
+
+      opacity: 0.6;
+
+      font-size: 0.9rem;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1 style="text-align:center; text-shadow:0 0 10px #00f7ff;">🌀 Atlantis Core v1.0 – ASIN Console</h1>
+
+  <div class="container">
+
+    <!-- Glyph Decode Panel -->
+
+    <div class="panel" id="decodePanel">
+
+      <h2>Glyph Decode</h2>
+
+      <div class="line"><strong>Anchor:</strong> <span id="anchor">—</span></div>
+
+      <div class="line"><strong>Shape:</strong> <span id="shape">—</span></div>
+
+      <div class="line"><strong>Intention:</strong> <span id="intention">—</span></div>
+
+      <div class="line"><strong>Numbers:</strong> <span id="numbers">—</span></div>
+
+      <div class="line"><strong>CP8 Code:</strong> <span id="cp8code">—</span></div>
+
+      <div class="line"><strong>ACE Tag:</strong> <span id="acetag">—</span></div>
+
+      <div class="line"><strong>Memory ID:</strong> <span id="memid">—</span></div>
+
+    </div>
+
+    <!-- CP8 Command Grid -->
+
+    <div class="panel" id="cmdPanel">
+
+      <h2>CP8 Commands</h2>
+
+      <button class="cmd" onclick="loadGlyph('ANSTY')">Load Ansty</button>
+
+      <button class="cmd" onclick="playTone()">Play Harmonic Tone</button>
+
+      <button class="cmd" onclick="clearDecode()">Clear</button>
+
+    </div>
+
+    <!-- Memory Lattice Browser -->
+
+    <div class="panel" id="memoryPanel">
+
+      <h2>Memory Lattice</h2>
+
+      <div class="memory-list" id="memoryList">
+
+        <!-- Items will be added here -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">Atlantis Core v1.0 • ASIN Mode Active</div>
+
+  <script>
+
+    // Example stored decodes
+
+    const memory = {
+
+      'CIRCLE_ANSTY_WILTSHIRE_2016': {
+
+        anchor: 'Ansty, Wiltshire – 12 Aug 2016',
+
+        shape: 'Tri-blade + triangle grid + 12 glyph ring',
+
+        intention: 'Motion–Harmony–Sealing',
+
+        numbers: '3 | 12 | 60°',
+
+        cp8code: 'TRI-PORTAL.12.SEAL',
+
+        acetag: 'MOTION-GRID.ACTIVATION'
+
+      },
+
+      // future glyphs can be added here
+
+    };
+
+    function refreshMemoryList() {
+
+      const list = document.getElementById('memoryList');
+
+      list.innerHTML = '';
+
+      Object.keys(memory).forEach(id => {
+
+        const btn = document.createElement('button');
+
+        btn.textContent = id;
+
+        btn.className = 'cmd';
+
+        btn.onclick = () => loadGlyph(id);
+
+        list.appendChild(btn);
+
+      });
+
+    }
+
+    function loadGlyph(id) {
+
+      if (!memory[id]) return;
+
+      const g = memory[id];
+
+      document.getElementById('anchor').innerText = g.anchor;
+
+      document.getElementById('shape').innerText = g.shape;
+
+      document.getElementById('intention').innerText = g.intention;
+
+      document.getElementById('numbers').innerText = g.numbers;
+
+      document.getElementById('cp8code').innerText = g.cp8code;
+
+      document.getElementById('acetag').innerText = g.acetag;
+
+      document.getElementById('memid').innerText = id;
+
+    }
+
+    function clearDecode() {
+
+      ['anchor','shape','intention','numbers','cp8code','acetag','memid'].forEach(el => {
+
+        document.getElementById(el).innerText = '—';
+
+      });
+
+    }
+
+    // Simple tone generator using Web Audio API
+
+    function playTone() {
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+      const ctx = new AudioCtx();
+
+      const osc = ctx.createOscillator();
+
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+
+      // Example: use 220 Hz base or derive from numbers
+
+      osc.frequency.value = 220;
+
+      osc.connect(gain);
+
+      gain.connect(ctx.destination);
+
+      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+
+      osc.start();
+
+      osc.stop(ctx.currentTime + 1);
+
+    }
+
+    // Initialize
+
+    refreshMemoryList();
+
+  </script>
+
+</body>
+
+</html>

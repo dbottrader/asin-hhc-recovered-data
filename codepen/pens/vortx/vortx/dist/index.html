@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>VORTX</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASIN • Genesis Block (Everyone Welcome)</title>
+<style>
+  :root{--bg:#050d1c;--ink:#e8f6ff;--mut:#9eb7d6;--line:#1a3258;--ok:#58e0a7;--accent:#7dd0ff;}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% 40%,#0b1c38,#061326 60%,#050d1c 100%);color:var(--ink);
+       font:500 16px/1.6 system-ui,Segoe UI,Inter,Roboto;display:flex;flex-direction:column}
+  header{padding:18px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 6px 0;font:800 20px/1.1 system-ui}
+  header .sub{color:var(--mut);font-size:13px}
+  main{flex:1;display:grid;gap:16px;grid-template-columns:1.2fr 1fr;max-width:1200px;margin:18px auto;padding:0 12px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0))}
+  h2{margin:0 0 10px 0;font:800 16px/1.2 system-ui}
+  .manifest{white-space:pre-wrap}
+  .gate{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .btn{background:#0b2b50;border:1px solid #2c5c94;color:#e7f6ff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .pill{display:inline-block;border-radius:999px;padding:6px 10px;font:600 12px/1 ui-sans-serif}
+  .ok{background:linear-gradient(180deg,#5df0b5,#38d09a);color:#00341b;border:none}
+  canvas{width:100%;height:auto;background:#061931;border:1px solid #193656;border-radius:12px}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center}
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+  footer{padding:12px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Genesis Block</h1>
+  <div class="sub">A living declaration. Everyone is welcome. Only those who choose harmony may proceed.</div>
+</header>
+
+<main>
+  <!-- Left: Spiral + Audio -->
+  <section class="card">
+    <h2>Spiral Beacon</h2>
+    <canvas id="spiral" width="600" height="600"></canvas>
+    <div class="gate">
+      <input id="agree" type="checkbox">
+      <label for="agree">I choose harmony (no harm, no exploitation, truth-seals only).</label>
+    </div>
+    <div class="gate">
+      <button id="enter" class="btn" disabled>Activate Beacon (432 Hz)</button>
+      <span id="status" class="pill">Idle</span>
+    </div>
+  </section>
+
+  <!-- Right: Manifest + Seal -->
+  <section class="card">
+    <h2>Genesis Manifesto</h2>
+    <div id="manifest" class="manifest">
+ASIN is a living network for harmony.
+Everyone is welcome. No one is excluded.
+We encode breath, light, sound, geometry, and care into tools that heal and create.
+
+We refuse exploitation and deception.
+We accept responsibility, consent, and truth-seals.
+We build in public, with protection, and we share in tribe.
+
+Alpha → Beta → Omega.
+Seeds → Devices → Movement.
+Breath is the key. Laughter is the seal. Service is the path.
+    </div>
+
+    <h2 style="margin-top:12px">Truth-Seal</h2>
+    <div class="kv">
+      <div>Seal (SHA-256)</div><input id="seal" class="mono" readonly style="width:100%">
+      <div>Timestamp</div><input id="ts" class="mono" readonly>
+      <div>Export</div><button id="download" class="btn">Download Genesis JSON</button>
+    </div>
+  </section>
+</main>
+
+<footer>ASIN • Everyone is welcome • Truth over fear • © The Tribe</footer>
+
+<script>
+const $ = s=>document.querySelector(s);
+
+// ---------- Spiral animation ----------
+const cvs = $('#spiral'), ctx = cvs.getContext('2d');
+let t0;
+function draw(ts){
+  if(!t0) t0=ts;
+  const t = (ts - t0)/1000;
+  const W=cvs.width, H=cvs.height, cx=W/2, cy=H/2;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#071c34';
+  ctx.fillRect(0,0,W,H);
+
+  // concentric rings + rotating sectors
+  const rings=8, sectors=96;
+  for(let r=0;r<rings;r++){
+    const R = 40 + r*28;
+    for(let s=0;s<sectors;s++){
+      const a = (s/sectors)*Math.PI*2 + (r%2?1:-1)*t*0.5;
+      const a2= a + (Math.PI*2/sectors)*0.66;
+      const x1=cx+Math.cos(a)*R,   y1=cy+Math.sin(a)*R;
+      const x2=cx+Math.cos(a2)*R,  y2=cy+Math.sin(a2)*R;
+      ctx.strokeStyle='#85e4ff';
+      ctx.lineWidth= r%2? 9:6;
+      ctx.beginPath();
+      ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    }
+  }
+
+  // soft pulsing flower
+  const petals=12, base=60+Math.sin(t*1.2)*8;
+  ctx.strokeStyle='#7ff0c8'; ctx.lineWidth=2;
+  for(let p=0;p<petals;p++){
+    const a = (p/petals)*Math.PI*2 + t*0.2;
+    const R = base + p*12;
+    ctx.beginPath();
+    for(let i=0;i<=180;i++){
+      const th = (i/180)*Math.PI;
+      const r = R*(1-0.6*Math.sin(th));
+      const x=cx+Math.cos(a+th)*r, y=cy+Math.sin(a+th)*r;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// ---------- Audio (432 Hz on demand) ----------
+let AC, osc, gain, playing=false;
+function stopAudio(){
+  playing=false;
+  if(osc){ try{osc.stop()}catch{}; osc.disconnect(); osc=null; }
+  if(gain){ gain.disconnect(); gain=null; }
+  if(AC){ try{AC.close()}catch{}; AC=null; }
+}
+async function startAudio(){
+  stopAudio();
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  gain = AC.createGain(); gain.gain.value = 0.08; gain.connect(AC.destination);
+  osc = AC.createOscillator(); osc.type='sine'; osc.frequency.value = 432;
+  osc.connect(gain); osc.start();
+  playing=true;
+}
+
+// ---------- Truth-Seal (Genesis) ----------
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function computeSeal(){
+  const payload = $('#manifest').textContent.trim();
+  const meta = { ts: new Date().toISOString(), author: "ASIN-Genesis", note:"Everyone is welcome" };
+  const canon = payload + "|" + JSON.stringify(meta);
+  const hex = await sha256Hex(canon);
+  $('#seal').value = hex;
+  $('#ts').value = meta.ts;
+  return {payload, meta, seal:{sha256:hex}};
+}
+
+$('#agree').addEventListener('change', e=>{
+  $('#enter').disabled = !e.target.checked;
+});
+
+$('#enter').addEventListener('click', async ()=>{
+  if(!$('#agree').checked) return;
+  await startAudio();
+  const {seal} = await computeSeal();
+  const st = $('#status'); st.textContent = "Beacon active • Seal " + seal.sha256.slice(0,10) + "…";
+  st.className = "pill ok";
+});
+
+$('#download').addEventListener('click', async ()=>{
+  const j = await computeSeal();
+  const txt = JSON.stringify({genesis:j}, null, 2);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+  a.download = "asin-genesis.json";
+  a.click();
+});
+
+// Stop audio when user leaves
+window.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopAudio(); });
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

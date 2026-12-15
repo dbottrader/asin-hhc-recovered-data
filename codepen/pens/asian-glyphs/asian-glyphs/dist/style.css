@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #eee;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 220px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #444;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 10px;
+    background: #111;
+    border: 1px solid #333;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: #00e4ff;
+}
+
+.glyph {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.small {
+    display: none;
+}
+
+.backer .small {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}

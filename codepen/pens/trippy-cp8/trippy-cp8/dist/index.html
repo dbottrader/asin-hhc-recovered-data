@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Trippy cp8</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html>
+<head>
+<title>Cymatic Crop Circle Sim</title>
+<style> body { background:black; margin:0; } canvas { display:block; } </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+let c = document.getElementById('c');
+let ctx = c.getContext('2d');
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+
+let anchors = [{x: c.width/2, y: c.height/2}]; // Central for circle
+let glyphs = ['knot', 'circle', 'vibe'];
+let tension = 1; // Base "frequency" factor
+let m = 3, n = 2; // Chladni modes for knot-like pattern (tweak for Celtic feel)
+let scale = 200; // Pattern size
+
+// Mouse for "audio" modulation
+let freqMod = 1;
+c.addEventListener('mousemove', e => {
+  freqMod = (e.clientY / c.height) * 2 + 0.5; // Simulate band change
+  tension = Math.sin(Date.now() / 1000) * 0.5 + 1; // Pulsing
+});
+
+// Draw function for cymatic simulation
+function draw() {
+  ctx.fillStyle = 'black';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // Simulate Chladni on grid for pattern
+  for (let i = 0; i < c.width; i += 5) {
+    for (let j = 0; j < c.height; j += 5) {
+      let x = (i - c.width/2) / scale;
+      let y = (j - c.height/2) / scale;
+      // Chladni formula: sin(m π x) cos(n π y) + sin(n π x) cos(m π y) for square, but adapt for circle/knot
+      let amp = Math.sin(m * Math.PI * x * freqMod) * Math.cos(n * Math.PI * y * freqMod) +
+                Math.sin(n * Math.PI * x * freqMod) * Math.cos(m * Math.PI * y * freqMod);
+      amp = Math.abs(amp) < 0.05 * tension ? 1 : 0; // Nodal lines where amp ~0
+      if (amp) {
+        ctx.fillStyle = `hsl(${ (Date.now()/10 + i + j) % 360 }, 80%, 50%)`; // Vibrant green glow
+        ctx.fillRect(i, j, 5, 5);
+      }
+    }
+  }
+
+  // Central knot anchors with glyphs
+  for (let i = 0; i < 3; i++) {
+    let a = {x: c.width/2 + Math.cos(i * 2 * Math.PI / 3) * 100 * tension,
+             y: c.height/2 + Math.sin(i * 2 * Math.PI / 3) * 100 * tension};
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, 20 * tension, 0, 2 * Math.PI);
+    ctx.fillStyle = '#0f0'; // Green like crop field
+    ctx.fill();
+    ctx.fillStyle = 'white';
+    ctx.font = '20px monospace';
+    ctx.fillText(glyphs[i % glyphs.length], a.x - 20, a.y + 5);
+  }
+
+  // Export state for AI/robot (log or send via WebSocket)
+  console.log(JSON.stringify({tension, symmetry: (m+n)/2, glyphs}));
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

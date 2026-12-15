@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #10.2 — Truth Seal Pro (Folders + Bundle + Proof)</title>
+<style>
+:root{ --bg:#0b0f1e; --panel:#131b34; --line:#1e2b46; --ink:#e6f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --good:#86ffc8; --warn:#ffd66b; --bad:#ff9a9a;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #152850 0%, #0b0f1e 60%, #060812 100%);
+     color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+header{padding:18px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.1em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+.badge{border:1px solid #2a6; color:#bfffd9; background:#113128; padding:3px 8px; border-radius:10px; font-size:11px}
+input[type="file"]{color:#dff5ff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid #1a2a40}
+td .ok{color:var(--good)} td .warn{color:var(--warn)} td .bad{color:var(--bad)}
+tbody tr:hover{background:#101a36}
+.small{color:#9ec7d6;font-size:12px}
+.drop{border:1px dashed #2b4672;border-radius:12px;padding:12px;text-align:center;color:#9ec7d6}
+canvas{width:100%;background:#070d18;border:1px solid #1a2a40;border-radius:12px}
+.preview{display:grid;grid-template-columns:460px 1fr;gap:10px}
+textarea{width:100%;height:120px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+@media (max-width:1080px){ .grid{grid-template-columns:1fr} .preview{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #10.2 — Truth Seal Pro</h1>
+  <div class="sub">Folders • Batch Sign/Verify • TAR Bundle • Printable Proof Sheet (no external libraries).</div>
+</header>
+
+<main>
+  <section class="grid">
+    <!-- LEFT: batch controls & table -->
+    <section class="card">
+      <h3>Batch • Files</h3>
+      <div class="pad">
+        <div class="controls">
+          <input type="file" id="files" multiple webkitdirectory directory />
+          <button id="add">Add Files / Folder</button>
+          <div class="drop" id="drop">Drop files or a folder here</div>
+        </div>
+
+        <div class="controls">
+          <button id="sign" class="ok">Sign (compute seals)</button>
+          <button id="verify">Verify vs Manifest</button>
+          <input type="file" id="manifestIn" accept="application/json" />
+        </div>
+
+        <div class="controls">
+          <button id="exportJson">Export Manifest (JSON)</button>
+          <button id="exportCsv">Export CSV</button>
+          <button id="bundleTar">Bundle (.tar)</button>
+          <button id="proof">Create Proof Sheet</button>
+          <span id="summary" class="badge">0 files</span>
+        </div>
+
+        <div class="small">Tip: **Sign** to create hashes. **Bundle** packs originals + <code>asin_truth_manifest.json</code> + all seal PNGs into one <b>.tar</b>.</div>
+
+        <table id="tbl">
+          <thead>
+            <tr><th>#</th><th>Path</th><th>Bytes</th><th>SHA-256 (hex)</th><th>Status</th><th>Seal</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RIGHT: seal preview + meta -->
+    <section class="card">
+      <h3>Truth Seal — Preview</h3>
+      <div class="pad preview">
+        <canvas id="sealCanvas" width="460" height="460"></canvas>
+        <div>
+          <div class="small" id="sealMeta">—</div>
+          <div class="controls" style="margin-top:8px">
+            <button id="saveSeal">Save Seal PNG</button>
+            <button id="copyHex">Copy SHA-256</button>
+          </div>
+          <textarea id="manifestSnippet" readonly placeholder="Manifest snippet…"></textarea>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li><b>Seal =</b> SHA-256 digest + harmonic projection with ratios <span class="small">[1, φ, √2, √3, 2, 3]</span>.</li>
+        <li><b>.tar bundle:</b> includes originals in their folder paths, all generated seal PNGs under <code>/_seals/</code>, and <code>asin_truth_manifest.json</code>.</li>
+        <li><b>Proof Sheet:</b> makes a printable HTML (open in new tab) — use your browser’s “Save as PDF”.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+// ---------- State ----------
+const queue = []; // {file, path, size, hex, b64, raw, sealPngDataUrl}
+let manifest = null;
+let selectedIndex = -1;
+
+// ---------- DOM ----------
+const $ = s=>document.querySelector(s);
+const filesEl = $('#files');
+const addBtn = $('#add');
+const drop = $('#drop');
+const signBtn = $('#sign');
+const verifyBtn = $('#verify');
+const manifestIn = $('#manifestIn');
+const exportJson = $('#exportJson');
+const exportCsv = $('#exportCsv');
+const bundleTar = $('#bundleTar');
+const proofBtn = $('#proof');
+const summary = $('#summary');
+const tblBody = $('#tbl tbody');
+const sealCanvas = $('#sealCanvas');
+const sealCtx = sealCanvas.getContext('2d');
+const sealMeta = $('#sealMeta');
+const saveSeal = $('#saveSeal');
+const copyHex = $('#copyHex');
+const manifestSnippet = $('#manifestSnippet');
+
+// ---------- Utils ----------
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+async function sha256(arrayBuffer){
+  const buf = await crypto.subtle.digest('SHA-256', arrayBuffer);
+  const arr = new Uint8Array(buf);
+  const hex = Array.from(arr).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const b64 = btoa(String.fromCharCode(...arr));
+  return {hex, b64, raw: arr};
+}
+
+function addFiles(list){
+  for(const f of list){
+    // path support (webkitRelativePath if folder added)
+    const path = f.webkitRelativePath && f.webkitRelativePath.length ? f.webkitRelativePath : f.name;
+    if(f.type === 'application/x-directory') continue;
+    queue.push({file:f, path, size:f.size, hex:null, b64:null, raw:null, sealPngDataUrl:null});
+  }
+  refreshTable();
+}
+
+function refreshTable(results=null){
+  tblBody.innerHTML='';
+  queue.forEach((q,i)=>{
+    const status = results?.[q.path]?.status || (q.hex ? 'signed' : 'pending');
+    const color = status==='match' || status==='signed' ? 'ok' : status==='missing' ? 'warn' : status==='pending' ? '' : 'bad';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td title="${escapeHtml(q.path)}">${escapeHtml(q.path)}</td>
+      <td>${q.size}</td>
+      <td class="mono">${q.hex ? q.hex.slice(0,16)+'…'+q.hex.slice(-8) : '—'}</td>
+      <td><span class="${color}">${status}</span></td>
+      <td><button class="preview" data-i="${i}">Seal</button></td>
+    `;
+    tblBody.appendChild(tr);
+  });
+  summary.textContent = `${queue.length} file${queue.length!==1?'s':''}`;
+  tblBody.querySelectorAll('button.preview').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const i = +btn.dataset.i; selectedIndex = i;
+      const it = queue[i];
+      if(!it.raw) await computeOne(it);
+      drawSeal(it.raw, it.path, it.size, it.hex);
+      manifestSnippet.value = JSON.stringify({name: it.path, size: it.size, sha256_hex: it.hex, sha256_base64: it.b64}, null, 2);
+    };
+  });
+}
+
+// ---------- Seal drawing ----------
+function drawSeal(byteArr, name, size, hex){
+  const W=sealCanvas.width,H=sealCanvas.height, ctx=sealCtx;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#070d18'; ctx.fillRect(0,0,W,H);
+  ctx.translate(W/2,H/2);
+
+  // rings
+  ctx.strokeStyle='#153053'; ctx.lineWidth=2;
+  for(let r=60;r<=200;r+=28){ ctx.globalAlpha=.5; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke(); }
+
+  const ratios=[1,1.6180339887,1.4142135624,1.7320508076,2,3];
+  const n=byteArr.length;
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2;
+    const r=70 + (byteArr[i]/255)*120;
+    const k=ratios[i%ratios.length]*0.22;
+    const x=Math.cos(a)*r*k, y=Math.sin(a)*r*k;
+    ctx.beginPath();
+    ctx.fillStyle=`hsl(${(byteArr[i]/255)*360},80%,60%)`;
+    ctx.arc(x,y, 2+(byteArr[i]%5), 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.setTransform(1,0,0,1,0,0);
+  sealMeta.textContent = `${name} • ${size} bytes • SHA-256: ${hex}`;
+  // cache PNG
+  try{
+    const url = sealCanvas.toDataURL('image/png');
+    if(selectedIndex>=0) queue[selectedIndex].sealPngDataUrl = url;
+  }catch{}
+}
+
+async function computeOne(item){
+  if(item.hex) return item;
+  const buf = await item.file.arrayBuffer();
+  const digest = await sha256(buf);
+  item.hex = digest.hex; item.b64 = digest.b64; item.raw = digest.raw;
+  return item;
+}
+async function signAll(){
+  for(const q of queue){ await computeOne(q); }
+  // also draw & cache seals silently so bundle/proof has them
+  for(let i=0;i<queue.length;i++){
+    selectedIndex = i;
+    drawSeal(queue[i].raw, queue[i].path, queue[i].size, queue[i].hex);
+  }
+  selectedIndex = -1;
+  refreshTable();
+}
+
+// ---------- Verify ----------
+function loadManifest(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=e=>{ try{ resolve(JSON.parse(e.target.result)); }catch(err){ reject(err); } };
+    r.onerror=e=>reject(e);
+    r.readAsText(file);
+  });
+}
+async function verifyAll(man){
+  const map={}; (man.items||[]).forEach(it=> map[it.name]=it);
+  const results={};
+  for(const q of queue){
+    await computeOne(q);
+    if(!map[q.path]){ results[q.path]={status:'missing'}; continue; }
+    results[q.path] = {status: (q.hex===map[q.path].sha256_hex ? 'match' : 'mismatch')};
+  }
+  for(const name in map){
+    if(!queue.find(q=>q.path===name)) results[name]={status:'missing_in_queue'};
+  }
+  refreshTable(results);
+  const tally = Object.values(results).reduce((a,r)=>{a[r.status]=(a[r.status]||0)+1;return a;}, {});
+  summary.textContent = `Verified — ${JSON.stringify(tally)}`;
+}
+
+// ---------- Export manifest ----------
+function currentManifest(){
+  const items = queue.filter(q=>q.hex).map(q=>({name:q.path,size:q.size,sha256_hex:q.hex,sha256_base64:q.b64}));
+  return {
+    asin_truth_seal_version:"1.1",
+    created_utc:new Date().toISOString(),
+    items,
+    notes:"ASIN Truth Seal — manifest for integrity verification."
+  };
+}
+function exportManifestJSON(){
+  const blob = new Blob([JSON.stringify(currentManifest(),null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_truth_manifest.json'; a.click();
+}
+function exportManifestCSV(){
+  const rows=[['name','size','sha256_hex','sha256_base64']];
+  queue.filter(q=>q.hex).forEach(q=>rows.push([q.path,q.size,q.hex,q.b64]));
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_truth_manifest.csv'; a.click();
+}
+
+// ---------- Bundle: TAR (no compression, POSIX ustar minimal) ----------
+function makeTar(files){
+  // files: array of {name, blob}
+  function pad(buf, size){ const out = new Uint8Array(size); out.set(new Uint8Array(buf)); return out; }
+  function toAscii(str, len){ const b=new Uint8Array(len); const s=new TextEncoder().encode(str); b.set(s.slice(0,len)); return b; }
+  function oct(n, len){ // ascii octal, null-terminated
+    const s = n.toString(8).padStart(len-1,'0') + '\0';
+    return toAscii(s, len);
+  }
+  function header(name, size){
+    const buf = new Uint8Array(512);
+    buf.set(toAscii(name,100),0);
+    buf.set(oct(0o644,8),100);
+    buf.set(oct(0,8),108); // uid
+    buf.set(oct(0,8),116); // gid
+    buf.set(oct(size,12),124);
+    const mtime = Math.floor(Date.now()/1000);
+    buf.set(oct(mtime,12),136);
+    buf.set(toAscii('        ',8),148); // checksum placeholder
+    buf.set(toAscii('0',1),156); // typeflag: '0' = file
+    buf.set(toAscii('ustar',6),257);
+    buf.set(toAscii('00',2),263);
+    // checksum
+    let sum=0; for(let i=0;i<512;i++) sum += buf[i];
+    const chk = oct(sum,8);
+    buf.set(chk,148);
+    return buf;
+  }
+  const chunks=[];
+  for(const f of files){
+    const name = f.name.replace(/^\/+/,'').slice(0,100); // simple path limit
+    const size = f.blob.size;
+    chunks.push(header(name, size));
+    chunks.push(pad(f.blob, Math.ceil(size/512)*512));
+  }
+  // two 512-byte zero blocks at end
+  chunks.push(new Uint8Array(512));
+  chunks.push(new Uint8Array(512));
+  // concat
+  let total=0; chunks.forEach(c=> total+=c.length||c.byteLength);
+  const out = new Uint8Array(total);
+  let off=0;
+  for(const c of chunks){
+    const u8 = c instanceof Uint8Array ? c : new Uint8Array(c);
+    out.set(u8, off); off += u8.length;
+  }
+  return new Blob([out], {type:'application/x-tar'});
+}
+
+async function buildBundleTar(){
+  // ensure signed + seals cached
+  await signAll();
+  // Assemble files: originals, seals, manifest
+  const files = [];
+  for(const q of queue){
+    files.push({name:q.path, blob: q.file});
+    if(q.sealPngDataUrl){
+      const res = await fetch(q.sealPngDataUrl);
+      const png = await res.blob();
+      files.push({name:`_seals/${q.path.replace(/\//g,'_')}.seal.png`, blob:png});
+    }
+  }
+  const manBlob = new Blob([JSON.stringify(currentManifest(),null,2)], {type:'application/json'});
+  files.push({name:'asin_truth_manifest.json', blob:manBlob});
+  const tar = makeTar(files);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(tar); a.download='asin_truth_bundle.tar'; a.click();
+}
+
+// ---------- Proof sheet (printable HTML) ----------
+function makeProofHTML(){
+  const rows = queue.filter(q=>q.hex).map(q=>{
+    const seal = q.sealPngDataUrl || '';
+    return `
+      <div class="row">
+        <img src="${seal}" alt="seal">
+        <div class="meta">
+          <h3>${escapeHtml(q.path)}</h3>
+          <div><b>Bytes:</b> ${q.size}</div>
+          <div><b>SHA-256:</b> <span class="mono">${q.hex}</span></div>
+        </div>
+      </div>
+    `;
+  }).join('\n');
+
+  return `<!doctype html>
+<html><head><meta charset="utf-8">
+<title>ASIN Truth Seal — Proof Sheet</title>
+<style>
+  body{font:14px/1.5 system-ui,Segoe UI,Roboto;margin:24px;background:#fff;color:#111}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{color:#444;margin-bottom:16px}
+  .row{display:flex;gap:14px;align-items:center;border:1px solid #ddd;padding:10px;border-radius:10px;margin:10px 0;break-inside:avoid-page}
+  img{width:180px;height:auto;border:1px solid #ccc;border-radius:10px}
+  .mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .meta h3{margin:0 0 6px;font-size:16px}
+  @media print { body{margin:8mm} .row{page-break-inside:avoid} }
+</style>
+</head>
+<body>
+  <h1>ASIN Truth Seal — Proof Sheet</h1>
+  <div class="sub">Created: ${new Date().toLocaleString()}</div>
+  ${rows || '<p>No signed items.</p>'}
+</body></html>`;
+}
+
+function openProofWindow(){
+  const html = makeProofHTML();
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked. Allow popups for this site.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+// ---------- Events ----------
+addBtn.onclick = ()=> filesEl.click();
+filesEl.onchange = e=> addFiles(e.target.files);
+
+drop.ondragover = e=>{ e.preventDefault(); drop.style.background='#0e1a33'; };
+drop.ondragleave = e=>{ e.preventDefault(); drop.style.background=''; };
+drop.ondrop = e=>{ e.preventDefault(); drop.style.background=''; addFiles(e.dataTransfer.files); };
+
+signBtn.onclick = signAll;
+manifestIn.onchange = async e=>{
+  if(!e.target.files[0]) return;
+  try{ manifest = await loadManifest(e.target.files[0]); alert('Manifest loaded. Click “Verify vs Manifest”.'); }
+  catch(err){ alert('Manifest parse error: '+err.message); }
+};
+verifyBtn.onclick = ()=> manifest ? verifyAll(manifest) : alert('Load a manifest JSON first.');
+
+exportJson.onclick = exportManifestJSON;
+exportCsv.onclick = exportManifestCSV;
+bundleTar.onclick = buildBundleTar;
+proofBtn.onclick = openProofWindow;
+
+saveSeal.onclick = ()=>{
+  const url = sealCanvas.toDataURL('image/png');
+  const a=document.createElement('a'); a.href=url; a.download='asin_truth_seal.png'; a.click();
+};
+copyHex.onclick = ()=>{
+  try{ navigator.clipboard.writeText(sealMeta.textContent); }catch{}
+};
+
+})();
+</script>
+</body>
+</html>

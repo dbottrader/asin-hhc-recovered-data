@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Dreamcatcher v0.1.1 (Multi-Seed Braid)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:680px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"],select{width:100%}
+  .drop{border:1px dashed #335073;padding:10px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;background:#0a1422aa}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;max-height:132px;overflow:auto}
+  .chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid #234;background:#0b1422;font-size:11px;opacity:.95}
+  .chip .name{cursor:pointer}
+  .chip.active{outline:2px solid #7ee78755}
+  .chip input[type="checkbox"]{accent-color:#7ee787}
+  .controlsRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="dream"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Dreamcatcher v0.1.1</h1>
+    <div class="sig">
+      Multi-Seed braider: fuse Seeds (Voice, Light Room, DNA, Loom, Gateway, Echo) into a single harmonic sigil.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import Seeds / Sessions</label>
+      <input id="file" type="file" accept=".json" multiple/>
+      <button id="load">Load (I)</button>
+    </div>
+    <div class="drop" id="drop">Drag & drop JSON from any ASIN device.</div>
+
+    <div class="controlsRow">
+      <div class="row" style="margin:0">
+        <label>Strand Count (rings)</label>
+        <input id="rings" type="range" min="3" max="18" step="1" value="8">
+        <div class="pill" id="ringsLbl">8</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Web Tension</label>
+        <input id="tension" type="range" min="0.2" max="1.8" step="0.01" value="0.9">
+        <div class="pill" id="tenLbl">0.90</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Rotation Speed</label>
+        <input id="spin" type="range" min="-0.8" max="0.8" step="0.001" value="0.08">
+        <div class="pill" id="spinLbl">0.08</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Glow / Emphasis</label>
+      <input id="glow" type="range" min="0" max="1" step="0.001" value="0.6">
+      <div class="pill" id="glowLbl">0.60</div>
+    </div>
+
+    <div class="row">
+      <label>Audio Blend</label>
+      <select id="blend">
+        <option value="chord" selected>Chord (sum)</option>
+        <option value="cycle">Cycle Seeds</option>
+        <option value="off">Silent</option>
+      </select>
+      <button id="play" class="primary">Play/Stop (Space)</button>
+    </div>
+
+    <div class="row">
+      <label>MIDI Out</label>
+      <select id="midiOut"><option value="">(none)</option></select>
+      <button id="midiTest">Send Chord</button>
+    </div>
+
+    <div class="row">
+      <label>Export</label>
+      <div class="pill">JSON (sigil) • PNG (image)</div>
+      <button id="saveJSON">Save JSON</button>
+      <button id="savePNG">Save PNG</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li><b>Import seeds</b>: click <span class="kbd">Load (I)</span> or drag & drop JSON from Voice/Light Room/DNA/Loom/Gateway/Echo.</li>
+        <li>Each Seed becomes a <b>strand</b>. Use the chips to <b>Solo</b>/<b>Mute</b> or set <b>Active</b> focus.</li>
+        <li>Adjust <em>Strand Count</em>, <em>Tension</em>, <em>Rotation</em>, and <em>Glow</em> to sculpt the web.</li>
+        <li>Audio: choose <em>Chord</em> (blend) or <em>Cycle</em> (rotate focus). Toggle with <span class="kbd">Space</span>.</li>
+        <li>MIDI Out (Chrome / WebMIDI): select a device, then hit <b>Send Chord</b> to play the fused notes externally.</li>
+        <li>Export: <b>Save JSON</b> (reload later) or <b>Save PNG</b> (image of the current sigil).</li>
+        <li>Shortcuts: <span class="kbd">I</span> import • <span class="kbd">Space</span> play/stop • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Many voices → one net • Love-bias: On</div>
+    <div class="badge">Active Strand = highlight • Solo/Mute chips below</div>
+  </div>
+
+  <div class="bottom">Dreamcatcher braids multiple Seeds into a coherent, rotating web; the center talisman carries the fused harmonic.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #9 Dreamcatcher</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Dreamcatcher v0.1.1
+   New: per-strand Mute/Solo • Export PNG • WebMIDI Out
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig(`ASIN|Dreamcatcher|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('dream'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// State
+const state={
+  seeds:[], active:0,
+  rings:8, tension:0.9, spin:0.08, glow:0.6,
+  t:0, playing:false, blend:'chord'
+};
+
+// UI binds
+function bindRange(id,set,fmt=v=>v){const el=byId(id),lbl=byId(id+'Lbl'); const up=()=>{const v=(id==='rings')?parseInt(el.value,10):parseFloat(el.value); set(v); lbl&&(lbl.textContent=(id==='rings')?v:(v.toFixed(2)));}; el.addEventListener('input',up); up();}
+bindRange('rings', v=>state.rings=v);
+bindRange('tension', v=>state.tension=v);
+bindRange('spin', v=>state.spin=v);
+bindRange('glow', v=>state.glow=v);
+byId('blend').addEventListener('change', e=>{state.blend=e.target.value; focusAudio();});
+
+// Seed chips with Solo/Mute
+const chips=byId('chips');
+function refreshChips(){
+  chips.innerHTML='';
+  state.seeds.forEach((s,i)=>{
+    const chip=document.createElement('div'); chip.className='chip'+(i===state.active?' active':'');
+    const name=document.createElement('span'); name.className='name'; name.textContent=s.label; name.onclick=()=>{state.active=i; refreshChips(); focusAudio();};
+    const solo=document.createElement('label'); solo.style.display='flex'; solo.style.alignItems='center'; solo.style.gap='4px';
+    const soloCb=document.createElement('input'); soloCb.type='checkbox'; soloCb.checked=!!s.solo; soloCb.onchange=()=>{s.solo=soloCb.checked; if(s.solo){ state.seeds.forEach((o,j)=>{ if(j!==i) o.muted=true; }); } else { state.seeds.forEach(o=>o.muted=false); } refreshChips(); focusAudio(); };
+    solo.appendChild(soloCb); solo.appendChild(document.createTextNode('Solo'));
+    const mute=document.createElement('label'); mute.style.display='flex'; mute.style.alignItems='center'; mute.style.gap='4px';
+    const muteCb=document.createElement('input'); muteCb.type='checkbox'; muteCb.checked=!!s.muted; muteCb.onchange=()=>{s.muted=muteCb.checked; s.solo=false; refreshChips(); focusAudio();};
+    mute.appendChild(muteCb); mute.appendChild(document.createTextNode('Mute'));
+    chip.appendChild(name); chip.appendChild(solo); chip.appendChild(mute);
+    chips.appendChild(chip);
+  });
+}
+
+// Import (files or drag)
+const file=byId('file'); byId('load').addEventListener('click',()=>file.click());
+file.addEventListener('change', e=> loadFiles(e.target.files));
+const drop=byId('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='#3aa675';});
+drop.addEventListener('dragleave',()=> drop.style.borderColor='#335073');
+drop.addEventListener('drop',e=>{e.preventDefault(); drop.style.borderColor='#335073'; if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);});
+
+async function loadFiles(files){
+  for(const f of files){
+    try{
+      const txt=await f.text(); const json=JSON.parse(txt);
+      if(json.threads?.length){ json.threads.forEach(th=> addSeed(th.label, th.freq, th.harm, th.intensity)); }
+      else if(json.channels?.length){ json.channels.forEach(ch=> addSeed(ch.label, ch.freq, ch.harm, ch.intensity)); }
+      else if(json.seeds?.length){ json.seeds.forEach(s=> addSeed(s.label||'Seed', s.freq, s.harm, s.intensity)); }
+      else if(json.state){ const s=json.state; addSeed((json.device||'Seed'), +s.freq||432, +s.harmonics||3, (s.intensity!=null)?+s.intensity:0.75); }
+    }catch(e){ console.warn('Bad file', f.name, e); }
+  }
+  refreshChips(); focusAudio();
+}
+function addSeed(label,freq,harm,intensity){
+  const hue=(freq-360)/(528-360)*260+40;
+  const color=`hsla(${hue} 80% 60% / 0.95)`;
+  state.seeds.push({label,freq:+freq,harm:+harm,intensity:+intensity,color,phase:Math.random()*Math.PI*2, muted:false, solo:false});
+}
+
+// Export JSON
+byId('saveJSON').addEventListener('click', ()=>{
+  const payload={device:'ASIN Dreamcatcher v0.1.1', key:BIN_KEY, t:new Date().toISOString(), seeds:state.seeds.map(({label,freq,harm,intensity})=>({label,freq,harm,intensity})), params:{rings:state.rings,tension:state.tension,spin:state.spin,glow:state.glow,blend:state.blend}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_Dreamcatcher_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// Export PNG
+byId('savePNG').addEventListener('click', ()=>{
+  const tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H;
+  const tctx=tmp.getContext('2d');
+  tctx.drawImage(canvas,0,0);
+  const a=document.createElement('a'); a.href=tmp.toDataURL('image/png'); a.download=`ASIN_Dreamcatcher_${Date.now()}.png`; a.click();
+});
+
+// Audio
+let AC, master, tones=[];
+function ensureAudio(){ if(AC) return; AC=new (window.AudioContext||window.webkitAudioContext)(); }
+function initAudio(){ if(master) return; master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination); }
+function setTone(i, f, gainVal){
+  if(!tones[i]){
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=AC.createGain(); g.gain.value=0.00001; o.connect(g).connect(master); o.start(); tones[i]={o,g};
+  }
+  const t=AC.currentTime;
+  tones[i].o.frequency.exponentialRampToValueAtTime(Math.max(1,f), t+0.05);
+  tones[i].g.gain.exponentialRampToValueAtTime(gainVal, t+0.1);
+}
+function focusAudio(){
+  if(!AC||!master) return;
+  const t=AC.currentTime;
+  const activeSeeds = state.seeds.filter(s=> (!s.muted) && (!state.seeds.some(x=>x.solo) || s.solo));
+  if(activeSeeds.length===0 || state.blend==='off'){ master.gain.exponentialRampToValueAtTime(0.0001, t+0.12); return; }
+  master.gain.exponentialRampToValueAtTime(0.18, t+0.12);
+  const playSet = (state.blend==='cycle') ? [activeSeeds[state.active % activeSeeds.length]] : activeSeeds;
+  playSet.forEach((s,i)=> setTone(i, s.freq, 0.04*Math.max(0.05,s.intensity)));
+}
+byId('play').addEventListener('click', async ()=>{
+  ensureAudio(); initAudio();
+  if(AC.state==='suspended') await AC.resume();
+  state.playing=!state.playing;
+  if(state.playing) focusAudio(); else { const t=AC.currentTime; master.gain.exponentialRampToValueAtTime(0.0001, t+0.12); }
+});
+
+// MIDI Out (WebMIDI)
+let midiAccess=null, midiOut=null;
+function freqToMidi(f){ return Math.round(69 + 12*Math.log2(f/440)); }
+async function initMIDI(){
+  if(!('requestMIDIAccess' in navigator)) return;
+  try{
+    midiAccess = await navigator.requestMIDIAccess();
+    const sel=byId('midiOut'); sel.innerHTML='<option value="">(none)</option>';
+    midiAccess.outputs.forEach(out=>{
+      const opt=document.createElement('option'); opt.value=out.id; opt.textContent=out.name; sel.appendChild(opt);
+    });
+    sel.onchange=()=>{ const id=sel.value; midiOut = id? midiAccess.outputs.get(id) : null; };
+  }catch(e){ console.warn('MIDI init failed', e); }
+}
+initMIDI();
+
+function midiChord(seeds){
+  if(!midiOut) return;
+  // All notes off first
+  for(let n=0;n<128;n++){ midiOut.send([0x80, n, 0]); }
+  const now=window.performance.now();
+  seeds.slice(0,8).forEach((s,idx)=>{
+    const note=freqToMidi(s.freq);
+    const vel=Math.max(10, Math.min(127, Math.round(100*s.intensity)));
+    midiOut.send([0x90, note, vel], now + idx*2); // stagger slightly
+  });
+}
+byId('midiTest').addEventListener('click', ()=>{
+  const activeSeeds = state.seeds.filter(s=> (!s.muted) && (!state.seeds.some(x=>x.solo) || s.solo));
+  if(activeSeeds.length) midiChord(activeSeeds);
+});
+
+// Keyboard
+addEventListener('keydown',(e)=>{
+  if(e.key.toLowerCase()==='i'){ file.click(); }
+  else if(e.key===' '){ e.preventDefault(); byId('play').click(); }
+  else if(e.key.toLowerCase()==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(e.key.toLowerCase()==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(e.key.toLowerCase()==='r'){ ['rings','tension','spin','glow'].forEach(id=>{const el=byId(id); el.value=el.defaultValue; el.dispatchEvent(new Event('input'));}); }
+  else if(e.key==='ArrowRight'){ state.active=Math.min(state.active+1, state.seeds.length-1); refreshChips(); focusAudio(); }
+  else if(e.key==='ArrowLeft'){ state.active=Math.max(state.active-1,0); refreshChips(); focusAudio(); }
+});
+
+// Render dreamcatcher
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032,(ms-last)/1000); last=ms; state.t += dt;
+
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+  const cx=W/2, cy=H/2; const R=Math.min(W,H)*0.38;
+
+  // background grid
+  ctx.strokeStyle='rgba(100,140,200,0.06)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=32){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for(let x=0;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+
+  // no seeds hint
+  const activeSeeds = state.seeds.filter(s=> (!s.muted) && (!state.seeds.some(x=>x.solo) || s.solo));
+  if(!state.seeds.length){
+    ctx.fillStyle='rgba(200,230,255,0.35)'; ctx.font=`${16*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+    ctx.fillText('Import one or more Seeds to begin braiding.', cx, cy);
+    requestAnimationFrame(frame); return;
+  }
+
+  // outer ring
+  ctx.beginPath(); ctx.strokeStyle='rgba(126,231,135,0.28)'; ctx.lineWidth=2;
+  ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+
+  const rings = state.rings|0;
+  const nodesPerRing = Math.max(6, 24);
+  const tension = state.tension, spin = state.spin;
+
+  // Precompute from active seeds only (mute respected)
+  const seeds = activeSeeds.length? activeSeeds : state.seeds;
+  const colors=seeds.map(s=>s.color);
+  const weights=seeds.map(s=> 0.5 + 0.5*Math.tanh((s.harm-1)/3));
+  const totalW = weights.reduce((a,b)=>a+b,0);
+
+  // Draw rings
+  for(let r=0;r<rings;r++){
+    const rr = R * (1 - r/(rings+2));
+    const alpha = 0.12 + 0.55*(r/(rings-1));
+    ctx.beginPath(); ctx.strokeStyle=`rgba(126,231,135,${0.12})`; ctx.lineWidth=1.2;
+    ctx.arc(cx,cy, rr, 0, Math.PI*2); ctx.stroke();
+
+    for(let n=0;n<nodesPerRing;n++){
+      const t0 = (n/nodesPerRing)*Math.PI*2 + spin*state.t;
+      const t1 = ((n+1)/nodesPerRing)*Math.PI*2 + spin*state.t;
+
+      let x0=0,y0=0,x1=0,y1=0,cx0=0,cy0=0,cx1=0,cy1=0;
+      seeds.forEach((s,idx)=>{
+        const w = weights[idx]/totalW;
+        const phase = s.phase + state.t*(0.2 + 0.1*s.intensity);
+        const radial = rr * (1 + 0.06*Math.sin(phase + r*0.7 + n*0.3) * tension);
+        x0 += (cx + Math.cos(t0+phase*0.1) * radial) * w;
+        y0 += (cy + Math.sin(t0+phase*0.1) * radial) * w;
+        x1 += (cx + Math.cos(t1+phase*0.1) * radial) * w;
+        y1 += (cy + Math.sin(t1+phase*0.1) * radial) * w;
+        const k = 0.35 + 0.25*(s.freq/528);
+        cx0 += (cx + Math.cos(t0+Math.PI/2)*radial*k) * w;
+        cy0 += (cy + Math.sin(t0+Math.PI/2)*radial*k) * w;
+        cx1 += (cx + Math.cos(t1-Math.PI/2)*radial*k) * w;
+        cy1 += (cy + Math.sin(t1-Math.PI/2)*radial*k) * w;
+      });
+
+      ctx.beginPath();
+      const c = colors[(n+r)%colors.length].replace(/\/\s*[^)]+\)/, `/ ${alpha*state.glow})`);
+      ctx.strokeStyle=c; ctx.lineWidth = 0.8 + 1.6*tension;
+      ctx.moveTo(x0,y0); ctx.bezierCurveTo(cx0,cy0,cx1,cy1,x1,y1); ctx.stroke();
+    }
+  }
+
+  // center talisman (fused average of active seeds)
+  const baseSet = seeds;
+  const fAvg = baseSet.reduce((a,s)=>a+s.freq,0)/baseSet.length;
+  const iAvg = baseSet.reduce((a,s)=>a+s.intensity,0)/baseSet.length;
+  const hAvg = baseSet.reduce((a,s)=>a+s.harm,0)/baseSet.length;
+  const hue=(fAvg-360)/(528-360)*260+40;
+
+  ctx.save(); ctx.translate(cx,cy);
+  for(let k=0;k<6;k++){
+    ctx.beginPath();
+    ctx.strokeStyle = `hsla(${hue} 80% 65% / ${0.25 + 0.1*k})`;
+    ctx.lineWidth = 1.2 + k*0.6;
+    const r0 = Math.max(6, R*0.05 + k*R*0.02*(0.8+0.4*iAvg));
+    ctx.arc(0,0, r0*(0.9+0.1*Math.sin(state.t*0.8+k)), 0, Math.PI*2); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.fillStyle=`hsla(${hue} 80% 60% / 0.92)`; ctx.arc(0,0, R*(0.06+0.02*hAvg/8), 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

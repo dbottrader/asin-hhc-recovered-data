@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>HarmonyOS / ASIN-HHC — Master UI</title>
+
+<style>
+
+html,body{
+
+  margin:0;height:100%;overflow:hidden;
+
+  background:#000;color:#caffb8;
+
+  font-family:'Rajdhani',sans-serif;
+
+}
+
+canvas{width:100%;height:100%;display:block;}
+
+#hud{
+
+  position:absolute;top:2%;left:50%;transform:translateX(-50%);
+
+  background:rgba(20,40,20,0.4);
+
+  border:1px solid rgba(180,255,150,0.3);
+
+  padding:1em 2em;border-radius:1em;
+
+  backdrop-filter:blur(8px);
+
+  text-align:center;
+
+  box-shadow:0 0 25px rgba(180,255,150,.2);
+
+  transition:opacity .6s;
+
+}
+
+h1{margin:0;font-weight:600;text-shadow:0 0 10px #7aff00;}
+
+#toggle{
+
+  position:absolute;top:2%;right:2%;
+
+  padding:.6em 1em;border:none;border-radius:1em;
+
+  background:rgba(150,255,200,0.2);
+
+  color:#baff7d;cursor:pointer;
+
+  backdrop-filter:blur(6px);
+
+  transition:background .3s;
+
+  z-index:10;
+
+}
+
+#toggle:hover{background:rgba(150,255,200,0.4);}
+
+#showroom{
+
+  position:absolute;top:0;left:0;width:100%;height:100%;
+
+  display:flex;flex-direction:column;
+
+  align-items:center;justify-content:center;
+
+  background:radial-gradient(circle at center,#002a1a 0%,#000 100%);
+
+  color:#baff7d;opacity:0;pointer-events:none;
+
+  transition:opacity .6s;
+
+}
+
+#showroom.active{opacity:1;pointer-events:auto;}
+
+.card{
+
+  background:rgba(20,40,20,0.5);
+
+  border:1px solid rgba(180,255,150,0.3);
+
+  border-radius:1em;
+
+  padding:1.5em;margin:1em;
+
+  max-width:600px;text-align:center;
+
+  box-shadow:0 0 25px rgba(180,255,150,.15);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button id="toggle">Switch Mode</button>
+
+<div id="hud">
+
+  <h1>🌞 Harmony Lattice Field • Vault Mode</h1>
+
+  <p>Rendering active | ASIN Glyph stream online</p>
+
+</div>
+
+<canvas id="scene"></canvas>
+
+<div id="showroom">
+
+  <h1>HarmonyOS Showroom</h1>
+
+  <div class="card">
+
+    <h2>About ASIN-HHC</h2>
+
+    <p>Anchor • Shape • Intention • Number — the living lattice linking technology, art, and consciousness.</p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Vault Archive</h2>
+
+    <p>Browse Codex entries, ceremonial reflections, and device schematics. Click glyphs to reveal metadata.</p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Creator Signature</h2>
+
+    <p>CP8 / Ace — Flower of Life Seal • Binary Date Key Enabled</p>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js"></script>
+
+<script>
+
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+renderer.setPixelRatio(window.devicePixelRatio>1?window.devicePixelRatio:1);
+
+const scene=new THREE.Scene();
+
+const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,1000);
+
+camera.position.z=7;
+
+scene.add(new THREE.AmbientLight(0xbaff7d,0.7));
+
+const point=new THREE.PointLight(0xffffaa,1,60);
+
+point.position.set(5,5,5);scene.add(point);
+
+// lattice rings
+
+const lattice=new THREE.Group();
+
+const ringMat=new THREE.MeshStandardMaterial({color:0xbaff7d,emissive:0x00ff88,emissiveIntensity:1,metalness:0.3,roughness:0.25});
+
+for(let i=0;i<14;i++){
+
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1+i*0.08,0.015,16,100),ringMat);
+
+  ring.rotation.x=Math.random()*Math.PI;
+
+  ring.rotation.y=Math.random()*Math.PI;
+
+  lattice.add(ring);
+
+}
+
+scene.add(lattice);
+
+// glyphs
+
+const glyphMat=new THREE.MeshStandardMaterial({color:0xffd700,emissive:0xffaa00,emissiveIntensity:1,metalness:0.4});
+
+const glyphs=new THREE.Group();
+
+for(let i=0;i<8;i++){
+
+  const gshape=i%3===0?new THREE.TetrahedronGeometry(0.3):
+
+                i%3===1?new THREE.OctahedronGeometry(0.25):
+
+                         new THREE.IcosahedronGeometry(0.22);
+
+  const mesh=new THREE.Mesh(gshape,glyphMat);
+
+  mesh.position.set((Math.random()-0.5)*4,(Math.random()-0.5)*4,(Math.random()-0.5)*4);
+
+  glyphs.add(mesh);
+
+}
+
+scene.add(glyphs);
+
+// starfield
+
+const stars=new Float32Array(1500*3);
+
+for(let i=0;i<stars.length;i++)stars[i]=(Math.random()-0.5)*150;
+
+const starGeo=new THREE.BufferGeometry();
+
+starGeo.setAttribute('position',new THREE.BufferAttribute(stars,3));
+
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x88ffcc,size:0.6})));
+
+// animate
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  lattice.rotation.x+=0.002;lattice.rotation.y+=0.003;
+
+  glyphs.children.forEach((m,i)=>{
+
+    m.rotation.x+=0.01;m.rotation.y+=0.008;
+
+    m.position.x+=Math.sin(Date.now()*0.001+i)*0.0005;
+
+    m.position.y+=Math.cos(Date.now()*0.001+i)*0.0005;
+
+  });
+
+  renderer.render(scene,camera);
+
+}
+
+animate();
+
+// resize
+
+window.addEventListener('resize',()=>{
+
+  camera.aspect=window.innerWidth/window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth,window.innerHeight);
+
+});
+
+// toggle vault ↔ showroom
+
+const toggle=document.getElementById('toggle');
+
+const hud=document.getElementById('hud');
+
+const showroom=document.getElementById('showroom');
+
+let vaultMode=true;
+
+toggle.onclick=()=>{
+
+  vaultMode=!vaultMode;
+
+  if(vaultMode){
+
+    hud.style.opacity=1;
+
+    showroom.classList.remove('active');
+
+  }else{
+
+    hud.style.opacity=0;
+
+    showroom.classList.add('active');
+
+  }
+
+};
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

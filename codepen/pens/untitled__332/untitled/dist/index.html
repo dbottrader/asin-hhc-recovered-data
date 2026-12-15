@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Workbench (Devices #6–#10)</title>
+<style>
+:root{ --bg:#0b1020; --panel:#0f162c; --line:#1f2b4a; --ink:#e8f7ff; --mut:#9ec7d6; --accent:#7fe6c9; }
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);color:var(--ink);
+     font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.aside{border-right:1px solid var(--line);padding:18px 14px}
+.logo{font-size:18px;font-weight:800;letter-spacing:.2px;margin-bottom:10px}
+.small{color:var(--mut);font-size:12px}
+.nav{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.nav button{all:unset;display:flex;gap:8px;align-items:center;background:#0f1a33;border:1px solid #1c2b4e;
+  padding:10px 12px;border-radius:10px;cursor:pointer}
+.nav button:hover{background:#132447}
+.nav button.active{outline:2px solid #2e7; background:#0f2531}
+.tag{font-size:10px;color:#bfffe1;border:1px solid #2e7;border-radius:999px;padding:2px 6px;margin-left:auto}
+.main{padding:14px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button.btn{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button.btn:hover{background:#173347}
+.info{color:#9ec7d6;font-size:12px}
+#frame{width:100%;height:78vh;border:1px solid #1a2a46;border-radius:12px;background:#081529}
+textarea{width:100%;height:180px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+hr{border:0;border-top:1px dashed #1a2a46;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="aside">
+    <div class="logo">ASIN • Workbench</div>
+    <div class="small">Devices: 6 Interpreter · 7 Tuner · 8 Preset · 9 Scheduler · 10 Truth Seal</div>
+    <div class="nav" id="nav"></div>
+    <hr>
+    <div class="small">Each panel is an independent iframe. Click “Install/Update” to paste full code (saved in your browser). You can reset any panel to the default demo.</div>
+  </aside>
+
+  <main class="main">
+    <section class="card">
+      <h3 id="title">Device</h3>
+      <div class="pad">
+        <div class="controls">
+          <button class="btn" id="install">Install/Update this Device</button>
+          <button class="btn" id="reset">Reset to Default</button>
+          <button class="btn" id="openNew">Open Device in New Tab</button>
+          <span class="info" id="hint">—</span>
+        </div>
+        <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-pointer-lock"></iframe>
+        <hr>
+        <div class="info">Paste the complete HTML for this device below (or leave blank and use the default demo). Your paste is saved to <code>localStorage</code> under a key for this device.</div>
+        <textarea id="code" placeholder="Paste full HTML of the device here… (Then click Install/Update)"></textarea>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(()=>{
+  // --- Device registry (IDs + default demos kept tiny so page is fast) ---
+  const devices = [
+    {
+      id:'dev6', name:'Device #6 — Crop Circle Interpreter',
+      hint:'Decode geometry → binary → ASCII; export PNG; 432 Hz playback. (Demo shows a minimal spiral decode.)',
+      demo: minDemo6()
+    },
+    {
+      id:'dev7', name:'Device #7 — Harmonic Field Tuner',
+      hint:'Listen via mic; map peaks to sacred ratios; seed-of-life visual; balancing chord.',
+      demo: minDemo7()
+    },
+    {
+      id:'dev8', name:'Device #8 — Home Clearing Preset Maker',
+      hint:'Sample room; generate preset JSON; render φ-breath WAV.',
+      demo: minDemo8()
+    },
+    {
+      id:'dev9', name:'Device #9 — Space Clearing Scheduler',
+      hint:'Load WAV; compute sunrise/sunset; arm playback; logs; export ICS.',
+      demo: minDemo9()
+    },
+    {
+      id:'dev10', name:'Device #10.2 — Truth Seal Pro',
+      hint:'Batch sign/verify; bundle .tar; proof sheet printing.',
+      demo: minDemo10()
+    }
+  ];
+
+  const $ = s=>document.querySelector(s);
+  const nav = $('#nav'), title = $('#title'), hint = $('#hint'), frame = $('#frame');
+  const code = $('#code'), installBtn = $('#install'), resetBtn = $('#reset'), openBtn = $('#openNew');
+
+  // Build left nav
+  devices.forEach((d,i)=>{
+    const btn = document.createElement('button');
+    btn.innerHTML = `<span>${d.name}</span><span class="tag">${d.id}</span>`;
+    btn.onclick = ()=> select(i);
+    if(i===0) btn.classList.add('active');
+    nav.appendChild(btn);
+  });
+
+  // State
+  let curr = 0; load();
+
+  function select(i){
+    nav.children[curr].classList.remove('active');
+    curr = i;
+    nav.children[curr].classList.add('active');
+    load();
+  }
+
+  function key(){ return 'ASIN_WORKBENCH_'+devices[curr].id; }
+
+  function load(){
+    const d = devices[curr];
+    title.textContent = d.name;
+    hint.textContent = d.hint;
+    const stored = localStorage.getItem(key());
+    code.value = stored || '';
+    const html = stored || d.demo;
+    frame.srcdoc = html;
+  }
+
+  installBtn.onclick = ()=>{
+    const txt = code.value.trim();
+    if(!txt){ alert('Paste full HTML for this device first (or use Reset to default demo).'); return; }
+    localStorage.setItem(key(), txt);
+    frame.srcdoc = txt;
+    alert('Installed/updated.');
+  };
+
+  resetBtn.onclick = ()=>{
+    localStorage.removeItem(key());
+    frame.srcdoc = devices[curr].demo;
+    code.value = '';
+  };
+
+  openBtn.onclick = ()=>{
+    const html = localStorage.getItem(key()) || devices[curr].demo;
+    const w = window.open('', '_blank');
+    if(!w){ alert('Popup blocked. Allow popups for this site.'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  };
+
+  // --------- Minimal demo builders (fast, lightweight) ----------
+  function minDemo6(){ return `<!doctype html><meta charset=utf-8>
+  <title>Device #6 — Mini Demo</title>
+  <style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}
+  .p{padding:12px}.row{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+  canvas{width:100%;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+  button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+  textarea{width:100%;height:140px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+  </style>
+  <div class=p>
+  <h3>Device #6 — Crop Circle Interpreter (mini)</h3>
+  <div class=row>
+    <div><canvas id=cv width=640 height=640></canvas>
+      <div style="margin-top:8px"><button id=spiral>Binary Spiral</button> <button id=decode>Decode</button></div>
+    </div>
+    <div>
+      <div>Binary</div><textarea id=bin></textarea>
+      <div>ASCII</div><textarea id=txt></textarea>
+    </div>
+  </div></div>
+  <script>
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,CX=W/2,CY=H/2;
+  function clear(){ctx.fillStyle='#061327';ctx.fillRect(0,0,W,H);}
+  function dot(x,y,r){ctx.beginPath();ctx.fillStyle='#cfefff';ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+  function preset(){clear();const R=280;for(let k=0;k<2;k++){for(let i=0;i<120;i++){const t=i*.25+k*Math.PI;const r=i/120*R;dot(CX+Math.cos(t)*r,CY+Math.sin(t)*r,2+1.5*Math.sin(i*.3));}}}
+  function decode(){const turns=6,spt=160,total=turns*spt,R=300,thr=90;const img=ctx.getImageData(0,0,W,H).data;const bits=[];
+    function samp(x,y){x=Math.max(0,Math.min(W-1,Math.round(x)));y=Math.max(0,Math.min(H-1,Math.round(y)));const i=(y*W+x)*4;return img[i]*.2126+img[i+1]*.7152+img[i+2]*.0722;}
+    for(let i=0;i<total;i++){const t=(i/total)*(Math.PI*2*turns), r=(i/total)*R;const L=samp(CX+Math.cos(t)*r,CY+Math.sin(t)*r);bits.push(L<thr?1:0);}
+    const bytes=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let k=0;k<8;k++){b=(b<<1)|(bits[i+k]||0);}bytes.push(b);}
+    const bin=bytes.map(n=>n.toString(2).padStart(8,'0')).join(' ');document.getElementById('bin').value=bin;
+    let ascii='';bytes.forEach(n=> ascii += (n>=32&&n<=126)?String.fromCharCode(n):'\\x'+n.toString(16).padStart(2,'0'));
+    document.getElementById('txt').value=ascii;}
+  document.getElementById('spiral').onclick=preset;document.getElementById('decode').onclick=decode;preset();
+  </script>`}
+
+  function minDemo7(){ return `<!doctype html><meta charset=utf-8>
+  <title>Device #7 — Mini Demo</title>
+  <style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}
+  .p{padding:12px}canvas{width:100%;height:240px;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+  button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+  .small{color:#9ec7d6;font-size:12px}
+  </style>
+  <div class=p><h3>Device #7 — Harmonic Field Tuner (mini)</h3>
+  <button id=start>Start Mic</button> <button id=stop>Stop</button>
+  <div class=small>Shows spectrum; picks top peaks.</div>
+  <canvas id=cv width=800 height=240></canvas></div>
+  <script>
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let ac,an,raf,data;
+  function draw(arr){ctx.fillStyle='#081529';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#7fe6c9';ctx.beginPath();
+    for(let i=0;i<arr.length;i++){const x=i/arr.length*cv.width;const y=cv.height-(arr[i]/255)*cv.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+  function loop(){raf=requestAnimationFrame(loop);an.getByteFrequencyData(data);draw(data);}
+  document.getElementById('start').onclick=async()=>{ac=new (window.AudioContext||window.webkitAudioContext)();const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mic=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=2048;data=new Uint8Array(an.frequencyBinCount);mic.connect(an);loop();};
+  document.getElementById('stop').onclick=()=>{cancelAnimationFrame(raf);}
+  </script>`}
+
+  function minDemo8(){ return `<!doctype html><meta charset=utf-8>
+  <title>Device #8 — Mini Demo</title>
+  <style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}textarea{width:100%;height:160px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+  button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+  </style>
+  <div class=p><h3>Device #8 — Home Clearing Preset Maker (mini)</h3>
+  <button id=make>Make Example Preset</button>
+  <textarea id=out></textarea></div>
+  <script>
+  document.getElementById('make').onclick=()=>{
+    const preset={record_type:"ASIN::HomeClearingPreset",base_hz:432,bpm:72,voices:[{ratio:1,target_hz:432,level:0.33},{ratio:1.5,target_hz:648,level:0.3},{ratio:1.333333,target_hz:576,level:0.3}],envelope:{breath_hz:0.1618,depth:0.3,master_gain:0.2},render_seconds:60,notes:"demo"};
+    out.value=JSON.stringify(preset,null,2);
+  };
+  </script>`}
+
+  function minDemo9(){ return `<!doctype html><meta charset=utf-8>
+  <title>Device #9 — Mini Demo</title>
+  <style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}.small{color:#9ec7d6;font-size:12px}
+  input,button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;margin:3px}
+  </style>
+  <div class=p><h3>Device #9 — Space Clearing Scheduler (mini)</h3>
+  <div><label>Lat <input id=lat type=number step=0.0001 value=0></label>
+       <label>Lng <input id=lng type=number step=0.0001 value=0></label>
+       <label>UTC <input id=tz type=number step=0.25 value=0></label>
+       <button id=calc>Calc Sunrise/Sunset</button></div>
+  <div class=small id=out>—</div></div>
+  <script>
+  function toRad(x){return x*Math.PI/180} function toDeg(x){return x*180/Math.PI}
+  function JD(d){const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524.5;}
+  function solar(date,lat,lon,tz){
+    function calc(rise){const J=JD(new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())));const T=(J-2451545)/36525;
+      const L=(280.46646+T*(36000.76983+T*0.0003032))%360;const M=357.52911+T*(35999.05029-0.0001537*T);
+      const e=0.016708634-T*(0.000042037+0.0000001267*T);const C=Math.sin(toRad(M))*(1.914602-T*(0.004817+0.000014*T))+Math.sin(toRad(2*M))*(0.019993-0.000101*T)+Math.sin(toRad(3*M))*0.000289;
+      const lam=L+C-0.00569-0.00478*Math.sin(toRad(125.04-1934.136*T));const eps=23+(26+((21.448-T*(46.815+T*(0.00059-T*0.001813))))/60)/60+0.00256*Math.cos(toRad(125.04-1934.136*T));
+      const dec=toDeg(Math.asin(Math.sin(toRad(eps))*Math.sin(toRad(lam))));const y=Math.tan(toRad(eps/2));const varY=y*y;
+      const EqT=4*toDeg(varY*Math.sin(2*toRad(L))-2*e*Math.sin(toRad(M))+4*e*varY*Math.sin(toRad(M))*Math.sin(2*toRad(L))-0.5*varY*varY*Math.sin(4*toRad(L))-1.25*e*e*Math.sin(2*toRad(M)));
+      const ha=toDeg(Math.acos(Math.cos(toRad(90.833))/(Math.cos(toRad(lat))*Math.cos(toRad(dec)))-Math.tan(toRad(lat))*Math.tan(toRad(dec))));
+      const noon=(720-4*lon-EqT+tz*60)/1440;const t = rise ? noon - ha*4/1440 : noon + ha*4/1440;const mins=t*1440;
+      const hh=Math.floor(mins/60),mm=Math.round(mins%60);const loc=new Date(date.getFullYear(),date.getMonth(),date.getDate(),0,0,0);loc.setHours(hh,mm,0,0);return loc;}
+    return {sunrise:calc(true),sunset:calc(false)};
+  }
+  document.getElementById('calc').onclick=()=>{
+    const d=new Date(),lat=+document.getElementById('lat').value,lng=+document.getElementById('lng').value,tz=+document.getElementById('tz').value;
+    const s=solar(d,lat,lng,tz); document.getElementById('out').textContent = 'Sunrise '+s.sunrise.toLocaleTimeString()+' • Sunset '+s.sunset.toLocaleTimeString();
+  };
+  </script>`}
+
+  function minDemo10(){ return `<!doctype html><meta charset=utf-8>
+  <title>Device #10 — Mini Truth Seal</title>
+  <style>body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}textarea{width:100%;height:120px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+  canvas{width:100%;height:260px;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+  button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+  </style>
+  <div class=p><h3>Device #10 — Truth Seal (mini)</h3>
+  <textarea id=txt placeholder="Paste any text…"></textarea>
+  <button id=seal>Generate Seal</button>
+  <div id=hash></div>
+  <canvas id=cv width=640 height=260></canvas></div>
+  <script>
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  document.getElementById('seal').onclick=async()=>{
+    const t=document.getElementById('txt').value;const arr=new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+    const hex=[...arr].map(b=>b.toString(16).padStart(2,'0')).join('');document.getElementById('hash').textContent='SHA-256: '+hex;
+    ctx.fillStyle='#081529';ctx.fillRect(0,0,cv.width,cv.height);const ratios=[1,1.618,1.414,1.732,2,3];
+    for(let i=0;i<arr.length;i++){const a=i/arr.length*Math.PI*2;const r=30+(arr[i]/255)*100;const k=ratios[i%ratios.length]*0.32;
+      const x=Math.cos(a)*r*k+320,y=Math.sin(a)*r*k+130;ctx.beginPath();ctx.fillStyle='hsl('+Math.round(arr[i]/255*360)+' 80% 60%)';ctx.arc(x,y,2+(arr[i]%5),0,Math.PI*2);ctx.fill();}
+  };
+  </script>`}
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

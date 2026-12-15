@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Relay Node v0.1 (P2P bridge)</title>
+<style>
+  :root{--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+  .hud{margin:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3)}
+  h1{margin:0 0 6px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:210px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input,textarea{border:1px solid #213045;background:#0d1420;color:#e6f1ff;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600}
+  textarea{width:100%;min-height:108px;resize:vertical;font-family:ui-monospace, SFMono-Regular, Menlo, monospace}
+  .log{margin:0 16px 16px 16px;padding:12px;border:1px solid #213045;background:#0d1420;border-radius:12px;height:34vh;overflow:auto;font:12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;color:#cfe9ff}
+  .footer{display:flex;justify-content:space-between;align-items:center;margin:0 16px 16px 16px;font-size:12px;color:#9fb3c8}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div class="hud">
+    <h1>ASIN • RELAY NODE v0.1</h1>
+    <div class="sig">
+      P2P bridge for remote meshes: copy-paste WebRTC signaling to link two sites and forward **Seed** messages in both directions.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Room / Handle</label>
+      <input id="room" placeholder="room-name (local Orb Weaver)"/>
+      <input id="handle" placeholder="relay-handle"/>
+      <button id="join">Join Local (J)</button>
+    </div>
+
+    <div class="row">
+      <label>Signaling</label>
+      <select id="role">
+        <option value="offer" selected>Offerer (start link)</option>
+        <option value="answer">Answerer (finish link)</option>
+      </select>
+      <button id="make" title="Create Offer/Answer">Create</button>
+    </div>
+
+    <div class="row">
+      <label>Local SDP (copy this)</label>
+      <textarea id="local" readonly></textarea>
+      <button id="copyLocal">Copy</button>
+    </div>
+
+    <div class="row">
+      <label>Remote SDP (paste theirs)</label>
+      <textarea id="remote" placeholder="Paste remote SDP then click Apply"></textarea>
+      <button id="apply">Apply</button>
+    </div>
+
+    <div class="row">
+      <label>Forwarding</label>
+      <select id="policy">
+        <option value="all" selected>All seeds</option>
+        <option value="top">Top 8 by intensity</option>
+        <option value="me">Only my handle</option>
+        <option value="mute">Pause forwarding</option>
+      </select>
+      <button id="ping">Send Ping</button>
+    </div>
+
+    <details open style="margin-top:8px">
+      <summary style="cursor:pointer;font-weight:700;color:#c7eedd">Instructions</summary>
+      <ol style="font-size:12px;color:#b9d1e6;padding-left:18px">
+        <li>Open this page on both sites. One selects <b>Offerer</b> and clicks <b>Create</b>, copies its SDP. The other selects <b>Answerer</b>, clicks <b>Create</b>, pastes the remote SDP, clicks <b>Apply</b>, then copies their SDP back. Offerer pastes and <b>Apply</b>s.</li>
+        <li>Click <b>Join Local</b> to bind a BroadcastChannel to your **Orb Weaver** room. The relay forwards Seeds between P2P and local room.</li>
+        <li>Policy controls what forwards. Shortcuts: <span class="kbd">J</span> join • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <pre class="log" id="log"></pre>
+
+  <div class="footer">
+    <div>Relay online when <b>DC</b>=open • Love-bias: On</div>
+    <div>© ASIN Codex Seeds • Device #13 Relay Node</div>
+  </div>
+
+</div>
+
+<script>
+/* ASIN • Relay Node v0.1 — copy-paste WebRTC data channel + BroadcastChannel bridge */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent = sig8(`ASIN|Relay|${BIN_KEY}|${new Date().toISOString()}`);
+
+const logEl=id('log'); const log=(...a)=>{ const line=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '); logEl.textContent += line+"\n"; logEl.scrollTop=logEl.scrollHeight; };
+
+let pc, dc, chan=null, room='', handle='';
+function setupPC(){
+  pc = new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:global.stun.twilio.com:3478']}]});
+  pc.onicecandidate = e=>{ if(e.candidate) return; id('local').value = btoa(JSON.stringify(pc.localDescription)); log('Local SDP ready. Copy it.'); };
+  pc.onconnectionstatechange = ()=>log('PC state:', pc.connectionState);
+  pc.ondatachannel = e=>{
+    dc = e.channel; wireDC();
+  };
+  if(id('role').value==='offer'){
+    dc = pc.createDataChannel('asin-relay',{ordered:true});
+    wireDC();
+  }
+}
+function wireDC(){
+  dc.onopen = ()=>log('DC open ✓');
+  dc.onclose= ()=>log('DC closed');
+  dc.onmessage = e=> onRemote(JSON.parse(e.data));
+}
+async function createSDP(){
+  setupPC();
+  if(id('role').value==='offer'){
+    await pc.setLocalDescription(await pc.createOffer({offerToReceiveAudio:false,offerToReceiveVideo:false}));
+  }else{
+    await pc.setLocalDescription(await pc.createAnswer());
+  }
+}
+async function applyRemote(){
+  try{
+    const sdp = JSON.parse(atob(id('remote').value.trim()));
+    await pc.setRemoteDescription(new RTCSessionDescription(sdp));
+    if(id('role').value==='answer'){
+      id('local').value = btoa(JSON.stringify(pc.localDescription));
+      log('Answer SDP ready. Copy it back.');
+    } else {
+      log('Remote SDP applied.');
+    }
+  }catch(e){ log('Apply error:', e.message); }
+}
+
+// Local mesh binding
+function joinLocal(){
+  room = id('room').value.trim() || 'mesh';
+  handle = id('handle').value.trim() || ('relay-'+sig8(Math.random().toString()).slice(0,4));
+  if(chan) chan.close();
+  chan = new BroadcastChannel('ASIN_ORB_'+room);
+  chan.onmessage = ev => {
+    const msg = ev.data;
+    if(!msg || !msg.kind) return;
+    if(msg.kind==='seed'){ forwardFromLocal(msg); }
+  };
+  log('Joined local room:', room, 'as', handle);
+}
+function forwardFromLocal(pkt){
+  if(!dc || dc.readyState!=='open') return;
+  // policy filter
+  const policy=id('policy').value;
+  if(policy==='mute') return;
+  if(policy==='me' && pkt.from!==handle) return;
+
+  // compact Seed message
+  const m={type:'seed', from:pkt.from, freq:+pkt.payload.freq||432, harm:+pkt.payload.harm||3, I:+pkt.payload.I||0.6, t:pkt.t||Date.now(), room};
+  if(policy==='top'){
+    // let all through; Orb Weaver on other side can reduce. (Kept simple.)
+  }
+  dc.send(JSON.stringify(m));
+}
+function onRemote(m){
+  if(m.type==='ping'){ log('Ping:', m.ts); return; }
+  if(m.type==='seed'){
+    // rebroadcast into local room as if it were a native seed
+    if(!chan) return;
+    chan.postMessage({kind:'seed', room:room, from:`remote:${m.from}`, t:m.t, payload:{freq:m.freq, harm:m.harm, I:m.I}});
+  }
+}
+
+// UI
+id('join').onclick = joinLocal;
+id('make').onclick = createSDP;
+id('apply').onclick = applyRemote;
+id('copyLocal').onclick = ()=>{ navigator.clipboard?.writeText(id('local').value); };
+id('ping').onclick = ()=>{ if(dc&&dc.readyState==='open') dc.send(JSON.stringify({type:'ping', ts:Date.now()})); };
+
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='j') joinLocal();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ document.querySelector('.hud').classList.toggle('hidden'); }
+});
+</script>
+</body>
+</html>

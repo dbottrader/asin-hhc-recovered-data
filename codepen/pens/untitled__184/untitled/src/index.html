@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<title>ASIN Device #4 — DNA Resonator</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<style>
+
+  body{margin:0;background:#0b0f14;color:#cfe9ff;font-family:system-ui,Segoe UI,Roboto,Apple Color Emoji;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+
+  .controls{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(8,18,28,.85);border:1px solid #204050;border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+
+  input[type=range]{width:240px;margin:.4rem 0}
+
+  button{margin-top:.5rem;padding:.5rem 1rem;border-radius:8px;border:1px solid #2c5068;background:#112330;color:#bfffea;cursor:pointer}
+
+  button.active{background:#1a3a4f;border-color:#55b7ff}
+
+  canvas{background:#000;border-radius:12px;margin:1rem;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+
+  small{opacity:.75}
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="controls">
+
+    <h3>🧬 ASIN Device #4 — DNA Resonator</h3>
+
+    <button id="toggle">▶️ Start</button><br/>
+
+    <label>Base Frequency: <span id="fVal">432</span> Hz</label><br/>
+
+    <input id="freq" type="range" min="200" max="600" value="432" />
+
+    <br/>
+
+    <label>Helix Turns (N): <span id="nVal">6</span></label><br/>
+
+    <input id="turns" type="range" min="3" max="12" value="6" />
+
+    <br/>
+
+    <label>Volume: <span id="vVal">35</span>%</label><br/>
+
+    <input id="vol" type="range" min="0" max="100" value="35" />
+
+    <div style="margin-top:.4rem"><small>Harmony use only; not medical advice.</small></div>
+
+  </div>
+
+  <canvas id="helix" width="720" height="540" aria-label="DNA Resonator Visual"></canvas>
+
+<script>
+
+const cvs = document.getElementById('helix');
+
+const ctx = cvs.getContext('2d');
+
+const btn = document.getElementById('toggle');
+
+const freq = document.getElementById('freq'), fVal=document.getElementById('fVal');
+
+const turns = document.getElementById('turns'), nVal=document.getElementById('nVal');
+
+const vol = document.getElementById('vol'), vVal=document.getElementById('vVal');
+
+let AC, gain, oscs = [];
+
+let t = 0;
+
+function ratiosForTurns(N){
+
+  // Core idea: base + N, N/2, φ, √3 partials — gentle, consonant stack
+
+  const φ = (1+Math.sqrt(5))/2;
+
+  const r = [1, 2, 3, N/2, N, φ, Math.sqrt(3)];
+
+  // Deduplicate-ish and keep within 0.5..6x for safety on small speakers
+
+  const uniq = [...new Set(r.map(x=>+x.toFixed(4)))].filter(x=>x>0.5 && x<=6);
+
+  return uniq;
+
+}
+
+function start(){
+
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+
+  gain = AC.createGain();
+
+  gain.gain.value = +vol.value/100 * 0.6; // keep gentle
+
+  gain.connect(AC.destination);
+
+  const base = +freq.value;
+
+  const N = +turns.value;
+
+  const ratios = ratiosForTurns(N);
+
+  oscs = ratios.map(r=>{
+
+    const o = AC.createOscillator();
+
+    o.type = "sine";
+
+    o.frequency.value = base * r;
+
+    // add very tiny detune to avoid harshness
+
+    const det = AC.createOscillator(); det.type="sine"; det.frequency.value=0.12 + Math.random()*0.06;
+
+    const detGain = AC.createGain(); detGain.gain.value = (base*r)*0.005;
+
+    det.connect(detGain).connect(o.frequency);
+
+    det.start();
+
+    o.connect(gain); o.start();
+
+    o._aux = {det,detGain};
+
+    return o;
+
+  });
+
+}
+
+function stop(){
+
+  oscs.forEach(o=>{ try{o.stop();o._aux?.det?.stop();}catch(_){} });
+
+  oscs = [];
+
+  if (gain) gain.disconnect();
+
+  if (AC) AC.close();
+
+}
+
+btn.onclick = ()=>{
+
+  if (oscs.length===0){ start(); btn.textContent="⏹ Stop"; btn.classList.add('active'); }
+
+  else { stop(); btn.textContent="▶️ Start"; btn.classList.remove('active'); }
+
+};
+
+[freq,turns,vol].forEach(inp=>{
+
+  inp.addEventListener('input', ()=>{
+
+    fVal.textContent = freq.value;
+
+    nVal.textContent = turns.value;
+
+    vVal.textContent = vol.value;
+
+    if (gain) gain.gain.value = +vol.value/100 * 0.6;
+
+    if (oscs.length){
+
+      // live retune
+
+      const base = +freq.value, N = +turns.value;
+
+      const ratios = ratiosForTurns(N);
+
+      // resize osc bank if needed
+
+      while (oscs.length < ratios.length){
+
+        const o = AC.createOscillator(); o.type="sine"; o.connect(gain); o.start(); oscs.push(o);
+
+      }
+
+      while (oscs.length > ratios.length){
+
+        const o = oscs.pop(); try{o.stop();}catch(_){}
+
+      }
+
+      oscs.forEach((o,i)=>{ if (ratios[i]) o.frequency.value = base*ratios[i]; });
+
+    }
+
+  });
+
+});
+
+function draw(){
+
+  const w=cvs.width, h=cvs.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const cx=w/2, cy=h/2;
+
+  // Parameters
+
+  const N = +turns.value;       // helix turns
+
+  const L = w*0.6;              // helix length
+
+  const A = Math.min(w,h)*0.18; // helix radius
+
+  const phase = t*0.02;
+
+  const lanes = 2;              // double helix
+
+  const steps = 800;
+
+  // backdrop
+
+  const grd = ctx.createRadialGradient(cx,cy,40, cx,cy, Math.max(cx,cy));
+
+  grd.addColorStop(0,'#072026'); grd.addColorStop(1,'#000');
+
+  ctx.fillStyle = grd; ctx.fillRect(0,0,w,h);
+
+  // rails
+
+  for(let lane=0; lane<lanes; lane++){
+
+    ctx.beginPath();
+
+    for(let i=0;i<=steps;i++){
+
+      const s = i/steps;
+
+      const x = cx - L/2 + L*s;
+
+      const y = cy + Math.sin( (s*N*2*Math.PI) + phase + (lane?Math.PI:0) ) * A;
+
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+
+    }
+
+    ctx.strokeStyle = lane? 'hsl(195,85%,66%)' : 'hsl(160,85%,66%)';
+
+    ctx.lineWidth = 2;
+
+    ctx.stroke();
+
+  }
+
+  // rungs
+
+  const rungCount = N*24;
+
+  for(let k=0;k<rungCount;k++){
+
+    const s = k/(rungCount-1);
+
+    const x = cx - L/2 + L*s;
+
+    const y1 = cy + Math.sin( (s*N*2*Math.PI) + phase ) * A;
+
+    const y2 = cy + Math.sin( (s*N*2*Math.PI) + phase + Math.PI ) * A;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,y1); ctx.lineTo(x,y2);
+
+    ctx.strokeStyle = 'hsl('+( (432 + k*9 + t/2)%360 )+',80%,60%)';
+
+    ctx.lineWidth = 1;
+
+    ctx.stroke();
+
+  }
+
+  // center pulse
+
+  ctx.beginPath();
+
+  const pulse = 8 + 6*Math.sin(t*0.06);
+
+  ctx.arc(cx,cy, pulse, 0, Math.PI*2);
+
+  ctx.fillStyle='rgba(0,255,191,0.25)';
+
+  ctx.fill();
+
+  t++;
+
+  requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>
