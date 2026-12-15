@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CP8 Core Brain Portal — Local-First Intelligence OS</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg0:#05070c;
+      --bg1:#07101f;
+      --glass: rgba(255,255,255,0.06);
+      --glass2: rgba(255,255,255,0.10);
+      --border: rgba(255,255,255,0.08);
+      --accent:#7df0ff;
+      --accent2:#b4ffcf;
+      --muted:#9aa7bd;
+      --glow: rgba(80, 200, 255, 0.18);
+      --warn:#ffe08a;
+      --good:#a6ffea;
+    }
+
+    body{
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(90,180,255,0.08), transparent 60%),
+        radial-gradient(1200px 800px at 90% 20%, rgba(120,255,200,0.06), transparent 60%),
+        radial-gradient(1200px 800px at 50% 90%, rgba(180,120,255,0.06), transparent 60%),
+        linear-gradient(140deg, var(--bg0), var(--bg1));
+      color: white;
+      min-height: 100vh;
+    }
+
+    .glass{
+      background: linear-gradient(135deg, var(--glass), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      border-radius: 18px;
+    }
+
+    .glass-strong{
+      background: linear-gradient(135deg, var(--glass2), rgba(255,255,255,0.04));
+    }
+
+    .chip{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: all .2s ease;
+      font-weight: 500;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-1px);
+    }
+    .btn-primary{
+      border-color: rgba(125,240,255,0.38);
+      background: linear-gradient(135deg, rgba(125,240,255,0.16), rgba(180,255,220,0.10));
+      box-shadow: 0 0 18px rgba(125,240,255,0.20);
+    }
+
+    .ring{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .ring-live{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 10px rgba(125,240,255,0.45);
+    }
+
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .scroll-thin::-webkit-scrollbar{ height: 10px; width: 10px;}
+    .scroll-thin::-webkit-scrollbar-thumb{
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+    }
+    .scroll-thin::-webkit-scrollbar-track{
+      background: rgba(255,255,255,0.02);
+    }
+
+    .pill{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    .fade-in{ animation: fadeIn .22s ease; }
+    @keyframes fadeIn{
+      from{opacity:0; transform: translateY(6px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .dropzone{
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.03);
+      transition: all .2s ease;
+    }
+    .dropzone.active{
+      border-color: rgba(125,240,255,0.55);
+      background: rgba(125,240,255,0.08);
+      box-shadow: 0 0 0 1px rgba(125,240,255,0.18), 0 0 24px var(--glow);
+    }
+
+    .tab{
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      transition: all .2s ease;
+    }
+    .tab.active{
+      color: white;
+      border-color: rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+
+    <!-- HEADER -->
+    <div class="glass glass-strong p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="text-2xl">🧠</div>
+            <div class="text-xl md:text-2xl font-semibold tracking-tight">
+              CP8 Core Brain Portal
+            </div>
+            <span class="chip">Local-first intelligence OS</span>
+          </div>
+          <div class="mt-2 text-sm text-slate-300/80">
+            One canonical vault • many agents • unified event language • in-browser indexing
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+            <span id="connDot" class="ring"></span>
+            <span id="connText" class="text-xs text-slate-200/80">Local mode</span>
+          </div>
+
+          <button id="btnConnectWS" class="btn text-sm">Connect WS</button>
+          <button id="btnExport" class="btn btn-primary text-sm">Export Corpus</button>
+          <button id="btnReset" class="btn text-sm">Reset</button>
+        </div>
+      </div>
+
+      <!-- QUICK METRICS -->
+      <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="glass p-4">
+          <div class="text-[11px] text-slate-400">Events</div>
+          <div id="mEvents" class="text-2xl font-semibold mt-1">0</div>
+        </div>
+        <div class="glass p-4">
+          <div class="text-[11px] text-slate-400">Agents</div>
+          <div id="mAgents" class="text-2xl font-semibold mt-1">0</div>
+        </div>
+        <div class="glass p-4">
+          <div class="text-[11px] text-slate-400">Glyphs</div>
+          <div id="mGlyphs" class="text-2xl font-semibold mt-1">0</div>
+        </div>
+        <div class="glass p-4">
+          <div class="text-[11px] text-slate-400">Artifacts/Notes</div>
+          <div id="mArtifacts" class="text-2xl font-semibold mt-1">0</div>
+        </div>
+        <div class="glass p-4">
+          <div class="text-[11px] text-slate-400">Index Health</div>
+          <div id="mHealth" class="text-lg font-semibold mt-2 text-emerald-200">Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT + SEARCH -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- IMPORT PANEL -->
+      <div class="glass p-5">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-semibold tracking-wide">Vault Import</div>
+          <span class="chip">JSON • JSONL</span>
+        </div>
+
+        <div id="dropzone" class="dropzone rounded-xl p-6 mt-4">
+          <div class="flex items-start gap-3">
+            <div class="text-xl">📥</div>
+            <div>
+              <div class="text-sm font-medium">Drag & drop your files here</div>
+              <div class="text-[11px] text-slate-400 mt-1">
+                Supports mixed formats. The portal will auto-classify and unify them.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <label class="btn text-xs cursor-pointer">
+              <input id="fileInput" type="file" multiple accept=".json,.jsonl,application/json,text/plain" class="hidden">
+              Select Files
+            </label>
+            <button id="btnLoadSample" class="btn text-xs">Load Demo Dataset</button>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-[10px] text-slate-400">Auto-detection rules</div>
+          <ul class="text-[11px] text-slate-300/80 mt-2 space-y-1">
+            <li>• Objects with <span class="mono">type</span> + <span class="mono">agent_id</span> → Event</li>
+            <li>• Objects with <span class="mono">master_glyphs</span> or glyph-like keys → Glyph Library</li>
+            <li>• Arrays of logs → Multi-event batches</li>
+            <li>• Everything else → Artifact/Note</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SEARCH PANEL -->
+      <div class="glass p-5 lg:col-span-2">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-semibold tracking-wide">Global Search</div>
+          <div class="flex items-center gap-2">
+            <span class="chip" id="searchScopeChip">All scopes</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col md:flex-row gap-2">
+          <input id="searchInput"
+                 class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-cyan-300/20"
+                 placeholder="Search events, agents, glyphs, notes…" />
+          <select id="searchScope"
+                  class="rounded-xl bg-white/5 border border-white/10 px-3 py-3 text-sm">
+            <option value="all">All</option>
+            <option value="events">Events</option>
+            <option value="agents">Agents</option>
+            <option value="glyphs">Glyphs</option>
+            <option value="artifacts">Artifacts/Notes</option>
+          </select>
+          <button id="btnSearch" class="btn btn-primary text-sm">Search</button>
+        </div>
+
+        <div id="searchResults"
+             class="mt-4 max-h-[260px] overflow-auto scroll-thin space-y-2 pr-1">
+          <div class="text-xs text-slate-400">No index loaded yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS + CONTENT -->
+    <div class="mt-6 glass p-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button class="tab active" data-tab="timeline">Timeline</button>
+        <button class="tab" data-tab="agents">Agents</button>
+        <button class="tab" data-tab="glyphs">Glyphs</button>
+        <button class="tab" data-tab="artifacts">Artifacts</button>
+        <button class="tab" data-tab="insights">Insights</button>
+      </div>
+
+      <div class="mt-4 border-t border-white/5 pt-4">
+        <!-- TIMELINE -->
+        <section id="tab-timeline">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-wide">Event Timeline</div>
+            <div class="flex items-center gap-2">
+              <span class="chip" id="timelineMode">local</span>
+              <select id="timelineFilterStage"
+                      class="rounded-lg bg-white/5 border border-white/10 px-2 py-1 text-xs">
+                <option value="all">All stages</option>
+                <option value="porch">porch</option>
+                <option value="field">field</option>
+                <option value="decode">decode</option>
+                <option value="singularity">singularity</option>
+              </select>
+              <select id="timelineFilterType"
+                      class="rounded-lg bg-white/5 border border-white/10 px-2 py-1 text-xs">
+                <option value="all">All types</option>
+                <option value="CALIBRATION_SAMPLE">CALIBRATION_SAMPLE</option>
+                <option value="CALIBRATION_REPORT">CALIBRATION_REPORT</option>
+                <option value="RITUAL_BEGIN">RITUAL_BEGIN</option>
+                <option value="RITUAL_COMPLETE">RITUAL_COMPLETE</option>
+                <option value="RITUAL_FAILED">RITUAL_FAILED</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="timeline"
+               class="mt-4 max-h-[420px] overflow-auto scroll-thin space-y-2 pr-1">
+            <div class="text-xs text-slate-400">No events yet.</div>
+          </div>
+        </section>
+
+        <!-- AGENTS -->
+        <section id="tab-agents" class="hidden">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-wide">Agent Registry</div>
+            <span class="chip" id="agentCountChip">0 active</span>
+          </div>
+
+          <div id="agentList" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="text-xs text-slate-400">No agents yet.</div>
+          </div>
+        </section>
+
+        <!-- GLYPHS -->
+        <section id="tab-glyphs" class="hidden">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-wide">Glyph Library</div>
+            <span class="chip">structured commands</span>
+          </div>
+
+          <div id="glyphList" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="text-xs text-slate-400">No glyphs loaded yet.</div>
+          </div>
+        </section>
+
+        <!-- ARTIFACTS -->
+        <section id="tab-artifacts" class="hidden">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-wide">Artifacts / Notes</div>
+            <span class="chip">unclassified → indexed</span>
+          </div>
+
+          <div id="artifactList"
+               class="mt-4 max-h-[420px] overflow-auto scroll-thin space-y-2 pr-1">
+            <div class="text-xs text-slate-400">No artifacts yet.</div>
+          </div>
+        </section>
+
+        <!-- INSIGHTS -->
+        <section id="tab-insights" class="hidden">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold tracking-wide">Auto Insights</div>
+            <span class="chip">local heuristics</span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div class="glass p-4">
+              <div class="text-[11px] text-slate-400">Dominant Agents</div>
+              <div id="insAgents" class="mt-2 text-sm text-slate-200/90">
+                —
+              </div>
+            </div>
+            <div class="glass p-4">
+              <div class="text-[11px] text-slate-400">Frequent Event Types</div>
+              <div id="insTypes" class="mt-2 text-sm text-slate-200/90">
+                —
+              </div>
+            </div>
+            <div class="glass p-4">
+              <div class="text-[11px] text-slate-400">Glyph Utilization</div>
+              <div id="insGlyphs" class="mt-2 text-sm text-slate-200/90">
+                —
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 glass p-4">
+            <div class="text-[11px] text-slate-400">Narrative Snapshot (local summary)</div>
+            <div id="insNarrative" class="mt-2 text-sm text-slate-200/90 leading-relaxed">
+              Load data to generate a snapshot.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center text-[11px] text-slate-500/80">
+      CP8 Core Brain Portal • Single-file local-first intelligence site
+    </div>
+  </div>
+
+  <script>
+    /**************************************************************
+     * CP8 Core Brain Portal — Advanced Local-First
+     * - Drag/drop JSON & JSONL
+     * - Auto-classify into:
+     *   events, agents, glyphs, artifacts
+     * - Build in-browser index + search
+     * - Optional WebSocket live stream
+     **************************************************************/
+
+    const WS_DEFAULT = "ws://localhost:7000/ws";
+
+    // ====== State
+    const state = {
+      events: [],
+      agents: new Map(),
+      glyphs: new Map(),
+      artifacts: [],
+      index: {
+        all: [],
+        events: [],
+        agents: [],
+        glyphs: [],
+        artifacts: []
+      },
+      ws: null,
+      live: false
+    };
+
+    // ====== DOM
+    const connDot = document.getElementById("connDot");
+    const connText = document.getElementById("connText");
+    const btnConnectWS = document.getElementById("btnConnectWS");
+    const btnExport = document.getElementById("btnExport");
+    const btnReset = document.getElementById("btnReset");
+
+    const mEvents = document.getElementById("mEvents");
+    const mAgents = document.getElementById("mAgents");
+    const mGlyphs = document.getElementById("mGlyphs");
+    const mArtifacts = document.getElementById("mArtifacts");
+    const mHealth = document.getElementById("mHealth");
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const btnLoadSample = document.getElementById("btnLoadSample");
+
+    const searchInput = document.getElementById("searchInput");
+    const searchScope = document.getElementById("searchScope");
+    const searchScopeChip = document.getElementById("searchScopeChip");
+    const btnSearch = document.getElementById("btnSearch");
+    const searchResults = document.getElementById("searchResults");
+
+    const timelineEl = document.getElementById("timeline");
+    const timelineMode = document.getElementById("timelineMode");
+    const timelineFilterStage = document.getElementById("timelineFilterStage");
+    const timelineFilterType = document.getElementById("timelineFilterType");
+
+    const agentList = document.getElementById("agentList");
+    const agentCountChip = document.getElementById("agentCountChip");
+
+    const glyphList = document.getElementById("glyphList");
+    const artifactList = document.getElementById("artifactList");
+
+    const insAgents = document.getElementById("insAgents");
+    const insTypes = document.getElementById("insTypes");
+    const insGlyphs = document.getElementById("insGlyphs");
+    const insNarrative = document.getElementById("insNarrative");
+
+    // Tabs
+    const tabButtons = Array.from(document.querySelectorAll(".tab"));
+    const tabSections = {
+      timeline: document.getElementById("tab-timeline"),
+      agents: document.getElementById("tab-agents"),
+      glyphs: document.getElementById("tab-glyphs"),
+      artifacts: document.getElementById("tab-artifacts"),
+      insights: document.getElementById("tab-insights")
+    };
+
+    // ====== Helpers
+    const nowSec = () => Date.now() / 1000;
+
+    function setConn(live, label){
+      state.live = live;
+      connDot.classList.toggle("ring-live", live);
+      connText.textContent = label;
+      timelineMode.textContent = live ? "live" : "local";
+    }
+
+    function uuid(){
+      return crypto?.randomUUID ? crypto.randomUUID() : ("id_" + Math.random().toString(36).slice(2));
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      }[m]));
+    }
+
+    function short(s, n=56){
+      if(!s) return "—";
+      s = String(s);
+      return s.length > n ? s.slice(0, n-1) + "…" : s;
+    }
+
+    function updateMetrics(){
+      mEvents.textContent = state.events.length;
+      mAgents.textContent = state.agents.size;
+      mGlyphs.textContent = state.glyphs.size;
+      mArtifacts.textContent = state.artifacts.length;
+      mHealth.textContent = "Indexed";
+      mHealth.className = "text-lg font-semibold mt-2 text-emerald-200";
+    }
+
+    // ====== Classification
+    function isEvent(obj){
+      return obj && typeof obj === "object" && typeof obj.type === "string" && (obj.agent_id || obj.agentId);
+    }
+
+    function isGlyphLibrary(obj){
+      if(!obj || typeof obj !== "object") return false;
+      if(obj.master_glyphs && typeof obj.master_glyphs === "object") return true;
+      // Heuristic: top-level emoji keys mapping to glyph defs
+      const keys = Object.keys(obj);
+      return keys.some(k => /\p{Extended_Pictographic}/u.test(k) && typeof obj[k] === "object");
+    }
+
+    function normalizeEvent(obj){
+      const e = { ...obj };
+      if(!e.event_id) e.event_id = e.id || uuid();
+      if(!e.timestamp) e.timestamp = nowSec();
+      if(!e.agent_id) e.agent_id = e.agentId || "UNKNOWN_AGENT";
+      if(!e.payload) e.payload = e.data || {};
+      return e;
+    }
+
+    function upsertAgentFromEvent(ev){
+      const id = ev.agent_id || "UNKNOWN_AGENT";
+      const existing = state.agents.get(id) || {
+        agent_id: id,
+        capabilities: new Set(),
+        first_seen: ev.timestamp,
+        last_seen: ev.timestamp,
+        seen_types: new Set(),
+        seen_glyphs: new Set()
+      };
+
+      existing.last_seen = Math.max(existing.last_seen || 0, ev.timestamp || 0);
+      existing.seen_types.add(ev.type);
+      if(ev.glyph) existing.seen_glyphs.add(ev.glyph);
+
+      // infer capability tags
+      if(String(ev.type).includes("CALIBRATION")) existing.capabilities.add("calibration");
+      if(String(ev.type).includes("SYNC")) existing.capabilities.add("audio-sync");
+      if(String(ev.type).includes("RITUAL")) existing.capabilities.add("ritual-state");
+      if(String(ev.type).includes("UI")) existing.capabilities.add("ui");
+      if(String(ev.type).includes("KERNEL")) existing.capabilities.add("kernel");
+
+      state.agents.set(id, existing);
+    }
+
+    function ingestGlyphLibrary(obj){
+      if(obj.master_glyphs){
+        for(const [k, def] of Object.entries(obj.master_glyphs)){
+          state.glyphs.set(k, { glyph: k, ...def });
+        }
+      } else {
+        // fallback: emoji keys at top
+        for(const [k, def] of Object.entries(obj)){
+          if(/\p{Extended_Pictographic}/u.test(k) && typeof def === "object"){
+            state.glyphs.set(k, { glyph: k, ...def });
+          }
+        }
+      }
+    }
+
+    function ingestUnknown(obj, sourceName="artifact"){
+      state.artifacts.push({
+        id: uuid(),
+        source: sourceName,
+        timestamp: obj?.timestamp || nowSec(),
+        data: obj
+      });
+    }
+
+    function ingestAny(parsed, sourceName="import"){
+      if(Array.isArray(parsed)){
+        parsed.forEach(item => ingestAny(item, sourceName));
+        return;
+      }
+
+      if(isEvent(parsed)){
+        const ev = normalizeEvent(parsed);
+        state.events.push(ev);
+        upsertAgentFromEvent(ev);
+        return;
+      }
+
+      if(isGlyphLibrary(parsed)){
+        ingestGlyphLibrary(parsed);
+        return;
+      }
+
+      // If object looks like an agent registry entry
+      if(parsed && typeof parsed === "object" && (parsed.agent_id || parsed.agentId) && !parsed.type){
+        const id = parsed.agent_id || parsed.agentId;
+        const existing = state.agents.get(id) || {
+          agent_id: id,
+          capabilities: new Set(),
+          first_seen: nowSec(),
+          last_seen: nowSec(),
+          seen_types: new Set(),
+          seen_glyphs: new Set()
+        };
+        if(parsed.capabilities){
+          const caps = Array.isArray(parsed.capabilities) ? parsed.capabilities : [parsed.capabilities];
+          caps.forEach(c => existing.capabilities.add(String(c)));
+        }
+        state.agents.set(id, existing);
+        ingestUnknown(parsed, sourceName);
+        return;
+      }
+
+      ingestUnknown(parsed, sourceName);
+    }
+
+    // ====== Indexing
+    function rebuildIndex(){
+      state.index.events = state.events.map(e => ({
+        scope: "events",
+        key: e.event_id,
+        text: JSON.stringify(e).toLowerCase(),
+        ref: e
+      }));
+
+      state.index.agents = Array.from(state.agents.values()).map(a => ({
+        scope: "agents",
+        key: a.agent_id,
+        text: JSON.stringify({
+          agent_id: a.agent_id,
+          capabilities: Array.from(a.capabilities || []),
+          seen_types: Array.from(a.seen_types || []),
+          seen_glyphs: Array.from(a.seen_glyphs || [])
+        }).toLowerCase(),
+        ref: a
+      }));
+
+      state.index.glyphs = Array.from(state.glyphs.values()).map(g => ({
+        scope: "glyphs",
+        key: g.glyph,
+        text: JSON.stringify(g).toLowerCase(),
+        ref: g
+      }));
+
+      state.index.artifacts = state.artifacts.map(a => ({
+        scope: "artifacts",
+        key: a.id,
+        text: JSON.stringify(a.data).toLowerCase(),
+        ref: a
+      }));
+
+      state.index.all = [
+        ...state.index.events,
+        ...state.index.agents,
+        ...state.index.glyphs,
+        ...state.index.artifacts
+      ];
+
+      // sort events newest-first
+      state.events.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+
+      updateMetrics();
+      renderAll();
+      buildInsights();
+    }
+
+    // ====== Rendering
+    function renderTimeline(){
+      const stageFilter = timelineFilterStage.value;
+      const typeFilter = timelineFilterType.value;
+
+      const filtered = state.events.filter(e => {
+        const okStage = stageFilter === "all" || String(e.stage||"") === stageFilter;
+        const okType = typeFilter === "all" || String(e.type||"") === typeFilter;
+        return okStage && okType;
+      });
+
+      timelineEl.innerHTML = "";
+      if(filtered.length === 0){
+        timelineEl.innerHTML = `<div class="text-xs text-slate-400">No matching events.</div>`;
+        return;
+      }
+
+      filtered.slice(0, 160).forEach(ev => {
+        const el = document.createElement("div");
+        el.className = "rounded-xl bg-white/5 border border-white/10 p-3 fade-in";
+
+        const badges = [
+          ev.glyph ? `<span class="chip">${escapeHtml(ev.glyph)}</span>` : "",
+          ev.stage ? `<span class="chip">${escapeHtml(ev.stage)}</span>` : "",
+        ].filter(Boolean).join(" ");
+
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] text-slate-400">
+                ${new Date((ev.timestamp||nowSec())*1000).toLocaleString()}
+              </div>
+              <div class="mt-1 flex flex-wrap gap-1">${badges}</div>
+              <div class="mt-2 text-xs font-semibold text-slate-100">
+                ${escapeHtml(ev.type)}
+              </div>
+              <div class="text-[11px] text-slate-300/80 mono">
+                ${escapeHtml(ev.agent_id || "UNKNOWN_AGENT")}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 mono text-right max-w-[140px]">
+              ${escapeHtml(short(ev.seal || ""))}
+            </div>
+          </div>
+          ${
+            ev.payload && Object.keys(ev.payload).length
+              ? `<pre class="mt-2 text-[10px] text-slate-300/80 bg-black/20 border border-white/5 rounded-lg p-2 overflow-auto scroll-thin mono">${escapeHtml(JSON.stringify(ev.payload, null, 2))}</pre>`
+              : ""
+          }
+        `;
+        timelineEl.appendChild(el);
+      });
+    }
+
+    function renderAgents(){
+      const arr = Array.from(state.agents.values())
+        .sort((a,b) => (b.last_seen||0) - (a.last_seen||0));
+
+      agentCountChip.textContent = `${arr.length} active`;
+      agentList.innerHTML = "";
+
+      if(arr.length === 0){
+        agentList.innerHTML = `<div class="text-xs text-slate-400">No agents yet.</div>`;
+        return;
+      }
+
+      arr.forEach(a => {
+        const caps = Array.from(a.capabilities || []);
+        const types = Array.from(a.seen_types || []).slice(0, 6);
+
+        const el = document.createElement("div");
+        el.className = "glass p-4";
+        el.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-semibold mono">${escapeHtml(a.agent_id)}</div>
+            <span class="pill text-slate-300/80">
+              last: ${new Date((a.last_seen||nowSec())*1000).toLocaleTimeString()}
+            </span>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-1">
+            ${(caps.length ? caps : ["generic"]).map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}
+          </div>
+          <div class="mt-3 text-[10px] text-slate-400">Recent types</div>
+          <div class="mt-1 flex flex-wrap gap-1">
+            ${(types.length ? types : ["—"]).map(t => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        `;
+        agentList.appendChild(el);
+      });
+    }
+
+    function renderGlyphs(){
+      const arr = Array.from(state.glyphs.values());
+
+      glyphList.innerHTML = "";
+      if(arr.length === 0){
+        glyphList.innerHTML = `<div class="text-xs text-slate-400">No glyphs loaded yet.</div>`;
+        return;
+      }
+
+      arr.forEach(g => {
+        const el = document.createElement("div");
+        el.className = "glass p-4";
+
+        const h = g.harmonic_map || {};
+        el.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="text-2xl">${escapeHtml(g.glyph || "◇")}</div>
+            <div class="flex-1">
+              <div class="text-sm font-semibold">${escapeHtml(g.name || "Unnamed Glyph")}</div>
+              <div class="text-[11px] text-slate-400">
+                ${escapeHtml(g.asin_intention || g.intention || "—")}
+              </div>
+
+              ${
+                g.robotic_function
+                  ? `<div class="mt-2 text-[11px] text-slate-300/80">
+                      Function: <span class="text-emerald-200">${escapeHtml(g.robotic_function)}</span>
+                    </div>`
+                  : ""
+              }
+
+              <div class="mt-3 grid grid-cols-4 gap-2">
+                <div class="rounded-lg bg-white/5 p-2 border border-white/10">
+                  <div class="text-[10px] text-slate-400">Anchor</div>
+                  <div class="text-sm font-semibold">${escapeHtml(h.anchor ?? "—")}</div>
+                </div>
+                <div class="rounded-lg bg-white/5 p-2 border border-white/10">
+                  <div class="text-[10px] text-slate-400">Repair</div>
+                  <div class="text-sm font-semibold">${escapeHtml(h.repair ?? "—")}</div>
+                </div>
+                <div class="rounded-lg bg-white/5 p-2 border border-white/10">
+                  <div class="text-[10px] text-slate-400">Crown</div>
+                  <div class="text-sm font-semibold">${escapeHtml(h.crown ?? "—")}</div>
+                </div>
+                <div class="rounded-lg bg-white/5 p-2 border border-white/10">
+                  <div class="text-[10px] text-slate-400">Path</div>
+                  <div class="text-sm font-semibold">${escapeHtml(h.path ?? "—")}</div>
+                </div>
+              </div>
+
+              <details class="mt-3">
+                <summary class="text-[11px] text-slate-300/70 cursor-pointer">Raw definition</summary>
+                <pre class="mt-2 text-[10px] text-slate-300/80 bg-black/20 border border-white/5 rounded-lg p-2 overflow-auto scroll-thin mono">${escapeHtml(JSON.stringify(g, null, 2))}</pre>
+              </details>
+            </div>
+          </div>
+        `;
+
+        glyphList.appendChild(el);
+      });
+    }
+
+    function renderArtifacts(){
+      artifactList.innerHTML = "";
+      if(state.artifacts.length === 0){
+        artifactList.innerHTML = `<div class="text-xs text-slate-400">No artifacts yet.</div>`;
+        return;
+      }
+
+      state.artifacts
+        .sort((a,b) => (b.timestamp||0) - (a.timestamp||0))
+        .slice(0, 180)
+        .forEach(a => {
+          const el = document.createElement("div");
+          el.className = "rounded-xl bg-white/5 border border-white/10 p-3 fade-in";
+          el.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-slate-400">
+                  ${new Date((a.timestamp||nowSec())*1000).toLocaleString()}
+                </div>
+                <div class="mt-1 text-xs font-semibold text-slate-100">
+                  ${escapeHtml(a.source || "artifact")}
+                </div>
+                <div class="text-[11px] text-slate-300/80 mono">
+                  ${escapeHtml(short(JSON.stringify(a.data), 120))}
+                </div>
+              </div>
+              <span class="chip">${escapeHtml(a.id)}</span>
+            </div>
+            <details class="mt-2">
+              <summary class="text-[11px] text-slate-300/70 cursor-pointer">View</summary>
+              <pre class="mt-2 text-[10px] text-slate-300/80 bg-black/20 border border-white/5 rounded-lg p-2 overflow-auto scroll-thin mono">${escapeHtml(JSON.stringify(a.data, null, 2))}</pre>
+            </details>
+          `;
+          artifactList.appendChild(el);
+        });
+    }
+
+    function renderSearchResults(list){
+      searchResults.innerHTML = "";
+      if(!list.length){
+        searchResults.innerHTML = `<div class="text-xs text-slate-400">No matches.</div>`;
+        return;
+      }
+
+      list.slice(0, 60).forEach(item => {
+        const el = document.createElement("div");
+        el.className = "rounded-xl bg-white/5 border border-white/10 p-3 fade-in";
+
+        if(item.scope === "events"){
+          const e = item.ref;
+          el.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="text-[10px] text-slate-400">Event</div>
+              <span class="chip">${escapeHtml(e.stage || "—")}</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold">${escapeHtml(e.type)}</div>
+            <div class="text-[11px] text-slate-300/80 mono">${escapeHtml(e.agent_id || "")}</div>
+          `;
+        } else if(item.scope === "agents"){
+          const a = item.ref;
+          el.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="text-[10px] text-slate-400">Agent</div>
+              <span class="chip">${escapeHtml(Array.from(a.capabilities||[])[0] || "generic")}</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold mono">${escapeHtml(a.agent_id)}</div>
+          `;
+        } else if(item.scope === "glyphs"){
+          const g = item.ref;
+          el.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="text-[10px] text-slate-400">Glyph</div>
+              <span class="chip">${escapeHtml(g.glyph || "◇")}</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold">${escapeHtml(g.name || "Unnamed")}</div>
+            <div class="text-[11px] text-slate-300/80">${escapeHtml(g.asin_intention || "—")}</div>
+          `;
+        } else {
+          const a = item.ref;
+          el.innerHTML = `
+            <div class="text-[10px] text-slate-400">Artifact</div>
+            <div class="mt-1 text-xs font-semibold">${escapeHtml(a.source || "artifact")}</div>
+            <div class="text-[11px] text-slate-300/80 mono">${escapeHtml(short(JSON.stringify(a.data), 110))}</div>
+          `;
+        }
+
+        searchResults.appendChild(el);
+      });
+    }
+
+    function renderAll(){
+      renderTimeline();
+      renderAgents();
+      renderGlyphs();
+      renderArtifacts();
+    }
+
+    // ====== Insights
+    function topCounts(arr, keyFn, n=5){
+      const map = new Map();
+      arr.forEach(x => {
+        const k = keyFn(x);
+        if(!k) return;
+        map.set(k, (map.get(k)||0)+1);
+      });
+      return Array.from(map.entries()).sort((a,b)=>b[1]-a[1]).slice(0,n);
+    }
+
+    function buildInsights(){
+      const topAgent = topCounts(state.events, e => e.agent_id, 6);
+      const topType = topCounts(state.events, e => e.type, 6);
+      const topGlyph = topCounts(state.events, e => e.glyph, 6);
+
+      insAgents.innerHTML = topAgent.length
+        ? topAgent.map(([k,v]) => `<div class="flex justify-between"><span class="mono">${escapeHtml(k)}</span><span class="text-slate-400">${v}</span></div>`).join("")
+        : "—";
+
+      insTypes.innerHTML = topType.length
+        ? topType.map(([k,v]) => `<div class="flex justify-between"><span>${escapeHtml(k)}</span><span class="text-slate-400">${v}</span></div>`).join("")
+        : "—";
+
+      insGlyphs.innerHTML = topGlyph.length
+        ? topGlyph.map(([k,v]) => `<div class="flex justify-between"><span>${escapeHtml(k)}</span><span class="text-slate-400">${v}</span></div>`).join("")
+        : "—";
+
+      if(state.events.length === 0 && state.glyphs.size === 0 && state.artifacts.length === 0){
+        insNarrative.textContent = "Load data to generate a snapshot.";
+        return;
+      }
+
+      const stages = topCounts(state.events, e => e.stage, 4).map(([k,v]) => `${k} (${v})`);
+      const gCount = state.glyphs.size;
+      const aCount = state.agents.size;
+
+      insNarrative.textContent =
+        `Index built with ${state.events.length} events, ${aCount} agents, ${gCount} glyphs, and ${state.artifacts.length} artifacts. ` +
+        (stages.length ? `Most active stages: ${stages.join(", ")}. ` : "") +
+        (topType[0] ? `Dominant event type: ${topType[0][0]}. ` : "") +
+        `This local brain is ready to drive multi-agent outputs with a single shared language.`;
+    }
+
+    // ====== Search
+    function doSearch(){
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const scope = searchScope.value;
+
+      searchScopeChip.textContent =
+        scope === "all" ? "All scopes" : scope;
+
+      if(!q){
+        renderSearchResults([]);
+        return;
+      }
+
+      const base = scope === "all" ? state.index.all : state.index[scope] || [];
+      const hits = base.filter(item => item.text.includes(q));
+      renderSearchResults(hits);
+    }
+
+    // ====== File loading
+    async function readFile(file){
+      const text = await file.text();
+      const name = file.name || "file";
+
+      // JSONL: try line-by-line if extension matches or content looks like lines of objects
+      if(name.endsWith(".jsonl")){
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length);
+        lines.forEach((line, i) => {
+          try{
+            const obj = JSON.parse(line);
+            ingestAny(obj, `${name}#${i+1}`);
+          }catch(e){
+            // fall through to artifact
+            ingestUnknown({ line, error: "parse_failed" }, `${name}#line`);
+          }
+        });
+        return;
+      }
+
+      // JSON: attempt parse
+      try{
+        const parsed = JSON.parse(text);
+        ingestAny(parsed, name);
+      }catch(e){
+        // if not parseable, store as artifact text
+        ingestUnknown({ raw_text: text, filename: name }, name);
+      }
+    }
+
+    async function handleFiles(files){
+      mHealth.textContent = "Indexing…";
+      mHealth.className = "text-lg font-semibold mt-2 text-amber-200";
+
+      for(const f of files){
+        await readFile(f);
+      }
+      rebuildIndex();
+    }
+
+    // ====== Demo dataset
+    function loadDemo(){
+      const demoGlyphs = {
+        master_glyphs: {
+          "🌀": {
+            name: "MILK_HILL_GALAXY",
+            asin_intention: "expansion from stable core",
+            visual_pattern: { arms: 6, circles: 409, spiral_constant: 0.7, base_hue: 180 },
+            harmonic_map: { anchor: 428, repair: 528, crown: 963, path: 111 },
+            robotic_function: "CALIBRATE_VISION_AND_TIMING",
+            execution_script: "calibrate_with_spiral.py"
+          }
+        }
+      };
+
+      const demoEvents = [];
+      const agents = ["CP8_UI_NODE", "CP8_CALIBRATION_AGENT", "CP8_VISION_AGENT", "CP8_KERNEL"];
+      const stages = ["porch", "field", "decode", "singularity"];
+
+      demoEvents.push({
+        event_id: uuid(),
+        timestamp: nowSec() - 120,
+        agent_id: "CP8_CALIBRATION_AGENT",
+        type: "RITUAL_BEGIN",
+        glyph: "🌀",
+        stage: "porch",
+        payload: { glyph_name: "MILK_HILL_GALAXY" },
+        seal: "demo"
+      });
+
+      for(let i=0;i<24;i++){
+        demoEvents.push({
+          event_id: uuid(),
+          timestamp: nowSec() - (100 - i*2),
+          agent_id: "CP8_CALIBRATION_AGENT",
+          type: "CALIBRATION_SAMPLE",
+          glyph: "🌀",
+          stage: "decode",
+          payload: {
+            center_offset: [Math.round((Math.random()-0.5)*40), Math.round((Math.random()-0.5)*30)],
+            circles_detected: Math.round(40 + Math.random()*90),
+            frequency: 428
+          },
+          seal: "demo"
+        });
+      }
+
+      demoEvents.push({
+        event_id: uuid(),
+        timestamp: nowSec() - 10,
+        agent_id: "CP8_CALIBRATION_AGENT",
+        type: "CALIBRATION_REPORT",
+        glyph: "🌀",
+        stage: "singularity",
+        payload: {
+          calibration_type: "MILK_HILL_SPIRAL",
+          samples_collected: 24,
+          average_offset: [1.2, -0.8],
+          recommended_correction: { pan_adjust: -0.012, tilt_adjust: 0.008 }
+        },
+        seal: "demo_report_seal_123"
+      });
+
+      demoEvents.push({
+        event_id: uuid(),
+        timestamp: nowSec() - 6,
+        agent_id: "CP8_KERNEL",
+        type: "RITUAL_COMPLETE",
+        glyph: "🌀",
+        stage: "singularity",
+        payload: { certificate_ref: "artifacts/calibration/milk_hill_latest.json" },
+        seal: "demo"
+      });
+
+      ingestAny(demoGlyphs, "demo_glyphs.json");
+      ingestAny(demoEvents, "demo_events.json");
+      ingestAny({ agent_id: "CP8_UI_NODE", capabilities: ["ui", "timeline", "glyph-mirror"] }, "demo_agents.json");
+
+      rebuildIndex();
+    }
+
+    // ====== Export
+    function exportCorpus(){
+      const agentsArr = Array.from(state.agents.values()).map(a => ({
+        agent_id: a.agent_id,
+        first_seen: a.first_seen,
+        last_seen: a.last_seen,
+        capabilities: Array.from(a.capabilities || []),
+        seen_types: Array.from(a.seen_types || []),
+        seen_glyphs: Array.from(a.seen_glyphs || [])
+      }));
+
+      const glyphsArr = Array.from(state.glyphs.values());
+
+      const corpus = {
+        meta: {
+          name: "CP8_CORE_BRAIN_CORPUS",
+          exported_at: new Date().toISOString(),
+          counts: {
+            events: state.events.length,
+            agents: agentsArr.length,
+            glyphs: glyphsArr.length,
+            artifacts: state.artifacts.length
+          },
+          mode: state.live ? "live+local" : "local"
+        },
+        agents: agentsArr,
+        glyphs: glyphsArr,
+        events: state.events,
+        artifacts: state.artifacts
+      };
+
+      const blob = new Blob([JSON.stringify(corpus, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CP8_CORE_BRAIN_CORPUS.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ====== Reset
+    function resetAll(){
+      state.events = [];
+      state.agents = new Map();
+      state.glyphs = new Map();
+      state.artifacts = [];
+      state.index = { all:[], events:[], agents:[], glyphs:[], artifacts:[] };
+
+      updateMetrics();
+      renderAll();
+      renderSearchResults([]);
+      buildInsights();
+
+      mHealth.textContent = "Ready";
+      mHealth.className = "text-lg font-semibold mt-2 text-emerald-200";
+    }
+
+    // ====== WebSocket
+    function connectWS(){
+      if(state.ws && state.ws.readyState === 1){
+        state.ws.close();
+      }
+
+      const url = prompt("WebSocket URL:", WS_DEFAULT);
+      if(!url) return;
+
+      try{
+        const ws = new WebSocket(url);
+        state.ws = ws;
+
+        ws.onopen = () => {
+          setConn(true, "WS connected");
+          timelineMode.textContent = "live";
+        };
+
+        ws.onmessage = (e) => {
+          try{
+            const obj = JSON.parse(e.data);
+            ingestAny(obj, "ws_stream");
+            rebuildIndex();
+          }catch(err){}
+        };
+
+        ws.onerror = () => setConn(false, "WS error — local mode");
+        ws.onclose = () => setConn(false, "WS closed — local mode");
+
+      }catch(e){
+        setConn(false, "WS blocked — local mode");
+      }
+    }
+
+    // ====== Tabs
+    function setTab(name){
+      tabButtons.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      Object.entries(tabSections).forEach(([k, el]) => {
+        el.classList.toggle("hidden", k !== name);
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    // ====== Dropzone events
+    ["dragenter","dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add("active");
+      });
+    });
+    ["dragleave","drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove("active");
+      });
+    });
+
+    dropzone.addEventListener("drop", async (e) => {
+      const files = Array.from(e.dataTransfer.files || []);
+      if(files.length) await handleFiles(files);
+    });
+
+    fileInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if(files.length) await handleFiles(files);
+      fileInput.value = "";
+    });
+
+    // ====== Filters
+    timelineFilterStage.addEventListener("change", renderTimeline);
+    timelineFilterType.addEventListener("change", renderTimeline);
+
+    // ====== Search hooks
+    btnSearch.addEventListener("click", doSearch);
+    searchInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") doSearch();
+    });
+    searchScope.addEventListener("change", doSearch);
+
+    // ====== Buttons
+    btnLoadSample.addEventListener("click", loadDemo);
+    btnConnectWS.addEventListener("click", connectWS);
+    btnExport.addEventListener("click", exportCorpus);
+    btnReset.addEventListener("click", resetAll);
+
+    // ====== Initial boot
+    setConn(false, "Local mode");
+    resetAll();
+    setTab("timeline");
+  </script>
+</body>
+</html>

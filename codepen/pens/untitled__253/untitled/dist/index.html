@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Light‑Speed Ancient Glyphs — Living Codex</title>
+  <style>
+    :root {
+      --ui-bg: rgba(10, 10, 14, 0.55);
+      --ui-border: rgba(255, 255, 255, 0.14);
+      --ui-text: #e8f0ff;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(1200px 800px at 50% 55%, #070a12, #04060a 55%, #020308);
+      overflow: hidden;
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Noto Color Emoji, sans-serif;
+      color: var(--ui-text);
+    }
+    canvas { display:block; width:100vw; height:100vh; }.hud {
+  position: fixed; inset: 0 auto auto 0; padding: 12px; z-index: 10; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;
+  background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0));
+}
+.panel {
+  background: var(--ui-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display:flex; gap:.6rem; align-items:center;
+  box-shadow: 0 6px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.035);
+}
+.panel h1 { font-size: 12px; letter-spacing:.14em; margin:0 10px 0 2px; text-transform:uppercase; opacity:.9 }
+.row { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+label { font-size: 12px; opacity:.9; }
+input[type="range"] { accent-color:#8ab4ff; width: 120px; }
+input[type="checkbox"] { transform: scale(1.2); }
+.btn {
+  font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:.5rem .7rem; border-radius:12px; border:1px solid var(--ui-border); background:rgba(255,255,255,.05); color:var(--ui-text);
+  cursor:pointer; user-select:none; transition:.18s ease; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08); }
+.meter { font-variant-numeric: tabular-nums; font-size: 12px; opacity:.85; min-width: 2.6ch; text-align: right; }
+.footer { position: fixed; right:12px; bottom:12px; z-index:10; font-size:12px; opacity:.75; background: var(--ui-bg); border:1px solid var(--ui-border); padding:.5rem .65rem; border-radius:12px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255,255,255,.06); border:1px solid var(--ui-border); border-radius:6px; padding: 2px 6px; }
+
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>  <div class="hud">
+    <div class="panel">
+      <h1>Living Codex</h1>
+      <div class="row">
+        <label>Speed</label>
+        <input id="speed" type="range" min="0" max="1.6" step="0.01" value="0.9" />
+        <span id="speedVal" class="meter">0.90</span>
+      </div>
+      <div class="row">
+        <label>Density</label>
+        <input id="density" type="range" min="100" max="2500" step="50" value="1200" />
+        <span id="densityVal" class="meter">1200</span>
+      </div>
+      <div class="row">
+        <label>Glow</label>
+        <input id="glow" type="range" min="0" max="50" step="1" value="22" />
+        <span id="glowVal" class="meter">22</span>
+      </div>
+      <div class="row">
+        <label>Wormhole</label>
+        <input id="wormhole" type="checkbox" checked />
+      </div>
+      <div class="row">
+        <button class="btn" id="shuffle">Shuffle Glyphs</button>
+        <button class="btn" id="screenshot">Save Frame</button>
+      </div>
+    </div>
+  </div>  <div class="footer">Tip: press <span class="kbd">F</span> to toggle fullscreen • <span class="kbd">H</span> to hide UI</div>  <script>
+  ;(() => {
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+
+    const ui = {
+      speed: document.getElementById('speed'),
+      speedVal: document.getElementById('speedVal'),
+      density: document.getElementById('density'),
+      densityVal: document.getElementById('densityVal'),
+      glow: document.getElementById('glow'),
+      glowVal: document.getElementById('glowVal'),
+      wormhole: document.getElementById('wormhole'),
+      shuffle: document.getElementById('shuffle'),
+      screenshot: document.getElementById('screenshot')
+    };
+
+    // A curated set of “ancient” feeling symbols across Unicode blocks
+    // (alchemical, runic, geometric, cuneiform-like, etc.)
+    const GLYPH_SETS = [
+      // Alchemical & astro
+      "☉☾☿♀♁♂♃♄♅♆♇♈♉♊♋♌♍♎♏♐♑♒♓",
+      // Runes
+      "ᚠᚢᚦᚨᚱᚲᚷᚺᚾᛁᛃᛇᛈᛉᛋᛏᛒᛗᛚᛜᛞᛟ",
+      // Geometrics
+      "△◇◯⬡⬢⬣⟐✦✧✺✹✸✷✶✳✴✵✺",
+      // Misc symbols
+      "⟠⟁⟡⟐⟟⟮⟯⌘⚚⚕⚚⚝⚚✥✺✹✷✶",
+      // Coptic & misc archaic marks
+      "⳨⳩⳪ⳫⳬⳭⳮ⳯ϞϟϠϡϣϥϧϩϫϭ",
+    ];
+
+    let GLYPHS = GLYPH_SETS.join('');
+
+    function shuffleGlyphs() {
+      GLYPHS = GLYPHS.split('').sort(() => Math.random() - 0.5).join('');
+    }
+
+    ui.shuffle.addEventListener('click', shuffleGlyphs);
+
+    const rng = (min, max) => Math.random() * (max - min) + min;
+
+    let W = 0, H = 0, CX = 0, CY = 0, FOV = 420; // ;) perspective constant
+
+    function resize() {
+      W = Math.floor(innerWidth * DPR);
+      H = Math.floor(innerHeight * DPR);
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      CX = W / 2; CY = H / 2;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+    }
+    addEventListener('resize', resize, { passive: true });
+    resize();
+
+    // Particle / glyph in pseudo-3D
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init = false) {
+        // random ring distribution producing a tunnel when z decreases
+        const radius = Math.pow(Math.random(), 0.4) * 1.1; // more at edges
+        const theta = Math.random() * Math.PI * 2;
+        this.x = Math.cos(theta) * radius * 2 - (Math.random() * 0.02);
+        this.y = Math.sin(theta) * radius * 2 - (Math.random() * 0.02);
+        this.z = init ? rng(0.1, 1.0) : rng(0.7, 1.0);
+        this.char = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        this.size = rng(16, 44);
+        this.h = (Math.random() * 360) | 0;
+        this.twist = rng(-0.0012, 0.0012);
+      }
+      step(dt, speed, worm) {
+        // Spiral pull for wormhole effect
+        if (worm) {
+          const a = Math.atan2(this.y, this.x) + this.twist * dt * 60;
+          const r = Math.hypot(this.x, this.y) * (1 + 0.08 * dt);
+          this.x = Math.cos(a) * r;
+          this.y = Math.sin(a) * r;
+        }
+        this.z -= speed * dt;
+        if (this.z <= 0.05) this.reset();
+      }
+      draw(ctx, glow) {
+        // project to screen
+        const s = FOV / this.z;
+        const px = CX + this.x * s * CX * 0.55;
+        const py = CY + this.y * s * CY * 0.55;
+        const fontSize = (this.size * s) | 0;
+        if (fontSize < 6 || px < -50 || px > W + 50 || py < -50 || py > H + 50) return;
+
+        const hue = (this.h + performance.now() * 0.01) % 360;
+        const fill = `hsla(${hue}, 100%, 65%, 0.95)`;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.shadowColor = `hsla(${hue}, 100%, 60%, 1)`;
+        ctx.shadowBlur = glow;
+        ctx.font = `600 ${fontSize}px system-ui, Segoe UI Symbol, Noto Sans Symbols2, Noto Sans Symbols, Noto Sans, emoji`;
+        ctx.fillStyle = fill;
+        // soft halo pass
+        ctx.fillText(this.char, px, py);
+        // crisp core
+        ctx.shadowBlur = glow * 0.35;
+        ctx.fillStyle = `hsla(${hue}, 100%, 85%, 0.85)`;
+        ctx.fillText(this.char, px, py);
+        ctx.restore();
+      }
+    }
+
+    // Swarm
+    let particles = [];
+    function rebuild(count) {
+      particles = new Array(count).fill(0).map(() => new Particle());
+    }
+    rebuild(parseInt(ui.density.value, 10));
+
+    // State & timing
+    let last = performance.now();
+    let showUI = true;
+
+    function frame(now) {
+      const dt = Math.min(0.033, (now - last) / 1000); // clamp for stability
+      last = now;
+
+      // subtle trail for motion persistence
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(2,3,8,0.2)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      const speed = parseFloat(ui.speed.value);
+      const worm = ui.wormhole.checked;
+      const glow = parseInt(ui.glow.value, 10);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.step(dt, speed, worm);
+        p.draw(ctx, glow);
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // UI wiring
+    ui.speed.addEventListener('input', () => ui.speedVal.textContent = (+ui.speed.value).toFixed(2));
+    ui.density.addEventListener('change', () => { rebuild(parseInt(ui.density.value, 10)); ui.densityVal.textContent = ui.density.value; });
+    ui.density.addEventListener('input', () => ui.densityVal.textContent = ui.density.value);
+    ui.glow.addEventListener('input', () => ui.glowVal.textContent = ui.glow.value);
+
+    // Save a frame
+    ui.screenshot.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `living-codex-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Keys: F fullscreen, H hide UI
+    addEventListener('keydown', (e) => {
+      if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen().catch(()=>{});
+      } else if (e.key === 'h' || e.key === 'H') {
+        showUI = !showUI;
+        document.querySelector('.hud').style.display = showUI ? '' : 'none';
+        document.querySelector('.footer').style.display = showUI ? '' : 'none';
+      }
+    });
+
+  })();
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ASIN Logistics Spiral — v1.1 (Interactive Fix)</title>
+<style>
+  :root{--bg:#0b0e13;--ink:#eaf2ff;--muted:#9fb0c9;--line:#23314b;--ok:#91ffb4;--accent:#8ee9c7;--rose:#ff66c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto}
+  .wrap{max-width:1100px;margin:16px auto;padding:12px}
+  h1{margin:.2rem 0 .5rem 0}
+  .card{background:#121826;border:1px solid #1d2a41;border-radius:16px;padding:12px;margin-top:10px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  label{font-size:.9rem;color:var(--muted)}
+  input,select,button{
+    background:#0f1725;color:var(--ink);border:1px solid #203053;border-radius:12px;padding:12px 14px;
+    min-height:44px; /* ✅ bigger tap target */
+  }
+  button{cursor:pointer}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .pill{padding:.35rem .7rem;border:1px solid #2a3a57;border-radius:999px;font-size:.85rem}
+  #stage{position:relative;aspect-ratio:1/1;width:100%;background:#07101e;border:1px solid #203053;border-radius:16px;overflow:hidden}
+  svg{width:100%;height:100%;display:block}
+  .legend{font-size:.95rem;color:var(--muted)}
+  .love{color:var(--rose)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ASIN Logistics Spiral <span class="love">• Harmonic Urbanism</span></h1>
+  <div class="card legend">
+    Heart (Seed Hz) → Sunflower spiral rings (districts) → Radial spokes (arteries) → Vesica trade nodes (intersections).
+  </div>
+
+  <div class="card">
+    <div id="stage" aria-label="logistics spiral map">
+      <svg id="map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnRender">Render</button>
+      <button id="btnAnimate">Animate</button>
+      <button id="btnFreeze" disabled>Freeze</button>
+      <button id="btnPNG">Export PNG</button>
+      <button id="btnSVG">Export SVG</button>
+      <span id="status" class="pill">idle</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label>Seed Hz
+        <input id="hz" type="number" value="432" style="width:120px"/>
+      </label>
+      <label>Spiral Points
+        <input id="points" type="number" value="800" min="50" max="5000" style="width:140px"/>
+      </label>
+      <label>Golden Angle (°)
+        <input id="angle" type="number" value="137.507764" step="0.000001" style="width:170px"/>
+      </label>
+      <label>Radial Spokes
+        <input id="spokes" type="number" value="12" min="0" max="60" style="width:120px"/>
+      </label>
+      <label>Ring Step
+        <input id="ringStep" type="number" value="24" min="6" max="120" style="width:120px"/>
+      </label>
+      <label>Love-bias
+        <input id="love" type="range" min="0" max="100" value="60" style="width:160px"/>
+      </label>
+      <span id="loveVal" class="pill">60%</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label>Palette
+        <select id="palette">
+          <option value="aurora">Aurora</option>
+          <option value="royal">Royal</option>
+          <option value="rose">Rose</option>
+        </select>
+      </label>
+      <label>Show Nodes
+        <select id="nodesMode">
+          <option value="vesica">Vesica Intersections</option>
+          <option value="every">Every Point</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>Labels
+        <select id="labels">
+          <option value="minimal">Minimal</option>
+          <option value="all">All</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <span id="coh" class="pill">coh: —</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ===== Utilities ===== */
+  const $=s=>document.querySelector(s);
+  const palettes={
+    aurora:t=>`hsl(${200+70*t} 75% ${55+15*t}%)`,
+    royal:t=>`hsl(${250+25*t} 65% ${58-8*t}%)`,
+    rose:t=>`hsl(${330-40*t} 75% ${65-12*t}%)`,
+  };
+  const svg=$("#map"), status=$("#status");
+  let anim=false, raf=null, tick=0;
+
+  function setStatus(msg){ status.textContent=msg; }
+  function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+  function clearSvg(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }
+  function S(tag,attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; }
+  function coherence(points, spokes, love){
+    const ringScore = points>0 ? clamp((Math.log(points)-3)/5,0,1) : 0;
+    const spokeScore = clamp(spokes/24,0,1);
+    const loveScore = love/100;
+    return clamp(0.5*ringScore + 0.3*spokeScore + 0.2*loveScore, 0, 1);
+  }
+
+  function getParams(){
+    return {
+      hz: parseFloat($("#hz").value)||432,
+      N: clamp(parseInt($("#points").value)||800, 50, 5000),
+      angleDeg: parseFloat($("#angle").value)||137.507764,
+      spokes: clamp(parseInt($("#spokes").value)||12, 0, 60),
+      ringStep: clamp(parseFloat($("#ringStep").value)||24, 6, 120),
+      love: clamp(parseInt($("#love").value)||60, 0, 100),
+      palette: $("#palette").value,
+      nodesMode: $("#nodesMode").value,
+      labels: $("#labels").value,
+    };
+  }
+
+  /* ===== Render ===== */
+  function render(params=getParams()){
+    const {hz,N,angleDeg,spokes,ringStep,love,palette,nodesMode,labels}=params;
+    clearSvg();
+    const W=1000,H=1000,cx=W/2,cy=H/2, pal=palettes[palette]||palettes.aurora;
+
+    // bg + gradient
+    svg.appendChild(S("rect",{x:0,y:0,width:W,height:H,fill:"#07101e"}));
+    const defs=S("defs",{}); const grad=S("radialGradient",{id:"g1",cx:"50%",cy:"55%",r:"60%"});
+    grad.appendChild(S("stop",{offset:"0%","stop-color":"#0b1a33"}));
+    grad.appendChild(S("stop",{offset:"100%","stop-color":"#050b17"}));
+    defs.appendChild(grad); svg.appendChild(defs);
+    svg.appendChild(S("rect",{x:0,y:0,width:W,height:H,fill:"url(#g1)"}));
+
+    // rings
+    const rings=Math.floor((Math.min(W,H)/2-40)/ringStep);
+    for(let r=1;r<=rings;r++){
+      const R=r*ringStep;
+      svg.appendChild(S("circle",{cx:cx,cy:cy,r:R,fill:"none",stroke:"#1a2640","stroke-width":"1",opacity:"0.6"}));
+      if(labels!=="off" && r%2===0){
+        const t=S("text",{x:cx+R+6,y:cy-2,fill:"#8fa2bf","font-size":"10"}); t.textContent=`ring ${r}`; svg.appendChild(t);
+      }
+    }
+
+    // spokes
+    for(let i=0;i<spokes;i++){
+      const a=(i/spokes)*Math.PI*2;
+      const x2=cx+Math.cos(a)*(rings*ringStep);
+      const y2=cy+Math.sin(a)*(rings*ringStep);
+      svg.appendChild(S("line",{x1:cx,y1:cy,x2,y2,stroke:"#22324c","stroke-width":"1.6",opacity:"0.9"}));
+    }
+
+    // spiral points (Fermat)
+    const angle=angleDeg*Math.PI/180;
+    const scale=(rings*ringStep)/Math.sqrt(N+1);
+    const pts=[];
+    for(let k=1;k<=N;k++){
+      const r=Math.sqrt(k)*scale;
+      const theta=k*angle;
+      const bias = love>0 ? ((Math.round(r/ringStep)*ringStep)-r)*(love/100)*0.25 : 0;
+      const rr=r+bias, x=cx+rr*Math.cos(theta), y=cy+rr*Math.sin(theta);
+      pts.push({x,y,r:rr,theta});
+    }
+
+    // spiral path
+    const path=pts.map((p,i)=>`${i?"L":"M"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+    svg.appendChild(S("path",{d:path,fill:"none",stroke:pal(0.15),"stroke-width":"1.2",opacity:"0.5"}));
+
+    // nodes
+    const group=S("g",{});
+    if(nodesMode==="every"){
+      pts.forEach((p,i)=>group.appendChild(S("circle",{cx:p.x,cy:p.y,r:2.2,fill:pal((i%200)/200),opacity:"0.9"})));
+    }else if(nodesMode==="vesica"){
+      for(let i=0;i<spokes;i++){
+        const a=(i/spokes)*Math.PI*2;
+        for(let r=ringStep;r<=rings*ringStep;r+=ringStep){
+          const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+          const kEst=Math.max(1,Math.min(N,Math.round((r/scale)**2)));
+          const p=pts[kEst-1]||{x,y};
+          const d=Math.hypot(p.x-x,p.y-y);
+          const u=Math.max(0,Math.min(1,1-d/(ringStep*0.6)));
+          if(u>0) group.appendChild(S("circle",{cx:x,cy:y,r:2.8+2*u,fill:pal(0.75*u),opacity:(0.35+0.45*u).toFixed(2)}));
+        }
+      }
+    }
+    svg.appendChild(group);
+
+    // center
+    svg.appendChild(S("circle",{cx:cx,cy:cy,r:7,fill:"#9fd6ff"}));
+    const label=S("text",{x:cx+12,y:cy+5,fill:"#9fb6d1","font-size":"12"}); label.textContent=Math.round(hz)+" Hz (heart)"; svg.appendChild(label);
+
+    if($("#labels").value!=="off"){
+      svg.appendChild(S("text",{x:16,y:26,fill:"#9fb6d1","font-size":"12"})).textContent=`points: ${N}`;
+      svg.appendChild(S("text",{x:16,y:44,fill:"#9fb6d1","font-size":"12"})).textContent=`spokes: ${spokes} · rings: ${rings}`;
+      svg.appendChild(S("text",{x:16,y:62,fill:"#9fb6d1","font-size":"12"})).textContent=`angle: ${angleDeg.toFixed(6)}°`;
+    }
+
+    // coherence
+    const coh=coherence(N,spokes,love);
+    $("#coh").textContent="coh: "+Math.round(coh*100)+"%";
+  }
+
+  /* ===== Animation ===== */
+  function startAnim(){
+    if(anim) return;
+    anim=true; $("#btnAnimate").disabled=true; $("#btnFreeze").disabled=false;
+    setStatus("animating");
+    loop();
+  }
+  function stopAnim(){
+    anim=false; if(raf) cancelAnimationFrame(raf); raf=null;
+    $("#btnAnimate").disabled=false; $("#btnFreeze").disabled=true;
+    setStatus("frozen");
+  }
+  function loop(){
+    if(!anim) return;
+    tick++;
+    const p=getParams();
+    const jitter=(p.love/100)*0.08; // gentle breathing by love-bias
+    const a = p.angleDeg + Math.sin(tick/80)*jitter;
+    $("#angle").value = a.toFixed(6);
+    render();
+    raf=requestAnimationFrame(loop);
+  }
+
+  /* ===== Exports ===== */
+  function exportSVG(){
+    try{
+      const data=new XMLSerializer().serializeToString(svg);
+      const blob=new Blob([data],{type:"image/svg+xml"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download="asin_logistics_spiral.svg";
+      setTimeout(()=>{ if(a.click) a.click(); else window.open(url,"_blank"); URL.revokeObjectURL(url); }, 40);
+    }catch{}
+  }
+  function exportPNG(){
+    const data=new XMLSerializer().serializeToString(svg);
+    const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(data);
+    const img=new Image(); img.onload=()=>{
+      const c=document.createElement("canvas"); c.width=1000; c.height=1000;
+      const ctx=c.getContext("2d"); ctx.fillStyle="#07101e"; ctx.fillRect(0,0,1000,1000);
+      ctx.drawImage(img,0,0);
+      const link=document.createElement("a"); link.download="asin_logistics_spiral.png"; link.href=c.toDataURL("image/png");
+      setTimeout(()=>{ if(link.click) link.click(); else window.open(link.href,"_blank"); }, 40);
+    };
+    img.src=url;
+  }
+
+  /* ===== Inputs & Buttons (robust taps) ===== */
+  function getParams(){ return {
+    hz: parseFloat($("#hz").value)||432,
+    N: clamp(parseInt($("#points").value)||800, 50, 5000),
+    angleDeg: parseFloat($("#angle").value)||137.507764,
+    spokes: clamp(parseInt($("#spokes").value)||12, 0, 60),
+    ringStep: clamp(parseFloat($("#ringStep").value)||24, 6, 120),
+    love: clamp(parseInt($("#love").value)||60, 0, 100),
+    palette: $("#palette").value,
+    nodesMode: $("#nodesMode").value,
+    labels: $("#labels").value,
+  }; }
+
+  function bindButton(id, fn){
+    const el=$(id);
+    const handler=(e)=>{ e.preventDefault(); fn(); };
+    el.addEventListener("click", handler, {passive:false});
+    el.addEventListener("touchend", handler, {passive:false});
+    el.setAttribute("role","button"); el.setAttribute("tabindex","0");
+  }
+
+  // live label for love
+  $("#love").addEventListener("input", ()=>{ $("#loveVal").textContent=$("#love").value+"%"; });
+
+  bindButton("#btnRender", ()=>{ stopAnim(); render(); setStatus("rendered"); });
+  bindButton("#btnAnimate", ()=>{ render(); startAnim(); });
+  bindButton("#btnFreeze", ()=>{ stopAnim(); });
+  bindButton("#btnSVG", exportSVG);
+  bindButton("#btnPNG", exportPNG);
+
+  // Boot
+  render(); setStatus("ready");
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

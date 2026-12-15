@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crop Circle Harmonic Explorer</title>
+</head>
+<body>
+  <header>
+    <h1>Crop Circle Harmonic Explorer</h1>
+    <p>Radial glyph analysis of crop circle geometry & resonance metrics</p>
+  </header>
+
+  <section id="controls">
+    <label>
+      Formation Type
+      <select id="typeFilter">
+        <option value="all">All</option>
+        <option value="spiral">Spiral</option>
+        <option value="mandala">Mandala</option>
+        <option value="ringed">Ringed</option>
+        <option value="fractal">Fractal</option>
+      </select>
+    </label>
+
+    <label>
+      Animate
+      <input type="checkbox" id="animateToggle" checked />
+    </label>
+
+    <label>
+      Rotation Gain
+      <input type="range" id="rotationGain" min="0" max="5" step="0.1" value="1.5"/>
+    </label>
+  </section>
+
+  <canvas id="canvas"></canvas>
+
+  <footer>
+    <span id="inspector">Hover a glyph to inspect</span>
+  </footer>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

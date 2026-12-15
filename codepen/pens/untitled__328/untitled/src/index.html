@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AISN CropCircle → English / Schematics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#0f1220;--fg:#eef2ff;--muted:#9aa3b2;--card:#171a2b;--line:#23263b;--accent:#22d3ee;--ok:#34d399}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial;background:var(--bg);color:var(--fg)}
+  header{padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:9}
+  header h1{margin:0;font-size:18px} .sub{color:var(--muted);font-size:12px}
+  main{max-width:1200px;margin:16px auto;padding:0 12px;display:grid;grid-template-columns:360px 1fr;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  label,.muted{color:var(--muted);font-size:12px}
+  input,select,textarea,button{border-radius:8px}
+  input[type=text],input[type=number],select,textarea{width:100%;background:#0b0e1a;color:var(--fg);border:1px solid #2a3047;padding:8px 10px}
+  button{background:#1e293b;color:var(--fg);border:1px solid #334155;padding:8px 10px;cursor:pointer}
+  .primary{background:linear-gradient(90deg,#34d399,#22d3ee);color:#081018;border:none;font-weight:700}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  canvas{max-width:100%;background:#0b0e1a;border:1px solid #2a3047;border-radius:10px}
+  .keys{max-height:240px;overflow:auto;background:#0b0e1a;border:1px solid #1f253d;border-radius:10px}
+  .key{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-bottom:1px solid #1b2237}
+  .key b{font-family:ui-monospace,Consolas,monospace}
+  svg#schem{width:100%;height:420px;background:#0b0e1a;border:1px solid #2a3047;border-radius:10px}
+  @media (max-width:960px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌀 AISN CropCircle → English / Schematics</h1>
+  <div class="sub">Modes: ASCII Disc · Binary Grid · Schematic Render (SVG)</div>
+</header>
+
+<main>
+  <!-- LEFT: Controls -->
+  <section class="card">
+    <h3 style="margin:4px 0 8px">1) Mode & Cipher</h3>
+    <label>Mode</label>
+    <select id="mode">
+      <option value="disc">ASCII Disc (Crabwood)</option>
+      <option value="grid">Binary Grid (Chilbolton)</option>
+      <option value="schem">Schematic Mode</option>
+    </select>
+
+    <div class="row" style="margin-top:8px">
+      <div><label>Polar Sectors</label><input id="sectors" type="number" value="300" min="32" max="720"></div>
+      <div><label>Polar Rings</label><input id="rings" type="number" value="10" min="4" max="64"></div>
+      <div><label>Grid Rows</label><input id="grows" type="number" value="57" min="8" max="120"></div>
+      <div><label>Grid Cols</label><input id="gcols" type="number" value="23" min="8" max="120"></div>
+    </div>
+
+    <div class="flex" style="margin-top:8px">
+      <button id="loadDisc">🛸 Load Demo (Disc)</button>
+      <button id="loadGrid">🛰️ Load Demo (Grid)</button>
+      <button id="loadSchem">🛠️ Load Demo (Schematic)</button>
+    </div>
+
+    <label style="margin-top:10px">Mapping JSON</label>
+    <textarea id="map" rows="10" spellcheck="false"></textarea>
+    <div class="flex" style="margin-top:8px">
+      <button id="copyMap">📋 Copy</button>
+      <button id="clearMap">🧹 Clear</button>
+      <span id="mmsg" class="muted"></span>
+    </div>
+
+    <h4 style="margin:12px 0 6px">Auto-Learn (first 120 keys)</h4>
+    <div id="keys" class="keys"></div>
+  </section>
+
+  <!-- RIGHT: Image / Decode / Output -->
+  <section class="card">
+    <h3 style="margin:4px 0 8px">2) Image → Decode → Output</h3>
+    <div class="row">
+      <div>
+        <label>Upload PNG/JPG</label>
+        <input id="file" type="file" accept="image/*">
+        <canvas id="cv" width="768" height="768" style="margin-top:6px"></canvas>
+        <div class="muted">Image normalized (768²), grayscale + autocontrast.</div>
+      </div>
+      <div>
+        <label>Unknown token</label><input id="unk" value="?">
+        <div class="flex" style="margin-top:8px">
+          <button id="decode" class="primary">🧩 Decode</button>
+          <button id="dl">⬇️ .txt</button>
+          <span id="dmsg" class="muted"></span>
+        </div>
+        <label style="margin-top:8px;display:block">Decoded Text</label>
+        <textarea id="out" rows="12" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <h3 style="margin:14px 0 8px">3) Schematic Render (SVG)</h3>
+    <svg id="schem" viewBox="0 0 800 420"></svg>
+    <div class="muted" style="margin-top:6px">
+      Put commands in decoded text (or JSON) to render:  
+      <code>LINE x1 y1 x2 y2</code>, <code>CIRCLE cx cy r</code>, <code>RECT x y w h</code>, <code>LABEL x y text</code>.  
+      Or JSON: <code>{"draw":[{"type":"circle","cx":400,"cy":210,"r":120,"label":"coil"}]}</code>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ====== helpers ====== */
+const $=q=>document.querySelector(q);
+const cv=$('#cv'), ctx=cv.getContext('2d');
+function toast(el,msg){ el.textContent=msg; setTimeout(()=>el.textContent='',1600); }
+
+/* ====== image load + preprocess ====== */
+async function loadToCanvas(file){
+  const img=new Image(); img.src=URL.createObjectURL(file); await img.decode();
+  const W=768,H=768,S=Math.max(W/img.width,H/img.height),x=(W-img.width*S)/2,y=(H-img.height*S)/2;
+  ctx.clearRect(0,0,W,H); ctx.drawImage(img,x,y,img.width*S,img.height*S);
+  const im=ctx.getImageData(0,0,W,H),d=im.data;
+  for(let i=0;i<d.length;i+=4){ const g=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2]; d[i]=d[i+1]=d[i+2]=g}
+  // autocontrast
+  let mn=255,mx=0; for(let i=0;i<d.length;i+=4){ if(d[i]<mn) mn=d[i]; if(d[i]>mx) mx=d[i]; }
+  const R=Math.max(1,mx-mn); for(let i=0;i<d.length;i+=4){ const n=(d[i]-mn)/R*255; d[i]=d[i+1]=d[i+2]=n }
+  ctx.putImageData(im,0,0);
+}
+function getGray(){ const {data}=ctx.getImageData(0,0,768,768); const g=new Float32Array(768*768);
+  for(let i=0,j=0;i<data.length;i+=4,j++) g[j]=data[i]; return g; }
+function gradMag(gray,w,h){
+  const m=new Float32Array(w*h),idx=(x,y)=>y*w+x;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const gx=(gray[idx(x+1,y)]-gray[idx(x-1,y)])/2, gy=(gray[idx(x,y+1)]-gray[idx(x,y-1)])/2;
+    m[idx(x,y)]=Math.hypot(gx,gy);
+  } return m;
+}
+
+/* ====== key generators ====== */
+function polarKeys(rings=10,sectors=300){
+  const g=getGray(), w=768,h=768,mag=gradMag(g,w,h),cx=w/2,cy=h/2,R=Math.min(w,h)/2;
+  const mean=new Float32Array(sectors),edge=new Float32Array(sectors),cnt=new Uint32Array(sectors);
+  for(let s=0;s<sectors;s++){
+    const th=(s+0.5)*2*Math.PI/sectors;
+    for(let r=1;r<=rings;r++){
+      const rr=(r/(rings+1))*R, x=Math.round(cx+rr*Math.cos(th)), y=Math.round(cy+rr*Math.sin(th));
+      if(x<0||x>=w||y<0||y>=h) continue; const id=y*w+x; mean[s]+=g[id]; edge[s]+=mag[id]; cnt[s]++;
+    }
+  }
+  const keys=[];
+  for(let s=0;s<sectors;s++){
+    const c=Math.max(1,cnt[s]), m=Math.min(255,mean[s]/c), e=Math.min(255,edge[s]/c);
+    keys.push(`P${rings}x${sectors}:M${Math.min(15,Math.floor(m/16))}E${Math.min(15,Math.floor(e/8))}`);
+  }
+  return keys;
+}
+function gridKeys(rows=57,cols=23){
+  const g=getGray(), w=768,h=768,mag=gradMag(g,w,h),keys=[];
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const x0=Math.floor(c*w/cols),x1=Math.floor((c+1)*w/cols),y0=Math.floor(r*h/rows),y1=Math.floor((r+1)*h/rows);
+      let s=0,e=0,ct=0; for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){ const id=y*w+x; s+=g[id]; e+=mag[id]; ct++; }
+      const a=Math.min(15,Math.floor((s/ct)/16)), b=Math.min(15,Math.floor((e/ct)/8));
+      keys.push(`G${rows}x${cols}:A${a}E${b}`);
+    }
+  }
+  return keys;
+}
+
+/* ====== decode + post-process ====== */
+function decode(keys, mapping, unk="?"){ let out=""; for(const k of keys) out+= (mapping[k] ?? unk); return out; }
+function bitsToAscii(bitstr){
+  // take only 0/1; group 8; convert to ASCII
+  const bits = (bitstr.match(/[01]/g)||[]).join('');
+  let out='', chunks=Math.floor(bits.length/8);
+  for(let i=0;i<chunks;i++){ const b=bits.slice(i*8,(i+1)*8); out+= String.fromCharCode(parseInt(b,2)); }
+  return out;
+}
+function gridBitsToAscii(bitstr, cols){
+  // same as bitsToAscii, but insert newlines every "cols" bytes (e.g., for Chilbolton panel)
+  const bits = (bitstr.match(/[01]/g)||[]).join('');
+  let out='', chunks=Math.floor(bits.length/8);
+  for(let i=0;i<chunks;i++){ const b=bits.slice(i*8,(i+1)*8); out+= String.fromCharCode(parseInt(b,2)); if((i+1)%cols===0) out+='\n'; }
+  return out;
+}
+
+/* ====== schematic renderer ====== */
+function renderSVG(text){
+  const svg = $('#schem'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const NS='http://www.w3.org/2000/svg';
+  function add(tag, attrs){ const el=document.createElementNS(NS,tag); for(const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; }
+  // try JSON first
+  try{
+    const obj = JSON.parse(text);
+    if(obj && Array.isArray(obj.draw)){
+      obj.draw.forEach(d=>{
+        if(d.type==='circle') add('circle', {cx:d.cx, cy:d.cy, r:d.r, stroke:'#7dd3fc', 'stroke-width':2, fill:'none'});
+        if(d.type==='rect') add('rect', {x:d.x, y:d.y, width:d.w, height:d.h, stroke:'#34d399', 'stroke-width':2, fill:'none', rx:6});
+        if(d.type==='line') add('line', {x1:d.x1,y1:d.y1,x2:d.x2,y2:d.y2, stroke:'#eab308', 'stroke-width':2});
+        if(d.label) { const t=add('text', {x:(d.cx??d.x??d.x1??20)+8, y:(d.cy??d.y??d.y1??20)-8, fill:'#eef2ff', 'font-size':'12'}); t.textContent=d.label; }
+      });
+      return;
+    }
+  }catch(e){}
+  // simple DSL fallback: one command per line
+  const lines = text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  lines.forEach(L=>{
+    const p=L.split(/\s+/);
+    if(p[0].toUpperCase()==='CIRCLE' && p.length>=4){
+      add('circle',{cx:p[1],cy:p[2],r:p[3],stroke:'#7dd3fc','stroke-width':2,fill:'none'});
+    }else if(p[0].toUpperCase()==='RECT' && p.length>=5){
+      add('rect',{x:p[1],y:p[2],width:p[3],height:p[4],stroke:'#34d399','stroke-width':2,fill:'none',rx:6});
+    }else if(p[0].toUpperCase()==='LINE' && p.length>=5){
+      add('line',{x1:p[1],y1:p[2],x2:p[3],y2:p[4],stroke:'#eab308','stroke-width':2});
+    }else if(p[0].toUpperCase()==='LABEL' && p.length>=4){
+      const t=document.createElementNS(NS,'text'); t.setAttribute('x',p[1]); t.setAttribute('y',p[2]);
+      t.setAttribute('fill','#eef2ff'); t.setAttribute('font-size','12'); t.textContent=p.slice(3).join(' ');
+      svg.appendChild(t);
+    }
+  });
+}
+
+/* ====== Auto-learn keys UI ====== */
+function renderKeys(keys, mapping){
+  const box=$('#keys'); box.innerHTML='';
+  keys.slice(0,120).forEach(k=>{
+    const row=document.createElement('div'); row.className='key';
+    const left=document.createElement('div'); left.innerHTML=`<b>${k}</b>`;
+    const right=document.createElement('div'); const inp=document.createElement('input');
+    inp.type='text'; inp.maxLength=4; inp.placeholder=mapping[k]??'?'; inp.value=mapping[k]??'';
+    inp.onchange=()=>{ try{ const m=JSON.parse($('#map').value||'{}'); if(inp.value===''){ delete m[k]; } else { m[k]=inp.value; } $('#map').value=JSON.stringify(m,null,2);}catch{} };
+    right.appendChild(inp); row.appendChild(left); row.appendChild(right); box.appendChild(row);
+  });
+}
+
+/* ====== Demo mappings ====== */
+const DEMO_DISC = { "P10x300:M3E2":"0","P10x300:M10E6":"1" }; // outputs bits → post-process to ASCII
+const DEMO_GRID = { "G57x23:A4E4":"0","G57x23:A12E10":"1" };   // toy example; adjust thresholds for actual photo
+const DEMO_SCHEM = {
+  // map a couple of common bins → drawing commands (for quick demo)
+  "P10x300:M5E5":"CIRCLE 400 210 120\nLABEL 400 80 coil",
+  "G57x23:A8E6":"RECT 80 260 240 90\nLABEL 90 255 capacitor",
+  "G57x23:A6E4":"LINE 320 210 560 210\nLABEL 560 205 output"
+};
+
+/* ====== wire UI ====== */
+$('#file').addEventListener('change', async e=>{ const f=e.target.files?.[0]; if(f) await loadToCanvas(f); });
+$('#loadDisc').onclick=()=>{ $('#mode').value='disc'; $('#sectors').value=300; $('#rings').value=10; $('#map').value=JSON.stringify(DEMO_DISC,null,2); toast($('#mmsg'),'Disc demo loaded'); }
+$('#loadGrid').onclick=()=>{ $('#mode').value='grid'; $('#grows').value=57; $('#gcols').value=23; $('#map').value=JSON.stringify(DEMO_GRID,null,2); toast($('#mmsg'),'Grid demo loaded'); }
+$('#loadSchem').onclick=()=>{ $('#mode').value='schem'; $('#map').value=JSON.stringify(DEMO_SCHEM,null,2); toast($('#mmsg'),'Schematic demo loaded'); }
+$('#copyMap').onclick=async()=>{ await navigator.clipboard.writeText($('#map').value||'{}'); toast($('#mmsg'),'Copied'); }
+$('#clearMap').onclick=()=>{ $('#map').value='{}'; toast($('#mmsg'),'Cleared'); }
+
+$('#decode').onclick=()=>{
+  const mode=$('#mode').value;
+  let mapping={}; try{ mapping=JSON.parse($('#map').value||'{}'); }catch{ toast($('#mmsg'),'Invalid JSON'); return; }
+
+  let keys=[], text='';
+  if(mode==='disc'){  // polar bits → ASCII
+    keys = polarKeys(parseInt($('#rings').value||'10',10), parseInt($('#sectors').value||'300',10));
+    renderKeys(keys, mapping);
+    const bits = decode(keys, mapping, '');    // unknowns drop out
+    const ascii = bitsToAscii(bits);
+    text = ascii || (bits || '').slice(0,600); // show bits if no ascii yet
+  }
+  else if(mode==='grid'){ // grid bits → ASCII by row
+    const R=parseInt($('#grows').value||'57',10), C=parseInt($('#gcols').value||'23',10);
+    keys = gridKeys(R,C);
+    renderKeys(keys, mapping);
+    const bits = decode(keys, mapping, '');
+    const ascii = gridBitsToAscii(bits, C);
+    text = ascii || (bits || '').slice(0,600);
+  }
+  else { // schem: concatenate mapped fragments
+    keys = [...polarKeys(8,120), ...gridKeys(24,24)];
+    renderKeys(keys, mapping);
+    const fragments = keys.map(k=>mapping[k]).filter(Boolean);
+    text = fragments.join('\n');
+  }
+
+  $('#out').value = text || '(no output — extend mapping)';
+  $('#dmsg').textContent = text ? 'Decoded ✓' : 'No matches';
+  // render SVG if schematic-ish
+  if(mode==='schem'){ renderSVG(text); } else { renderSVG(''); }
+};
+
+$('#dl').onclick=()=>{
+  const blob=new Blob([($('#out').value||'')],{type:'text/plain'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='translation.txt'; a.click();
+};
+</script>
+</body>
+</html>

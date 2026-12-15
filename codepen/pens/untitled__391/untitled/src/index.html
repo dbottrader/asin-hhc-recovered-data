@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HHCoS UI Prototype</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      font-family: 'Orbitron', sans-serif;
+      overflow: hidden;
+      color: cyan;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle {
+      width: 400px;
+      height: 400px;
+      border: 2px solid cyan;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 60px cyan;
+      animation: spin 60s linear infinite;
+    }
+
+    .triangle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translate(-50%, -50%);
+      border-left: 60px solid transparent;
+      border-right: 60px solid transparent;
+      border-bottom: 104px solid rgba(0,255,255,0.2);
+      filter: drop-shadow(0 0 15px cyan);
+    }
+
+    .node {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid cyan;
+      background: black;
+      box-shadow: 0 0 15px cyan;
+      color: cyan;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6em;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .node:hover {
+      box-shadow: 0 0 25px white;
+    }
+
+    .vault   { top: -30px; left: 50%; transform: translateX(-50%); }
+    .mirror  { bottom: 20px; left: 20px; }
+    .workshop{ bottom: 20px; right: 20px; }
+    .ace     { bottom: -30px; left: 50%; transform: translateX(-50%); }
+
+    .binary {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: #0ff;
+      opacity: 0.2;
+      text-align: center;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="binary">11111101001.1001.00010<br/>Binary Stamp • 2025-10-02</div>
+
+  <div class="circle">
+    <div class="triangle"></div>
+    <div class="node vault" data-label="VAULT">🔒<br>VAULT</div>
+    <div class="node mirror" data-label="MIRROR">🪞<br>MIRROR</div>
+    <div class="node workshop" data-label="WORKSHOP">🛠<br>WORKSHOP</div>
+    <div class="node ace" data-label="ACE NODE">⚡<br>ACE NODE</div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.node').forEach(node => {
+    node.addEventListener('click', () => {
+      const label = node.dataset.label;
+      alert(`🚪 Entering ${label}`);
+    });
+  });
+</script>
+
+</body>
+</html>

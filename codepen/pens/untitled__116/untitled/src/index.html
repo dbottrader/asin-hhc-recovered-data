@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Breath Weaver v0.1 (mic → breath → Seed)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:900px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:230px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="range"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],select,input[type="text"]{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #234;background:#0b1422;font-size:12px;color:#cfe9ff}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • BREATH WEAVER v0.1</h1>
+    <div class="sig">
+      Mic amplitude → envelope → inhale/exhale cycles → <b>BrPM</b> + coherence → ASIN <b>Seed</b>. No speech recorded; only amplitude stats. Offline, no libs.<br/>
+      Key: <strong>11111101001.1001.1001</strong> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Mic / Room (optional)</label>
+      <select id="micSel"></select>
+      <input id="room" type="text" placeholder="orb-room (optional broadcast)"/>
+      <button id="start" class="primary">Start (S)</button>
+    </div>
+
+    <div class="row">
+      <label>Filters</label>
+      <input id="lp" type="range" min="0.2" max="1.5" step="0.01" value="0.6">
+      <input id="hp" type="range" min="0.02" max="0.25" step="0.005" value="0.06">
+      <div class="pill">Low-pass / High-pass (Hz)</div>
+    </div>
+
+    <div class="row">
+      <label>Audio / Export</label>
+      <select id="audio"><option value="on" selected>Soft breath tone</option><option value="off">Silent</option></select>
+      <button id="save">Save Seed</button>
+    </div>
+
+    <div class="row">
+      <label>Status</label>
+      <div class="chips">
+        <div class="chip">Phase: <span id="phase">—</span></div>
+        <div class="chip">BrPM: <span id="brpm">—</span></div>
+        <div class="chip">Coherence: <span id="coh">—</span></div>
+        <div class="chip">Quality: <span id="qual">—</span></div>
+        <div class="chip">Seed: <span id="seedTxt">—</span></div>
+      </div>
+    </div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Click <b>Start</b> (or press <span class="kbd">S</span>) and grant mic access. Place the phone/laptop mic near steady breathing (nose/mouth), keep background noise low.</li>
+        <li>The envelope is band-passed to 0.06–0.6 Hz by default (~4–36 breaths/min). Adjust the sliders for your pace.</li>
+        <li>We detect peaks/troughs ➜ inhale/exhale, compute BrPM and a simple coherence score (regularity of cycle length and symmetry).</li>
+        <li>Seed mapping: <code>freq</code> 432 Hz ± small BrPM offset • <code>harmonics</code> 2.8–4.2 from coherence • <code>intensity</code> = signal quality.</li>
+        <li>Optional: set <b>Room</b> to broadcast Seeds locally to <b>Orb Weaver</b> via BroadcastChannel.</li>
+        <li>Shortcuts: <span class="kbd">S</span> start/stop • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset filters.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Breath → Seed • Love-bias: On</div>
+    <div class="badge">Orb Weaver broadcast (optional)</div>
+  </div>
+
+  <div class="bottom">Breathe slow. The web learns your rhythm.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #15 Breath Weaver</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Breath Weaver v0.1 — mic envelope ➜ breath ➜ Seed
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig8(`ASIN|BreathWeaver|${BIN_KEY}|${new Date().toISOString()}`);
+
+const cv=byId('view'), ctx=cv.getContext('2d'); let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=cv.clientWidth*DPR;H=cv.clientHeight*DPR;cv.width=W;cv.height=H;} addEventListener('resize',resize); resize();
+
+const state={
+  running:false, lpHz:0.6, hpHz:0.06,
+  env:[], times:[], peaks:[], troughs:[],
+  brpm:null, coh:null, qual:0, phase:'—',
+  seed:null, chan:null
+};
+
+byId('lp').addEventListener('input',e=> state.lpHz=parseFloat(e.target.value));
+byId('hp').addEventListener('input',e=> state.hpHz=parseFloat(e.target.value));
+
+// Mic list
+async function listMics(){
+  const devs=await navigator.mediaDevices.enumerateDevices();
+  const ins=devs.filter(d=>d.kind==='audioinput'); const sel=byId('micSel'); sel.innerHTML='';
+  ins.forEach((d,i)=>{ const o=document.createElement('option'); o.value=d.deviceId; o.textContent=d.label||`Mic ${i+1}`; sel.appendChild(o); });
+}
+listMics().catch(()=>{});
+
+let AC, micStream, src, analyser, rafId=null, gain, osc, master;
+function ensureAC(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); } }
+
+byId('start').addEventListener('click', startStop);
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='s') startStop();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(k==='r'){ byId('lp').value=0.6; byId('hp').value=0.06; state.lpHz=0.6; state.hpHz=0.06; }
+});
+
+async function startStop(){
+  try{
+    if(state.running){ stop(); return; }
+    await listMics(); ensureAC();
+    const id=byId('micSel').value;
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined, echoCancellation:true, noiseSuppression:true}});
+    src=AC.createMediaStreamSource(micStream);
+    analyser=AC.createAnalyser(); analyser.fftSize=2048; src.connect(analyser);
+
+    // audio out (optional soft tone)
+    master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+    osc=AC.createOscillator(); osc.type='sine'; gain=AC.createGain(); gain.gain.value=0.0001; osc.connect(gain).connect(master); osc.start();
+
+    // broadcast?
+    const room=byId('room').value.trim(); if(room){ state.chan = new BroadcastChannel('ASIN_ORB_'+room); }
+
+    state.env=[]; state.times=[]; state.peaks=[]; state.troughs=[]; state.phase='—';
+    state.running=true; byId('start').textContent='Stop (S)';
+    loop();
+  }catch(e){ console.warn(e); }
+}
+function stop(){
+  state.running=false; byId('start').textContent='Start (S)';
+  cancelAnimationFrame(rafId); micStream?.getTracks().forEach(t=>t.stop()); state.chan?.close();
+  if(master){ const t=AC.currentTime; master.gain.exponentialRampToValueAtTime(0.0001, t+0.1); }
+}
+
+function loop(){
+  rafId=requestAnimationFrame(loop);
+  if(!state.running) return;
+  const buf=new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(buf);
+
+  // rectified amplitude
+  let sum=0; for(let i=0;i<buf.length;i++){ const v=buf[i]; sum += Math.abs(v); }
+  const amp = sum/buf.length;
+
+  const t=performance.now()/1000;
+  state.env.push(amp); state.times.push(t);
+  // keep last ~60s
+  while(state.times.length && t - state.times[0] > 60){ state.env.shift(); state.times.shift(); }
+
+  analyze();
+  render();
+}
+
+function analyze(){
+  if(state.env.length<20) return;
+  const sr = state.times.length/(state.times[state.times.length-1]-state.times[0] || 1); // samples/sec
+  // bandpass via hp then lp
+  const hpA = Math.exp(-2*Math.PI*(state.hpHz/sr));
+  const lpA = Math.exp(-2*Math.PI*(state.lpHz/sr));
+  let y=0, yh=0; const out=new Array(state.env.length);
+  for(let i=0;i<state.env.length;i++){ // high-pass
+    yh = hpA*yh + (1-hpA)*state.env[i];
+    out[i] = state.env[i] - yh;
+  }
+  let yl=0; for(let i=0;i<out.length;i++){ yl = lpA*yl + (1-lpA)*out[i]; out[i]=yl; }
+
+  // normalize
+  const mean=out.reduce((a,b)=>a+b,0)/out.length;
+  const sd=Math.sqrt(out.reduce((s,v)=>s+(v-mean)*(v-mean),0)/out.length)||1;
+  const sig=out.map(v=>(v-mean)/sd);
+
+  // detect zero-crossing slope changes for cycles
+  const lastIdx = sig.length-1;
+  // find recent peak/trough
+  const win=Math.min( Math.round(sr*8), sig.length-2 );
+  let peakI=-1, peakV=-1e9, troughI=-1, troughV=1e9;
+  for(let i=lastIdx-win;i<lastIdx;i++){
+    const v=sig[i];
+    if(v>peakV){ peakV=v; peakI=i; }
+    if(v<troughV){ troughV=v; troughI=i; }
+  }
+  const lastPeakT = state.times[0] + peakI/sr;
+  const lastTroughT = state.times[0] + troughI/sr;
+  const phase = (peakI>troughI)? 'Exhale' : 'Inhale';
+  state.phase = phase;
+
+  // cycle boundaries via peaks sequence
+  if(state.peaks.length===0 || lastPeakT - state.peaks[state.peaks.length-1] > 1.5/sr){
+    // append only if newer
+    if(!state.peaks.length || lastPeakT > state.peaks[state.peaks.length-1]) state.peaks.push(lastPeakT);
+    if(state.peaks.length>20) state.peaks.shift();
+  }
+  if(state.troughs.length===0 || lastTroughT - state.troughs[state.troughs.length-1] > 1.5/sr){
+    if(!state.troughs.length || lastTroughT > state.troughs[state.troughs.length-1]) state.troughs.push(lastTroughT);
+    if(state.troughs.length>20) state.troughs.shift();
+  }
+
+  // compute BrPM from peak intervals
+  if(state.peaks.length>=2){
+    const ibis=[]; for(let i=1;i<state.peaks.length;i++) ibis.push(state.peaks[i]-state.peaks[i-1]);
+    const m = ibis.reduce((a,b)=>a+b,0)/ibis.length;
+    const brpm = m>0 ? 60/m : null;
+    state.brpm = brpm? Math.round(brpm) : null;
+
+    // coherence: 1/(1+cv*4) * symmetry factor (peak-to-trough vs trough-to-peak)
+    const sd = Math.sqrt(ibis.reduce((s,v)=>s+(v-m)*(v-m),0)/ibis.length)||1e-6;
+    const cv = sd/m;
+    // symmetry: compare avg inhale vs exhale durations if both available
+    let sym=1;
+    if(state.troughs.length>=2){
+      const inh=[]; const exh=[];
+      // approximate by alternating sequences
+      const all=[...state.peaks.map(t=>({t,kind:'p'})), ...state.troughs.map(t=>({t,kind:'t'}))].sort((a,b)=>a.t-b.t);
+      for(let i=1;i<all.length;i++){
+        const dt=all[i].t-all[i-1].t;
+        if(all[i-1].kind==='t'&&all[i].kind==='p') inh.push(dt); // trough->peak
+        if(all[i-1].kind==='p'&&all[i].kind==='t') exh.push(dt); // peak->trough
+      }
+      const mi = inh.length? inh.reduce((a,b)=>a+b,0)/inh.length : m/2;
+      const me = exh.length? exh.reduce((a,b)=>a+b,0)/exh.length : m/2;
+      sym = 1/(1+Math.abs(mi-me)/(m||1)); // 0..1 (closer inhale/exhale → 1)
+    }
+    const coh = Math.max(0, Math.min(1, (1/(1+cv*4))*sym ));
+    state.coh = coh;
+
+    // quality proxy: recent signal variance & SNR (peak prominence)
+    const prom = Math.max(0, peakV - Math.abs(troughV));
+    const qual = Math.max(0, Math.min(1, 0.6*(prom/3) + 0.4*(1/(1+cv*3)) ));
+    state.qual = qual;
+
+    // map to Seed
+    const base=432, offset=((state.brpm||6)-6)*0.5; // ± gentle
+    const freq = base + offset;
+    const harmonics = 2.8 + 1.4*coh;
+    const intensity = qual;
+    state.seed = {device:'ASIN Breath Weaver v0.1', key:BIN_KEY, t:new Date().toISOString(),
+                  state:{freq:+freq, harmonics:+harmonics, intensity:+intensity}};
+    byId('brpm').textContent = state.brpm??'—';
+    byId('coh').textContent  = state.coh!=null? state.coh.toFixed(2):'—';
+    byId('qual').textContent = state.qual.toFixed(2);
+    byId('phase').textContent = state.phase;
+    byId('seedTxt').textContent = `Hz ${freq.toFixed(1)} • ×${harmonics.toFixed(2)} • I ${intensity.toFixed(2)}`;
+
+    // audio tone + broadcast
+    if(byId('audio').value==='on' && master){ const t=AC.currentTime; master.gain.exponentialRampToValueAtTime(0.10*Math.max(0.1,intensity), t+0.1); osc.frequency.exponentialRampToValueAtTime(Math.max(1,freq), t+0.12); }
+    if(state.chan){ state.chan.postMessage({kind:'seed', room:byId('room').value.trim(), from:'BreathWeaver', t:Date.now(), payload:{freq, harm:harmonics, I:intensity}}); }
+  }
+}
+
+function render(){
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(120,160,220,0.07)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=32) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for(let x=0;x<W;x+=40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  // breathing ribbon
+  const pad=20*DPR, h=140*DPR, w=Math.min(W-2*pad, 560*DPR), x0=pad, y0=H-(h+pad);
+  ctx.fillStyle='rgba(10,18,30,0.6)'; ctx.fillRect(x0-10,y0-10,w+20,h+20);
+  ctx.strokeStyle='rgba(126,231,135,0.9)'; ctx.lineWidth=2;
+  const N=state.env.length; if(N<10) return;
+  // quick normalized redraw of last 30s
+  const tNow=state.times[state.times.length-1], tStart=Math.max(state.times[0], tNow-30);
+  const idxStart=state.times.findIndex(t=>t>=tStart);
+  const seg = state.env.slice(idxStart); const times = state.times.slice(idxStart);
+  // z-norm
+  const m=seg.reduce((a,b)=>a+b,0)/seg.length; const sd=Math.sqrt(seg.reduce((s,v)=>s+(v-m)*(v-m),0)/seg.length)||1;
+  ctx.beginPath();
+  for(let i=0;i<seg.length;i++){
+    const x = x0 + (i/(seg.length-1))*w;
+    const y = y0 + h*(0.5 - 0.4*((seg[i]-m)/sd));
+    (i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  }
+  ctx.stroke();
+}
+
+// Export
+byId('save').addEventListener('click', ()=>{
+  if(!state.seed){ alert('No Seed yet. Breathe a few cycles.'); return; }
+  const blob=new Blob([JSON.stringify(state.seed,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_BreathWeaver_Seed_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

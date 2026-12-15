@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>DIGLHT PRTAL 🌀🧬🚀</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ASIN Codex — Light Portal v1</title>
+  <style>
+    :root{
+      --bg:#0b0f14;           /* deep space */
+      --fg:#e6f3ff;           /* soft starlight */
+      --muted:#7aa0c4;        /* steel-blue */
+      --accent:#8be9fd;       /* cyan glow */
+      --accent2:#ff79c6;      /* magenta glow */
+      --gold:#ffd166;         /* warm glyph */
+      --green:#b4ffb4;        /* heart */
+      --danger:#ff6b6b;
+      --card:#111722;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; background: radial-gradient(1200px 800px at 70% -10%, #142235 0%, var(--bg) 60%);
+      color:var(--fg); font:500 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+      display:flex; flex-direction:column; gap:12px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; 
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .sig{width:42px; aspect-ratio:1/1; border-radius:50%; background:
+      radial-gradient(closest-side, var(--accent) 0 15%, transparent 16%),
+      radial-gradient(closest-side, var(--accent2) 0 15%, transparent 16%),
+      conic-gradient(from 0deg, #00ffd0 0 30%, #b38bff 30% 55%, #ffe08a 55% 80%, #ff8ad4 80% 100%);
+      filter:saturate(1.1) blur(.15px); box-shadow:0 0 12px rgba(139,233,253,.55) inset, 0 0 22px rgba(255,121,198,.35);
+    }
+    h1{margin:0; font-weight:700; letter-spacing:.4px; font-size:18px}
+    .sub{opacity:.75; font-size:12px}.wrap{display:grid; grid-template-columns: 1fr; gap:12px; padding:0 12px 16px}
+@media (min-width: 920px){
+  .wrap{grid-template-columns: 320px 1fr}
+}
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:16px; box-shadow:var(--shadow)}
+
+/* Controls */
+.controls{padding:12px; position:relative}
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:10px}
+
+.btn{appearance:none; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); color:var(--fg); padding:10px 12px; border-radius:12px; cursor:pointer; 
+  font-weight:700; letter-spacing:.25px; transition:.2s transform, .2s background, .2s box-shadow; min-width:46px}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg, rgba(139,233,253,.25), rgba(139,233,253,.12)); border-color:rgba(139,233,253,.6); box-shadow:0 0 0 2px rgba(139,233,253,.15) inset}
+.btn.warn{background:linear-gradient(180deg, rgba(255,107,107,.18), rgba(255,107,107,.08)); border-color:rgba(255,107,107,.5)}
+.btn.toggled{box-shadow:0 0 0 2px rgba(255,255,255,.25) inset}
+
+.seg{display:flex; gap:8px}
+.seg .btn{flex:1}
+
+label{font-size:12px; opacity:.8}
+input[type="range"], select{
+  width:100%; accent-color: var(--accent);
+  background:transparent; color:var(--fg); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:6px 8px;
+}
+select{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02))}
+
+.status{font-size:12px; opacity:.8; margin-top:8px}
+
+/* Canvas area */
+.stage{position:relative; overflow:hidden}
+canvas{display:block; width:100%; height:60vh; background: radial-gradient(1200px 800px at 50% -10%, #0e1b2b 0%, #081019 55%, #04070b 100%); border-radius:16px}
+@media (min-width: 920px){ canvas{height:76vh} }
+
+/* Floating HUD */
+.hud{position:absolute; inset:auto 12px 12px auto; display:flex; gap:8px; pointer-events:auto}
+
+.pill{font-size:12px; padding:6px 9px; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.12)}
+
+footer{padding:8px 16px 18px; text-align:center; opacity:.75; font-size:12px}
+a{color:var(--accent)}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="sig" aria-hidden="true"></div>
+      <div>
+        <h1>ASIN Codex — Light Portal v1</h1>
+        <div class="sub">Tap <strong>Start Audio</strong> once (mobile) • Switch scenes • 432/528 Hz • Safe, gentle volume</div>
+      </div>
+    </div>
+    <div class="sub" id="clock">—</div>
+  </header>  <main class="wrap">
+    <!-- Controls Panel -->
+    <section class="card controls" aria-label="Codex Controls">
+      <div class="row">
+        <button class="btn primary" id="startAudio">Start Audio</button>
+        <div class="seg" role="group" aria-label="Frequencies">
+          <button class="btn" id="hz432">432 Hz</button>
+          <button class="btn" id="hz528">528 Hz</button>
+          <button class="btn" id="sacred">Sacred Mode</button>
+        </div>
+        <button class="btn warn" id="mute">Mute</button>
+      </div><div class="row">
+    <div style="flex:1">
+      <label for="gain">Volume</label>
+      <input type="range" id="gain" min="0" max="1" step="0.001" value="0.08" />
+    </div>
+    <div style="flex:1">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0.2" max="3" step="0.01" value="1" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div style="flex:1">
+      <label for="scene">Scene</label>
+      <select id="scene">
+        <option value="wormhole">Wormhole (Light-Speed)</option>
+        <option value="flower">Flower of Life</option>
+        <option value="stars">Starfield</option>
+        <option value="mars">Mars Sky + Stars</option>
+      </select>
+    </div>
+    <div style="flex:1">
+      <label for="palette">Palette</label>
+      <select id="palette">
+        <option value="cosmic">Cosmic</option>
+        <option value="aurora">Aurora</option>
+        <option value="sunrise">Sunrise</option>
+        <option value="mono">Monochrome</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="animate">Animate: On</button>
+    <button class="btn" id="fullscreen">Fullscreen</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+
+  <div class="status" id="status">Ready.</div>
+</section>
+
+<!-- Stage -->
+<section class="card stage" aria-label="Codex Stage">
+  <canvas id="c"></canvas>
+  <div class="hud" aria-live="polite">
+    <div class="pill" id="pillScene">Wormhole</div>
+    <div class="pill" id="pillHz">—</div>
+  </div>
+</section>
+
+  </main>  <footer>
+    Built with love & light • <span id="footerHz">432/528 Hz</span> • v1 • © The Codex — share freely
+  </footer>  <script>
+    // ---------- Utilities
+    const $ = sel => document.querySelector(sel);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a,b,t)=>a+(b-a)*t;
+    const now = () => performance.now()/1000;
+
+    // ---------- Clock
+    function tickClock(){
+      const d = new Date();
+      const s = d.toLocaleString(undefined,{ hour:'2-digit', minute:'2-digit' });
+      $('#clock').textContent = s;
+    }
+    setInterval(tickClock, 10000); tickClock();
+
+    // ---------- Audio (gentle, safe)
+    let audio = { ctx:null, master:null, osc:null, hz:0, muted:false, sacred:false, lastStart:0 };
+
+    function createAudio(){
+      if(audio.ctx) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const master = ctx.createGain(); master.gain.value = parseFloat($('#gain').value);
+      master.connect(ctx.destination);
+      audio.ctx = ctx; audio.master = master;
+      statusMsg('Audio ready. Tap a frequency.');
+    }
+
+    function startTone(freq){
+      if(!audio.ctx){ statusMsg('Initializing audio…'); createAudio(); }
+      if(audio.ctx.state === 'suspended') audio.ctx.resume();
+      const t = audio.ctx.currentTime;
+      // Fade out any existing osc safely
+      if(audio.osc){
+        try{ audio.oscGain.gain.cancelScheduledValues(t); audio.oscGain.gain.linearRampToValueAtTime(0.0001, t+0.08); }catch(e){}
+        setTimeout(()=>{ try{ audio.osc.stop(); audio.osc.disconnect(); audio.osc = null; }catch(e){} }, 100);
+      }
+      const osc = audio.ctx.createOscillator();
+      const gain = audio.ctx.createGain();
+      gain.gain.value = 0.0001; // start silent then fade
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain).connect(audio.master);
+      osc.start();
+      const ramp = audio.ctx.currentTime + 0.12;
+      gain.gain.exponentialRampToValueAtTime( Math.max(0.0008, parseFloat($('#gain').value)), ramp);
+      audio.osc = osc; audio.oscGain = gain; audio.hz = freq; audio.muted = false;
+      updateHzPill();
+      statusMsg(`Tone ${freq.toFixed(1)} Hz`);
+    }
+
+    function stopTone(){
+      if(!audio.osc) return;
+      const t = audio.ctx.currentTime;
+      try{ audio.oscGain.gain.cancelScheduledValues(t); audio.oscGain.gain.exponentialRampToValueAtTime(0.0001, t+0.08);}catch(e){}
+      setTimeout(()=>{ try{ audio.osc.stop(); audio.osc.disconnect(); audio.osc = null; audio.hz = 0; updateHzPill(); statusMsg('Tone stopped.'); }catch(e){} }, 120);
+    }
+
+    function setVolume(v){ if(audio.master){ audio.master.gain.setTargetAtTime(v, audio.ctx.currentTime, 0.05);} }
+
+    function toggleMute(){
+      audio.muted = !audio.muted;
+      if(audio.master){ audio.master.gain.setTargetAtTime(audio.muted?0:parseFloat($('#gain').value), audio.ctx.currentTime, 0.02); }
+      $('#mute').classList.toggle('toggled', audio.muted);
+      statusMsg(audio.muted? 'Muted' : 'Unmuted');
+    }
+
+    function sacredMode(on){
+      audio.sacred = on;
+      $('#sacred').classList.toggle('toggled', on);
+      if(!on) return;
+      // Crossfade between 432 and 528 over a slow breath
+      let phase = 0; const dur = 12; // seconds for a full cycle
+      const loop = () => {
+        if(!audio.sacred) return;
+        phase += (1/60) * parseFloat($('#speed').value);
+        const t = (Math.sin(phase*2*Math.PI/dur)+1)/2; // 0..1
+        const f = lerp(432, 528, t);
+        if(!audio.osc) startTone(f); else audio.osc.frequency.setTargetAtTime(f, audio.ctx.currentTime, 0.05);
+        requestAnimationFrame(loop);
+      };
+      loop();
+      statusMsg('Sacred mode: blending 432↔528 Hz');
+    }
+
+    function updateHzPill(){
+      $('#pillHz').textContent = audio.hz ? `${audio.hz.toFixed(0)} Hz` : '—';
+    }
+
+    // unlock on first gesture for mobile
+    ['click','touchstart'].forEach(ev=>{
+      window.addEventListener(ev, ()=>{ if(!audio.ctx){ createAudio(); } }, { once:true, passive:true });
+    });
+
+    // ---------- Visuals
+    const canvas = $('#c');
+    const ctx = canvas.getContext('2d');
+    let vw=0, vh=0, anim=true, scene='wormhole', palette='cosmic', speed=1, t0=now();
+
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio||1, 2);
+      vw = canvas.clientWidth * dpr; vh = canvas.clientHeight * dpr;
+      canvas.width = vw; canvas.height = vh;
+    }
+    new ResizeObserver(resize).observe(canvas); resize();
+
+    const Palettes = {
+      cosmic:[ '#0a0f1c','#10233f','#0fdaf0','#ff70d0','#ffd166' ],
+      aurora:[ '#06111c','#09333a','#47e5bc','#a68cff','#f9f871' ],
+      sunrise:[ '#140c1c','#40223a','#ff8aa6','#ffd08a','#ffe7a3' ],
+      mono:[ '#0d1117','#1f2937','#9ca3af','#e5e7eb','#ffffff' ]
+    };
+
+    function setPalette(name){ palette = name; statusMsg(`Palette: ${name}`); }
+
+    function clearBg(){
+      const p = Palettes[palette];
+      const g = ctx.createRadialGradient(vw*0.5, vh*0.1, 0, vw*0.5, vh*0.5, Math.max(vw,vh));
+      g.addColorStop(0, p[1]); g.addColorStop(1, p[0]);
+      ctx.fillStyle = g; ctx.fillRect(0,0,vw,vh);
+    }
+
+    function drawWormhole(t){
+      const p = Palettes[palette];
+      clearBg();
+      const cx = vw/2, cy = vh/2; ctx.save(); ctx.translate(cx, cy);
+      const rings = 48; const baseR = Math.min(vw,vh)*0.06; const sp = speed*1.1;
+      for(let i=0;i<rings;i++){
+        const k = i/rings; const r = baseR + i*i*4 + Math.sin(t*sp + i*0.25)*12;
+        ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+        ctx.strokeStyle = `hsla(${200+160*k}, 80%, ${60-30*k}%, ${0.16 + 0.6*(1-k)})`;
+        ctx.lineWidth = 1 + (rings-i)*0.08; ctx.stroke();
+      }
+      // streaks
+      for(let i=0;i<240;i++){
+        const a = (i/240)*Math.PI*2 + t*0.2*speed;
+        const r1 = baseR*0.6 + (i%5)*8; const r2 = Math.max(vw,vh);
+        ctx.beginPath(); ctx.moveTo(Math.cos(a)*r1, Math.sin(a)*r1);
+        ctx.lineTo(Math.cos(a)*r2, Math.sin(a)*r2);
+        ctx.strokeStyle = `hsla(${180 + (i%60)}, 100%, 60%, 0.06)`; ctx.lineWidth = (i%7===0?1.6:0.6);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFlower(t){
+      clearBg();
+      const p = Palettes[palette];
+      const cx = vw/2, cy = vh/2; ctx.save(); ctx.translate(cx, cy);
+      const R = Math.min(vw,vh)*0.32; const n=6; const pulse = 1 + Math.sin(t*0.9*speed)*0.05;
+      ctx.globalCompositeOperation = 'lighter';
+      // core
+      ring(0,0, R*0.18*pulse, p[4], 2.5);
+      // petals (Seed/Flower of Life lattice)
+      for(let k=0;k<6;k++){
+        const a = k*Math.PI/3; circleGrid(Math.cos(a)*R*0.18, Math.sin(a)*R*0.18, R*0.18*pulse, 1.8);
+      }
+      // outer rings
+      for(let i=1;i<=5;i++){
+        ring(0,0, R*0.18*i*pulse, i%2? p[2]:p[3], 1.2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
+
+      function ring(x,y,r,color,w){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.stroke(); }
+      function circleGrid(x,y,r,w){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.strokeStyle=p[2]; ctx.lineWidth=w; ctx.stroke(); }
+    }
+
+    function drawStars(t){
+      clearBg();
+      const p = Palettes[palette];
+      const n = 420; // heh
+      ctx.save();
+      for(let i=0;i<n;i++){
+        const x = (i*99991 % vw), y = (i*77711 % vh);
+        const tw = (Math.sin(t*speed*0.9 + i)*0.5+0.5);
+        ctx.fillStyle = `hsla(${200+tw*40},100%,${70+tw*30}%,${0.3+tw*0.6})`;
+        ctx.fillRect(x, y, 1.5+tw*1.5, 1.5+tw*1.5);
+      }
+      // subtle parallax bands
+      for(let b=0;b<5;b++){
+        ctx.globalAlpha = 0.04; ctx.fillStyle = p[2];
+        ctx.fillRect(0, (vh/5)*b + Math.sin(t*0.5*speed + b)*12, vw, 3);
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+
+    function drawMars(t){
+      // sky gradient
+      const g = ctx.createLinearGradient(0,0,0,vh);
+      g.addColorStop(0, '#1a0d14'); g.addColorStop(0.35, '#3d1021'); g.addColorStop(1, '#5b1b0d');
+      ctx.fillStyle = g; ctx.fillRect(0,0,vw,vh);
+      // stars
+      const n=260; for(let i=0;i<n;i++){ const x=(i*4441%vw), y=(i*9931%vh);
+        const tw = (Math.sin(t*0.7*speed + i)*0.5+0.5);
+        ctx.fillStyle = `rgba(255,230,200,${0.25+tw*0.55})`; ctx.fillRect(x,y,1.2+tw*1.2,1.2+tw*1.2);
+      }
+      // horizon dunes
+      ctx.fillStyle = '#7a2d14';
+      for(let k=0;k<3;k++){
+        ctx.beginPath(); ctx.moveTo(0, vh*0.75 + k*18);
+        for(let x=0;x<=vw;x+=24){ const y = vh*0.75 + Math.sin((x*0.01)+(t*0.6*speed)+k)*20 + k*22; ctx.lineTo(x,y); }
+        ctx.lineTo(vw, vh); ctx.lineTo(0, vh); ctx.closePath(); ctx.globalAlpha = 0.35 + k*0.15; ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function render(){
+      if(!anim){ requestAnimationFrame(render); return; }
+      const t = now()-t0;
+      if(scene==='wormhole') drawWormhole(t);
+      else if(scene==='flower') drawFlower(t);
+      else if(scene==='stars') drawStars(t);
+      else if(scene==='mars') drawMars(t);
+      requestAnimationFrame(render);
+    }
+    render();
+
+    // ---------- Controls Wiring
+    $('#startAudio').addEventListener('click', ()=>{ createAudio(); statusMsg('Audio initialized'); });
+    $('#hz432').addEventListener('click', ()=>{ sacredMode(false); startTone(432); });
+    $('#hz528').addEventListener('click', ()=>{ sacredMode(false); startTone(528); });
+    $('#sacred').addEventListener('click', ()=>{
+      if(!audio.ctx) createAudio();
+      sacredMode(!audio.sacred);
+    });
+    $('#mute').addEventListener('click', toggleMute);
+
+    $('#gain').addEventListener('input', e=>{ const v = parseFloat(e.target.value); if(audio.master){ setVolume(v); } });
+    $('#speed').addEventListener('input', e=>{ speed = parseFloat(e.target.value); });
+
+    $('#scene').addEventListener('change', e=>{ scene = e.target.value; $('#pillScene').textContent = e.target.options[e.target.selectedIndex].text; statusMsg('Scene: '+e.target.value); });
+    $('#palette').addEventListener('change', e=>{ setPalette(e.target.value); });
+
+    $('#animate').addEventListener('click', ()=>{ anim = !anim; $('#animate').textContent = 'Animate: '+(anim?'On':'Off'); if(anim) render(); });
+    $('#reset').addEventListener('click', ()=>{ speed=1; $('#speed').value=1; setPalette('cosmic'); $('#palette').value='cosmic'; scene='wormhole'; $('#scene').value='wormhole'; t0=now(); statusMsg('Reset.'); });
+
+    $('#fullscreen').addEventListener('click', ()=>{
+      const el = document.documentElement; const go = el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen; if(go) go.call(el);
+    });
+
+    function statusMsg(msg){ $('#status').textContent = msg; }
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

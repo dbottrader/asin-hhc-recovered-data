@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Bio Bridge v0.1 (Heart + Breath → Seed)</title>
+<style>
+  :root{--bg:#081018;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,Inter,Segoe UI}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:980px}
+  #hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:230px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input,textarea{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+  input[type="range"],select,input[type="text"]{width:100%}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:#0b1422;border:1px solid #20324b;border-radius:999px;padding:6px 10px;font-size:12px;color:#cfe9ff}
+  .band{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{background:#0b1422;border:1px solid #20324b;border-radius:14px;padding:10px}
+  .card h3{margin:0 0 6px;font-size:12px;letter-spacing:.16em;color:#c7eedd;text-transform:uppercase}
+  .bar{height:10px;border-radius:999px;background:#0d1b2a;position:relative;overflow:hidden;border:1px solid #214}
+  .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2dd4bf,#7ee787)}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .footer{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd}
+  .inst{font-size:12px;color:#b9d1e6;padding-left:16px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="viz"></canvas>
+
+  <div id="hud">
+    <h1>ASIN • BIO BRIDGE v0.1</h1>
+    <div class="sig">
+      Camera rPPG (pulse) + mic envelope (breath) → blended coherence → single ASIN <b>Seed</b>. Optional Orb Weaver broadcast. Works offline, no libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Devices / Room</label>
+      <div class="band">
+        <select id="camSel"></select>
+        <select id="micSel"></select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input id="room" placeholder="orb-room (optional)"/>
+        <button id="start" class="primary">Start (S)</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Filters</label>
+      <div class="band">
+        <div class="card">
+          <h3>Heart (Hz)</h3>
+          <div class="chips"><span class="chip">Low <input id="hLow" type="range" min="0.5" max="1.2" step="0.01" value="0.7"></span>
+            <span class="chip">High <input id="hHigh" type="range" min="1.5" max="3.5" step="0.01" value="3.0"></span></div>
+        </div>
+        <div class="card">
+          <h3>Breath (Hz)</h3>
+          <div class="chips"><span class="chip">LP <input id="bLP" type="range" min="0.2" max="1.5" step="0.01" value="0.6"></span>
+            <span class="chip">HP <input id="bHP" type="range" min="0.02" max="0.25" step="0.005" value="0.06"></span></div>
+        </div>
+      </div>
+      <button id="save">Save Seed</button>
+    </div>
+
+    <div class="row">
+      <label>Status</label>
+      <div class="chips">
+        <div class="chip">BPM: <span id="bpm">—</span></div>
+        <div class="chip">HRV: <span id="hrv">—</span></div>
+        <div class="chip">BrPM: <span id="brpm">—</span></div>
+        <div class="chip">Breath Coh: <span id="bcoh">—</span></div>
+        <div class="chip">Fusion: <span id="fuse">—</span></div>
+        <div class="chip">Seed: <span id="seedTxt">—</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Coherence Meter</label>
+      <div class="bar"><div id="meter" class="fill"></div></div>
+      <div class="pill">Publishes live when room set</div>
+    </div>
+
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="inst">
+        <li>Select camera + mic, optionally set a local <b>Room</b> (ties into Orb Weaver), then <b>Start</b> (S). Allow permissions.</li>
+        <li>Keep face evenly lit and still. Place mic near gentle breathing; reduce background noise.</li>
+        <li>Seed mapping: <code>freq</code> 432 Hz ± (BPM & BrPM offsets) • <code>harmonics</code> from blended coherence (HRV × Breath) • <code>intensity</code> = min(heart,breath quality).</li>
+        <li>Export JSON with <b>Save Seed</b>. Shortcuts: <b>S</b> start/stop • <b>F</b> fullscreen • <b>H</b> hide UI • <b>R</b> reset filters.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Dual-channel fusion • Love-bias: On</div>
+    <div class="badge">Orb Weaver broadcast (optional)</div>
+  </div>
+
+  <div class="footer">Bridge breath and heart; let the room resonate.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #18 Bio Bridge</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Bio Bridge v0.1 — Heart + Breath → Seed
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent = sig8(`ASIN|BioBridge|${BIN_KEY}|${new Date().toISOString()}`);
+
+const cam=id('cam'), cv=id('viz'), g=cv.getContext('2d'); let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=cv.clientWidth*DPR;H=cv.clientHeight*DPR;cv.width=W;cv.height=H;} addEventListener('resize',resize); resize();
+
+const S={
+  running:false, room:'', chan:null,
+  // heart
+  hLow:0.7, hHigh:3.0, hHist:[], hTimes:[], bpm:null, hrv:null, hQual:0,
+  // breath
+  bLP:0.6, bHP:0.06, bEnv:[], bTimes:[], brpm:null, bCoh:null, bQual:0,
+  // fusion
+  seed:null
+};
+
+['hLow','hHigh','bLP','bHP'].forEach(k=> id(k).addEventListener('input',e=> S[k]=parseFloat(e.target.value)));
+
+async function listDevices(){
+  const devs=await navigator.mediaDevices.enumerateDevices();
+  const vids=devs.filter(d=>d.kind==='videoinput'), mics=devs.filter(d=>d.kind==='audioinput');
+  const cs=id('camSel'); const ms=id('micSel'); cs.innerHTML=''; ms.innerHTML='';
+  vids.forEach((d,i)=>{ const o=document.createElement('option'); o.value=d.deviceId; o.textContent=d.label||`Camera ${i+1}`; cs.appendChild(o); });
+  mics.forEach((d,i)=>{ const o=document.createElement('option'); o.value=d.deviceId; o.textContent=d.label||`Mic ${i+1}`; ms.appendChild(o); });
+}
+listDevices().catch(()=>{});
+
+let camStream, micStream, ac, micSrc, analyser, rafId=null, faceDet=null, tmp=document.createElement('canvas'), tctx=tmp.getContext('2d');
+
+id('start').addEventListener('click', startStop);
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='s') startStop();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ id('hud').classList.toggle('hidden'); }
+  else if(k==='r'){ id('hLow').value=0.7; id('hHigh').value=3.0; id('bLP').value=0.6; id('bHP').value=0.06; S.hLow=0.7;S.hHigh=3.0;S.bLP=0.6;S.bHP=0.06; }
+});
+
+async function startStop(){
+  if(S.running){ stop(); return; }
+  try{
+    await listDevices();
+    const camId=id('camSel').value, micId=id('micSel').value;
+    camStream = await navigator.mediaDevices.getUserMedia({video:{deviceId:camId?{exact:camId}:undefined,width:{ideal:1280},height:{ideal:720}}, audio:false});
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{deviceId:micId?{exact:micId}:undefined, echoCancellation:true, noiseSuppression:true}});
+    cam.srcObject=camStream; await cam.play();
+
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    analyser=ac.createAnalyser(); analyser.fftSize=2048;
+    micSrc=ac.createMediaStreamSource(micStream); micSrc.connect(analyser);
+
+    if('FaceDetector' in window){ try{ faceDet=new FaceDetector({fastMode:true}); }catch{} }
+    S.room = id('room').value.trim(); if(S.room){ S.chan = new BroadcastChannel('ASIN_ORB_'+S.room); }
+
+    S.hHist=[]; S.hTimes=[]; S.bEnv=[]; S.bTimes=[]; S.seed=null;
+    S.running=true; id('start').textContent='Stop (S)';
+    loop();
+  }catch(e){ console.warn(e); }
+}
+function stop(){
+  S.running=false; id('start').textContent='Start (S)'; cancelAnimationFrame(rafId);
+  camStream?.getTracks().forEach(t=>t.stop()); micStream?.getTracks().forEach(t=>t.stop());
+  S.chan?.close();
+}
+
+function loop(){
+  rafId=requestAnimationFrame(loop);
+  if(!S.running) return;
+
+  // HEART — rPPG mean green over ROI
+  const vw=cam.videoWidth, vh=cam.videoHeight;
+  if(vw&&vh){
+    tmp.width=vw; tmp.height=vh; tctx.drawImage(cam,0,0);
+    let box={x:vw*0.35,y:vh*0.12,w:vw*0.30,h:vh*0.20}; // default forehead
+    if(faceDet && Math.random()<0.2){
+      faceDet.detect(tmp).then(res=>{ if(res[0]){ const b=res[0].boundingBox; box={x:b.x+b.width*0.2,y:b.y+b.height*0.05,w:b.width*0.6,h:b.height*0.25}; }}).catch(()=>{});
+    }
+    const r=tctx.getImageData(box.x,box.y,box.w,box.h).data;
+    let sum=0; for(let i=1;i<r.length;i+=4) sum+=r[i]; const gMean=sum/(r.length/4);
+    const t=performance.now()/1000; S.hHist.push(gMean); S.hTimes.push(t);
+    while(S.hTimes.length && t - S.hTimes[0] > 12){ S.hHist.shift(); S.hTimes.shift(); }
+    if(S.hHist.length>30) heartAnalyze();
+  }
+
+  // BREATH — mic amplitude envelope
+  const buf=new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(buf);
+  let a=0; for(let i=0;i<buf.length;i++) a+=Math.abs(buf[i]); a/=buf.length;
+  const tb=performance.now()/1000; S.bEnv.push(a); S.bTimes.push(tb);
+  while(S.bTimes.length && tb - S.bTimes[0] > 60){ S.bEnv.shift(); S.bTimes.shift(); }
+  if(S.bEnv.length>20) breathAnalyze();
+
+  fuseAndPublish();
+  draw();
+}
+
+function heartAnalyze(){
+  const x = detrend(S.hHist); const sr = S.hTimes.length/(S.hTimes[S.hTimes.length-1]-S.hTimes[0]);
+  const y1 = highpass(x, S.hLow/sr); const y = lowpass(y1, S.hHigh/sr);
+  const acf = autocorr(y);
+  const minLag=Math.round(sr/3), maxLag=Math.round(sr/0.67);
+  let bestLag=-1, best=0; for(let lag=minLag;lag<=Math.min(maxLag,acf.length-1);lag++){ if(acf[lag]>best){best=acf[lag]; bestLag=lag;} }
+  if(bestLag>0){
+    const bpm = Math.round(60*sr/bestLag); S.bpm=bpm;
+    // crude HRV via IBI variance
+    const peaks = pickPeaks(y, S.hTimes, sr, bpm);
+    const ibis=[]; for(let i=1;i<peaks.length;i++) ibis.push(peaks[i]-peaks[i-1]);
+    if(ibis.length>3){ const m=avg(ibis), sd=Math.sqrt(avg(ibis.map(v=>(v-m)*(v-m)))); const cv=sd/(m||1e-6); S.hrv=Math.max(0,Math.min(1,1/(1+3*cv))); }
+    const snr = best/(acf[0]||1); S.hQual=Math.max(0,Math.min(1,snr*0.9));
+    id('bpm').textContent=isFinite(bpm)?bpm:'—'; id('hrv').textContent=S.hrv!=null?S.hrv.toFixed(2):'—';
+  }
+}
+
+function breathAnalyze(){
+  const sr=S.bTimes.length/(S.bTimes[S.bTimes.length-1]-S.bTimes[0]);
+  // hp->lp
+  const hpA=Math.exp(-2*Math.PI*(S.bHP/sr)), lpA=Math.exp(-2*Math.PI*(S.bLP/sr));
+  let yh=0, yl=0; const out=new Array(S.bEnv.length);
+  for(let i=0;i<S.bEnv.length;i++){ yh=hpA*yh + (1-hpA)*S.bEnv[i]; out[i]=S.bEnv[i]-yh; }
+  for(let i=0;i<out.length;i++){ yl=lpA*yl + (1-lpA)*out[i]; out[i]=yl; }
+  // norm
+  const m=avg(out), sd=Math.sqrt(avg(out.map(v=>(v-m)*(v-m))))||1; const sig=out.map(v=>(v-m)/sd);
+  // peaks for BrPM
+  const win=Math.round(sr*8), last=sig.length-1; let peak=-1e9, pi=-1, trough=1e9, ti=-1;
+  for(let i=last-win;i<last;i++){ const v=sig[i]; if(v>peak){peak=v; pi=i;} if(v<trough){trough=v; ti=i;} }
+  const t0=S.bTimes[0]; const pT=t0+pi/sr, tT=t0+ti/sr;
+  // sequences
+  if(!S._pSeq) S._pSeq=[]; if(!S._tSeq) S._tSeq=[];
+  if(!S._pSeq.length||pT>S._pSeq.at(-1)) S._pSeq.push(pT), S._pSeq.length>20&&S._pSeq.shift();
+  if(!S._tSeq.length||tT>S._tSeq.at(-1)) S._tSeq.push(tT), S._tSeq.length>20&&S._tSeq.shift();
+
+  if(S._pSeq.length>=2){
+    const ibis=[]; for(let i=1;i<S._pSeq.length;i++) ibis.push(S._pSeq[i]-S._pSeq[i-1]);
+    const mean=avg(ibis); S.brpm = mean>0? Math.round(60/mean):null;
+    const sd=Math.sqrt(avg(ibis.map(v=>(v-mean)*(v-mean))))||1e-6; const cv=sd/mean;
+    // symmetry between inhale/exhale
+    let sym=1; if(S._tSeq.length>=2){ const all=[...S._pSeq.map(t=>({t,k:'p'})), ...S._tSeq.map(t=>({t,k:'t'}))].sort((a,b)=>a.t-b.t);
+      const inh=[],exh=[]; for(let i=1;i<all.length;i++){ const dt=all[i].t-all[i-1].t; if(all[i-1].k==='t'&&all[i].k==='p') inh.push(dt); if(all[i-1].k==='p'&&all[i].k==='t') exh.push(dt); }
+      const mi=inh.length?avg(inh):mean/2, me=exh.length?avg(exh):mean/2; sym=1/(1+Math.abs(mi-me)/(mean||1));
+    }
+    S.bCoh = Math.max(0,Math.min(1, (1/(1+cv*4))*sym ));
+    const prom=Math.max(0,peak-Math.abs(trough)); S.bQual = Math.max(0,Math.min(1, 0.6*(prom/3)+0.4*(1/(1+cv*3)) ));
+    id('brpm').textContent=S.brpm??'—'; id('bcoh').textContent=S.bCoh!=null?S.bCoh.toFixed(2):'—';
+  }
+}
+
+/* Fusion + publish */
+function fuseAndPublish(){
+  if(S.bpm==null || S.brpm==null) return;
+  const base=432;
+  const freq = base + ((S.bpm-60)*0.12) + ((S.brpm-6)*0.5);
+  const coher = Math.sqrt(Math.max(0,(S.hrv??0.5)) * Math.max(0,(S.bCoh??0.5))); // geometric blend
+  const harm = 2.8 + 1.8*coher;
+  const qual = Math.min(S.hQual||0, S.bQual||0);
+  const seed = {device:'ASIN Bio Bridge v0.1', key:BIN_KEY, t:new Date().toISOString(),
+                state:{freq:+freq, harmonics:+harm, intensity:+qual}};
+  S.seed = seed;
+  id('fuse').textContent = coher.toFixed(2);
+  id('seedTxt').textContent = `Hz ${freq.toFixed(1)} • ×${harm.toFixed(2)} • I ${qual.toFixed(2)}`;
+  id('meter').style.width = `${Math.round(100*coher)}%`;
+
+  if(S.chan){ S.chan.postMessage({kind:'seed', room:S.room, from:'BioBridge', t:Date.now(), payload:{freq, harm, I:qual}}); }
+}
+
+id('save').addEventListener('click', ()=>{
+  if(!S.seed){ alert('No Seed yet — hold steady a few moments.'); return; }
+  const blob=new Blob([JSON.stringify(S.seed,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_BioBridge_Seed_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* Visualizer */
+function draw(){
+  g.clearRect(0,0,W,H);
+  // back grid
+  g.strokeStyle='rgba(120,160,220,0.07)'; g.lineWidth=1;
+  for(let y=0;y<H;y+=32){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+  for(let x=0;x<W;x+=40){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+
+  // heart wave (top)
+  wavePlot(S.hHist,S.hTimes,H*0.30,'rgba(126,231,135,0.95)');
+  // breath wave (bottom)
+  wavePlot(S.bEnv,S.bTimes,H*0.70,'rgba(255,220,140,0.95)');
+}
+function wavePlot(arr,times,yMid,color){
+  if(arr.length<10) return;
+  const tNow=times.at(-1), tStart=Math.max(times[0], tNow-30); const i0=times.findIndex(t=>t>=tStart);
+  const seg=arr.slice(i0); const T=times.slice(i0); const m=avg(seg), sd=Math.sqrt(avg(seg.map(v=>(v-m)*(v-m))))||1;
+  const w=Math.min(W-40*DPR, 600*DPR), x0=20*DPR;
+  g.beginPath(); g.strokeStyle=color; g.lineWidth=2;
+  for(let i=0;i<seg.length;i++){ const x=x0 + (i/(seg.length-1))*w; const y=yMid + 120*DPR*(0.5 - 0.4*((seg[i]-m)/sd)); (i?g.lineTo(x,y):g.moveTo(x,y)); }
+  g.stroke();
+}
+
+/* DSP helpers */
+function avg(a){ return a.reduce((s,v)=>s+v,0)/Math.max(1,a.length); }
+function detrend(x){ const n=x.length,out=new Array(n); const m=avg(x); let num=0,den=0;
+  for(let i=0;i<n;i++){ num+=(i-(n-1)/2)*(x[i]-m); den+=(i-(n-1)/2)**2; }
+  const slope=den?num/den:0; for(let i=0;i<n;i++) out[i]=x[i]-(m+slope*(i-(n-1)/2));
+  const sd=Math.sqrt(avg(out.map(v=>v*v)))||1; return out.map(v=>v/sd);
+}
+function lowpass(x,a){ const out=new Array(x.length); let y=0; const k=Math.exp(-2*Math.PI*a); for(let i=0;i<x.length;i++){ y=k*y+(1-k)*x[i]; out[i]=y; } return out; }
+function highpass(x,a){ const lp=lowpass(x,a); return x.map((v,i)=>v-lp[i]); }
+function autocorr(x){ const n=x.length,out=new Array(n).fill(0); for(let lag=0;lag<n;lag++){ let s=0; for(let i=0;i<n-lag;i++) s+=x[i]*x[i+lag]; out[lag]=s/(n-lag);} return out; }
+function pickPeaks(y,times,sr,bpm){ const w=Math.round(sr*60/bpm); const idx=[]; for(let i=w;i<y.length-1;i++){ if(y[i]>y[i-1]&&y[i]>y[i+1]){ idx.push(i); i+=Math.round(w*0.5);} } const t0=times[times.length-1]-y.length/sr; return idx.map(i=>t0+i/sr); }
+
+</script>
+</body>
+</html>

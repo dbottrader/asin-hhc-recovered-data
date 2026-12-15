@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Cp8 art</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN Glyph – Message Encoder</title>
+
+<style>
+
+  body {
+
+    margin:0; background:#0b0f14; color:#cfe9ff;
+
+    font-family: system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;
+
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+
+  }
+
+  canvas { background:#000; border-radius:12px; margin:1rem; }
+
+  .controls {
+
+    background:rgba(8,18,28,.8); backdrop-filter:blur(6px);
+
+    border:1px solid #204050; border-radius:12px;
+
+    padding:.75rem; box-shadow:0 8px 24px rgba(0,0,0,.35);
+
+    color:#cfe9ff; width:90%; max-width:500px;
+
+  }
+
+  input[type=text] {
+
+    width:100%; padding:.5rem; border-radius:8px; border:1px solid #2c5068;
+
+    background:#112330; color:#bfffea; font-size:14px;
+
+  }
+
+  button {
+
+    margin-top:.5rem; padding:.5rem .8rem; border-radius:8px;
+
+    border:1px solid #2c5068; background:#112330; color:#bfffea;
+
+    cursor:pointer;
+
+  }
+
+  button:hover { background:#1a3a4f; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="controls">
+
+  <label for="msg">Enter Message to Encode:</label>
+
+  <input id="msg" type="text" value="WE LOVE YOU">
+
+  <button id="updateBtn">Update Glyph</button>
+
+</div>
+
+<canvas id="glyph" width="600" height="600"></canvas>
+
+<script>
+
+const canvas = document.getElementById("glyph");
+
+const ctx = canvas.getContext("2d");
+
+const msgInput = document.getElementById("msg");
+
+const updateBtn = document.getElementById("updateBtn");
+
+window.harmonyMod = { breath:1, hue:0, binaryPhase:0 };
+
+let t=0;
+
+let messageBits = asciiToBinary(msgInput.value);
+
+// ASCII → binary string
+
+function asciiToBinary(str){
+
+  const bytes = Array.from(new TextEncoder().encode(str));
+
+  return bytes.map(b => b.toString(2).padStart(8,'0')).join('');
+
+}
+
+updateBtn.onclick = ()=> {
+
+  messageBits = asciiToBinary(msgInput.value.toUpperCase());
+
+};
+
+// Draw loop
+
+function draw(){
+
+  const mod = window.harmonyMod || {breath:1,hue:0,binaryPhase:0};
+
+  const cx = canvas.width/2, cy = canvas.height/2;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Flower of Life petals
+
+  const radius=120, rings=2, petals=6;
+
+  for(let r=1;r<=rings;r++){
+
+    for(let p=0;p<petals;p++){
+
+      let angle=(Math.PI*2/petals)*p + t*0.01;
+
+      let x=cx+Math.cos(angle)*radius*r;
+
+      let y=cy+Math.sin(angle)*radius*r;
+
+      ctx.beginPath();
+
+      ctx.lineWidth=2*mod.breath;
+
+      ctx.strokeStyle=`hsl(${(200+mod.hue)%360},80%,60%)`;
+
+      ctx.arc(x,y,radius,0,Math.PI*2);
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  // Binary ring – encode message
+
+  ctx.save();
+
+  ctx.translate(cx,cy);
+
+  ctx.rotate(mod.binaryPhase*Math.PI*2);
+
+  ctx.translate(-cx,-cy);
+
+  const binSectors = messageBits.length;
+
+  const binR = radius*3;
+
+  for(let i=0;i<binSectors;i++){
+
+    let ang = (Math.PI*2/binSectors)*i;
+
+    if(messageBits[i]==="1"){
+
+      ctx.beginPath();
+
+      ctx.strokeStyle="hsl("+((200+mod.hue)%360)+",90%,70%)";
+
+      ctx.lineWidth=2;
+
+      ctx.moveTo(cx+Math.cos(ang)*binR,cy+Math.sin(ang)*binR);
+
+      ctx.lineTo(cx+Math.cos(ang)*(binR+15),cy+Math.sin(ang)*(binR+15));
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  ctx.restore();
+
+  t++;
+
+  requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

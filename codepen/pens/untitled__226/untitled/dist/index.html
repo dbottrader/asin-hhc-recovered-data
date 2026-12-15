@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<title>Image → Glyphs → Sound</title>
+
+<style>
+
+body{background:#0b1220;color:#dff6ff;font:13px ui-monospace,monospace;
+
+display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px}
+
+h1{font-size:1.3rem;margin-bottom:4px}
+
+p{color:#7aa0c0;margin:4px 0 14px 0}
+
+textarea{width:90%;max-width:900px;height:240px;background:#0b1628;color:#9fffe0;
+
+border:1px solid #203b55;border-radius:8px;padding:8px;font-size:11px}
+
+button{margin:6px;padding:8px 16px;border:0;border-radius:8px;
+
+background:linear-gradient(90deg,#0090ff,#00e1d9);color:#000;font-weight:700;cursor:pointer}
+
+#preview{max-width:200px;margin:10px 0;border-radius:6px}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧮 Image → Glyphs → Sound</h1>
+
+<p>Drop or choose an image. View ASCII and play brightness tones.</p>
+
+<input type="file" id="file" accept="image/*">
+
+<img id="preview" alt="preview" />
+
+<textarea id="ascii" readonly placeholder="ASCII glyphs will appear here..."></textarea>
+
+<div>
+
+  <button id="play">▶️ Play tones</button>
+
+  <button id="stop">⏹ Stop</button>
+
+</div>
+
+<script>
+
+const fileInput=document.getElementById('file');
+
+const asciiOut=document.getElementById('ascii');
+
+const preview=document.getElementById('preview');
+
+let audioCtx=null, playing=false;
+
+fileInput.addEventListener('change', async e=>{
+
+  const file=e.target.files[0]; if(!file) return;
+
+  const img=new Image();
+
+  img.onload=()=>toASCII(img);
+
+  img.src=URL.createObjectURL(file);
+
+  preview.src=img.src;
+
+});
+
+function toASCII(img){
+
+  const W=80,H=Math.round((img.height/img.width)*W*0.5);
+
+  const cvs=document.createElement('canvas');const ctx=cvs.getContext('2d');
+
+  cvs.width=W;cvs.height=H;ctx.drawImage(img,0,0,W,H);
+
+  const data=ctx.getImageData(0,0,W,H).data;
+
+  const chars=" .:-=+*#%@";
+
+  let out="";
+
+  for(let y=0;y<H;y++){
+
+    for(let x=0;x<W;x++){
+
+      const i=(y*W+x)*4;
+
+      const v=(data[i]+data[i+1]+data[i+2])/3/255;
+
+      out+=chars[Math.floor(v*(chars.length-1))];
+
+    }
+
+    out+="\n";
+
+  }
+
+  asciiOut.value=out;
+
+}
+
+document.getElementById('play').onclick=()=>{
+
+  if(playing||!asciiOut.value)return;
+
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+
+  const ctx=audioCtx;let t=ctx.currentTime;
+
+  asciiOut.value.split('').forEach(ch=>{
+
+    if(ch===' '||ch==='\n')return;
+
+    const freq=200+ch.charCodeAt(0)*2;
+
+    const osc=ctx.createOscillator();
+
+    const gain=ctx.createGain();
+
+    osc.connect(gain).connect(ctx.destination);
+
+    osc.frequency.value=freq;
+
+    gain.gain.setValueAtTime(0.02,t);
+
+    osc.start(t);osc.stop(t+0.03);
+
+    t+=0.03;
+
+  });
+
+  playing=true;
+
+  setTimeout(()=>playing=false,t*1000);
+
+};
+
+document.getElementById('stop').onclick=()=>{
+
+  if(audioCtx){audioCtx.close();audioCtx=null;}
+
+  playing=false;
+
+};
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

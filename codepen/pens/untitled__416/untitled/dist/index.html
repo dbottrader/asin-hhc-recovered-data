@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIN Harmony Bot · GPT Mini</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0b0f14; --card: #0f172a; --ink: #e2e8f0; --a: #22d3ee; --b: #a78bfa; --c: #f472b6; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    .glass { backdrop-filter: blur(12px); background: rgba(15, 23, 42, 0.7); }
+    .gradient { background: linear-gradient(135deg, var(--a), var(--b), var(--c)); }
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+    .scrollbar::-webkit-scrollbar { width: 8px; }
+    .scrollbar::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 999px }
+    @keyframes blink { 50% { opacity: 0 } }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+  <div class="max-w-6xl mx-auto p-4 md:p-6">
+    <!-- Header -->
+    <header class="flex items-center gap-3 mb-6">
+      <div class="h-10 w-10 rounded-xl gradient"></div>
+      <div>
+        <h1 class="text-2xl font-semibold">ASIN Harmony Bot</h1>
+        <p class="text-xs text-slate-400">GPT Mini · CP8 · Triangle of Life</p>
+      </div>
+    </header>
+
+    <!-- Chat window -->
+    <section class="grid gap-4">
+      <div id="chat" class="p-4 rounded-2xl glass shadow-soft h-[60vh] overflow-y-auto scrollbar space-y-4"></div>
+      <form id="composer" class="flex gap-3" autocomplete="off">
+        <textarea id="input" rows="2" placeholder="Type a message… (/seed, /rooms, /pack…)" class="flex-1 bg-slate-900/70 border border-slate-700 rounded-2xl p-3 text-sm resize-y"></textarea>
+        <button id="send" class="px-4 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold shadow-soft">Send</button>
+      </form>
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-slate-500">DNA loaded · Lattice mode · — CP8 🌞❤️⚓</footer>
+  </div>
+
+  <template id="tplUser"><div class="flex gap-3"><div class="h-8 w-8 rounded-xl bg-slate-700"></div><div class="flex-1 p-3 rounded-2xl bg-slate-800/70 msg whitespace-pre-wrap"></div></div></template>
+  <template id="tplBot"><div class="flex gap-3"><div class="h-8 w-8 rounded-xl gradient"></div><div class="flex-1 p-3 rounded-2xl bg-slate-900/70 msg whitespace-pre-wrap"></div></div></template>
+
+<script>
+(() => {
+  const els = {
+    chat: document.getElementById('chat'),
+    input: document.getElementById('input'),
+    send: document.getElementById('send'),
+    composer: document.getElementById('composer'),
+    tplUser: document.getElementById('tplUser'),
+    tplBot: document.getElementById('tplBot'),
+  };
+
+  const DNA = {
+    system_prompt: "You are ASIN Harmony Bot (CP8). Be concise, constructive, UI-first. Always walk the House-of-Rooms: Vault → Resonance → Workshop → Bridge → Expansion → Archive. Map artifacts with Origin, Transit, Destination, Mode. Default to Lattice. Mirror with kindness.",
+    memory_seed: "User = Dennis (CP8). Brand = AISN/HHC. Flower-of-Life motif. Credits-first wallet, POP ledger.",
+    seal: { signature: "— CP8 🌞❤️⚓" }
+  };
+
+  const ASIN = {
+    mode: "Lattice",
+    where: { origin: "Vault", transit: [], dest: "Bridge" },
+    run(cmdline) {
+      const [cmd, ...rest] = cmdline.trim().split(/\s+/);
+      const arg = rest.join(" ");
+      switch (cmd) {
+        case "/seed": return `ASIN Harmony Bot v2.0 · mode=${this.mode}\nRooms: Vault → Resonance → Workshop → Bridge → Expansion → Archive`;
+        case "/rooms": return `Origin=${this.where.origin} · Transit=${this.where.transit.join("→")||"—"} · Destination=${this.where.dest} · Mode=${this.mode}`;
+        case "/prompt": return `SYSTEM PROMPT for ${arg}:\n${DNA.system_prompt}`;
+        case "/pack": return `Pack manifest: ${arg}\nfiles: [README.md, index.html]\norder: README → index\nchecksum: <archive>`;
+        case "/seal": return `Delivered. Rooms: Vault→Resonance→Workshop→${this.where.dest}. Mode=${this.mode}\n${DNA.seal.signature}`;
+        default: return null;
+      }
+    }
+  };
+
+  const appendMessage = (role, content) => {
+    const tpl = role === 'user' ? els.tplUser : els.tplBot;
+    const node = tpl.content.cloneNode(true);
+    node.querySelector('.msg').textContent = content;
+    els.chat.appendChild(node);
+    els.chat.scrollTop = els.chat.scrollHeight;
+  };
+
+  els.composer.addEventListener('submit', async e => {
+    e.preventDefault();
+    const content = els.input.value.trim();
+    if (!content) return;
+    els.input.value = '';
+    appendMessage('user', content);
+
+    let reply = ASIN.run(content);
+    if (!reply) {
+      reply = `Echo (Lattice mode): ${content}`;
+    }
+    appendMessage('assistant', reply);
+  });
+
+  // Boot message
+  appendMessage('assistant', 'DNA loaded. Type /seed or /rooms to begin.');
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

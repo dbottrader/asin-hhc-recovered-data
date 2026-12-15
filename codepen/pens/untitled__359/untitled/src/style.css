@@ -1,0 +1,89 @@
+// Tab control
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.add("hidden"));
+    document.getElementById(btn.dataset.tab).classList.remove("hidden");
+  });
+});
+
+// Binary date footer
+const now = new Date();
+const y = now.getFullYear().toString(2);
+const m = (now.getMonth() + 1).toString(2);
+const d = now.getDate().toString(2);
+document.getElementById("binaryDate").innerText = `Binary Stamp: ${y}.${m}.${d}`;
+
+// ========== CHAT ==========
+async function sendChat() {
+  const key = document.getElementById("apiKey").value.trim();
+  const input = document.getElementById("chatInput").value.trim();
+  const out = document.getElementById("chatOutput");
+
+  if (!key || !input) return alert("Enter API key and message.");
+
+  out.innerHTML += `<div class='text-blue-300'>You: ${input}</div>`;
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${key}`
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: input }]
+    })
+  });
+  const data = await res.json();
+  const reply = data?.choices?.[0]?.message?.content || "No response.";
+  out.innerHTML += `<div class='text-green-300'>Harmony: ${reply}</div>`;
+  out.scrollTop = out.scrollHeight;
+}
+
+// ========== IMAGE ==========
+async function generateImage() {
+  const key = document.getElementById("apiKey").value.trim();
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const img = document.getElementById("generatedImage");
+
+  if (!key || !prompt) return alert("Enter API key and prompt.");
+
+  const res = await fetch("https://api.openai.com/v1/images/generations", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${key}`
+    },
+    body: JSON.stringify({ model: "gpt-image-1", prompt, size: "512x512" })
+  });
+  const data = await res.json();
+  const url = data.data[0].url;
+  img.src = url;
+  img.classList.remove("hidden");
+}
+
+// ========== SEARCH ==========
+async function runSearch() {
+  const query = document.getElementById("searchQuery").value.trim();
+  const resList = document.getElementById("searchResults");
+  resList.innerHTML = "<li>Searching...</li>";
+
+  const res = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json`);
+  const data = await res.json();
+  resList.innerHTML = "";
+  if (data.RelatedTopics.length === 0) resList.innerHTML = "<li>No results found.</li>";
+  else {
+    data.RelatedTopics.slice(0, 5).forEach(item => {
+      if (item.Text)
+        resList.innerHTML += `<li><a href="${item.FirstURL}" target="_blank" class="text-yellow-400 hover:underline">${item.Text}</a></li>`;
+    });
+  }
+}
+
+// ========== WALLET ==========
+let balance = 100;
+function redeemTokens() {
+  if (balance <= 0) return alert("No tokens left!");
+  balance -= 10;
+  document.getElementById("tokenBalance").innerText = `Balance: ${balance} HHC`;
+  document.getElementById("walletLog").innerText += `Redeemed 10 HHC on ${new Date().toLocaleString()}\n`;
+}

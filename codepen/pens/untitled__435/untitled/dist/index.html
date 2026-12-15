@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN Harmonic Ring — STF1</title>
+
+<style>
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#9ef;font-family:monospace;}
+
+canvas{display:block;margin:auto;position:absolute;inset:0;}
+
+#meta{position:fixed;bottom:8px;left:8px;font-size:12px;}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="rings"></canvas>
+
+<div id="meta">ASIN STF1 — 432 Hz / “WE LOVE YOU”</div>
+
+<script>
+
+// ─── STF PAYLOAD ──────────────────────────────
+
+const STF={
+
+  layout:{rings:6,sectors:64,start_deg:-90,gap:3},
+
+  payload:{bits:"0101011101000101001000000100110001001111010101100100010100100000010110010100111101010101"},
+
+  audio:{base_hz:432,high_mul:1.5,bpm:120}
+
+};
+
+// ─── CANVAS SETUP ─────────────────────────────
+
+const cvs=document.getElementById("rings");
+
+const ctx=cvs.getContext("2d");
+
+function resize(){
+
+  cvs.width=innerWidth; cvs.height=innerHeight;
+
+  ctx.translate(cvs.width/2,cvs.height/2);
+
+}
+
+window.onresize=()=>location.reload();
+
+resize();
+
+// ─── DRAW RINGS ───────────────────────────────
+
+const {rings,sectors,start_deg,gap}=STF.layout;
+
+const bits=STF.payload.bits;
+
+const radius_step=Math.min(cvs.width,cvs.height)/(2*(rings+1));
+
+const total_bits=rings*sectors;
+
+for(let r=0;r<rings;r++){
+
+  for(let s=0;s<sectors;s++){
+
+    const idx=r*sectors+s;
+
+    const bit=bits[idx%bits.length];
+
+    const a1=(start_deg+s*(360/sectors))*Math.PI/180;
+
+    const a2=(start_deg+(s+1)*(360/sectors)-gap)*Math.PI/180;
+
+    const radius=radius_step*(r+1);
+
+    ctx.beginPath();
+
+    ctx.arc(0,0,radius,a1,a2);
+
+    ctx.strokeStyle=bit==="1"?`hsl(${s*5},100%,60%)`:`#111`;
+
+    ctx.lineWidth=radius_step*0.4;
+
+    ctx.stroke();
+
+  }
+
+}
+
+// ─── AUDIO ────────────────────────────────────
+
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+const ac=new AudioCtx();
+
+let play=true;
+
+function pulse(){
+
+  if(!play)return;
+
+  const osc=ac.createOscillator();
+
+  const gain=ac.createGain();
+
+  osc.type="sine";
+
+  osc.frequency.value=STF.audio.base_hz;
+
+  const beat=(60/STF.audio.bpm)*1000;
+
+  osc.connect(gain).connect(ac.destination);
+
+  gain.gain.setValueAtTime(0.3,ac.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+beat/1000*0.5);
+
+  osc.start();
+
+  osc.stop(ac.currentTime+beat/1000);
+
+  setTimeout(pulse,beat);
+
+}
+
+document.body.addEventListener("click",()=>{
+
+  if(ac.state==="suspended") ac.resume();
+
+  play=!play; if(play)pulse();
+
+});
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

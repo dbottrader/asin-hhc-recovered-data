@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #10.1 — Truth Seal (Batch Sign + Verify)</title>
+<style>
+:root{ --bg:#0b0f1e; --panel:#131b34; --line:#1e2b46; --ink:#e6f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --good:#86ffc8; --warn:#ffd66b; --bad:#ff9a9a;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #152850 0%, #0b0f1e 60%, #060812 100%);
+     color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+header{padding:18px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.1em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+.badge{border:1px solid #2a6; color:#bfffd9; background:#113128; padding:3px 8px; border-radius:10px; font-size:11px}
+input[type="file"]{color:#dff5ff}
+textarea{width:100%;height:140px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+canvas{width:100%;background:#070d18;border:1px solid #1a2a40;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid #1a2a40}
+td .ok{color:var(--good)} td .warn{color:var(--warn)} td .bad{color:var(--bad)}
+tbody tr:hover{background:#101a36}
+.small{color:#9ec7d6;font-size:12px}
+.drop{border:1px dashed #2b4672;border-radius:12px;padding:12px;text-align:center;color:#9ec7d6}
+@media (max-width:980px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #10.1 — Truth Seal (Batch Sign + Verify)</h1>
+  <div class="sub">Generate & verify **harmonic checksums** for many files. Export a Manifest (JSON/CSV). Re-load it later to validate integrity.</div>
+</header>
+
+<main>
+  <section class="grid">
+    <!-- LEFT: batch controls & table -->
+    <section class="card">
+      <h3>Batch • Files</h3>
+      <div class="pad">
+        <div class="controls">
+          <input type="file" id="files" multiple />
+          <button id="add">Add Files</button>
+          <div class="drop" id="drop">Drop files here</div>
+        </div>
+
+        <div class="controls">
+          <button id="sign" class="ok">Sign (compute seals)</button>
+          <button id="verify">Verify vs Manifest</button>
+          <input type="file" id="manifestIn" accept="application/json" />
+        </div>
+
+        <div class="controls">
+          <button id="exportJson">Export Manifest (JSON)</button>
+          <button id="exportCsv">Export CSV</button>
+          <span id="summary" class="badge">0 files</span>
+        </div>
+
+        <div class="small">Tip: **Sign** your Codex/Devices to create a manifest. Later, **Verify** with the saved manifest to catch any corruption or edits.</div>
+
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Bytes</th><th>SHA-256 (hex)</th><th>Status</th><th>Preview</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RIGHT: seal preview -->
+    <section class="card">
+      <h3>Truth Seal — Preview</h3>
+      <div class="pad">
+        <canvas id="sealCanvas" width="460" height="460"></canvas>
+        <div class="small" id="sealMeta">—</div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li><b>Seal =</b> SHA-256 digest + harmonic projection with ratios <span class="small">[1, φ, √2, √3, 2, 3]</span>.</li>
+        <li><b>Manifest JSON</b> contains file name, size, hex hash, base64 hash, and timestamp.</li>
+        <li><b>Verify</b> recomputes hashes and shows <span class="ok">match</span>, <span class="warn">missing</span>, or <span class="bad">mismatch</span>.</li>
+        <li>Use manifests to protect your **Codex Master Index**, device presets, and archives from silent corruption.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+// ---------- State ----------
+const queue = []; // {file, name, size, hex, b64}
+let manifest = null;
+
+// ---------- DOM ----------
+const $ = s=>document.querySelector(s);
+const filesEl = $('#files');
+const addBtn = $('#add');
+const drop = $('#drop');
+const signBtn = $('#sign');
+const verifyBtn = $('#verify');
+const manifestIn = $('#manifestIn');
+const exportJson = $('#exportJson');
+const exportCsv = $('#exportCsv');
+const summary = $('#summary');
+const tblBody = $('#tbl tbody');
+const sealCanvas = $('#sealCanvas');
+const sealCtx = sealCanvas.getContext('2d');
+const sealMeta = $('#sealMeta');
+
+// ---------- Utils ----------
+async function sha256(arrayBuffer){
+  const buf = await crypto.subtle.digest('SHA-256', arrayBuffer);
+  const arr = new Uint8Array(buf);
+  const hex = Array.from(arr).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const b64 = btoa(String.fromCharCode(...arr));
+  return {hex, b64, raw: arr};
+}
+function addFiles(list){
+  for(const f of list){
+    queue.push({file:f, name:f.name, size:f.size, hex:null, b64:null, raw:null});
+  }
+  refreshTable();
+}
+function refreshTable(results=null){
+  tblBody.innerHTML = '';
+  queue.forEach((q,i)=>{
+    const tr = document.createElement('tr');
+    const status = results?.[q.name]?.status || (q.hex ? 'signed' : 'pending');
+    const color = status==='match' || status==='signed' ? 'ok' : status==='missing' ? 'warn' : status==='pending' ? '' : 'bad';
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td>${escapeHtml(q.name)}</td>
+      <td>${q.size}</td>
+      <td class="mono">${q.hex ? q.hex.slice(0,16)+'…'+q.hex.slice(-8) : '—'}</td>
+      <td><span class="${color}">${status}</span></td>
+      <td><button data-i="${i}" class="preview">Seal</button></td>
+    `;
+    tblBody.appendChild(tr);
+  });
+  summary.textContent = `${queue.length} file${queue.length!==1?'s':''}`;
+  // bind preview buttons
+  tblBody.querySelectorAll('button.preview').forEach(btn=>{
+    btn.onclick = ()=>{
+      const i = +btn.dataset.i;
+      const item = queue[i];
+      if(item.raw) drawSeal(item.raw, item.name, item.size, item.hex);
+      else if(item.file) computeOne(item).then(()=> drawSeal(item.raw, item.name, item.size, item.hex));
+    };
+  });
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// ---------- Seal drawing ----------
+function drawSeal(byteArr, name, size, hex){
+  const W=sealCanvas.width,H=sealCanvas.height;
+  const ctx=sealCtx;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#070d18'; ctx.fillRect(0,0,W,H);
+  ctx.translate(W/2,H/2);
+
+  // background rings
+  ctx.strokeStyle='#153053'; ctx.lineWidth=2;
+  for(let r=60; r<=200; r+=28){
+    ctx.globalAlpha = 0.5;
+    ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke();
+  }
+
+  const ratios=[1,1.6180339887,1.4142135624,1.7320508076,2,3];
+  const n=byteArr.length;
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2;
+    const r=70 + (byteArr[i]/255)*120;
+    const k=ratios[i%ratios.length]*0.22;
+    const x=Math.cos(a)*r*k, y=Math.sin(a)*r*k;
+    ctx.beginPath();
+    ctx.fillStyle=`hsl(${(byteArr[i]/255)*360},80%,60%)`;
+    ctx.arc(x,y, 2+(byteArr[i]%5), 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.setTransform(1,0,0,1,0,0);
+  sealMeta.textContent = `${name} • ${size} bytes • SHA-256: ${hex}`;
+}
+
+// ---------- Signing (compute hashes) ----------
+async function computeOne(item){
+  if(item.hex) return item;
+  const buf = await item.file.arrayBuffer();
+  const digest = await sha256(buf);
+  item.hex = digest.hex; item.b64 = digest.b64; item.raw = digest.raw;
+  return item;
+}
+async function signAll(){
+  for(const q of queue){ await computeOne(q); }
+  refreshTable();
+}
+
+// ---------- Verify against manifest ----------
+function loadManifest(file){
+  return new Promise((resolve,reject)=>{
+    const r = new FileReader();
+    r.onload = e=>{
+      try{
+        const json = JSON.parse(e.target.result);
+        resolve(json);
+      }catch(err){ reject(err); }
+    };
+    r.onerror = e=> reject(e);
+    r.readAsText(file);
+  });
+}
+async function verifyAll(man){
+  const map = {}; // name -> expected
+  (man.items||[]).forEach(it=> map[it.name]=it);
+  const results = {};
+  for(const q of queue){
+    await computeOne(q);
+    if(!map[q.name]){ results[q.name] = {status:'missing'}; continue; }
+    results[q.name] = {status: (q.hex===map[q.name].sha256_hex ? 'match' : 'mismatch')};
+  }
+  // Also mark files mentioned in manifest that are not in queue
+  for(const name in map){
+    if(!queue.find(q=>q.name===name)) results[name] = {status:'missing_in_queue'};
+  }
+  refreshTable(results);
+  // quick tally
+  const tally = Object.values(results).reduce((acc,r)=>{ acc[r.status]=(acc[r.status]||0)+1; return acc; },{});
+  summary.textContent = `Verified — ${JSON.stringify(tally)}`;
+}
+
+// ---------- Export manifest/CSV ----------
+function exportManifest(){
+  const items = queue.filter(q=>q.hex).map(q=>({
+    name: q.name, size: q.size, sha256_hex: q.hex, sha256_base64: q.b64
+  }));
+  const out = {
+    asin_truth_seal_version: "1.0",
+    created_utc: new Date().toISOString(),
+    items,
+    notes: "ASIN Truth Seal — batch manifest. Verify by recomputing SHA-256 of each artifact."
+  };
+  const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'asin_truth_manifest.json';
+  a.click();
+}
+function exportCSV(){
+  const rows = [['name','size','sha256_hex','sha256_base64']];
+  queue.filter(q=>q.hex).forEach(q=> rows.push([q.name,q.size,q.hex,q.b64]));
+  const csv = rows.map(r=> r.map(x=> `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'asin_truth_manifest.csv';
+  a.click();
+}
+
+// ---------- Events ----------
+addBtn.onclick = ()=> filesEl.click();
+filesEl.onchange = e=> addFiles(e.target.files);
+
+drop.ondragover = e=>{ e.preventDefault(); drop.style.background='#0e1a33'; };
+drop.ondragleave = e=>{ e.preventDefault(); drop.style.background=''; };
+drop.ondrop = e=>{ e.preventDefault(); drop.style.background=''; addFiles(e.dataTransfer.files); };
+
+signBtn.onclick = signAll;
+manifestIn.onchange = async e=>{
+  if(!e.target.files[0]) return;
+  try{
+    manifest = await loadManifest(e.target.files[0]);
+    alert('Manifest loaded. Click “Verify vs Manifest”.');
+  }catch(err){ alert('Manifest parse error: '+err.message); }
+};
+verifyBtn.onclick = ()=> manifest ? verifyAll(manifest) : alert('Load a manifest JSON first.');
+exportJson.onclick = exportManifest;
+exportCsv.onclick = exportCSV;
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

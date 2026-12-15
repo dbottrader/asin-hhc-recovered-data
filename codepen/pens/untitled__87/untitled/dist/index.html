@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>JSONJ Anchor Demo</title>
+  <style>
+    pre { background:#111; color:#0f0; padding:1em; border-radius:8px; }
+    button { margin:0.5em; padding:0.5em 1em; }
+  </style>
+</head>
+<body>
+  <h2>JSONJ Anchor Demo</h2>
+  <button onclick="triggerAnchorJSONJ(anchorPayload)">Open JSONJ</button>
+  <div id="modal"></div>
+
+  <script>
+    // Your anchor payload
+    const anchorPayload = {
+      "id": "ASIN_XXXX",
+      "date_key_bin": "YYYYYbits.Mbits.Dbits",
+      "anchors": ["JSONJ","Harmony"],
+      "title": "Example Item",
+      "desc": "Short description for the Codex.",
+      "media": {
+        "glyph": "jsonj_mark.svg",
+        "assets": ["img_001.png","audio_001.mp3"]
+      },
+      "credits": { "creator":"Dennis","assist":"Ace" },
+      "links": { "qr":"qr_jsonj_001.png","post":"..." }
+    };
+
+    // Function to open modal
+    function triggerAnchorJSONJ(payload) {
+      const modal = document.getElementById("modal");
+      const json = JSON.stringify(payload, null, 2);
+      modal.innerHTML = `
+        <pre>${json}</pre>
+        <button onclick='navigator.clipboard.writeText(\`${json}\`)'>Copy JSON</button>
+        <button onclick='downloadFile("anchor_payload.json", \`${json}\`)'>Download .json</button>
+      `;
+    }
+
+    // Download helper
+    function downloadFile(filename, text) {
+      const blob = new Blob([text], {type: "application/json"});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

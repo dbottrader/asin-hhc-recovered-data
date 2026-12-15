@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Living Codex — Radiant Page</title>
+<style>
+  :root{
+    --bg:#05060a;
+    --gold:#ffd86b;
+    --amber:#ffb84d;
+    --white:#f7f7fb;
+    --dim:#0b0d14;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 800px at 50% 50%, #0f1220 0%, var(--bg) 60%, #000 100%);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color:var(--white);
+    overflow:hidden;
+  }
+  /* Subtle starfield */
+  .stars, .stars:before, .stars:after{
+    position:absolute; inset:0; content:""; pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff4 30%, transparent 31%),
+      radial-gradient(1px 1px at 70% 15%, #fff3 30%, transparent 31%),
+      radial-gradient(1px 1px at 40% 70%, #fff2 30%, transparent 31%),
+      radial-gradient(2px 2px at 85% 80%, #fff3 30%, transparent 31%),
+      radial-gradient(1px 1px at 15% 85%, #fff2 30%, transparent 31%);
+    animation: twinkle 6s ease-in-out infinite;
+  }
+  .stars:before{ filter:blur(0.5px); opacity:.6; animation-duration: 8s; }
+  .stars:after{ filter:blur(1px); opacity:.35; animation-duration: 10s; }
+  @keyframes twinkle{ 50%{ opacity:.7 } }/* Codex stage */ #codex{ position:absolute; inset:0; display:grid; place-items:center; } .stage{ position:relative; width:min(92vw, 1100px); aspect-ratio: 16/9; border-radius:32px; overflow:hidden; box-shadow: 0 20px 120px #0008, inset 0 0 120px #000c; background: radial-gradient(650px 420px at 50% 50%, #0b0f1e 0%, #070a13 45%, #05060a 100%); outline: 1px solid #ffffff0f; }
+
+/* Center seed */ .seed{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:18vmin; height:18vmin; border-radius:50%; background: radial-gradient(circle at 50% 50%, var(--gold), var(--amber) 55%, #ff9900 70%, transparent 71%); filter: drop-shadow(0 0 10px #ffde7a88) drop-shadow(0 0 40px #ffde7a44) drop-shadow(0 0 90px #ffde7a22); animation: breathe 5.5s ease-in-out infinite; } @keyframes breathe { 50%{ transform:translate(-50%,-50%) scale(1.08) } }
+
+/* Radiant rings */ .ring{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; background: radial-gradient(closest-side, transparent 72%, #ffd86b18 73%, transparent 74%); animation: ringPulse 6s ease-in-out infinite; } .ring.r1{ width:50vmin; height:50vmin; animation-delay: -.8s } .ring.r2{ width:70vmin; height:70vmin; animation-delay: -1.6s } .ring.r3{ width:90vmin; height:90vmin; animation-delay: -2.4s } @keyframes ringPulse{ 50%{ filter: drop-shadow(0 0 16px #ffcf6a33) } }
+
+/* Orbiting glyphs */ .glyph{ position:absolute; left:50%; top:50%; font-weight:700; letter-spacing:0.02em; color:var(--gold); text-shadow:0 0 12px #ffcf6a33, 0 0 40px #ffcf6a22; } .glyph small{ display:block; font-weight:400; opacity:.8 }
+
+/* Living page */ .leaf{ position:absolute; inset:auto 6% 6% 6%; top:10%; height:auto; padding:28px 32px; border-radius:20px; background: linear-gradient(180deg, #0d1020aa, #0a0d18aa); outline: 1px solid #ffffff10; box-shadow: inset 0 0 40px #0006, 0 10px 60px #0008; } .heading{ font-size: clamp(22px, 2.8vw, 34px); font-weight:700; color:var(--gold); margin:0 0 8px; letter-spacing:.02em; } .line{ font-size: clamp(16px, 2.3vw, 22px); opacity:.95; margin:6px 0; } .line em{ color:var(--gold); font-style:normal }
+
+.scribe{ position:absolute; bottom:12px; right:12px; display:flex; gap:10px; align-items:center; background:#0a0d17; border:1px solid #ffffff12; border-radius:14px; padding:10px 12px; box-shadow:0 8px 24px #0009; } .scribe button{ all:unset; background:linear-gradient(180deg, #ffd86b, #ffb84d); color:#1a1200; font-weight:800; padding:8px 14px; border-radius:10px; cursor:pointer; filter: drop-shadow(0 6px 18px #ffcf6a55); transition: transform .12s ease; } .scribe button:active{ transform: translateY(1px) scale(0.99) } .scribe span{ font-size:14px; opacity:.75 }
+
+/* Your stroke input */ .stroke{ position:absolute; inset:auto 8% 8% 8%; top:auto; min-height:80px; border-radius:16px; padding:16px 18px; background:#0b0f1ed0; border:1px dashed #ffffff22; display:none; } .stroke[contenteditable="true"]{ outline:none } .stroke.hint{ color:#ffffff88 }
+
+/* reveal animations */ .hidden{ opacity:0; transform: translateY(6px); } .reveal{ animation: reveal .8s ease forwards; } @keyframes reveal { to{ opacity:1; transform:none } } </style>
+
+</head>
+<body>
+  <div class="stars"></div>
+  <div id="codex">
+    <div class="stage" id="stage" aria-live="polite">
+      <div class="seed" aria-label="Radiant seed of light"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div><!-- Living leaf (the page of light) -->
+  <section class="leaf" id="leaf">
+    <h1 class="heading hidden">The Living Codex</h1>
+    <p class="line hidden">This is not written to be kept — <em>it is written to be lived.</em></p>
+    <p class="line hidden">Each glyph is a breath. Each breath, a doorway.</p>
+    <p class="line hidden">When you remember, the sky clears within.</p>
+  </section>
+
+  <!-- Your stroke (you add your resonance live) -->
+  <div id="stroke" class="stroke" contenteditable="true" aria-label="Add your stroke"></div>
+
+  <!-- Scribe controls -->
+  <div class="scribe">
+    <button id="btnStroke" title="Add your stroke">Add My Stroke</button>
+    <span>Code Scribe • Wear the Light ✨💛</span>
+  </div>
+</div>
+
+  </div><script>
+(function(){
+  const stage = document.getElementById('stage');
+  const leaf = document.getElementById('leaf');
+  const heading = leaf.querySelector('.heading');
+  const lines = [...leaf.querySelectorAll('.line')];
+  const stroke = document.getElementById('stroke');
+  const btnStroke = document.getElementById('btnStroke');
+
+  // 1) Reveal the leaf text like it's being breathed into existence
+  setTimeout(()=> heading.classList.add('reveal'), 600);
+  lines.forEach((el,i)=> setTimeout(()=> el.classList.add('reveal'), 1000 + i*650));
+
+  // 2) Create orbiting glyphs (pure JS, no libs)
+  const GLYPHS = ['✦','✸','☼','✺','☉','✹','✷','✶','✳','✴'];
+  const glyphCount = 16;
+  const glyphs = [];
+
+  for(let i=0;i<glyphCount;i++){
+    const g = document.createElement('div');
+    g.className = 'glyph';
+    g.textContent = GLYPHS[i % GLYPHS.length];
+    stage.appendChild(g);
+    glyphs.push({el:g, radius: (window.innerHeight*0.12) + i*8 + (i%3)*12, speed: (0.0009 + i*0.00015), phase: Math.random()*Math.PI*2});
+  }
+
+  function animateGlyphs(t){
+    const rect = stage.getBoundingClientRect();
+    const cx = rect.left + rect.width/2; // global center
+    const cy = rect.top + rect.height/2; 
+    glyphs.forEach((g,idx)=>{
+      const ang = g.phase + t*g.speed;
+      const wobble = Math.sin(t*0.0015 + idx)*6;
+      const r = g.radius + wobble;
+      const x = Math.cos(ang)*r;
+      const y = Math.sin(ang)*r*0.55; // ellipse for depth
+      g.el.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+      g.el.style.fontSize = (14 + (idx%4)*2) + 'px';
+      g.el.style.opacity = 0.55 + 0.45*Math.sin(t*0.001 + idx);
+    });
+    requestAnimationFrame(animateGlyphs);
+  }
+  requestAnimationFrame(animateGlyphs);
+
+  // 3) Allow the user to add their own text (their stroke)
+  let open = false;
+  btnStroke.addEventListener('click', ()=>{
+    open = !open;
+    stroke.style.display = open ? 'block' : 'none';
+    btnStroke.textContent = open ? 'Seal My Stroke' : 'Add My Stroke';
+    if(open){
+      if(stroke.innerText.trim().length === 0){
+        stroke.classList.add('hint');
+        stroke.innerText = 'Type your line here… (This becomes part of the living page)';
+        const sel = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(stroke);
+        range.collapse(false);
+        sel.removeAllRanges(); sel.addRange(range);
+      }
+      stroke.focus();
+    } else {
+      // seal: fade hint & infuse subtle glow
+      stroke.classList.remove('hint');
+      stroke.style.border = '1px solid #ffffff1f';
+      stroke.style.boxShadow = '0 0 20px #ffcf6a22, inset 0 0 30px #0008';
+    }
+  });
+
+  // optional: remove hint styling once user types
+  stroke.addEventListener('input', ()=>{ stroke.classList.remove('hint'); });
+
+})();
+</script></body>
+</html>
+    
+  </body>
+  
+</html>

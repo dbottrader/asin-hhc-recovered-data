@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>ASIN-HHC Glyph Engine v4.1 — Decode-Download Fix</title>
+
+<style>
+
+html,body{margin:0;font-family:system-ui,sans-serif;background:#000;color:#0ff;overflow:hidden;}
+
+h1{text-align:center;color:#6ff;margin:0.5rem 0;}
+
+#ui{max-width:900px;margin:auto;padding:1rem;}
+
+.panel{background:#010212;border-radius:16px;padding:1rem;margin-bottom:1rem;box-shadow:0 0 12px rgba(0,255,255,.15);}
+
+textarea,input,select,button{font:inherit;}
+
+textarea{width:100%;height:120px;}
+
+button{cursor:pointer;border:1px solid #0ff;border-radius:6px;padding:.35rem .75rem;background:#001;color:#0ff;}
+
+button.alt{background:#0ff;color:#000;}
+
+#glyph svg{max-width:100%;display:block;margin:auto;}
+
+#stats{color:#9ef;font-size:.8rem;margin-top:.25rem;}
+
+pre{white-space:pre-wrap;word-break:break-all;font-size:.8rem;color:#9ef;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌀 ASIN-HHC Glyph Engine v4.1 — Build / Decode / Download</h1>
+
+<div id="ui">
+
+  <div class="panel">
+
+    <label>Type:</label>
+
+    <select id="type">
+
+      <option value="1">0x1 – Proof-of-Interaction</option>
+
+      <option value="2" selected>0x2 – Reward Voucher</option>
+
+      <option value="3">0x3 – Delivery Ticket</option>
+
+      <option value="4">0x4 – Node Beacon</option>
+
+    </select>
+
+    <label>Issuer:</label>
+
+    <input id="issuer" value="1337"/>
+
+    <label>Payload (JSON)</label>
+
+    <textarea id="payload">{ "kind":"voucher","uid":"demo-user-1","points":42 }</textarea>
+
+    <div style="margin-top:.5rem;">
+
+      <button onclick="build()">Build Glyph</button>
+
+      <button class="alt" onclick="decodeGlyphFromSVG()">Decipher + Save</button>
+
+      <button class="alt" onclick="downloadSVG()">Download SVG</button>
+
+    </div>
+
+    <div id="stats"></div>
+
+  </div>
+
+  <div id="glyph" class="panel" style="min-height:420px;text-align:center;color:#0ff;">
+
+    <div>No glyph yet – click <b>Build Glyph</b></div>
+
+  </div>
+
+  <div class="panel">
+
+    <b>Decoded Frame</b>
+
+    <pre id="decoded"></pre>
+
+  </div>
+
+</div>
+
+<script>
+
+const PER_RING=128;
+
+function byteBits(b){return Array.from({length:8},(_,i)=>(b>>(7-i))&1);}
+
+function wordBits(v,n){return Array.from({length:n},(_,i)=>(v>>(n-1-i))&1);}
+
+function bitsToInt(bits,start,len){let v=0;for(let i=0;i<len;i++)v=(v<<1)|bits[start+i];return v>>>0;}
+
+function crc16(bits){let crc=0xffff;
+
+  for(let i=0;i<bits.length;i+=8){let byte=0;
+
+    for(let b=0;b<8&&i+b<bits.length;b++)byte=(byte<<1)|bits[i+b];
+
+    crc^=byte<<8;for(let k=0;k<8;k++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xffff;}
+
+  }return crc&0xffff;}
+
+function layout(bits){const rings=[];for(let i=0;i<bits.length;i+=PER_RING)rings.push(bits.slice(i,i+PER_RING));
+
+  if(rings.length>=2){rings[1][0]=1;rings[1][1]=1;rings[1][2]=1;}return rings;}
+
+function polar(cx,cy,r0,r1,a0,a1){const P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+
+  const [x0,y0]=P(r0,a0),[x1,y1]=P(r0,a1),[X0,Y0]=P(r1,a0),[X1,Y1]=P(r1,a1);
+
+  const large=(a1-a0)>Math.PI?1:0;
+
+  return`M${x0} ${y0}A${r0} ${r0} 0 ${large} 1 ${x1} ${y1}L${X1} ${Y1}A${r1} ${r1} 0 ${large} 0 ${X0} ${Y0}Z`;}
+
+function render(rings,size=560,hueShift=0){
+
+  const cx=size/2,cy=size/2,contentR=size*0.46,ringW=contentR/rings.length;
+
+  let paths="";
+
+  for(let r=0;r<rings.length;r++){
+
+    const ring=rings[r],r0=size*0.04+r*ringW,r1=r0+ringW*0.72;
+
+    for(let i=0;i<ring.length;i++)if(ring[i]){
+
+      const a0=(2*Math.PI*i)/PER_RING,a1=(2*Math.PI*(i+1))/PER_RING;
+
+      const hue=(i/PER_RING)*360+hueShift;
+
+      paths+=`<path d="${polar(cx,cy,r0,r1,a0,a1)}" fill="hsl(${hue},100%,60%)"/>`;
+
+    }
+
+  }
+
+  return `<svg id="canvas" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+
+    <rect width="${size}" height="${size}" fill="#000"/>${paths}</svg>`;
+
+}
+
+let ringsGlobal=[],bitsGlobal=[];
+
+function build(){
+
+  const type=Number(document.getElementById("type").value);
+
+  const issuer=Number(document.getElementById("issuer").value)&0xffff;
+
+  const payload=document.getElementById("payload").value;
+
+  const bytes=new TextEncoder().encode(payload);
+
+  const bits=[...wordBits(0xa55a,16),...wordBits(1,4),...wordBits(type,4),...wordBits(issuer,16),
+
+    ...wordBits(Math.floor(Date.now()/3600000)&0xfff,12),
+
+    ...wordBits(Math.floor(Math.random()*0xfff),12),
+
+    ...wordBits(bytes.length,12)];
+
+  bytes.forEach(b=>bits.push(...byteBits(b)));
+
+  const crc=crc16(bits);bits.push(...wordBits(crc,16));
+
+  const rings=layout(bits);
+
+  const svg=render(rings);
+
+  document.getElementById("glyph").innerHTML=svg;
+
+  window._svg=svg;ringsGlobal=rings;bitsGlobal=bits;
+
+  const decoded={header:"0xA55A",version:1,type,issuer,len:bytes.length,crc:"0x"+crc.toString(16).toUpperCase(),payload};
+
+  document.getElementById("decoded").textContent=JSON.stringify(decoded,null,2);
+
+  document.getElementById("stats").textContent=`Bits ${bits.length} | Rings ${rings.length} | Wedges ${PER_RING}`;
+
+}
+
+function downloadSVG(fileName="asin-hhc-glyph.svg"){
+
+  if(!window._svg){alert("No SVG to download");return;}
+
+  const blob=new Blob([window._svg],{type:"image/svg+xml"});
+
+  const a=document.createElement("a");
+
+  a.href=URL.createObjectURL(blob);
+
+  a.download=fileName;
+
+  a.click();
+
+  URL.revokeObjectURL(a.href);
+
+}
+
+function decodeGlyphFromSVG(){
+
+  const svgEl=document.querySelector("#glyph svg");
+
+  if(!svgEl){alert("No glyph loaded");return;}
+
+  const paths=[...svgEl.querySelectorAll("path")];
+
+  if(!paths.length){alert("No path data");return;}
+
+  const ringCount=ringsGlobal.length||6;const bits=[];const cx=280,cy=280;const ringW=(560*0.46)/ringCount;
+
+  paths.forEach(p=>{
+
+    const d=p.getAttribute("d");if(!d)return;
+
+    const m=d.match(/A\s([\d\.]+)\s[\d\.]+\s0\s\d\s1\s([\d\.\-]+)\s([\d\.\-]+)/);
+
+    if(!m)return;
+
+    const r=parseFloat(m[1]);
+
+    const ringIndex=Math.floor((r-560*0.04)/ringW);
+
+    const x=parseFloat(m[2]),y=parseFloat(m[3]);
+
+    const ang=(Math.atan2(y-cy,x-cx)+Math.PI*2)%(2*Math.PI);
+
+    const wedgeIndex=Math.floor((ang/(2*Math.PI))*PER_RING);
+
+    const idx=ringIndex*PER_RING+wedgeIndex;bits[idx]=1;
+
+  });
+
+  for(let i=0;i<bits.length;i++){if(bits[i]!==1)bits[i]=0;}
+
+  let p=0;const read=(n)=>{const v=bitsToInt(bits,p,n);p+=n;return v;};
+
+  const header=read(16),version=read(4),type=read(4),issuer=read(16),
+
+        epoch=read(12),nonce=read(12),len=read(12);
+
+  const payloadBits=bits.slice(p,p+len*8);p+=len*8;
+
+  const crc=read(16);
+
+  const streamNoCRC=bits.slice(0,p-16);
+
+  const crcCheck=crc16(streamNoCRC);
+
+  const payloadBytes=new Uint8Array(new Array(len).fill(0).map((_,i)=>bitsToInt(payloadBits,i*8,8)));
+
+  const payloadText=new TextDecoder().decode(payloadBytes);
+
+  const decoded={header:"0x"+header.toString(16).toUpperCase(),version,type:"0x"+type.toString(16).toUpperCase(),
+
+    issuer,epoch,nonce,len,crc:"0x"+crc.toString(16).toUpperCase(),crcValid:crc===crcCheck,payload:payloadText};
+
+  document.getElementById("decoded").textContent=JSON.stringify(decoded,null,2);
+
+  downloadSVG("decoded-glyph.svg"); // save decoded image automatically
+
+  alert("Glyph deciphered — CRC "+(crc===crcCheck?"valid ✅":"mismatch ⚠️")+"\nSVG saved as decoded-glyph.svg");
+
+}
+
+</script>
+
+</body>
+
+</html>

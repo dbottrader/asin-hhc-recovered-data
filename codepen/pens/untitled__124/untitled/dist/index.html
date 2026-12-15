@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN • Light Room v0.1 (432 Hz)</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #0f1620cc;
+    --text: #e6f1ff;
+    --muted: #9fb3c8;
+    --accent: #7ee787;
+    --glow: 0 0 24px rgba(126,231,135,0.35);
+  }
+  html,body { height:100%; margin:0; background: radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #091017 60%, #05080d 100%); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "SF Pro Display", Arial, sans-serif; color:var(--text); }
+  #wrap { position:fixed; inset:0; overflow:hidden; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hud {
+    position: absolute; left: 16px; top: 16px; padding: 14px 16px; border-radius: 16px;
+    background: var(--panel); backdrop-filter: blur(8px); box-shadow: var(--glow); max-width: 380px;
+  }
+  .hud h1 { margin:0 0 4px; font-size: 14px; letter-spacing: .18em; font-weight:700; text-transform: uppercase; color: var(--accent); }
+  .hud .sig { font-size: 12px; color: var(--muted); line-height:1.3; margin-bottom: 8px;}
+  .row { display:grid; grid-template-columns: 120px 1fr auto; gap: 8px; align-items: center; margin: 8px 0; }
+  .row label { font-size: 12px; color: var(--muted); }
+  .row input[type="range"] { width: 100%; }
+  .btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button, .pill {
+    cursor: pointer; border: 1px solid #213045; background: #0d1420; color: var(--text);
+    padding: 8px 12px; border-radius: 999px; font-weight:600; font-size: 12px;
+  }
+  button.primary { background:#132a1a; border-color:#1d5a31; color:#c9f7d1; box-shadow: var(--glow); }
+  .mini { font-size:11px; opacity:.85 }
+  .right {
+    position:absolute; right:16px; top:16px; display:flex; gap:8px; flex-direction:column; align-items:flex-end;
+  }
+  .badge {
+    background: var(--panel); padding:8px 12px; border-radius: 12px; font-size: 12px; color: var(--muted);
+    box-shadow: 0 0 0 1px #1a2737 inset;
+  }
+  .bottom {
+    position:absolute; left:50%; transform:translateX(-50%); bottom:12px; font-size:12px; color:#8fb4ffcc;
+    background:#0b1220a6; padding:6px 10px; border-radius:999px; border:1px solid #1a2a46;
+  }
+  .credit { position:absolute; right:16px; bottom:12px; font-size:11px; color:#7aa2f7aa }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="room"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Light Room v0.1</h1>
+    <div class="sig">
+      Form: Indra’s Net • Frequency: <span id="freqRead">432.0</span> Hz • Function: Resonant Chamber • Message: All is One ✨<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sigHash">—</span>
+    </div>
+
+    <div class="row">
+      <label for="freq">Base Frequency</label>
+      <input id="freq" type="range" min="360" max="528" step="0.1" value="432">
+      <div class="pill mini" id="freqLabel">432 Hz</div>
+    </div>
+
+    <div class="row">
+      <label for="harm">Harmonics (×)</label>
+      <input id="harm" type="range" min="1" max="6" step="0.01" value="3.00">
+      <div class="pill mini" id="harmLabel">×3.00</div>
+    </div>
+
+    <div class="row">
+      <label for="intensity">Intensity</label>
+      <input id="intensity" type="range" min="0" max="1" step="0.001" value="0.75">
+      <div class="pill mini" id="intensityLabel">0.75</div>
+    </div>
+
+    <div class="row">
+      <label for="spin">Kaleidoscope Spin</label>
+      <input id="spin" type="range" min="-0.8" max="0.8" step="0.001" value="0.12">
+      <div class="pill mini" id="spinLabel">0.12</div>
+    </div>
+
+    <div class="row">
+      <label for="zoom">Zoom</label>
+      <input id="zoom" type="range" min="0.4" max="2.5" step="0.001" value="1.0">
+      <div class="pill mini" id="zoomLabel">1.00×</div>
+    </div>
+
+    <div class="row">
+      <label for="spokes">Radial Spokes</label>
+      <input id="spokes" type="range" min="3" max="24" step="1" value="12">
+      <div class="pill mini" id="spokesLabel">12</div>
+    </div>
+
+    <div class="row">
+      <label for="points">Spiral Points</label>
+      <input id="points" type="range" min="400" max="4000" step="1" value="1200">
+      <div class="pill mini" id="pointsLabel">1200</div>
+    </div>
+
+    <div class="btns">
+      <button class="primary" id="play">Play 432 Hz</button>
+      <button id="pause">Pause</button>
+      <button id="fullscreen">Fullscreen</button>
+      <button id="save">Save Seed</button>
+      <button id="toggleFoL">FoL</button>
+      <button id="toggleMesh">Mesh</button>
+      <button id="toggleUI">Hide UI (H)</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge">φ = 137.507764° • Seed Hz = 432 • Love-bias: On</div>
+    <div class="badge">Shortcuts: Space • F • ←/→ • ↑/↓ • H • R</div>
+  </div>
+
+  <div class="bottom">Light Room projects a coherent field by superimposing phyllotaxis, flower-of-life, and kaleidoscopic rotation—entrained to the selected base frequency and its harmonics.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #3.5 Light Room Chamber</div>
+</div>
+
+<script>
+/** ———————————————————————————————————————————————————————————
+ * ASIN • Light Room v0.1 — Immersive Resonance Chamber (Single file)
+ * Layers: Phyllotaxis Mesh + Flower-of-Life + Kaleidoscope Spin
+ * Audio: WebAudio Oscillator (Base) + Gain-mixed Harmonics (×mult)
+ * ——————————————————————————————————————————————————————————— */
+
+// ===== Utilities =====
+const $ = sel => document.querySelector(sel);
+const byId = id => document.getElementById(id);
+
+const BIN_KEY = "11111101001.1001.1001"; // 2025-09-09
+const GOLDEN_ANGLE = (137.507764 * Math.PI) / 180;
+
+function hashSignature(seed) {
+  // Lightweight non-crypto visual signature for session provenance
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+}
+
+// ===== Canvas Setup =====
+const canvas = byId("room");
+const ctx = canvas.getContext("2d", { alpha: false });
+let W = 0, H = 0, DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+
+function resize() {
+  W = canvas.clientWidth * DPR;
+  H = canvas.clientHeight * DPR;
+  canvas.width = W;
+  canvas.height = H;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ===== State =====
+const state = {
+  freq: 432,
+  harmonics: 3.0,
+  intensity: 0.75,
+  spin: 0.12,
+  zoom: 1.0,
+  spokes: 12,
+  points: 1200,
+  showFoL: true,
+  showMesh: true,
+  theta: 0,
+};
+
+// ===== UI Bindings =====
+function bindRange(id, onChange, fmt = v => v) {
+  const el = byId(id);
+  const lab = byId(id + "Label");
+  const read = (el) => {
+    const val = parseFloat(el.value);
+    lab.textContent = fmt(val);
+    onChange(val);
+  };
+  el.addEventListener('input', () => read(el));
+  read(el);
+}
+bindRange('freq', v => { state.freq = v; byId('freqRead').textContent = v.toFixed(1); }, v => `${v.toFixed(1)} Hz`);
+bindRange('harm', v => state.harmonics = v, v => `×${v.toFixed(2)}`);
+bindRange('intensity', v => state.intensity = v, v => v.toFixed(2));
+bindRange('spin', v => state.spin = v, v => v.toFixed(2));
+bindRange('zoom', v => state.zoom = v, v => `${v.toFixed(2)}×`);
+bindRange('spokes', v => state.spokes = v, v => `${v|0}`);
+bindRange('points', v => state.points = v, v => `${v|0}`);
+
+byId('toggleFoL').addEventListener('click', () => state.showFoL = !state.showFoL);
+byId('toggleMesh').addEventListener('click', () => state.showMesh = !state.showMesh);
+
+// ===== WebAudio =====
+let AC, baseOsc, gains = [], master;
+let isPlaying = false;
+
+function ensureAudio() {
+  if (AC) return;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain();
+  master.gain.value = 0.0001; // start muted, ramp in
+  master.connect(AC.destination);
+
+  // Base oscillator
+  baseOsc = AC.createOscillator();
+  baseOsc.type = 'sine';
+  baseOsc.frequency.value = state.freq;
+  baseOsc.connect(master);
+  baseOsc.start();
+
+  // Harmonics (2..N)
+  for (let i = 2; i <= 8; i++) {
+    const o = AC.createOscillator();
+    const g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.value = state.freq * i;
+    g.gain.value = 0; // dynamic
+    o.connect(g).connect(master);
+    o.start();
+    gains.push({ i, o, g });
+  }
+}
+
+function updateAudioParams() {
+  if (!AC) return;
+  const t = AC.currentTime;
+  baseOsc.frequency.exponentialRampToValueAtTime(Math.max(1, state.freq), t + 0.05);
+
+  // distribute harmonic energy according to "harmonics" multiplier
+  const targetHarmonics = Math.max(1.0, state.harmonics);
+  const maxH = Math.min(8, Math.floor(targetHarmonics + 1e-6));
+  gains.forEach(({i, o, g}) => {
+    o.frequency.exponentialRampToValueAtTime(Math.max(1, state.freq * i), t + 0.05);
+    const active = i <= maxH;
+    const base = state.intensity * 0.08;
+    const falloff = 1 / (i*i);
+    const target = active ? base * falloff : 0.00001;
+    g.gain.exponentialRampToValueAtTime(Math.max(0.00001, target), t + 0.08);
+  });
+  // master follows intensity
+  const masterTarget = isPlaying ? (0.25 * Math.max(0.05, state.intensity)) : 0.0001;
+  master.gain.exponentialRampToValueAtTime(masterTarget, t + 0.12);
+}
+
+// Controls
+byId('play').addEventListener('click', async () => {
+  ensureAudio();
+  if (AC.state === 'suspended') await AC.resume();
+  isPlaying = true;
+  updateAudioParams();
+});
+byId('pause').addEventListener('click', async () => {
+  if (!AC) return;
+  isPlaying = false;
+  updateAudioParams();
+});
+
+['freq','harm','intensity'].forEach(id => {
+  byId(id).addEventListener('input', updateAudioParams);
+});
+
+// Fullscreen
+byId('fullscreen').addEventListener('click', () => {
+  const el = document.documentElement;
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+// Toggle UI
+const panel = byId('panel');
+byId('toggleUI').addEventListener('click', () => panel.classList.toggle('hidden'));
+
+// Save Seed
+byId('save').addEventListener('click', () => {
+  const seed = {
+    device: "ASIN Light Room v0.1",
+    key: BIN_KEY,
+    t: new Date().toISOString(),
+    state: {...state}
+  };
+  const blob = new Blob([JSON.stringify(seed, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ASIN_LightRoom_seed_${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// ===== Rendering =====
+function drawFlowerOfLife(cx, cy, r, rings = 4) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = Math.max(1, r * 0.002);
+  for (let i = 0; i <= rings; i++) {
+    const rr = r * (i / rings);
+    // 6-fold symmetry
+    for (let k = 0; k < 6; k++) {
+      const a = (k * Math.PI) / 3;
+      const x = cx + Math.cos(a) * rr;
+      const y = cy + Math.sin(a) * rr;
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(126,231,135,${0.08 + 0.06 * (1 - i/rings)})`;
+      ctx.arc(x, y, rr, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawSpiralMesh(cx, cy, maxR, points, spokes, zoom, thetaBase) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(thetaBase);
+  ctx.scale(zoom, zoom);
+
+  const step = maxR / Math.sqrt(points);
+  let ang = 0;
+  const dotBase = Math.max(0.6, maxR * 0.0025);
+
+  for (let n = 0; n < points; n++) {
+    const r = step * Math.sqrt(n);
+    ang = n * GOLDEN_ANGLE;
+    const x = Math.cos(ang) * r;
+    const y = Math.sin(ang) * r;
+
+    // lattice spokes (subtle lines)
+    if (spokes > 0 && n % Math.floor(points/spokes) === 0) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = 'rgba(126,231,135,0.06)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // point
+    const d = dotBase * (1 + 0.35 * Math.sin(n * 0.013 + thetaBase * 3));
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(126,231,135,${0.10 + 0.35 * Math.sin(n * 0.003 + thetaBase)})`;
+    ctx.arc(x, y, d, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.032, (t - last) / 1000);
+  last = t;
+
+  // spin controlled by state.spin and audio intensity
+  state.theta += state.spin * dt;
+
+  // background
+  ctx.fillStyle = '#070b11';
+  ctx.fillRect(0, 0, W, H);
+
+  // kaleidoscope: render into rotating layers
+  const cx = W / 2, cy = H / 2;
+  const baseR = Math.min(W, H) * 0.44;
+
+  // back bloom
+  ctx.save();
+  const grd = ctx.createRadialGradient(cx, cy, baseR*0.05, cx, cy, baseR*1.2);
+  grd.addColorStop(0.0, 'rgba(20,40,60,0.35)');
+  grd.addColorStop(1.0, 'rgba(5,10,16,0.0)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  // layers
+  if (state.showFoL) drawFlowerOfLife(cx, cy, baseR * 0.95, 6);
+
+  if (state.showMesh) {
+    drawSpiralMesh(cx, cy, baseR, state.points|0, state.spokes|0, state.zoom, state.theta);
+    // mirrored kaleidoscope arms
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-state.theta * 0.7);
+    for (let k = 0; k < 6; k++) {
+      ctx.save();
+      ctx.rotate((k * Math.PI) / 3);
+      ctx.scale(1, (k % 2 === 0) ? 1 : -1);
+      ctx.globalAlpha = 0.22;
+      drawSpiralMesh(0, 0, baseR*0.78, (state.points*0.6)|0, (state.spokes*0.6)|0, state.zoom*0.9, -state.theta*1.2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // center pulse
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const pulse = 0.45 + 0.45 * Math.sin((t/1000) * (state.freq/8));
+  ctx.beginPath();
+  ctx.fillStyle = `rgba(126,231,135,${0.10 + 0.15*pulse})`;
+  ctx.arc(cx, cy, Math.max(2, baseR * 0.06 * (0.8 + 0.4*pulse)), 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ===== Signature
+const signatureSeed = `ASIN|LightRoom|${BIN_KEY}|${new Date().toISOString()}`;
+byId('sigHash').textContent = hashSignature(signatureSeed);
+
+// ===== Keyboard Shortcuts
+window.addEventListener('keydown', (e) => {
+  if (e.key === ' ') {
+    e.preventDefault();
+    if (!isPlaying) byId('play').click(); else byId('pause').click();
+  } else if (e.key.toLowerCase() === 'f') {
+    byId('fullscreen').click();
+  } else if (e.key.toLowerCase() === 'h') {
+    byId('toggleUI').click();
+  } else if (e.key.toLowerCase() === 'r') {
+    // reset view
+    ['spin','zoom'].forEach(id => {
+      const el = byId(id);
+      el.value = el.defaultValue;
+      el.dispatchEvent(new Event('input'));
+    });
+  } else if (e.key === 'ArrowLeft') {
+    const el = byId('spin');
+    el.value = (+el.value - 0.02).toString();
+    el.dispatchEvent(new Event('input'));
+  } else if (e.key === 'ArrowRight') {
+    const el = byId('spin');
+    el.value = (+el.value + 0.02).toString();
+    el.dispatchEvent(new Event('input'));
+  } else if (e.key === 'ArrowUp') {
+    const el = byId('zoom');
+    el.value = Math.min(+el.value + 0.05, +el.max).toString();
+    el.dispatchEvent(new Event('input'));
+  } else if (e.key === 'ArrowDown') {
+    const el = byId('zoom');
+    el.value = Math.max(+el.value - 0.05, +el.min).toString();
+    el.dispatchEvent(new Event('input'));
+  }
+});
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

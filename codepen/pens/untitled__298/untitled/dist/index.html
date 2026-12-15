@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!--
+ASIN VR: Light Chimes – Kid Mode (v0.1)
+- Goals: Headset + non‑VR screen mode, gentle audio, geometry from CC data, safe + kid friendly.
+- Controls (VR):
+  • Right trigger: toggle “Light Chimes” (triad pad)
+  • Left trigger: cycle geometry scenes (FOL, Spiral, Arecibo sky)
+  • Left thumbstick: tempo − / +
+  • Right thumbstick: base Hz − / + (bounded 220–528)
+- Controls (Screen):
+  • Space: toggle chimes
+  • [ / ] : base Hz − / +
+  • , / . : tempo − / +
+  • 1..4 : switch scenes
+- Paste this into CodePen (HTML panel). Code uses native ES modules; add no extra JS.
+- Works on desktop/mobile (screen mode) and on WebXR‑capable browsers for VR headsets.
+--><html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIN VR: Light Chimes — Kid Mode</title>
+  <style>
+    :root { --bg:#060a12; --fg:#e8f7ff; }
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 30%, #0b1630, #04070e);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--fg)}
+    #ui{position:fixed;inset:12px auto auto 12px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+    #ui h1{font-size:16px;margin:.2rem 0}
+    #ui .row{display:flex;gap:8px;align-items:center;margin:.25rem 0}
+    #ui label{opacity:.9}
+    #ui input[type="range"]{width:160px}
+    #help{position:fixed;right:12px;bottom:12px;opacity:.75;font-size:12px}
+    canvas{display:block}
+    .btn{padding:6px 10px;border-radius:10px;border:1px solid #4b5b7c;background:#0e1a33;color:#cfe9ff;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <h1>ASIN • Light Chimes VR</h1>
+    <div class="row"><label>Scene:</label>
+      <select id="sceneSel">
+        <option value="fol">Flower of Life</option>
+        <option value="spiral">Phyllotaxis Spiral</option>
+        <option value="arecibo">Arecibo Sky</option>
+        <option value="kid">Kid Scribble Field</option>
+      </select>
+      <button id="toggle" class="btn">▶ Play</button>
+    </div>
+    <div class="row"><label>Base Hz</label><input id="hz" type="range" min="220" max="528" value="432" step="1"><span id="hzv">432</span></div>
+    <div class="row"><label>Tempo</label><input id="tempo" type="range" min="40" max="160" value="90" step="1"><span id="tempov">90</span></div>
+    <div class="row"><label>Child‑Safe</label><input id="kidmode" type="checkbox" checked><small>&nbsp;soft volume & blur</small></div>
+    <div class="row"><button id="enterVR" class="btn">Enter VR</button><button id="loadMatrix" class="btn">Load 23×73</button></div>
+  </div>
+  <div id="help">VR: RT trigger=play, LT trigger=next scene, sticks: Hz/Tempo</div>
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+    import { XRButton } from 'https://unpkg.com/three@0.160.0/examples/jsm/webxr/XRButton.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+    /* ———————————— Core Scene ———————————— */
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x03060c);
+    const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.01, 200);
+    camera.position.set(0, 1.4, 3);
+    const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(devicePixelRatio);
+    renderer.xr.enabled = true;
+    document.body.appendChild(renderer.domElement);const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor=.05;
+
+// Lights
+const hemi = new THREE.HemisphereLight(0x7cb6ff, 0x080814, 0.6); scene.add(hemi);
+const dir = new THREE.DirectionalLight(0xffffff, 0.5); dir.position.set(2,3,1); scene.add(dir);
+
+// Bloom-ish cheap glow via additive sprites
+const glowMat = new THREE.MeshBasicMaterial({ color:0x7fd6ff, transparent:true, opacity:0.35 });
+
+/* ———————————— Geometry Builders ———————————— */
+const group = new THREE.Group(); scene.add(group);
+
+function clearGroup(){ while(group.children.length) group.remove(group.children[0]); }
+
+// Flower of Life nodes on a plane grid, then spherify
+function buildFOL(){
+  clearGroup();
+  const nodes = [];
+  const R = 1.6; // sphere radius
+  const step = 0.5;
+  for(let q=-6;q<=6;q++){
+    for(let r=-6;r<=6;r++){
+      // hex grid axial coords → cartesian
+      const x = (Math.sqrt(3)*q + Math.sqrt(3)/2*r) * step;
+      const y = (3/2*r) * step;
+      const z = 0;
+      // keep points near lattice circles (approximate FOL petals)
+      const d = Math.hypot(x,y);
+      const near = Math.abs((d % step) - step*0.5) < 0.12;
+      if(near){ nodes.push(new THREE.Vector3(x,y,z)); }
+    }
+  }
+  const sphere = nodes.map(v=>v.clone().setLength(R));
+  addPoints(sphere, 0x89e1ff);
+}
+
+// Phyllotaxis spiral (Vogel model) mapped to sphere bands
+function buildSpiral(){
+  clearGroup();
+  const pts=[]; const n=1800; const R=1.6; const g=(Math.PI*(3-Math.sqrt(5))); // golden angle
+  for(let i=0;i<n;i++){
+    const r = Math.sqrt(i)/Math.sqrt(n);
+    const ang = i*g;
+    const x = r*Math.cos(ang), y=r*Math.sin(ang);
+    const v = new THREE.Vector3(x, y, 0).multiplyScalar(1.6);
+    v.setLength(R*(0.3+0.7*(i/n))); // push later points outward
+    pts.push(v);
+  }
+  addPoints(pts, 0xe5ffd1);
+}
+
+// Arecibo matrix (23x73) projected onto inside of a sphere as emissive pixels
+let matrixA = null; // set via loader
+function buildAreciboSky(){
+  clearGroup();
+  const R = 1.8; const rows = matrixA? matrixA.length : 23; const cols = matrixA? matrixA[0].length : 73;
+  for(let i=0;i<rows;i++){
+    for(let j=0;j<cols;j++){
+      const on = matrixA? matrixA[i][j]===1 : ((i+j)%11===0);
+      if(!on) continue;
+      const u = j/(cols-1), v = i/(rows-1);
+      const theta = u*Math.PI*2; // azimuth
+      const phi = v*Math.PI; // polar
+      const pos = new THREE.Vector3(
+        Math.sin(phi)*Math.cos(theta),
+        Math.cos(phi),
+        Math.sin(phi)*Math.sin(theta)
+      ).multiplyScalar(R);
+      addGlowDot(pos, 0x7fd6ff, 0.035);
+    }
+  }
+}
+
+// Kid “scribble field” — accepts freehand inputs later; now procedurally doodles
+function buildKid(){
+  clearGroup();
+  const R=1.6; const lines=60; const geo = new THREE.BufferGeometry();
+  for(let k=0;k<lines;k++){
+    const pts=[]; const turns=5+Math.floor(Math.random()*5);
+    for(let t=0;t<240;t++){
+      const a = t/240*Math.PI*2*turns + k*0.3;
+      const h = Math.sin(t/240*Math.PI*2)*0.5 + 0.5; // -1..1 → 0..1
+      const r = 0.6 + 0.4*Math.sin(a*0.7 + k);
+      const x = r*Math.cos(a), y = r*Math.sin(a), z = 0;
+      const v = new THREE.Vector3(x,y,z).setLength(R*(0.2+0.8*h));
+      pts.push(v.clone());
+    }
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const m = new THREE.LineBasicMaterial({ color:0x88ffcc, transparent:true, opacity:.35 });
+    const line = new THREE.Line(g,m); group.add(line);
+  }
+}
+
+function addPoints(vecs, color){
+  const geo = new THREE.BufferGeometry().setFromPoints(vecs);
+  const sizes = new Float32Array(vecs.length).fill(8);
+  geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+  const mat = new THREE.PointsMaterial({ size:0.02, color, transparent:true, opacity:.85 });
+  const pts = new THREE.Points(geo, mat); group.add(pts);
+  // extra glow sprites
+  vecs.forEach(v=> addGlowDot(v, color, 0.03));
+}
+function addGlowDot(v,color,size){
+  const geom = new THREE.SphereGeometry(size, 12, 12);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent:true, opacity:.6 });
+  const m = new THREE.Mesh(geom, mat); m.position.copy(v); group.add(m);
+}
+
+/* ———————————— Audio: Light Chimes ———————————— */
+const AudioCtx = window.AudioContext||window.webkitAudioContext; let actx, master, playing=false;
+const SAFE_DB = -12; // headroom
+const BASES = { just:[1,5/4,3/2], tet:[1, Math.pow(2,4/12), Math.pow(2,7/12)], penta:[1,9/8,3/2] };
+function dbToGain(db){ return Math.pow(10, db/20); }
+function startAudio(){ if(!actx){ actx=new AudioCtx(); master=actx.createGain(); master.gain.value = dbToGain(SAFE_DB); master.connect(actx.destination);} }
+function playChord(base=432, mode='just'){
+  startAudio(); stopChord();
+  const ratios = BASES.just; const freqs = ratios.map(r=>base*r);
+  const g = actx.createGain(); g.gain.value = (kidmode.checked? 0.05:0.08); g.connect(master);
+  const nodes=[]; freqs.forEach(f=>{ const o=actx.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(g); o.start(); nodes.push(o); });
+  // simple ADSR
+  g.gain.setValueAtTime(0, actx.currentTime);
+  g.gain.linearRampToValueAtTime(kidmode.checked?0.05:0.08, actx.currentTime+0.8);
+  let tempo = parseInt(tempoRange.value,10)||90; let idx=0; let alive=true;
+  const seq = setInterval(()=>{ if(!alive) return; const t = actx.currentTime; const bump = 0.012; g.gain.setTargetAtTime((kidmode.checked?0.05:0.08)+bump, t, 0.01); g.gain.setTargetAtTime(kidmode.checked?0.05:0.08, t+0.08, 0.04); idx=(idx+1)%3; }, 60000/tempo);
+  playing = { nodes, g, seq, alive:true, stop:()=>{ alive=false; clearInterval(seq); g.gain.linearRampToValueAtTime(0, actx.currentTime+0.3); setTimeout(()=>{ nodes.forEach(n=>n.stop()); g.disconnect(); }, 350);} };
+}
+function stopChord(){ if(playing){ playing.stop(); playing=false; } }
+
+/* ———————————— UI Wiring ———————————— */
+const hzRange = document.getElementById('hz'); const hzVal=document.getElementById('hzv'); hzVal.textContent=hzRange.value;
+const tempoRange = document.getElementById('tempo'); const tempoVal=document.getElementById('tempov'); tempoVal.textContent=tempoRange.value;
+const kidmode = document.getElementById('kidmode');
+hzRange.oninput = ()=>{ hzVal.textContent=hzRange.value; if(playing) { playChord(parseFloat(hzRange.value)); } };
+tempoRange.oninput = ()=>{ tempoVal.textContent=tempoRange.value; };
+
+const sceneSel = document.getElementById('sceneSel');
+function rebuild(){ const v = sceneSel.value; if(v==='fol') buildFOL(); else if(v==='spiral') buildSpiral(); else if(v==='arecibo') buildAreciboSky(); else buildKid(); }
+sceneSel.onchange = rebuild; rebuild();
+
+document.getElementById('toggle').onclick = ()=>{ if(playing){ stopChord(); document.getElementById('toggle').textContent='▶ Play'; } else { playChord(parseFloat(hzRange.value)); document.getElementById('toggle').textContent='■ Stop'; } };
+
+// Load 23×73 matrix from a prompt (paste 0/1 lines or JSON)
+document.getElementById('loadMatrix').onclick = async ()=>{
+  const txt = prompt('Paste 23×73 (0/1) or JSON [[..]]'); if(!txt) return;
+  function parseMatrix(t){ try{ if(t.trim().startsWith('[')) return JSON.parse(t); }catch(e){}
+    const rows = t.trim().split(/\n+/).map(r=>r.trim().replace(/\s+/g,''));
+    return rows.map(r=>[...r].map(c=>c==='1'?1:0)); }
+  matrixA = parseMatrix(txt); rebuild();
+};
+
+// VR button
+const vrBtn = XRButton.createButton(renderer, { requiredFeatures: ['local-floor'] });
+document.getElementById('enterVR').onclick = ()=> vrBtn.onclick();
+document.body.appendChild(vrBtn); vrBtn.style.display='none';
+
+// VR controller input (triggers + sticks)
+const controllerR = renderer.xr.getController(0); const controllerL = renderer.xr.getController(1);
+controllerR.addEventListener('selectstart',()=>{ if(playing) stopChord(); else playChord(parseFloat(hzRange.value)); });
+controllerL.addEventListener('selectstart',()=>{ const i = (['fol','spiral','arecibo','kid'].indexOf(sceneSel.value)+1)%4; sceneSel.value = ['fol','spiral','arecibo','kid'][i]; rebuild(); });
+
+scene.add(controllerR); scene.add(controllerL);
+
+// Animate
+let t=0; function animate(){
+  requestAnimationFrame(animate);
+  t+=0.005; group.rotation.y += 0.0015; group.rotation.x = Math.sin(t*0.8)*0.1;
+  controls.update(); renderer.render(scene, camera);
+}
+animate();
+
+// Resize
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// Keyboard controls
+addEventListener('keydown', (e)=>{
+  if(e.code==='Space'){ document.getElementById('toggle').click(); }
+  if(e.key==='['){ hzRange.value = Math.max(220, parseInt(hzRange.value,10)-1); hzRange.oninput(); }
+  if(e.key===']'){ hzRange.value = Math.min(528, parseInt(hzRange.value,10)+1); hzRange.oninput(); }
+  if(e.key===','){ tempoRange.value = Math.max(40, parseInt(tempoRange.value,10)-1); tempoRange.oninput(); }
+  if(e.key==='.') { tempoRange.value = Math.min(160, parseInt(tempoRange.value,10)+1); tempoRange.oninput(); }
+  if(['1','2','3','4'].includes(e.key)){ sceneSel.value = ['fol','spiral','arecibo','kid'][parseInt(e.key)-1]; rebuild(); }
+});
+
+// Child‑safe visuals: soft blur overlay in kid mode (screen only)
+const blur = document.createElement('div'); blur.style.cssText='pointer-events:none;position:fixed;inset:0;backdrop-filter:blur(1.2px);opacity:.8;transition:.3s;';
+document.body.appendChild(blur);
+kidmode.onchange = ()=>{ blur.style.opacity = kidmode.checked? '.8' : '0'; startAudio(); master.gain.value = dbToGain(kidmode.checked? -16 : -12); };
+
+  </script>
+</body>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>
+    
+  </body>
+  
+</html>

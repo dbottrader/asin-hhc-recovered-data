@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>MERKABA💡🏋️</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>ASIN Device #5 — Merkabah Resonator</title>
+<style>
+  :root{
+    --bg:#0a0f15;--ink:#e7f2ff;--soft:#93d2ff;--accent:#55cfff;
+    --panel:#0f1823;--line:#1b2a3d;--good:#9af2c1;--warn:#ffd38a;
+  }
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji;}
+  .wrap{max-width:1100px;margin:24px auto;padding:0 16px;}
+  h1{font-size:28px;margin:8px 0 4px;line-height:1.2}
+  .sub{opacity:.75;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0}
+  input[type="number"], select, button, input[type="text"]{
+    background:#0b1320;border:1px solid #1e2b40;color:var(--ink);
+    border-radius:8px;padding:8px 10px;min-height:36px;
+  }
+  input[type="range"]{width:140px}
+  button{cursor:pointer}
+  .small{font-size:12px;opacity:.8}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  canvas{width:100%;height:560px;background:radial-gradient(1200px circle at 70% 30%, #0f2033 0,#0b1320 40%, #08101a 100%)}
+  .badge{display:inline-flex;align-items:center;gap:.5em;background:#0b1728;border:1px solid #203048;border-radius:999px;padding:.35em .7em;margin-right:.5em}
+  .ok{color:var(--good)} .warn{color:var(--warn)}
+  .footer{opacity:.65;margin-top:8px}
+</style>
+
+<div class="wrap">
+  <h1>Device #5 — Merkabah Resonator <span class="badge">Seed-of-Life • 432 Hz</span></h1>
+  <div class="sub">Counter-rotating star-tetrahedron (2D hexagram projection) coupled to sacred audio ratios. Breath &amp; mic resonance modulate light.</div>
+
+  <div class="grid">
+    <!-- Controls -->
+    <div class="card">
+      <div class="row"><button id="start">Start</button><button id="stop">Stop</button><button id="pulse">One Pulse</button></div>
+      <label>Base (Hz)
+        <input id="baseHz" type="number" value="432" step="1" min="20" max="960"/>
+      </label>
+      <label>Chord set
+        <select id="chordSet">
+          <option value="1,1.25,1.5,2">Sacred 432 (1, 5/4, 3/2, 2)</option>
+          <option value="1,1.3333333,1.6666666,2">Perfect 3rds/5ths (1, 4/3, 5/3, 2)</option>
+          <option value="1,1.2,1.5,1.8">Pentatonic-ish (1, 6/5, 3/2, 9/5)</option>
+        </select>
+      </label>
+      <label>Gain <input id="gain" type="range" min="0" max="1" step="0.01" value=".25"></label>
+      <label>Spin speed <input id="speed" type="range" min="0" max="1" step="0.001" value=".33"></label>
+      <label>Breath (Hz) <input id="breathHz" type="range" min=".02" max=".25" step=".005" value=".09"></label>
+      <label>Glow amount <input id="glow" type="range" min="0" max="1" step=".01" value=".55"></label>
+      <label>Mic reactive
+        <div class="row">
+          <button id="micBtn">Enable Mic</button>
+          <span id="micStatus" class="small">off</span>
+        </div>
+      </label>
+      <div class="row">
+        <button id="exportPng">Export PNG</button>
+        <button id="resetView">Reset View</button>
+      </div>
+      <hr style="border-color:#203048">
+      <div class="small">Tip: Start → tweak speed, breath, and base Hz. Each triangle spins in opposite phase; glow &amp; stroke breathe at the base rate.</div>
+    </div>
+
+    <!-- Viz -->
+    <div class="card"><canvas id="viz" width="1024" height="640"></canvas>
+      <div class="footer small">© ASIN • Harmony • Love &amp; Light</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- Audio core ----------
+  const AC = (window.AudioContext||window.webkitAudioContext);
+  let ctx, master, oscs=[], envs=[];
+  const NUM_VOICES = 4;
+
+  function initAudio(){
+    if(ctx) return;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0.0; master.connect(ctx.destination);
+    for(let i=0;i<NUM_VOICES;i++){
+      const o = ctx.createOscillator(); o.type = (i%2? 'sine':'triangle');
+      const g = ctx.createGain(); g.gain.value = 0.0;
+      o.connect(g).connect(master); o.start();
+      oscs.push(o); envs.push(g);
+    }
+  }
+  function setChord(base, ratios){
+    ratios.forEach((r,i)=>{ if(oscs[i]) oscs[i].frequency.setTargetAtTime(base*r, ctx.currentTime, .02); });
+  }
+  function setGain(g){ if(master){ master.gain.setTargetAtTime(g, ctx.currentTime, .05); } }
+  function pulse(ms=850){
+    if(!ctx) return;
+    const now = ctx.currentTime; envs.forEach((g,i)=>{
+      const t = now + i*.02;
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(0.35, t+.06);
+      g.gain.exponentialRampToValueAtTime(0.001, t + ms/1000);
+    });
+  }
+
+  // ---------- Mic reactive ----------
+  let micOn=false, micLevel=0, analyser;
+  async function enableMic(){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const src = ctx.createMediaStreamSource(stream);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+      src.connect(analyser); micOn=true; document.querySelector('#micStatus').textContent='on';
+    }catch(e){ alert('Mic not available: '+e.message); }
+  }
+  function sampleMic(){
+    if(!analyser) return 0;
+    const arr = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(arr);
+    let sum=0; for(let i=0;i<arr.length;i++){ const v=(arr[i]-128)/128; sum+=v*v; }
+    micLevel = Math.sqrt(sum/arr.length); // 0..~0.5
+    return micLevel;
+  }
+
+  // ---------- UI refs ----------
+  const $ = s=>document.querySelector(s);
+  const baseHz = $('#baseHz');
+  const chordSet = $('#chordSet');
+  const gain = $('#gain');
+  const speed = $('#speed');
+  const breathHz = $('#breathHz');
+  const glow = $('#glow');
+
+  $('#start').onclick = ()=>{ initAudio(); setGain(parseFloat(gain.value)); };
+  $('#stop').onclick  = ()=>{ if(ctx) setGain(0); };
+  $('#pulse').onclick = ()=>{ initAudio(); pulse(); };
+
+  $('#micBtn').onclick = async ()=>{
+    initAudio(); await enableMic();
+  };
+
+  // ---------- Visuals ----------
+  const canvas = $('#viz'), cx = canvas.getContext('2d');
+
+  let t0 = performance.now(), cam = {scale:1, tx:0, ty:0};
+  $('#resetView').onclick = ()=>{ cam={scale:1, tx:0, ty:0}; };
+
+  canvas.addEventListener('wheel', e=>{
+    const k = Math.exp(-e.deltaY*0.0015);
+    cam.scale = Math.max(0.5, Math.min(3, cam.scale*k));
+    e.preventDefault();
+  }, {passive:false});
+
+  let dragging=false, px=0, py=0;
+  canvas.addEventListener('pointerdown', e=>{ dragging=true; px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup',   e=>{ dragging=false; canvas.releasePointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    cam.tx += (e.clientX-px); cam.ty += (e.clientY-py); px=e.clientX; py=e.clientY;
+  });
+
+  function hex(color,a){ // with alpha
+    const c = color.startsWith('#')? color : '#ffffff';
+    const r=parseInt(c.slice(1,3),16), g=parseInt(c.slice(3,5),16), b=parseInt(c.slice(5,7),16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function draw(){
+    const now = performance.now(); const dt = (now - t0)/1000; t0=now;
+    cx.clearRect(0,0,canvas.width,canvas.height);
+
+    const W=canvas.width, H=canvas.height, Cx=W/2+cam.tx, Cy=H/2+cam.ty, R=Math.min(W,H)*0.28*cam.scale;
+
+    // Breath modulation (0..1)
+    const bHz = parseFloat(breathHz.value);
+    const breath = 0.5 + 0.5*Math.sin(now*0.001*2*Math.PI*bHz);
+
+    // Mic modulation (0..1)
+    const mic = micOn ? Math.min(1, sampleMic()*3) : 0;
+
+    // Spin (two contra-rotating groups)
+    const s = parseFloat(speed.value);
+    const base = parseFloat(baseHz.value)||432;
+    const spin = s * (base/432);
+    const a1 = now*0.00035*spin*2*Math.PI + 0.0;
+    const a2 = -now*0.00035*spin*2*Math.PI + Math.PI/6; // offset for visual interest
+
+    // Background seed-of-life rings
+    cx.save();
+    cx.translate(Cx,Cy);
+    cx.strokeStyle = hex('#2c8bd7', .18 + .25*breath);
+    cx.lineWidth = 1.2;
+    for(let i=1;i<=6;i++){
+      cx.beginPath(); cx.arc(0,0,R*i/6,0,Math.PI*2); cx.stroke();
+    }
+    cx.restore();
+
+    // Merkabah (two equilateral triangles)
+    function tri(angle, radius, color, lw){
+      cx.save();
+      cx.translate(Cx,Cy); cx.rotate(angle);
+      cx.lineWidth = lw; cx.strokeStyle = color;
+      cx.beginPath();
+      for(let k=0;k<3;k++){
+        const th = k*2*Math.PI/3 - Math.PI/2;
+        const x = radius*Math.cos(th), y=radius*Math.sin(th);
+        if(k===0) cx.moveTo(x,y); else cx.lineTo(x,y);
+      }
+      cx.closePath(); cx.stroke();
+      cx.restore();
+    }
+
+    const gAmt = parseFloat(glow.value);
+    const alpha1 = .55*breath + .25*gAmt + .1*mic;
+    const alpha2 = .35*breath + .35*gAmt + .1*mic;
+
+    tri(a1, R, hex('#9ad8ff', alpha1), 2.2 + 1.5*breath);
+    tri(a2, R, hex('#6bd9b0', alpha2), 2.2 + 1.2*breath);
+
+    // Inner hexagon + vesica lens
+    cx.save(); cx.translate(Cx,Cy);
+    cx.strokeStyle = hex('#cfe9ff', .28+.25*breath); cx.lineWidth = 1.2;
+    // hexagon
+    cx.beginPath();
+    for(let k=0;k<6;k++){
+      const th = k*Math.PI/3;
+      const x = R*Math.cos(th), y=R*Math.sin(th);
+      if(k===0) cx.moveTo(x,y); else cx.lineTo(x,y);
+    } cx.closePath(); cx.stroke();
+    // vesica
+    cx.beginPath(); cx.arc(-R/2,0,R, -Math.PI/3, Math.PI/3); cx.stroke();
+    cx.beginPath(); cx.arc(+R/2,0,R, 2*Math.PI/3, 4*Math.PI/3); cx.stroke();
+    cx.restore();
+
+    // Stars at harmonic points
+    function dot(x,y,r,c,a){ cx.beginPath(); cx.fillStyle=hex(c,a); cx.arc(x,y,r,0,Math.PI*2); cx.fill(); }
+    cx.save(); cx.translate(Cx,Cy);
+    const pts = 6, ra = R*0.92;
+    for(let k=0;k<pts;k++){
+      const th = k*2*Math.PI/pts + now*0.0006*spin;
+      dot(ra*Math.cos(th), ra*Math.sin(th), 2.5+2*breath, '#9af2c1', .8*breath+.2);
+    }
+    cx.restore();
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // ---------- Wire UI → Audio/Visual ----------
+  function updateChord(){
+    if(!ctx) return;
+    const ratios = chordSet.value.split(',').map(Number);
+    const base = parseFloat(baseHz.value)||432;
+    setChord(base, ratios);
+  }
+  [baseHz, chordSet].forEach(el=>el.addEventListener('input', ()=>{ initAudio(); updateChord(); }));
+  gain.addEventListener('input', ()=>{ initAudio(); setGain(parseFloat(gain.value)); });
+
+  // Initialize if user interacts
+  window.addEventListener('pointerdown', ()=>{ if(!ctx) initAudio(); updateChord(); }, {once:true});
+
+  // ---------- Export ----------
+  $('#exportPng').onclick = ()=>{
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url; a.download = 'ASIN_Device5_Merkabah_Resonator.png'; a.click();
+  };
+
+  // First chord primed (visual runs even before audio unlock)
+  updateChord();
+})();
+</script>
+</html>
+    
+  </body>
+  
+</html>

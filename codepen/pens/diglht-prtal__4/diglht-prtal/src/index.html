@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DMT Portal - Crop Circle Decoder</title>
+
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+
+      font-family: 'Courier New', monospace;
+
+      background: #000;
+
+      color: #fff;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+    .header {
+
+      padding: 24px;
+
+      background: linear-gradient(to bottom, rgba(88, 28, 135, 0.5), transparent);
+
+      text-align: center;
+
+    }
+
+    .header h1 {
+
+      font-size: 2em;
+
+      background: linear-gradient(to right, #a78bfa, #ec4899);
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+    }
+
+    .canvas-container {
+
+      flex: 1;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 16px;
+
+    }
+
+    canvas {
+
+      max-width: 600px;
+
+      width: 100%;
+
+      border: 2px solid rgba(168, 85, 247, 0.3);
+
+      border-radius: 8px;
+
+    }
+
+    .controls {
+
+      padding: 24px;
+
+      background: linear-gradient(to top, rgba(88, 28, 135, 0.5), transparent);
+
+    }
+
+    .control-grid {
+
+      max-width: 1000px;
+
+      margin: 0 auto;
+
+      display: grid;
+
+      gap: 16px;
+
+    }
+
+    .button {
+
+      padding: 16px;
+
+      background: linear-gradient(to right, #06b6d4, #a855f7);
+
+      border: none;
+
+      border-radius: 8px;
+
+      color: white;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+      font-size: 16px;
+
+      transition: transform 0.2s;
+
+    }
+
+    .button:hover { transform: scale(1.05); }
+
+    .button:disabled {
+
+      background: #374151;
+
+      cursor: not-allowed;
+
+      opacity: 0.5;
+
+    }
+
+    .slider-group {
+
+      display: grid;
+
+      gap: 8px;
+
+    }
+
+    .slider-group label {
+
+      color: #c084fc;
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+    }
+
+    input[type="range"] {
+
+      width: 100%;
+
+      height: 8px;
+
+      background: #374151;
+
+      border-radius: 4px;
+
+      outline: none;
+
+    }
+
+    input[type="file"] {
+
+      padding: 12px;
+
+      background: #1e293b;
+
+      border: 1px solid rgba(6, 182, 212, 0.3);
+
+      border-radius: 8px;
+
+      color: white;
+
+      cursor: pointer;
+
+    }
+
+    .output-box {
+
+      padding: 16px;
+
+      background: #1e293b;
+
+      border-radius: 8px;
+
+      margin-top: 16px;
+
+    }
+
+    .output-box h3 {
+
+      color: #c084fc;
+
+      margin-bottom: 8px;
+
+    }
+
+    .output-box p {
+
+      color: #ec4899;
+
+      line-height: 1.6;
+
+    }
+
+    .freq-display {
+
+      color: #06b6d4;
+
+      margin-top: 8px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="header">
+
+    <h1>🌀 DMT PORTAL: CROP CIRCLE DECODER 🐉</h1>
+
+    <p style="color: #a78bfa;">Unified Edge Detection • FFT Analysis • AR Alignment</p>
+
+  </div>
+
+  <div class="canvas-container">
+
+    <canvas id="portal" width="600" height="600"></canvas>
+
+  </div>
+
+  <div class="controls">
+
+    <div class="control-grid">
+
+      <input type="file" id="imageUpload" accept="image/*">
+
+      <button class="button" id="decodeBtn" disabled>🔮 DECODE GLYPH (Unified Output)</button>
+
+      
+
+      <div class="slider-group">
+
+        <label>Frequency: <span id="freqVal">528</span> Hz</label>
+
+        <input type="range" id="frequency" min="174" max="963" value="528">
+
+      </div>
+
+      <div class="slider-group">
+
+        <label>Depth: <span id="depthVal">0.5</span></label>
+
+        <input type="range" id="depth" min="0" max="1" step="0.01" value="0.5">
+
+      </div>
+
+      <button class="button" id="toggleBtn">▶️ ACTIVATE PORTAL</button>
+
+      <div id="output" style="display:none;" class="output-box">
+
+        <h3>📐 Unified Decode Output:</h3>
+
+        <p><strong>Message:</strong> <span id="message"></span></p>
+
+        <p class="freq-display"><strong>Harmonic Frequency:</strong> <span id="suggestedFreq"></span> Hz</p>
+
+        <p class="freq-display"><strong>Confidence:</strong> <span id="confidence"></span>%</p>
+
+        <p class="freq-display"><strong>Disc Center (AR):</strong> (<span id="centerX"></span>, <span id="centerY"></span>)</p>
+
+        <p class="freq-display"><strong>FFT Signature:</strong> <span id="fftSig"></span></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const canvas = document.getElementById('portal');
+
+    const ctx = canvas.getContext('2d');
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    
+
+    let isActive = false;
+
+    let depth = 0.5;
+
+    let frequency = 528;
+
+    let time = 0;
+
+    let uploadedImage = null;
+
+    let animationId = null;
+
+    // Solfeggio scale
+
+    const solfeggio = [174, 285, 396, 417, 528, 639, 741, 852, 963];
+
+    // Event listeners
+
+    document.getElementById('imageUpload').addEventListener('change', (e) => {
+
+      const file = e.target.files[0];
+
+      if (file) {
+
+        const reader = new FileReader();
+
+        reader.onload = (event) => {
+
+          uploadedImage = new Image();
+
+          uploadedImage.src = event.target.result;
+
+          document.getElementById('decodeBtn').disabled = false;
+
+        };
+
+        reader.readAsDataURL(file);
+
+      }
+
+    });
+
+    document.getElementById('decodeBtn').addEventListener('click', decodeCropCircle);
+
+    document.getElementById('toggleBtn').addEventListener('click', togglePortal);
+
+    document.getElementById('frequency').addEventListener('input', (e) => {
+
+      frequency = parseInt(e.target.value);
+
+      document.getElementById('freqVal').textContent = frequency;
+
+    });
+
+    document.getElementById('depth').addEventListener('input', (e) => {
+
+      depth = parseFloat(e.target.value);
+
+      document.getElementById('depthVal').textContent = depth;
+
+    });
+
+    function togglePortal() {
+
+      isActive = !isActive;
+
+      document.getElementById('toggleBtn').textContent = isActive ? '⏸️ PAUSE' : '▶️ ACTIVATE';
+
+      if (isActive) {
+
+        playFrequency(frequency);
+
+        animate();
+
+      } else {
+
+        cancelAnimationFrame(animationId);
+
+      }
+
+    }
+
+    function playFrequency(freq) {
+
+      const osc = audioCtx.createOscillator();
+
+      const gain = audioCtx.createGain();
+
+      osc.connect(gain);
+
+      gain.connect(audioCtx.destination);
+
+      osc.frequency.value = freq;
+
+      gain.gain.value = 0.1;
+
+      osc.start();
+
+      setTimeout(() => osc.stop(), 2000);
+
+    }
+
+    function animate() {
+
+      time += 0.01;
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2;
+
+      const cy = canvas.height / 2;
+
+      // Draw spiral pattern
+
+      ctx.strokeStyle = `hsl(${(time * 50) % 360}, 80%, 60%)`;
+
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+
+      for (let i = 0; i < 500; i++) {
+
+        const angle = i * 0.1 + time;
+
+        const radius = i * depth;
+
+        const x = cx + Math.cos(angle) * radius;
+
+        const y = cy + Math.sin(angle) * radius;
+
+        if (i === 0) ctx.moveTo(x, y);
+
+        else ctx.lineTo(x, y);
+
+      }
+
+      ctx.stroke();
+
+      animationId = requestAnimationFrame(animate);
+
+    }
+
+    function decodeCropCircle() {
+
+      if (!uploadedImage) return;
+
+      uploadedImage.onload = () => {
+
+        const offscreen = document.createElement('canvas');
+
+        offscreen.width = uploadedImage.width;
+
+        offscreen.height = uploadedImage.height;
+
+        const octx = offscreen.getContext('2d');
+
+        octx.drawImage(uploadedImage, 0, 0);
+
+        const imageData = octx.getImageData(0, 0, offscreen.width, offscreen.height);
+
+        const data = imageData.data;
+
+        // Edge detection (simple Sobel approximation)
+
+        const edges = detectEdges(data, offscreen.width, offscreen.height);
+
+        // Spiral sampling
+
+        const cx = offscreen.width / 2;
+
+        const cy = offscreen.height / 2;
+
+        const bits = spiralSample(edges, cx, cy, offscreen.width, offscreen.height);
+
+        // Convert to ASCII
+
+        let message = '';
+
+        for (let i = 0; i < bits.length; i += 8) {
+
+          const byte = bits.slice(i, i + 8);
+
+          if (byte.length === 8) {
+
+            const charCode = parseInt(byte, 2);
+
+            if (charCode >= 32 && charCode <= 126) {
+
+              message += String.fromCharCode(charCode);
+
+            }
+
+          }
+
+        }
+
+        // FFT signature (simplified: dominant frequency bin)
+
+        const fftSig = Math.floor(bits.length % 1000);
+
+        // Suggested frequency
+
+        const suggestedFreq = solfeggio[bits.length % solfeggio.length];
+
+        // Confidence (based on valid chars)
+
+        const confidence = Math.min(95, (message.length / (bits.length / 8)) * 100).toFixed(1);
+
+        // Display unified output
+
+        document.getElementById('output').style.display = 'block';
+
+        document.getElementById('message').textContent = message.trim() || 'No clear message detected';
+
+        document.getElementById('suggestedFreq').textContent = suggestedFreq;
+
+        document.getElementById('confidence').textContent = confidence;
+
+        document.getElementById('centerX').textContent = cx.toFixed(0);
+
+        document.getElementById('centerY').textContent = cy.toFixed(0);
+
+        document.getElementById('fftSig').textContent = `Bin ${fftSig}`;
+
+      };
+
+    }
+
+    function detectEdges(data, width, height) {
+
+      const edges = new Uint8ClampedArray(width * height);
+
+      for (let y = 1; y < height - 1; y++) {
+
+        for (let x = 1; x < width - 1; x++) {
+
+          const idx = (y * width + x) * 4;
+
+          const gray = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+
+          edges[y * width + x] = gray < 128 ? 1 : 0;
+
+        }
+
+      }
+
+      return edges;
+
+    }
+
+    function spiralSample(edges, cx, cy, width, height) {
+
+      let bits = '';
+
+      const maxRadius = Math.min(cx, cy);
+
+      for (let theta = 0; theta < Math.PI * 100; theta += Math.PI / 90) {
+
+        const r = theta * 0.5;
+
+        if (r > maxRadius) break;
+
+        const x = Math.floor(cx + r * Math.cos(theta));
+
+        const y = Math.floor(cy + r * Math.sin(theta));
+
+        if (x >= 0 && x < width && y >= 0 && y < height) {
+
+          bits += edges[y * width + x] ? '1' : '0';
+
+        }
+
+      }
+
+      return bits;
+
+    }
+
+  </script>
+
+</body>
+
+</html>

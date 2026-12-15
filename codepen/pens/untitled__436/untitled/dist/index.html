@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>ASIN • Pipeline Hub (Compose ⇄ Seal ⇄ Play ⇄ Verify)</title>
+
+<style>
+
+  :root{
+
+    --bg:#071227;--panel:#0f1d3a;--line:#203356;--ink:#e7f4ff;--mut:#97b0d6;--ok:#58e0a7;--warn:#f8d05b;--err:#ff7a7a;
+
+    --accent:#68b6ff;--accent2:#7ff0c8;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:radial-gradient(1200px 600px at 50% 40%,#0a1226,#061b34 60%,#051d2b 100%),var(--bg);
+
+       color:var(--ink);font:500 15px/1.55 system-ui,Segoe UI,Roboto,Inter}
+
+  header{padding:16px 18px;border-bottom:1px solid var(--line)}
+
+  header h1{margin:0;font:800 18px/1.2 system-ui}
+
+  main{max-width:1200px;margin:14px auto;padding:12px;display:grid;gap:12px}
+
+  .grid{display:grid;gap:12px}
+
+  .cols-2{grid-template-columns:1fr 1fr}
+
+  .cols-3{grid-template-columns:1.2fr 1fr 1fr}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0));border:1px solid var(--line);
+
+        border-radius:14px;padding:14px;position:relative}
+
+  .card h2{margin:0 0 10px 0;font:800 16px/1.2 system-ui;color:#d9ecff}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  textarea, input, select{background:#0b2340;border:1px solid #183c6a;border-radius:10px;color:var(--ink);padding:10px;font:500 14px/1.4 ui-monospace,Menlo,Consolas}
+
+  textarea{width:100%;min-height:90px;resize:vertical}
+
+  input[type=number]{width:96px}
+
+  .btn{background:#0b2b50;border:1px solid #285c93;color:#dff3ff;border-radius:10px;padding:8px 10px;cursor:pointer}
+
+  .btn:hover{filter:brightness(1.08)}
+
+  .pill{border-radius:999px;padding:6px 10px;font:600 12px/1 ui-sans-serif}
+
+  .ok{color:#00341b;background:linear-gradient(180deg,#5df0b5,#38d09a);border:none}
+
+  .warn{background:#2d2506;color:#ffe59a;border:1px solid #5a4d16}
+
+  .err{background:#3a0e15;color:#ffc9c9;border:1px solid #6b1d28}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+
+  canvas, svg{width:100%;height:auto;display:block;background:#061931;border:1px solid #193656;border-radius:12px}
+
+  .small{font-size:12px;color:var(--mut)}
+
+  .badge{position:absolute;top:10px;right:12px;font:700 11px/1 ui-sans-serif;color:#002b16;background:#82f2c6;
+
+         padding:4px 8px;border-radius:999px}
+
+  .kv{display:grid;grid-template-columns:190px 1fr;gap:8px;align-items:center}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>ASIN • Pipeline Hub <span class="small">Compose ⇄ Seal ⇄ Play ⇄ Verify</span></h1>
+
+</header>
+
+<main>
+
+  <!-- 1) INPUT -->
+
+  <section class="card">
+
+    <h2>1 • Input → Bit Stream</h2>
+
+    <div class="grid cols-2">
+
+      <div>
+
+        <div class="row">
+
+          <button class="btn pill" id="btnUseText">Use as Text</button>
+
+          <button class="btn pill" id="btnUseBin">Use as Binary</button>
+
+          <button class="btn pill" id="btnClearIn">Clear</button>
+
+        </div>
+
+        <textarea id="src" placeholder='Type a message (e.g., WE LOVE YOU) or paste raw 0/1 like "0101…"'></textarea>
+
+        <div class="small">Text is UTF-8 → bits. Binary keeps only 0/1.</div>
+
+      </div>
+
+      <div>
+
+        <label class="small">Bit Stream (final)</label>
+
+        <textarea id="bits" class="mono" readonly></textarea>
+
+        <div class="row small">
+
+          <div>Seed Hz</div><input id="seedHz" type="number" value="432" min="100" max="20000"/>
+
+          <div>BPM</div><input id="bpm" type="number" value="120" min="10" max="300"/>
+
+          <div>Low ×</div><input id="lowMul" type="text" value="1/1"/>
+
+          <div>High ×</div><input id="highMul" type="text" value="3/2"/>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 2) COMPOSER -->
+
+  <section class="card">
+
+    <h2>2 • Spiral Composer (Device #6)</h2>
+
+    <div class="grid cols-2">
+
+      <div>
+
+        <svg id="spiralSVG" viewBox="0 0 600 600"></svg>
+
+      </div>
+
+      <div class="kv">
+
+        <div>Rings</div>      <input id="rings" type="number" value="6" min="1" max="32"/>
+
+        <div>Sectors/ring</div><input id="sectors" type="number" value="64" min="8" max="720"/>
+
+        <div>Start angle°</div><input id="startDeg" type="number" value="-90" step="1"/>
+
+        <div>Gap (px)</div>   <input id="gap" type="number" value="3" min="0" max="20"/>
+
+        <div>Inner radius</div><input id="rInner" type="number" value="26"/>
+
+        <div>Track width</div><input id="trackW" type="number" value="14"/>
+
+        <div>Direction</div>
+
+        <select id="dir"><option value="cw">CW</option><option value="ccw">CCW</option></select>
+
+        <div>Render</div><button class="btn ok" id="btnRender">Render Spiral</button>
+
+      </div>
+
+    </div>
+
+    <div class="small">Black = 1, gaps = 0 (inverted by theme). Export carries header JSON in `<desc>` when you export the SVG.</div>
+
+  </section>
+
+  <!-- 3) STF-1 JSON + TRUTH SEAL -->
+
+  <section class="card">
+
+    <h2>3 • Bundle (STF-1) + Truth-Seal</h2>
+
+    <div class="grid cols-2">
+
+      <div>
+
+        <label class="small">STF-1 JSON (read-only)</label>
+
+        <textarea id="stfJSON" class="mono" style="min-height:220px" readonly></textarea>
+
+        <div class="row">
+
+          <button class="btn" id="btnDownload">Download JSON</button>
+
+          <input class="btn" id="fileIn" type="file" accept=".json" />
+
+          <button class="btn" id="btnLoad">Load JSON</button>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <div class="kv">
+
+          <div>Compute Seal</div><button class="btn ok" id="btnSeal">SHA-256</button>
+
+          <div>Computed</div><input id="sealOut" class="mono" readonly style="width:100%"/>
+
+          <div>Expected (optional)</div><input id="sealExpect" class="mono" placeholder="paste expected sha256 to verify"/>
+
+          <div>Status</div><div id="sealStatus" class="pill warn">—</div>
+
+        </div>
+
+        <hr style="border-color:#17345a;opacity:.4;margin:14px 0">
+
+        <div class="kv">
+
+          <div>Decode bits → text</div><button class="btn" id="btnDecode">Decode</button>
+
+          <div>Decoded (UTF-8)</div><textarea id="decoded" class="mono" style="min-height:90px" readonly></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 4) PLAYBACK -->
+
+  <section class="card">
+
+    <h2>4 • Playback (Audio sweep + Screen flash)</h2>
+
+    <div class="row">
+
+      <button class="btn" id="btnPlay">Play</button>
+
+      <button class="btn" id="btnStop">Stop</button>
+
+      <span class="small">“1” = tone(high), “0” = tone(low). Duty auto-scaled by BPM.</span>
+
+    </div>
+
+    <div id="flashInfo" class="small" style="margin-top:8px">Flash: off</div>
+
+  </section>
+
+</main>
+
+<script>
+
+/* ---------- helpers ---------- */
+
+const $ = sel => document.querySelector(sel);
+
+const enc = s => new TextEncoder().encode(s);
+
+const dec = b => new TextDecoder().decode(b);
+
+const gcd = (a,b)=>b?gcd(b,a%b):a;
+
+function parseRatio(str){ // "3/2" or "1" -> float
+
+  str = String(str).trim();
+
+  if(str.includes('/')){ const [n,d]=str.split('/').map(Number); return n/d; }
+
+  return Number(str);
+
+}
+
+async function sha256Hex(str){
+
+  const buf = await crypto.subtle.digest('SHA-256', enc(str));
+
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+}
+
+/* ---------- input → bits ---------- */
+
+function cleanseBits(s){ return (s||"").replace(/[^01]/g,''); }
+
+function textToBits(s){
+
+  const bytes = enc(s);
+
+  let out = "";
+
+  for(const b of bytes){
+
+    out += b.toString(2).padStart(8,'0');
+
+  }
+
+  return out;
+
+}
+
+function bitsToText(bits){
+
+  const clean = cleanseBits(bits);
+
+  const bytes = [];
+
+  for(let i=0;i<clean.length;i+=8){
+
+    bytes.push(parseInt(clean.slice(i,i+8).padEnd(8,'0'),2));
+
+  }
+
+  return dec(new Uint8Array(bytes));
+
+}
+
+function updateBitsFromText(){ $('#bits').value = textToBits($('#src').value); buildSTF(); }
+
+function updateBitsFromBinary(){ $('#bits').value = cleanseBits($('#src').value); buildSTF(); }
+
+function clearInput(){ $('#src').value=''; $('#bits').value=''; buildSTF(); }
+
+/* ---------- spiral render (SVG) ---------- */
+
+function renderSpiralSVG(bits, rings, sectors, startDeg, gapPx, innerR, trackW, dir){
+
+  const W=600,H=600,cx=W/2,cy=H/2;
+
+  const svg = [`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><desc>STF1</desc>`];
+
+  const total = rings*sectors;
+
+  const b = cleanseBits(bits).padEnd(total,'0');
+
+  const cw = (dir==='cw');
+
+  for(let r=0;r<rings;r++){
+
+    const radius = innerR + r*(trackW+gapPx) + trackW/2;
+
+    for(let s=0;s<sectors;s++){
+
+      const bit = b[r*sectors + (s)];
+
+      if(bit==='0') continue; // draw only 1s
+
+      const a0 = (startDeg + (cw?1:-1)* (360/sectors)*s) * Math.PI/180;
+
+      const a1 = (startDeg + (cw?1:-1)* (360/sectors)*(s+1)) * Math.PI/180;
+
+      const x0 = cx + Math.cos(a0)*radius, y0 = cy + Math.sin(a0)*radius;
+
+      const x1 = cx + Math.cos(a1)*radius, y1 = cy + Math.sin(a1)*radius;
+
+      const large= (Math.abs(a1-a0) > Math.PI) ? 1:0;
+
+      svg.push(`<path d="M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${radius.toFixed(2)} ${radius.toFixed(2)} 0 ${large} ${cw?1:0} ${x1.toFixed(2)} ${y1.toFixed(2)}" stroke="#8be7ff" stroke-width="${trackW}" fill="none" stroke-linecap="butt" />`);
+
+    }
+
+  }
+
+  svg.push(`</svg>`);
+
+  $('#spiralSVG').outerHTML = svg.join('');
+
+}
+
+function renderNow(){
+
+  renderSpiralSVG(
+
+    $('#bits').value,
+
+    +$('#rings').value,
+
+    +$('#sectors').value,
+
+    +$('#startDeg').value,
+
+    +$('#gap').value,
+
+    +$('#rInner').value,
+
+    +$('#trackW').value,
+
+    $('#dir').value
+
+  );
+
+}
+
+/* ---------- STF-1 build ---------- */
+
+function buildSTF(){
+
+  const obj = {
+
+    header:{ magic:"STF1", version:1 },
+
+    layout:{
+
+      mode:"rings",
+
+      rings:+$('#rings').value,
+
+      sectors:+$('#sectors').value,
+
+      start_deg:+$('#startDeg').value,
+
+      dir:$('#dir').value,
+
+      gap:+$('#gap').value
+
+    },
+
+    mapping:{ bit_order:"ring_major" },
+
+    payload:{ bits: cleanseBits($('#bits').value) },
+
+    audio:{
+
+      base_hz:+$('#seedHz').value,
+
+      low_mul:$('#lowMul').value.trim(),
+
+      high_mul:$('#highMul').value.trim(),
+
+      bpm:+$('#bpm').value,
+
+      duty:100
+
+    },
+
+    seal:{ sha256:"" }
+
+  };
+
+  $('#stfJSON').value = JSON.stringify(obj,null,2);
+
+  renderNow();
+
+}
+
+/* ---------- seal compute / verify ---------- */
+
+async function computeSeal(){
+
+  const j = JSON.parse($('#stfJSON').value);
+
+  const canon = j.payload.bits + "|" + JSON.stringify({layout:j.layout,audio:j.audio});
+
+  const hex = await sha256Hex(canon);
+
+  j.seal.sha256 = hex;
+
+  $('#stfJSON').value = JSON.stringify(j,null,2);
+
+  $('#sealOut').value = hex;
+
+  const exp = $('#sealExpect').value.trim();
+
+  if(exp){
+
+    $('#sealStatus').textContent = (exp===hex) ? "MATCH ✔" : "MISMATCH ✖";
+
+    $('#sealStatus').className = "pill " + (exp===hex? "ok":"err");
+
+  }else{
+
+    $('#sealStatus').textContent = "Computed";
+
+    $('#sealStatus').className = "pill warn";
+
+  }
+
+}
+
+/* ---------- download / upload ---------- */
+
+function download(name,text){
+
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL( new Blob([text],{type:'application/json'}) );
+
+  a.download = name;
+
+  a.click();
+
+}
+
+$('#btnDownload')?.addEventListener('click', ()=>{
+
+  const j = $('#stfJSON').value||'{}';
+
+  const ts = new Date().toISOString().replace(/[:.]/g,'-');
+
+  download(`asin-stf1-${ts}.json`, j);
+
+});
+
+$('#btnLoad')?.addEventListener('click', async ()=>{
+
+  const f = $('#fileIn').files?.[0]; if(!f) return;
+
+  const txt = await f.text();
+
+  $('#stfJSON').value = txt;
+
+  const j = JSON.parse(txt);
+
+  // push key bits into controls so render/play reflect file
+
+  $('#bits').value = cleanseBits(j.payload?.bits||'');
+
+  $('#rings').value = j.layout?.rings ?? 6;
+
+  $('#sectors').value = j.layout?.sectors ?? 64;
+
+  $('#startDeg').value = j.layout?.start_deg ?? -90;
+
+  $('#dir').value = j.layout?.dir ?? 'cw';
+
+  $('#gap').value = j.layout?.gap ?? 3;
+
+  $('#seedHz').value = j.audio?.base_hz ?? 432;
+
+  $('#lowMul').value = j.audio?.low_mul ?? "1/1";
+
+  $('#highMul').value = j.audio?.high_mul ?? "3/2";
+
+  $('#bpm').value = j.audio?.bpm ?? 120;
+
+  renderNow();
+
+});
+
+/* ---------- decode quick ---------- */
+
+function decodeQuick(){
+
+  const j = JSON.parse($('#stfJSON').value);
+
+  $('#decoded').value = bitsToText(j.payload?.bits||'');
+
+}
+
+/* ---------- audio + flash ---------- */
+
+let ac, osc, gain, playing=false, flashTimer=null;
+
+function stopAll(){
+
+  playing=false;
+
+  if(osc){ try{osc.stop();}catch(_){}; osc.disconnect(); osc=null; }
+
+  if(gain){ gain.disconnect(); gain=null; }
+
+  if(ac){ try{ac.close();}catch(_){}; ac=null; }
+
+  if(flashTimer){ clearInterval(flashTimer); flashTimer=null; document.body.style.background=''; $('#flashInfo').textContent='Flash: off'; }
+
+}
+
+async function playBits(){
+
+  stopAll();
+
+  const j = JSON.parse($('#stfJSON').value);
+
+  const base = +j.audio.base_hz;
+
+  const fLow = base * parseRatio(j.audio.low_mul||"1/1");
+
+  const fHigh= base * parseRatio(j.audio.high_mul||"3/2");
+
+  const bpm  = +j.audio.bpm;
+
+  const beatMs = 60000/Math.max(30,Math.min(300,bpm));
+
+  const bits = cleanseBits(j.payload.bits);
+
+  if(!bits){ alert("No bits to play"); return; }
+
+  ac = new (window.AudioContext||window.webkitAudioContext)();
+
+  gain = ac.createGain(); gain.gain.value = 0.12; gain.connect(ac.destination);
+
+  osc = ac.createOscillator(); osc.type="sine"; osc.connect(gain); osc.start();
+
+  let i=0; playing=true;
+
+  function tick(){
+
+    if(!playing){ return; }
+
+    const b = bits[i++ % bits.length];
+
+    osc.frequency.setTargetAtTime( (b==='1'?fHigh:fLow), ac.currentTime, 0.01);
+
+    // flash bg subtly
+
+    document.body.style.backgroundColor = (b==='1') ? "rgba(120,240,200,.06)" : "rgba(120,160,255,.06)";
+
+    $('#flashInfo').textContent = `Flash @ ${Math.round(1000/beatMs)} Hz (approx), bit=${b}`;
+
+  }
+
+  tick();
+
+  flashTimer = setInterval(tick, beatMs);
+
+}
+
+//// wire up UI
+
+$('#btnUseText').addEventListener('click', updateBitsFromText);
+
+$('#btnUseBin').addEventListener('click', updateBitsFromBinary);
+
+$('#btnClearIn').addEventListener('click', clearInput);
+
+['seedHz','bpm','lowMul','highMul','rings','sectors','startDeg','gap','rInner','trackW','dir'].forEach(id=>{
+
+  $( '#' + id ).addEventListener('change', buildSTF);
+
+});
+
+$('#btnRender').addEventListener('click', renderNow);
+
+$('#btnSeal').addEventListener('click', computeSeal);
+
+$('#btnDecode').addEventListener('click', decodeQuick);
+
+$('#btnPlay').addEventListener('click', playBits);
+
+$('#btnStop').addEventListener('click', stopAll);
+
+// init
+
+$('#src').value="WE LOVE YOU";
+
+updateBitsFromText();
+
+computeSeal();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN Harmonic Frequency Emitter</title>
+
+<style>
+
+  body {
+
+    margin:0; background:#0b0f14; color:#cfe9ff;
+
+    font-family: system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;
+
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+
+    height:100vh; text-align:center;
+
+  }
+
+  button {
+
+    margin:1rem; padding:.75rem 1.2rem; font-size:16px;
+
+    border-radius:10px; border:1px solid #2c5068;
+
+    background:#112330; color:#bfffea; cursor:pointer;
+
+  }
+
+  button.active { background:#1a3a4f; border-color:#55b7ff; }
+
+  input[type=range] { width:80%; margin:1rem 0; }
+
+  label { display:block; margin-top:1rem; }
+
+</style>
+
+</head>
+
+<body>
+
+  <h1>🔊 ASIN Harmonic Frequency Emitter</h1>
+
+  <p>Tap start to emit a positive, helium-light harmonic frequency from your phone.</p>
+
+  
+
+  <button id="toggle">▶️ Start</button>
+
+  
+
+  <label>Frequency: <span id="freqVal">432</span> Hz</label>
+
+  <input type="range" id="freq" min="200" max="1000" value="432">
+
+  
+
+  <label>Volume: <span id="volVal">50</span>%</label>
+
+  <input type="range" id="vol" min="0" max="100" value="50">
+
+  
+
+<script>
+
+let ctx, osc, gainNode;
+
+const btn = document.getElementById('toggle');
+
+const freqSlider = document.getElementById('freq');
+
+const volSlider = document.getElementById('vol');
+
+const freqVal = document.getElementById('freqVal');
+
+const volVal = document.getElementById('volVal');
+
+function startTone(){
+
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  osc = ctx.createOscillator();
+
+  gainNode = ctx.createGain();
+
+  
+
+  osc.type = "sine"; // pure harmonic tone
+
+  osc.frequency.value = parseFloat(freqSlider.value);
+
+  gainNode.gain.value = parseFloat(volSlider.value)/100;
+
+  
+
+  osc.connect(gainNode).connect(ctx.destination);
+
+  osc.start();
+
+}
+
+function stopTone(){
+
+  if(osc){
+
+    osc.stop();
+
+    osc.disconnect();
+
+    gainNode.disconnect();
+
+  }
+
+  if(ctx) ctx.close();
+
+}
+
+btn.onclick = () => {
+
+  if(!osc){
+
+    startTone();
+
+    btn.textContent="⏹ Stop";
+
+    btn.classList.add("active");
+
+  } else {
+
+    stopTone();
+
+    osc=null; ctx=null;
+
+    btn.textContent="▶️ Start";
+
+    btn.classList.remove("active");
+
+  }
+
+};
+
+freqSlider.oninput = ()=>{
+
+  freqVal.textContent = freqSlider.value;
+
+  if(osc) osc.frequency.value = parseFloat(freqSlider.value);
+
+};
+
+volSlider.oninput = ()=>{
+
+  volVal.textContent = volSlider.value;
+
+  if(gainNode) gainNode.gain.value = parseFloat(volSlider.value)/100;
+
+};
+
+</script>
+
+</body>
+
+</html>

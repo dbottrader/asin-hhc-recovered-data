@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Odie’s Cosmic Codex — Mars Edition</title>
+<style>
+  :root { --bg1:#150000; --bg2:#000000; }
+  html,body{margin:0;height:100%;background:var(--bg2);color:#fff;font-family:sans-serif}
+  canvas{display:block;touch-action:manipulation}
+  .panel{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.6rem;background:rgba(0,0,0,.4);z-index:20}
+  .btn{padding:.6rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(8px)}
+  .btn:active{transform:scale(.97)}
+  .bar{position:fixed;bottom:.8rem;left:0;right:0;z-index:25;display:flex;justify-content:center}
+  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:.8rem;max-width:900px;width:95%}
+  .field{display:flex;gap:.5rem}
+  input{flex:1;padding:.5rem .7rem;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff}
+  .pad{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+  .big{font-size:18px;font-weight:700;padding:1rem 1.25rem;border-radius:18px}
+  .A{background:#2b6cffaa;border:1px solid #2b6cff}
+  .B{background:#ff2b6caa;border:1px solid #ff2b6c}
+  .J{background:#2bff6caa;border:1px solid #2bff6c}
+  .BLD{background:#ffaa2baa;border:1px solid #ffaa2b}
+  .flash{position:fixed;inset:0;background:rgba(255,255,255,.15);pointer-events:none;opacity:0;transition:opacity .15s;z-index:15}
+  .flash.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="panel">
+  <button id="unlock" class="btn">🔊 Unlock Audio</button>
+  <button id="play" class="btn">▶ Play</button>
+  <button id="pause" class="btn">⏸ Pause</button>
+  <button id="hz432" class="btn">432 Hz</button>
+  <button id="hz528" class="btn">528 Hz</button>
+</div>
+<canvas id="scene"></canvas>
+<div class="flash" id="flash"></div>
+
+<div class="bar">
+  <div class="card">
+    <div class="field">
+      <label style="font-size:12px;opacity:.8;align-self:center">Odie →</label>
+      <input id="text" placeholder="Type your answer…" />
+    </div>
+    <div class="pad">
+      <button class="btn big A" id="btnA">A</button>
+      <button class="btn big B" id="btnB">B</button>
+      <button class="btn big J" id="btnJ">Jump</button>
+      <button class="btn big BLD" id="btnBuild">Build</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('scene'),ctx=c.getContext('2d');
+let DPR=window.devicePixelRatio||1,W,H;function resize(){W=c.width=innerWidth*DPR;H=c.height=innerHeight*DPR;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px"}resize();addEventListener('resize',resize);
+
+let sun={x:W/2,y:H*0.55,r:Math.min(W,H)*0.09}; // Mars = "sun"
+const stars=Array.from({length:300},()=>({x:Math.random()*W,y:Math.random()*H}));
+const runes=[..."ᚠᚡᚢᚣᚤᚥᚦᚧᚨᚩᚪᚫᚬᚭᚮᚯᚰᚱᚳᚴᚵᚶᚷᚸᚹᚺᚻᚼᚽᚾᚿᛀᛁᛂᛃᛄᛅᛆᛇᛈᛉᛊᛋᛌᛍᛎ"];
+function encode(s){if(!s)return"ᛟᛞᛁᛖ";let out="",i=0;for(const ch of s.toUpperCase()){if(/[A-Z0-9]/.test(ch))out+=runes[i++%runes.length];else if(/\s/.test(ch))out+="  ";else out+="᛫"}return out}
+let txt="";document.getElementById('text').oninput=e=>txt=e.target.value;
+
+/* Audio */
+let AC,osc,gain,playing=false,hz=528;function ensureAudio(){if(AC)return;AC=new (AudioContext||webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();osc.type="sine";osc.frequency.value=hz;gain.gain.value=0.0001;osc.connect(gain).connect(AC.destination);osc.start()}
+function unlock(){ensureAudio();AC.resume()}document.getElementById('unlock').onclick=unlock;
+document.getElementById('play').onclick=()=>{ensureAudio();AC.resume();gain.gain.setTargetAtTime(0.12,AC.currentTime,0.05);playing=true}
+document.getElementById('pause').onclick=()=>{if(!AC)return;gain.gain.setTargetAtTime(0.0001,AC.currentTime,0.05);playing=false}
+document.getElementById('hz432').onclick=()=>{ensureAudio();osc.frequency.value=432;hz=432}
+document.getElementById('hz528').onclick=()=>{ensureAudio();osc.frequency.value=528;hz=528}
+
+/* Game buttons → blips */
+const flash=document.getElementById('flash');function blip(fq=800){ensureAudio();AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=fq;g.gain.value=0.0001;o.connect(g).connect(AC.destination);o.start();g.gain.setTargetAtTime(0.2,AC.currentTime,0.01);g.gain.setTargetAtTime(0.0001,AC.currentTime+0.1,0.02);o.stop(AC.currentTime+0.2);flash.classList.add('on');setTimeout(()=>flash.classList.remove('on'),60)}
+document.getElementById('btnA').onclick=()=>blip(880)
+document.getElementById('btnB').onclick=()=>blip(660)
+document.getElementById('btnJ').onclick=()=>blip(990)
+document.getElementById('btnBuild').onclick=()=>blip(520)
+
+/* Render */
+function loop(t){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#400");g.addColorStop(1,"#000");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff";for(const s of stars){ctx.fillRect(s.x,s.y,1,1)}
+  // Mars
+  const pulse=playing?1.05+0.02*Math.sin(t*0.005):1;
+  const r=sun.r*pulse;
+  const grad=ctx.createRadialGradient(sun.x,sun.y,2,sun.x,sun.y,r*3.5);
+  grad.addColorStop(0,"rgba(255,90,40,.95)");
+  grad.addColorStop(0.4,"rgba(200,40,20,.6)");
+  grad.addColorStop(1,"rgba(120,20,10,0)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(sun.x,sun.y,r*3.5,0,6.28);ctx.fill();
+  // Glyph ring
+  const ring=encode(txt);ctx.save();ctx.translate(sun.x,sun.y);ctx.rotate(t/4000);
+  ctx.fillStyle="rgba(255,200,170,.9)";ctx.font=(r*0.5)+"px serif";
+  for(let i=0;i<ring.length;i++){const a=i/ring.length*6.28;
+    const x=Math.cos(a)*r*2.4,y=Math.sin(a)*r*2.4;
+    ctx.save();ctx.translate(x,y);ctx.rotate(a+1.57);ctx.fillText(ring[i],0,0);ctx.restore()}
+  ctx.restore();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

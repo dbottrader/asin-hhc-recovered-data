@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  Here’s a single-file HTML payload that folds your original Chladni-style canvas, the three green glyph nodes, plus live mic-driven cymatics with an “ENABLE AUDIO” button.
+Just drop it into index.html, open in any modern browser, and grant mic permission when prompted.
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CP8 Cymatic Crop-Circle Sim</title>
+
+<style>
+  :root {
+    --bg: #000;
+    --glyph: #0f0;
+    --font: 'Share Tech Mono', monospace;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html,body { width:100%; height:100%; background:var(--bg); overflow:hidden; }
+  #c { display:block; width:100%; height:100%; }
+  #ui {
+    position:fixed; top:1rem; left:1rem; z-index:10;
+    font:600 14px var(--font); color:#fff; pointer-events:none;
+  }
+  #btn {
+    pointer-events:auto; cursor:pointer;
+    padding:.5rem 1rem; border:2px solid #4caf50; border-radius:4px;
+    background:#000; color:#4caf50;
+    transition:.2s;
+  }
+  #btn:hover { background:#4caf50; color:#000; }
+</style>
+</head>
+
+<body>
+<canvas id="c"></canvas>
+
+<!-- UI overlay -->
+<div id="ui">
+  <button id="btn">ENABLE AUDIO 🎙️</button>
+  <span id="readout"></span>
+</div>
+
+<script>
+/* ---------- Canvas & base state ---------- */
+const canvas   = document.getElementById('c');
+const ctx      = canvas.getContext('2d');
+const readout  = document.getElementById('readout');
+const btnAudio = document.getElementById('btn');
+
+function resize () { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+
+/* Chladni / cymatic params */
+let m = 3, n = 2;                 // modal indices
+let scale = 200;                  // pattern zoom
+let freqMod  = 1;                 // modifier from audio or mouse
+let tension  = 1;                 // glyph pulse
+let audioOK  = false;             // flag once mic is live
+
+/* ---------- Web Audio integration ---------- */
+let audioCtx, analyser, dataArr;
+
+btnAudio.addEventListener('click', async () => {
+  if (audioOK) return; // already running
+  try {
+    audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    const source = audioCtx.createMediaStreamSource(stream);
+    analyser     = audioCtx.createAnalyser();
+    analyser.fftSize = 1024;
+    dataArr = new Uint8Array(analyser.frequencyBinCount);
+    source.connect(analyser);
+    audioOK = true;
+    btnAudio.textContent = 'AUDIO ON 🔊';
+    btnAudio.style.pointerEvents = 'none';
+  } catch (err) {
+    console.error('Mic access rejected:', err);
+    btnAudio.textContent = 'MIC BLOCKED 🚫';
+  }
+});
+
+/* ---------- Pointer fallback modulation ---------- */
+canvas.addEventListener('mousemove', e => {
+  if (!audioOK) {
+    freqMod = (e.clientY / canvas.height) * 2 + 0.5;
+  }
+});
+
+/* ---------- Main render loop ---------- */
+const glyphs = ['knot','circle','vibe'];
+
+function draw () {
+  /* Clear frame */
+  ctx.fillStyle = 'black';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  /* Handle audio-driven parameters */
+  if (audioOK && analyser) {
+    analyser.getByteFrequencyData(dataArr);
+
+    // Simple 3-band averages (bass / mid / treble)
+    const bass   = avgBand(  0,  64);
+    const mid    = avgBand( 64, 256);
+    const treble = avgBand(256, 512);
+
+    // Map to canvas dynamics
+    freqMod = 0.5 + bass   / 255 * 1.5;     // pattern spread
+    tension = 0.8 + treble / 255 * 0.7;     // glyph pulse
+
+    // UI readout (optional)
+    readout.textContent = `bass:${bass} mid:${mid} treb:${treble}`;
+  } else {
+    // Gentle idle pulse when no audio
+    tension = Math.sin(Date.now()/1000)*0.3 + 1;
+  }
+
+  /* Plot Chladni points */
+  for (let i=0;i<canvas.width;i+=5){
+    for (let j=0;j<canvas.height;j+=5){
+      const x = (i-canvas.width /2)/scale;
+      const y = (j-canvas.height/2)/scale;
+
+      const amp =
+        Math.sin(m*Math.PI*x*freqMod)*Math.cos(n*Math.PI*y*freqMod) +
+        Math.sin(n*Math.PI*x*freqMod)*Math.cos(m*Math.PI*y*freqMod);
+
+      if (Math.abs(amp) < 0.05*tension){
+        const hue = (Date.now()/20 + i + j) % 360;
+        ctx.fillStyle = `hsl(${hue},80%,50%)`;
+        ctx.fillRect(i,j,5,5);
+      }
+    }
+  }
+
+  /* Draw the 3 orbiting glyph nodes */
+  for (let i=0;i<3;i++){
+    const a = {
+      x: canvas.width /2 + Math.cos(i*2*Math.PI/3) * 100 * tension,
+      y: canvas.height/2 + Math.sin(i*2*Math.PI/3) * 100 * tension
+    };
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,20*tension,0,Math.PI*2);
+    ctx.fillStyle = 'var(--glyph)';
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = `${14*tension}px var(--font)`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(glyphs[i], a.x, a.y);
+  }
+
+  /* Minimal telemetry for your robot/AI layer */
+  // replace console.log with WebSocket.send if needed
+  console.log(JSON.stringify({
+    ts: Date.now(),
+    tension,
+    freqMod,
+    symmetry:(m+n)/2,
+    glyphs
+  }));
+
+  requestAnimationFrame(draw);
+}
+
+function avgBand(start, end){
+  let sum = 0, count = 0;
+  for (let i=start;i<end && i<dataArr.length;i++){
+    sum += dataArr[i]; count++;
+  }
+  return count ? sum/count : 0;
+}
+
+draw();
+</script>
+</body>
+</html>
+
+What changed / how to extend
+
+Section	Purpose
+
+UI overlay	Adds a fixed “ENABLE AUDIO” button & live readout.
+Web Audio block	Grabs mic, builds AudioContext & AnalyserNode, splits spectrum into bass/mid/treble, then maps those to freqMod (pattern spread) & tension (glyph pulse).
+Idle fallback	When audio isn’t allowed, mouse-Y still modulates freqMod, and a slow sine keeps glyphs breathing.
+Telemetry stub	Each frame emits a compact JSON (timestamp, tension, symmetry, etc.)—ready to pipe into your robot-control or PoP logger. Replace the console.log with a WebSocket or fetch to push frames live.
+
+
+Feel free to tweak m, n, scale, or the band-mapping to tune different cymatic feels—this is just the seed. 🌱
+    
+  </body>
+  
+</html>

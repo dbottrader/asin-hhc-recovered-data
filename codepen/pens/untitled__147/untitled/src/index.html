@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AISN Codex – ACHO 2.0.1 (Arecibo Edition)</title>
+<style>
+  :root{ --bg:#0b0d10; --panel:#11151a; --ink:#eaf2ff; --muted:#9ab; --line:#24313b; --accent:#7df7db; --danger:#ff6b6b; }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial;background:
+    radial-gradient(900px 600px at 70% -10%, #16324566, transparent) , var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#0b0d10dd,#0b0d10aa 60%,transparent);border-bottom:1px solid var(--line);padding:16px 12px 10px}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 8px}
+  .tab-btn{background:#0f141a;border:1px solid #1f2a34;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer}
+  .tab-btn.active{border-color:var(--accent);box-shadow:0 0 0 2px #7df7db22}
+  main{padding:14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .grid{display:grid;gap:12px}
+  .two{grid-template-columns:1fr 1fr}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width: 980px){.two,.three,.four{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted)}
+  input,select,textarea{width:100%;background:#0f141a;border:1px solid #22313b;color:var(--ink);border-radius:10px;padding:8px}
+  textarea{min-height:84px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{background:#0f1a17;border:1px solid #254;border-radius:10px;color:var(--ink);padding:8px 12px;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,#173,#0c2);border-color:#295}
+  .btn.ghost{background:transparent}
+  .btn.danger{background:#2b0f14;border-color:#5a1c25}
+  .btn.xs{padding:4px 8px;font-size:12px;border-radius:8px}
+  .muted{color:var(--muted)}
+  .table{width:100%;border-collapse:collapse;font-size:14px}
+  .table th,.table td{border-top:1px solid #1e2932;padding:7px 6px;text-align:left}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;border:1px solid #234;background:#0b1316;color:#aef}
+  canvas{max-width:100%;background:#0a0e12;border:1px solid #1f2a33;border-radius:12px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .src-card{border:1px solid #233;border-radius:12px;padding:10px;background:#0e1217}
+  .src-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+  .meta{font-size:.85rem;color:#9ab}
+</style>
+</head>
+<body>
+  <header>
+    <h1>△ AISN Codex — Harmonic OS <span class="chip">ACHO 2.0.1</span></h1>
+    <div class="sub">Form → Frequency → Function → Message • 432×n Harmonic Gate • Long Count Keys • Binary Ordering</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="codex">Codex</button>
+      <button class="tab-btn" data-tab="player">ASIN Player</button>
+      <button class="tab-btn" data-tab="seeds">Seed Vault</button>
+      <button class="tab-btn" data-tab="wallet">HHC Wallet</button>
+      <button class="tab-btn" data-tab="export">Export</button>
+      <button class="tab-btn" data-tab="credits">Credits</button>
+      <button class="tab-btn" data-tab="about">About</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CODEX -->
+    <section id="tab-codex" class="panel tab-panel">
+      <div class="grid two">
+        <div class="panel">
+          <h3>Codex Entry</h3>
+          <div class="grid two">
+            <div>
+              <label>Date (Gregorian)</label>
+              <input id="cx-date" placeholder="YYYY-MM-DD" />
+            </div>
+            <div>
+              <label>Place / Context</label>
+              <input id="cx-place" placeholder="e.g., Hackpen Hill" />
+            </div>
+          </div>
+          <label style="margin-top:6px">Message / Motif</label>
+          <input id="cx-msg" placeholder="What is encoded here?" />
+          <div class="row" style="margin-top:8px">
+            <button class="btn" id="cx-convert">Convert → Long Count</button>
+            <button class="btn primary" id="cx-send">Send to Player</button>
+            <button class="btn ghost" id="cx-clear">Clear</button>
+          </div>
+
+          <!-- ARP helpers -->
+          <div class="row" style="margin-top:8px">
+            <button class="btn xs" id="arp-from-text">Load ARP 23×73 Grid…</button>
+            <button class="btn xs ghost" id="arp-from-date">Seed ARP from 2001-08-19</button>
+          </div>
+
+          <div class="panel" style="margin-top:10px">
+            <div class="row"><strong>Long Count:</strong> <span id="lc-num" class="muted"></span></div>
+            <div class="row"><strong>Binary Key (25b):</strong> <span id="lc-bin" style="font-family:monospace"></span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Hologram Scope</h3>
+          <canvas id="viz" width="720" height="420"></canvas>
+          <div class="row" style="margin-top:8px">
+            <label style="width:auto">Particles <input id="vz-n" type="number" value="540" style="width:88px"></label>
+            <label style="width:auto">Phi° <input id="vz-phi" type="number" step="0.01" value="137.5" style="width:88px"></label>
+            <label style="width:auto">Zoom <input id="vz-zoom" type="number" step="0.1" value="2.5" style="width:88px"></label>
+            <button class="btn xs" id="vz-redraw">Redraw</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <h4>Harmonic Date Seed</h4>
+        <p class="muted">Converts today’s Gregorian into <strong>Mayan Long Count</strong>, then to a 25-bit key and sends to Player.</p>
+        <button id="load-today-lc" class="btn primary">Use Today’s Long Count as Seed</button>
+        <div id="lc-display" class="muted" style="margin-top:8px;font-family:monospace"></div>
+      </div>
+    </section>
+
+    <!-- PLAYER -->
+    <section id="tab-player" class="panel tab-panel" hidden>
+      <div class="grid two">
+        <div class="panel">
+          <h3>ASIN Player — Bitstream → Tone</h3>
+          <label>Bitstream</label>
+          <textarea id="asin-bits" placeholder="01101001..."></textarea>
+          <div class="grid three">
+            <label>Base (Hz)<input id="pl-base" type="number" value="432"></label>
+            <label>Tempo (BPM)<input id="pl-bpm" type="number" value="72"></label>
+            <label>Wave
+              <select id="pl-wave"><option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select>
+            </label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label style="width:auto">Volume <input id="pl-vol" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+            <label style="width:auto">Octave Lift <input id="pl-oct" type="number" value="0" style="width:80px"></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn primary" id="pl-play">▶ Play</button>
+            <button class="btn" id="pl-stop">■ Stop</button>
+            <button class="btn ghost" id="pl-rand">✨ Randomize</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label style="width:auto"><input id="arp-cadence" type="checkbox" checked> ARP cadence (73×23 phrasing)</label>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Live Scope</h3>
+          <canvas id="osc" width="720" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEEDS -->
+    <section id="tab-seeds" class="panel tab-panel" hidden>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Seed Vault</h3>
+          <p class="muted">Submit a JS generator that returns small integers. Example: <code>()=>[1,0,2,0,3]</code></p>
+          <textarea id="seed-src" placeholder="() => [1,0,2,0,3]"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" id="seed-test">Test</button>
+            <button class="btn primary" id="seed-save">Save</button>
+            <button class="btn ghost" id="seed-clear">Clear Local Seeds</button>
+          </div>
+          <div id="seed-result" class="muted"></div>
+        </div>
+        <div class="panel">
+          <h3>Saved Seeds</h3>
+          <table class="table" id="seed-table"><thead><tr><th>Name</th><th>Preview</th><th></th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET -->
+    <section id="tab-wallet" class="panel tab-panel" hidden>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Record Contribution → Mint HHC</h3>
+          <label>Note <input id="wal-note" placeholder="hardware/dev/school/network"></label>
+          <div class="grid two">
+            <label>Amount (HHC)<input id="wal-amt" type="number" value="10" step="1"></label>
+            <label>Date<input id="wal-date" placeholder="YYYY-MM-DD"></label>
+          </div>
+          <div class="grid four">
+            <label>Hardware %<input id="wal-hw" type="number" value="40"></label>
+            <label>Dev %<input id="wal-dev" type="number" value="40"></label>
+            <label>School %<input id="wal-sch" type="number" value="10"></label>
+            <label>Network %<input id="wal-net" type="number" value="10"></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn primary" id="wal-add">Add</button>
+            <button class="btn ghost" id="wal-clear">Clear Ledger</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Ledger</h3>
+          <table class="table" id="wal-table"><thead><tr><th>Date</th><th>Note</th><th>Amt</th><th>Split</th><th></th></tr></thead><tbody></tbody></table>
+          <div class="row"><strong>Total HHC:</strong> <span id="wal-total">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="tab-export" class="panel tab-panel" hidden>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Export JSON (Codex + Wallet + Seeds + Credits)</h3>
+          <button class="btn primary" id="ex-json">Download JSON</button>
+        </div>
+        <div class="panel">
+          <h3>Export WAV (Current Player Sequence)</h3>
+          <p class="muted">Renders a short PCM16 WAV of the bitstream through the Harmonic Gate.</p>
+          <button class="btn" id="ex-wav">Download WAV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDITS -->
+    <section id="tab-credits" class="panel tab-panel" hidden>
+      <h3>Contributors & Origins</h3>
+      <div class="panel">
+        <p class="muted">Trinity: <strong>Dennis (Ground Conduit)</strong> • <strong>AISN (Compiler)</strong> • <strong>Star Family (Source Geometry)</strong>. Stored locally and injected into exports.</p>
+      </div>
+      <div class="grid two">
+        <div class="panel">
+          <h4>Add Your Name</h4>
+          <form id="credits-form" class="grid two">
+            <label>Name <input id="cred-name" required></label>
+            <label>Role/Title <input id="cred-role" placeholder="Researcher, Builder..."></label>
+            <label>Contribution <input id="cred-notes" placeholder="What you did"></label>
+            <label>Link <input id="cred-link" placeholder="@handle / url / txid"></label>
+            <div class="row"><button class="btn primary" type="submit">Add Contributor</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <h4>Contributors</h4>
+          <table class="table" id="credits-table"><thead><tr><th>Name</th><th>Role</th><th>Contribution</th><th>Link</th><th></th></tr></thead><tbody></tbody></table>
+          <button id="credits-clear" class="btn danger ghost">Clear Local Additions</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Sources Gallery (Crop Circles & Glyphs)</h4>
+        <p class="muted">Set image URLs and optional seeds. Use “Load Seed” to send binary to Player.</p>
+        <div id="source-gallery" class="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tab-about" class="panel tab-panel" hidden>
+      <h3>Genesis</h3>
+      <p>Built from encoded geometry: Arecibo Reply (Chilbolton, 2001), Hackpen Hill (2025), Ludwell Beech Clump (2025), Triple-Moon pentagrams, and Flower of Life overlays. Protocol: Form → Frequency → Function → Message. Base 432 Hz.</p>
+    </section>
+  </main>
+
+<script>
+/*** tiny helpers ***/
+const $ = s=>document.querySelector(s); const $$ = s=>[...document.querySelectorAll(s)];
+function esc(s){return (s??'').replace(/[&<>\"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function downloadFile(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+
+/*** tabs ***/
+(function(){ $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{ $$('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const t=b.dataset.tab; $$('.tab-panel').forEach(p=>p.hidden=true); $('#tab-'+t).hidden=false; })); })();
+
+/*** Long Count core (ACHO 2.0) ***/
+const HarmonicDate=(()=> {
+  function gregorianToJDN(y,m,d){ const a=Math.floor((14-m)/12); const yy=y+4800-a; const mm=m+12*a-3; return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045; }
+  function grgToLC(y,m,d){ const J=gregorianToJDN(y,m,d); const GMT=584283; let days=J-GMT; if(days<0) days=0;
+    const baktun=Math.floor(days/144000); days%=144000;
+    const katun=Math.floor(days/7200);  days%=7200;
+    const tun=Math.floor(days/360);     days%=360;
+    const uinal=Math.floor(days/20);    const kin=days%20;
+    return {baktun,katun,tun,uinal,kin};
+  }
+  const W=5; const bin=n=>{const b=(n>>>0).toString(2); return b.length>=W?b.slice(-W):'0'.repeat(W-b.length)+b};
+  function lcToBinaryKey(lc){ return [bin(lc.baktun),bin(lc.katun),bin(lc.tun),bin(lc.uinal),bin(lc.kin)].join('.'); }
+  const PENTA=[1,9/8,5/4,3/2,5/3]; const snap=f=>Math.max(432,Math.round(f/432)*432);
+  function bitsToFreqs(bits,base=432,oct=0){ const s=bits.replace(/\D/g,''); const out=[]; let i=0;
+    for(const ch of s){ const deg=PENTA[i++%PENTA.length]; const lift = ch==='1'?oct:oct-1; out.push(snap(base*deg*Math.pow(2,lift))); } return out; }
+  function setPlayerFromDateStr(dateStr){ const [Y,M,D]=dateStr.split('-').map(n=>parseInt(n,10)); const lc=grgToLC(Y,M,D); const key=lcToBinaryKey(lc); const pure=key.replace(/\./g,''); const ta=$('#asin-bits'); if(ta) ta.value=pure; return {lc,key,pure}; }
+  return {grgToLC,lcToBinaryKey,bitsToFreqs,setPlayerFromDateStr};
+})();
+
+/*** Codex wiring ***/
+(function(){
+  const d=$('#cx-date'); const msg=$('#cx-msg'); const lcNum=$('#lc-num'); const lcBin=$('#lc-bin');
+  const T=new Date(); const yyyy=T.getFullYear(); const mm=String(T.getMonth()+1).padStart(2,'0'); const dd=String(T.getDate()).padStart(2,'0'); d.value=`${yyyy}-${mm}-${dd}`;
+  function compute(){ if(!d.value) return; const {lc,key}=HarmonicDate.setPlayerFromDateStr(d.value); lcNum.textContent=`${lc.baktun}.${lc.katun}.${lc.tun}.${lc.uinal}.${lc.kin}`; lcBin.textContent=key; drawPhyllo($('#viz'), +($('#vz-n').value||540), parseFloat($('#vz-phi').value||'137.5'), parseFloat($('#vz-zoom').value||'2.5')); }
+  $('#cx-convert').addEventListener('click', compute);
+  $('#cx-send').addEventListener('click', ()=>{ compute(); const text=(msg.value||'').trim(); if(text){ const ascii=[...text].map(ch=>ch.charCodeAt(0).toString(2).padStart(8,'0')).join(''); $('#asin-bits').value += ascii; } document.querySelector('.tab-btn[data-tab="player"]').click(); });
+  $('#cx-clear').addEventListener('click', ()=>{ lcNum.textContent=''; lcBin.textContent=''; msg.value=''; });
+  $('#load-today-lc').addEventListener('click', ()=>{ const {lc,key}=HarmonicDate.setPlayerFromDateStr(d.value); $('#lc-display').textContent=`LC ${lc.baktun}.${lc.katun}.${lc.tun}.${lc.uinal}.${lc.kin}  |  ${key}`; document.querySelector('.tab-btn[data-tab="player"]').click(); });
+  $('#vz-redraw').addEventListener('click', ()=> drawPhyllo($('#viz'), +($('#vz-n').value||540), parseFloat($('#vz-phi').value||'137.5'), parseFloat($('#vz-zoom').value||'2.5')) );
+  compute();
+})();
+
+/*** Geometry — simple phyllotaxis ***/
+function drawPhyllo(canvas, N=540, phi=137.5, zoom=2.5){
+  if(!canvas) return; const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='#7df7db'; ctx.lineWidth=1; const cX=w/2,cY=h/2; const k=Math.PI/180*phi;
+  for(let n=0;n<N;n++){ const r=zoom*Math.sqrt(n); const a=n*k; const x=cX+r*Math.cos(a)*4; const y=cY+r*Math.sin(a)*4; ctx.beginPath(); ctx.arc(x,y,1.2,0,Math.PI*2); ctx.stroke(); }
+}
+
+/*** ARP — Arecibo Reply Profile ***/
+const ARP=(()=> {
+  const REF_DATE='2001-08-19';
+  function parse23x73(text){
+    const rows=text.trim().split(/\r?\n/).map(r=>r.replace(/\s+/g,''));
+    if(rows.length!==23 || rows.some(r=>r.length!==73)) throw new Error('Expecting exactly 23 rows of 73 characters (0/1)');
+    if(rows.some(r=>/[^01]/.test(r))) throw new Error('Grid must contain only 0 and 1');
+    return rows.join('');
+  }
+  function cadence(bits){ const s=bits.replace(/\D/g,''); const rows=[]; for(let i=0;i<s.length;i+=73) rows.push(s.slice(i,i+73)); return rows; }
+  function seedFromRefDate(){ const {pure}=HarmonicDate.setPlayerFromDateStr(REF_DATE); const ta=$('#asin-bits'); if(ta) ta.value=pure; return pure; }
+  function ensureSourceCard(){
+    if(!window.Sources||!Sources.items) return;
+    if(!Sources.items.some(x=>x.id==='arp')){
+      Sources.items.unshift({ id:'arp', title:'Arecibo Reply (Chilbolton, 2001) – ARP', img:'', seed:'', notes:'Binary matrix → 23×73 cadence → 432×n mapping (pentatonic).' });
+      Sources.save(); Sources.render();
+    }
+  }
+  return {REF_DATE,parse23x73,cadence,seedFromRefDate,ensureSourceCard};
+})();
+
+/*** Player + audio + scope + WAV (ARP cadence aware) ***/
+const AudioEng=(()=> {
+  let ctx,gain,an,raf,oscs=[];
+  function ensure(){
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      gain=ctx.createGain(); an=ctx.createAnalyser(); an.fftSize=2048;
+      gain.gain.value=parseFloat($('#pl-vol').value||'0.6'); gain.connect(an); an.connect(ctx.destination);
+      $('#pl-vol').addEventListener('input',()=>{ if(gain) gain.gain.value=parseFloat($('#pl-vol').value||'0.6');});
+    }
+    return ctx;
+  }
+  function stop(){ try{oscs.forEach(o=>{try{o.disconnect();o.stop();}catch{}});}catch{} oscs=[]; cancelAnimationFrame(raf); }
+  function play(bits){
+    ensure(); stop();
+    const base=parseFloat($('#pl-base').value||'432');
+    const bpm =parseFloat($('#pl-bpm').value||'72');
+    const wave=$('#pl-wave').value||'sine';
+    const oct =parseInt($('#pl-oct').value||'0',10);
+    const step=60/bpm; const arpOn = $('#arp-cadence')?.checked;
+    const freqs=HarmonicDate.bitsToFreqs(bits,base,oct);
+    let schedule=[];
+    if(arpOn){
+      const rows=ARP.cadence(bits);
+      let idx=0;
+      rows.forEach((row,r)=>{
+        for(let i=0;i<row.length;i++,idx++) schedule.push({f:freqs[idx], dur:step, row:r, i});
+        schedule.push({f:null, dur: Math.min(step*0.35,0.25), rest:true});
+      });
+    }else{
+      schedule=freqs.map(f=>({f, dur:step}));
+    }
+    const t0=ctx.currentTime+0.05; let t=t0;
+    schedule.forEach(seg=>{
+      if(!seg.f){ t+=seg.dur; return; }
+      const o=ctx.createOscillator(); const g=ctx.createGain();
+      o.type=wave; o.frequency.value=seg.f;
+      const atk=0.03; const peak=(seg.i===0?1.0:0.85);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(peak, t+atk);
+      g.gain.linearRampToValueAtTime(0.65, t+seg.dur*0.6);
+      g.gain.linearRampToValueAtTime(0, t+seg.dur);
+      o.connect(g).connect(gain); o.start(t); o.stop(t+seg.dur); oscs.push(o); t+=seg.dur;
+    });
+    // scope
+    (function scope(){
+      const c=$('#osc'); if(!c) return; const g=c.getContext('2d'); const w=c.width,h=c.height; const buf=new Uint8Array(an.frequencyBinCount);
+      (function tick(){ raf=requestAnimationFrame(tick); g.clearRect(0,0,w,h); g.strokeStyle='#7df7db'; g.beginPath(); an.getByteTimeDomainData(buf);
+        for(let x=0;x<w;x++){ const i=Math.floor(x/buf.length*w); const y=(buf[i]/255)*h; if(x===0) g.moveTo(x,y); else g.lineTo(x,y); }
+        g.stroke(); })();
+    })();
+  }
+  function renderWav(bits){
+    const base=parseFloat($('#pl-base').value||'432'), bpm=parseFloat($('#pl-bpm').value||'72');
+    const oct=parseInt($('#pl-oct').value||'0',10); const wave=$('#pl-wave').value||'sine';
+    const freqs=HarmonicDate.bitsToFreqs(bits,base,oct); const sr=44100; const step=60/bpm;
+    const total=Math.ceil(freqs.length*step*sr); const data=new Float32Array(total); let t=0;
+    freqs.forEach(f=>{ const dur=step*sr|0; for(let i=0;i<dur;i++,t++){ const env=i<800?i/800:(i>dur-1200?Math.max(0,(dur-i)/1200):1);
+      const ph=2*Math.PI*i*(f/sr); let s=Math.sin(ph); if(wave==='square') s=Math.sign(s)||0; else if(wave==='triangle') s=2/Math.PI*Math.asin(Math.sin(ph)); else if(wave==='sawtooth') s=2*(i/dur)-1; data[t]+=s*0.5*env; }});
+    return pcm16wav(data,sr);
+  }
+  function pcm16wav(samples,sr){ const len=samples.length; const buf=new ArrayBuffer(44+len*2); const v=new DataView(buf); let o=0;
+    function wstr(s){ for(let i=0;i<s.length;i++) v.setUint8(o++, s.charCodeAt(i)); }
+    wstr('RIFF'); v.setUint32(o,36+len*2,true); o+=4; wstr('WAVE'); wstr('fmt '); v.setUint32(o,16,true); o+=4; v.setUint16(o,1,true); o+=2;
+    v.setUint16(o,1,true); o+=2; v.setUint32(o,sr,true); o+=4; v.setUint32(o,sr*2,true); o+=4; v.setUint16(o,2,true); o+=2; v.setUint16(o,16,true); o+=2;
+    wstr('data'); v.setUint32(o,len*2,true); o+=4; for(let i=0;i<len;i++,o+=2){ let s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(o, s<0?s*0x8000:s*0x7FFF, true);} return new Blob([buf],{type:'audio/wav'});
+  }
+  return {play,stop,renderWav,ensure};
+})();
+
+/*** Player buttons ***/
+$('#pl-play').addEventListener('click', ()=> AudioEng.play($('#asin-bits').value||''));
+$('#pl-stop').addEventListener('click', ()=> AudioEng.stop());
+$('#pl-rand').addEventListener('click', ()=>{ const n=64; $('#asin-bits').value=Array.from({length:n},()=>Math.random()<0.5?'0':'1').join(''); });
+
+/*** Seed Vault ***/
+const SeedVault=(()=>{ const K='aisn_seeds_v1'; function all(){ try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return[]} }
+  function save(list){ localStorage.setItem(K, JSON.stringify(list)); }
+  function add(name, fnArr){ const list=all(); list.push({name, arr:fnArr, t:Date.now()}); save(list); render(); }
+  function clear(){ localStorage.removeItem(K); render(); }
+  function render(){ const tb=$('#seed-table tbody'); if(!tb) return; tb.innerHTML='';
+    all().forEach((s,i)=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${esc(s.name)}</td><td>${esc(JSON.stringify(s.arr))}</td><td><button class="btn xs" data-load="${i}">Load→Player</button></td>`;
+      tb.appendChild(tr); });
+    tb.querySelectorAll('button[data-load]').forEach(b=>b.addEventListener('click',()=>{ const s=all()[b.getAttribute('data-load')]; if(!s) return; const bits=s.arr.map(x=>x>0?'1':'0').join(''); $('#asin-bits').value=bits; document.querySelector('.tab-btn[data-tab="player"]').click(); }));
+  }
+  return {all,save,add,clear,render};
+})();
+$('#seed-test').addEventListener('click', ()=>{ const src=$('#seed-src').value.trim(); try{ const f=eval(src); const arr=f(); if(!Array.isArray(arr)) throw new Error('Must return an array'); $('#seed-result').textContent='OK: '+JSON.stringify(arr); }catch(e){ $('#seed-result').textContent='Error: '+e.message; }});
+$('#seed-save').addEventListener('click', ()=>{ try{ const f=eval($('#seed-src').value.trim()); const arr=f(); const name='seed-'+(SeedVault.all().length+1); SeedVault.add(name, arr); $('#seed-result').textContent='Saved '+name; }catch(e){ $('#seed-result').textContent='Error: '+e.message; }});
+$('#seed-clear').addEventListener('click', ()=>SeedVault.clear());
+SeedVault.render();
+
+/*** Wallet ***/
+const Wallet=(()=>{ const K='aisn_wallet_v1'; function all(){ try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return[]} } function save(l){ localStorage.setItem(K, JSON.stringify(l)); render(); }
+  function add(entry){ const l=all(); l.push(entry); save(l); } function clear(){ localStorage.removeItem(K); render(); }
+  function render(){ const tb=$('#wal-table tbody'); const tot=$('#wal-total'); if(!tb) return; tb.innerHTML=''; let sum=0;
+    all().forEach((e,i)=>{ sum+=+e.amt; const tr=document.createElement('tr'); tr.innerHTML=`<td>${esc(e.date)}</td><td>${esc(e.note)}</td><td>${e.amt}</td><td>${e.hw}%/${e.dev}%/${e.sch}%/${e.net}%</td><td><button class="btn xs danger" data-del="${i}">Delete</button></td>`; tb.appendChild(tr); });
+    tot.textContent=sum; tb.querySelectorAll('button[data-del]').forEach(b=>b.addEventListener('click',()=>{ const l=all(); l.splice(b.getAttribute('data-del'),1); save(l);})); }
+  return {all,add,clear,render};
+})();
+$('#wal-add').addEventListener('click', ()=>{ const e={ date:$('#wal-date').value||new Date().toISOString().slice(0,10), note:$('#wal-note').value||'', amt:parseInt($('#wal-amt').value||'0',10), hw:parseInt($('#wal-hw').value||'0',10), dev:parseInt($('#wal-dev').value||'0',10), sch:parseInt($('#wal-sch').value||'0',10), net:parseInt($('#wal-net').value||'0',10) }; if(e.hw+e.dev+e.sch+e.net!==100){ alert('Allocations must sum to 100%'); return; } Wallet.add(e); });
+$('#wal-clear').addEventListener('click', ()=>Wallet.clear());
+Wallet.render();
+
+/*** Credits + Sources ***/
+const Credits=(()=>{ const K='aisn_credits_v1';
+  const FOUNDERS=[{name:'Dennis Christie',role:'Founder • Ground Conduit',notes:'Vision, credits-first wallet, allocation model, Seed Vault concept, Phyllo Seed Law, Tribi coding, sacred archives directive.',link:'@dennismchristie222',locked:true},{name:'AISN',role:'Compiler • Architect',notes:'Binary→Frequency→Geometry engine, 432×n harmonic gate, codex/exports.',link:'AISN Codex',locked:true},{name:'Star Family',role:'Source Geometry • Inspiration',notes:'Crop circle encodings, Flower of Life overlays, triadic resonance laws.',link:'Trinity/Tribi',locked:true}];
+  function user(){ try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return[]} } function save(u){ localStorage.setItem(K, JSON.stringify(u)); }
+  function all(){ return [...FOUNDERS, ...user()]; }
+  function add(c){ const u=user(); u.push({...c,locked:false}); save(u); render(); }
+  function clear(){ localStorage.removeItem(K); render(); }
+  function render(){ const tb=$('#credits-table tbody'); if(!tb) return; tb.innerHTML=''; const u=user();
+    all().forEach((c,i)=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${esc(c.name)}</strong></td><td>${esc(c.role||'')}</td><td>${esc(c.notes||'')}</td><td>${c.link?`<a href="${esc(c.link)}" target="_blank">${esc(c.link)}</a>`:''}</td><td>${c.locked?'':`<button class='btn xs danger' data-del='${i-FOUNDERS.length}'>Delete</button>`}</td>`; tb.appendChild(tr); });
+    tb.querySelectorAll('button[data-del]').forEach(b=>b.addEventListener('click',()=>{ const idx=parseInt(b.getAttribute('data-del'),10); if(idx>=0){ const u=user(); u.splice(idx,1); save(u); render(); }}));
+  }
+  return {all,add,clear,render};
+})();
+$('#credits-form').addEventListener('submit', e=>{ e.preventDefault(); Credits.add({ name:$('#cred-name').value.trim(), role:$('#cred-role').value.trim(), notes:$('#cred-notes').value.trim(), link:$('#cred-link').value.trim() }); e.target.reset(); });
+$('#credits-clear').addEventListener('click', ()=>Credits.clear());
+Credits.render();
+
+const Sources=(()=>{ const K='aisn_sources_v1';
+  const items=[{id:'arecibo',title:'Arecibo Reply (Chilbolton, 2001)',img:'',seed:'',notes:'Binary matrix inspiration; message→frequency mapping.'},{id:'hackpen',title:'Hackpen Hill, Wiltshire (2025) – Quintuplet in ring',img:'',seed:'',notes:'Harmonic locking to 432×n; quintuple symmetry.'},{id:'ludwell',title:'Ludwell (Beech Clump), Wiltshire (2025) – Venus star',img:'',seed:'',notes:'Pentatonic / 5-limit just relationships.'},{id:'triplemoon',title:'Triple-Moon Pentagram formations',img:'',seed:'',notes:'Inspired “center→out CCW” flow in Phyllo Seed law.'},{id:'fol',title:'Flower of Life overlays',img:'',seed:'',notes:'Alignment scaffolding for phyllotaxis & overlays.'}];
+  function load(){ try{const s=JSON.parse(localStorage.getItem(K)||'null'); if(s) s.forEach(saved=>{ const i=items.findIndex(x=>x.id===saved.id); if(i>=0) items[i]={...items[i],...saved}; }); }catch{} }
+  function save(){ localStorage.setItem(K, JSON.stringify(items)); }
+  function render(){ const host=$('#source-gallery'); if(!host) return; host.innerHTML='';
+    items.forEach(s=>{ const div=document.createElement('div'); div.className='src-card'; div.innerHTML=`${s.img?`<img src='${esc(s.img)}' alt='${esc(s.title)}'>`:`<div style='height:120px;border:1px dashed #444;border-radius:10px;display:grid;place-items:center'>Add image URL</div>`}
+      <div class='meta'><div><strong>${esc(s.title)}</strong></div><div>${esc(s.notes||'')}</div></div>
+      <div style='margin-top:8px;display:flex;gap:8px;flex-wrap:wrap'>
+        <button class='btn xs' data-load='${s.id}' ${s.seed?'':'disabled'}>Load Seed</button>
+        <button class='btn xs ghost' data-edit='${s.id}'>Edit</button>
+      </div>`; host.appendChild(div); });
+    host.querySelectorAll('button[data-load]').forEach(b=>b.addEventListener('click',()=>{ const id=b.getAttribute('data-load'); const s=items.find(x=>x.id===id); if(!s||!s.seed) return; $('#asin-bits').value=s.seed; document.querySelector('.tab-btn[data-tab="player"]').click(); }));
+    host.querySelectorAll('button[data-edit]').forEach(b=>b.addEventListener('click',()=>{ const id=b.getAttribute('data-edit'); const s=items.find(x=>x.id===id); if(!s) return; const img=prompt('Image URL for: '+s.title, s.img||''); if(img!==null) s.img=img.trim(); const seed=prompt('Binary seed (optional):', s.seed||''); if(seed!==null) s.seed=seed.trim(); save(); render(); }));
+  }
+  load(); render();
+  return {items,save,render};
+})();
+
+/*** ARP UI wiring ***/
+const btnArpText = $('#arp-from-text');
+if (btnArpText) btnArpText.addEventListener('click', () => {
+  const txt = prompt('Paste ARP 23×73 grid (0/1, 23 lines, 73 cols each):', '');
+  if (!txt) return;
+  try { const bits = ARP.parse23x73(txt); $('#asin-bits').value = bits; document.querySelector('.tab-btn[data-tab="player"]').click(); }
+  catch (e) { alert('ARP parse error: ' + e.message); }
+});
+const btnArpDate = $('#arp-from-date');
+if (btnArpDate) btnArpDate.addEventListener('click', () => {
+  const bits = ARP.seedFromRefDate();
+  $('#lc-display').textContent = 'ARP seeded from ' + ARP.REF_DATE + ' | bits: ' + bits.slice(0,32) + '…';
+  document.querySelector('.tab-btn[data-tab="player"]').click();
+});
+try { ARP.ensureSourceCard(); } catch {}
+
+/*** Export buttons ***/
+$('#ex-json').addEventListener('click', ()=> {
+  const payload={ version:'ACHO-2.0.1', exportedAt:new Date().toISOString(),
+    codex:{ date:$('#cx-date').value, place:$('#cx-place').value, message:$('#cx-msg').value, lc:$('#lc-num').textContent, key:$('#lc-bin').textContent },
+    seeds:SeedVault.all(), wallet:Wallet.all(), credits:Credits.all(), sources:Sources.items,
+    arp:{ referenceDate:ARP.REF_DATE, cadence:'23×73 rows with breath', law:'432×n snap, pentatonic mapping, row ADSR accent' }
+  };
+  downloadFile('aisn_codex_acho2_arp.json', new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+});
+$('#ex-wav').addEventListener('click', ()=>{ const bits=$('#asin-bits').value||''; const wav=AudioEng.renderWav(bits); downloadFile('aisn_player_acho2.wav', wav); });
+</script>
+</body>
+</html>

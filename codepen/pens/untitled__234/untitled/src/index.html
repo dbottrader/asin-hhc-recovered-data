@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Harmony Code Bundle v0.1 — CP8</title>
+
+<style>
+
+body {
+
+  font-family: ui-monospace, monospace;
+
+  background:#0b0f1a;
+
+  color:#d8e4ff;
+
+  line-height:1.6;
+
+  margin:0;
+
+  padding:2rem;
+
+}
+
+h1,h2 {
+
+  color:#58f;
+
+}
+
+pre {
+
+  background:#111827;
+
+  padding:1rem;
+
+  border-radius:8px;
+
+  overflow-x:auto;
+
+  color:#aef;
+
+}
+
+code {color:#9ef;}
+
+section {margin-bottom:2.5rem;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Harmony Code Bundle v0.1 <small>(CP8)</small></h1>
+
+<section>
+
+<h2>0) Folder layout</h2>
+
+<pre><code>harmony/
+
+  package.json
+
+  README.md
+
+  src/
+
+    jsonj.ts       # JSONJ schema + helpers (TypeScript)
+
+    keygen.ts      # generate CP8 keys (Ed25519)
+
+    sign.ts        # sign a JSONJ artifact
+
+    verify.ts      # verify a signed artifact
+
+  web-verify/
+
+    index.html     # drop-in browser verifier (no build tools)
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>1) package.json</h2>
+
+<pre><code>{
+
+  "name": "harmony-cp8",
+
+  "private": true,
+
+  "type": "module",
+
+  "scripts": {
+
+    "keygen": "ts-node src/keygen.ts",
+
+    "sign": "ts-node src/sign.ts",
+
+    "verify": "ts-node src/verify.ts"
+
+  },
+
+  "dependencies": { "tweetnacl": "^1.0.3" },
+
+  "devDependencies": {
+
+    "@types/node": "^20.11.24",
+
+    "ts-node": "^10.9.2",
+
+    "typescript": "^5.6.3"
+
+  }
+
+}
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>2) src/jsonj.ts</h2>
+
+<pre><code>// JSONJ schema + helpers
+
+export interface JSONJ {
+
+  artifact_id: string;
+
+  anchor: { date_iso: string; location?: string };
+
+  intention: string;
+
+  binary_date_key: string;
+
+  signed_by?: string;
+
+  fingerprint?: string;
+
+  signature?: string;
+
+  hash?: string;
+
+  media?: Record&lt;string,string&gt;;
+
+  shape?: { svg_file?: string; nodes?: number; spokes?: number; symmetry?: string; };
+
+  practice?: { breath?: string; action?: string[]; };
+
+}
+
+// Canonicalize: stable JSON string
+
+export function canonicalize(obj: unknown): string {
+
+  const sort = (v: any): any =&gt; {
+
+    if (Array.isArray(v)) return v.map(sort);
+
+    if (v && typeof v === "object") {
+
+      return Object.keys(v).sort().reduce((acc,k)=>{
+
+        acc[k]=sort(v[k]);
+
+        return acc;
+
+      },{} as any);
+
+    }
+
+    return v;
+
+  };
+
+  return JSON.stringify(sort(obj));
+
+}
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>3) src/keygen.ts</h2>
+
+<pre><code>import nacl from "tweetnacl";
+
+import { createHash } from "crypto";
+
+import { writeFileSync } from "fs";
+
+const kp = nacl.sign.keyPair(); // Ed25519
+
+const pubB64 = Buffer.from(kp.publicKey).toString("base64");
+
+const privB64 = Buffer.from(kp.secretKey).toString("base64");
+
+const fingerprint = createHash("sha256").update(kp.publicKey).digest("hex");
+
+writeFileSync("cp8_public.key", pubB64);
+
+writeFileSync("cp8_private.key", privB64);
+
+writeFileSync("cp8_fingerprint.txt", `sha256:${fingerprint}`);
+
+console.log("✅ CP8 keys generated.");
+
+console.log("Public:", pubB64);
+
+console.log("Fingerprint:", `sha256:${fingerprint}`);
+
+console.log("Private saved to cp8_private.key (KEEP SECRET).");
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>4) src/sign.ts</h2>
+
+<pre><code>import { readFileSync, writeFileSync } from "fs";
+
+import nacl from "tweetnacl";
+
+import { createHash } from "crypto";
+
+import { canonicalize } from "./jsonj.js";
+
+const [,, inPath, signedBy="CP8"] = process.argv;
+
+if (!inPath) { console.error("Usage: npm run sign -- <artifact.json>"); process.exit(1); }
+
+const pubB64 = readFileSync("cp8_public.key","utf8").trim();
+
+const privB64 = readFileSync("cp8_private.key","utf8").trim();
+
+const pubKey = Buffer.from(pubB64,"base64");
+
+const privKey = Buffer.from(privB64,"base64");
+
+const obj = JSON.parse(readFileSync(inPath,"utf8"));
+
+delete obj.signature; delete obj.hash;
+
+obj.signed_by = signedBy;
+
+const fingerprint = createHash("sha256").update(pubKey).digest("hex");
+
+obj.fingerprint = `sha256:${fingerprint}`;
+
+const canon = canonicalize(obj);
+
+const hashHex = createHash("sha256").update(canon).digest("hex");
+
+obj.hash = `sha256:${hashHex}`;
+
+const sig = nacl.sign.detached(Buffer.from(hashHex,"hex"), privKey);
+
+obj.signature = Buffer.from(sig).toString("base64");
+
+const outPath = inPath.replace(/\\.json$/i, ".signed.json");
+
+writeFileSync(outPath, JSON.stringify(obj, null, 2));
+
+console.log("✅ Signed:", outPath);
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>5) src/verify.ts</h2>
+
+<pre><code>import { readFileSync } from "fs";
+
+import nacl from "tweetnacl";
+
+import { createHash } from "crypto";
+
+import { canonicalize } from "./jsonj.js";
+
+const [,, inPath] = process.argv;
+
+if (!inPath) { console.error("Usage: npm run verify -- <artifact.signed.json>"); process.exit(1); }
+
+const pubB64 = readFileSync("cp8_public.key","utf8").trim();
+
+const pubKey = Buffer.from(pubB64,"base64");
+
+const obj = JSON.parse(readFileSync(inPath,"utf8"));
+
+const sigB64 = obj.signature;
+
+const claimedHash = (obj.hash||"").replace(/^sha256:/,"");
+
+if (!sigB64 || !claimedHash) { console.error("❌ Missing signature or hash."); process.exit(2); }
+
+const tmp = structuredClone(obj);
+
+delete tmp.signature;
+
+const canon = canonicalize({ ...tmp, signature: undefined });
+
+const recomputed = createHash("sha256").update(canon).digest("hex");
+
+if (recomputed !== claimedHash) { console.error("❌ Hash mismatch."); process.exit(3); }
+
+const ok = nacl.sign.detached.verify(
+
+  Buffer.from(claimedHash,"hex"),
+
+  Buffer.from(sigB64,"base64"),
+
+  pubKey
+
+);
+
+console.log(ok ? "✅ Signature VALID (CP8)" : "❌ Signature INVALID.");
+
+process.exit(ok ? 0 : 4);
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>6) web-verify/index.html</h2>
+
+<pre><code>&lt;!doctype html&gt;
+
+&lt;html&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset="utf-8"/&gt;
+
+  &lt;title&gt;HarmonyOS — CP8 Artifact Verifier&lt;/title&gt;
+
+  &lt;style&gt;
+
+    body{font-family:system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;}
+
+    textarea,input{width:100%;padding:10px;margin:8px 0;}
+
+    button{padding:10px 14px;cursor:pointer;}
+
+    .ok{color:#1a7f37}.bad{color:#b00020}
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;HarmonyOS — CP8 Artifact Verifier&lt;/h1&gt;
+
+  &lt;p&gt;Paste CP8 public key (base64):&lt;/p&gt;
+
+  &lt;input id="pub"/&gt;
+
+  &lt;p&gt;Paste signed JSONJ artifact:&lt;/p&gt;
+
+  &lt;textarea id="json" rows="14"&gt;&lt;/textarea&gt;
+
+  &lt;button id="check"&gt;Verify&lt;/button&gt;
+
+  &lt;p id="result"&gt;&lt;/p&gt;
+
+  &lt;script src="https://cdn.jsdelivr.net/npm/tweetnacl/nacl-fast.min.js"&gt;&lt;/script&gt;
+
+  &lt;script&gt;
+
+  // verifier script (same as bundle)
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>7) Example artifact</h2>
+
+<pre><code>{
+
+  "artifact_id": "ASIN_WeCanMakeIt_0001",
+
+  "anchor": { "date_iso": "2025-09-19", "location": "Codex/Vault" },
+
+  "intention": "If Dennis and Ray can do it, you can do it.",
+
+  "binary_date_key": "11111101001.1001.10100",
+
+  "media": { "image": "Whispering_Wind.png", "poem": "Whispering_Wind.txt" }
+
+}
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>8) How to run</h2>
+
+<pre><code>npm i
+
+npm run keygen
+
+npm run sign -- example.json
+
+npm run verify -- example.signed.json
+
+# Or open web-verify/index.html
+
+</code></pre>
+
+</section>
+
+<section>
+
+<h2>9) Send to Max</h2>
+
+<p>
+
+Attach:
+
+<ul>
+
+<li>LLC Agreement Draft</li>
+
+<li>One-page Living Business Plan</li>
+
+<li>Questions List (Legal/Tax/IP)</li>
+
+<li>Offer Date (9/26–9/30)</li>
+
+<li>This Code Bundle (Harmony Code Bundle v0.1)</li>
+
+</ul>
+
+</p>
+
+</section>
+
+</body>
+
+</html>

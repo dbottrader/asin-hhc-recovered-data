@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <div class="codex">
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <!-- Serpent Path -->
+    <path d="M50 200 Q200 50 350 200 Q200 350 50 200 Z"
+          fill="none" stroke="lime" stroke-width="4"
+          stroke-dasharray="10 10">
+      <animate attributeName="stroke-dashoffset" from="0" to="1000"
+               dur="10s" repeatCount="indefinite"/>
+    </path>
+    <!-- Shadow Wave -->
+    <circle r="200" cx="200" cy="200" fill="url(#grad)">
+      <animate attributeName="r" from="0" to="250"
+               dur="15s" repeatCount="indefinite"/>
+    </circle>
+    <defs>
+      <radialGradient id="grad">
+        <stop offset="0%" stop-color="black" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+  </svg>
+</div>
+
+<style>
+.codex {
+  background: radial-gradient(circle, #000 0%, #111 100%);
+  width: 100vw;
+  height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+</style>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crop Glyph Harmonizer – Arecibo Decoder (v3)</title>
+<style>
+  :root{
+    --bg:#0b0c10; --fg:#e8eaf0; --mut:#9aa0a6; --card:#14161a; --line:#2a2f36; --acc:#6ee7ff; --on:#e7f2ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:var(--fg);background:radial-gradient(1200px 800px at 75% -10%, #15202b 0%, #0b0c10 40%, #0b0c10 100%);}  
+  .wrap{max-width:1100px;margin:0 auto;padding:24px;}
+  h1{font-size:24px;margin:0 0 12px}
+  p{color:var(--mut);margin:8px 0 18px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .gridwrap{position:relative;display:inline-block}
+  .pix{--cols:73;--gap:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)px}
+  .pix span{width:12px;height:12px;background:#0e1116;border-radius:2px;transition:background .2s, transform .2s}
+  .pix span.on{background:var(--on)}
+  .pulse .pix span.on{animation: pulse 1.6s infinite ease-in-out}
+  @keyframes pulse {0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  button{background:#1b2130;border:1px solid #2a3344;color:var(--fg);padding:8px 12px;border-radius:10px;cursor:pointer}
+  button.primary{background:linear-gradient(160deg,#1f6feb,#58a6ff);border-color:#3b82f6}
+  button.ghost{background:transparent;border-color:var(--line)}
+  input,select{background:#0f1115;border:1px solid var(--line);color:#d9e1f1;border-radius:10px;padding:6px 8px}
+  textarea{width:100%;min-height:120px;background:#0f1115;border:1px solid var(--line);color:#d9e1f1;border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .label{font-size:12px;color:var(--mut)}
+  /* Flower of Life overlay */
+  .overlay{pointer-events:none;position:absolute;inset:0;mix-blend-mode:screen;opacity:.0;transition:opacity .3s ease}
+  .overlay.show{opacity:.25}
+  .overlay svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌌 Crop Glyph Harmonizer</h1>
+  <p>Displays a 73×23 Arecibo-style glyph grid and <strong>harmonizes it</strong> with sound based on symmetry and density. Includes a <em>Flower of Life</em> overlay for visual resonance.</p>  <div class="panel">
+    <h2>Interactive Grid</h2>
+    <div class="gridwrap" id="gridwrap">
+      <div id="grid" class="pix" style="--cols:73"></div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+    <div class="btns">
+      <button id="play" class="primary">▶ Play Harmony</button>
+      <button id="stop">■ Stop</button>
+      <button id="randomize" class="ghost">✨ Randomize</button>
+      <button id="loadChil" class="ghost">⟲ Load Chilbolton (stub)</button>
+      <button id="toggleFOL" class="ghost">✿ Flower of Life</button>
+    </div>
+    <div class="controls">
+      <span class="label">Base Hz</span><input id="baseHz" type="number" value="432" min="110" max="880" style="width:90px"/>
+      <span class="label">Scale</span>
+      <select id="scale">
+        <option value="pent">Pentatonic</option>
+        <option value="major">Major</option>
+        <option value="minor">Minor</option>
+        <option value="just">Just 5‑limit</option>
+      </select>
+      <span class="label">Tempo</span><input id="bpm" type="number" value="96" min="30" max="240" style="width:70px"/>
+      <span class="label">Wave</span>
+      <select id="wave">
+        <option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option>
+      </select>
+    </div>
+  </div>  <div class="panel">
+    <h2>Matrix Output</h2>
+    <textarea id="matrix"></textarea>
+    <div class="btns">
+      <button id="copyMatrix">Copy Matrix</button>
+    </div>
+  </div>
+</div><script>
+// ===== Matrix
+const rows=23, cols=73;
+let mat = Array.from({length:rows}, (_,r)=>Array.from({length:cols},(_,c)=>((r*c)%11===0?1:0))); // default demo
+
+const grid=document.getElementById('grid');
+const matrixEl=document.getElementById('matrix');
+const wrap=document.getElementById('gridwrap');
+const overlay=document.getElementById('overlay');
+
+function render(){
+  grid.innerHTML='';
+  mat.forEach(row=>row.forEach(cell=>{const s=document.createElement('span'); if(cell) s.classList.add('on'); grid.appendChild(s);}));
+  matrixEl.value = mat.map(r=>r.join('')).join('
+');
+}
+render();
+
+// ===== Chilbolton (stub) — replace with exact later
+const ARECIBO_STUB = [
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0011110001111000011110000111100001111000011110000111100001111000000',
+  '0010010001000100010001000100010001000100010001000100010001000100000',
+  '0010010001111000011110000111100001111000011110000111100001111000000',
+  '0011110001000000010000000100000001000000010000000100000001000000000',
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0001111000001111000001111111111111000001111000001111000001111000000',
+  '0001000100001000100001000000000001000001000100001000100001000100000',
+  '0001111000001111000001111111111111000001111000001111000001111000000',
+  '0001000000001000000001000000000001000001000000001000000001000000000',
+  '0001000000001000000001000000000001000001000000001000000001000000000',
+  '0001111111111111111111111111111111111111111111111111111111111110000',
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0011000001100000110000011000001100000110000011000001100000110000000',
+  '0001100011001100011001100011001100011001100011001100011001100011000',
+  '0000111110000111110000111110000111110000111110000111110000111110000',
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0011111111111111111000000000000000000000000000000000000000000000000',
+  '0000000000000000000111111111111111111111111111110000000000000000000',
+  '0000000000000000000000000000000000000000000000001111111111111110000',
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000000000000000000000000000000000'
+];
+
+function loadChilbolton(){
+  const lines = ARECIBO_STUB; // 23 lines x 73 chars
+  if(lines.length!==rows) return alert('Stub size mismatch');
+  mat = lines.map(line=>[...line].map(ch=>ch==='1'?1:0));
+  render();
+}
+
+// ===== Flower of Life overlay
+function buildFOL(){
+  const cellSize = 13; // close to .pix span size + gap
+  const w = cols*cellSize, h = rows*cellSize;
+  const r = cellSize*1.2; // circle radius
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const g = document.createElementNS(svg.namespaceURI,'g');
+  g.setAttribute('stroke','#7fffd4');
+  g.setAttribute('stroke-width','0.6');
+  g.setAttribute('fill','none');
+  // hexagonal lattice
+  const dx = r; const dy = r*Math.sin(Math.PI/3);
+  for(let y=-r; y<h+r; y+=dy){
+    for(let x=-r; x<w+r; x+=dx){
+      const cx = (Math.round(y/dy)%2===0)? x : x+dx/2;
+      const c = document.createElementNS(svg.namespaceURI,'circle');
+      c.setAttribute('cx', cx);
+      c.setAttribute('cy', y);
+      c.setAttribute('r', r);
+      g.appendChild(c);
+    }
+  }
+  svg.appendChild(g);
+  overlay.innerHTML=''; overlay.appendChild(svg);
+}
+buildFOL();
+
+// ===== Sound Engine (sequenced Light Chimes)
+let AC=null, master=null, timers=[]; let playing=false;
+const scales={
+  pent:[1, 9/8, 5/4, 3/2, 5/3, 2],
+  major:[1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2],
+  minor:[1, 9/8, 6/5, 4/3, 3/2, 8/5, 9/5, 2],
+  just:[1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8, 2]
+};
+
+function densityByColumn(m){
+  const R=m.length,C=m[0].length; const arr=Array(C).fill(0);
+  for(let c=0;c<C;c++){ let s=0; for(let r=0;r<R;r++) s+=m[r][c]; arr[c]=s/R; }
+  return arr;
+}
+function symmetryScore(m){
+  const R=m.length,C=m[0].length; let same=0,total=0;
+  for(let r=0;r<R;r++){ for(let c=0;c<Math.floor(C/2);c++){ total++; if(m[r][c]===m[r][C-1-c]) same++; } }
+  return same/Math.max(1,total);
+}
+
+function play(){
+  stop(); AC = new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0.9; master.connect(AC.destination);
+  const base=parseFloat(document.getElementById('baseHz').value)||432;
+  const scale=scales[document.getElementById('scale').value]||scales.pent;
+  const bpm=parseInt(document.getElementById('bpm').value)||96; const beat=60/bpm;
+  const wave=document.getElementById('wave').value||'sine';
+  const dens=densityByColumn(mat); const sym=symmetryScore(mat);
+  wrap.classList.add('pulse'); playing=true;
+
+  let t = AC.currentTime + 0.1;
+  dens.forEach((d,i)=>{
+    const step=Math.floor((i/Math.max(1,dens.length-1))*(scale.length-1));
+    let f=base*scale[step]; if(d>0.6) f*=2; else if(d<0.2) f/=2;
+    schedTone(f,t,beat*0.9,wave,0.18);
+    if(sym>0.6) schedTone(f*1.5,t,beat*0.9,wave,0.12); // fifth
+    t+=beat;
+  });
+  const stopAt=(dens.length+1)*beat+2; timers.push(setTimeout(stop, stopAt*1000));
+}
+
+function schedTone(freq,start,dur,type,gainAmt){
+  const o=AC.createOscillator(); const g=AC.createGain(); o.type=type; o.frequency.value=freq; o.connect(g); g.connect(master);
+  const a=g.gain; const atk=0.01, dec=0.12, rel=0.15; const s=gainAmt;
+  a.setValueAtTime(0,start); a.linearRampToValueAtTime(s,start+atk); a.linearRampToValueAtTime(s*0.7,start+atk+dec); a.linearRampToValueAtTime(0,start+dur+rel);
+  o.start(start); o.stop(start+dur+rel+0.01);
+}
+
+function stop(){
+  timers.forEach(clearTimeout); timers=[]; if(AC){try{AC.close();}catch(_){} AC=null;} playing=false; wrap.classList.remove('pulse');
+}
+
+function randomize(){
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(Math.random()<0.05) mat[r][c]=mat[r][c]?0:1; render();
+}
+
+function toggleFOL(){ overlay.classList.toggle('show'); }
+
+// UI wiring
+ document.getElementById('play').onclick=play;
+ document.getElementById('stop').onclick=stop;
+ document.getElementById('randomize').onclick=randomize;
+ document.getElementById('loadChil').onclick=loadChilbolton;
+ document.getElementById('toggleFOL').onclick=toggleFOL;
+ document.getElementById('copyMatrix').onclick=()=>{ const el=matrixEl; el.select(); el.setSelectionRange(0, el.value.length); try{navigator.clipboard.writeText(el.value);}catch(e){document.execCommand('copy');} };
+</script></body>
+</html>
+    
+  </body>
+  
+</html>

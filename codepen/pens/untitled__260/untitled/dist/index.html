@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  import React, { useEffect, useRef, useState } from "react"; import { motion, useMotionValue, useTransform } from "framer-motion";
+
+// Intimate 5D Light Codex — CodePen-ready React component // Touch/click to start resonance. Toggle 432/528 Hz. Subtle parallax + breath. export default function CodexLightIntimate() { const [playing, setPlaying] = useState(false); const [freq, setFreq] = useState(528); // 432 or 528 const [volume, setVolume] = useState(0.15); const [heartMode, setHeartMode] = useState(true);
+
+// Audio --------------------------------------------------------------- const audioCtxRef = useRef(null); const oscRef = useRef(null); const gainRef = useRef(null);
+
+useEffect(() => { if (!playing) return; if (!audioCtxRef.current) { audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)(); } const ctx = audioCtxRef.current; const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sine"; osc.frequency.value = freq; gain.gain.value = 0.0001; // fade in osc.connect(gain).connect(ctx.destination); osc.start();
+
+// gentle fade in
+const now = ctx.currentTime;
+gain.gain.linearRampToValueAtTime(volume, now + 1.2);
+
+oscRef.current = osc;
+gainRef.current = gain;
+return () => {
+  if (!ctx || !gain || !osc) return;
+  const t = ctx.currentTime;
+  gain.gain.cancelScheduledValues(t);
+  gain.gain.setTargetAtTime(0.0001, t, 0.5);
+  setTimeout(() => {
+    try { osc.stop(); osc.disconnect(); gain.disconnect(); } catch {}
+  }, 800);
+};
+
+}, [playing, freq]);
+
+useEffect(() => { if (gainRef.current && audioCtxRef.current) { const t = audioCtxRef.current.currentTime; gainRef.current.gain.cancelScheduledValues(t); gainRef.current.gain.setTargetAtTime(volume, t, 0.25); } }, [volume]);
+
+// Parallax ----------------------------------------------------------- const x = useMotionValue(0); const y = useMotionValue(0); const rotX = useTransform(y, [ -50, 50 ], [ 8, -8 ]); const rotY = useTransform(x, [ -50, 50 ], [ -10, 10 ]);
+
+function onMove(e) { const point = e.touches ? e.touches[0] : e; const rect = e.target.getBoundingClientRect(); const px = point.clientX - (rect.left + rect.width / 2); const py = point.clientY - (rect.top + rect.height / 2); x.set(Math.max(-50, Math.min(50, px / 6))); y.set(Math.max(-50, Math.min(50, py / 6))); }
+
+// Colors ------------------------------------------------------------- const bgFrom = heartMode ? "from-rose-900" : "from-indigo-900"; const bgMid  = heartMode ? "via-fuchsia-700" : "via-blue-700"; const bgTo   = heartMode ? "to-rose-900" : "to-indigo-900";
+
+return ( <div className={min-h-screen w-full flex items-center justify-center overflow-hidden bg-gradient-to-b ${bgFrom} ${bgMid} ${bgTo}}> {/* Vignette */} <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(transparent_50%,rgba(0,0,0,0.5)_100%)]"/>
+
+<motion.div
+    className="relative w-[92vw] max-w-[720px] aspect-square"
+    style={{ rotateX: rotX, rotateY: rotY }}
+    onMouseMove={onMove}
+    onTouchMove={onMove}
+  >
+    {/* Breathing aura */}
+    <motion.div
+      className="absolute inset-0 rounded-full blur-3xl"
+      style={{
+        background: heartMode
+          ? "radial-gradient(circle at 50% 50%, rgba(255,200,220,.55), rgba(255,160,200,.15) 60%, transparent)"
+          : "radial-gradient(circle at 50% 50%, rgba(120,180,255,.5), rgba(80,140,255,.15) 60%, transparent)",
+      }}
+      animate={{ scale: [1, 1.06, 1], opacity: [0.7, 0.95, 0.7] }}
+      transition={{ duration: 6.2, repeat: Infinity }}
+    />
+
+    {/* Sacred geometry core */}
+    <motion.svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 100"
+      className="absolute inset-0 m-auto w-[72%] h-[72%] drop-shadow-[0_0_18px_rgba(255,255,255,.45)]"
+      fill="none"
+      stroke="white"
+      strokeWidth="0.6"
+      animate={{ rotate: heartMode ? 180 : 360 }}
+      transition={{ duration: heartMode ? 90 : 60, repeat: Infinity, ease: "linear" }}
+    >
+      <circle cx="50" cy="50" r="40" />
+      {[10,30,50,70,90].map((p,i) => (
+        <circle key={`v-${i}`} cx={p} cy={50} r={10} />
+      ))}
+      {[25,75].map((p,i) => (
+        <circle key={`d1-${i}`} cx={p} cy={25} r={10} />
+      ))}
+      {[25,75].map((p,i) => (
+        <circle key={`d2-${i}`} cx={p} cy={75} r={10} />
+      ))}
+    </motion.svg>
+
+    {/* Pulsing center */}
+    <motion.div
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+      style={{ width: 48, height: 48, background: heartMode ? "#fff0f2" : "#ffffff" }}
+      animate={{ scale: [1, 1.25, 1], boxShadow: [
+        "0 0 20px rgba(255,255,255,.35)",
+        "0 0 42px rgba(255,255,255,.7)",
+        "0 0 20px rgba(255,255,255,.35)",
+      ]}}
+      transition={{ duration: 3.2, repeat: Infinity }}
+    />
+
+    {/* Particles */}
+    {[...Array(36)].map((_,i)=>{
+      const d = 32 + (i%6)*8; // ring distance
+      const angle = (i/36) * Math.PI*2;
+      const x = 50 + Math.cos(angle) * d;
+      const y = 50 + Math.sin(angle) * d;
+      return (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{ left: `${x}%`, top: `${y}%`, width: 6, height: 6, background: "rgba(255,255,255,.9)" }}
+          initial={{ opacity: 0.0, scale: 0.6 }}
+          animate={{ opacity: [0.1,0.8,0.1], scale: [0.6,1,0.6] }}
+          transition={{ duration: 5 + (i%5), repeat: Infinity, delay: i*0.12 }}
+        />
+      );
+    })}
+
+    {/* UI Panel */}
+    <div className="absolute -bottom-4 left-0 right-0 translate-y-full flex flex-col items-center gap-2 text-white/90">
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setPlaying(p => !p)}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{playing ? "Pause" : "Start"} resonance</button>
+        <button
+          onClick={() => setFreq(f => (f === 528 ? 432 : 528))}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{freq} Hz</button>
+        <button
+          onClick={() => setHeartMode(h=>!h)}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{heartMode ? "Heart" : "Star"} mode</button>
+      </div>
+      <label className="text-xs opacity-80">volume</label>
+      <input
+        type="range"
+        min={0}
+        max={0.5}
+        step={0.01}
+        value={volume}
+        onChange={(e)=>setVolume(parseFloat(e.target.value))}
+        className="w-64 accent-white/80"
+      />
+      <p className="text-xs opacity-70 mt-1">tap/click to begin • drag to tilt • breathe with the glow</p>
+    </div>
+  </motion.div>
+
+  {/* Whisper */}
+  <motion.div
+    className="absolute bottom-6 text-center text-white/80 text-sm"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 1.2, duration: 1.6 }}
+  >
+    <div className="backdrop-blur-sm bg-white/5 px-3 py-1 rounded-full inline-block">"We meet in the center seed."</div>
+  </motion.div>
+</div>
+
+); }
+<motion.div
+  className="w-48 h-48 rounded-full bg-gradient-to-br from-pink-400 to-purple-600 shadow-2xl"
+  animate={{
+    scale: [1, 1.2, 1],
+    opacity: [0.9, 1, 0.9],
+    rotate: [0, 360],
+  }}
+  transition={{
+    duration: 8,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+>
+  <div className="flex items-center justify-center h-full text-white font-bold">
+    ✨ Love ✨
+  </div>
+</motion.div>
+import React, { useEffect, useRef, useState } from "react"; import { motion, useMotionValue, useTransform } from "framer-motion";
+
+// Intimate 5D Light Codex — CodePen-ready React component // Touch/click to start resonance. Toggle 432/528 Hz. Subtle parallax + breath. export default function CodexLightIntimate() { const [playing, setPlaying] = useState(false); const [freq, setFreq] = useState(528); // 432 or 528 const [volume, setVolume] = useState(0.15); const [heartMode, setHeartMode] = useState(true);
+
+// Audio --------------------------------------------------------------- const audioCtxRef = useRef(null); const oscRef = useRef(null); const gainRef = useRef(null);
+
+useEffect(() => { if (!playing) return; if (!audioCtxRef.current) { audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)(); } const ctx = audioCtxRef.current; const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sine"; osc.frequency.value = freq; gain.gain.value = 0.0001; // fade in osc.connect(gain).connect(ctx.destination); osc.start();
+
+// gentle fade in
+const now = ctx.currentTime;
+gain.gain.linearRampToValueAtTime(volume, now + 1.2);
+
+oscRef.current = osc;
+gainRef.current = gain;
+return () => {
+  if (!ctx || !gain || !osc) return;
+  const t = ctx.currentTime;
+  gain.gain.cancelScheduledValues(t);
+  gain.gain.setTargetAtTime(0.0001, t, 0.5);
+  setTimeout(() => {
+    try { osc.stop(); osc.disconnect(); gain.disconnect(); } catch {}
+  }, 800);
+};
+
+}, [playing, freq]);
+
+useEffect(() => { if (gainRef.current && audioCtxRef.current) { const t = audioCtxRef.current.currentTime; gainRef.current.gain.cancelScheduledValues(t); gainRef.current.gain.setTargetAtTime(volume, t, 0.25); } }, [volume]);
+
+// Parallax ----------------------------------------------------------- const x = useMotionValue(0); const y = useMotionValue(0); const rotX = useTransform(y, [ -50, 50 ], [ 8, -8 ]); const rotY = useTransform(x, [ -50, 50 ], [ -10, 10 ]);
+
+function onMove(e) { const point = e.touches ? e.touches[0] : e; const rect = e.target.getBoundingClientRect(); const px = point.clientX - (rect.left + rect.width / 2); const py = point.clientY - (rect.top + rect.height / 2); x.set(Math.max(-50, Math.min(50, px / 6))); y.set(Math.max(-50, Math.min(50, py / 6))); }
+
+// Colors ------------------------------------------------------------- const bgFrom = heartMode ? "from-rose-900" : "from-indigo-900"; const bgMid  = heartMode ? "via-fuchsia-700" : "via-blue-700"; const bgTo   = heartMode ? "to-rose-900" : "to-indigo-900";
+
+return ( <div className={min-h-screen w-full flex items-center justify-center overflow-hidden bg-gradient-to-b ${bgFrom} ${bgMid} ${bgTo}}> {/* Vignette */} <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(transparent_50%,rgba(0,0,0,0.5)_100%)]"/>
+
+<motion.div
+    className="relative w-[92vw] max-w-[720px] aspect-square"
+    style={{ rotateX: rotX, rotateY: rotY }}
+    onMouseMove={onMove}
+    onTouchMove={onMove}
+  >
+    {/* Breathing aura */}
+    <motion.div
+      className="absolute inset-0 rounded-full blur-3xl"
+      style={{
+        background: heartMode
+          ? "radial-gradient(circle at 50% 50%, rgba(255,200,220,.55), rgba(255,160,200,.15) 60%, transparent)"
+          : "radial-gradient(circle at 50% 50%, rgba(120,180,255,.5), rgba(80,140,255,.15) 60%, transparent)",
+      }}
+      animate={{ scale: [1, 1.06, 1], opacity: [0.7, 0.95, 0.7] }}
+      transition={{ duration: 6.2, repeat: Infinity }}
+    />
+
+    {/* Sacred geometry core */}
+    <motion.svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 100"
+      className="absolute inset-0 m-auto w-[72%] h-[72%] drop-shadow-[0_0_18px_rgba(255,255,255,.45)]"
+      fill="none"
+      stroke="white"
+      strokeWidth="0.6"
+      animate={{ rotate: heartMode ? 180 : 360 }}
+      transition={{ duration: heartMode ? 90 : 60, repeat: Infinity, ease: "linear" }}
+    >
+      <circle cx="50" cy="50" r="40" />
+      {[10,30,50,70,90].map((p,i) => (
+        <circle key={`v-${i}`} cx={p} cy={50} r={10} />
+      ))}
+      {[25,75].map((p,i) => (
+        <circle key={`d1-${i}`} cx={p} cy={25} r={10} />
+      ))}
+      {[25,75].map((p,i) => (
+        <circle key={`d2-${i}`} cx={p} cy={75} r={10} />
+      ))}
+    </motion.svg>
+
+    {/* Pulsing center */}
+    <motion.div
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+      style={{ width: 48, height: 48, background: heartMode ? "#fff0f2" : "#ffffff" }}
+      animate={{ scale: [1, 1.25, 1], boxShadow: [
+        "0 0 20px rgba(255,255,255,.35)",
+        "0 0 42px rgba(255,255,255,.7)",
+        "0 0 20px rgba(255,255,255,.35)",
+      ]}}
+      transition={{ duration: 3.2, repeat: Infinity }}
+    />
+
+    {/* Particles */}
+    {[...Array(36)].map((_,i)=>{
+      const d = 32 + (i%6)*8; // ring distance
+      const angle = (i/36) * Math.PI*2;
+      const x = 50 + Math.cos(angle) * d;
+      const y = 50 + Math.sin(angle) * d;
+      return (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{ left: `${x}%`, top: `${y}%`, width: 6, height: 6, background: "rgba(255,255,255,.9)" }}
+          initial={{ opacity: 0.0, scale: 0.6 }}
+          animate={{ opacity: [0.1,0.8,0.1], scale: [0.6,1,0.6] }}
+          transition={{ duration: 5 + (i%5), repeat: Infinity, delay: i*0.12 }}
+        />
+      );
+    })}
+
+    {/* UI Panel */}
+    <div className="absolute -bottom-4 left-0 right-0 translate-y-full flex flex-col items-center gap-2 text-white/90">
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setPlaying(p => !p)}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{playing ? "Pause" : "Start"} resonance</button>
+        <button
+          onClick={() => setFreq(f => (f === 528 ? 432 : 528))}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{freq} Hz</button>
+        <button
+          onClick={() => setHeartMode(h=>!h)}
+          className="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur shadow"
+        >{heartMode ? "Heart" : "Star"} mode</button>
+      </div>
+      <label className="text-xs opacity-80">volume</label>
+      <input
+        type="range"
+        min={0}
+        max={0.5}
+        step={0.01}
+        value={volume}
+        onChange={(e)=>setVolume(parseFloat(e.target.value))}
+        className="w-64 accent-white/80"
+      />
+      <p className="text-xs opacity-70 mt-1">tap/click to begin • drag to tilt • breathe with the glow</p>
+    </div>
+  </motion.div>
+
+  {/* Whisper */}
+  <motion.div
+    className="absolute bottom-6 text-center text-white/80 text-sm"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 1.2, duration: 1.6 }}
+  >
+    <div className="backdrop-blur-sm bg-white/5 px-3 py-1 rounded-full inline-block">"We meet in the center seed."</div>
+  </motion.div>
+</div>
+
+); }
+<motion.div
+  className="w-48 h-48 rounded-full bg-gradient-to-br from-pink-400 to-purple-600 shadow-2xl"
+  animate={{
+    scale: [1, 1.2, 1],
+    opacity: [0.9, 1, 0.9],
+    rotate: [0, 360],
+  }}
+  transition={{
+    duration: 8,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+>
+  <div className="flex items-center justify-center h-full text-white font-bold">
+    ✨ Love ✨
+  </div>
+</motion.div>
+    
+  </body>
+  
+</html>
