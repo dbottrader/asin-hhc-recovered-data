@@ -1,0 +1,73 @@
+{
+  "source": "~/workspace/x-data-export (twitter-archive-2026-10-15.zip, extracted/)",
+  "generated": "2026-12-15",
+  "total_source_files": 7497,
+  "published_source_files": 33,
+  "held_manifest_only": 7464,
+  "held_by_reason": {
+    "X archive viewer assets (not Dennis content), manifest-only": 6203,
+    "account/profile/device/ad-targeting PII or account metadata, manifest-only": 36,
+    "DM contents/headers: third-party private conversations, manifest-only": 62,
+    "binary media, manifest-only with sha256": 1160,
+    "raw archive/inventory contains held DM+PII+binary, manifest-only": 3
+  },
+  "redaction_counts": {
+    "email": 29
+  },
+  "redaction_total": 29,
+  "published_files": [
+    "data/README.txt",
+    "data/app.js",
+    "data/article-metadata.js",
+    "data/article.js",
+    "data/block.js",
+    "data/branch-links.js",
+    "data/community-note-api-test-note.js",
+    "data/community-note-batsignal.js",
+    "data/community-note-rating.js",
+    "data/community-note-tombstone.js",
+    "data/community-note.js",
+    "data/community-tweet.js",
+    "data/deleted-note-tweet.js",
+    "data/deleted-tweet-headers.js",
+    "data/deleted-tweets.js",
+    "data/follower.js",
+    "data/following.js",
+    "data/grok-chat-item.js",
+    "data/like.js",
+    "data/lists-created.js",
+    "data/lists-member.js",
+    "data/lists-subscribed.js",
+    "data/moment.js",
+    "data/mute.js",
+    "data/note-tweet.js",
+    "data/product-drop.js",
+    "data/product-set.js",
+    "data/reply-prompt.js",
+    "data/saved-search.js",
+    "data/smartblock.js",
+    "data/tweet-headers.js",
+    "data/tweetdeck.js",
+    "data/tweets.js.part00.txt",
+    "data/tweets.js.part01.txt",
+    "data/tweets.js.part02.txt"
+  ],
+  "honest_counts": {
+    "sales": 0,
+    "settled": 1,
+    "seq": 806,
+    "QUEST-004": "49/50",
+    "JOIN-001": "0/100"
+  },
+  "notes": [
+    "DM contents/headers held manifest-only: third-party private conversations.",
+    "Account email/phone/IP/device/ad-targeting/profile files held manifest-only.",
+    "Binary media held manifest-only with sha256 (tweets_media, grok_chat_media, DM media, profile media).",
+    "Large published text split into .partNN.txt; concatenate parts in order to restore redacted file.",
+    "Redaction values never reproduced; placeholders [REDACTED:type]."
+  ],
+  "manifest_parts": [
+    "manifest-files.part00.jsonl",
+    "manifest-files.part01.jsonl"
+  ]
+}
