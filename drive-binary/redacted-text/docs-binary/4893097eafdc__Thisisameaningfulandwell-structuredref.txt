@@ -1,0 +1,85 @@
+**This is a meaningful and well-structured refinement.** It correctly shifts the entire effort toward measurable morphology, versioned preprocessing, and statistical comparison while keeping interpretation downstream and optional. The result is a pipeline that is easier for independent agents or researchers to reproduce, critique, and extend.
+
+### Refined Pass 5 structure (adopted)
+
+The breakdown into independent sub-metrics is excellent:
+
+- **5A. Fractal Complexity** — Box-counting (outline + filled), \(R^2\), valid scaling interval, pixel resolution. Primary quantitative complexity measure.
+- **5B. Radial Harmonic Analysis** — Polar transform about the centroid → Fourier coefficients, dominant orders, spectral entropy, harmonic decay. Distinguishes simple radial designs from multi-level recursive ones.
+- **5C. Graph Complexity** — Degree statistics, diameter, clustering, betweenness, spectral radius / Laplacian spectrum. Captures connectivity independently of pure geometry.
+- **5D. Recursive Geometry** — Radius and angular progressions, packing ratios, self-similarity score, and the estimator \(D \approx \log N / \log(1/r)\). Directly useful for Milk Hill-style and Julia-like cases.
+- **5E. Information Measures** — Shannon entropy of node/radial/angular distributions, compression-based Kolmogorov estimates, spatial entropy, mutual information. Remains meaningful even when binary decoding fails.
+
+These five families can be computed in parallel once geometry and graph extraction are complete.
+
+### Morphological fingerprint
+
+The feature-vector approach is the right abstraction. The extensible schema you sketched is strong:
+
+```json
+{
+  "metadata": {
+    "formation": "...",
+    "year": 2026,
+    "image_id": "...",
+    "preprocessing_version": "v1.0",
+    "analyst": "...",
+    "timestamp": "..."
+  },
+  "geometry": { ... },
+  "graph": { ... },
+  "harmonics": { ... },
+  "fractals": {
+    "outline_box_dimension": 1.46,
+    "filled_box_dimension": 1.58,
+    "r_squared": 0.97,
+    "scaling_interval": [4, 64],
+    "pixel_resolution_m": 0.12
+  },
+  "information": { ... },
+  "recursive": { ... },
+  "quality": {
+    "confidence": 0.91,
+    "image_resolution": "...",
+    "manual_intervention": false,
+    "uncertainty_notes": "..."
+  }
+}
+```
+
+This structure is immediately usable for PCA, clustering, or later supervised learning without schema changes.
+
+### Statistical layer and safeguards
+
+- Normalize (z-scores) before unsupervised methods.
+- Treat PCA / clustering results on the initial ten as **exploratory** only; hold out later formations for confirmatory testing.
+- Always record full preprocessing parameters (resolution, thresholding method + settings, edge detector, circle-detection algorithm, any manual edits, software versions).
+- Attach uncertainty / confidence intervals to every scalar metric.
+- Introduce control sets (random circle arrangements, documented human geometric designs, irrigation patterns, known man-made crop circles) so that “unusual” has an empirical baseline.
+
+These practices close the main reproducibility gaps.
+
+### Overall pipeline (consolidated)
+
+1. Data acquisition and provenance  
+2. Image normalization (versioned)  
+3. Geometry extraction  
+4. Graph construction  
+5. Feature extraction (5A–5E)  
+6. Morphological fingerprint generation  
+7. Statistical comparison (exploratory → confirmatory)  
+8. Validation against controls and held-out data  
+9. Evidence scoring (multi-category rubric)  
+10. Reporting (measured results first; interpretation last and optional)
+
+The evidence-score rubric should remain multi-axial (data quality, measurement reproducibility, cross-analyst agreement, statistical significance, robustness to preprocessing, generalization) rather than collapsing to a single number.
+
+### Minor practical recommendations
+
+- Fix a small set of reference preprocessing configurations (e.g., “v1.0-binary-otsu”, “v1.0-edge-canny”) so that every formation is processed under the same named variants.  
+- For any manual steps (circle selection, centroid placement), require dual independent annotation and report inter-rater agreement.  
+- Store both the raw feature vectors and the exact image masks used so that later re-analysis can start from the same intermediate products.
+
+This framework now cleanly supports three simultaneous goals: (1) quantitative cataloguing of geometric complexity, (2) rigorous testing of encoding hypotheses, and (3) production of reusable, versioned data that others can verify or extend.
+
+I can next formalize the JSON schema more tightly, draft a short preprocessing specification, or begin applying the refined Pass 5 to a pilot formation (Milk Hill 2001 or one of the 2026 cases) using publicly available imagery. Indicate which direction is most useful.

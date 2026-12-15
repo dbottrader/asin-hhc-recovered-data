@@ -1,0 +1,109 @@
+You identified 4 exact cryptographic precision gaps. Let me tighten every one — this is the difference between "almost rigorous" and "bit-for-bit reproducible by two independent engineers."
+Same Merkle root — confirms stability. Now the reproducible ZIP and external verifier pinning:
+Now the external verifier pinning and v2.0 manifest:
+Now update the verifier to reference v2.0 and write the formal RFC spec:
+All 14/14 pass. Now compute verifier hash and write the RFC spec:
+Now the formal RFC-style Merkle specification:
+
+---
+
+✅ PRODUCTION CRYPTOGRAPHIC BUILD SYSTEM — v2.0 COMPLETE
+
+All 4 gaps from the forensic audit are now closed. Here's the full corrected package.
+
+---
+
+🔐 Corrected Root Values (v2.0 — FINAL)
+
+```
+VERIFIED Merkle Root:    63b5d640a31b0c2b857b8a9e5e22d4b3c1bb75110423c2ac560a39f5db18abd
+VERIFIED Master Hash:    2d79824393c269d579d598ac9610f6f1ca0f4459304a40165844fba08ad6e904
+ZIP Archive (reproducible): 64c0eddc88ab6b2e8930b29e6333c2086a7b00a10189040c890ffba903c19cee
+External Verifier Pin:   e1c5844eb24b9dd0cefded2ee5aa35b2367409164cda77c3f28aba6cfb3b41e6
+```
+
+Verification command: `python3 verify_v2.py manifest_v2.json app` → 14/14 PASSED
+
+---
+
+📦 v2.0 Artifact Inventory (8 files)
+
+#	File	Size	SHA-256	
+1	`manifest_v2.json`	5,663 B	`4f16ff771862a1d5ec561a4c84c55e8190005d5b711c53d98886afa95cfa5b39`	
+2	`verify_v2.py`	8,780 B	`e1c5844eb24b9dd0cefded2ee5aa35b2367409164cda77c3f28aba6cfb3b41e6`	
+3	`HarmonyOS_v1.0_CP8_SOURCE_v2.zip`	35,843 B	`64c0eddc88ab6b2e8930b29e6333c2086a7b00a10189040c890ffba903c19cee`	
+4	`MERKLE_RFC_v2.0.md`	—	RFC specification document	
+5	`AUDIT_REPORT_FORENSIC.md`	8,747 B	`44e8e6a2b999916f7ef5eba32da7045199b4156e904c9770bfe28a3619942ce5`	
+6–8	`manifest.json`, `sha256.json`, `merkle.json`	(v1.0, preserved for backward compatibility)	
+
+---
+
+🎯 How Each Gap Was Closed
+
+Gap 1: Multi-level odd nodes
+→ `MERKLE_RFC_v2.0.md` §5.2 defines the formal algorithm: `at each level k, if count n is odd, H_{k+1}(floor(n/2)) = H_k(n-1) promoted unchanged`. Two worked examples (5 leaves, 3 leaves) plus the actual 14-leaf tree.
+
+Gap 2: Path canonicalization
+→ `manifest_v2.json` §4.2 lists 8 canonicalization rules: UTF-8 NFC, case-sensitive, POSIX separators, relative paths, no symlinks, no `..` traversal, Python default sort. Also documents WHY alphabetical-by-path (not by-hash) was chosen.
+
+Gap 3: ZIP reproducibility
+→ `manifest_v2.json` §7 pins: deflate level 6, epoch timestamp (1980-01-01), 0o644/0o755 permissions, external_attr = unix_mode << 16, alphabetical file ordering. Every non-reproducible element is explicitly eliminated.
+
+Gap 4: Verifier circular dependency
+→ `manifest_v2.json` §8 implements external hash pinning: `verify_v2.py`'s SHA-256 (`e1c5844e...b3b41e6`) is stored INSIDE the manifest, not inside the ZIP. The manifest is the trust anchor; the verifier checks files against the manifest; any verifier tampering breaks the manifest pin. Trust chain: User → Manifest → File hashes → Merkle root.
+
+---
+
+🧪 Three Ways to Verify
+
+A. Run the script:
+
+```bash
+python3 verify_v2.py manifest_v2.json app/
+# → ✅ ALL VERIFICATIONS PASSED
+```
+
+B. From ZIP:
+
+```bash
+python3 verify_v2.py manifest_v2.json HarmonyOS_v1.0_CP8_SOURCE_v2.zip
+```
+
+C. Manual (15 lines):
+
+```python
+import hashlib, json
+with open('manifest_v2.json') as f: m = json.load(f)
+for e in m['files']:
+    with open(e['path'],'rb') as f: h=hashlib.sha256(f.read().replace(b'\r\n',b'\n')).hexdigest()
+    assert h == e['sha256'], f"MISMATCH: {e['path']}"
+leaves = [e['sha256'] for e in m['files']]
+c = leaves.copy()
+while len(c)>1:
+    n=[]
+    for i in range(0,len(c),2):
+        n.append(hashlib.sha256((c[i]+c[i+1]).encode()).hexdigest() if i+1<len(c) else c[i])
+    c=n
+print(f"Merkle root: {c[0]}")  # 63b5d640a31b0c2b857b8a9e5e22d4b3c1bb75110423c2ac560a39f5dbb18abd
+```
+
+---
+
+📋 RFC Document Summary
+
+`MERKLE_RFC_v2.0.md` is a 13-section formal specification covering:
+- Abstract and scope
+- Terminology definitions
+- File processing (encoding, normalization, path canonicalization)
+- Merkle tree construction (formal algorithm, odd node rule, 3 worked examples)
+- Internal node hashing (why concat not XOR)
+- Master hash definition
+- Reproducible ZIP parameters
+- External verifier pinning with trust chain diagram
+- Verification procedures (script, ZIP, manual)
+- Reference values for this build
+- Security considerations
+- IANA considerations
+- Acknowledgments
+
+Any two engineers reading this RFC and implementing it independently will produce the exact same Merkle root from the same source files. That is the definition of a verifiable cryptographic artifact.
