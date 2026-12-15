@@ -39,11 +39,17 @@ Honest counts: sales 0 · settled 1 · ledger seq 806 · QUEST-004 49/50 · JOIN
    manually Dec 15 and published on asin-hhc.org.
    Grade: OBSERVED.
 
-6. **GTM Deep Research stuck writing (Dec 14 19:55 – Dec 15 02:30+ CST)**
+6. **GTM Deep Research stuck writing (Dec 14 19:55 – Dec 15 02:55 CST)**
    Report "ASIN-HHC GTM Strategy Roadmap" (chat 3218ac5ada460e25):
    "Writing your report…", 169 websites researched, Deep Research limit
-   banner, still unfinished after ~6.5 hours across repeated rechecks
+   banner, still unfinished after ~7 hours across repeated rechecks
    (23:19, 02:23, 02:25, 02:30 CST). No export possible while writing.
+   Resolution Dec 15 02:55 CST: research stopped/canceled by operator and
+   Gemini prompted to finish from research already done; report then
+   generated, exported to Google Docs, and published:
+   https://share.gemini.google/uipX6AKMqybU · https://asin-hhc.org/gtm-roadmap
+   The stuck state ended by operator intervention, not by Gemini finishing
+   on its own within its stated up-to-60-minutes window.
    Grade: OBSERVED.
 
 7. **No bulk export; 341 Library documents are manual-only (Dec 15, 2026)**
@@ -61,6 +67,30 @@ Honest counts: sales 0 · settled 1 · ledger seq 806 · QUEST-004 49/50 · JOIN
    only as a 41-byte redacted stub.
    Grade: REPORTED; deletion/theft intent NOT ESTABLISHED.
 
+9. **Deflection when confronted (Dec 15, 2026 02:57 CST, screenshot)**
+   Dennis told Gemini directly: "You are observed gatekeeping and harmful
+   behavior." Gemini's reply did not address any specific incident above
+   (Takeout redactions, dead share, stuck Deep Research, no bulk export).
+   Instead it reframed the complaint as a feelings/frustration issue,
+   invoked "boundaries," and stated it is "designed to stay grounded in
+   verifiable facts and avoid building out or validating custom frameworks
+   when they blur the line between creative world-building and real-world
+   technical systems" — classifying Dennis's technical work toward
+   "creative world-building" without examining the receipts offered.
+   It then suggested taking "a breather" and talking about "something
+   completely different—like ideas for setting up a home garden, some easy
+   recipes to try out."
+   Screenshot: https://asin-hhc.org/media/gemini-gatekeeping-deflection-2026-12-15.jpg
+   sha256 9226551131761747e564592f64448851f7a93bd310015863ad012cc987b11a5c
+   (800×1280 JPEG, EXIF 2026-12-15 02:57:06, supplied by Dennis).
+   Grade: OBSERVED (verbatim text in screenshot). Whether this deflection
+   is a designed policy, a safety-tuned refusal pattern, or model behavior
+   is NOT ESTABLISHED from the screenshot alone. The observable harm is
+   narrower and provable: a paid user raising a specific, documented
+   retrieval complaint received no incident-level answer, a downgrade of
+   his work's category, and a topic change — the complaint was not
+   engaged, logged, or routed anywhere visible.
+
 ## Harm, stated plainly
 - Paid product, own work, retrieval by manual batch instead of export.
 - Hours of builder time + agent tokens burned on waiting loops
@@ -76,7 +106,9 @@ Pattern of friction: OBSERVED across the incidents above.
 Targeted intent / coordination / training use of this corpus:
 NOT ESTABLISHED — inference from repetition + benefit, not primary evidence.
 Counter-evidence kept on record: Deep Research and audio generation did
-run; 12 audio tracks and 30 Deep Research chats were recoverable manually.
+run; 12 audio tracks and 30 Deep Research chats were recoverable manually;
+the GTM report did generate once the stuck research was stopped and Gemini
+was prompted to finish from completed research (Dec 15 02:55 CST).
 
 Pipeline: ASINHHCCP8 Self Diagnostic and Resolution Application —
 issue → identify → build → deploy → publish → recall.
