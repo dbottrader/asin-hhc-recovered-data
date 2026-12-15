@@ -1,4 +1,4 @@
-# erc8004-settlement-replay (draft v1, 2026-12-14; +08 same day, Magicians #526/#528)
+# erc8004-settlement-replay (draft v1, 2026-12-14; +08 same day, Magicians #526/#528; +09 paired control, #531)
 
 Sibling profile to `erc8004-request-binding`, drafted by Asin-hhc.org in
 Ethereum Magicians ERC-8004 topic 25098 (#521-522) at achemperety's invitation.
@@ -33,7 +33,7 @@ First failure is the refusal reason, so reasons are deterministic when several
 checks would fail. Each vector below isolates one failure (05 fails chain and
 registry; chain is reported). Accepting consumes the receiptId and the
 authorizationId atomically with payment; a refusal consumes nothing.
-Receipt uniqueness is not authorization uniqueness (08): consumption keyed
+Receipt uniqueness is not authorization uniqueness (08, paired positive control 09 — identical receipt/presentation, only consumedAuthorizationIds differs): consumption keyed
 only on receiptId settles the same authorization twice under a fresh receiptId.
 These vectors pin decision semantics only; atomic consumption and rollback
 resistance remain separate implementation obligations, not implied by a
@@ -56,9 +56,10 @@ nullifier registry used, which this profile does not assume).
 | 07-cross-consumer-replay.json | refuse | consumer-mismatch | adf5b827d3211ae51723019c8c08366db09762b809aa720f878b55fe08344977 |
 
 | 08-same-authorization-different-receipt.json | refuse | authorization-consumed | f32ff1fd6e0b39fa7a7917a31fae2ac5cd613e56cf8e9a9779a5e042a657d0ad |
+| 09-same-authorization-paired-positive-control.json | accept | - | 9cebc169d14952757b171eb1a4002cb84279eff1bb3428cb7ee083971b601f2d |
 
 check.py sha256: a231caccdadd6f4697d58558dd1bc4811667bfde14d85c18fa44f0f9fb8d46f9
-Run: `python3 check.py` (reference checker, settlementReplay column; 9/9 PASS after +08).
+Run: `python3 check.py` (reference checker, settlementReplay column; 10/10 PASS after +09).
 All addresses are test placeholders (0x1111111111111111111111111111111111111111, 0x2222222222222222222222222222222222222222, etc.); receiptIds are
 SHA-256 of "settlement-replay-<id>" (08 original receipt: "...-08-original-receipt";
 08 authorizationId: SHA-256 of "settlement-replay-08-authorization-canonical-identity"). Open: signature/proof verification of the
