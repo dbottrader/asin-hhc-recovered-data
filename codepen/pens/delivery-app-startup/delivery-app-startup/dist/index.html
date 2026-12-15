@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Delivery app startup</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <button data-view="home" class="nav-btn">Home</button>
+
+      <button data-view="cart" class="nav-btn">Cart (<span id="cartCount">0</span>)</button>
+
+      <button data-view="orders" class="nav-btn">My Orders</button>
+
+      <button data-view="admin" class="nav-btn admin-only">Admin</button>
+
+      <button data-view="driver" class="nav-btn driver-only">Driver</button>
+
+      <button data-view="profile" class="nav-btn">Profile</button>
+
+      <button id="logoutBtn" class="nav-btn alt">Logout</button>
+
+    </nav>
+
+  </header>
+
+  <!-- Age Gate -->
+
+  <div id="ageGate" class="modal-backdrop hidden">
+
+    <div class="modal">
+
+      <h2>Are you 18 or older?</h2>
+
+      <p>This service is 18+ only. Please confirm to continue.</p>
+
+      <div class="row">
+
+        <button id="ageYes" class="btn primary">Yes, I’m 18+</button>
+
+        <button id="ageNo" class="btn">No</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Auth / Onboarding -->
+
+  <section id="auth" class="card auth-card">
+
+    <h2>Welcome</h2>
+
+    <p>Select how you’re using the demo and sign in.</p>
+
+    <label class="label">Your name</label>
+
+    <input id="authName" class="input" placeholder="e.g., Dennis" />
+
+    <label class="label">Role</label>
+
+    <select id="authRole" class="input">
+
+      <option value="Customer">Customer</option>
+
+      <option value="Admin">Admin (Shop Owner)</option>
+
+      <option value="Driver">Driver</option>
+
+    </select>
+
+    <div id="storeRow" class="store-row hidden">
+
+      <label class="label">Store (for Admin)</label>
+
+      <input id="authStore" class="input" placeholder="e.g., Happy Hippie HQ" />
+
+      <small class="muted">This associates products & orders with your shop.</small>
+
+    </div>
+
+    <label class="label">Phone (optional)</label>
+
+    <input id="authPhone" class="input" placeholder="e.g., [REDACTED-PHONE]" />
+
+    <button id="authGo" class="btn primary">Continue</button>
+
+  </section>
+
+  <!-- Views -->
+
+  <main class="main">
+
+    <!-- HOME: Catalog -->
+
+    <section id="home" class="view hidden">
+
+      <div class="toolbar">
+
+        <div class="filters">
+
+          <select id="storeFilter" class="input small"></select>
+
+          <select id="catFilter" class="input small">
+
+            <option value="All">All Categories</option>
+
+            <option>Flower</option>
+
+            <option>Gummies</option>
+<!-- Happy Hippie Headshop Delivery - Browser MVP (Customer + Admin + Driver) -->
+<div id="app" class="app">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">🌿</div>
+      <div class="brand-text">
+        <h1>Happy Hippie Headshop Delivery</h1>
+        <p class="tag">“What you want, when you want it!!!”</p>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="home" class="nav-btn">Home</button>
+      <button data-view="cart" class="nav-btn">Cart (<span id="cartCount">0</span>)</button>
+      <button data-view="orders" class="nav-btn">My Orders</button>
+      <button data-view="admin" class="nav-btn admin-only">Admin</button>
+      <button data-view="driver" class="nav-btn driver-only">Driver</button>
+      <button data-view="profile" class="nav-btn">Profile</button>
+      <button id="logoutBtn" class="nav-btn alt">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Age Gate -->
+  <div id="ageGate" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Are you 18 or older?</h2>
+      <p>This service is 18+ only. Please confirm to continue.</p>
+      <div class="row">
+        <button id="ageYes" class="btn primary">Yes, I’m 18+</button>
+        <button id="ageNo" class="btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth / Onboarding -->
+  <section id="auth" class="card auth-card">
+    <h2>Welcome</h2>
+    <p>Select how you’re using the demo and sign in.</p>
+
+    <label class="label">Your name</label>
+    <input id="authName" class="input" placeholder="e.g., Dennis" />
+
+    <label class="label">Role</label>
+    <select id="authRole" class="input">
+      <option value="Customer">Customer</option>
+      <option value="Admin">Admin (Shop Owner)</option>
+      <option value="Driver">Driver</option>
+    </select>
+
+    <div id="storeRow" class="store-row hidden">
+      <label class="label">Store (for Admin)</label>
+      <input id="authStore" class="input" placeholder="e.g., Happy Hippie HQ" />
+      <small class="muted">Associates products & orders with your shop.</small>
+    </div>
+
+    <label class="label">Phone (optional)</label>
+    <input id="authPhone" class="input" placeholder="e.g., [REDACTED-PHONE]" />
+
+    <label class="label">Passcode (Admin/Driver only)</label>
+    <input id="authCode" class="input" placeholder="Enter provided code (if Admin/Driver)" />
+
+    <button id="authGo" class="btn primary">Continue</button>
+  </section>
+
+  <!-- Views -->
+  <main class="main">
+    <!-- HOME: Catalog -->
+    <section id="home" class="view hidden">
+      <div class="toolbar">
+        <div class="filters">
+          <select id="storeFilter" class="input small"></select>
+          <select id="catFilter" class="input small">
+            <option value="All">All Categories</option>
+            <option>Flower</option>
+            <option>Gummies</option>
+            <option>Vapes</option>
+            <option>Glass</option>
+            <option>Accessories</option>
+          </select>
+          <input id="searchInput" class="input small" placeholder="Search products…" />
+        </div>
+        <button id="resetFilters" class="btn">Reset</button>
+      </div>
+      <div id="catalog" class="grid"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="view hidden">
+      <h2>Your Cart</h2>
+      <div id="cartList" class="list"></div>
+      <div id="cartEmpty" class="empty hidden">Your cart is empty.</div>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="summary-row">
+          <label for="payMethod">Payment</label>
+          <select id="payMethod" class="input small"><option>Cash</option><option>Card</option></select>
+        </div>
+        <label class="label">Delivery address</label>
+        <input id="checkoutAddress" class="input" placeholder="123 Main St, Springfield, MO" />
+        <button id="placeOrder" class="btn primary">Place Order</button>
+      </div>
+    </section>
+
+    <!-- ORDERS (Customer) -->
+    <section id="orders" class="view hidden">
+      <h2>My Orders</h2>
+      <div id="orderList" class="list"></div>
+      <div id="ordersEmpty" class="empty hidden">No orders yet. Go add something to your cart!</div>
+    </section>
+
+    <!-- ADMIN (Shop) -->
+    <section id="admin" class="view hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="adminProducts">Products</button>
+        <button class="tab-btn" data-tab="adminOrders">Orders</button>
+        <button class="tab-btn" data-tab="adminExport">Export/Import</button>
+      </div>
+      <div id="adminProducts" class="tab">
+        <div class="toolbar"><button id="newProductBtn" class="btn primary">+ New Product</button></div>
+        <div id="adminProductList" class="list"></div>
+      </div>
+      <div id="adminOrders" class="tab hidden"><div id="adminOrderList" class="list"></div></div>
+      <div id="adminExport" class="tab hidden">
+        <h3>Export / Import Data</h3>
+        <div class="export-grid">
+          <div>
+            <button id="exportBtn" class="btn">Export JSON</button>
+            <textarea id="exportArea" class="input" rows="8" placeholder="Click ‘Export JSON’ to fill…"></textarea>
+          </div>
+          <div>
+            <textarea id="importArea" class="input" rows="8" placeholder="Paste JSON here to import…"></textarea>
+            <button id="importBtn" class="btn primary">Import JSON</button>
+          </div>
+        </div>
+        <small class="muted">Save/restore data between demos or migrate later.</small>
+      </div>
+    </section>
+
+    <!-- DRIVER -->
+    <section id="driver" class="view hidden">
+      <h2>Driver Console</h2>
+      <div id="driverList" class="list"></div>
+      <div id="driverEmpty" class="empty hidden">No orders assigned yet.</div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="view hidden">
+      <h2>Profile</h2>
+      <div id="profileBox" class="card">
+        <div><strong>Name:</strong> <span id="pName"></span></div>
+        <div><strong>Role:</strong> <span id="pRole"></span></div>
+        <div class="pStoreRow hidden"><strong>Store:</strong> <span id="pStore"></span></div>
+        <div><strong>Phone:</strong> <span id="pPhone"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="prodModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="prodModalTitle">New Product</h3>
+      <label class="label">Name</label>
+      <input id="pmName" class="input" />
+      <label class="label">Price</label>
+      <input id="pmPrice" class="input" type="number" min="0" step="0.01" />
+      <label class="label">Category</label>
+      <select id="pmCat" class="input">
+        <option>Flower</option><option>Gummies</option><option>Vapes</option>
+        <option>Glass</option><option>Accessories</option>
+      </select>
+      <label class="label">Description</label>
+      <textarea id="pmDesc" class="input" rows="3"></textarea>
+      <label class="label">In Stock</label>
+      <select id="pmStock" class="input"><option>true</option><option>false</option></select>
+      <div class="row"><button id="pmSave" class="btn primary">Save</button><button id="pmCancel" class="btn">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+</div>/label>
+
+        <input id="checkoutAddress" class="input" placeholder="123 Main St, Springfield, MO" />
+
+        <button id="placeOrder" class="btn primary">Place Order</button>
+
+      </div>
+
+    </section>
+
+    <!-- ORDERS (Customer) -->
+
+    <section id="orders" class="view hidden">
+
+      <h2>My Orders</h2>
+
+      <div id="orderList" class="list"></div>
+
+      <div id="ordersEmpty" class="empty hidden">No orders yet. Go add something to your cart!</div>
+
+    </section>
+
+    <!-- ADMIN (Shop) -->
+
+    <section id="admin" class="view hidden">
+
+      <div class="tabs">
+
+        <button class="tab-btn active" data-tab="adminProducts">Products</button>
+
+        <button class="tab-btn" data-tab="adminOrders">Orders</button>
+
+        <button class="tab-btn" data-tab="adminExport">Export/Import</button>
+
+      </div>
+
+      <!-- Products -->
+
+      <div id="adminProducts" class="tab">
+
+        <div class="toolbar">
+
+          <button id="newProductBtn" class="btn primary">+ New Product</button>
+
+        </div>
+
+        <div id="adminProductList" class="list"></div>
+
+      </div>
+
+      <!-- Orders -->
+
+      <div id="adminOrders" class="tab hidden">
+
+        <div id="adminOrderList" class="list"></div>
+
+      </div>
+
+      <!-- Export/Import -->
+
+      <div id="adminExport" class="tab hidden">
+
+        <h3>Export / Import Data</h3>
+
+        <div class="export-grid">
+
+          <div>
+
+            <button id="exportBtn" class="btn">Export JSON</button>
+
+            <textarea id="exportArea" class="input" rows="8" placeholder="Click ‘Export JSON’ to fill…"></textarea>
+
+          </div>
+
+          <div>
+
+            <textarea id="importArea" class="input" rows="8" placeholder="Paste JSON here to import…"></textarea>
+
+            <button id="importBtn" class="btn primary">Import JSON</button>
+
+          </div>
+
+        </div>
+
+        <small class="muted">This lets you save/restore data between demos or move to a backend later.</small>
+
+      </div>
+
+    </section>
+
+    <!-- DRIVER -->
+
+    <section id="driver" class="view hidden">
+
+      <h2>Driver Console</h2>
+
+      <div id="driverList" class="list"></div>
+
+      <div id="driverEmpty" class="empty hidden">No orders assigned yet.</div>
+
+    </section>
+
+    <!-- PROFILE -->
+
+    <section id="profile" class="view hidden">
+
+      <h2>Profile</h2>
+
+      <div id="profileBox" class="card">
+
+        <div><strong>Name:</strong> <span id="pName"></span></div>
+
+        <div><strong>Role:</strong> <span id="pRole"></span></div>
+
+        <div class="pStoreRow hidden"><strong>Store:</strong> <span id="pStore"></span></div>
+
+        <div><strong>Phone:</strong> <span id="pPhone"></span></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Product Modal -->
+
+  <div id="prodModal" class="modal-backdrop hidden">
+
+    <div class="modal">
+
+      <h3 id="prodModalTitle">New Product</h3>
+
+      <label class="label">Name</label>
+
+      <input id="pmName" class="input" />
+
+      <label class="label">Price</label>
+
+      <input id="pmPrice" class="input" type="number" min="0" step="0.01" />
+
+      <label class="label">Category</label>
+
+      <select id="pmCat" class="input">
+
+        <option>Flower</option><option>Gummies</option><option>Vapes</option>
+
+        <option>Glass</option><option>Accessories</option>
+
+      </select>
+
+      <label class="label">Description</label>
+
+      <textarea id="pmDesc" class="input" rows="3"></textarea>
+
+      <label class="label">In Stock</label>
+
+      <select id="pmStock" class="input"><option>true</option><option>false</option></select>
+
+      <div class="row">
+
+        <button id="pmSave" class="btn primary">Save</button>
+
+        <button id="pmCancel" class="btn">Cancel</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

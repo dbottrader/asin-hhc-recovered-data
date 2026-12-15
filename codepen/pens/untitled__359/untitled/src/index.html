@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarmonyOS Interface v1</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gray-800 p-4 text-center text-xl font-semibold tracking-wide">
+    🌸 HarmonyOS — Proof of Process Interface
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow flex flex-col items-center justify-start p-4 space-y-4">
+    
+    <!-- API Key -->
+    <div class="w-full max-w-md bg-gray-800 rounded-lg p-4 shadow-lg">
+      <label class="block text-sm mb-1">API Key</label>
+      <input id="apiKey" type="password" placeholder="Paste your API key..." 
+             class="w-full bg-gray-700 text-white p-2 rounded" />
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex space-x-2">
+      <button class="tab-btn bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded" data-tab="chat">AI Chat</button>
+      <button class="tab-btn bg-green-600 hover:bg-green-700 px-4 py-2 rounded" data-tab="image">AI Image</button>
+      <button class="tab-btn bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded" data-tab="search">Web Search</button>
+      <button class="tab-btn bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded" data-tab="wallet">Token Wallet</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="chat" class="tab w-full max-w-xl bg-gray-800 rounded-lg p-4 space-y-3">
+      <h2 class="text-lg font-semibold">AI Chat</h2>
+      <textarea id="chatInput" class="w-full bg-gray-700 p-2 rounded" rows="3" placeholder="Ask Harmony anything..."></textarea>
+      <button onclick="sendChat()" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">Send</button>
+      <div id="chatOutput" class="bg-gray-700 p-2 rounded h-48 overflow-y-auto"></div>
+    </div>
+
+    <div id="image" class="tab hidden w-full max-w-xl bg-gray-800 rounded-lg p-4 space-y-3">
+      <h2 class="text-lg font-semibold">AI Image</h2>
+      <input id="imagePrompt" class="w-full bg-gray-700 p-2 rounded" placeholder="Enter image prompt..." />
+      <button onclick="generateImage()" class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded">Generate</button>
+      <div id="imageOutput" class="bg-gray-700 p-2 rounded text-center">
+        <img id="generatedImage" class="mx-auto max-h-64 hidden" />
+      </div>
+    </div>
+
+    <div id="search" class="tab hidden w-full max-w-xl bg-gray-800 rounded-lg p-4 space-y-3">
+      <h2 class="text-lg font-semibold">Web Search</h2>
+      <input id="searchQuery" class="w-full bg-gray-700 p-2 rounded" placeholder="Search the web..." />
+      <button onclick="runSearch()" class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded">Search</button>
+      <ul id="searchResults" class="space-y-2 list-disc pl-5"></ul>
+    </div>
+
+    <div id="wallet" class="tab hidden w-full max-w-xl bg-gray-800 rounded-lg p-4 space-y-3">
+      <h2 class="text-lg font-semibold">Harmony Token Wallet</h2>
+      <p id="tokenBalance" class="text-xl font-bold">Balance: 100 HHC</p>
+      <button onclick="redeemTokens()" class="bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded">Redeem Tokens</button>
+      <p id="walletLog" class="text-sm text-gray-300"></p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 p-3 text-center text-sm">
+    Join the Lattice — Support the Light<br/>
+    © HarmonyOS / ASIN-HHC — #ProofOfProcess<br/>
+    <span id="binaryDate"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

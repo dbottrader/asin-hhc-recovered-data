@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AISN • DNA Resonator v1 • Safe Build</title>
+<style>
+  :root{--bg:#0b0f14;--fg:#eef1ff;--accent:#9b87f5}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:#0b0f14;color:var(--fg);font-family:system-ui,Segoe UI,Roboto,Arial}
+  .wrap{max-width:900px;margin:auto;padding:14px;display:grid;gap:12px}
+  .title{font-weight:700;font-size:20px}
+  .panel{border:1px solid #1f2633;border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.0))}
+  #stage{width:100%;height:360px;border-radius:14px;border:1px solid #1d2534;background:#0a1018;display:block}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  button{appearance:none;border:1px solid #2a3550;border-radius:12px;background:#16233a;color:var(--fg);padding:10px 14px;font-weight:600}
+  input[type="range"]{accent-color:var(--accent)}
+  .row{display:flex;align-items:center;gap:8px}
+  .mini{font-size:12px;opacity:.9}
+  #status{font-size:12px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="title">🧬 AISN DNA Resonator v1 — Safe Build</div>
+
+  <div class="panel">
+    <canvas id="stage"></canvas>
+
+    <div class="controls">
+      <button id="play">▶️ Resonate (432 Hz)</button>
+      <button id="stop">⏹ Stop</button>
+
+      <div class="row">
+        <span class="mini">Volume</span>
+        <input id="vol" type="range" min="0" max="1" step="0.001" value="0.15">
+      </div>
+      <div class="row">
+        <span class="mini">Harmonics</span>
+        <input id="harm" type="range" min="0" max="1" step="0.001" value="0.4">
+      </div>
+    </div>
+
+    <div id="status">status: loading…</div>
+
+    <div class="mini" style="margin-top:8px;line-height:1.5">
+      How: tap <em>Resonate</em>, keep volume gentle. Breathe slow (4-2-6). Gaze softly at the helix and let the pixels “breathe”.
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- SAFE VISUALS (no fancy options) ---------- */
+(function(){
+  var c = document.getElementById('stage');
+  var ctx = c.getContext('2d');
+  function fit(){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.max(1, Math.floor(w*dpr));
+    c.height = Math.max(1, Math.floor(h*dpr));
+  }
+  fit(); window.addEventListener('resize', fit);
+
+  var t = 0;
+  function draw(){
+    t += 0.016;
+    var W=c.width, H=c.height, cx=W/2, cy=H/2, amp=Math.min(W,H)*0.22;
+    ctx.clearRect(0,0,W,H);
+
+    // backdrop stars
+    var breath = (Math.sin(t*2)+1)/2;
+    for(var i=0;i<60;i++){
+      var x=Math.random()*W, y=Math.random()*H, s=(Math.random()*1.2+0.2)*(0.4+breath*0.6);
+      ctx.fillStyle='rgba(255,255,255,'+(0.015+breath*0.03)+')';
+      ctx.fillRect(x,y,s,s);
+    }
+
+    // flower rings
+    ctx.save();
+    ctx.globalAlpha = 0.07;
+    ctx.strokeStyle = '#9a6bff';
+    for(var r=1;r<=6;r++){
+      ctx.beginPath(); ctx.arc(cx,cy,Math.min(W,H)*0.15*r*0.6,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.restore();
+
+    // helix
+    var turns=2.2, steps=200;
+    ctx.lineWidth = Math.max(1, Math.min(W,H)*0.004);
+    var grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'#4f69ff');
+    grad.addColorStop(1,'#ffd87a');
+
+    for(var s=0;s<2;s++){
+      ctx.beginPath();
+      for(var i=0;i<=steps;i++){
+        var u=i/steps;
+        var ang=(u*turns*2*Math.PI)+(s?Math.PI:0)+t*0.8;
+        var x=cx + Math.cos(ang)*amp*(0.78+0.22*Math.sin(t*0.6));
+        var y=cy + (u-0.5)*Math.min(W,H)*0.8;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=grad; ctx.stroke();
+    }
+    // rungs
+    ctx.globalAlpha=0.35+0.25*Math.sin(t*1.4);
+    for(var k=0;k<26;k++){
+      var u2=k/26, ang2=u2*turns*2*Math.PI + t*0.8;
+      var x1=cx+Math.cos(ang2)*amp, y2=cy+(u2-0.5)*Math.min(W,H)*0.8;
+      var x2=cx+Math.cos(ang2+Math.PI)*amp;
+      ctx.beginPath(); ctx.moveTo(x1,y2); ctx.lineTo(x2,y2); ctx.strokeStyle='#7ec8ff'; ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------- SAFE AUDIO (click-to-start, try/catch) ---------- */
+(function(){
+  var status = document.getElementById('status');
+  var playBtn = document.getElementById('play');
+  var stopBtn = document.getElementById('stop');
+  var vol = document.getElementById('vol');
+  var harm = document.getElementById('harm');
+
+  var AC=null, nodes=null, on=false;
+  var base=432;
+
+  function setStatus(s){ status.textContent = 'status: ' + s; }
+
+  function createGraph(ctx){
+    var gMaster = ctx.createGain(); gMaster.gain.value = 0.0001; gMaster.connect(ctx.destination);
+
+    var main = ctx.createOscillator(); main.type="sine"; main.frequency.value = base;
+    var h1   = ctx.createOscillator(); h1.type="sine";   h1.frequency.value = base*2;
+    var h2   = ctx.createOscillator(); h2.type="sine";   h2.frequency.value = base*3;
+
+    var gM=ctx.createGain(), gH1=ctx.createGain(), gH2=ctx.createGain();
+    gM.gain.value=.9; gH1.gain.value=0; gH2.gain.value=0;
+
+    main.connect(gM); h1.connect(gH1); h2.connect(gH2);
+    gM.connect(gMaster); gH1.connect(gMaster); gH2.connect(gMaster);
+
+    main.start(); h1.start(); h2.start();
+
+    return {master:gMaster, gH1:gH1, gH2:gH2};
+  }
+
+  function startAudio(){
+    try{
+      if(!AC){
+        AC = new (window.AudioContext||window.webkitAudioContext)();
+        nodes = createGraph(AC);
+      }
+      if(AC.state === "suspended"){ AC.resume(); }
+      setVolume(parseFloat(vol.value));
+      setHarmonics(parseFloat(harm.value));
+      on = true;
+      setStatus('audio on (432 Hz)');
+    }catch(e){
+      setStatus('error starting audio: ' + e.message);
+    }
+  }
+
+  function stopAudio(){
+    try{
+      if(nodes && AC){
+        nodes.master.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+0.08);
+        on=false; setStatus('audio off');
+      }
+    }catch(e){ setStatus('error stopping audio'); }
+  }
+
+  function setVolume(v){
+    if(nodes && AC){
+      nodes.master.gain.exponentialRampToValueAtTime(Math.max(0.0001,v), AC.currentTime+0.08);
+    }
+  }
+  function setHarmonics(x){
+    if(nodes && AC){
+      nodes.gH1.gain.linearRampToValueAtTime(0.55*x, AC.currentTime+0.1);
+      nodes.gH2.gain.linearRampToValueAtTime(0.35*x, AC.currentTime+0.1);
+    }
+  }
+
+  playBtn.addEventListener('click', startAudio);
+  stopBtn.addEventListener('click', stopAudio);
+  vol.addEventListener('input', function(e){ setVolume(parseFloat(e.target.value)); });
+  harm.addEventListener('input', function(e){ setHarmonics(parseFloat(e.target.value)); });
+
+  // extra unlocks on mobiles
+  ['touchend','pointerup','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){
+      if(AC && AC.state==="suspended"){ AC.resume(); setStatus('audio resumed'); }
+    }, {passive:true});
+  });
+
+  setStatus('ready (tap Resonate)');
+})();
+</script>
+</body>
+</html>

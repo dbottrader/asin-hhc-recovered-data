@@ -1,0 +1,937 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>ASIN Binary Codex – Crop Circle Keys (A & B)</title>
+
+<style>
+
+  :root{
+
+    --bg:#0b0b0c; --fg:#f2f3f5; --mut:#aeb2bc; --card:#141518; --line:#2a2c33;
+
+    --ok:#28a745; --warn:#ffb020;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+
+  h1{font-size:22px;margin:0 0 8px}
+
+  p.lead{color:var(--mut);margin:0 0 18px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+  label{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
+
+  input, textarea, select{
+
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line);
+
+    background:#0f1013; color:var(--fg); outline:none;
+
+  }
+
+  input[type="number"]{appearance:textfield}
+
+  textarea{min-height:98px; resize:vertical}
+
+  .row{display:flex; gap:10px}
+
+  .row > *{flex:1}
+
+  .btn{
+
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+
+    padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:#1b1d22;
+
+    color:var(--fg); cursor:pointer; user-select:none; text-decoration:none; font-weight:600;
+
+  }
+
+  .btn:hover{filter:brightness(1.05)}
+
+  .btn.ghost{background:transparent}
+
+  .btn.good{border-color:#254b2f; background:#122017}
+
+  .btn.warn{border-color:#5b4316; background:#20170c}
+
+  .flex{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+  .right{margin-left:auto}
+
+  .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+       font-size:12px; background:#0f1013; padding:4px 6px; border-radius:6px; border:1px solid var(--line)}
+
+  .table{width:100%; border-collapse:collapse; margin-top:10px}
+
+  .table th,.table td{padding:10px; border-bottom:1px solid var(--line); vertical-align:top}
+
+  .table th{color:var(--mut); text-align:left; font-weight:600}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; word-break:break-all}
+
+  .pill{font-size:11px; color:#d1d5db; background:#0f1013; border:1px solid var(--line); padding:3px 6px; border-radius:999px}
+
+  .small{font-size:12px; color:var(--mut)}
+
+  .mut{color:var(--mut)}
+
+  .divider{height:1px; background:var(--line); margin:12px 0}
+
+  .notice{font-size:12px; color:#d7e0ff}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>ASIN Binary Codex – Crop Circle Keys</h1>
+
+  <p class="lead">Generates <strong>Key A</strong> (Gregorian <span class="kbd">Y11.M4.D5</span>) and <strong>Key B</strong> (Mayan Long Count → binary) and encodes your Message into binary. Everything is saved locally.</p>
+
+  <div class="grid">
+
+    <!-- Left: Entry form -->
+
+    <div class="card">
+
+      <h3 style="margin:0 0 12px">Add / Update Entry</h3>
+
+      <div class="row">
+
+        <div>
+
+          <label for="date">Date (YYYY-MM-DD)</label>
+
+          <input id="date" type="date" />
+
+        </div>
+
+        <div>
+
+          <label for="place">Place</label>
+
+          <input id="place" type="text" placeholder="e.g., Hackpen Hill, Wiltshire" />
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div>
+
+          <label for="motif">Motif / Geometry</label>
+
+          <input id="motif" type="text" placeholder="e.g., Quintuplet within ring" />
+
+        </div>
+
+        <div>
+
+          <label for="source">Source (optional)</label>
+
+          <input id="source" type="url" placeholder="https://example.com/report" />
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <label for="message">Message / Decode (human text)</label>
+
+        <textarea id="message" placeholder="e.g., Venus-5 cadence; protected gate — enter with contained resonance."></textarea>
+
+      </div>
+
+      <div class="flex" style="margin-top:12px">
+
+        <button class="btn good" id="btnAdd">Save Entry</button>
+
+        <button class="btn ghost" id="btnClear">Clear Form</button>
+
+        <span class="right small mut">Key A = Year(11b).Month(4b).Day(5b)</span>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Auto Key A -->
+
+      <div class="row">
+
+        <div>
+
+          <label>Generated Key A (Gregorian, read-only)</label>
+
+          <input id="keyA" type="text" readonly class="mono" />
+
+        </div>
+
+        <div class="flex" style="align-items:flex-end">
+
+          <button class="btn" id="btnCopyKeyA">Copy Key A</button>
+
+        </div>
+
+      </div>
+
+      <!-- Key B: Long Count -->
+
+      <div class="divider"></div>
+
+      <h4 style="margin:4px 0 8px">Mayan Long Count (optional for Key B)</h4>
+
+      <div class="row">
+
+        <div>
+
+          <label for="baktun">Baktun</label>
+
+          <input id="baktun" type="number" min="0" placeholder="e.g., 13" />
+
+        </div>
+
+        <div>
+
+          <label for="katun">Katun</label>
+
+          <input id="katun" type="number" min="0" max="19" placeholder="0–19" />
+
+        </div>
+
+        <div>
+
+          <label for="tun">Tun</label>
+
+          <input id="tun" type="number" min="0" max="19" placeholder="0–19" />
+
+        </div>
+
+        <div>
+
+          <label for="uinal">Uinal</label>
+
+          <input id="uinal" type="number" min="0" max="17" placeholder="0–17" />
+
+        </div>
+
+        <div>
+
+          <label for="kin">Kin</label>
+
+          <input id="kin" type="number" min="0" max="19" placeholder="0–19" />
+
+        </div>
+
+      </div>
+
+      <div class="row" style="margin-top:8px">
+
+        <div>
+
+          <label>Generated Key B (Long Count → binary)</label>
+
+          <input id="keyB" type="text" readonly class="mono" placeholder="e.g., 1101.0.1100.10000.11" />
+
+        </div>
+
+        <div class="flex" style="align-items:flex-end">
+
+          <button class="btn" id="btnCopyKeyB">Copy Key B</button>
+
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+
+        <label>Message → Binary (ASCII)</label>
+
+        <textarea id="msgBin" class="mono" readonly></textarea>
+
+        <div class="flex" style="margin-top:8px">
+
+          <button class="btn" id="btnCopyMsg">Copy Message Binary</button>
+
+          <span class="right notice">Tip: change any field to refresh computed values.</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right: Controls & list -->
+
+    <div class="card">
+
+      <div class="flex">
+
+        <div class="row" style="flex:1">
+
+          <div>
+
+            <label for="q">Search</label>
+
+            <input id="q" type="text" placeholder="Filter by place, motif, keys, message…" />
+
+          </div>
+
+          <div>
+
+            <label for="sort">Sort</label>
+
+            <select id="sort">
+
+              <option value="dateDesc">Newest first</option>
+
+              <option value="dateAsc">Oldest first</option>
+
+              <option value="keyAAsc">Key A (asc)</option>
+
+              <option value="keyADesc">Key A (desc)</option>
+
+              <option value="keyBAsc">Key B (asc)</option>
+
+              <option value="keyBDesc">Key B (desc)</option>
+
+              <option value="placeAsc">Place (A→Z)</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="right" style="display:flex; gap:8px">
+
+          <button class="btn" id="btnExport">Export JSON</button>
+
+          <label class="btn warn" for="fileImport" title="Import will merge/overwrite by id">Import JSON</label>
+
+          <input id="fileImport" type="file" accept=".json,application/json" style="display:none" />
+
+        </div>
+
+      </div>
+
+      <table class="table" id="table">
+
+        <thead>
+
+          <tr>
+
+            <th style="width:220px">Date / Keys</th>
+
+            <th>Place & Motif</th>
+
+            <th>Message</th>
+
+            <th style="width:140px">Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="tbody"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:16px">
+
+    <h3 style="margin:0 0 10px">About Keys</h3>
+
+    <p class="small"><strong>Key A (Gregorian)</strong>: <span class="kbd">Y11.M4.D5</span> → Year in 11 bits, Month in 4 bits, Day in 5 bits. Example: 2025-09-07 → <span class="kbd">11111101001.1001.00111</span>.</p>
+
+    <p class="small"><strong>Key B (Mayan Long Count)</strong>: dot-separated raw binary of <span class="kbd">baktun.katun.tun.uinal.kin</span>. Example: <span class="kbd">13.0.12.16.3 → 1101.0.1100.10000.11</span>. Enter values manually (conversion from Gregorian can be added later).</p>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  const $ = s => document.querySelector(s);
+
+  const els = {
+
+    date:   $('#date'),
+
+    place:  $('#place'),
+
+    motif:  $('#motif'),
+
+    source: $('#source'),
+
+    msg:    $('#message'),
+
+    keyA:   $('#keyA'),
+
+    keyB:   $('#keyB'),
+
+    msgBin: $('#msgBin'),
+
+    q:      $('#q'),
+
+    sort:   $('#sort'),
+
+    tbody:  $('#tbody'),
+
+    btnAdd: $('#btnAdd'),
+
+    btnClear: $('#btnClear'),
+
+    btnCopyKeyA: $('#btnCopyKeyA'),
+
+    btnCopyKeyB: $('#btnCopyKeyB'),
+
+    btnCopyMsg: $('#btnCopyMsg'),
+
+    btnExport: $('#btnExport'),
+
+    fileImport: $('#fileImport'),
+
+    // Long Count inputs
+
+    baktun: $('#baktun'), katun: $('#katun'), tun: $('#tun'), uinal: $('#uinal'), kin: $('#kin'),
+
+  };
+
+  // --- Storage
+
+  const STORE_KEY = 'asin_binary_codex_v2';
+
+  function loadAll(){
+
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }catch(e){ return []; }
+
+  }
+
+  function saveAll(list){ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+
+  let items = loadAll();
+
+  // --- Utils
+
+  const pad = (bin, len) => bin.padStart(len, '0');
+
+  const toBin = n => {
+
+    n = Number(n);
+
+    if (!Number.isFinite(n) || n < 0) return '';
+
+    return Math.floor(n).toString(2);
+
+  };
+
+  // Gregorian -> Key A
+
+  function keyAFromDate(dstr){
+
+    if(!dstr) return '';
+
+    const d = new Date(dstr + 'T00:00:00');
+
+    if(isNaN(d.getTime())) return '';
+
+    const y = d.getUTCFullYear();
+
+    const m = d.getUTCMonth() + 1;
+
+    const day = d.getUTCDate();
+
+    const yb = pad((y>>>0).toString(2), 11);
+
+    const mb = pad((m>>>0).toString(2), 4);
+
+    const db = pad((day>>>0).toString(2), 5);
+
+    return `${yb}.${mb}.${db}`;
+
+  }
+
+  // Message -> ASCII binary
+
+  function asciiToBinary(str){
+
+    return Array.from(new TextEncoder().encode(str))
+
+      .map(b => b.toString(2).padStart(8,'0'))
+
+      .join(' ');
+
+  }
+
+  // Long Count -> Key B
+
+  function keyBFromLongCount({baktun,katun,tun,uinal,kin}){
+
+    const parts = [baktun,katun,tun,uinal,kin].map(x => (x===''||x==null) ? null : Number(x));
+
+    if (parts.every(v=>v===null || Number.isNaN(v))) return '';
+
+    const clip = (v,min,max) => (Number.isFinite(v) ? Math.max(min, (max!=null?Math.min(max,v):v)) : 0);
+
+    const b = clip(parts[0],0);
+
+    const k = clip(parts[1],0,19);
+
+    const t = clip(parts[2],0,19);
+
+    const u = clip(parts[3],0,17);
+
+    const ki= clip(parts[4],0,19);
+
+    return [b,k,t,u,ki].map(n => toBin(n)).join('.');
+
+  }
+
+  function uid(){ return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+  // --- Form live compute
+
+  function refreshComputed(){
+
+    els.keyA.value = keyAFromDate(els.date.value);
+
+    els.keyB.value = keyBFromLongCount({
+
+      baktun: els.baktun.value, katun: els.katun.value, tun: els.tun.value, uinal: els.uinal.value, kin: els.kin.value
+
+    });
+
+    els.msgBin.value = asciiToBinary(els.msg.value || '');
+
+  }
+
+  ['input','change','keyup'].forEach(ev=>{
+
+    [els.date, els.msg, els.baktun, els.katun, els.tun, els.uinal, els.kin].forEach(el => el.addEventListener(ev, refreshComputed));
+
+  });
+
+  refreshComputed();
+
+  // --- List render
+
+  function render(){
+
+    const q = ($('#q').value || '').toLowerCase();
+
+    const sort = $('#sort').value;
+
+    let view = items.filter(x=>{
+
+      const blob = [x.date, x.keyA, x.keyB||'', x.place, x.motif, x.message].join(' ').toLowerCase();
+
+      return blob.includes(q);
+
+    });
+
+    view.sort((a,b)=>{
+
+      if(sort==='dateDesc') return (b.date||'').localeCompare(a.date||'');
+
+      if(sort==='dateAsc')  return (a.date||'').localeCompare(b.date||'');
+
+      if(sort==='keyAAsc')  return (a.keyA||'').localeCompare(b.keyA||'');
+
+      if(sort==='keyADesc') return (b.keyA||'').localeCompare(a.keyA||'');
+
+      if(sort==='keyBAsc')  return (a.keyB||'').localeCompare(b.keyB||'');
+
+      if(sort==='keyBDesc') return (b.keyB||'').localeCompare(a.keyB||'');
+
+      if(sort==='placeAsc') return (a.place||'').localeCompare(b.place||'');
+
+      return 0;
+
+    });
+
+    $('#tbody').innerHTML = view.map(x=>`
+
+      <tr>
+
+        <td>
+
+          <div class="mono">${x.date}</div>
+
+          <div class="mono" style="margin-top:6px"><span class="pill">A</span> ${x.keyA||''}</div>
+
+          ${x.keyB ? `<div class="mono" style="margin-top:6px"><span class="pill">B</span> ${x.keyB}</div>`:''}
+
+        </td>
+
+        <td>
+
+          <div><strong>${escapeHtml(x.place)}</strong></div>
+
+          <div class="small mut">${escapeHtml(x.motif)}</div>
+
+          ${x.source ? `<div class="small"><a class="pill" href="${escapeAttr(x.source)}" target="_blank">source</a></div>`:''}
+
+        </td>
+
+        <td>
+
+          <div>${escapeHtml(x.message)}</div>
+
+        </td>
+
+        <td>
+
+          <div class="flex" style="gap:6px">
+
+            <button class="btn" data-act="copyKeyA" data-id="${x.id}">Copy A</button>
+
+            ${x.keyB ? `<button class="btn" data-act="copyKeyB" data-id="${x.id}">Copy B</button>`:''}
+
+            <button class="btn ghost" data-act="edit" data-id="${x.id}">Edit</button>
+
+            <button class="btn ghost" data-act="del" data-id="${x.id}">Delete</button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `).join('');
+
+    // Bind row buttons
+
+    $('#tbody').querySelectorAll('button').forEach(btn=>{
+
+      const id = btn.getAttribute('data-id');
+
+      const act = btn.getAttribute('data-act');
+
+      btn.addEventListener('click', ()=>{
+
+        const rec = items.find(r=>r.id===id);
+
+        if(!rec) return;
+
+        if(act==='copyKeyA') copyText(rec.keyA||'');
+
+        if(act==='copyKeyB') copyText(rec.keyB||'');
+
+        if(act==='edit'){
+
+          editId = rec.id;
+
+          els.date.value = rec.date;
+
+          els.place.value = rec.place;
+
+          els.motif.value = rec.motif;
+
+          els.source.value = rec.source || '';
+
+          els.msg.value = rec.message;
+
+          els.baktun.value = rec.longCount?.baktun ?? '';
+
+          els.katun.value  = rec.longCount?.katun  ?? '';
+
+          els.tun.value    = rec.longCount?.tun    ?? '';
+
+          els.uinal.value  = rec.longCount?.uinal  ?? '';
+
+          els.kin.value    = rec.longCount?.kin    ?? '';
+
+          refreshComputed();
+
+          window.scrollTo({top:0, behavior:'smooth'});
+
+        }
+
+        if(act==='del'){
+
+          if(confirm('Delete this entry?')){
+
+            items = items.filter(r=>r.id!==id);
+
+            saveAll(items);
+
+            render();
+
+          }
+
+        }
+
+      });
+
+    });
+
+  }
+
+  // --- Add / Update
+
+  let editId = null;
+
+  function clearForm(){
+
+    editId = null;
+
+    els.date.value = '';
+
+    els.place.value = '';
+
+    els.motif.value = '';
+
+    els.source.value = '';
+
+    els.msg.value = '';
+
+    els.baktun.value = els.katun.value = els.tun.value = els.uinal.value = els.kin.value = '';
+
+    refreshComputed();
+
+  }
+
+  $('#btnClear').addEventListener('click', clearForm);
+
+  $('#btnAdd').addEventListener('click', ()=>{
+
+    const date = els.date.value;
+
+    const place = els.place.value.trim();
+
+    const motif = els.motif.value.trim();
+
+    const source = els.source.value.trim();
+
+    const message = els.msg.value.trim();
+
+    const keyA = keyAFromDate(date);
+
+    const longCount = {
+
+      baktun: valOrNull(els.baktun.value),
+
+      katun:  valOrNull(els.katun.value),
+
+      tun:    valOrNull(els.tun.value),
+
+      uinal:  valOrNull(els.uinal.value),
+
+      kin:    valOrNull(els.kin.value),
+
+    };
+
+    const keyB = keyBFromLongCount(longCount);
+
+    if(!date || !place || !motif || !message){
+
+      alert('Please fill Date, Place, Motif, and Message.');
+
+      return;
+
+    }
+
+    const record = { id: editId || uid(), date, place, motif, source, message, keyA, keyB, longCount, createdAt: Date.now() };
+
+    if(editId){
+
+      items = items.map(x => x.id===editId ? record : x);
+
+    } else {
+
+      items.push(record);
+
+    }
+
+    saveAll(items);
+
+    render();
+
+    clearForm();
+
+  });
+
+  function valOrNull(v){
+
+    if(v==='' || v==null) return null;
+
+    const n = Number(v);
+
+    return Number.isFinite(n) ? n : null;
+
+  }
+
+  // --- Copy helpers
+
+  async function copyText(txt){
+
+    try{ await navigator.clipboard.writeText(txt); }catch(e){
+
+      const ta = document.createElement('textarea');
+
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+
+      document.execCommand('copy'); document.body.removeChild(ta);
+
+    }
+
+  }
+
+  $('#btnCopyKeyA').addEventListener('click', ()=> copyText(els.keyA.value));
+
+  $('#btnCopyKeyB').addEventListener('click', ()=> copyText(els.keyB.value));
+
+  $('#btnCopyMsg').addEventListener('click', ()=> copyText(els.msgBin.value));
+
+  // --- Export / Import
+
+  $('#btnExport').addEventListener('click', ()=>{
+
+    const blob = new Blob([JSON.stringify(items,null,2)], {type:'application/json'});
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url; a.download = 'asin-codex-crop-circles.json';
+
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+
+    URL.revokeObjectURL(url);
+
+  });
+
+  $('#fileImport').addEventListener('change', async (e)=>{
+
+    const file = e.target.files[0];
+
+    if(!file) return;
+
+    const text = await file.text();
+
+    try{
+
+      const incoming = JSON.parse(text);
+
+      if(!Array.isArray(incoming)) throw new Error('Invalid JSON');
+
+      const map = new Map(items.map(x=>[x.id,x]));
+
+      for(const rec of incoming){ if(rec && rec.id) map.set(rec.id, rec); }
+
+      items = Array.from(map.values());
+
+      saveAll(items); render();
+
+      alert('Import complete.');
+
+    }catch(err){
+
+      alert('Import failed: ' + err.message);
+
+    }finally{
+
+      e.target.value = '';
+
+    }
+
+  });
+
+  // --- HTML escaping helpers
+
+  function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+
+  function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+  // --- Seed examples if empty
+
+  if(items.length===0){
+
+    const seed = [
+
+      {
+
+        date:'2025-06-22',
+
+        place:'Hackpen Hill, Wiltshire',
+
+        motif:'Quintuplet within a ring',
+
+        source:'',
+
+        message:'Venus-5 cadence; protected gate — enter with contained resonance.',
+
+        longCount:{baktun:13,katun:0,tun:12,uinal:16,kin:3}
+
+      },
+
+      {
+
+        date:'2025-07-12',
+
+        place:'Ludwell (Beech Clump), Wiltshire',
+
+        motif:'Triple-Moon with central pentagram',
+
+        source:'',
+
+        message:'Divine Feminine + Venus star; receptive harmonics unlocked.',
+
+        longCount:{baktun:13,katun:0,tun:12,uinal:16,kin:3}
+
+      }
+
+    ].map(x => ({
+
+      id: uid(), createdAt: Date.now(), ...x,
+
+      keyA: keyAFromDate(x.date),
+
+      keyB: keyBFromLongCount(x.longCount||{})
+
+    }));
+
+    items = seed;
+
+    saveAll(items);
+
+  }
+
+  render();
+
+})();
+
+</script>
+
+</body>
+
+</html>

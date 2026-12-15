@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #7 — 2-FSK Receiver / Analyzer (Mic RX)</title>
+<style>
+:root{--bg:#071227;--pane:#0b1730;--ink:#cfe9ff;--mut:#9fc7dd;--line:#203356}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% 50%,#0a1226,#060b18);color:var(--ink);font:500 15px/1.6 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+h1{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.panel{max-width:980px;margin:18px auto;padding:16px;background:var(--pane);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+label{display:block;margin:.35rem 0 .25rem;color:#9fe2ff}
+textarea,input,select,button{font:inherit;background:#071227;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{width:100%;min-height:84px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{background:#112330;cursor:pointer}
+button:hover{background:#183a55}
+.small{font-size:.85em;color:var(--mut)}
+canvas{width:100%;height:180px;background:#020d1f;border:1px solid #223;border-radius:10px}
+.kv{display:flex;align-items:center;gap:6px}
+.kv input{width:100%}
+.badge{display:inline-block;padding:2px 8px;border:1px solid #335;border-radius:999px;background:#061429;color:#9fe2ff;font-size:.8em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ok{color:#73ffa8}.bad{color:#ff7b7b}
+</style>
+</head>
+<body>
+<h1>ASIN • Device #7 — 2-FSK Receiver / Analyzer</h1>
+
+<div class="panel">
+  <div class="controls">
+    <div class="kv"><span>Base (Hz)</span><input type="number" id="base" value="432" min="100" max="2000"/></div>
+    <div class="kv"><span>Low×</span><input id="lowMul" value="1.0"/></div>
+    <div class="kv"><span>High×</span><input id="highMul" value="3/2"/></div>
+    <div class="kv"><span>BPM</span><input type="number" id="bpm" value="120" min="20" max="480"/></div>
+    <div class="kv"><span>Duty %</span><input type="number" id="duty" value="55" min="5" max="95"/></div>
+    <div class="kv"><span>Threshold</span><input type="number" id="th" value="1.35" step="0.05"/></div>
+  </div>
+
+  <div class="row">
+    <button id="start">Start Listening</button>
+    <button id="stop">Stop</button>
+    <button id="clear">Clear</button>
+    <span class="small">Tip: place the speaker of Device #6 near your mic.</span>
+  </div>
+
+  <div class="row small">
+    <span>f<sub>0</sub> = <b id="f0">—</b> Hz • f<sub>1</sub> = <b id="f1">—</b> Hz • window=<span id="win">—</span> ms</span>
+  </div>
+
+  <label>Live Scope (blue=input, green=power@f1, cyan@f0)</label>
+  <canvas id="scope"></canvas>
+
+  <label>Bitstream (auto chunked at BPM)</label>
+  <textarea id="bits" class="mono" placeholder="Decoded bits will appear…"></textarea>
+
+  <div class="row">
+    <button id="toText">Bits → ASCII</button>
+    <button id="copyBits">Copy Bits</button>
+  </div>
+
+  <label>ASCII</label>
+  <textarea id="ascii" class="mono" placeholder="Decoded ASCII"></textarea>
+
+  <div class="row">
+    <div class="kv" style="flex:1 1 260px;"><span>Expected SHA-256 (optional)</span>
+      <input id="expect" class="mono" placeholder="paste hex to verify Truth Seal"/>
+    </div>
+    <button id="verify">Verify Seal</button>
+    <span id="vstat" class="badge">seal: —</span>
+  </div>
+
+  <div class="small">Protocol: 2-FSK with soft decision. We evaluate signal power near f<sub>0</sub> & f<sub>1</sub> using a Goertzel detector each bit window. Ratio&gt;Threshold → “1”, otherwise “0”. Snap multipliers to sacred ratios by entering 1, 6/5, 5/4, 4/3, 3/2, 5/3 or fractions (e.g., 3/2).</div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+function parseMul(v){ v=(v+'').trim(); if(v.includes('/')){const [a,b]=v.split('/').map(Number);return a/b} const n=Number(v); return isFinite(n)?n:1 }
+function textToBits(t){ return t.split('').map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('') }
+function bitsToText(b){ return (b.match(/.{8}/g)||[]).map(x=>String.fromCharCode(parseInt(x,2)||32)).join('') }
+async function sha256Hex(s){ const enc=new TextEncoder().encode(s); const buf=await crypto.subtle.digest('SHA-256',enc); return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('') }
+
+function updateFreqLabels(){
+  const base=+$('base').value, f0=base*parseMul($('lowMul').value), f1=base*parseMul($('highMul').value);
+  $('f0').textContent=f0.toFixed(2); $('f1').textContent=f1.toFixed(2);
+}
+['base','lowMul','highMul','bpm','duty'].forEach(id=>$(id).addEventListener('input',updateFreqLabels));
+updateFreqLabels();
+
+/* ---------- audio capture + Goertzel ---------- */
+let ac, mic, proc, running=false, bitTimer=null, bits="", ascii="";
+const scope=$('scope'), ctx=scope.getContext('2d');
+function fit(){ scope.width=scope.clientWidth; scope.height=scope.clientHeight }
+fit(); addEventListener('resize',fit);
+
+function start(){
+  if(running) return;
+  ac = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+    .then(stream=>{
+      mic = ac.createMediaStreamSource(stream);
+      const bufferSize=2048;
+      proc = ac.createScriptProcessor(bufferSize,1,1);
+      mic.connect(proc); proc.connect(ac.destination);
+      running=true; bits=""; $('bits').value=""; $('ascii').value="";
+      const bpm=+$('bpm').value, duty=+$('duty').value;
+      const bitMs = 60000/bpm; $('win').textContent=bitMs.toFixed(1);
+      let acc=[], lastDraw=0;
+
+      // prepare Goertzel coefficients for the AudioContext sampleRate
+      const fs=ac.sampleRate;
+      const f0 = +$('base').value*parseMul($('lowMul').value);
+      const f1 = +$('base').value*parseMul($('highMul').value);
+      const k0 = Math.round(0.5 + (bufferSize*f0)/fs);
+      const k1 = Math.round(0.5 + (bufferSize*f1)/fs);
+      const w0 = (2*Math.PI*k0)/bufferSize, w1=(2*Math.PI*k1)/bufferSize;
+      const c0 = 2*Math.cos(w0), c1=2*Math.cos(w1);
+
+      function goertzel(sampleArray, coeff){
+        let s0=0,s1=0,s2=0;
+        for(let i=0;i<sampleArray.length;i++){ s0 = sampleArray[i] + coeff*s1 - s2; s2=s1; s1=s0 }
+        return s1*s1 + s2*s2 - coeff*s1*s2; // power
+      }
+
+      // bit accumulator
+      let windowStart = ac.currentTime;
+      proc.onaudioprocess = e=>{
+        const data = e.inputBuffer.getChannelData(0);
+        acc.push(...data);
+
+        // draw slim scope
+        const now = performance.now();
+        if(now-lastDraw>60){
+          lastDraw=now;
+          ctx.clearRect(0,0,scope.width,scope.height);
+          ctx.strokeStyle='#2ea3ff'; ctx.beginPath();
+          const step=Math.max(1, Math.floor(acc.length/scope.width));
+          for(let x=0;x<scope.width;x++){
+            const i=x*step; const v=acc[i]||0;
+            const y=scope.height*(0.5-0.45*v);
+            if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+          }
+          ctx.stroke();
+        }
+
+        const elapsed = (ac.currentTime - windowStart)*1000;
+        const bitMsNow = 60000/ +$('bpm').value; // allow live tweak
+        if(elapsed >= bitMsNow){
+          // analyze accumulated samples for this window
+          const buf = new Float32Array(acc); acc.length=0; windowStart=ac.currentTime;
+
+          // band-pass normalize (simple)
+          for(let i=0;i<buf.length;i++) buf[i]*=0.8;
+
+          const p0 = goertzel(buf, c0);
+          const p1 = goertzel(buf, c1);
+          // draw power bars
+          const p0n=Math.log10(p0+1), p1n=Math.log10(p1+1);
+          ctx.fillStyle='#00e5ff'; ctx.fillRect(6,scope.height-6-40,10,40*Math.min(1,p0n/4));
+          ctx.fillStyle='#73ffa8'; ctx.fillRect(24,scope.height-6-40,10,40*Math.min(1,p1n/4));
+
+          // decision
+          const th = +$('th').value; // ratio threshold
+          const bit = (p1n/(p0n+1e-9) > th) ? '1' : '0';
+          bits += bit;
+          $('bits').value = bits;
+        }
+      };
+    }).catch(err=>alert('Mic error: '+err));
+}
+function stop(){
+  running=false;
+  if(proc){ try{proc.disconnect()}catch{}; proc=null }
+  if(mic){ try{mic.disconnect()}catch{}; mic=null }
+  if(ac){ try{ac.close()}catch{}; ac=null }
+}
+$('start').onclick=start; $('stop').onclick=stop;
+$('clear').onclick=()=>{ bits=""; $('bits').value=""; $('ascii').value=""; $('vstat').textContent='seal: —'; };
+
+$('toText').onclick=()=>{ $('ascii').value = bitsToText($('bits').value.replace(/[^01]/g,'')); };
+$('copyBits').onclick=()=>{ navigator.clipboard.writeText($('bits').value); };
+
+$('verify').onclick=async ()=>{
+  const b = $('bits').value.replace(/[^01]/g,'');
+  const settings = {
+    base:+$('base').value, low:$('lowMul').value, high:$('highMul').value,
+    bpm:+$('bpm').value, duty:+$('duty').value
+  };
+  const seal = await sha256Hex(b + '|' + JSON.stringify(settings));
+  const exp = $('expect').value.trim().toLowerCase();
+  const ok = exp && seal.startsWith(exp);
+  $('vstat').textContent = ok ? 'seal: OK' : ('seal: '+seal.slice(0,40)+'…');
+  $('vstat').className = 'badge ' + (ok?'ok':'bad');
+};
+
+updateFreqLabels();
+</script>
+</body>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>
+    
+  </body>
+  
+</html>

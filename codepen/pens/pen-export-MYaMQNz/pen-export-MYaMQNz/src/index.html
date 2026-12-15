@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASIN • Scribe & Nahual Codex (Text • Image • Light • Sound)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#071227;--ink:#e7f4ff;--mut:#97b0d6;--line:#203356;--accent:#68b6ff;--ok:#58e0a7;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% 40%,#0a1226,#061b34 60%,#051d2b 100%);color:var(--ink);
+       font:500 15px/1.55 system-ui,Inter,Segoe UI}
+  header{padding:14px 16px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font:900 18px/1.2 system-ui}
+  header .sub{color:var(--mut)}
+  main{max-width:1200px;margin:14px auto;padding:0 12px;display:grid;gap:12px;grid-template-columns:1.15fr 1fr}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line);border-radius:14px;padding:14px}
+  h2{margin:0 0 10px;font:800 16px/1.2}
+  canvas{width:100%;height:auto;background:#061931;border:1px solid #193656;border-radius:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:8px;align-items:center}
+  input[type=date],input[type=text]{width:100%;background:#0b2340;color:#e7f4ff;border:1px solid #183c6a;border-radius:10px;padding:8px;font-family:ui-monospace,Menlo,Consolas}
+  .btn{background:#0b2b50;border:1px solid #285c93;color:#e7f4ff;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:700}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .pill{border-radius:999px;padding:6px 10px;font:600 12px/1 ui-sans-serif}
+  .ok{background:linear-gradient(180deg,#5df0b5,#38d09a);color:#00341b;border:none}
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+  .sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sig div{border:1px solid #22426d;border-radius:12px;padding:8px;background:#081832}
+  footer{padding:10px 14px;color:var(--mut);border-top:1px solid var(--line);text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Scribe & Nahual Codex</h1>
+  <div class="sub">Enter a birth date → receive the Nahual sign. The Codex returns text (duty), image (glyph), light (geometry), and sound (resonance).</div>
+</header>
+
+<main>
+  <!-- Left: Geometry & Glyph -->
+  <section class="card">
+    <h2>Light-Glyph Canvas</h2>
+    <canvas id="cv" width="900" height="600"></canvas>
+    <div class="row" style="margin-top:8px">
+      <button id="btnPulse" class="btn">Pulse Geometry</button>
+      <button id="btnExport" class="btn">Export PNG</button>
+      <span id="state" class="pill">Idle</span>
+    </div>
+  </section>
+
+  <!-- Right: Controls & Reading -->
+  <section class="card">
+    <h2>Codex Input</h2>
+    <div class="kv">
+      <div>Birth date</div><input id="bdate" type="date">
+      <div>Intent (scribe)</div><input id="intent" type="text" placeholder="e.g., RECORD WITHOUT FEAR">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="btnRead" class="btn ok">Read Nahual</button>
+      <button id="btnTone" class="btn">Play Resonance</button>
+      <button id="btnStop" class="btn">Stop</button>
+    </div>
+
+    <h2 style="margin-top:12px">Reading</h2>
+    <div class="sig">
+      <div>
+        <strong>Nahual Sign</strong>
+        <div id="signName" style="margin-top:4px;color:#9be7ff"></div>
+        <div id="signText" style="margin-top:6px"></div>
+      </div>
+      <div>
+        <strong>Scribe’s Objectives</strong>
+        <ul style="margin:6px 0 0 18px; line-height:1.5">
+          <li>Record with clarity — add nothing, remove nothing.</li>
+          <li>Carry your Nahual’s duty with joy.</li>
+          <li>Serve the tribe through your gift.</li>
+          <li>Return it to the cosmos in art, dance, offering.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 style="margin-top:12px">Truth-Seal</h2>
+    <div class="kv">
+      <div>Seal (SHA-256)</div><input id="seal" class="mono" readonly>
+      <div>Timestamp</div><input id="ts" class="mono" readonly>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="btnSeal" class="btn">Recompute Seal</button>
+      <button id="btnDownload" class="btn">Download Codex JSON</button>
+    </div>
+  </section>
+</main>
+
+<footer>ASIN • Everyone is welcome • Walk in harmony • © The Tribe</footer>
+
+<script>
+/* ======= Data ======= */
+const DAY_SIGNS = [
+  {name:"Imix (Crocodile)",    text:"Birth-waters, beginnings, raw life force.", freqs:[432,528]},
+  {name:"Ik’ (Wind)",          text:"Breath, message, change — speak true.",     freqs:[639,432]},
+  {name:"Ak’bal (Night)",      text:"Dream, temple within, keeper of gates.",    freqs:[432,741]},
+  {name:"K’an (Seed)",         text:"Potential, abundance, patient growth.",     freqs:[528,639]},
+  {name:"Chikchan (Serpent)",  text:"Life energy, instinct, transformation.",    freqs:[432,528,741]},
+  {name:"Kimi (Death)",        text:"Release, cycles, gateway to renewal.",      freqs:[432,528]},
+  {name:"Manik’ (Deer)",       text:"Grace, crafts, healer’s hand.",             freqs:[528,639]},
+  {name:"Lamat (Star)",        text:"Beauty, art, morning star, harmony.",       freqs:[639,528]},
+  {name:"Muluk (Water)",       text:"Offering, emotions, purification.",         freqs:[432,741]},
+  {name:"Ok (Dog)",            text:"Loyalty, guidance, heart-path.",            freqs:[639,432]},
+  {name:"Chuwen (Monkey)",     text:"Play, creation, artisan trickster.",        freqs:[528,639]},
+  {name:"Eb’ (Road)",          text:"Journey, service, community way.",          freqs:[432,639]},
+  {name:"B’en (Reed)",         text:"Channel, pillar, truth-speaking.",          freqs:[741,528]},
+  {name:"Ix (Jaguar)",         text:"Mystery, night sun, earth magic.",          freqs:[432]},
+  {name:"Men (Eagle)",         text:"Vision, heights, messenger of light.",      freqs:[639]},
+  {name:"Kib’ (Vulture)",      text:"Cleansing, justice, clear seeing.",         freqs:[741,528]},
+  {name:"Kab’an (Earth)",      text:"Movement, knowledge, earthquake of truth.", freqs:[432,741]},
+  {name:"Etz’nab (Flint)",     text:"Mirror, precision, lightning clarity.",     freqs:[741]},
+  {name:"Kawak (Storm)",       text:"Release, renewal, thunderheart.",           freqs:[528,639]},
+  {name:"Ajaw (Sun)",          text:"Illumination, leadership, radiance.",       freqs:[528,639,432]}
+];
+
+/* ======= Helpers ======= */
+function daysSinceEpoch(d){ return Math.floor((d.getTime() - Date.UTC(2000,0,1))/86400000); } // simple anchor
+function birthToIndex(dateStr){
+  const d = new Date(dateStr+"T00:00:00Z");
+  if(isNaN(+d)) return 0;
+  const n = (daysSinceEpoch(d)%20 + 20) % 20;
+  return n;
+}
+
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ======= Canvas: Glyph & Geometry ======= */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let t0=0, pulsing=false, currentIdx=0;
+
+function drawFlower(cx,cy,R,petals,col,phase){
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.strokeStyle=col; ctx.lineWidth=2;
+  for(let i=0;i<petals;i++){
+    const a = phase + i*(Math.PI*2/petals);
+    ctx.beginPath();
+    for(let k=0;k<=180;k++){
+      const th = (k/180)*Math.PI;
+      const r = R*(1-0.55*Math.sin(th));
+      const x = Math.cos(a+th)*r, y = Math.sin(a+th)*r;
+      if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawScribe(cx,cy,scale=1,breath=0){
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(scale,scale);
+  ctx.strokeStyle="#7ff0c8"; ctx.lineWidth=3;
+  // quill over jade glyph (square in circle)
+  ctx.beginPath(); ctx.arc(0,0,22+breath*1.2,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.rect(-16,-16,32,32); ctx.stroke();
+  // quill
+  ctx.beginPath(); ctx.moveTo(-26,-28); ctx.lineTo(22,18); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-26,-28); ctx.bezierCurveTo(-34,-20,-36,-6,-28,4); ctx.stroke();
+  ctx.restore();
+}
+
+function drawNahualMarks(cx,cy,idx,phase){
+  // three corner marks based on sign index
+  const R=120, triA = phase*0.3;
+  const pts=[];
+  for(let i=0;i<3;i++){
+    const a=triA+i*(Math.PI*2/3);
+    pts.push([cx+Math.cos(a)*R, cy+Math.sin(a)*R*0.72]);
+  }
+  ctx.strokeStyle="#ffd480"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.lineTo(pts[1][0],pts[1][1]);
+  ctx.lineTo(pts[2][0],pts[2][1]); ctx.closePath(); ctx.stroke();
+  pts.forEach(([x,y],k)=>{
+    const r = 6 + ((idx+k)%4);
+    ctx.fillStyle="#ffd480"; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  });
+}
+
+function draw(ts){
+  if(!t0) t0=ts; const t=(ts-t0)/1000;
+  const w=cv.width, h=cv.height, cx=w*0.5, cy=h*0.53;
+  ctx.clearRect(0,0,w,h);
+  // bg
+  const grad = ctx.createRadialGradient(cx, h*0.3, 40, cx, h*0.3, Math.max(w,h)*0.7);
+  grad.addColorStop(0,"#061735"); grad.addColorStop(1,"#040b17");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
+
+  // outer geometry
+  drawFlower(cx,cy,230 + (pulsing? Math.sin(t*2)*6:0), 12, "#79d2ff", t*0.15);
+  drawFlower(cx,cy,160 + (pulsing? Math.cos(t*2)*5:0),  8, "#f6a3ff", -t*0.2);
+
+  // hull ellipse
+  ctx.strokeStyle="#7ff0c8"; ctx.lineWidth=2.2;
+  ctx.beginPath(); ctx.ellipse(cx,cy,270,150,0,0,Math.PI*2); ctx.stroke();
+
+  // scribe core
+  const breath = 1 + Math.sin(t*1.4)*0.6;
+  drawScribe(cx, cy, 1.25, breath);
+
+  // nahual marks
+  drawNahualMarks(cx,cy,currentIdx, t);
+
+  // label
+  ctx.fillStyle="#9ec7ff"; ctx.font="700 13px ui-sans-serif";
+  ctx.fillText("SCRIBE • NAHUAL • LIGHT–GLYPH", 18, 26);
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ======= Audio Engine ======= */
+let AC, bus, tones=[];
+function stopAudio(){
+  tones.forEach(o=>{try{o.stop()}catch{}; o.disconnect();});
+  tones=[]; if(bus){bus.disconnect(); bus=null;}
+  if(AC){try{AC.close()}catch{}; AC=null;}
+}
+function startChord(freqs){
+  stopAudio(); AC = new (window.AudioContext||window.webkitAudioContext)();
+  bus = AC.createGain(); bus.gain.value = 0.06; bus.connect(AC.destination);
+  freqs.forEach((f,i)=>{
+    const o=AC.createOscillator(); o.type= i===0?'sine': i===1?'triangle':'sawtooth';
+    const g=AC.createGain(); g.gain.value= i===0?0.6:(i===1?0.35:0.22);
+    o.frequency.value=f; o.connect(g).connect(bus); o.start(); tones.push(o);
+  });
+}
+
+/* ======= UI Logic ======= */
+const $ = s=>document.querySelector(s);
+$('#btnPulse').onclick = ()=>{ pulsing=!pulsing; $('#state').textContent = pulsing? "Pulse ON":"Pulse OFF"; };
+$('#btnExport').onclick = ()=>{
+  const a=document.createElement('a');
+  a.href=cv.toDataURL("image/png"); a.download="nahual-codex.png"; a.click();
+};
+
+function readNahual(){
+  const b = $('#bdate').value;
+  currentIdx = birthToIndex(b);
+  const sign = DAY_SIGNS[currentIdx];
+  $('#signName').textContent = `${sign.name}`;
+  $('#signText').textContent = sign.text;
+  $('#state').textContent = `Sign ${currentIdx+1}/20 • ${sign.name}`;
+  return sign;
+}
+
+$('#btnRead').onclick = ()=>{ const s = readNahual(); computeSeal(); };
+$('#btnTone').onclick = ()=>{ const s = readNahual(); startChord(s.freqs); };
+$('#btnStop').onclick = ()=>{ stopAudio(); };
+
+/* ======= Truth-Seal + Export ======= */
+async function computeSeal(){
+  const payload = {
+    schema:"SCRIBE_NAHUAL_V1",
+    birth: $('#bdate').value||"",
+    sign: DAY_SIGNS[currentIdx]?.name || "",
+    intent: $('#intent').value||"",
+    ts: new Date().toISOString()
+  };
+  const hex = await sha256Hex(JSON.stringify(payload));
+  $('#seal').value = hex; $('#ts').value = payload.ts;
+  return {payload, seal:{sha256:hex}};
+}
+$('#btnSeal').onclick = computeSeal;
+
+$('#btnDownload').onclick = async ()=>{
+  const j = await computeSeal();
+  const blob = new Blob([JSON.stringify({codex:j},null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="asin-nahual-codex.json"; a.click();
+};
+
+// init
+readNahual(); computeSeal();
+</script>
+</body>
+</html>

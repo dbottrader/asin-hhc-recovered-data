@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASIN • Device #6 — Spiral Crop Disk Composer v2</title>
+<style>
+:root{--bg:#071227;--ink:#e6f7ff;--mut:#9fc7dd;--line:#203356;--card:#0b1730}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% 50%,#0a1226,#060b18);color:var(--ink);font:500 14px/1.6 system-ui,Segoe UI,Roboto}
+h1{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+main{max-width:1100px;margin:16px auto;padding:12px;display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:#cfe9ff;text-transform:uppercase}
+.pad{padding:12px}
+.grid{display:grid;gap:12px}
+.two{grid-template-columns:1.1fr .9fr}
+@media(max-width:1000px){.two{grid-template-columns:1fr}}
+label{display:block;margin:.35rem 0 .15rem;color:#bcdfff}
+input,select,textarea{width:100%;background:#071227;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit}
+textarea{min-height:120px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btn{background:#112330;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);cursor:pointer}
+.btn:hover{background:#173a55}
+.badge{padding:2px 8px;border:1px solid #335;border-radius:999px;background:#061429;color:#9fe2ff;font-size:.8em}
+mut{color:#9fc7dd}
+#svgWrap{background:#020d1f;border:1px solid #223;border-radius:12px;padding:8px}
+#spiral{width:100%;height:520px;display:block}
+.small{font-size:12px;color:#9fc7dd}
+.kv{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+
+<h1>ASIN • Device #6 — Spiral Crop Disk Composer v2</h1>
+<main>
+  <section class="card">
+    <h3>INPUT</h3>
+    <div class="pad">
+      <label>Message (ASCII or binary “0101…”)</label>
+      <textarea id="msg" placeholder="Type text or paste binary…"></textarea>
+      <div class="kv" style="margin-top:8px">
+        <button class="btn" id="asText">Use as Text</button>
+        <button class="btn" id="asBin">Use as Binary</button>
+        <button class="btn" id="clear">Clear</button>
+        <span class="badge" id="seedBadge">seed: 432 Hz</span>
+      </div>
+      <label style="margin-top:10px">Bit Stream (final)</label>
+      <textarea id="bits" readonly></textarea>
+      <div class="row4" style="margin-top:10px">
+        <div><label>Seed Hz</label><input id="baseHz" type="number" value="432"></div>
+        <div><label>BPM (bit tempo)</label><input id="bpm" type="number" value="120"></div>
+        <div><label>Low×</label><input id="lowMul" type="text" value="1"></div>
+        <div><label>High×</label><input id="highMul" type="text" value="3/2"></div>
+      </div>
+      <div class="small" style="margin-top:6px">Tip: <b>Use as Text</b> encodes UTF-8 to bits. <b>Use as Binary</b> cleans any non 0/1 and keeps the rest.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>SPIRAL COMPOSER</h3>
+    <div class="pad grid two">
+      <div id="svgWrap"><svg id="spiral" viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg" aria-label="spiral"></svg></div>
+      <div>
+        <div class="row4">
+          <div><label>Rings</label><input id="rings" type="number" value="6" min="1" max="32"></div>
+          <div><label>Sectors / ring</label><input id="sectors" type="number" value="64" min="8" max="512"></div>
+          <div><label>Start angle°</label><input id="startDeg" type="number" value="-90"></div>
+          <div><label>Gap (px)</label><input id="gap" type="number" value="3"></div>
+        </div>
+        <div class="row4" style="margin-top:8px">
+          <div><label>Inner radius</label><input id="innerR" type="number" value="26"></div>
+          <div><label>Track width</label><input id="trackW" type="number" value="14"></div>
+          <div><label>Mode</label>
+            <select id="mode">
+              <option value="rings" selected>Concentric Rings</option>
+              <option value="single_spiral">Single Spiral</option>
+            </select>
+          </div>
+          <div><label>Direction</label>
+            <select id="dir">
+              <option value="cw" selected>CW</option>
+              <option value="ccw">CCW</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kv" style="margin-top:10px">
+          <button class="btn" id="render">Render</button>
+          <button class="btn" id="play">Play Sweep</button>
+          <button class="btn" id="stop">Stop</button>
+          <button class="btn" id="exPng">Export PNG</button>
+          <button class="btn" id="exSvg">Export SVG</button>
+          <button class="btn" id="seal">Truth Seal</button>
+        </div>
+        <div class="small" style="margin-top:8px">
+          Seal = SHA-256(payload.bits + "|" + JSON(layout+audio)). Copy below:
+        </div>
+        <textarea id="hash" readonly style="margin-top:6px;height:48px"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>STF-1 HEADER (read-only)</h3>
+    <div class="pad">
+      <textarea id="header" readonly style="height:120px"></textarea>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const q=(v)=>{ try{ return evalFrac(v); }catch(e){ return parseFloat(v)||1; } };
+function evalFrac(s){ if(typeof s!=='string') return s; const m=s.trim().match(/^(\d+)\s*\/\s*(\d+)$/); return m ? (+m[1]/+m[2]) : parseFloat(s); }
+function textToBits(str){
+  const enc = new TextEncoder().encode(str);
+  let out=""; for(const b of enc){ out += b.toString(2).padStart(8,'0'); }
+  return out;
+}
+function cleanBits(str){ return (str||'').replace(/[^01]/g,''); }
+async function sha256Hex(u8){
+  const buf = await crypto.subtle.digest('SHA-256', u8);
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function download(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
+
+/* ---------- state ---------- */
+let bitstream = "";
+function setBits(s){ bitstream=s; $('bits').value = s || ""; }
+
+/* ---------- input actions ---------- */
+$('asText').onclick = ()=>{ setBits(textToBits($('msg').value||"")); };
+$('asBin').onclick  = ()=>{ setBits(cleanBits($('msg').value||"")); };
+$('clear').onclick  = ()=>{ $('msg').value=""; setBits(""); };
+$('baseHz').oninput = ()=>{ $('seedBadge').textContent = `seed: ${$('baseHz').value} Hz`; };
+
+/* ---------- spiral render ---------- */
+function buildHeader(){
+  const hdr = {
+    header:{magic:"STF1",version:1},
+    layout:{
+      mode: $('mode').value,
+      rings: +$('rings').value,
+      sectors: +$('sectors').value,
+      start_deg: +$('startDeg').value,
+      dir: $('dir').value,
+      mapping:{bit_order:"sector_major"}
+    },
+    payload:{bits: bitstream},
+    audio:{
+      base_hz:+$('baseHz').value,
+      low_mul:$('lowMul').value,
+      high_mul:$('highMul').value,
+      bpm:+$('bpm').value,
+      duty:50
+    }
+  };
+  return hdr;
+}
+
+function renderSpiral(){
+  const svg = $('spiral'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const g=(n,a)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a) el.setAttribute(k,a[k]);return el;};
+  const W=600; const Rmax=280; const inner=+$('innerR').value; const track=+$('trackW').value; const gap=+$('gap').value;
+  const rings=+$('rings').value, sectors=+$('sectors').value, start=+$('startDeg').value*Math.PI/180, dir=$('dir').value;
+  const mode=$('mode').value;
+  // backdrop rings
+  for(let i=1;i<=rings;i++) svg.appendChild(g('circle',{cx:0,cy:0,r:(inner+i*(track+gap)).toFixed(1),fill:'none',stroke:'#1b2a47','stroke-width':1}));
+  // bits → segments
+  const bits = bitstream || "0101";
+  let idx=0;
+  if(mode==='rings'){
+    for(let r=0;r<rings;r++){
+      const R = inner + (r+0.5)*(track+gap);
+      for(let s=0;s<sectors;s++){
+        const bit = bits[idx++ % bits.length];
+        const a0 = start + (dir==='cw'?1:-1)* (2*Math.PI * s/sectors);
+        const a1 = start + (dir==='cw'?1:-1)* (2*Math.PI * (s+1)/sectors);
+        if(bit==='1'){
+          const path = describeArc(0,0,R-track/2,R+track/2,a0,a1);
+          svg.appendChild(g('path',{d:path,fill:'#7af5c7',stroke:'none',opacity:.95}));
+        }
+      }
+    }
+  }else{ // single spiral
+    const turns = rings; const segs = rings*sectors;
+    const total = Math.max(segs, bits.length);
+    for(let i=0;i<total;i++){
+      const t0 = i/total, t1 = (i+1)/total;
+      const R0 = inner + t0*(Rmax-inner), R1 = inner + t1*(Rmax-inner);
+      const a0 = start + (dir==='cw'?1:-1)*(t0*turns*2*Math.PI);
+      const a1 = start + (dir==='cw'?1:-1)*(t1*turns*2*Math.PI);
+      const bit = bits[i % bits.length];
+      if(bit==='1'){
+        const path = donutSlice(0,0,R0,R0+track,a0,a1);
+        svg.appendChild(g('path',{d:path,fill:'#9fe2ff',stroke:'none',opacity:.95}));
+      }
+    }
+  }
+  // helper generators
+  function polar(xc,yc,r,a){ return [xc + r*Math.cos(a), yc + r*Math.sin(a)]; }
+  function describeArc(xc,yc,r0,r1,a0,a1){
+    const p1=polar(xc,yc,r1,a0), p2=polar(xc,yc,r1,a1), p3=polar(xc,yc,r0,a1), p4=polar(xc,yc,r0,a0);
+    const large = (Math.abs(a1-a0) % (2*Math.PI)) > Math.PI ? 1:0, sweep =  (a1>a0) ? 1:0;
+    return `M ${p1[0]} ${p1[1]} A ${r1} ${r1} 0 ${large} ${sweep} ${p2[0]} ${p2[1]} L ${p3[0]} ${p3[1]} A ${r0} ${r0} 0 ${large} ${1-sweep} ${p4[0]} ${p4[1]} Z`;
+  }
+  function donutSlice(xc,yc,r0,r1,a0,a1){ return describeArc(xc,yc,r0,r1,a0,a1); }
+}
+
+$('render').onclick = ()=>{ updateHeader(); renderSpiral(); };
+
+/* ---------- audio: 2-FSK sweep ---------- */
+let ctx, osc, gain;
+function stopAudio(){ if(osc){ osc.stop(); osc.disconnect(); osc=null; } if(gain){ gain.disconnect(); gain=null; } }
+$('stop').onclick = stopAudio;
+
+$('play').onclick = ()=>{
+  if(!bitstream){ setBits(textToBits("HELLO")); } // friendly default
+  const base = +$('baseHz').value, low = q($('lowMul').value), high = q($('highMul').value);
+  const bpm = +$('bpm').value, secPerBit = 60/bpm;
+  if(!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)();
+  stopAudio();
+  gain = ctx.createGain(); gain.gain.value = 0.16; gain.connect(ctx.destination);
+  osc = ctx.createOscillator(); osc.type='sine'; osc.connect(gain); osc.start();
+  const start = ctx.currentTime + 0.05;
+  let t=start;
+  for(const b of bitstream){
+    const f = base * (b==='1'? high : low);
+    osc.frequency.setValueAtTime(f, t);
+    t += secPerBit;
+  }
+  osc.stop(t+0.02);
+};
+
+/* ---------- export, seal ---------- */
+function svgString(){
+  const svg = $('spiral').cloneNode(true);
+  // embed STF-1 header JSON
+  const desc = document.createElementNS('http://www.w3.org/2000/svg','desc');
+  desc.textContent = $('header').value;
+  svg.insertBefore(desc, svg.firstChild);
+  const ser = new XMLSerializer().serializeToString(svg);
+  return ser;
+}
+$('exSvg').onclick = ()=>{ const s = svgString(); download('asin_device6_spiral.svg', new Blob([s],{type:'image/svg+xml'})); };
+
+$('exPng').onclick = ()=>{
+  const s = svgString();
+  const img = new Image();
+  const svg64 = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+  img.onload = ()=>{
+    const c=document.createElement('canvas'); c.width=1024; c.height=1024;
+    const k=c.getContext('2d'); k.fillStyle='#020d1f'; k.fillRect(0,0,c.width,c.height);
+    k.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(b=>download('asin_device6_spiral.png', b), 'image/png');
+  };
+  img.src = svg64;
+};
+
+async function updateHeader(){
+  const hdr = buildHeader();
+  const payload = new TextEncoder().encode(hdr.payload.bits + "|" + JSON.stringify({layout:hdr.layout,audio:hdr.audio}));
+  hdr.seal = { sha256: await sha256Hex(payload) };
+  $('hash').value = hdr.seal.sha256;
+  $('header').value = JSON.stringify(hdr,null,2);
+}
+$('seal').onclick = updateHeader;
+
+/* ---------- init ---------- */
+setBits(textToBits("WE LOVE YOU"));
+updateHeader(); renderSpiral();
+</script>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>
+    
+  </body>
+  
+</html>

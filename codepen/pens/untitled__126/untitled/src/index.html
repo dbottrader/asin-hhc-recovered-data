@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN Device #9 · Phi Bloom</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#121723cc;--text:#e6edf3;--muted:#9aa7b1}
+  *{box-sizing:border-box} html,body{height:100%;margin:0;background:radial-gradient(1200px 700px at 50% 25%,#151a23,var(--bg));color:var(--text);font-family:system-ui,Segoe UI,Roboto,Inter,Arial,sans-serif}
+  .wrap{display:grid;grid-template-rows:auto 1fr auto;min-height:100%}
+  header{padding:14px 16px;text-align:center} header h1{margin:0 0 4px;font-size:clamp(18px,2vw,22px)} header p{margin:0;color:var(--muted);font-size:13px}
+  .stage{display:grid;place-items:center;padding:12px}
+  canvas{width:min(92vw,1100px);height:min(68vh,720px);border-radius:18px;background:radial-gradient(900px 520px at 50% 40%,#0f1420,#07090e 60%,#05070c);box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 0 40px #000}
+  .panel{margin:10px auto 18px;width:min(92vw,1100px);background:var(--panel);backdrop-filter:blur(10px);border:1px solid #2a3342;border-radius:16px;padding:12px 14px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .control{display:grid;gap:6px;padding:8px 10px;border-radius:12px;background:#0f1420b0;border:1px solid #222a38}
+  .control label{font-size:12px;color:var(--muted);display:flex;gap:8px}
+  .val{font-variant-numeric:tabular-nums;color:#c7d2fe}
+  input[type=range]{width:100%}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px}
+  button{border:1px solid #273142;color:var(--text);background:linear-gradient(#1a2130,#121827);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:600}
+  .on{outline:1px solid #2dd4bf;box-shadow:0 0 0 3px #134e4a66 inset}
+  .micro{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ASIN Device #9 · Phi Bloom</h1>
+    <p>Phyllotaxis spiral — Golden family angles · breath coupling · 432/528 Hz</p>
+  </header>
+
+  <section class="stage">
+    <canvas id="view"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="grid">
+      <div class="control"><label>Angle (°) <span class="val" id="v-ang">137.5</span></label><input id="ang" type="range" min="80" max="180" step="0.1" value="137.5"/></div>
+      <div class="control"><label>Points <span class="val" id="v-n">900</span></label><input id="n" type="range" min="100" max="3000" step="10" value="900"/></div>
+      <div class="control"><label>Point size <span class="val" id="v-r">3.0</span></label><input id="r" type="range" min="1" max="8" step="0.1" value="3"/></div>
+      <div class="control"><label>Hue drift <span class="val" id="v-h">0.35</span></label><input id="h" type="range" min="0" max="2" step="0.01" value="0.35"/></div>
+      <div class="control"><label>Breath (cycles/min) <span class="val" id="v-b">6.0</span></label><input id="b" type="range" min="3" max="12" step="0.1" value="6"/></div>
+      <div class="control"><label>Spin speed <span class="val" id="v-s">0.60</span></label><input id="s" type="range" min="0" max="2" step="0.01" value="0.6"/></div>
+    </div>
+    <div class="row">
+      <div class="buttons">
+        <button id="btn432" class="on">432 Hz</button>
+        <button id="btn528" class="on">528 Hz</button>
+        <button id="rnd">Golden Snap</button>
+        <button id="rst">Reset</button>
+        <button id="pause">Pause</button>
+      </div>
+      <label><input type="checkbox" id="glow" checked/> soft glow</label>
+    </div>
+    <div class="micro">Tip: tap once to enable audio. “Golden Snap” jumps to classic angles (137.5°, 99.5°, 151.2°…)</div>
+  </section>
+
+  <footer>© ASIN · Device #9</footer>
+</div>
+
+<script>
+(() => {
+  // ---------- DOM + labels
+  const el = id => document.getElementById(id), L = (id,v)=>el(id).textContent=v;
+  const ANG=el("ang"), N=el("n"), R=el("r"), H=el("h"), B=el("b"), S=el("s"), GLOW=el("glow");
+  function sync(){ L("v-ang",(+ANG.value).toFixed(1)); L("v-n",N.value); L("v-r",(+R.value).toFixed(1)); L("v-h",(+H.value).toFixed(2)); L("v-b",(+B.value).toFixed(1)); L("v-s",(+S.value).toFixed(2)); }
+  [ANG,N,R,H,B,S].forEach(i=>i.addEventListener("input",sync)); sync();
+
+  // ---------- Canvas
+  const C = el("view"), X = C.getContext("2d");
+  function fit(){ const dpr=window.devicePixelRatio||1, rect=C.getBoundingClientRect(); if(!rect.width){C.style.width="min(92vw,1100px)";C.style.height="min(68vh,720px)"}; const r=C.getBoundingClientRect(); C.width=Math.max(600,Math.floor(r.width*dpr)); C.height=Math.max(400,Math.floor(r.height*dpr)); }
+  window.addEventListener("resize",fit); fit();
+
+  // ---------- Audio 432/528 simple
+  const AC = window.AudioContext||window.webkitAudioContext; const a=new AC();
+  const master=a.createGain(); master.gain.value=0.06; master.connect(a.destination);
+  const o432=a.createOscillator(); o432.type="sine"; o432.frequency.value=432; const g432=a.createGain(); g432.gain.value=0.0; o432.connect(g432).connect(master); o432.start();
+  const o528=a.createOscillator(); o528.type="sine"; o528.frequency.value=528; const g528=a.createGain(); g528.gain.value=0.0; o528.connect(g528).connect(master); o528.start();
+  window.addEventListener("pointerdown",()=>{ if(a.state!=="running") a.resume(); }, {once:true});
+  function bindBtn(id, gain){ el(id).addEventListener("click", e=>{ const on=e.target.classList.toggle("on"); gain.gain.linearRampToValueAtTime(on?0.06:0.0, a.currentTime+0.08); }); }
+  bindBtn("btn432", g432); bindBtn("btn528", g528);
+
+  // ---------- Actions
+  const snaps=[137.5, 99.5, 151.2, 144, 180*(1-1/Math.PI)]; // golden + friends
+  el("rnd").addEventListener("click", ()=>{ ANG.value = snaps[Math.floor(Math.random()*snaps.length)].toFixed(1); sync(); });
+  el("rst").addEventListener("click", ()=>{ ANG.value=137.5; N.value=900; R.value=3; H.value=0.35; B.value=6; S.value=0.6; GLOW.checked=true; sync(); });
+  let run=true; el("pause").addEventListener("click",()=>{ run=!run; el("pause").textContent=run?"Pause":"Play"; });
+
+  // ---------- Draw loop (minimal, reliable)
+  function tick(t){
+    if(!run){ requestAnimationFrame(tick); return; }
+    const cx=C.width/2, cy=C.height/2, Rmax=Math.min(C.width, C.height)*0.48;
+    X.clearRect(0,0,C.width,C.height);
+
+    // background vignette
+    const vg = X.createRadialGradient(cx,cy,Rmax*0.3,cx,cy,Rmax*1.15);
+    vg.addColorStop(0,"rgba(0,0,0,0)");
+    vg.addColorStop(1,"rgba(0,0,0,0.6)");
+    X.fillStyle=vg; X.fillRect(0,0,C.width,C.height);
+
+    const n=parseInt(N.value,10), angle=+ANG.value * Math.PI/180, size=+R.value, hueDrift=+H.value, bpm=+B.value, spin=+S.value;
+    const breath = 0.15 * Math.sin(t * bpm * Math.PI / 30000); // gentle
+    const rot = t*0.001*spin;
+
+    for(let i=0;i<n;i++){
+      const r = Math.sqrt(i)/Math.sqrt(n) * Rmax * (0.86 + breath);
+      const a = i*angle + rot;
+      const x = cx + Math.cos(a)*r;
+      const y = cy + Math.sin(a)*r;
+
+      const h = (i*hueDrift*18 + t*0.02) % 360;
+      const l = 48 + 10*Math.sin(i*0.01 + t*0.002);
+      if(GLOW.checked){
+        X.beginPath();
+        const g = X.createRadialGradient(x,y,0,x,y,size*4);
+        g.addColorStop(0,`hsla(${h},100%,${l+15}%,.65)`);
+        g.addColorStop(1,`hsla(${h},80%,10%,0)`);
+        X.fillStyle=g; X.arc(x,y,size*4,0,Math.PI*2); X.fill();
+      }
+      X.beginPath();
+      X.fillStyle = `hsla(${h}, 90%, ${l}%, .85)`;
+      X.arc(x,y,size,0,Math.PI*2); X.fill();
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

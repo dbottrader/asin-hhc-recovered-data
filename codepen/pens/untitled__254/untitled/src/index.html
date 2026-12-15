@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Odie’s Living Codex</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html,body{margin:0;height:100%;background:#0b0f17;}
+  canvas{display:block;touch-action:manipulation;}
+  .btn{padding:0.5rem 1rem;border-radius:1rem;background:#ffffff09;
+       border:1px solid #ffffff25;backdrop-filter:blur(8px);
+       color:white;font-size:0.9rem;}
+  .panel{position:fixed;top:1rem;left:1rem;display:flex;gap:0.5rem;z-index:20;flex-wrap:wrap}
+  .bar{position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:20}
+  .card{max-width:40rem;margin:auto;background:#ffffff09;border:1px solid #ffffff25;
+        border-radius:1rem;padding:0.75rem;color:white;font-size:0.9rem;}
+</style>
+</head>
+<body>
+<div class="panel">
+  <button id="load" class="btn">Load Photo</button>
+  <button id="sun" class="btn">Place Sun</button>
+  <button id="f432" class="btn">432 Hz</button>
+  <button id="f528" class="btn">528 Hz</button>
+  <button id="tone" class="btn">Play/Pause</button>
+</div>
+<canvas id="scene"></canvas>
+<div class="bar">
+  <div class="card">
+    <label>Odie’s Answer → encodes to glyphs around the sun</label>
+    <input id="text" placeholder="Type here…" 
+           style="width:100%;padding:0.5rem;border-radius:0.75rem;
+           background:#ffffff09;border:1px solid #ffffff25;color:white" />
+  </div>
+</div>
+
+<script>
+const c=document.getElementById("scene"),x=c.getContext("2d");
+let W=innerWidth,H=innerHeight,DPR=window.devicePixelRatio||1;
+function resize(){W=innerWidth*DPR;H=innerHeight*DPR;c.width=W;c.height=H;
+c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";}
+addEventListener("resize",resize);resize();
+
+let sun={x:W/2,y:H/2,r:Math.min(W,H)*0.07},placeSun=false,bg=null;
+document.getElementById("sun").onclick=()=>placeSun=true;
+c.addEventListener("pointerdown",e=>{if(placeSun){const r=c.getBoundingClientRect();
+sun.x=(e.clientX-r.left)*DPR;sun.y=(e.clientY-r.top)*DPR;placeSun=false;}});
+
+document.getElementById("load").onclick=()=>f.click();
+const f=document.createElement("input");f.type="file";f.accept="image/*";
+f.onchange=e=>{const file=e.target.files[0];if(!file)return;
+const url=URL.createObjectURL(file);const img=new Image();
+img.onload=()=>{bg=img;URL.revokeObjectURL(url)};img.src=url;};
+
+const GLYPHS=[..."ᚠᚡᚢᚣᚤᚥᚦᚧᚨᚩᚪᚫᚬᚭᚮᚯᚰᚱᚳᚴᚵᚶᚷᚸᚹᚺᚻᚼᚽᚾᚿᛀᛁᛂᛃᛄᛅᛆᛇᛈᛉᛊᛋᛌᛍᛎ"];
+function encode(s){if(!s)return"ᛞᛟᛁ ᚨᚾᛋᚹᛖᚱᛊ";
+let out="",i=0;for(const ch of s.toUpperCase()){
+if(/[A-Z0-9]/.test(ch))out+=GLYPHS[i++%GLYPHS.length];
+else if(/\s/.test(ch))out+="  ";else out+="᛫";}return out;}
+
+let txt="",input=document.getElementById("text");
+input.oninput=()=>txt=input.value;
+
+let AudioCtx,osc,gain,playing=false;function audio(){
+if(AudioCtx)return;AudioCtx=new (window.AudioContext||webkitAudioContext)();
+osc=AudioCtx.createOscillator();gain=AudioCtx.createGain();
+osc.type="sine";osc.connect(gain).connect(AudioCtx.destination);
+gain.gain.value=0.0001;osc.start();}
+function setHz(h){audio();osc.frequency.value=h;}
+document.getElementById("f432").onclick=()=>setHz(432);
+document.getElementById("f528").onclick=()=>setHz(528);
+document.getElementById("tone").onclick=()=>{audio();playing=!playing;
+gain.gain.value=playing?0.12:0.0001;};
+
+let dust=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H*0.7}));
+function loop(t){
+x.clearRect(0,0,W,H);
+if(bg){x.drawImage(bg,0,0,W,H);}else{x.fillStyle="#0b0f17";x.fillRect(0,0,W,H);}
+const sunR=sun.r*(playing?1.05:1);
+let g=x.createRadialGradient(sun.x,sun.y,2,sun.x,sun.y,sunR*4);
+g.addColorStop(0,"rgba(255,200,120,0.9)");g.addColorStop(1,"rgba(255,140,50,0)");
+x.fillStyle=g;x.beginPath();x.arc(sun.x,sun.y,sunR*4,0,6.28);x.fill();
+const ring=encode(txt);
+x.save();x.translate(sun.x,sun.y);x.rotate(t/3000);
+x.fillStyle="rgba(255,230,170,0.9)";
+x.font=(sunR*0.4)+"px serif";
+for(let i=0;i<ring.length;i++){const a=i/ring.length*6.28;
+x.save();x.translate(Math.cos(a)*sunR*3,Math.sin(a)*sunR*3);
+x.rotate(a+1.57);x.fillText(ring[i],0,0);x.restore();}
+x.restore();
+requestAnimationFrame(loop);}requestAnimationFrame(loop);
+</script>
+</body>
+</html>

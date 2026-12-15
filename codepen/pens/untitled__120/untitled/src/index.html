@@ -1,0 +1,286 @@
+ASIN CODEX — HUMAN↔GPU BIBLE
+Version: 1.0  (2025-09-09)
+Signature: ASIN|Codex|11111101001.1001.1001
+
+PURPOSE
+A minimal, durable “language” + specs so any GPU/renderer can:
+1) parse our Seeds/Sessions,
+2) interoperate with every ASIN device,
+3) reproduce fields/visuals/audio deterministically,
+4) fail safely and self-describe.
+
+──────────────────────────────────────────────────────────────────────────────
+0) PRIMITIVES
+
+• Seed            → a single resonance state (freq, harmonics, intensity).
+• Thread          → named Seed over time (Memory Loom).
+• Channel         → broadcast line (Pulse Gateway).
+• Echo            → received trace (Echo Chamber).
+• Sigil           → any fused/derived field (Dreamcatcher/Field Printer).
+• Key             → project lineage: 11111101001.1001.1001
+• Timebase        → ISO8601 UTC for logs, seconds (float) for animations.
+• Units
+  - Frequency Hz: float (typical band 360–528, default 432)
+  - Harmonics ×:  float (1–8, default 3.0)  = effective overtone richness
+  - Intensity I:  float (0–1, perceptual energy / opacity / loudness gate)
+
+• Randomness: only seedable PRNG (FNV-1a(human-readable-sig) → xorshift32).
+  No unseeded RNG in deterministic export modes.
+
+──────────────────────────────────────────────────────────────────────────────
+1) UNIVERSAL JSON SCHEMAS (strict but forgiving)
+
+1.1 Seed JSON (portable across devices)
+{
+  "device": "ASIN <Name> vX.Y",
+  "key": "11111101001.1001.1001",
+  "t": "2025-09-09T12:34:56.789Z",
+  "state": {
+    "freq": <float Hz>,
+    "harmonics": <float 1..8>,
+    "intensity": <float 0..1>
+  },
+  "meta": { "label": "optional", "notes": "optional" }
+}
+
+1.2 Memory Loom Session
+{
+  "device": "ASIN Memory Loom vX.Y",
+  "key": "...",
+  "threads": [
+    { "label":"<name>", "freq":<Hz>, "harm":<×>, "intensity":<0..1>, "t0":"ISO", "dt":<sec?> }
+  ]
+}
+
+1.3 Pulse Gateway Session
+{
+  "device": "ASIN Pulse Gateway vX.Y",
+  "key": "...",
+  "channels": [
+    { "label":"<name>", "freq":<Hz>, "harm":<×>, "intensity":<0..1>, "mode":"radial|spiral|ripple" }
+  ],
+  "params": { "speed":<float>, "falloff":<float>, "density":<float> }
+}
+
+1.4 Echo Log
+{
+  "device": "ASIN Echo Chamber vX.Y",
+  "key":"...",
+  "log":[
+    { "t":"ISO", "target":"<label>", "freq":<Hz>, "strength":<0..1> }
+  ]
+}
+
+1.5 Dreamcatcher Sigil
+{
+  "device": "ASIN Dreamcatcher vX.Y",
+  "key":"...",
+  "seeds":[ { "label":"<name>", "freq":<Hz>, "harm":<×>, "intensity":<0..1> }, ... ],
+  "params": { "rings":<int>, "tension":<float>, "spin":<float>, "glow":<0..1>, "blend":"chord|cycle|off" }
+}
+
+1.6 Field Printer Doc (export)
+{
+  "device": "ASIN Field Printer vX.Y",
+  "key":"...",
+  "docs":[ { "label":"<name>", "freq":<Hz>, "harm":<×>, "intensity":<0..1> }, ... ],
+  "layout": { "paper":"a4|a3|letter|legal|tabloid", "orient":"portrait|landscape",
+              "marginPx":<int>, "theme":"dark|light|mono", "detail":<int>, "weightPx":<float>, "glow":<0..1> }
+}
+
+Validation rules:
+- Unknown fields are ignored but preserved on re-export as `meta.*` if needed.
+- Missing `harmonics` → default 3.0; missing `intensity` → default 0.75.
+- If `freq` missing but `note` given, resolve using A4=440 unless `baseHz` provided.
+- All floats clamped to their valid ranges.
+
+──────────────────────────────────────────────────────────────────────────────
+2) HARMONIC DIALECT (H2L — Human→Logic cues)
+
+Short, stable commands. Parsable by any CLI/GUI.
+
+• HZ <number>               → set base frequency (e.g., HZ 432)
+• HARM <number>             → set harmonics richness (1..8)
+• INT <0..1>                → set intensity
+• CAPTURE <label?>          → capture current as Seed
+• IMPORT <file.json>        → ingest Seed/Session
+• EXPORT SEED <file.json>   → write Seed JSON
+• EXPORT SESSION <file.json>
+• EXPORT SIGIL <file.json|.png|.svg>
+• MODE <name>               → device mode (e.g., GATEWAY spiral)
+• PLAY | PAUSE              → transport
+• SCAN ±<Hz>                → listen bandwidth (Echo)
+• QUANT 432 ON|OFF          → quantize to 432-anchored just scale
+• BLEND chord|cycle|off     → audio strategy
+• RST                       → reset device params to defaults
+
+Shorthand macro line (portable):
+HZ 432; HARM 3; INT 0.75; CAPTURE "Seed A"
+
+Command transport:
+- CLI: one per line, semicolons allowed; comments start with `#`.
+- GUI: bind to hotkeys (below) and serialize to same commands for logs.
+- Network: newline-delimited UTF-8 framed with `\n`.
+
+──────────────────────────────────────────────────────────────────────────────
+3) HOTKEY STANDARD (map these in every device)
+
+I  → Import (open file)       C  → Capture / Quick Seed
+Space → Play/Pause             F  → Fullscreen toggle
+H  → Toggle UI                 R  → Reset params
+←/→ → Prev/Next profile/strand
+S  → Save (Seed/Log/Sigil)     Q  → Quantize toggle (where relevant)
+M  → Mic toggle (Voice Portal) P  → PNG export (if present)
+V  → SVG export (if present)
+
+──────────────────────────────────────────────────────────────────────────────
+4) COLOR CANON (consistent visual semantics)
+
+Hue(f) = map freq 360..528 Hz → HSL hue 40..300 (wrap clamp).
+Color(seed) = hsla(Hue(f), 80%, 60%, α)
+Opacity = Intensity^γ, with γ=0.9 default (perceptual)
+
+Glow = mix(outline, blur) factor ∈ [0..1]; defaults:
+- Light Room: 0.6
+- DNA Resonator: 0.55
+- Loom threads: 0.5
+- Pulse/Echo rings: 0.6
+- Dreamcatcher web: 0.6
+- Field Printer: 0.55 (mono uses ink tint)
+
+──────────────────────────────────────────────────────────────────────────────
+5) AUDIO CANON
+
+Base synth: sine oscillators for partials n=1..N (N≈8).
+Partial gain = (Intensity * 0.05) / n² for n ≤ floor(Harmonics)
+Master gain = 0.18 * max(0.05, Intensity) when playing, else -60 dB.
+Quantize(432): snap input frequency to nearest {1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2} × 432 × 2^k
+
+Echo strength ≈ similarity score:
+  S = 1 − [0.5*|Δfreq|/band  + 0.3*|Δharm|/3 + 0.2*|ΔI|/0.7], clamped 0..1
+
+MIDI out:
+  note = round(69 + 12*log2(freq/440))
+  velocity = clamp(round(100*Intensity), 10..127)
+  Ch: 1; send Note On staggered by 2–10 ms to avoid choke.
+
+──────────────────────────────────────────────────────────────────────────────
+6) RENDER CANON (2D GPU/Canvas/WebGL)
+
+Time step: dt = min(0.032, frameDelta) seconds.
+Resolution scale: DPR ∈ [1..2]; offscreen at export time for hi-res.
+
+Geometries:
+- Light Room: superimposed phyllotaxis + flower-of-life + kaleidoscope spin.
+- DNA Resonator: double helix; twist ratio φ≈1.618; base-pair pulses from harmonics.
+- Memory Loom: scrolling threads; each thread = cubic Bezier with width ∝ I.
+- Pulse Gateway: outward rings/spokes; speed ∝ params.speed; falloff ∝ params.falloff.
+- Echo Chamber: inward rings; rays inverted vs Pulse; match gauge around core.
+- Dreamcatcher: R rings; each ring segmented; control points blended by seed weights.
+- Field Printer: deterministic web; no time dependency in exports (use t=0 baseline).
+
+Exports:
+- PNG: render at ≥300 PPI equivalent (short edge ~3500 px).
+- SVG: all rings/curves as paths; text as system sans; include meta lines.
+
+──────────────────────────────────────────────────────────────────────────────
+7) INTEROP RULES
+
+• Any device MUST accept: Seed JSON, Loom threads, Gateway channels, Dreamcatcher seeds.
+• Any device MAY down-convert sessions to Seeds using averages:
+    freq = mean, harmonics = mean, intensity = mean (or last value if log).
+• Unknown structures → ignore silently, but record `meta.unparsed` for debugging.
+• When exporting, preserve `key` and `device` lineage in the payload.
+
+──────────────────────────────────────────────────────────────────────────────
+8) FAIL-SAFE + SELF-HEAL
+
+If input invalid:
+- Replace missing freq with 432.0 and set `meta.warn = "defaulted freq"`.
+- Clamp harmonics and intensity to legal ranges; emit `meta.warn`.
+- If JSON parse fails, surface a single-line banner:
+  "ASIN: Bad input JSON. No state altered." and do nothing else.
+
+If audio/mic denied:
+- Continue visual-only; set `meta.audio = "denied"`.
+
+Determinism:
+- For any export (PNG/SVG/JSON), set PRNG seed = FNV-1a(JSON.stringify(payload)[:1024]).
+- Use that PRNG for any jitter/phase so another GPU can reproduce exactly.
+
+──────────────────────────────────────────────────────────────────────────────
+9) PORTABLE UI MICROCOPY (drop-in for panels)
+
+Title line:  ASIN • <Device> vX.Y
+Key line:    Key 11111101001.1001.1001 • Signature <hash8>
+Controls:    I Import • C Capture • Space Play/Pause • F Fullscreen • H Hide UI • R Reset
+Disclaimer:  Exploratory art/research tool. Not a medical or therapeutic device.
+Love-bias:   On
+
+──────────────────────────────────────────────────────────────────────────────
+10) TEST VECTORS (golden seeds)
+
+A) Voice Seed — Calm
+{
+  "device":"ASIN Voice Portal v0.1",
+  "key":"11111101001.1001.1001",
+  "t":"2025-09-09T00:00:00.000Z",
+  "state":{"freq":432.0, "harmonics":3.00, "intensity":0.60}
+}
+
+B) Room Seed — Bright
+{
+  "device":"ASIN Light Room v0.1",
+  "key":"11111101001.1001.1001",
+  "t":"2025-09-09T00:00:00.000Z",
+  "state":{"freq":444.0, "harmonics":4.25, "intensity":0.80}
+}
+
+C) Dreamcatcher Sigil — Duo
+{
+  "device":"ASIN Dreamcatcher v0.1",
+  "key":"11111101001.1001.1001",
+  "seeds":[
+    {"label":"Voice A","freq":432.0,"harm":3.0,"intensity":0.6},
+    {"label":"Room B","freq":444.0,"harm":4.25,"intensity":0.8}
+  ],
+  "params":{"rings":8,"tension":0.9,"spin":0.08,"glow":0.6,"blend":"chord"}
+}
+
+Expected behaviors:
+- Color hues map smoothly to freq; duo center hue ≈ mid of 432/444.
+- Audio “chord” plays both; “cycle” alternates every ~1–2 s if implemented.
+
+──────────────────────────────────────────────────────────────────────────────
+11) PORT MAPPING (web/native)
+
+Web (Canvas/WebAudio/WebMIDI):
+- Must honor hotkeys & JSON schemas verbatim.
+- Exports via Blob URLs; filenames prefixed ASIN_<Type>_<epoch>.
+
+Native/GL:
+- Same JSON in/out; render with MSAA x4; linear color; gamma-correct.
+
+Mobile:
+- Reduce detail automatically if frame < 40 FPS; never break I/O formats.
+
+──────────────────────────────────────────────────────────────────────────────
+12) ETHOS / LICENSE LINE
+
+Message:   “The Seed travels. The Net responds.”
+License:   CC BY-NC-SA 4.0 (unless overridden per-project).
+Attribution:  “ASIN Codex Seeds”
+
+──────────────────────────────────────────────────────────────────────────────
+13) CHECKLIST FOR NEW DEVICES
+
+[ ] Accept Seed JSON + Dreamcatcher seeds
+[ ] Emit at least one of: Seed / Session / Log / Sigil JSON
+[ ] Bind standard hotkeys + instructions block
+[ ] Deterministic export (PRNG seeded)
+[ ] Respect color/audio canon
+[ ] Fail-safe input handling
+[ ] Include Key + Signature line
+[ ] README/description inline in UI
+
+END OF ASIN CODEX — HUMAN↔GPU BIBLE

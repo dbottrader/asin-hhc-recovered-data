@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPT Mini — Single‑File Chat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0b0f14; --card: #0f172a; --muted: #94a3b8; --ring: #22d3ee; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+    .glass { backdrop-filter: blur(12px); background: rgba(15, 23, 42, 0.7); }
+    .shadow-soft { box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+    .scrollbar::-webkit-scrollbar { width: 10px; height: 10px }
+    .scrollbar::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 999px }
+    .scrollbar::-webkit-scrollbar-track { background: transparent }
+    .caret { animation: blink 1s step-end infinite }
+    @keyframes blink { 50% { opacity: 0 } }
+    .msg a { text-decoration: underline }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .gradient { background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 50%, #f472b6 100%) }
+    .ring-accent { box-shadow: 0 0 0 2px rgba(34, 211, 238, .25) }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-slate-100">
+  <div class="max-w-6xl mx-auto p-4 md:p-6">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl gradient"></div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-semibold">GPT Mini</h1>
+          <p class="text-xs text-slate-400">Single‑file chat · offline toy brain + optional API</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnExport" class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft">Export</button>
+        <label class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft cursor-pointer">
+          Import <input id="fileImport" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="btnClear" class="px-3 py-2 text-sm rounded-xl bg-slate-800 hover:bg-slate-700 shadow-soft">Clear</button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <div class="flex items-center justify-between">
+          <h2 class="font-medium">Mode</h2>
+          <span id="modeBadge" class="text-xs px-2 py-1 rounded-full bg-emerald-600/20 text-emerald-300">Offline MiniBrain</span>
+        </div>
+        <div class="mt-3 space-y-2">
+          <label class="flex items-center gap-2 text-sm">
+            <input id="modeOffline" type="radio" name="mode" class="accent-cyan-400" checked>
+            <span>Offline MiniBrain</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="modeAPI" type="radio" name="mode" class="accent-cyan-400">
+            <span>API (OpenAI‑compatible)</span>
+          </label>
+        </div>
+        <div id="apiBox" class="hidden mt-4 space-y-3">
+          <div>
+            <label class="text-xs text-slate-400">API Base URL</label>
+            <input id="apiBase" type="text" placeholder="https://api.openai.com/v1" class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">API Key</label>
+            <input id="apiKey" type="password" placeholder="sk‑..." class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Model</label>
+            <input id="apiModel" type="text" placeholder="gpt‑4o‑mini" class="mt-1 w-full bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <p class="text-xs text-slate-400">Uses Chat Completions (POST /chat/completions). Keep your key private.</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <h2 class="font-medium">System Prompt</h2>
+        <textarea id="systemPrompt" rows="6" class="mt-2 w-full bg-slate-900/70 border border-slate-700 rounded-xl p-3 text-sm" placeholder="You are GPT Mini, a concise and helpful assistant."></textarea>
+        <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+          <label class="flex items-center gap-3">Temp <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" class="w-full"></label>
+          <label class="flex items-center gap-3">Max tokens <input id="maxTokens" type="number" min="16" max="4096" value="512" class="w-24 bg-slate-900/70 border border-slate-700 rounded-lg px-2 py-1"></label>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl glass ring-accent">
+        <h2 class="font-medium">Memory</h2>
+        <textarea id="memory" rows="6" class="mt-2 w-full bg-slate-900/70 border border-slate-700 rounded-xl p-3 text-sm" placeholder="Long‑term notes or facts you want GPT Mini to remember."></textarea>
+        <div class="mt-3 flex items-center gap-2 text-sm">
+          <button id="btnSaveProfile" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700">Save Profile</button>
+          <span id="saveToast" class="text-xs text-slate-400"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat window -->
+    <section class="mt-6 grid grid-cols-1 gap-4">
+      <div id="chat" class="p-4 rounded-2xl glass ring-accent h-[56vh] overflow-y-auto scrollbar space-y-4">
+        <!-- messages injected here -->
+      </div>
+      <form id="composer" class="flex items-end gap-3" autocomplete="off">
+        <textarea id="input" rows="2" placeholder="Type a message… (Shift+Enter = new line)" class="flex-1 bg-slate-900/70 border border-slate-700 rounded-2xl p-3 text-sm resize-y"></textarea>
+        <button id="send" class="px-4 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold shadow-soft">Send</button>
+      </form>
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-slate-500">Local only by default · Switch to API mode to call an OpenAI‑compatible server · © GPT Mini</footer>
+  </div>
+
+  <template id="tplUser">
+    <div class="flex items-start gap-3">
+      <div class="shrink-0 h-8 w-8 rounded-xl bg-slate-700"></div>
+      <div class="flex-1 p-3 rounded-2xl bg-slate-800/70 msg whitespace-pre-wrap"></div>
+    </div>
+  </template>
+  <template id="tplBot">
+    <div class="flex items-start gap-3">
+      <div class="shrink-0 h-8 w-8 rounded-xl gradient"></div>
+      <div class="flex-1 p-3 rounded-2xl bg-slate-900/70 msg whitespace-pre-wrap"></div>
+    </div>
+  </template>
+
+<script>
+(() => {
+  // —— Simple state ----
+  const els = {
+    chat: document.getElementById('chat'),
+    input: document.getElementById('input'),
+    send: document.getElementById('send'),
+    composer: document.getElementById('composer'),
+    tplUser: document.getElementById('tplUser'),
+    tplBot: document.getElementById('tplBot'),
+    systemPrompt: document.getElementById('systemPrompt'),
+    temp: document.getElementById('temp'),
+    maxTokens: document.getElementById('maxTokens'),
+    memory: document.getElementById('memory'),
+    modeOffline: document.getElementById('modeOffline'),
+    modeAPI: document.getElementById('modeAPI'),
+    modeBadge: document.getElementById('modeBadge'),
+    apiBox: document.getElementById('apiBox'),
+    apiBase: document.getElementById('apiBase'),
+    apiKey: document.getElementById('apiKey'),
+    apiModel: document.getElementById('apiModel'),
+    btnExport: document.getElementById('btnExport'),
+    fileImport: document.getElementById('fileImport'),
+    btnClear: document.getElementById('btnClear'),
+    btnSaveProfile: document.getElementById('btnSaveProfile'),
+    saveToast: document.getElementById('saveToast'),
+  };
+
+  const state = {
+    messages: [], // {role: 'user'|'assistant'|'system', content}
+    profile: {
+      system: 'You are GPT Mini, a concise and helpful assistant.',
+      memory: '',
+      temp: 0.7,
+      maxTokens: 512,
+      api: { base: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini' },
+      mode: 'offline',
+    }
+  };
+
+  // —— Utilities ----
+  const saveLocal = () => localStorage.setItem('gpt-mini', JSON.stringify({ messages: state.messages, profile: state.profile }));
+  const loadLocal = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem('gpt-mini'));
+      if (!data) return;
+      state.messages = data.messages || [];
+      Object.assign(state.profile, data.profile || {});
+    } catch {}
+  };
+  const uid = () => Math.random().toString(36).slice(2);
+  const now = () => new Date().toISOString();
+
+  const renderAll = () => {
+    els.chat.innerHTML = '';
+    for (const m of state.messages) appendMessage(m.role, m.content);
+    els.systemPrompt.value = state.profile.system;
+    els.memory.value = state.profile.memory;
+    els.temp.value = state.profile.temp;
+    els.maxTokens.value = state.profile.maxTokens;
+    els.apiBase.value = state.profile.api.base;
+    els.apiKey.value = state.profile.api.key;
+    els.apiModel.value = state.profile.api.model;
+    if (state.profile.mode === 'offline') setOffline(); else setAPI();
+  }
+
+  const appendMessage = (role, content) => {
+    const tpl = role === 'user' ? els.tplUser : els.tplBot;
+    const node = tpl.content.cloneNode(true);
+    node.querySelector('.msg').textContent = content;
+    els.chat.appendChild(node);
+    els.chat.scrollTop = els.chat.scrollHeight;
+  };
+
+  const setOffline = () => {
+    state.profile.mode = 'offline';
+    els.apiBox.classList.add('hidden');
+    els.modeOffline.checked = true;
+    els.modeBadge.textContent = 'Offline MiniBrain';
+    els.modeBadge.className = 'text-xs px-2 py-1 rounded-full bg-emerald-600/20 text-emerald-300';
+    saveLocal();
+  }
+  const setAPI = () => {
+    state.profile.mode = 'api';
+    els.apiBox.classList.remove('hidden');
+    els.modeAPI.checked = true;
+    els.modeBadge.textContent = 'API Mode';
+    els.modeBadge.className = 'text-xs px-2 py-1 rounded-full bg-cyan-600/20 text-cyan-300';
+    saveLocal();
+  }
+
+  // —— MiniBrain: tiny heuristic model (offline) ----
+  const MiniBrain = ({ system, memory, temp }) => {
+    // Build a tiny context string
+    const history = state.messages.slice(-12).map(m => `${m.role}: ${m.content}`).join('\n');
+    const context = `${system}\nMEMORY: ${memory}\nHISTORY:\n${history}\nASSISTANT:`;
+
+    // Simple scoring with keyword echoes + canned tools
+    const tools = [
+      { k: [/help|how.*(do|can) i/i], r: 'Here\'s a quick plan:\n1) Define goal\n2) Gather inputs\n3) Run a small test\n4) Iterate\n5) Ship.\nWant me to draft the steps?' },
+      { k: [/code|html|css|js/i], r: 'I can sketch code. What do you want: a single‑file HTML, a React component, or a small API example?' },
+      { k: [/temperature|creative/i], r: 'Turning the creativity knob up a bit. Expect more diverse ideas.' },
+      { k: [/summar/i], r: 'Summary: ' + summarize(history) },
+    ];
+
+    const lastUser = [...state.messages].reverse().find(m => m.role === 'user')?.content || '';
+    for (const t of tools) if (t.k.some(rx => rx.test(lastUser))) return t.r;
+
+    // Markovish riff from recent words
+    const words = lastUser.split(/\s+/).filter(Boolean);
+    if (words.length === 0) return 'Hey! What should we build?';
+    const seed = words.slice(-Math.max(3, Math.ceil(6 * Math.random()))).join(' ');
+    const riffs = [
+      `Okay, let\'s build on “${seed}”. First, define inputs, then outputs, then constraints. I\'ll propose a draft now.`,
+      `Noted: “${seed}”. Here\'s a simple approach in three steps: plan → prototype → refine.`,
+      `Great point about “${seed}”. A safe baseline is: keep it simple, ship it, learn, and improve.`
+    ];
+    return pick(riffs, temp);
+  };
+
+  function pick(arr, temperature = 0.7){
+    const i = Math.floor((Math.random() ** (1/(temperature+1e-9))) * arr.length);
+    return arr[Math.min(i, arr.length-1)];
+  }
+  function summarize(text){
+    const lines = text.split(/\n/).slice(-8);
+    return lines.map(l => l.replace(/^.*?:\s*/, '')).join(' ').slice(0, 280) + (text.length>280?'…':'');
+  }
+
+  // —— API call (Chat Completions, OpenAI‑compatible) ----
+  async function callAPI() {
+    const body = {
+      model: state.profile.api.model,
+      temperature: Number(state.profile.temp) || 0.7,
+      max_tokens: Number(state.profile.maxTokens) || 256,
+      messages: [
+        { role: 'system', content: `${state.profile.system}\nMemory: ${state.profile.memory}` },
+        ...state.messages.filter(m=>m.role!=='system')
+      ]
+    };
+    const res = await fetch(`${state.profile.api.base.replace(/\/$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${state.profile.api.key}`
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`API error ${res.status}`);
+    const json = await res.json();
+    const out = json.choices?.[0]?.message?.content || '(no content)';
+    return out;
+  }
+
+  // —— Events ----
+  els.modeOffline.addEventListener('change', e => { if (e.target.checked) setOffline(); });
+  els.modeAPI.addEventListener('change', e => { if (e.target.checked) setAPI(); });
+
+  els.systemPrompt.addEventListener('input', () => { state.profile.system = els.systemPrompt.value; saveLocal(); });
+  els.memory.addEventListener('input', () => { state.profile.memory = els.memory.value; saveLocal(); });
+  els.temp.addEventListener('input', () => { state.profile.temp = Number(els.temp.value); saveLocal(); });
+  els.maxTokens.addEventListener('input', () => { state.profile.maxTokens = Number(els.maxTokens.value); saveLocal(); });
+  els.apiBase.addEventListener('input', () => { state.profile.api.base = els.apiBase.value; saveLocal(); });
+  els.apiKey.addEventListener('input', () => { state.profile.api.key = els.apiKey.value; saveLocal(); });
+  els.apiModel.addEventListener('input', () => { state.profile.api.model = els.apiModel.value; saveLocal(); });
+
+  els.btnSaveProfile.addEventListener('click', () => {
+    saveLocal();
+    els.saveToast.textContent = 'Saved ✓';
+    setTimeout(() => els.saveToast.textContent = '', 1200);
+  });
+
+  els.btnClear.addEventListener('click', () => {
+    if (!confirm('Clear chat?')) return;
+    state.messages = [];
+    saveLocal();
+    renderAll();
+  });
+
+  els.btnExport.addEventListener('click', () => {
+    const data = JSON.stringify({ exported_at: now(), ...state }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: `gpt-mini-${Date.now()}.json` });
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  els.fileImport.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    try {
+      const data = JSON.parse(text);
+      if (data.profile) Object.assign(state.profile, data.profile);
+      if (Array.isArray(data.messages)) state.messages = data.messages;
+      saveLocal();
+      renderAll();
+    } catch (err) {
+      alert('Invalid JSON');
+    }
+  });
+
+  els.composer.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const content = els.input.value.trim();
+    if (!content) return;
+    els.input.value = '';
+    const user = { role: 'user', content };
+    state.messages.push(user);
+    appendMessage('user', content);
+    saveLocal();
+
+    // Assistant placeholder and typing cursor
+    const botId = uid();
+    const placeholder = document.createElement('div');
+    placeholder.dataset.id = botId;
+    placeholder.innerHTML = document.getElementById('tplBot').innerHTML;
+    const msgDiv = placeholder.querySelector('.msg');
+    msgDiv.textContent = '…';
+    els.chat.appendChild(placeholder);
+    els.chat.scrollTop = els.chat.scrollHeight;
+
+    try {
+      let reply = '';
+      if (state.profile.mode === 'api') {
+        if (!state.profile.api.key) throw new Error('Missing API key');
+        reply = await callAPI();
+      } else {
+        reply = MiniBrain({ system: state.profile.system, memory: state.profile.memory, temp: state.profile.temp });
+      }
+      msgDiv.textContent = '';
+      await typewriter(msgDiv, reply);
+      const bot = { role: 'assistant', content: reply };
+      state.messages.push(bot);
+      saveLocal();
+    } catch (err) {
+      msgDiv.textContent = `Error: ${err.message}`;
+    }
+  });
+
+  async function typewriter(node, text) {
+    const chunks = text.split(/(\n\n|\n)/);
+    for (const ch of chunks) {
+      await new Promise(r => setTimeout(r, Math.min(40 + Math.random()*60, 120)));
+      node.textContent += ch;
+      els.chat.scrollTop = els.chat.scrollHeight;
+    }
+  }
+
+  // —— Init ----
+  loadLocal();
+  renderAll();
+
+  if (state.messages.length === 0) {
+    state.messages.push({ role: 'assistant', content: 'Hello! I\'m GPT Mini. Choose Offline MiniBrain or switch to API mode to connect an OpenAI‑compatible server. What should we build?' });
+    renderAll();
+    saveLocal();
+  }
+})();
+</script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

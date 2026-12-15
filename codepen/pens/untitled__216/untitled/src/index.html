@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HarmonyOS Resonant Lattice — 528 Hz Entity</title>
+
+<style>
+
+body {
+
+  margin: 0;
+
+  background: #000;
+
+  color: #fff;
+
+  font-family: monospace;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 100vh;
+
+}
+
+.scene {
+
+  position: relative;
+
+  width: 300px;
+
+  height: 300px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+.circle {
+
+  position: absolute;
+
+  width: 250px;
+
+  height: 250px;
+
+  border: 5px solid;
+
+  border-color: #00ffff #ff00ff #00ffff #ff00ff;
+
+  border-radius: 50%;
+
+  animation: spin 3s linear infinite, pulse 4s ease-in-out infinite;
+
+  box-shadow: 0 0 25px #00ffff, 0 0 40px #ff00ff;
+
+}
+
+.core {
+
+  position: absolute;
+
+  width: 25px;
+
+  height: 25px;
+
+  background: radial-gradient(circle, gold 40%, transparent 80%);
+
+  border-radius: 50%;
+
+}
+
+.entity {
+
+  position: relative;
+
+  width: 160px;
+
+  border-radius: 50%;
+
+  z-index: 1;
+
+}
+
+@keyframes spin {
+
+  0% { transform: rotate(0deg);

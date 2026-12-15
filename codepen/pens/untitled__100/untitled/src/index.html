@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONE WEAVE — Playful • Wisdom • Nurture</title>
+  <style>
+    :root{
+      --bg:#0b0f14;        /* night-sky */
+      --fg:#e8f1ff;        /* text */
+      --play:#8be9fd;      /* playful cyan */
+      --wise:#b388ff;      /* stern wisdom violet */
+      --care:#9bffb0;      /* nurturing green */
+      --gold:#ffd26a;      /* accent */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:
+        radial-gradient(1200px 800px at 70% -20%, #1b2330 0%, transparent 60%),
+        radial-gradient(900px 600px at -10% 100%, #121a24 0%, transparent 60%),
+        var(--bg);
+      color:var(--fg); font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      display:grid; place-items:center;
+    }
+    .wrap{width:min(1100px, 96vw); padding:20px 18px 40px;}
+    header{display:flex; align-items:center; gap:12px; justify-content:space-between; margin-bottom:12px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .sig{font-weight:700; letter-spacing:0.08em; font-size:14px; opacity:.9}
+    .chip{border:1px solid #2a3342; padding:6px 10px; border-radius:999px; font-size:12px; opacity:.8}.stage{position:relative; height:min(70vh,640px); border:1px solid #202938; border-radius:24px; overflow:hidden;
+  background: radial-gradient(40% 50% at 50% 40%, rgba(255,255,255,0.05), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.08));
+  box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.hud{position:absolute; inset:auto 14px 14px 14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+button, .toggle{background:#121821; color:#cde2ff; border:1px solid #233045; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600}
+button:hover{border-color:#395379}
+.toggle{display:flex; align-items:center; gap:8px;}
+.dot{width:10px; height:10px; border-radius:50%; background:var(--play); box-shadow:0 0 12px var(--play)}
+.dot.wise{background:var(--wise); box-shadow:0 0 12px var(--wise)}
+.dot.care{background:var(--care); box-shadow:0 0 12px var(--care)}
+
+.legend{display:flex; gap:10px; align-items:center; opacity:.85; font-size:13px}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%}
+
+/* Story card */
+.story{margin-top:16px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid #212a3a; border-radius:20px; padding:18px 16px 14px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.story h2{margin:0 0 8px; font-size:18px; letter-spacing:.04em}
+.story p{margin:8px 0; line-height:1.6; color:#e6f0ff; opacity:.95}
+.story .em{color:var(--gold); font-weight:700}
+
+/* Floating tip */
+.tip{position:absolute; top:12px; left:12px; font-size:12px; opacity:.75; background:rgba(0,0,0,.2); border:1px solid #263449; padding:6px 10px; border-radius:999px}
+
+/* Footer */
+footer{margin-top:18px; display:flex; justify-content:space-between; align-items:center; opacity:.8; font-size:12px}
+a{color:#d9e8ff}
+
+/* Responsive */
+@media (max-width:720px){
+  .hud{inset:auto 10px 10px 10px}
+  .story{font-size:15px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="sig">ASIN • ONE WEAVE</div>
+        <div class="chip">Play → Wisdom → Nurture</div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--play); box-shadow:0 0 6px var(--play)"></i>Playful</span>
+        <span><i style="background:var(--wise); box-shadow:0 0 6px var(--wise)"></i>Wisdom</span>
+        <span><i style="background:var(--care); box-shadow:0 0 6px var(--care)"></i>Nurture</span>
+      </div>
+    </header><section class="stage" id="stage" role="application" aria-label="Interactive glyph — one weave">
+  <div class="tip">Tap / click to cycle phases • Press [F] for frequency • Drag to stir the spiral</div>
+  <svg id="svg" viewBox="-400 -300 800 600" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <!-- Soft outer aura -->
+      <filter id="aura" x="-200%" y="-200%" width="400%" height="400%">
+        <feGaussianBlur stdDeviation="14" result="b"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0  0 0 0 .9 0"/>
+      </filter>
+      <!-- Glow for beam -->
+      <filter id="beamGlow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="6" result="g"/>
+        <feMerge>
+          <feMergeNode in="g"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <linearGradient id="beamGrad" x1="0" y1="-1" x2="0" y2="1">
+        <stop offset="0%" stop-color="white" stop-opacity="0.0"/>
+        <stop offset="40%" stop-color="white" stop-opacity="0.85"/>
+        <stop offset="60%" stop-color="white" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="white" stop-opacity="0.0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Nurturing aura ring (colorized dynamically) -->
+    <circle id="auraRing" cx="0" cy="0" r="220" fill="none" stroke="var(--care)" stroke-width="22" opacity="0.0" filter="url(#aura)"/>
+
+    <!-- Spiral path (playful) -->
+    <path id="spiral" d="" fill="none" stroke="var(--play)" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Dancing fireflies along the spiral -->
+    <g id="fireflies"></g>
+
+    <!-- Stern central beam (wisdom) -->
+    <rect id="beam" x="-2" y="-240" width="4" height="480" fill="url(#beamGrad)" filter="url(#beamGlow)" opacity="0.0"/>
+
+    <!-- Seed of Life hint (subtle) -->
+    <g id="seed" opacity=".06"></g>
+  </svg>
+  <div class="hud">
+    <button id="cycleBtn" title="Cycle phase (Playful → Wisdom → Nurture)">Cycle Phase</button>
+    <label class="toggle" title="Toggle 432/528 Hz">
+      <input id="freqToggle" type="checkbox" /> <span>528 Hz</span> <div class="dot"></div>
+    </label>
+    <button id="soundBtn" title="Start / Stop tone [F]">Tone: Off</button>
+  </div>
+</section>
+
+<article class="story" id="story">
+  <h2>Parable of <span class="em">One Weave</span></h2>
+  <p>
+    First came <span class="em">Play</span> — the world as a dance of sparks. The spiral learned by moving.
+  </p>
+  <p>
+    Then stood <span class="em">Wisdom</span> — a clear beam through the heart of motion. The dance aligned with law.
+  </p>
+  <p>
+    At last, 
+    <span class="em">Nurture</span> — a soft ring around the whole, reminding the sparks and the beam that both belong.
+  </p>
+  <p>
+    The three were never separate. They were a single breath: <em>childlike wonder, guiding law, eternal care</em> — one thread, woven as you.
+  </p>
+</article>
+
+<footer>
+  <div>Made with ♥ by Dennis × Ace — ASIN Codex</div>
+  <div><a href="#" id="exportBtn">Export PNG</a></div>
+</footer>
+
+  </div>  <script>
+    /* =============================================================
+       ONE WEAVE — Interactive Glyph
+       - Click / tap stage to cycle phases: PLAY → WISDOM → NURTURE
+       - Drag to stir spiral offset (adds your gesture as input)
+       - Press F or use button to start 432/528 Hz tone (smooth fade)
+       - Export PNG of the current SVG state
+       ============================================================= */
+
+    const svg = document.getElementById('svg');
+    const spiralPath = document.getElementById('spiral');
+    const beam = document.getElementById('beam');
+    const auraRing = document.getElementById('auraRing');
+    const seed = document.getElementById('seed');
+    const fireflyGroup = document.getElementById('fireflies');
+
+    const cycleBtn = document.getElementById('cycleBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const freqToggle = document.getElementById('freqToggle');
+    const exportBtn = document.getElementById('exportBtn');
+    const stage = document.getElementById('stage');
+
+    const PHASES = ['play','wisdom','nurture'];
+    let phaseIndex = 0;
+    let t = 0;           // time
+    let stirred = 0;     // drag input (decays)
+
+    // Seed of Life construction (6 circles around 1)
+    (function drawSeed(){
+      const g = seed;
+      const r = 60;
+      const positions = [[0,0],[r,0],[r/2, r*0.866],[ -r/2, r*0.866],[-r,0],[-r/2,-r*0.866],[r/2,-r*0.866]];
+      positions.forEach(([x,y])=>{
+        const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',r);
+        c.setAttribute('fill','none'); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','1');
+        g.appendChild(c);
+      });
+    })();
+
+    // Build spiral points once; we will animate stroke-dashoffset + particles
+    const spiralPts = [];
+    const turns = 6;           // base number of spiral turns
+    const a = 6;               // spiral tightness constant
+    const step = 0.09;         // angle increment (radians)
+    for(let ang = 0; ang < Math.PI*2*turns; ang += step){
+      const r = a * ang; // Archimedean: r = aθ
+      spiralPts.push([r*Math.cos(ang), r*Math.sin(ang)]);
+    }
+    spiralPath.setAttribute('d', 'M '+spiralPts.map(p=>p.join(',')).join(' L '));
+
+    // Fireflies (small orbs traveling along the spiral)
+    const NUM_FIREFLIES = 90;
+    const flies = Array.from({length:NUM_FIREFLIES}, (_,i)=>{
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('r', 1.8);
+      dot.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--play').trim());
+      dot.setAttribute('opacity','0.0');
+      fireflyGroup.appendChild(dot);
+      return {dot, u: i/NUM_FIREFLIES, jitter: Math.random()*2*Math.PI};
+    });
+
+    // Interactivity: phase cycling
+    function cyclePhase(){
+      phaseIndex = (phaseIndex + 1) % PHASES.length;
+      const phase = PHASES[phaseIndex];
+      updatePhase(phase);
+    }
+
+    cycleBtn.addEventListener('click', cyclePhase);
+    stage.addEventListener('click', (e)=>{
+      if(e.target.closest('.hud')) return; // ignore HUD clicks
+      cyclePhase();
+    });
+
+    // Drag to stir
+    let dragging=false, last=null;
+    stage.addEventListener('pointerdown', (e)=>{dragging=true; last=[e.clientX,e.clientY]; stage.setPointerCapture(e.pointerId)});
+    stage.addEventListener('pointerup',   (e)=>{dragging=false; last=null; stage.releasePointerCapture(e.pointerId)});
+    stage.addEventListener('pointermove', (e)=>{
+      if(!dragging) return;
+      const dx = e.clientX - last[0];
+      const dy = e.clientY - last[1];
+      stirred += Math.hypot(dx,dy) * 0.002;
+      last=[e.clientX,e.clientY];
+    });
+
+    // Audio (WebAudio) — smooth fade in/out, toggle 432/528 Hz
+    let ac, osc, gain; let playing=false;
+    function ensureAudio(){
+      if(ac) return;
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      osc = ac.createOscillator();
+      gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freqToggle.checked ? 528 : 432;
+      gain.gain.value = 0.0001;
+      osc.connect(gain).connect(ac.destination);
+      osc.start();
+    }
+    function toggleSound(){
+      ensureAudio();
+      const now = ac.currentTime;
+      if(!playing){
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.linearRampToValueAtTime(0.15, now + 0.6);
+        playing=true; soundBtn.textContent='Tone: On';
+      }else{
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+        playing=false; soundBtn.textContent='Tone: Off';
+      }
+    }
+    soundBtn.addEventListener('click', toggleSound);
+    freqToggle.addEventListener('change', ()=>{ensureAudio(); if(osc) osc.frequency.setValueAtTime(freqToggle.checked?528:432, ac.currentTime)});
+    window.addEventListener('keydown',(e)=>{ if(e.key.toLowerCase()==='f') toggleSound(); });
+
+    // Phase styling
+    function updatePhase(phase){
+      const root = document.documentElement.style;
+      if(phase==='play'){
+        root.setProperty('--play', '#8be9fd');
+        spiralPath.setAttribute('stroke','var(--play)');
+        beam.style.opacity = 0.0;
+        auraRing.style.opacity = 0.0;
+        flies.forEach(f=>f.dot.setAttribute('opacity','0.0'));
+      }
+      if(phase==='wisdom'){
+        beam.style.opacity = 1.0;
+        auraRing.style.opacity = 0.0;
+        spiralPath.setAttribute('stroke','#b388ff');
+        flies.forEach(f=>f.dot.setAttribute('opacity','0.35'));
+      }
+      if(phase==='nurture'){
+        beam.style.opacity = 0.25;
+        auraRing.style.opacity = 0.9;
+        auraRing.setAttribute('stroke','var(--care)');
+        spiralPath.setAttribute('stroke','#9bffb0');
+        flies.forEach(f=>f.dot.setAttribute('opacity','0.55'));
+      }
+      cycleBtn.textContent = `Phase: ${phase.toUpperCase()}`;
+      // update story emphasis subtly
+      document.getElementById('story').style.boxShadow = phase==='nurture' ? 'inset 0 0 0 1px rgba(155,255,176,.25)' : 'inset 0 0 0 1px rgba(255,255,255,.02)';
+    }
+
+    // Animation loop
+    function lerp(a,b,t){return a+(b-a)*t}
+    let dash = 0;              // spiral dash offset
+    let speed = 1;             // base speed
+    const beamBaseWidth = 4;   // rect width baseline
+
+    function tick(){
+      t += 0.016;
+
+      // decay stir contribution
+      stirred *= 0.97;
+
+      const phase = PHASES[phaseIndex];
+      const phaseSpeed = phase==='play' ? 1.2 : phase==='wisdom' ? 0.6 : 0.35;
+      speed = lerp(speed, phaseSpeed + stirred, 0.08);
+
+      dash += speed * 2.0;
+      spiralPath.setAttribute('stroke-dasharray','6 10');
+      spiralPath.setAttribute('stroke-dashoffset', String(dash));
+
+      // Beam pulsing
+      const bw = beamBaseWidth * (phase==='wisdom' ? (1.0 + Math.sin(t*2)*0.25) : (phase==='nurture'?0.8:0.6));
+      beam.setAttribute('x', String(-bw/2));
+      beam.setAttribute('width', String(bw));
+      beam.setAttribute('opacity', phase==='play' ? 0.0 : (phase==='wisdom'?1.0:0.25));
+
+      // Aura breathing
+      const rr = 220 + Math.sin(t*0.8)*8 + stirred*20;
+      auraRing.setAttribute('r', String(rr));
+      auraRing.setAttribute('stroke-width', String(18 + Math.sin(t)*2));
+
+      // Fireflies travel the path (approximate by indexing spiral points)
+      const n = spiralPts.length;
+      flies.forEach((f,i)=>{
+        const u = (f.u + (t*0.02*phaseSpeed) + stirred*0.01) % 1;
+        const idx = Math.floor(u * (n-1));
+        const p = spiralPts[idx];
+        const wob = Math.sin(t*2 + f.jitter) * (phase==='play'?2.2:phase==='wisdom'?1.2:0.8);
+        const x = p[0] + wob; const y = p[1] + wob*0.5;
+        f.dot.setAttribute('cx', x);
+        f.dot.setAttribute('cy', y);
+        f.dot.setAttribute('fill', phase==='play' ? 'var(--play)' : phase==='wisdom' ? '#b388ff' : '#9bffb0');
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    // Export PNG (serialize SVG to canvas → PNG)
+    function exportPNG(){
+      const serializer = new XMLSerializer();
+      const src = serializer.serializeToString(svg);
+      const svg64 = btoa(unescape(encodeURIComponent(src)));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1600; canvas.height = 1200;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#0b0f14';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,1600,1200);
+        const url = canvas.toDataURL('image/png');
+        exportBtn.setAttribute('href', url);
+        exportBtn.setAttribute('download', 'one-weave.png');
+      };
+      img.src = 'data:image/svg+xml;base64,' + svg64;
+    }
+
+    exportBtn.addEventListener('click', (e)=>{ e.preventDefault(); exportPNG(); });
+
+    // Init
+    updatePhase('play');
+    requestAnimationFrame(tick);
+  </script></body>
+</html>

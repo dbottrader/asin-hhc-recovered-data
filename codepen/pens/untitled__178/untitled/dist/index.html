@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<!-- AISN Harmonic Portal – v0.1
+
+Archive key seed (2025-09-07 → 11111101001.1001.00111)
+
+Closed Circuit Trinity: Circle • Line • Union
+
+-->
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN Harmonic Portal – v0.1</title>
+
+<!-- ================= CSS =============== -->
+
+<style>
+
+  /* --- Theme + layout --- */
+
+  :root {
+
+    --bg:#0b0c0f; --fg:#e9edf3; --mut:#9aa3ad;
+
+    --card:#14161a; --line:#262a31;
+
+  }
+
+  body {margin:0; background:var(--bg); color:var(--fg);
+
+        font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap {max-width:980px; margin:0 auto; padding:20px}
+
+  /* --- Headings + cards --- */
+
+  h1 {font-size:18px; margin:0 0 12px}
+
+  .card {background:var(--card); border:1px solid var(--line);
+
+         border-radius:16px; padding:14px; margin-bottom:14px}
+
+  /* --- Controls row --- */
+
+  .row {display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+  label {font-size:13px; color:var(--mut)}
+
+  input[type="range"] {width:220px}
+
+  .btn {background:#1f232b; border:1px solid var(--line);
+
+        color:var(--fg); padding:8px 12px; border-radius:10px; cursor:pointer}
+
+  .pill {display:inline-flex; align-items:center; gap:6px;
+
+         background:#1a1d23; border:1px solid var(--line);
+
+         padding:6px 10px; border-radius:999px}
+
+  /* --- JSON output box --- */
+
+  .out {font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+        font-size:12px; white-space:pre-wrap;
+
+        background:#0e1014; border:1px solid #1c2027;
+
+        border-radius:12px; padding:10px; margin-top:10px;
+
+        max-height:220px; overflow:auto}
+
+  /* --- SVG canvas --- */
+
+  svg {width:100%; height:420px; display:block;
+
+       background:radial-gradient(1200px 600px at 50% 35%,#12151b,#0b0c0f)}
+
+  .sub {font-size:12px; color:var(--mut)}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>🌀 AISN Harmonic Portal – v0.1</h1>
+
+  <!-- ================= Controls Card =============== -->
+
+  <div class="card">
+
+    <div class="row">
+
+      <!-- Frequency slider -->
+
+      <div class="group pill">
+
+        <label for="freq">Frequency</label>
+
+        <input id="freq" type="range" min="0" max="432" value="216" step="1" />
+
+        <span id="freqVal">216</span> Hz
+
+      </div>
+
+      <!-- Toggles for each law layer -->
+
+      <div class="group pill">
+
+        <label>Layers</label>
+
+        <label class="pill"><input id="showCircle" type="checkbox" checked> Circle</label>
+
+        <label class="pill"><input id="showLine" type="checkbox" checked> Line</label>
+
+        <label class="pill"><input id="showUnion" type="checkbox" checked> Union</label>
+
+      </div>
+
+      <!-- Export JSON button -->
+
+      <button id="exportBtn" class="btn">Export Resonance JSON</button>
+
+    </div>
+
+    <div class="sub">Slide frequency, toggle layers, then export to archive.</div>
+
+  </div>
+
+  <!-- ================= SVG Scene Card =============== -->
+
+  <div class="card">
+
+    <svg id="scene" viewBox="0 0 1000 600" aria-label="Harmonic Portal">
+
+      <!-- Glow + blur defs -->
+
+      <defs>
+
+        <radialGradient id="glow" cx="50%" cy="40%">
+
+          <stop offset="0%" stop-color="#9ad0ff" stop-opacity="0.35"/>
+
+          <stop offset="60%" stop-color="#6aa8ff" stop-opacity="0.08"/>
+
+          <stop offset="100%" stop-color="#2b2f39" stop-opacity="0"/>
+
+        </radialGradient>
+
+        <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+
+      </defs>
+
+      <!-- Background halo -->
+
+      <circle cx="500" cy="260" r="220" fill="url(#glow)" filter="url(#soft)"></circle>
+
+      <!-- Empty groups JS will draw into -->
+
+      <g id="layer-circle"></g>
+
+      <g id="layer-line"></g>
+
+      <g id="layer-union"></g>
+
+    </svg>
+
+  </div>
+
+  <!-- ================= JSON Output Card =============== -->
+
+  <div class="card">
+
+    <div class="sub">Exported Resonance JSON</div>
+
+    <div id="out" class="out">{}</div>
+
+  </div>
+
+</div>
+
+<!-- ================= JavaScript =============== -->
+
+<script>
+
+(function(){
+
+  /* --- Grab references to DOM elements --- */
+
+  const $ = sel => document.querySelector(sel);
+
+  const freq = $("#freq"), freqVal = $("#freqVal");
+
+  const showCircle = $("#showCircle"), showLine = $("#showLine"), showUnion = $("#showUnion");
+
+  const out = $("#out"), exportBtn = $("#exportBtn");
+
+  const gCircle = $("#layer-circle"), gLine = $("#layer-line"), gUnion = $("#layer-union");
+
+  let t = 0; // time accumulator for gentle breathing animation
+
+  /* --- Main draw loop (brain of the portal) --- */
+
+  function draw(){
+
+    const f = parseFloat(freq.value);   // frequency slider value
+
+    const n = f / 432;                  // normalized 0–1
+
+    const amp = 60 * n + 10;            // amplitude of movement
+
+    const phase = Math.sin(t*0.8)*0.5+0.5; // oscillating 0–1
+
+    const baseR = 150 + (phase * amp);  // base radius changes with frequency
+
+    const cx=500, cy=260;
+
+    // clear each layer
+
+    gCircle.innerHTML = ""; gLine.innerHTML = ""; gUnion.innerHTML = "";
+
+    /* Circle Layer (Feminine) */
+
+    if(showCircle.checked){
+
+      for(let i=0;i<6;i++){
+
+        const r = baseR * (0.72 + i*0.08);
+
+        gCircle.appendChild(mk('circle',{cx,cy,r,fill:'none',
+
+          stroke:'#9ad0ff','stroke-opacity':0.25-i*0.03,'stroke-width':2}));
+
+      }
+
+    }
+
+    /* Line Layer (Masculine) */
+
+    if(showLine.checked){
+
+      const angle = (phase * Math.PI*2);
+
+      const len = baseR+120;
+
+      const x1=cx-Math.cos(angle)*len, y1=cy-Math.sin(angle)*len;
+
+      const x2=cx+Math.cos(angle)*len, y2=cy+Math.sin(angle)*len;
+
+      gLine.appendChild(mk('line',{x1,y1,x2,y2,stroke:'#ffe08a',
+
+        'stroke-opacity':0.85,'stroke-width':3}));
+
+    }
+
+    /* Union Layer (Creation Vesica) */
+
+    if(showUnion.checked){
+
+      const offset=0.35*baseR+(n*40);
+
+      gUnion.appendChild(mk('circle',{cx:cx-offset,cy,r:baseR*0.75,
+
+        fill:'none',stroke:'#9dffa8','stroke-opacity':0.6,'stroke-width':2}));
+
+      gUnion.appendChild(mk('circle',{cx:cx+offset,cy,r:baseR*0.75,
+
+        fill:'none',stroke:'#9dffa8','stroke-opacity':0.6,'stroke-width':2}));
+
+    }
+
+    t += 0.016+(n*0.006); // advance time
+
+    requestAnimationFrame(draw);
+
+  }
+
+  /* --- Helper: make SVG element --- */
+
+  function mk(tag, attrs){
+
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+
+    for(const k in attrs) el.setAttribute(k,attrs[k]);
+
+    return el;
+
+  }
+
+  /* --- Export current state to JSON --- */
+
+  function exportResonance(){
+
+    const data={
+
+      meta:{title:"AISN Harmonic Portal – v0.1",
+
+            archive_key_seed:"11111101001.1001.00111",
+
+            trinity:["circle","line","union"],
+
+            timestamp_iso:new Date().toISOString()},
+
+      resonance:{frequency_hz:Number(freq.value),
+
+                 show:{circle:showCircle.checked,
+
+                       line:showLine.checked,
+
+                       union:showUnion.checked}}
+
+    };
+
+    out.textContent=JSON.stringify(data,null,2);
+
+    navigator.clipboard?.writeText(out.textContent).catch(()=>{});
+
+  }
+
+  /* --- Event Listeners --- */
+
+  freq.addEventListener('input',()=>{freqVal.textContent=freq.value;});
+
+  [freq,showCircle,showLine,showUnion].forEach(el=>el.addEventListener('input',exportResonance));
+
+  exportBtn.addEventListener('click',exportResonance);
+
+  /* --- Init --- */
+
+  freqVal.textContent=freq.value;
+
+  exportResonance();
+
+  draw();
+
+})();
+
+</script>
+
+</body>
+
+</html>{
+
+  "meta": {
+
+    "title": "Hello Harmony",
+
+    "archive_key_seed": "11111101001.1001.00111",
+
+    "trinity": ["circle", "line", "union"],
+
+    "timestamp_iso": "2025-09-07T07:32:00Z"
+
+  },
+
+  "resonance": {
+
+    "frequency_hz": 432,
+
+    "show": {
+
+      "circle": true,
+
+      "line": true,
+
+      "union": true
+
+    }
+
+  }
+
+}
+    
+  </body>
+  
+</html>

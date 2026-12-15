@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Memory Loom v0.1</title>
+<style>
+  :root{ --bg:#0a0f14; --panel:#0e1520cc; --text:#e6f1ff; --muted:#9fb3c8; --accent:#7ee787; }
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:480px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:160px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"]{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted);box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+  .threads{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:96px;overflow:auto}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #234; background:#0b1422; font-size:11px;opacity:.9;cursor:pointer}
+  .chip.active{outline:2px solid #7ee78755}
+  .drop{border:1px dashed #335073; padding:10px 12px; border-radius:12px; font-size:12px; color:#9fb3c8; background:#0a1422aa}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="loom"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Memory Loom v0.1</h1>
+    <div class="sig">
+      Weaves resonance seeds over time. Import JSON seeds from **Light Room** / **DNA Resonator** or capture live states.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import Seeds (JSON)</label>
+      <input id="file" type="file" accept=".json" multiple/>
+      <button id="importBtn">Load</button>
+    </div>
+
+    <div class="drop" id="drop">Drag & drop seed JSONs here.</div>
+
+    <div class="row">
+      <label>Capture Live Seed</label>
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <div><small>Base Hz</small><input id="hz" type="range" min="360" max="528" step="0.1" value="432"></div>
+          <div><small>Harmonics</small><input id="harm" type="range" min="1" max="8" step="0.01" value="3.00"></div>
+          <div><small>Intensity</small><input id="int" type="range" min="0" max="1" step="0.001" value="0.75"></div>
+        </div>
+      </div>
+      <button class="primary" id="capture">Capture</button>
+    </div>
+
+    <div class="row">
+      <label>Scroll Speed</label>
+      <input id="speed" type="range" min="0.1" max="4" step="0.01" value="1.0">
+      <div class="pill" id="speedLbl">1.00×</div>
+    </div>
+
+    <div class="row">
+      <label>Thread Density</label>
+      <input id="density" type="range" min="0.5" max="2.5" step="0.01" value="1.0">
+      <div class="pill" id="densLbl">1.00×</div>
+    </div>
+
+    <div class="row">
+      <label>Controls</label>
+      <div class="pill">I: Import • C: Capture • Space: Play/Pause • F: Fullscreen • H: Toggle UI</div>
+      <button id="save">Save Loom</button>
+    </div>
+
+    <div class="threads" id="threads"></div>
+
+    <div style="font-size:11px;color:#9fb3c8;opacity:.9;margin-top:6px">
+      Exploratory art/research tool. Not a medical device.
+    </div>
+
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="play">Play</button>
+      <button id="pause">Pause</button>
+      <button id="fullscreen">Fullscreen</button>
+      <button id="toggleUI">Hide UI (H)</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge">Loom = time • Threads = seeds • Love-bias: On</div>
+    <div class="badge">←/→ select thread • R reset view</div>
+  </div>
+
+  <div class="bottom">Memory Loom weaves imported/captured seeds into a living tapestry. Each thread carries its own color, phase, and width derived from frequency, harmonics, and intensity.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #5 Memory Loom</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Memory Loom v0.1
+   Inputs: Seed JSONs from other devices or captured sliders.
+   Output: Scrolling weave; per-thread audio bed for focus.
+—————————————————————————————————————————————— */
+
+const BIN_KEY = "11111101001.1001.1001";
+const $ = s => document.querySelector(s);
+const byId = id => document.getElementById(id);
+
+// Signature
+function sig(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8) }
+byId('sig').textContent = sig(`ASIN|Loom|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas = byId('loom');
+const ctx = canvas.getContext('2d', {alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){ W=canvas.clientWidth*DPR; H=canvas.clientHeight*DPR; canvas.width=W; canvas.height=H; }
+addEventListener('resize', resize); resize();
+
+// State
+const state = {
+  speed: 1.0,
+  density: 1.0,
+  playing: true,
+  t: 0,
+  threads: [],   // {id,label,freq,harm,intensity,color,phase}
+  active: 0,
+};
+
+// UI bindings
+function bind(id, set, fmt=v=>v){
+  const el=byId(id), lbl=byId(id==='speed'?'speedLbl':'densLbl');
+  const up=()=>{ const v=parseFloat(el.value); set(v); if(lbl) lbl.textContent=(id==='speed'?v.toFixed(2)+'×':v.toFixed(2)+'×'); };
+  el.addEventListener('input', up); up();
+}
+bind('speed', v => state.speed=v);
+bind('density', v => state.density=v);
+
+// File import
+const fileInput = byId('file');
+byId('importBtn').addEventListener('click', ()=> fileInput.click());
+fileInput.addEventListener('change', e => loadFiles(e.target.files));
+
+// Drag & drop
+const drop = byId('drop');
+drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.style.borderColor='#3aa675'; });
+drop.addEventListener('dragleave', e=>{ drop.style.borderColor='#335073'; });
+drop.addEventListener('drop', e=>{
+  e.preventDefault(); drop.style.borderColor='#335073';
+  if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);
+});
+
+async function loadFiles(files){
+  for(const f of files){
+    try{
+      const txt = await f.text();
+      const json = JSON.parse(txt);
+      // Expected schema from our other devices:
+      // { device, key, t, state: { freq, harmonics/intensity or similar } }
+      const s = json.state || {};
+      addThread({
+        label: (json.device||'Seed') + ' @' + new Date(json.t||Date.now()).toLocaleTimeString(),
+        freq: +s.freq || 432,
+        harm: +s.harmonics || +s.harm || 3,
+        intensity: (s.intensity!=null)? +s.intensity : 0.75
+      });
+    }catch(err){ console.warn('Bad file', f.name, err); }
+  }
+}
+
+// Capture
+function capVal(id){ return parseFloat(byId(id).value); }
+byId('capture').addEventListener('click', ()=>{
+  addThread({
+    label: `Captured ${capVal('hz').toFixed(1)}Hz ×${capVal('harm').toFixed(2)}`,
+    freq: capVal('hz'),
+    harm: capVal('harm'),
+    intensity: capVal('int')
+  });
+});
+
+// Thread mgmt
+const list = byId('threads');
+function addThread({label,freq,harm,intensity}){
+  const hue = (freq-360)/(528-360)*260 + 40; // 40..300ish
+  const color = `hsla(${hue} 80% 60% / 0.95)`;
+  const phase = Math.random()*Math.PI*2;
+  const id = sig(label+freq+harm+intensity+Math.random());
+  state.threads.push({id,label,freq,harm,intensity,color,phase});
+  const chip = document.createElement('div');
+  chip.className='chip';
+  chip.textContent = label;
+  chip.onclick=()=>{ state.active = state.threads.findIndex(t=>t.id===id); refreshChips(); };
+  chip.dataset.id=id;
+  list.appendChild(chip);
+  refreshChips();
+}
+function refreshChips(){
+  const chips=[...list.querySelectorAll('.chip')];
+  chips.forEach(c=>c.classList.toggle('active', state.threads[state.active]?.id===c.dataset.id));
+}
+
+// Save loom session
+byId('save').addEventListener('click', ()=>{
+  const payload = { device:'ASIN Memory Loom v0.1', key:BIN_KEY, t:new Date().toISOString(), threads: state.threads, params:{speed:state.speed,density:state.density} };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_MemoryLoom_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// Audio (focus thread bed)
+let AC, master, base, harms=[];
+function ensureAudio(){
+  if(AC) return;
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+  base = AC.createOscillator(); base.type='sine'; base.frequency.value=432;
+  const g = AC.createGain(); g.gain.value=0.00001; base.connect(g).connect(master); base.start();
+  harms.push({o:base,g});
+  for(let i=2;i<=6;i++){
+    const o = AC.createOscillator(); o.type='sine';
+    const gg = AC.createGain(); gg.gain.value=0.00001; o.connect(gg).connect(master); o.start();
+    harms.push({o, g:gg, i});
+  }
+}
+function focusAudio(){
+  if(!AC || !state.threads.length) return;
+  const t = AC.currentTime;
+  const th = state.threads[state.active] || state.threads[0];
+  harms[0].o.frequency.exponentialRampToValueAtTime(Math.max(1,th.freq), t+0.05);
+  for(let k=1;k<harms.length;k++){
+    const mult = harms[k].i || (k+1);
+    harms[k].o.frequency.exponentialRampToValueAtTime(Math.max(1,th.freq*mult), t+0.05);
+    const act = mult <= Math.max(1, Math.floor(th.harm));
+    const target = (act? 0.06 : 0.00001) * Math.max(0.05, th.intensity);
+    harms[k].g.gain.exponentialRampToValueAtTime(Math.max(0.00001,target), t+0.08);
+  }
+  const masterTarget = state.playing ? (0.18*Math.max(0.05, th.intensity)) : 0.0001;
+  master.gain.exponentialRampToValueAtTime(masterTarget, t+0.12);
+}
+
+// Controls
+byId('play').addEventListener('click', async ()=>{ ensureAudio(); if(AC.state==='suspended') await AC.resume(); state.playing=true; focusAudio(); });
+byId('pause').addEventListener('click', ()=>{ state.playing=false; focusAudio(); });
+byId('fullscreen').addEventListener('click', ()=>{ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); });
+const panel = byId('panel');
+byId('toggleUI').addEventListener('click', ()=> panel.classList.toggle('hidden'));
+
+// Keyboard
+addEventListener('keydown', async (e)=>{
+  if(e.key.toLowerCase()==='i'){ fileInput.click(); }
+  else if(e.key.toLowerCase()==='c'){ byId('capture').click(); }
+  else if(e.key===' '){ e.preventDefault(); if(!state.playing) byId('play').click(); else byId('pause').click(); }
+  else if(e.key.toLowerCase()==='f'){ byId('fullscreen').click(); }
+  else if(e.key.toLowerCase()==='h'){ byId('toggleUI').click(); }
+  else if(e.key==='ArrowRight'){ state.active = Math.min(state.active+1, state.threads.length-1); refreshChips(); focusAudio(); }
+  else if(e.key==='ArrowLeft'){ state.active = Math.max(state.active-1, 0); refreshChips(); focusAudio(); }
+  else if(e.key.toLowerCase()==='r'){ byId('speed').value="1.0"; byId('density').value="1.0"; byId('speed').dispatchEvent(new Event('input')); byId('density').dispatchEvent(new Event('input')); }
+});
+
+// Weave rendering
+let last = performance.now();
+function colorFade(c, a){
+  // quick opacity adjust on hsla/rgba/hex
+  if(c.startsWith('hsla')) return c.replace(/\/\s*[^)]+\)/, `/ ${a})`);
+  if(c.startsWith('rgba')) return c.replace(/rgba\(([^)]+)\)/, (_,p)=>`rgba(${p.split(',').slice(0,3).join(',')},${a})`);
+  // hex fallback
+  return c;
+}
+
+function frame(tms){
+  const dt = Math.min(0.032, (tms-last)/1000); last = tms;
+  if(state.playing) state.t += dt * state.speed;
+
+  // bg
+  ctx.fillStyle = '#070b11'; ctx.fillRect(0,0,W,H);
+
+  const cx=W/2, cy=H/2;
+  const amplitude = Math.min(W,H)*0.14*state.density;
+  const lineH = Math.max(1.2, 3.2/state.density);
+  const cols = Math.floor(Math.max(160, W/4));
+  const basePhase = state.t*0.7;
+
+  // grid faint
+  ctx.strokeStyle='rgba(100,140,200,0.06)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=Math.max(18, 30/state.density)){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for(let x=0;x<W;x+=Math.max(24, 40/state.density)){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+
+  // no threads? hint
+  if(!state.threads.length){
+    ctx.fillStyle='rgba(200,230,255,0.35)';
+    ctx.font = `${16*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+    ctx.fillText('Import or Capture a seed to begin weaving.', cx, cy);
+    requestAnimationFrame(frame); return;
+  }
+
+  // draw threads
+  const gap = Math.max(8, (H-80)/(state.threads.length+1));
+  for(let i=0;i<state.threads.length;i++){
+    const th = state.threads[i];
+    const y = 50 + gap*(i+1);
+    const phase = basePhase + th.phase;
+    const width = 1.0 + th.harm*0.6; // thicker with more harmonics
+
+    // main polyline
+    ctx.beginPath();
+    for(let c=0;c<=cols;c++){
+      const x = (c/cols)*W;
+      const w1 = Math.sin((x/W)*Math.PI*2 * (0.5 + th.harm*0.35) + phase) * amplitude * (0.4 + th.intensity*0.8);
+      const w2 = Math.sin((x/W)*Math.PI*2 * (1.0 + th.freq/432*0.5) - phase*0.8) * amplitude*0.25*(0.4 + th.intensity*0.8);
+      const yy = y + w1 + w2;
+      if(c===0) ctx.moveTo(x,yy); else ctx.lineTo(x,yy);
+    }
+    ctx.strokeStyle = colorFade(th.color, 0.85*(i===state.active?1:0.65));
+    ctx.lineWidth = width;
+    ctx.stroke();
+
+    // shimmer dots
+    for(let k=0;k<40*state.density;k++){
+      const x = ((k/40)*W + (phase*120) ) % W;
+      const yk = y + Math.sin((x/W)*Math.PI*2 * (0.5 + th.harm*0.35) + phase)*amplitude*0.4;
+      ctx.beginPath();
+      ctx.fillStyle = colorFade(th.color, (i===state.active)?0.9:0.55);
+      ctx.arc(x, yk, 1.5 + th.intensity*1.5, 0, Math.PI*2); ctx.fill();
+    }
+
+    // label
+    ctx.font = `${11*DPR}px ui-sans-serif,Arial`; ctx.textAlign='left';
+    ctx.fillStyle = (i===state.active)?'rgba(220,255,230,0.9)':'rgba(170,210,200,0.7)';
+    ctx.fillText(th.label, 14*DPR, (y-8)*DPR);
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Keep audio focused on active
+setInterval(()=> focusAudio(), 1200);
+</script>
+</body>
+</html>

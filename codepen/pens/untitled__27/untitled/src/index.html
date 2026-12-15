@@ -1,0 +1,81 @@
+<div class="app">
+  <header class="app__header">
+    <h1>Harmony Video Generator · Cyberpunk Noir Simulation</h1>
+    <p class="app__subtitle">
+      End‑to‑end simulation of a production‑ready scene config → frames → video pipeline.
+    </p>
+  </header>
+
+  <main class="app__main">
+    <!-- Sidebar: Steps -->
+    <aside class="steps">
+      <h2 class="steps__title">Pipeline Steps</h2>
+      <ol class="steps__list">
+        <li data-step="1" class="steps__item steps__item--active">Initialize Config</li>
+        <li data-step="2" class="steps__item">Validate Config</li>
+        <li data-step="3" class="steps__item">Preview Generation</li>
+        <li data-step="4" class="steps__item">Full Generation</li>
+        <li data-step="5" class="steps__item">Compile Video</li>
+        <li data-step="6" class="steps__item">Quality Report</li>
+      </ol>
+    </aside>
+
+    <!-- Content: Step detail + console + artifacts -->
+    <section class="content">
+      <!-- Command bar -->
+      <div class="console">
+        <div class="console__prompt">
+          <span class="console__user">$</span>
+          <span class="console__command" id="console-command">
+            harmony init --output cyberpunk_detective.json
+          </span>
+        </div>
+        <pre class="console__output" id="console-output"></pre>
+      </div>
+
+      <!-- Tabs: Config, Payloads, Metadata, Frames, QA -->
+      <div class="tabs">
+        <button class="tabs__tab tabs__tab--active" data-tab="config">Scene Config</button>
+        <button class="tabs__tab" data-tab="payloads">API Payloads</button>
+        <button class="tabs__tab" data-tab="metadata">Metadata</button>
+        <button class="tabs__tab" data-tab="frames">Frame Timeline</button>
+        <button class="tabs__tab" data-tab="qa">QA Report</button>
+      </div>
+
+      <div class="tabs__panels">
+        <!-- Scene Config -->
+        <section class="tabs__panel tabs__panel--active" data-panel="config">
+          <h3>Scene Configuration (cyberpunk_noir)</h3>
+          <pre class="code-block" id="config-json"></pre>
+        </section>
+
+        <!-- Payloads -->
+        <section class="tabs__panel" data-panel="payloads">
+          <h3>Preview Generation Payload (Frame 1)</h3>
+          <pre class="code-block" id="payload-json"></pre>
+
+          <h3>Simulated Image Descriptions</h3>
+          <ol class="frames-list" id="frame-descriptions"></ol>
+        </section>
+
+        <!-- Metadata -->
+        <section class="tabs__panel" data-panel="metadata">
+          <h3>Preview Metadata</h3>
+          <pre class="code-block" id="metadata-json"></pre>
+        </section>
+
+        <!-- Frames / Timeline -->
+        <section class="tabs__panel" data-panel="frames">
+          <h3>Scene Progression (252 Frames)</h3>
+          <ul class="timeline" id="timeline-list"></ul>
+        </section>
+
+        <!-- QA Report -->
+        <section class="tabs__panel" data-panel="qa">
+          <h3>Quality Assurance Report</h3>
+          <pre class="code-block" id="qa-yaml"></pre>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>

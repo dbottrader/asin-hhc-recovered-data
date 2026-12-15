@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at center, #000, #111);
+  color: #0ff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.lattice-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+#flower-of-life {
+  width: 220px;
+  height: 220px;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/3/3e/Flower-of-Life-small.svg') center/contain no-repeat;
+  animation: pulse 8s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px cyan);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+footer {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  color: #777;
+  font-size: 0.8em;
+}

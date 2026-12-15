@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #12 — Optical Link (Screen → Camera)</title>
+<style>
+:root{
+  --bg:#0b1320;--ink:#e6f1ff;--mut:#8fb7e6;--line:#163050;--card:#0f1b33;
+  --ok:#1ecb8f;--warn:#ffb454;--bad:#ff6b6b;
+  font:500 14px/1.45 system-ui,Segoe UI,Roboto,Apple Color Emoji; color:var(--ink)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+h1{margin:0;font:700 18px/1.2 system-ui}
+small{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px}
+.grid{display:grid;gap:12px}
+@media(min-width:880px){ .grid.two{grid-template-columns:1fr 1fr} }
+label{display:block;font-size:12px;color:#9fd4ff;margin:6px 0}
+input[type=number],textarea,select{
+  width:100%;padding:9px 10px;background:#0a1428;border:1px solid #1a3458;border-radius:10px;color:var(--ink)
+}
+textarea{min-height:96px;resize:vertical}
+button{background:#11273f;border:1px solid #2a4e7a;border-radius:10px;color:var(--ink);padding:10px 14px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.badge{padding:2px 8px;border-radius:999px;border:1px solid #294c7a;background:#0e2342;color:#aee1ff;font-size:12px}
+.ok{color:#b9ffdf;border-color:#17694e;background:#0b2c23}
+.warn{color:#ffe1b3;border-color:#7a5a18;background:#2a210d}
+.code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;white-space:pre-wrap}
+canvas,video{width:100%;border:1px solid #163050;border-radius:8px;background:#071022}
+#flash{position:fixed;inset:0;background:#000;display:none;z-index:9999}
+footer{padding:14px;color:#8fb7e6}
+</style>
+
+<header>
+  <h1>ASIN • Device #12 — Optical Link</h1>
+  <span class="badge">Screen OOK ↔ Camera luminance • Preamble + CRC32</span>
+  <small>Seed 432 ethos • truth-first</small>
+</header>
+
+<div class="grid two">
+  <section class="box">
+    <h3>Transmit (Screen Flasher)</h3>
+    <div class="grid">
+      <div class="grid two">
+        <div><label>Baud (symbols/s)</label><input id="baud" type="number" value="30" step="1"></div>
+        <div><label>Duty (%) “on” time</label><input id="duty" type="number" value="60" step="1"></div>
+      </div>
+      <label>Payload (UTF-8)</label>
+      <textarea id="txText">HELLO FROM ASIN (OPTICAL)</textarea>
+      <div class="grid two">
+        <button id="txHello">TX Test (“HELLO”)</button>
+        <button id="txCustom">TX Custom</button>
+      </div>
+      <p class="code">Frame = 0x55×20 + LEN(2) + UTF-8 + CRC32(4). OOK: white=1, black=0.</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h3>Receive (Camera Decoder)</h3>
+    <div class="grid two">
+      <button id="rxStart">Start RX (allow camera)</button>
+      <button id="rxStop">Stop</button>
+    </div>
+    <video id="vid" playsinline muted></video>
+    <canvas id="scope" height="120"></canvas>
+    <div class="grid two">
+      <span class="badge" id="lock">Unlocked</span>
+      <span class="badge">SNR: <span id="snr">–</span></span>
+    </div>
+    <label>Decoded Text</label>
+    <textarea id="rxOut" readonly></textarea>
+  </section>
+</div>
+
+<section class="box">
+  <h3>Packet Tools</h3>
+  <div class="grid two">
+    <div><button id="exportBtn">Export Last TX (.asinpkt)</button></div>
+    <div><input id="importFile" type="file" accept=".asinpkt,application/json"></div>
+  </div>
+  <pre id="pktView" class="code"></pre>
+</section>
+
+<div id="flash"></div>
+
+<footer>© ASIN • Harmony • Love & Light</footer>
+
+<script>
+// --- Utility: CRC32, framing, bytes/bits ---
+const enc = new TextEncoder(), dec = new TextDecoder();
+function crc32(bytes){
+  let c=~0>>>0; for (let b of bytes){ c^=b; for(let i=0;i<8;i++) c=(c>>>1) ^ (0xedb88320 & -(c&1)); }
+  return (~c)>>>0;
+}
+function u16(n){ return [n>>8 &255, n &255]; }
+function buildFrame(txt){
+  const body = enc.encode(txt); const len = u16(body.length);
+  const pre = new Uint8Array(20).fill(0x55);
+  const tmp = new Uint8Array(2+body.length); tmp.set(len,0); tmp.set(body,2);
+  const crc = crc32(tmp);
+  const out = new Uint8Array(pre.length + tmp.length + 4);
+  out.set(pre,0); out.set(tmp,pre.length);
+  out.set([crc>>>24&255, crc>>>16&255, crc>>>8&255, crc&255], pre.length+tmp.length);
+  return out;
+}
+function bytesToBits(bytes){
+  const arr=[]; for (const b of bytes) for(let i=7;i>=0;i--) arr.push((b>>i)&1); return arr;
+}
+function hex(n,len=8){ return ('00000000'+n.toString(16)).slice(-len); }
+
+// --- TX: screen flasher OOK ---
+let flashing=false;
+async function txFrame(frame, baud=30, duty=0.6){
+  const bits = bytesToBits(frame);
+  const flash = document.getElementById('flash');
+  const T = 1000/baud;
+  flashing=true; flash.style.display='block'; await new Promise(r=>setTimeout(r,50));
+  for(const bit of bits){
+    if(!flashing) break;
+    if(bit){
+      flash.style.background='#fff';
+      await sleep(T*duty);
+      flash.style.background='#000';
+      await sleep(T*(1-duty));
+    }else{
+      flash.style.background='#000';
+      await sleep(T);
+    }
+  }
+  flash.style.display='none'; flashing=false;
+}
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+// --- RX: camera luminance → symbol timing + decisions ---
+const vid = document.getElementById('vid');
+const scope = document.getElementById('scope');
+const sctx = scope.getContext('2d');
+let rxRunning=false, rafId=null, rxState=null;
+
+async function startRX(){
+  if(rxRunning) return;
+  const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment', width:{ideal:640}, height:{ideal:480}}, audio:false});
+  vid.srcObject = stream; await vid.play();
+  initRX();
+  rxRunning=true; loopRX();
+}
+function stopRX(){ rxRunning=false; cancelAnimationFrame(rafId); try{ vid.srcObject.getTracks().forEach(t=>t.stop()); }catch{} }
+
+function initRX(){
+  const Fs = 30; // we sample luminance about 30Hz from video (actual per-loop)
+  const baud = Number(document.getElementById('baud').value)||30;
+  const N = Math.max(3, Math.round(Fs/baud)); // samples per symbol
+  rxState = {
+    Fs, baud, N,
+    prev:0, bits:[], bytes:[], text:"",
+    preCount:0, lock:0, // lock = contrast metric
+    snr:0,
+    buf:[],
+  };
+}
+
+function avgLumaFromVideo(){
+  const w = 160, h = 120;
+  sctx.drawImage(vid, 0, 0, scope.width, scope.height); // scope background
+  const cvs = document.createElement('canvas'); cvs.width=w; cvs.height=h;
+  const cx = cvs.getContext('2d'); cx.drawImage(vid, 0,0,w,h);
+  const d = cx.getImageData(0,0,w,h).data;
+  let sum=0;
+  for(let i=0;i<d.length;i+=4){
+    // ITU-R BT.601 luma
+    sum += 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+  }
+  return sum/(d.length/4)/255; // 0..1
+}
+
+function drawTrace(y){
+  const w=scope.width, h=scope.height;
+  // scroll left
+  const img = sctx.getImageData(1,0,w-1,h);
+  sctx.putImageData(img,0,0);
+  // new column
+  sctx.fillStyle="#081326"; sctx.fillRect(w-1,0,1,h);
+  const yy = h - Math.round(y*h);
+  sctx.fillStyle="#9fd4ff"; sctx.fillRect(w-1, yy-1, 1, 2);
+}
+
+function loopRX(){
+  if(!rxRunning) return;
+  const y = avgLumaFromVideo(); // 0..1
+  drawTrace(y);
+
+  // simple adaptive threshold
+  rxState.buf.push(y);
+  if(rxState.buf.length > rxState.N){
+    const win = rxState.buf.splice(0, rxState.N);
+    const avg = win.reduce((a,b)=>a+b,0)/win.length;
+    const lo = Math.min(...win), hi = Math.max(...win);
+    const thr = (lo+hi)/2;
+    const bit = avg>thr ? 1 : 0;
+    rxState.lock = rxState.lock*0.85 + (hi-lo)*0.15;
+    rxState.snr = 20*Math.log10((hi-lo)/(1e-3));
+
+    rxState.bits.push(bit);
+    if(rxState.bits.length>=8){
+      let b=0; for(let i=0;i<8;i++) b=(b<<1)|rxState.bits.shift();
+      rxState.bytes.push(b);
+      // look for 0x55 preamble run
+      if(b===0x55) rxState.preCount++; else rxState.preCount=0;
+      document.getElementById('lock').textContent = (rxState.preCount>8?'Acquiring…': 'Unlocked');
+      document.getElementById('lock').className = 'badge ' + (rxState.preCount>8?'warn':'');
+      if(rxState.preCount>=20){
+        // we think a frame starts; try to parse as soon as we have enough
+        const arr = rxState.bytes.slice(-2000); // keep tail
+        if(arr.length>=22){
+          const len = (arr[20]<<8)|arr[21];
+          const need = 20+2+len+4;
+          if(arr.length>=need){
+            const body = arr.slice(22, 22+len);
+            const crcArr = arr.slice(22+len, 22+len+4);
+            const tmp = new Uint8Array([arr[20],arr[21], ...body]);
+            const got = (crcArr[0]<<24)|(crcArr[1]<<16)|(crcArr[2]<<8)|crcArr[3];
+            const exp = crc32(tmp)>>>0;
+            if(got===exp){
+              const txt = dec.decode(new Uint8Array(body));
+              const out = document.getElementById('rxOut');
+              out.value += txt + "\n";
+              document.getElementById('lock').textContent='Locked'; 
+              document.getElementById('lock').className='badge ok';
+              rxState.bytes.length=0; rxState.preCount=0;
+            }
+          }
+        }
+      }
+    }
+  }
+  document.getElementById('snr').textContent = isFinite(rxState.snr)? rxState.snr.toFixed(1)+' dB' : '–';
+  rafId = requestAnimationFrame(loopRX);
+}
+
+// --- UI wiring ---
+const txHello = document.getElementById('txHello');
+const txCustom = document.getElementById('txCustom');
+const rxStartBtn = document.getElementById('rxStart');
+const rxStopBtn = document.getElementById('rxStop');
+const exportBtn = document.getElementById('exportBtn');
+const importFile = document.getElementById('importFile');
+const pktView = document.getElementById('pktView');
+
+let lastFrame=null;
+
+txHello.onclick = async ()=>{
+  const f = buildFrame("HELLO");
+  lastFrame=f;
+  await txFrame(f, +baud.value || 30, (+duty.value||60)/100);
+  pktView.textContent = JSON.stringify({type:"asinpkt", payload:"HELLO", crc:"0x"+hex(crc32(new Uint8Array([0,5, ...enc.encode("HELLO")]))), ts:Date.now()}, null, 2);
+};
+txCustom.onclick = async ()=>{
+  const t = document.getElementById('txText').value || '';
+  const f = buildFrame(t);
+  lastFrame=f;
+  await txFrame(f, +baud.value || 30, (+duty.value||60)/100);
+  const lenBytes = u16(enc.encode(t).length);
+  pktView.textContent = JSON.stringify({type:"asinpkt", payload:t, crc:"0x"+hex(crc32(new Uint8Array([...lenBytes, ...enc.encode(t)])))}, null, 2);
+};
+
+rxStartBtn.onclick = startRX;
+rxStopBtn.onclick = stopRX;
+
+function download(name, text){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+exportBtn.onclick = ()=>{
+  if(!lastFrame){ alert("Transmit once first."); return; }
+  const len = (lastFrame[20]<<8)|lastFrame[21];
+  const body = lastFrame.slice(22,22+len);
+  const tmp = new Uint8Array([lastFrame[20],lastFrame[21], ...body]);
+  const pkg = {type:"asinpkt", ts:Date.now(), len, payload: dec.decode(body), crc:"0x"+hex(crc32(tmp))};
+  download("packet_optical.asinpkt", JSON.stringify(pkg,null,2));
+};
+importFile.onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const txt = await f.text(); pktView.textContent = txt;
+  try{ const j=JSON.parse(txt); if(j.payload) document.getElementById('txText').value=j.payload; }catch{}
+};
+
+// scale canvas backing store
+function fit(){
+  scope.width = scope.clientWidth * devicePixelRatio;
+  scope.height = scope.clientHeight * devicePixelRatio;
+}
+addEventListener('resize', fit); fit();
+</script>
+</html>

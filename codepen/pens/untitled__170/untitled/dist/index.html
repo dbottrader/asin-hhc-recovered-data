@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Harmonic Light Chimes — 432×n</title>
+<style>
+  :root{--bg:#0b0b0c;--fg:#e9edf6;--mut:#9aa3b2;--card:#14161a;--line:#262a33}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui;display:grid;place-items:center;height:100dvh}
+  .wrap{width:min(820px,96vw);padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  h1{margin:0 0 6px;font-size:20px}.mut{color:var(--mut)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .pill{padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:#cfe3ff;background:#0f1116}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .pad{height:80px;border-radius:14px;border:1px solid var(--line);background:#1a1d23;display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden}
+  .pad .hz{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+  .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1a1d23;color:var(--fg);cursor:pointer;font-weight:600}
+  canvas{width:100%;height:140px;background:#0a0c10;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+  #overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+  #panel{background:#101319;border:1px solid var(--line);padding:18px;border-radius:14px;text-align:center;max-width:340px}
+</style>
+
+<div id="overlay">
+  <div id="panel">
+    <h2 style="margin:0 0 6px">🔊 Unlock Audio</h2>
+    <p class="mut" style="margin:0 0 10px">Tap once to enable sound here.</p>
+    <button class="btn" id="unlockBtn">Enable</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>Harmonic Light Chimes</h1>
+  <div class="row"><div class="pill">Base: 432 Hz</div><div class="pill" id="state">Audio: uninit</div></div>
+
+  <div class="grid" id="pads"></div>
+  <canvas id="scope" width="760" height="140"></canvas>
+</div>
+
+<script>
+(() => {
+  const BASE = 432;
+  const $ = s => document.querySelector(s);
+  const padsEl = $('#pads'), scope = $('#scope'), stateEl = $('#state');
+  const overlay = $('#overlay'), unlockBtn = $('#unlockBtn');
+  const mults = [1,2,3,4,5,6,7,8];
+
+  let ctx, master, analyser, timeData, raf;
+
+  // build pads
+  mults.forEach(m => {
+    const d=document.createElement('div'); d.className='pad'; d.dataset.mult=m;
+    d.innerHTML = `<div class="hz">${BASE*m} Hz</div>`;
+    d.addEventListener('click', ()=> ring(m));
+    padsEl.appendChild(d);
+  });
+
+  function ripple(el){
+    const r=document.createElement('div');
+    Object.assign(r.style,{position:'absolute',inset:'-20px',borderRadius:'50%',border:'2px solid #9be7ff',opacity:'0.8',transform:'scale(0.2)',transition:'transform .35s ease, opacity .35s ease'});
+    el.appendChild(r);
+    requestAnimationFrame(()=>{ r.style.transform='scale(1)'; r.style.opacity='0'; });
+    setTimeout(()=>r.remove(), 360);
+  }
+
+  async function ensureAudio(){
+    if(!ctx){
+      ctx = new (window.AudioContext||window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.85;
+      master.connect(analyser); timeData = new Uint8Array(analyser.fftSize); drawScope();
+    }
+    if(ctx.state!=='running') await ctx.resume();
+    stateEl.textContent = 'Audio: '+ctx.state;
+  }
+
+  function drawScope(){
+    if(raf) return;
+    const c=scope.getContext('2d'), W=scope.width, H=scope.height;
+    (function loop(){
+      raf = requestAnimationFrame(loop); if(!analyser) return;
+      analyser.getByteTimeDomainData(timeData);
+      c.clearRect(0,0,W,H); c.strokeStyle='#98d0ff'; c.lineWidth=2; c.beginPath();
+      for(let i=0;i<timeData.length;i++){ const x=i/(timeData.length-1)*W; const v=(timeData[i]-128)/128; const y=H/2+v*(H*0.45); i?c.lineTo(x,y):c.moveTo(x,y); }
+      c.stroke();
+    })();
+  }
+
+  async function ring(mult){
+    await ensureAudio();
+    const f = BASE*mult;
+    const pad = [...padsEl.children][mult-1]; ripple(pad);
+
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type='sine'; o.frequency.value=f; g.gain.value=0; o.connect(g); g.connect(master);
+    const t=ctx.currentTime+0.02;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.3,t+0.03); g.gain.linearRampToValueAtTime(0,t+0.25);
+    o.start(t); o.stop(t+0.27);
+  }
+
+  // unlock handling
+  async function unlock(){ await ensureAudio(); if(ctx && ctx.state==='running') overlay.style.display='none'; }
+  unlockBtn.addEventListener('click', unlock);
+  ['click','touchstart','keydown','pointerdown'].forEach(ev => addEventListener(ev, unlock, {passive:true}));
+
+  // init pads UI
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // create a pleasant order: 1..8
+    stateEl.textContent = 'Audio: uninit';
+  });
+})();
+</script>
+    
+  </body>
+  
+</html>

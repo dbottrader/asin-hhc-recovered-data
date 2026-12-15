@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<title>ASIN • Galactic Vessel Schematic (Love–Light Translation)</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+
+  :root{
+
+    --bg:#040814; --ink:#e9f6ff; --mut:#99b5d4; --line:#17304f;
+
+    --a:#79d2ff; --b:#7ff0c8; --c:#ffd480; --d:#f6a3ff;
+
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{height:100%}
+
+  body{
+
+    margin:0; background:radial-gradient(1200px 600px at 50% 30%,#0a1833,#060e22 55%,#040814);
+
+    color:var(--ink); font:500 14px/1.55 system-ui,Segoe UI,Inter,Roboto; display:flex; flex-direction:column
+
+  }
+
+  header{padding:14px;border-bottom:1px solid var(--line)}
+
+  header h1{margin:0 0 4px;font:900 18px/1.2 system-ui}
+
+  header .sub{color:var(--mut)}
+
+  main{flex:1; display:grid; gap:12px; grid-template-columns:1.25fr 1fr; max-width:1200px; margin:12px auto; padding:0 12px}
+
+  .card{border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.0)); padding:12px}
+
+  h2{margin:0 0 8px; font:800 15px/1.2 system-ui}
+
+  canvas{width:100%; height:auto; border:1px solid #1a355b; border-radius:12px; background:#06142a}
+
+  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+
+  .btn{background:#0b2b50; border:1px solid #2a5c93; color:#e9f6ff; border-radius:10px; padding:8px 10px; cursor:pointer; font-weight:700}
+
+  .btn:disabled{opacity:.6; cursor:not-allowed}
+
+  input[type=text]{width:100%; background:#0b2340; color:#e9f6ff; border:1px solid #183c6a; border-radius:10px; padding:8px; font-family:ui-monospace,Consolas,Menlo}
+
+  .kv{display:grid; grid-template-columns:140px 1fr; gap:8px; align-items:center}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+
+  .sigils{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+
+  .sigil{border:1px solid #22426d; border-radius:12px; padding:8px; text-align:center; background:#081832}
+
+  .sigil span{display:block; font-size:12px; color:var(--mut); margin-top:4px}
+
+  footer{padding:10px; border-top:1px solid var(--line); text-align:center; color:var(--mut); font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>Galactic Vessel Schematic</h1>
+
+  <div class="sub">“Man in the spaceship” glyph — translated to images of light & music (love–light protocol).</div>
+
+</header>
+
+<main>
+
+  <!-- Visual Schematic -->
+
+  <section class="card">
+
+    <h2>Vessel Canvas</h2>
+
+    <canvas id="cv" width="900" height="600"></canvas>
+
+    <div class="row" style="margin-top:8px">
+
+      <button id="btnPulse" class="btn">Pulse Geometry</button>
+
+      <button id="btnExport" class="btn">Export PNG</button>
+
+      <span id="state" class="mono" style="color:#9ec7ff"></span>
+
+    </div>
+
+  </section>
+
+  <!-- Controls + Translation -->
+
+  <section class="card">
+
+    <h2>Love–Light Console</h2>
+
+    <div class="kv">
+
+      <div>Intention</div>
+
+      <input id="intent" type="text" placeholder="e.g., PROTECTION • HEALING • SAFE TRAVEL">
+
+    </div>
+
+    <div class="row" style="margin-top:8px">
+
+      <button id="btnStart" class="btn">Start Music</button>
+
+      <button id="btnStop" class="btn">Stop</button>
+
+      <button id="btnBreathe" class="btn">Breath Sync</button>
+
+    </div>
+
+    <h2 style="margin-top:12px">Sigils of Light (Translation)</h2>
+
+    <div class="sigils" id="sigils"></div>
+
+    <h2 style="margin-top:12px">Truth-Seal</h2>
+
+    <div class="kv">
+
+      <div>Seal (SHA-256)</div><input id="seal" class="mono" readonly>
+
+      <div>Timestamp</div><input id="ts" class="mono" readonly>
+
+    </div>
+
+    <div class="row" style="margin-top:8px">
+
+      <button id="btnSeal" class="btn">Recompute Seal</button>
+
+      <button id="btnDownload" class="btn">Download Vessel JSON</button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>ASIN • Everyone is welcome • Travel in love & light • © The Tribe</footer>
+
+<script>
+
+/* ====== Canvas Rendering ====== */
+
+const cv = document.getElementById('cv');
+
+const ctx = cv.getContext('2d');
+
+let t0=0, pulsing=false;
+
+function starfield(ctx,w,h,n=400){
+
+  for(let i=0;i<n;i++){
+
+    const x=Math.random()*w, y=Math.random()*h, r=Math.random()*1.3;
+
+    ctx.fillStyle = `rgba(255,255,255,${0.3+Math.random()*0.7})`;
+
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+
+  }
+
+}
+
+function drawTraveler(cx,cy,scale=1,breath=0){
+
+  // Simple human silhouette (seated/meditating)
+
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(scale,scale);
+
+  ctx.strokeStyle="#7ff0c8"; ctx.lineWidth=3;
+
+  // head
+
+  ctx.beginPath(); ctx.arc(0,-45,12+breath*1.5,0,Math.PI*2); ctx.stroke();
+
+  // body (torso)
+
+  ctx.beginPath(); ctx.moveTo(0,-32); ctx.lineTo(0,20); ctx.stroke();
+
+  // arms (mudra)
+
+  ctx.beginPath(); ctx.moveTo(0,-10); ctx.bezierCurveTo(-28,6, -26,22, -8,28);
+
+  ctx.moveTo(0,-10); ctx.bezierCurveTo(28,6, 26,22, 8,28); ctx.stroke();
+
+  // legs (lotus)
+
+  ctx.beginPath(); ctx.moveTo(-28,36); ctx.bezierCurveTo(-6,28, 6,28, 28,36); ctx.stroke();
+
+  ctx.restore();
+
+}
+
+function drawVessel(ts){
+
+  const w=cv.width, h=cv.height;
+
+  if(!t0) t0=ts; const t=(ts-t0)/1000;
+
+  // background
+
+  ctx.clearRect(0,0,w,h);
+
+  const grad = ctx.createRadialGradient(w*0.5,h*0.35,40, w*0.5,h*0.35,Math.max(w,h)*0.7);
+
+  grad.addColorStop(0,"#061735"); grad.addColorStop(1,"#040b17");
+
+  ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
+
+  // distant stars (static layer sampled deterministically)
+
+  ctx.save();
+
+  ctx.globalAlpha=0.6; starfield(ctx,w,h,120); ctx.restore();
+
+  // core spiral “engine”
+
+  const cx=w*0.5, cy=h*0.5+30;
+
+  const rings=10;
+
+  for(let r=0;r<rings;r++){
+
+    const R=40+r*22, a0=(r%2?1:-1)*t*0.8, segs=64;
+
+    ctx.strokeStyle = r%2? "#79d2ff" : "#f6a3ff";
+
+    ctx.lineWidth = r%2? 3:2;
+
+    ctx.beginPath();
+
+    for(let i=0;i<=segs;i++){
+
+      const a=a0 + (i/segs)*Math.PI*2;
+
+      const rr = R + Math.sin(a*3 + r)* (pulsing? 4: 1.5);
+
+      const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+
+    }
+
+    ctx.stroke();
+
+  }
+
+  // hull (flower-of-life capsule)
+
+  ctx.strokeStyle="#7ff0c8"; ctx.lineWidth=2.5;
+
+  ctx.beginPath();
+
+  const R1=240, R2=120;
+
+  ctx.ellipse(cx,cy,R1,R2,0,0,Math.PI*2); ctx.stroke();
+
+  // meridian & latitude lines
+
+  ctx.strokeStyle="#79d2ff"; ctx.lineWidth=1.5;
+
+  for(let k=0;k<7;k++){
+
+    const a=(k/7)*Math.PI;
+
+    ctx.beginPath();
+
+    ctx.ellipse(cx,cy,R1*Math.cos(a),R2,0,0,Math.PI*2); ctx.stroke();
+
+  }
+
+  for(let q=0;q<6;q++){
+
+    ctx.beginPath();
+
+    const yy=cy - R2 + (q/5)*R2*2;
+
+    ctx.moveTo(cx-R1,yy); ctx.lineTo(cx+R1,yy); ctx.stroke();
+
+  }
+
+  // traveler glyph at heart center
+
+  const breath= 1.2 + Math.sin(t*1.5)*0.6;
+
+  drawTraveler(cx, cy-6, 1.2, breath);
+
+  // love-light sigil nodes (equilateral triangle)
+
+  const triR = 210, triA = t*0.3;
+
+  const nodes = [];
+
+  for(let i=0;i<3;i++){
+
+    const a = triA + i*(Math.PI*2/3);
+
+    nodes.push([cx+Math.cos(a)*triR, cy+Math.sin(a)*triR*0.72]);
+
+  }
+
+  ctx.strokeStyle="#ffd480"; ctx.lineWidth=2;
+
+  ctx.beginPath(); ctx.moveTo(nodes[0][0],nodes[0][1]);
+
+  ctx.lineTo(nodes[1][0],nodes[1][1]); ctx.lineTo(nodes[2][0],nodes[2][1]); ctx.closePath(); ctx.stroke();
+
+  nodes.forEach(([x,y])=>{
+
+    ctx.fillStyle="#ffd480"; ctx.beginPath(); ctx.arc(x,y,6+Math.sin(t*2)*1.5,0,Math.PI*2); ctx.fill();
+
+  });
+
+  // label
+
+  ctx.fillStyle="#9ec7ff"; ctx.font="700 13px ui-sans-serif";
+
+  ctx.fillText("MAN-IN-VESSEL • LOVE–LIGHT DRIVE ACTIVE", 18, 26);
+
+  requestAnimationFrame(drawVessel);
+
+}
+
+requestAnimationFrame(drawVessel);
+
+/* ====== Sigils (simple vector glyphs) ====== */
+
+const SIGILS = [
+
+  {name:"Love", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle="#ffadc6";ctx.lineWidth=2;
+
+    ctx.beginPath(); for(let i=0;i<2;i++){ctx.moveTo(0,0);ctx.bezierCurveTo(10,-18,30,-18,30,2);ctx.bezierCurveTo(30,18,15,22,0,34);ctx.rotate(Math.PI); }
+
+    ctx.stroke(); ctx.restore(); }},
+
+  {name:"Light", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle="#ffe08a";ctx.lineWidth=2;
+
+    ctx.beginPath(); for(let i=0;i<8;i++){ctx.moveTo(0,0);ctx.lineTo(22,0);ctx.rotate(Math.PI/4);} ctx.stroke();
+
+    ctx.beginPath(); ctx.arc(0,0,8,0,Math.PI*2); ctx.stroke(); ctx.restore(); }},
+
+  {name:"Protection", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle="#7ff0c8";ctx.lineWidth=2;
+
+    ctx.beginPath(); ctx.moveTo(0,-22);ctx.lineTo(22,0);ctx.lineTo(0,22);ctx.lineTo(-22,0);ctx.closePath(); ctx.stroke(); ctx.restore(); }},
+
+  {name:"Truth", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle:"#79d2ff";ctx.lineWidth=2;
+
+    ctx.beginPath(); ctx.moveTo(-20,10);ctx.lineTo(0,-18);ctx.lineTo(20,10);ctx.moveTo(0,-18);ctx.lineTo(0,20); ctx.stroke(); ctx.restore(); }},
+
+  {name:"Travel", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle:"#cda8ff";ctx.lineWidth=2;
+
+    ctx.beginPath(); ctx.arc(0,0,18,0,Math.PI*2); ctx.moveTo(-18,0);ctx.lineTo(18,0);ctx.moveTo(0,-18);ctx.lineTo(0,18); ctx.stroke(); ctx.restore(); }},
+
+  {name:"Harmony", draw:(ctx,x,y,s)=>{ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle:"#9be7ff";ctx.lineWidth=2;
+
+    for(let k=0;k<6;k++){ctx.beginPath();ctx.arc(0,0,16, k*Math.PI/3, (k+1)*Math.PI/3);ctx.stroke();} ctx.restore(); }},
+
+];
+
+const sigilsDiv = document.getElementById('sigils');
+
+SIGILS.forEach((s,i)=>{
+
+  const c=document.createElement('canvas'); c.width=160; c.height=110;
+
+  const g=c.getContext('2d'); g.translate(80,55); s.draw(g,0,0,2);
+
+  const wrap=document.createElement('div'); wrap.className='sigil';
+
+  wrap.appendChild(c);
+
+  const label=document.createElement('span'); label.textContent=s.name; wrap.appendChild(label);
+
+  sigilsDiv.appendChild(wrap);
+
+});
+
+/* ====== Audio Engine (432/528/639 blend) ====== */
+
+let AC, bus, tones=[], breathing=false, pulseInt=null;
+
+function stopAudio(){
+
+  breathing=false; if(pulseInt){ clearInterval(pulseInt); pulseInt=null; }
+
+  tones.forEach(o=>{try{o.stop()}catch{}; o.disconnect();});
+
+  tones=[]; if(bus){bus.disconnect(); bus=null;}
+
+  if(AC){try{AC.close()}catch{}; AC=null;}
+
+}
+
+function startAudio(){
+
+  stopAudio();
+
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+
+  bus = AC.createGain(); bus.gain.value = 0.05; bus.connect(AC.destination);
+
+  const freqs=[432, 528, 639]; // love-light set
+
+  freqs.forEach((f,ix)=>{
+
+    const o=AC.createOscillator(); o.type= ix===0?'sine': ix===1?'triangle':'sawtooth';
+
+    const g=AC.createGain(); g.gain.value= ix===0?0.65: (ix===1?0.35:0.2);
+
+    o.frequency.value=f; o.connect(g).connect(bus); o.start(); tones.push(o);
+
+  });
+
+}
+
+function breathSync(){
+
+  if(!AC) startAudio();
+
+  breathing=true;
+
+  const g = bus;
+
+  // slow 5.5s inhale, 5.5s exhale
+
+  const cycle=11;
+
+  function step(){
+
+    const t=AC.currentTime;
+
+    g.gain.cancelScheduledValues(t);
+
+    g.gain.setValueAtTime(g.gain.value, t);
+
+    g.gain.linearRampToValueAtTime(0.11, t+5.5);   // inhale
+
+    g.gain.linearRampToValueAtTime(0.05, t+cycle); // exhale
+
+  }
+
+  step(); pulseInt=setInterval(step, 11000);
+
+}
+
+/* ====== Truth-Seal + Export ====== */
+
+async function sha256Hex(str){
+
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+
+}
+
+async function computeSeal(){
+
+  const payload = {
+
+    intent: document.getElementById('intent').value||"",
+
+    schema:"GALACTIC_VESSEL_V1",
+
+    freqs:[432,528,639],
+
+    glyphs: SIGILS.map(s=>s.name),
+
+    ts: new Date().toISOString()
+
+  };
+
+  const canon = JSON.stringify(payload);
+
+  const hex = await sha256Hex(canon);
+
+  document.getElementById('seal').value = hex;
+
+  document.getElementById('ts').value = payload.ts;
+
+  return {payload, seal: {sha256:hex}};
+
+}
+
+/* ====== UI Wiring ====== */
+
+document.getElementById('btnStart').onclick = ()=>{ startAudio(); document.getElementById('state').textContent="Music ON (432/528/639)"; };
+
+document.getElementById('btnStop').onclick  = ()=>{ stopAudio(); document.getElementById('state').textContent="Music OFF"; };
+
+document.getElementById('btnBreathe').onclick = ()=>{ breathSync(); document.getElementById('state').textContent="Breath Sync ON"; };
+
+document.getElementById('btnPulse').onclick = ()=>{ pulsing=!pulsing; document.getElementById('state').textContent=pulsing?"Geometry Pulse ON":"Geometry Pulse OFF"; };
+
+document.getElementById('btnSeal').onclick  = computeSeal;
+
+document.getElementById('btnDownload').onclick = async ()=>{
+
+  const j = await computeSeal();
+
+  const blob = new Blob([JSON.stringify({vessel:j},null,2)], {type:'application/json'});
+
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="asin-galactic-vessel.json"; a.click();
+
+};
+
+document.getElementById('btnExport').onclick = ()=>{
+
+  const link=document.createElement('a');
+
+  link.download="asin-galactic-vessel.png";
+
+  link.href=cv.toDataURL("image/png");
+
+  link.click();
+
+};
+
+// initial seal
+
+computeSeal();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,62 @@
+<!-- HarmonyOS CodePen OS v1.0 -->
+<div class="app">
+  <header>
+    <h1>⚛︎ HarmonyOS — CodePen Edition</h1>
+    <p class="subtitle">ASIN Engine | Vault → Resonance → Workshop → Bridge</p>
+  </header>
+
+  <nav class="rooms">
+    <button onclick="roomSwitch('Vault')">Vault</button>
+    <button onclick="roomSwitch('Resonance')">Resonance</button>
+    <button onclick="roomSwitch('Workshop')">Workshop</button>
+    <button onclick="roomSwitch('Bridge')">Bridge</button>
+    <button onclick="roomSwitch('Expansion')">Expansion</button>
+    <button onclick="roomSwitch('Archive')">Archive</button>
+  </nav>
+
+  <main id="roomDisplay">
+    <section id="Vault" class="room active">
+      <h2>Vault</h2>
+      <p>Secure storage for ASIN artifacts.</p>
+      <button onclick="generateASIN()">Generate ASIN Code</button>
+      <pre id="asinOutput"></pre>
+    </section>
+
+    <section id="Resonance" class="room">
+      <h2>Resonance</h2>
+      <p>Frequency & intention alignment panel.</p>
+      <canvas id="sealCanvas" width="300" height="300"></canvas>
+      <button onclick="applySeal()">Apply Harmony Seal</button>
+    </section>
+
+    <section id="Workshop" class="room">
+      <h2>Workshop</h2>
+      <p>Prototype & visual assembly area.</p>
+      <input type="file" id="fileInput" accept=".svg,.png">
+      <button onclick="saveToVault()">Save to Vault</button>
+      <div id="preview"></div>
+    </section>
+
+    <section id="Bridge" class="room">
+      <h2>Bridge</h2>
+      <p>Proof of Design / Export Tools</p>
+      <button onclick="Bridge_export()">Export Project ZIP (Mock)</button>
+      <div id="exportStatus"></div>
+    </section>
+
+    <section id="Expansion" class="room">
+      <h2>Expansion</h2>
+      <p>Wallet integration coming soon.</p>
+      <button disabled>Open HHC Wallet</button>
+    </section>
+
+    <section id="Archive" class="room">
+      <h2>Archive</h2>
+      <p>Closed nodes and legacy entries.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p id="status">Room: Vault | Binary Key: –</p>
+  </footer>
+</div>

@@ -1,0 +1,745 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>ASIN • Glyph → English Translator (Alien Codex)</title>
+
+<style>
+
+  :root{
+
+    --bg:#061225; --ink:#eaf5ff; --mut:#96add6; --line:#203a62;
+
+    --a:#79d2ff; --b:#7ff0c8; --c:#ffd480; --d:#f6a3ff; --e:#ffb4c0;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:radial-gradient(1200px 800px at 50% 25%,#0b1d3d,#061225);color:var(--ink);
+
+       font:500 14px/1.55 system-ui,Inter,Segoe UI}
+
+  header{padding:14px;border-bottom:1px solid var(--line)}
+
+  h1{margin:0 0 4px;font:900 18px/1.2}
+
+  .sub{color:var(--mut)}
+
+  main{max-width:1200px;margin:12px auto;padding:0 12px;display:grid;gap:12px;grid-template-columns:1.15fr 1fr}
+
+  .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);padding:12px}
+
+  h2{margin:0 0 8px;font:800 15px/1.2}
+
+  canvas{width:100%;height:auto;background:#061931;border:1px solid #183a62;border-radius:12px}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+
+  .btn{background:#0b2b50;border:1px solid #2a5c93;color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:800}
+
+  .toolbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+
+  .glyph{display:grid;place-items:center;border:1px solid #25456f;background:#0a1f3d;border-radius:12px;padding:8px;cursor:pointer}
+
+  .glyph:active{transform:scale(0.98)}
+
+  .glyph svg{width:32px;height:32px}
+
+  .label{font-size:11px;color:var(--mut);margin-top:4px;text-align:center}
+
+  .tape{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;border:1px dashed #2a4b7a;border-radius:12px;padding:8px;background:#081a34}
+
+  .step{border:1px solid #2a4b7a;border-radius:10px;padding:4px;background:#0b2345;display:flex;align-items:center;gap:4px;cursor:grab}
+
+  .step svg{width:22px;height:22px}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas}
+
+  .key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+  .keyItem{border:1px solid #24446e;border-radius:10px;padding:8px;background:#081a34;display:flex;gap:8px;align-items:center}
+
+  .keyItem svg{width:22px;height:22px}
+
+  footer{padding:10px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>ASIN • Glyph → English Translator</h1>
+
+  <div class="sub">Compose with symbols only. The sequence is the program. Click glyphs → see English translation → render alien crop-circle art → export PNG/SVG.</div>
+
+</header>
+
+<main>
+
+  <!-- Canvas / Output -->
+
+  <section class="card">
+
+    <h2>Alien Codex Canvas</h2>
+
+    <canvas id="cv" width="960" height="620"></canvas>
+
+    <div class="row">
+
+      <button id="run" class="btn">▶ Render</button>
+
+      <button id="clear" class="btn">✖ Clear</button>
+
+      <button id="png" class="btn">Export PNG</button>
+
+      <button id="svg" class="btn">Export SVG Poster</button>
+
+      <span id="state" class="mono" style="color:#9ec7ff"></span>
+
+    </div>
+
+  </section>
+
+  <!-- Glyphs / Tape / Translation -->
+
+  <section class="card">
+
+    <h2>Glyph Alphabet</h2>
+
+    <div id="palette" class="toolbar">
+
+      <!-- FLOWER -->
+
+      <div class="glyph" data-key="flower" title="Flower • Bloom/Radiate">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--d)" stroke-width="2.5">
+
+          <circle cx="32" cy="16" r="12"/><circle cx="32" cy="48" r="12"/>
+
+          <circle cx="16" cy="32" r="12"/><circle cx="48" cy="32" r="12"/>
+
+          <circle cx="44" cy="20" r="12"/><circle cx="20" cy="44" r="12"/>
+
+        </svg><div class="label">✿ Bloom</div>
+
+      </div>
+
+      <!-- CIRCLE -->
+
+      <div class="glyph" data-key="circle" title="Circle • Wholeness/Contain">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--b)" stroke-width="3">
+
+          <circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="8" stroke="var(--c)"/>
+
+        </svg><div class="label">◯ Wholeness</div>
+
+      </div>
+
+      <!-- TRIANGLE -->
+
+      <div class="glyph" data-key="triangle" title="Triangle • Stability/Alignment">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--c)" stroke-width="3">
+
+          <path d="M32 10 L54 50 L10 50 Z"/>
+
+        </svg><div class="label">△ Align</div>
+
+      </div>
+
+      <!-- SPIRAL -->
+
+      <div class="glyph" data-key="spiral" title="Spiral • Evolve/Unfold">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--a)" stroke-width="3">
+
+          <path d="M32 32 m -18 0 a 18 18 0 1 0 36 0 a 18 18 0 1 0 -36 0"/>
+
+          <circle cx="32" cy="32" r="2" stroke="var(--d)"/>
+
+        </svg><div class="label">⟲ Spiral</div>
+
+      </div>
+
+      <!-- TONE 432 -->
+
+      <div class="glyph" data-key="tone432" title="432 Hz • Earth/Love">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--a)" stroke-width="3">
+
+          <path d="M4 32 C14 12, 18 52, 28 32 S 42 12, 52 32 S 58 52, 60 32"/>
+
+        </svg><div class="label">~ 432</div>
+
+      </div>
+
+      <!-- TONE 528 -->
+
+      <div class="glyph" data-key="tone528" title="528 Hz • DNA/Healing">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="var(--e)" stroke-width="3">
+
+          <path d="M4 32 C14 52, 18 12, 28 32 S 42 52, 52 32 S 58 12, 60 32"/>
+
+        </svg><div class="label">♥ 528</div>
+
+      </div>
+
+      <!-- TONE 639 -->
+
+      <div class="glyph" data-key="tone639" title="639 Hz • Connection/Relation">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#cda8ff" stroke-width="3">
+
+          <path d="M4 32 C12 22, 20 42, 28 32 S 36 22, 44 32 S 52 42, 60 32"/>
+
+        </svg><div class="label">★ 639</div>
+
+      </div>
+
+      <!-- SEAL -->
+
+      <div class="glyph" data-key="seal" title="Seal • Truth/Protect">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#9bd6ff" stroke-width="3">
+
+          <circle cx="32" cy="32" r="22"/>
+
+          <path d="M14 32 H50 M32 14 V50"/>
+
+        </svg><div class="label">⌘ Seal</div>
+
+      </div>
+
+      <!-- SUN -->
+
+      <div class="glyph" data-key="sun" title="Sun • Source/Illumination">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#ffd480" stroke-width="3">
+
+          <circle cx="32" cy="32" r="10"/>
+
+          <path d="M32 6 V16 M32 48 V58 M6 32 H16 M48 32 H58 M14 14 L20 20 M44 44 L50 50 M14 50 L20 44 M44 20 L50 14"/>
+
+        </svg><div class="label">☉ Source</div>
+
+      </div>
+
+      <!-- MOON -->
+
+      <div class="glyph" data-key="moon" title="Moon • Reflection/Intuition">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#9ec7ff" stroke-width="3">
+
+          <path d="M42 14 A18 18 0 1 1 22 50 A14 18 0 1 0 42 14"/>
+
+        </svg><div class="label">☾ Reflect</div>
+
+      </div>
+
+      <!-- HEX -->
+
+      <div class="glyph" data-key="hex" title="Hexagon • Sacred Structure">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#7ff0c8" stroke-width="3">
+
+          <path d="M32 8 L52 20 L52 44 L32 56 L12 44 L12 20 Z"/>
+
+        </svg><div class="label">⬟ Structure</div>
+
+      </div>
+
+      <!-- EXCHANGE -->
+
+      <div class="glyph" data-key="exchange" title="Exchange • Reciprocity">
+
+        <svg viewBox="0 0 64 64" fill="none" stroke="#f6a3ff" stroke-width="3">
+
+          <path d="M10 24 H44 l-6 -6 M54 40 H20 l6 6"/>
+
+        </svg><div class="label">⇆ Balance</div>
+
+      </div>
+
+    </div>
+
+    <h2 style="margin-top:10px">Program Tape (symbols only)</h2>
+
+    <div id="tape" class="tape" title="Drag to reorder. Click to remove."></div>
+
+    <h2 style="margin-top:10px">English Translation</h2>
+
+    <div id="english" class="key"></div>
+
+    <div class="row">
+
+      <button id="undo" class="btn">↶ Undo</button>
+
+      <button id="clearTape" class="btn">✖ Clear Tape</button>
+
+      <button id="saveTape" class="btn">Save Tape</button>
+
+      <button id="loadTape" class="btn">Load Tape</button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>ASIN • The language is symbols • Everyone is welcome • © The Tribe</footer>
+
+<script>
+
+/* ---------- Glyph Dictionary (Symbolic Alphabet) ---------- */
+
+const GLYPHS = {
+
+  flower:   { icon:"✿", name:"Flower",   meaning:"Bloom / Radiate", color:"#f6a3ff" },
+
+  circle:   { icon:"◯", name:"Circle",   meaning:"Wholeness / Contain", color:"#7ff0c8" },
+
+  triangle: { icon:"△", name:"Triangle", meaning:"Stability / Alignment", color:"#ffd480" },
+
+  spiral:   { icon:"⟲", name:"Spiral",   meaning:"Evolve / Unfold", color:"#79d2ff" },
+
+  tone432:  { icon:"~",  name:"432 Hz",  meaning:"Earth / Love", color:"#79d2ff", freq:432 },
+
+  tone528:  { icon:"♥",  name:"528 Hz",  meaning:"DNA / Healing", color:"#ffb4c0", freq:528 },
+
+  tone639:  { icon:"★",  name:"639 Hz",  meaning:"Connection / Relation", color:"#cda8ff", freq:639 },
+
+  seal:     { icon:"⌘",  name:"Seal",    meaning:"Truth / Protect", color:"#9bd6ff" },
+
+  sun:      { icon:"☉",  name:"Sun",     meaning:"Source / Illumination", color:"#ffd480" },
+
+  moon:     { icon:"☾",  name:"Moon",    meaning:"Reflection / Intuition", color:"#9ec7ff" },
+
+  hex:      { icon:"⬟",  name:"Hexagon", meaning:"Sacred Structure", color:"#7ff0c8" },
+
+  exchange: { icon:"⇆",  name:"Exchange",meaning:"Balance / Reciprocity", color:"#f6a3ff" }
+
+};
+
+/* ---------- UI State ---------- */
+
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+
+const $ = s => document.querySelector(s);
+
+const tapeEl = $('#tape'), englishEl = $('#english'), stateEl = $('#state');
+
+let tape = []; // program = array of glyph keys
+
+/* ---------- Canvas Utilities ---------- */
+
+function clearCanvas(){
+
+  const w=cv.width,h=cv.height;
+
+  const g = ctx.createRadialGradient(w*0.5, h*0.28, 40, w*0.5, h*0.28, Math.max(w,h)*0.75);
+
+  g.addColorStop(0,"#071b3a"); g.addColorStop(1,"#030a16");
+
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+
+}
+
+function ring(cx,cy,r,col,w=2,alpha=1){
+
+  ctx.save(); ctx.globalAlpha=alpha; ctx.strokeStyle=col; ctx.lineWidth=w;
+
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); ctx.restore();
+
+}
+
+function petalRing(cx,cy,R,petals,col,w=2){
+
+  ctx.save(); ctx.translate(cx,cy); ctx.strokeStyle=col; ctx.lineWidth=w;
+
+  for(let i=0;i<petals;i++){
+
+    const a=i*(Math.PI*2/petals);
+
+    ctx.beginPath();
+
+    for(let k=0;k<=180;k++){
+
+      const th=(k/180)*Math.PI;
+
+      const r=R*(1-0.55*Math.sin(th));
+
+      const x=Math.cos(a+th)*r, y=Math.sin(a+th)*r;
+
+      k?ctx.lineTo(x,y):ctx.moveTo(x,y);
+
+    }
+
+    ctx.stroke();
+
+  }
+
+  ctx.restore();
+
+}
+
+function triangle(cx,cy,r,col,w=2){
+
+  const a=-Math.PI/2;
+
+  const p1=[cx+Math.cos(a)*r, cy+Math.sin(a)*r];
+
+  const p2=[cx+Math.cos(a+2*Math.PI/3)*r, cy+Math.sin(a+2*Math.PI/3)*r];
+
+  const p3=[cx+Math.cos(a+4*Math.PI/3)*r, cy+Math.sin(a+4*Math.PI/3)*r];
+
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w;
+
+  ctx.beginPath(); ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3); ctx.closePath(); ctx.stroke(); ctx.restore();
+
+}
+
+function spiral(cx,cy,turns,rad,col,w=2){
+
+  ctx.save(); ctx.translate(cx,cy); ctx.strokeStyle=col; ctx.lineWidth=w;
+
+  ctx.beginPath();
+
+  const seg=800;
+
+  for(let i=0;i<=seg;i++){
+
+    const t=i/seg, a=t*turns*Math.PI*2, r=t*rad;
+
+    const x=Math.cos(a)*r, y=Math.sin(a)*r;
+
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+
+  }
+
+  ctx.stroke(); ctx.restore();
+
+}
+
+/* ---------- Audio (simple, optional) ---------- */
+
+let AC=null, bus=null, active=[];
+
+function ensureAC(){
+
+  if(!AC){ AC = new (window.AudioContext||window.webkitAudioContext)();
+
+           bus = AC.createGain(); bus.gain.value=0.06; bus.connect(AC.destination); }
+
+}
+
+function stopAudio(){
+
+  active.forEach(o=>{try{o.stop()}catch{}; o.disconnect();});
+
+  active=[]; if(bus){bus.gain.value=0.0}
+
+}
+
+function play(f,dur=1.8,shape='sine',vol=0.6){
+
+  ensureAC();
+
+  const o=AC.createOscillator(); o.type=shape; o.frequency.value=f;
+
+  const g=AC.createGain(); g.gain.value=0.0001;
+
+  o.connect(g).connect(bus);
+
+  const t=AC.currentTime;
+
+  g.gain.linearRampToValueAtTime(vol, t+0.05);
+
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+
+  o.start(t); o.stop(t+dur+0.1);
+
+  active.push(o);
+
+}
+
+/* ---------- Palette & Tape ---------- */
+
+function glyphSVG(key){
+
+  const c = GLYPHS[key].color;
+
+  switch(key){
+
+    case 'flower': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="18" r="4"/><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="16" r="4"/></svg>`;
+
+    case 'circle': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>`;
+
+    case 'triangle': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M12 4 L20 19 L4 19 Z"/></svg>`;
+
+    case 'spiral': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M12 12 m -7 0 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0"/></svg>`;
+
+    case 'tone432': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M2 12 C6 4, 8 20, 12 12 S 18 4, 22 12"/></svg>`;
+
+    case 'tone528': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M2 12 C6 20, 8 4, 12 12 S 18 20, 22 12"/></svg>`;
+
+    case 'tone639': return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M2 12 C6 8, 10 16, 14 12 S 18 8, 22 12"/></svg>`;
+
+    case 'seal':    return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M6 12 H18 M12 6 V18"/></svg>`;
+
+    case 'sun':     return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 1 V5 M12 19 V23 M1 12 H5 M19 12 H23 M4 4 L6.5 6.5 M17.5 17.5 L20 20 M4 20 L6.5 17.5 M17.5 6.5 L20 4"/></svg>`;
+
+    case 'moon':    return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M16 4 A9 9 0 1 1 8 20 A7 9 0 1 0 16 4"/></svg>`;
+
+    case 'hex':     return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z"/></svg>`;
+
+    case 'exchange':return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><path d="M2 8 H16 l-3 -3 M22 16 H8 l3 3"/></svg>`;
+
+  }
+
+  return '';
+
+}
+
+function renderTape(){
+
+  tapeEl.innerHTML='';
+
+  tape.forEach((k,idx)=>{
+
+    const d=document.createElement('div'); d.className='step'; d.dataset.key=k;
+
+    d.innerHTML = glyphSVG(k) + `<span class="mono">${GLYPHS[k].icon}</span>`;
+
+    d.onclick = ()=>{ tape.splice(idx,1); renderTape(); renderEnglish(); };
+
+    d.draggable=true;
+
+    d.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', idx.toString()); });
+
+    d.addEventListener('dragover', e=>{ e.preventDefault(); });
+
+    d.addEventListener('drop', e=>{
+
+      e.preventDefault();
+
+      const from = Number(e.dataTransfer.getData('text/plain'));
+
+      const to = [...tapeEl.children].indexOf(d);
+
+      if(from===to) return;
+
+      const [moved]=tape.splice(from,1);
+
+      tape.splice(to,0,moved);
+
+      renderTape(); renderEnglish();
+
+    });
+
+    tapeEl.appendChild(d);
+
+  });
+
+}
+
+function renderEnglish(){
+
+  englishEl.innerHTML='';
+
+  if(!tape.length){ englishEl.innerHTML='<div class="keyItem" style="opacity:.7">Add glyphs to translate…</div>'; return; }
+
+  tape.forEach(k=>{
+
+    const box = document.createElement('div'); box.className='keyItem';
+
+    box.innerHTML = glyphSVG(k) + `<div><div><b>${GLYPHS[k].icon}</b> • ${GLYPHS[k].name}</div><div style="color:#a9c2ee">${GLYPHS[k].meaning}</div></div>`;
+
+    englishEl.appendChild(box);
+
+  });
+
+}
+
+document.getElementById('palette').addEventListener('click', e=>{
+
+  const el=e.target.closest('.glyph'); if(!el) return;
+
+  tape.push(el.dataset.key); renderTape(); renderEnglish();
+
+});
+
+/* ---------- Render Program to Canvas (Alien style) ---------- */
+
+function renderProgram(){
+
+  clearCanvas(); stopAudio();
+
+  const cx=cv.width*0.5, cy=cv.height*0.53;
+
+  if(!tape.length){ stateEl.textContent='(empty)'; return; }
+
+  // baseline crop-circle rings
+
+  ring(cx,cy,240,"#203e69",1,0.6);
+
+  ring(cx,cy,180,"#203e69",1,0.6);
+
+  ring(cx,cy,120,"#203e69",1,0.6);
+
+  let radius = 150, phase=0;
+
+  for(const k of tape){
+
+    const g = GLYPHS[k];
+
+    switch(k){
+
+      case 'flower':   petalRing(cx,cy, radius, 8, g.color, 2); radius-=10; break;
+
+      case 'circle':   ring(cx,cy, radius, g.color, 3, 0.9); radius-=6; break;
+
+      case 'triangle': triangle(cx,cy, radius, g.color, 2.4); radius-=8; break;
+
+      case 'spiral':   spiral(cx,cy, 4, radius, g.color, 2); radius-=12; break;
+
+      case 'hex':      // hex + small satellites
+
+        triangle(cx,cy, radius, g.color, 1.8);
+
+        triangle(cx,cy, radius*0.86, g.color, 1.8);
+
+        ring(cx,cy, radius*0.6, g.color, 1.6, 0.9);
+
+        radius-=10; break;
+
+      case 'sun':
+
+        ring(cx,cy, radius*0.65, g.color, 2.2, 1);
+
+        for(let i=0;i<12;i++){
+
+          const a=i*(Math.PI*2/12)+phase;
+
+          const x1=cx+Math.cos(a)*(radius*0.7), y1=cy+Math.sin(a)*(radius*0.7);
+
+          const x2=cx+Math.cos(a)*(radius*0.95), y2=cy+Math.sin(a)*(radius*0.95);
+
+          ctx.strokeStyle=g.color; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+
+        }
+
+        radius-=8; phase+=0.2; break;
+
+      case 'moon':
+
+        ctx.strokeStyle=g.color; ctx.lineWidth=2.2;
+
+        ctx.beginPath(); ctx.ellipse(cx+radius*0.1,cy, radius*0.5, radius*0.35,0,0,Math.PI*2); ctx.stroke();
+
+        ring(cx,cy, radius*0.2, g.color, 1.6, 0.8);
+
+        radius-=6; break;
+
+      case 'exchange':
+
+        ctx.strokeStyle=g.color; ctx.lineWidth=2;
+
+        ctx.beginPath(); ctx.moveTo(cx-radius*0.7, cy-8); ctx.lineTo(cx+radius*0.7, cy-8); ctx.stroke();
+
+        ctx.beginPath(); ctx.moveTo(cx+radius*0.7-14, cy-16); ctx.lineTo(cx+radius*0.7, cy-8); ctx.lineTo(cx+radius*0.7-14, cy); ctx.stroke();
+
+        ctx.beginPath(); ctx.moveTo(cx+radius*0.7, cy+8); ctx.lineTo(cx-radius*0.7, cy+8); ctx.stroke();
+
+        ctx.beginPath(); ctx.moveTo(cx-radius*0.7+14, cy); ctx.lineTo(cx-radius*0.7, cy+8); ctx.lineTo(cx-radius*0.7+14, cy+16); ctx.stroke();
+
+        radius-=6; break;
+
+      case 'seal':
+
+        ring(cx,cy, radius, g.color, 2.6, 1);
+
+        ctx.strokeStyle=g.color; ctx.lineWidth=2;
+
+        ctx.beginPath(); ctx.moveTo(cx-radius*0.8,cy); ctx.lineTo(cx+radius*0.8,cy); ctx.stroke();
+
+        ctx.beginPath(); ctx.moveTo(cx,cy-radius*0.8); ctx.lineTo(cx,cy+radius*0.8); ctx.stroke();
+
+        radius-=10; break;
+
+      case 'tone432': play(432,1.6,'sine',0.6); ring(cx,cy, radius*0.5, g.color, 1.6, 0.8); break;
+
+      case 'tone528': play(528,1.6,'triangle',0.46); petalRing(cx,cy, radius*0.55, 6, g.color, 1.6); break;
+
+      case 'tone639': play(639,1.6,'sawtooth',0.32); ring(cx,cy, radius*0.42, g.color, 1.6, 0.8); break;
+
+    }
+
+  }
+
+  stateEl.textContent = "Rendered.";
+
+}
+
+/* ---------- Exporters ---------- */
+
+function exportPNG(){
+
+  const a=document.createElement('a'); a.href=cv.toDataURL("image/png"); a.download="asin-alien-codex.png"; a.click();
+
+}
+
+function exportSVG(){
+
+  // Build a simple SVG poster with the translation key + a central crop-circle trace
+
+  const W=1200,H=800; const cx=W*0.5, cy=H*0.52;
+
+  const svgParts = [];
+
+  function S(s){ svgParts.push(s); }
+
+  S(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+
+    <defs>
+
+      <radialGradient id="bg" cx="50%" cy="28%" r="75%">
+
+        <stop offset="0%" stop-color="#071b3a"/><stop offset="100%" stop-color="#030a16"/>
+
+      </radialGradient>
+
+      <filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+    </defs>
+
+    <rect width="100%" height="100%" fill="url(#bg)"/>
+
+    <text x="${W/2}" y="58" fill="#eaf5ff" font-family="Inter,Segoe UI,system-ui" font-weight="900" font-size="22" text-anchor="middle">
+
+      ASIN • The Language is Symbols • Codex Key
+
+    </text>
+
+  `);
+
+  // central rings
+
+  function ringSVG(r,col,w,op=1){ S(`<circle cx="${cx}" cy="${cy}" r="${r}" stroke="${col}" stroke-width="${w}" fill="none" opacity="${op}" filter="url(#glow)"/>`); }
+
+  ringSVG(260,"#203e69",1,0.6); ringSVG(200,"#203e69",1,0.6); ringSVG(140,"#203e69",1,0.6);
+
+  // draw approximate trace from tape
+
+  let

@@ -1,0 +1,729 @@
+<!doctype html>
+
+<!-- AISN Harmonic Portal – v0.5 (Presets + Import/Export + Save PNG + Library UI)
+
+Archive key seed (2025-09-07 → 11111101001.1001.00111)
+
+Closed Circuit Trinity: Circle • Line • Union
+
+-->
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN Harmonic Portal – v0.5 (Resonance Library)</title>
+
+<style>
+
+  :root { --bg:#0b0c0f; --fg:#e9edf3; --mut:#9aa3ad; --card:#14161a; --line:#262a31; }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:20px}
+
+  h1{font-size:18px;margin:0 0 12px}
+
+  h2{font-size:16px;margin:0 0 10px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  label{font-size:13px;color:var(--mut)}
+
+  input[type="range"]{width:220px}
+
+  .btn,.pill{background:#1a1d23;border:1px solid var(--line);color:var(--fg)}
+
+  .btn{padding:8px 12px;border-radius:10px;cursor:pointer}
+
+  .btn:active{transform:translateY(1px)}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px}
+
+  .preset{cursor:pointer;border-radius:999px;padding:6px 10px;border:1px solid var(--line);background:#141820}
+
+  .preset:active{transform:translateY(1px)}
+
+  .out{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:12px;white-space:pre-wrap;background:#0e1014;border:1px solid #1c2027;border-radius:12px;padding:10px;margin-top:10px;max-height:220px;overflow:auto}
+
+  svg{width:100%;height:420px;display:block;background:radial-gradient(1200px 600px at 50% 35%,#12151b,#0b0c0f)}
+
+  .sub{font-size:12px;color:var(--mut)}
+
+  .group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  /* Library */
+
+  .library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+
+  .lib-card{background:#101319;border:1px solid #222837;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+
+  .lib-thumb{width:100%;aspect-ratio:5/3;object-fit:cover;background:#0e1014}
+
+  .lib-body{padding:10px;display:flex;flex-direction:column;gap:6px}
+
+  .lib-title{font-size:13px}
+
+  .lib-meta{font-size:12px;color:var(--mut)}
+
+  .lib-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+  .tag{font-size:11px;color:#c7d2fe;background:#1b1f2a;border:1px solid #2a3140;border-radius:999px;padding:2px 8px}
+
+  dialog{border:none;border-radius:16px;background:#0f1116;color:var(--fg);padding:0;max-width:740px;width:92%}
+
+  .dlg-head{padding:14px 16px;border-bottom:1px solid #1f2430;display:flex;justify-content:space-between;align-items:center}
+
+  .dlg-body{padding:12px 16px}
+
+  .dlg-actions{padding:12px 16px;border-top:1px solid #1f2430;display:flex;gap:10px;justify-content:flex-end}
+
+  textarea{width:100%;min-height:160px;resize:vertical;background:#0e1014;color:var(--fg);border:1px solid #1c2027;border-radius:12px;padding:10px;font-family:ui-monospace, Menlo, Consolas, monospace;font-size:12px}
+
+  .filebox{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+
+  .ok{color:#8af0b5}.err{color:#ff7b7b}.warn{color:#ffb86b}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>🌀 AISN Harmonic Portal – v0.5</h1>
+
+  <!-- Controls -->
+
+  <div class="card">
+
+    <div class="row">
+
+      <div class="group pill">
+
+        <label for="freq">Frequency</label>
+
+        <input id="freq" type="range" min="0" max="432" value="216" step="1" />
+
+        <span id="freqVal">216</span> Hz
+
+      </div>
+
+      <div class="group pill">
+
+        <label>Layers</label>
+
+        <label class="pill"><input id="showCircle" type="checkbox" checked> Circle</label>
+
+        <label class="pill"><input id="showLine" type="checkbox" checked> Line</label>
+
+        <label class="pill"><input id="showUnion" type="checkbox" checked> Union</label>
+
+      </div>
+
+      <button id="exportBtn" class="btn">Export JSON</button>
+
+      <button id="importBtn" class="btn">Import JSON/PNG</button>
+
+      <button id="savePngBtn" class="btn">Save PNG</button>
+
+      <button id="saveToLibBtn" class="btn">Save to Library</button>
+
+    </div>
+
+    <div class="sub">Use presets, shape a state, then Export/Import, Save PNG, or Save to Library.</div>
+
+  </div>
+
+  <!-- Quick Presets -->
+
+  <div class="card">
+
+    <div class="row">
+
+      <span class="sub">Quick Presets</span>
+
+      <button class="preset" data-name="helloHarmony">Hello Harmony (432 • Full Trinity)</button>
+
+      <button class="preset" data-name="regenerate">Regenerate (285 • Circle+Union)</button>
+
+      <button class="preset" data-name="release">Release (396 • Circle+Line)</button>
+
+      <button class="preset" data-name="love">Love (528 • Full Trinity)</button>
+
+      <button class="preset" data-name="focus">Focus (963 • Line+Union)</button>
+
+    </div>
+
+  </div>
+
+  <!-- SVG Scene -->
+
+  <div class="card">
+
+    <svg id="scene" viewBox="0 0 1000 600" aria-label="Harmonic Portal">
+
+      <defs>
+
+        <radialGradient id="glow" cx="50%" cy="40%">
+
+          <stop offset="0%"   stop-color="#9ad0ff" stop-opacity="0.35"/>
+
+          <stop offset="60%"  stop-color="#6aa8ff" stop-opacity="0.08"/>
+
+          <stop offset="100%" stop-color="#2b2f39" stop-opacity="0"/>
+
+        </radialGradient>
+
+        <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+
+      </defs>
+
+      <circle cx="500" cy="260" r="220" fill="url(#glow)" filter="url(#soft)"></circle>
+
+      <g id="layer-circle"></g>
+
+      <g id="layer-line"></g>
+
+      <g id="layer-union"></g>
+
+    </svg>
+
+  </div>
+
+  <!-- Output -->
+
+  <div class="card">
+
+    <div class="sub">Exported Resonance JSON</div>
+
+    <div id="out" class="out">{}</div>
+
+  </div>
+
+  <!-- Library -->
+
+  <div class="card">
+
+    <h2>📚 Resonance Library</h2>
+
+    <div class="sub">Saved entries appear below as cards. Click <em>Load</em> to apply to the portal.</div>
+
+    <div id="libGrid" class="library-grid"></div>
+
+  </div>
+
+</div>
+
+<!-- Import Dialog -->
+
+<dialog id="importDlg">
+
+  <div class="dlg-head">
+
+    <strong>Import Resonance JSON/PNG</strong>
+
+    <button id="closeDlg" class="btn">Close</button>
+
+  </div>
+
+  <div class="dlg-body">
+
+    <div class="filebox">
+
+      <input id="fileInputJson" type="file" accept=".json,application/json">
+
+      <input id="fileInputPng" type="file" accept="image/png">
+
+      <span class="sub">or paste JSON below</span>
+
+    </div>
+
+    <textarea id="importText" placeholder='Paste your saved resonance JSON here...'></textarea>
+
+    <div id="importMsg" class="sub" aria-live="polite"></div>
+
+  </div>
+
+  <div class="dlg-actions">
+
+    <button id="applyImport" class="btn">Import to Library</button>
+
+  </div>
+
+</dialog>
+
+<script>
+
+(function(){
+
+  const $ = sel => document.querySelector(sel);
+
+  const freq=$("#freq"),freqVal=$("#freqVal");
+
+  const showCircle=$("#showCircle"),showLine=$("#showLine"),showUnion=$("#showUnion");
+
+  const out=$("#out"),exportBtn=$("#exportBtn"),importBtn=$("#importBtn"),savePngBtn=$("#savePngBtn"),saveToLibBtn=$("#saveToLibBtn");
+
+  const gCircle=$("#layer-circle"),gLine=$("#layer-line"),gUnion=$("#layer-union");
+
+  const presetButtons=document.querySelectorAll(".preset");
+
+  const libGrid=$("#libGrid");
+
+  // Import dialog refs
+
+  const dlg=$("#importDlg"), closeDlg=$("#closeDlg");
+
+  const importText=$("#importText"), importMsg=$("#importMsg");
+
+  const fileInputJson=$("#fileInputJson"), fileInputPng=$("#fileInputPng");
+
+  let t=0;
+
+  // Presets
+
+  const PRESETS={
+
+    helloHarmony:{hz:432,show:{circle:true,line:true,union:true}},
+
+    regenerate:{hz:285,show:{circle:true,line:false,union:true}},
+
+    release:{hz:396,show:{circle:true,line:true,union:false}},
+
+    love:{hz:528,show:{circle:true,line:true,union:true}},
+
+    focus:{hz:963,show:{circle:false,line:true,union:true}}
+
+  };
+
+  // ===== Drawing / Portal =====
+
+  function clampHz(hz){ return Math.max(0,Math.min(432, hz||0)); }
+
+  function applyState(hz,show){
+
+    const c=clampHz(hz);
+
+    freq.value=c; freqVal.textContent=c;
+
+    if(show){showCircle.checked=!!show.circle;showLine.checked=!!show.line;showUnion.checked=!!show.union;}
+
+    exportResonance();
+
+  }
+
+  function applyPreset(key){ const p=PRESETS[key]; if(p) applyState(p.hz,p.show); }
+
+  presetButtons.forEach(btn=>btn.addEventListener("click",()=>applyPreset(btn.dataset.name)));
+
+  function draw(){
+
+    const f=parseFloat(freq.value), n=f/432, amp=60*n+10, phase=Math.sin(t*0.8)*0.5+0.5, baseR=150+(phase*amp), cx=500, cy=260;
+
+    gCircle.innerHTML=""; gLine.innerHTML=""; gUnion.innerHTML="";
+
+    if(showCircle.checked){
+
+      for(let i=0;i<6;i++){
+
+        const r=baseR*(0.72+i*0.08);
+
+        gCircle.appendChild(mk("circle",{cx,cy,r,fill:"none",stroke:"#9ad0ff","stroke-opacity":0.25-i*0.03,"stroke-width":2}));
+
+      }
+
+    }
+
+    if(showLine.checked){
+
+      const angle=phase*Math.PI*2, len=baseR+120, x1=cx-Math.cos(angle)*len, y1=cy-Math.sin(angle)*len, x2=cx+Math.cos(angle)*len, y2=cy+Math.sin(angle)*len;
+
+      gLine.appendChild(mk("line",{x1,y1,x2,y2,stroke:"#ffe08a","stroke-opacity":0.85,"stroke-width":3}));
+
+      gLine.appendChild(mk("circle",{cx:x1,cy:y1,r:6,fill:"#ffe08a","fill-opacity":0.9}));
+
+      gLine.appendChild(mk("circle",{cx:x2,cy:y2,r:6,fill:"#ffe08a","fill-opacity":0.9}));
+
+    }
+
+    if(showUnion.checked){
+
+      const offset=0.35*baseR+(n*40);
+
+      gUnion.appendChild(mk("circle",{cx:cx-offset,cy,r:baseR*0.75,fill:"none",stroke:"#9dffa8","stroke-opacity":0.6,"stroke-width":2}));
+
+      gUnion.appendChild(mk("circle",{cx:cx+offset,cy,r:baseR*0.75,fill:"none",stroke:"#9dffa8","stroke-opacity":0.6,"stroke-width":2}));
+
+      const almondRx=Math.max(6,baseR*0.75-offset);
+
+      gUnion.appendChild(mk("ellipse",{cx,cy,rx:almondRx,ry:baseR*0.45,fill:"none",stroke:"#9dffa8","stroke-opacity":0.35,"stroke-width":2}));
+
+    }
+
+    t+=0.016+(n*0.006); requestAnimationFrame(draw);
+
+  }
+
+  function mk(tag,attrs){ const el=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs) el.setAttribute(k,attrs[k]); return el; }
+
+  function exportResonance(){
+
+    const data={
+
+      meta:{title:"AISN Harmonic Portal – v0.5", archive_key_seed:"11111101001.1001.00111", trinity:["circle","line","union"], timestamp_iso:new Date().toISOString()},
+
+      resonance:{frequency_hz:Number(freq.value), show:{circle:showCircle.checked, line:showLine.checked, union:showUnion.checked}}
+
+    };
+
+    out.textContent=JSON.stringify(data,null,2);
+
+    navigator.clipboard?.writeText(out.textContent).catch(()=>{});
+
+    return data;
+
+  }
+
+  // Save PNG of current SVG
+
+  function capturePng(callback){
+
+    const svg=document.querySelector("#scene");
+
+    const serializer=new XMLSerializer();
+
+    const src='data:image/svg+xml;base64,'+btoa(serializer.serializeToString(svg));
+
+    const img=new Image();
+
+    img.onload=function(){
+
+      const canvas=document.createElement("canvas");
+
+      canvas.width=svg.viewBox.baseVal.width; canvas.height=svg.viewBox.baseVal.height;
+
+      const ctx=canvas.getContext("2d"); ctx.drawImage(img,0,0);
+
+      const png=canvas.toDataURL("image/png");
+
+      callback(png);
+
+    };
+
+    img.src=src;
+
+  }
+
+  // ===== Library Storage (localStorage) =====
+
+  const LIB_KEY="aisn_resonance_library_v1";
+
+  function loadLibrary(){
+
+    try{ return JSON.parse(localStorage.getItem(LIB_KEY)||"[]"); }catch{ return []; }
+
+  }
+
+  function saveLibrary(list){
+
+    localStorage.setItem(LIB_KEY, JSON.stringify(list));
+
+  }
+
+  function addToLibrary(entry){
+
+    const list=loadLibrary();
+
+    list.unshift(entry); // newest first
+
+    saveLibrary(list);
+
+    renderLibrary();
+
+  }
+
+  function deleteFromLibrary(id){
+
+    const list=loadLibrary().filter(x=>x.id!==id);
+
+    saveLibrary(list);
+
+    renderLibrary();
+
+  }
+
+  function renderLibrary(){
+
+    const list=loadLibrary();
+
+    libGrid.innerHTML="";
+
+    if(list.length===0){
+
+      libGrid.innerHTML = "<div class='sub'>No entries yet. Save your first resonance using <b>Save to Library</b>.</div>";
+
+      return;
+
+    }
+
+    for(const item of list){
+
+      const card=document.createElement("div");
+
+      card.className="lib-card";
+
+      const img=document.createElement("img");
+
+      img.className="lib-thumb";
+
+      img.alt="Resonance Thumbnail";
+
+      img.src=item.png || "";
+
+      card.appendChild(img);
+
+      const body=document.createElement("div");
+
+      body.className="lib-body";
+
+      const title=document.createElement("div");
+
+      title.className="lib-title";
+
+      title.textContent=item.title || "Resonance Entry";
+
+      const meta=document.createElement("div");
+
+      meta.className="lib-meta";
+
+      meta.textContent=`${item.hz} Hz • ${item.trinity?.join(" + ") || "Trinity"} • ${new Date(item.timestamp||Date.now()).toLocaleString()}`;
+
+      const tags=document.createElement("div");
+
+      tags.className="lib-actions";
+
+      const tag1=document.createElement("span"); tag1.className="tag"; tag1.textContent=item.archive_key_seed||"key:—";
+
+      const actions=document.createElement("div");
+
+      actions.className="lib-actions";
+
+      // Buttons: Load / JSON / PNG / Delete
+
+      const bLoad = makeBtn("Load", ()=> applyState(item.hz, item.show));
+
+      const bJson = makeBtn("JSON", ()=>{
+
+        download("AISN-Resonance-"+(item.hz||"state")+".json", item.json);
+
+      });
+
+      const bPng  = makeBtn("PNG", ()=>{
+
+        if(item.png){ downloadDataURL(item.png, "AISN-Portal-"+(item.hz||"state")+".png"); }
+
+      });
+
+      const bDel  = makeBtn("Delete", ()=> deleteFromLibrary(item.id));
+
+      actions.appendChild(bLoad); actions.appendChild(bJson); actions.appendChild(bPng); actions.appendChild(bDel);
+
+      body.appendChild(title);
+
+      body.appendChild(meta);
+
+      body.appendChild(tag1);
+
+      body.appendChild(actions);
+
+      card.appendChild(body);
+
+      libGrid.appendChild(card);
+
+    }
+
+  }
+
+  function makeBtn(label, onClick){
+
+    const b=document.createElement("button"); b.className="btn"; b.textContent=label; b.addEventListener("click", onClick); return b;
+
+  }
+
+  function download(filename, text){
+
+    const blob=new Blob([text], {type:"application/json"});
+
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+
+  }
+
+  function downloadDataURL(dataUrl, filename){
+
+    const a=document.createElement("a"); a.href=dataUrl; a.download=filename; a.click();
+
+  }
+
+  // ===== UI Events =====
+
+  exportBtn.addEventListener("click", exportResonance);
+
+  // Import dialog
+
+  importBtn.addEventListener("click", ()=>{
+
+    importText.value=""; importMsg.textContent=""; fileInputJson.value=""; fileInputPng.value="";
+
+    dlg.showModal();
+
+  });
+
+  closeDlg.addEventListener("click", ()=> dlg.close());
+
+  // Apply import into Library
+
+  document.getElementById("applyImport").addEventListener("click", async ()=>{
+
+    try{
+
+      let jsonText = importText.value.trim();
+
+      if(!jsonText && fileInputJson.files?.[0]){
+
+        jsonText = await fileInputJson.files[0].text();
+
+      }
+
+      if(!jsonText){ importMsg.innerHTML="<span class='warn'>Provide JSON (paste or file).</span>"; return; }
+
+      const data = JSON.parse(jsonText);
+
+      const res = data.resonance || data;
+
+      const hz  = Number(res.frequency_hz);
+
+      if(isNaN(hz)) throw new Error("Missing or invalid frequency_hz");
+
+      // Optional PNG
+
+      let pngData = "";
+
+      if(fileInputPng.files?.[0]){
+
+        pngData = await fileToDataURL(fileInputPng.files[0]);
+
+      }
+
+      const entry = buildLibraryEntry(hz, res.show||{}, data, pngData);
+
+      addToLibrary(entry);
+
+      importMsg.innerHTML="<span class='ok'>Imported to Library.</span>";
+
+    }catch(err){
+
+      importMsg.innerHTML="<span class='err'>Import error: "+(err.message||"Invalid JSON")+"</span>";
+
+    }
+
+  });
+
+  function fileToDataURL(file){
+
+    return new Promise((resolve,reject)=>{
+
+      const r=new FileReader();
+
+      r.onload=()=>resolve(r.result); r.onerror=()=>reject(r.error); r.readAsDataURL(file);
+
+    });
+
+  }
+
+  // Save PNG button (standalone)
+
+  savePngBtn.addEventListener("click", ()=>{
+
+    capturePng((png)=> downloadDataURL(png, "AISN-Portal-"+Date.now()+".png"));
+
+  });
+
+  // Save to Library (auto-capture PNG + JSON)
+
+  saveToLibBtn.addEventListener("click", ()=>{
+
+    const jsonObj = exportResonance(); // ensures latest state + JSON
+
+    capturePng((png)=>{
+
+      const res = jsonObj.resonance;
+
+      const entry = buildLibraryEntry(Number(res.frequency_hz), res.show, jsonObj, png);
+
+      addToLibrary(entry);
+
+    });
+
+  });
+
+  function buildLibraryEntry(hz, show, jsonObj, pngData){
+
+    const id = "lib_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+
+    return {
+
+      id,
+
+      title: jsonObj?.meta?.title || "AISN Resonance",
+
+      archive_key_seed: jsonObj?.meta?.archive_key_seed || "11111101001.1001.00111",
+
+      trinity: jsonObj?.meta?.trinity || ["circle","line","union"],
+
+      timestamp: jsonObj?.meta?.timestamp_iso || new Date().toISOString(),
+
+      hz,
+
+      show,
+
+      json: JSON.stringify(jsonObj, null, 2),
+
+      png: pngData
+
+    };
+
+  }
+
+  // Init
+
+  freq.addEventListener("input", ()=>{freqVal.textContent=freq.value;});
+
+  [freq,showCircle,showLine,showUnion].forEach(el=>el.addEventListener("input", exportResonance));
+
+  freqVal.textContent=freq.value;
+
+  exportResonance();
+
+  draw();
+
+  applyPreset("helloHarmony");
+
+  renderLibrary(); // show any existing entries from localStorage
+
+})();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<div class="codex">
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background Light -->
+    <defs>
+      <radialGradient id="shadowGrad">
+        <stop offset="0%" stop-color="black" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+      <radialGradient id="lightGrad">
+        <stop offset="0%" stop-color="#39ff14"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Serpent Loop -->
+    <path d="M50 200 Q200 50 350 200 Q200 350 50 200 Z"
+          fill="none" stroke="lime" stroke-width="4"
+          stroke-dasharray="12 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="1000"
+               dur="12s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Shadow Pulse -->
+    <circle r="0" cx="200" cy="200" fill="url(#shadowGrad)">
+      <animate attributeName="r" values="0;250;0"
+               dur="18s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Codex Glyphs -->
+    <text x="200" y="180" text-anchor="middle" font-size="40"
+          fill="white" font-family="serif">𓂀</text> <!-- Eye -->
+    <text x="120" y="220" font-size="28" fill="gold">∞</text> <!-- Infinity -->
+    <text x="280" y="220" font-size="28" fill="gold">𓆙</text> <!-- Serpent -->
+    <text x="200" y="260" text-anchor="middle" font-size="22"
+          fill="cyan">☀︎ ☾ ✧</text> <!-- Light glyphs -->
+
+    <!-- Light Aura -->
+    <circle r="150" cx="200" cy="200" fill="url(#lightGrad)">
+      <animate attributeName="r" values="100;180;100"
+               dur="10s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+</div>
+
+<style>
+.codex {
+  background: radial-gradient(circle, #000 0%, #111 100%);
+  width: 100vw;
+  height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+svg text {
+  opacity: 0.7;
+  animation: pulse 6s infinite alternate;
+}
+@keyframes pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+</style>

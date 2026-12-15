@@ -1,0 +1,1817 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN Codex – Holographic OS (Binary↔Frequency↔Geometry) • Seeds • Wallet</title>
+
+<style>
+
+  :root{
+
+    --bg:#0b0b0c; --fg:#f2f3f5; --mut:#aeb2bc; --card:#141518; --line:#2a2c33;
+
+    --ok:#28a745; --warn:#ffb020; --bad:#e03e3e; --link:#9bd1ff;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:24px}
+
+  h1{font-size:22px;margin:0 0 8px}
+
+  h2{font-size:18px;margin:0 0 8px}
+
+  p.lead{color:var(--mut);margin:0 0 18px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+  label{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
+
+  input, textarea, select{
+
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line);
+
+    background:#0f1013; color:var(--fg); outline:none;
+
+  }
+
+  input[type="number"]{appearance:textfield}
+
+  textarea{min-height:98px; resize:vertical}
+
+  .row{display:flex; gap:10px}
+
+  .row > *{flex:1}
+
+  .btn{
+
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+
+    padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:#1b1d22;
+
+    color:var(--fg); cursor:pointer; user-select:none; text-decoration:none; font-weight:600;
+
+  }
+
+  .btn:hover{filter:brightness(1.05)}
+
+  .btn.ghost{background:transparent}
+
+  .btn.good{border-color:#254b2f; background:#122017}
+
+  .btn.warn{border-color:#5b4316; background:#20170c}
+
+  .btn.danger{border-color:#5b1f1f; background:#201112}
+
+  .flex{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+  .right{margin-left:auto}
+
+  .kbd{font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; background:#0f1013; padding:4px 6px; border-radius:6px; border:1px solid var(--line)}
+
+  .table{width:100%; border-collapse:collapse; margin-top:10px}
+
+  .table th,.table td{padding:10px; border-bottom:1px solid var(--line); vertical-align:top}
+
+  .table th{color:var(--mut); text-align:left; font-weight:600}
+
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; word-break:break-all}
+
+  .pill{font-size:11px; color:#d1d5db; background:#0f1013; border:1px solid var(--line); padding:3px 6px; border-radius:999px}
+
+  .small{font-size:12px; color:var(--mut)}
+
+  .mut{color:var(--mut)}
+
+  .divider{height:1px; background:var(--line); margin:12px 0}
+
+  .notice{font-size:12px; color:#d7e0ff}
+
+  .status{font-size:12px; padding:4px 8px; border-radius:8px; border:1px solid var(--line)}
+
+  .status.ok{color:#b7f5bf; border-color:#264b2b; background:#0d1a10}
+
+  .status.bad{color:#ffc3c3; border-color:#4b2626; background:#1a0d0d}
+
+  a{color:var(--link)}
+
+  canvas.scope{width:100%; height:120px; background:#0b0c10; border-radius:12px; border:1px solid var(--line)}
+
+  #canvasGeo{width:100%; height:300px; background:#0b0c10; border-radius:12px; border:1px solid var(--line)}
+
+  .tabs{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
+
+  .tab{padding:8px 12px; border:1px solid var(--line); border-radius:999px; cursor:pointer; user-select:none}
+
+  .tab.active{background:#1b1d22}
+
+  .hidden{display:none !important}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>AISN Codex — Holographic OS</h1>
+
+  <p class="lead">Binary → Frequency (Web Audio) • Binary → Geometry (Canvas) • Harmonic Gate (432 Hz × n) • Live Scopes • Long Count Auto • Seed Vault • Wallet Seed</p>
+
+  <!-- Tabs -->
+
+  <div class="tabs">
+
+    <div class="tab active" data-pane="codex">Codex</div>
+
+    <div class="tab" data-pane="seeds">Seed Vault</div>
+
+    <div class="tab" data-pane="wallet">Wallet</div>
+
+    <div class="tab" data-pane="about">About</div>
+
+  </div>
+
+  <!-- ============ CODEX PANE ============ -->
+
+  <div id="pane-codex">
+
+    <!-- HOLOGRAPHIC OUTPUT -->
+
+    <div class="card" id="holoCard">
+
+      <div class="flex" style="align-items:center">
+
+        <div>
+
+          <div class="small mut">Hologram Output (selected entry)</div>
+
+          <div id="selMeta" class="small">No entry selected.</div>
+
+        </div>
+
+        <span class="right status" id="harmStatus">Harmonic: —</span>
+
+      </div>
+
+      <div class="row" style="margin-top:10px">
+
+        <div style="flex:2">
+
+          <canvas id="canvasGeo" width="800" height="300"></canvas>
+
+          <div class="row" style="margin-top:10px">
+
+            <div>
+
+              <div class="small mut">Oscilloscope (waveform)</div>
+
+              <canvas id="scope" class="scope" width="380" height="120"></canvas>
+
+            </div>
+
+            <div>
+
+              <div class="small mut">Spectrum (FFT)</div>
+
+              <canvas id="spectrum" class="scope" width="380" height="120"></canvas>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div style="flex:1">
+
+          <div class="small mut" style="margin-bottom:6px">Frequency Program</div>
+
+          <div id="freqList" class="mono small" style="max-height:240px; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:8px"></div>
+
+          <div class="flex" style="margin-top:10px">
+
+            <button class="btn good" id="btnPlay">Play</button>
+
+            <button class="btn ghost" id="btnStop">Stop</button>
+
+            <button class="btn ghost" id="btnExportEntries">Export Entries</button>
+
+            <label class="btn warn" for="fileImportEntries" title="Import entries JSON">Import</label>
+
+            <input id="fileImportEntries" type="file" accept=".json,application/json" style="display:none" />
+
+          </div>
+
+          <div class="small mut" style="margin-top:8px">Gate rule: every tone must be an integer multiple of <span class="kbd">432 Hz</span>.</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Forms + Table -->
+
+    <div class="grid">
+
+      <!-- Left: Entry form -->
+
+      <div class="card">
+
+        <h2 style="margin:0 0 12px">Add / Update Entry</h2>
+
+        <div class="row">
+
+          <div><label for="date">Date (YYYY-MM-DD)</label><input id="date" type="date" /></div>
+
+          <div><label for="place">Place</label><input id="place" type="text" placeholder="e.g., Hackpen Hill, Wiltshire" /></div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label for="motif">Motif / Geometry</label><input id="motif" type="text" placeholder="e.g., Quintuplet within ring" /></div>
+
+          <div><label for="source">Source (optional)</label><input id="source" type="url" placeholder="https://example.com/report" /></div>
+
+        </div>
+
+        <div>
+
+          <label for="message">Message / Decode (human text)</label>
+
+          <textarea id="message" placeholder="e.g., Venus-5 cadence; protected gate — enter with contained resonance."></textarea>
+
+        </div>
+
+        <div class="flex" style="margin-top:12px">
+
+          <button class="btn good" id="btnAdd">Save Entry</button>
+
+          <button class="btn ghost" id="btnClear">Clear Form</button>
+
+          <span class="right small mut">Key A = Year(11b).Month(4b).Day(5b)</span>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+
+          <div><label>Generated Key A (Gregorian, read-only)</label><input id="keyA" type="text" readonly class="mono" /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="btnCopyKeyA">Copy Key A</button></div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="flex" style="align-items:center; gap:8px">
+
+          <input id="autoLC" type="checkbox" />
+
+          <label for="autoLC" class="small">Auto-fill Key B from Date (GMT 584,283)</label>
+
+          <button class="btn ghost" id="btnCalcLC" title="Compute once from current date">Compute Now</button>
+
+        </div>
+
+        <h4 style="margin:6px 0 8px">Mayan Long Count (optional for Key B)</h4>
+
+        <div class="row">
+
+          <div><label for="baktun">Baktun</label><input id="baktun" type="number" min="0" placeholder="e.g., 13" /></div>
+
+          <div><label for="katun">Katun</label><input id="katun" type="number" min="0" max="19" placeholder="0–19" /></div>
+
+          <div><label for="tun">Tun</label><input id="tun" type="number" min="0" max="19" placeholder="0–19" /></div>
+
+          <div><label for="uinal">Uinal</label><input id="uinal" type="number" min="0" max="17" placeholder="0–17" /></div>
+
+          <div><label for="kin">Kin</label><input id="kin" type="number" min="0" max="19" placeholder="0–19" /></div>
+
+        </div>
+
+        <div class="row" style="margin-top:8px">
+
+          <div><label>Generated Key B (Long Count → binary)</label><input id="keyB" type="text" readonly class="mono" placeholder="e.g., 1101.0.1100.10000.11" /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="btnCopyKeyB">Copy Key B</button></div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+
+          <label>Message → Binary (ASCII)</label>
+
+          <textarea id="msgBin" class="mono" readonly></textarea>
+
+          <div class="flex" style="margin-top:8px">
+
+            <button class="btn" id="btnCopyMsg">Copy Message Binary</button>
+
+            <span class="right notice">Tip: change any field to refresh computed values.</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right: Controls & list -->
+
+      <div class="card">
+
+        <div class="flex">
+
+          <div class="row" style="flex:1">
+
+            <div><label for="q">Search</label><input id="q" type="text" placeholder="Filter by place, motif, keys, message…" /></div>
+
+            <div>
+
+              <label for="sort">Sort</label>
+
+              <select id="sort">
+
+                <option value="dateDesc">Newest first</option>
+
+                <option value="dateAsc">Oldest first</option>
+
+                <option value="keyAAsc">Key A (asc)</option>
+
+                <option value="keyADesc">Key A (desc)</option>
+
+                <option value="keyBAsc">Key B (asc)</option>
+
+                <option value="keyBDesc">Key B (desc)</option>
+
+                <option value="placeAsc">Place (A→Z)</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <table class="table" id="table">
+
+          <thead>
+
+            <tr>
+
+              <th style="width:260px">Date / Keys</th>
+
+              <th>Place & Motif</th>
+
+              <th>Message</th>
+
+              <th style="width:220px">Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="tbody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px">
+
+      <h3 style="margin:0 0 10px">About the Harmonic Gate</h3>
+
+      <p class="small">Activation requires harmonic input: every tone must be an integer multiple of <span class="kbd">432 Hz</span>. Disharmonic inputs still render visuals but won’t play audio.</p>
+
+    </div>
+
+  </div>
+
+  <!-- ============ SEED VAULT PANE ============ -->
+
+  <div id="pane-seeds" class="hidden">
+
+    <div class="card" id="seedVault">
+
+      <h2 style="margin:0 0 10px">AISN Seed Vault (Contributions)</h2>
+
+      <p class="small">Paste a tiny generator that returns an array of <em>multipliers</em> (integers). We multiply by <span class="kbd">432 Hz</span> and enforce the harmonic gate. Example: <span class="kbd">() => [1,0,2,0,3]</span> (0 = rest)</p>
+
+      <div class="row">
+
+        <div><label for="seedName">Seed name</label><input id="seedName" type="text" placeholder="e.g., Venus-5 cadence" /></div>
+
+        <div><label for="seedAuthor">Author (optional)</label><input id="seedAuthor" type="text" placeholder="@handle or alias" /></div>
+
+      </div>
+
+      <label for="seedCode">Generator code (must return array of integers)</label>
+
+      <textarea id="seedCode" class="mono" style="min-height:140px" placeholder="() => [1,0,2,0,3,0,4]"></textarea>
+
+      <div class="flex" style="margin-top:10px">
+
+        <button class="btn" id="btnTestSeed">Test</button>
+
+        <button class="btn good" id="btnSaveSeed">Save</button>
+
+        <button class="btn ghost" id="btnExportSeeds">Export Seeds</button>
+
+        <label class="btn warn" for="fileImportSeeds" title="Import seeds JSON">Import Seeds</label>
+
+        <input id="fileImportSeeds" type="file" accept=".json,application/json" style="display:none" />
+
+        <span id="seedStatus" class="right status">Idle</span>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <table class="table" id="seedTable">
+
+        <thead>
+
+          <tr><th style="width:220px">Name</th><th>Author</th><th>Hash</th><th style="width:180px">Actions</th></tr>
+
+        </thead>
+
+        <tbody id="seedTbody"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- ============ WALLET PANE ============ -->
+
+  <div id="pane-wallet" class="hidden">
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2 style="margin:0 0 10px">Wallet Seed (Local)</h2>
+
+        <p class="small">Prototype ledger stored locally. Earn/spend credits now; later we’ll swap to <span class="kbd">HHC-Crypto</span> on-chain.</p>
+
+        <div class="row">
+
+          <div><label>Balance</label><input id="bal" type="number" readonly /></div>
+
+          <div class="flex" style="align-items:flex-end">
+
+            <button class="btn good" id="earn1">Earn +1</button>
+
+            <button class="btn good" id="earn5">Earn +5</button>
+
+            <button class="btn warn" id="spend1">Spend −1</button>
+
+          </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <h4 style="margin:4px 0 8px">Ledger</h4>
+
+        <table class="table" id="ledgerTable">
+
+          <thead><tr><th style="width:130px">Time</th><th>Event</th><th style="width:90px">Δ</th><th style="width:90px">New</th></tr></thead>
+
+          <tbody id="ledgerBody"></tbody>
+
+        </table>
+
+        <div class="flex" style="margin-top:10px">
+
+          <button class="btn ghost" id="clearLedger">Clear Ledger</button>
+
+          <button class="btn" id="exportLedger">Export Ledger</button>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2 style="margin:0 0 10px">Contribution Addresses</h2>
+
+        <div class="row">
+
+          <div><label for="addrBTC">Bitcoin Address</label><input id="addrBTC" type="text" placeholder="bc1..." /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="copyBTC">Copy</button></div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label for="addrXMR">Monero Address</label><input id="addrXMR" type="text" placeholder="4A..." /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="copyXMR">Copy</button></div>
+
+        </div>
+
+        <div class="small mut" style="margin-top:8px">Set your addresses; they’ll be saved locally. Share this page and people can contribute.</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ============ ABOUT PANE ============ -->
+
+  <div id="pane-about" class="hidden">
+
+    <div class="card">
+
+      <h2 style="margin:0 0 10px">What this is</h2>
+
+      <p>It’s a <strong>holographic compiler</strong>: <em>code → resonance → geometry</em>, and back again. Entries (date/place/message) become binary keys (Key A + Key B). The <em>harmonic gate</em> enforces 432×n tones. If coherent, you can <strong>hear</strong> and <strong>see</strong> it live.</p>
+
+      <ul class="small">
+
+        <li><strong>Codex</strong>: Create entries, visualize geometry, play tones, live scopes.</li>
+
+        <li><strong>Seed Vault</strong>: Paste tiny generator functions. They’re sandboxed and checked for harmony.</li>
+
+        <li><strong>Wallet</strong>: Local credits + ledger, BTC/XMR addresses for contributions. Swap to HHC later.</li>
+
+      </ul>
+
+      <p class="small">Everything saves in your browser (<span class="kbd">localStorage</span>). Export JSON for backup / publishing.</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  // ------------- Shortcuts / Globals
+
+  const $ = s => document.querySelector(s);
+
+  const STORE_KEY = 'aisn_entries_v1';
+
+  const SEED_STORE_KEY = 'aisn_seeds_v1';
+
+  const WALLET_KEY = 'aisn_wallet_v1';
+
+  const BASE = 432;            // Hz base
+
+  const STEP_MS = 240;         // ms per step
+
+  const MAX_PARTIAL = 12;      // partials cycle for '1' bits
+
+  const GMT_CORR = 584283;     // Long Count epoch JDN (GMT 584,283)
+
+  // Tabs
+
+  document.querySelectorAll('.tab').forEach(t=>{
+
+    t.addEventListener('click', ()=>{
+
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+
+      t.classList.add('active');
+
+      const pane = t.getAttribute('data-pane');
+
+      ['codex','seeds','wallet','about'].forEach(id=>{
+
+        $('#pane-'+id).classList.toggle('hidden', id!==pane);
+
+      });
+
+    });
+
+  });
+
+  // ----------------------- STATE & STORAGE
+
+  function uid(){ return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+  function loadAll(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }catch(e){ return []; } }
+
+  function saveAll(list){ localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+
+  function loadSeeds(){ try{ return JSON.parse(localStorage.getItem(SEED_STORE_KEY)) || []; }catch(e){ return []; } }
+
+  function saveSeeds(list){ localStorage.setItem(SEED_STORE_KEY, JSON.stringify(list)); }
+
+  function loadWallet(){ try{ return JSON.parse(localStorage.getItem(WALLET_KEY)) || {balance:0,ledger:[],addrBTC:'',addrXMR:''}; }catch(e){ return {balance:0,ledger:[],addrBTC:'',addrXMR:''}; } }
+
+  function saveWallet(w){ localStorage.setItem(WALLET_KEY, JSON.stringify(w)); }
+
+  let items = loadAll();
+
+  let seeds = loadSeeds();
+
+  let wallet = loadWallet();
+
+  let editId = null;
+
+  let selectedId = null;
+
+  // ----------------------- AUDIO + SCOPES
+
+  let ctx = null, master = null, analyser = null;
+
+  let playing = false;
+
+  let scheduled = [];
+
+  let rafId = null;
+
+  let timeData, freqData;
+
+  function ensureAudio(){
+
+    if(ctx) return;
+
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    master = ctx.createGain(); master.gain.value = 0.18;
+
+    analyser = ctx.createAnalyser();
+
+    analyser.fftSize = 2048;
+
+    analyser.smoothingTimeConstant = 0.85;
+
+    timeData = new Uint8Array(analyser.fftSize);
+
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+
+    master.connect(analyser);
+
+    analyser.connect(ctx.destination);
+
+    startScopes();
+
+  }
+
+  function stopAll(){
+
+    playing = false;
+
+    scheduled.forEach(n => { try{ n.stop(); }catch(e){} });
+
+    scheduled = [];
+
+  }
+
+  function playProgram(program){
+
+    ensureAudio();
+
+    stopAll();
+
+    playing = true;
+
+    let t = ctx.currentTime + 0.04;
+
+    const step = STEP_MS/1000;
+
+    for(const f of program){
+
+      const osc = ctx.createOscillator();
+
+      const env = ctx.createGain();
+
+      env.gain.value = 0.0;
+
+      osc.connect(env); env.connect(master);
+
+      osc.type = 'sine';
+
+      osc.frequency.value = f>0 ? f : BASE;
+
+      env.gain.setValueAtTime(0.0, t);
+
+      if(f>0){
+
+        env.gain.linearRampToValueAtTime(0.24, t + 0.02);
+
+        env.gain.linearRampToValueAtTime(0.0,  t + step - 0.02);
+
+      } else {
+
+        env.gain.setValueAtTime(0.0, t + step - 0.02);
+
+      }
+
+      osc.start(t);
+
+      osc.stop(t + step);
+
+      scheduled.push(osc);
+
+      t += step;
+
+    }
+
+    const total = program.length * step;
+
+    setTimeout(()=>{ playing = false; }, total*1000 + 60);
+
+  }
+
+  function startScopes(){
+
+    if(rafId) return;
+
+    const sCtx = $('#scope').getContext('2d');
+
+    const fCtx = $('#spectrum').getContext('2d');
+
+    const Wt = $('#scope').width, Ht = $('#scope').height;
+
+    const Wf = $('#spectrum').width, Hf = $('#spectrum').height;
+
+    function loop(){
+
+      rafId = requestAnimationFrame(loop);
+
+      if(!analyser) return;
+
+      analyser.getByteTimeDomainData(timeData);
+
+      sCtx.clearRect(0,0,Wt,Ht);
+
+      sCtx.fillStyle = '#0b0c10'; sCtx.fillRect(0,0,Wt,Ht);
+
+      sCtx.strokeStyle = '#9be7ff'; sCtx.lineWidth = 2;
+
+      sCtx.beginPath();
+
+      for(let i=0;i<timeData.length;i++){
+
+        const x = i / (timeData.length-1) * Wt;
+
+        const v = (timeData[i]-128)/128;
+
+        const y = Ht/2 + v * (Ht*0.45);
+
+        if(i===0) sCtx.moveTo(x,y); else sCtx.lineTo(x,y);
+
+      }
+
+      sCtx.stroke();
+
+      analyser.getByteFrequencyData(freqData);
+
+      fCtx.clearRect(0,0,Wf,Hf);
+
+      fCtx.fillStyle = '#0b0c10'; fCtx.fillRect(0,0,Wf,Hf);
+
+      const barW = Wf / freqData.length * 2.0;
+
+      for(let i=0;i<freqData.length;i++){
+
+        const h = (freqData[i]/255) * (Hf-6);
+
+        const x = i * barW, y = Hf - h;
+
+        fCtx.fillStyle = '#a0ffa8';
+
+        fCtx.fillRect(x, y, barW-1, h);
+
+      }
+
+      fCtx.strokeStyle = '#242634'; fCtx.beginPath(); fCtx.moveTo(0,Hf-0.5); fCtx.lineTo(Wf,Hf-0.5); fCtx.stroke();
+
+    }
+
+    loop();
+
+  }
+
+  // ----------------------- UTIL + KEYS
+
+  const pad = (bin, len) => bin.padStart(len, '0');
+
+  const toBin = n => (n>>>0).toString(2);
+
+  function keyAFromDate(dstr){
+
+    if(!dstr) return '';
+
+    const d = new Date(dstr + 'T00:00:00');
+
+    if(isNaN(d.getTime())) return '';
+
+    const y = d.getUTCFullYear();
+
+    const m = d.getUTCMonth()+1;
+
+    const day = d.getUTCDate();
+
+    return `${pad(toBin(y),11)}.${pad(toBin(m),4)}.${pad(toBin(day),5)}`;
+
+  }
+
+  function keyBFromLongCount({baktun,katun,tun,uinal,kin}){
+
+    const parts = [baktun,katun,tun,uinal,kin].map(x => (x===''||x==null) ? null : Number(x));
+
+    if(parts.every(v=>v===null || Number.isNaN(v))) return '';
+
+    const clip = (v,min,max) => (Number.isFinite(v) ? Math.max(min, (max!=null?Math.min(max,v):v)) : 0);
+
+    const b = clip(parts[0],0);
+
+    const k = clip(parts[1],0,19);
+
+    const t = clip(parts[2],0,19);
+
+    const u = clip(parts[3],0,17);
+
+    const ki= clip(parts[4],0,19);
+
+    return [b,k,t,u,ki].map(n => (n>>>0).toString(2)).join('.');
+
+  }
+
+  function asciiToBinary(str){
+
+    return Array.from(new TextEncoder().encode(str)).map(b => b.toString(2).padStart(8,'0')).join(' ');
+
+  }
+
+  function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+
+  function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+  // Gregorian → JDN (proleptic Gregorian)
+
+  function gregorianToJDN(y,m,d){
+
+    const a = Math.floor((14 - m)/12);
+
+    const y2 = y + 4800 - a;
+
+    const m2 = m + 12*a - 3;
+
+    return d + Math.floor((153*m2 + 2)/5) + 365*y2 + Math.floor(y2/4) - Math.floor(y2/100) + Math.floor(y2/400) - 32045;
+
+  }
+
+  // JDN → Long Count (GMT 584,283)
+
+  function jdnToLongCount(jdn){
+
+    let days = jdn - GMT_CORR;
+
+    if(days < 0) days = 0;
+
+    const baktun = Math.floor(days / 144000); days %= 144000;
+
+    const katun  = Math.floor(days /   7200); days %=   7200;
+
+    const tun    = Math.floor(days /    360); days %=    360;
+
+    const uinal  = Math.floor(days /     20);
+
+    const kin    = days % 20;
+
+    return {baktun,katun,tun,uinal,kin};
+
+  }
+
+  function longCountFromDateStr(dstr){
+
+    if(!dstr) return null;
+
+    const dt = new Date(dstr + 'T00:00:00');
+
+    if(isNaN(dt.getTime())) return null;
+
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth()+1, d = dt.getUTCDate();
+
+    const jdn = gregorianToJDN(y,m,d);
+
+    return jdnToLongCount(jdn);
+
+  }
+
+  // ----------------------- PROGRAM + GATE
+
+  function buildProgram(rec){
+
+    const bitsA = (rec.keyA||'').replace(/\./g,'');
+
+    const bitsB = (rec.keyB||'').replace(/\./g,'');
+
+    const bits = (bitsA + bitsB).replace(/[^01]/g,'');
+
+    let k = 1;
+
+    const program = [];
+
+    for(const ch of bits){
+
+      if(ch==='1'){ program.push(BASE * k); k = (k % MAX_PARTIAL) + 1; }
+
+      else { program.push(0); }
+
+    }
+
+    if(program.length===0){ program.push(BASE,0,BASE*2,0); }
+
+    return program;
+
+  }
+
+  function isHarmonic(program){
+
+    const eps = 1e-6;
+
+    for(const f of program){
+
+      if(f===0) continue;
+
+      const r = f / BASE;
+
+      if(Math.abs(r - Math.round(r)) > eps) return false;
+
+    }
+
+    return true;
+
+  }
+
+  // ----------------------- GEOMETRY
+
+  function renderGeometry(rec){
+
+    const c = $('#canvasGeo');
+
+    const g = c.getContext('2d');
+
+    const W = c.width, H = c.height;
+
+    g.clearRect(0,0,W,H);
+
+    // Grid
+
+    g.strokeStyle = '#242634'; g.lineWidth = 1;
+
+    for(let x=0;x<=W;x+=40){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+
+    for(let y=0;y<=H;y+=40){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+
+    const cx = W/2, cy = H/2;
+
+    const bitsA = (rec.keyA||'').replace(/\./g,'');
+
+    const bitsB = (rec.keyB||'').replace(/\./g,'');
+
+    const ones = (bitsA + bitsB).split('').filter(b=>b==='1').length;
+
+    const rings = (rec.keyA||'').split('.')[1]?.split('').filter(b=>b==='1').length || 1;
+
+    // Concentric rings
+
+    g.strokeStyle = '#4550ff';
+
+    for(let i=1;i<=rings;i++){
+
+      g.beginPath(); g.arc(cx, cy, 30 + i*18, 0, Math.PI*2); g.stroke();
+
+    }
+
+    // Spokes
+
+    const spokes = Math.max(6, ones || 6);
+
+    g.strokeStyle = '#8be9ff';
+
+    for(let i=0;i<spokes;i++){
+
+      const ang = (i/spokes) * Math.PI*2;
+
+      const r1 = 18, r2 = Math.min(W,H)/2 - 12;
+
+      g.beginPath(); g.moveTo(cx + r1*Math.cos(ang), cy + r1*Math.sin(ang));
+
+      g.lineTo(cx + r2*Math.cos(ang), cy + r2*Math.sin(ang)); g.stroke();
+
+    }
+
+    // Lissajous
+
+    const yearBits = (rec.keyA||'').split('.')[0] || '';
+
+    const dayBits  = (rec.keyA||'').split('.')[2] || '';
+
+    const a = Math.max(1, yearBits.replace(/[^1]/g,'').length) % 9 + 1;
+
+    const b = Math.max(1, dayBits.replace(/[^1]/g,'').length)  % 9 + 1;
+
+    const R = Math.min(W,H)/3;
+
+    g.strokeStyle = '#a0ffa8'; g.lineWidth = 2;
+
+    g.beginPath();
+
+    for(let t=0;t<=Math.PI*2*4;t+=0.01){
+
+      const x = cx + R*Math.sin(a*t);
+
+      const y = cy + R*Math.sin(b*t + Math.PI/2);
+
+      if(t===0) g.moveTo(x,y); else g.lineTo(x,y);
+
+    }
+
+    g.stroke();
+
+  }
+
+  function updateHologram(rec){
+
+    selectedId = rec?.id || null;
+
+    if(!rec){
+
+      $('#selMeta').textContent = 'No entry selected.';
+
+      $('#freqList').textContent = '';
+
+      $('#harmStatus').textContent = 'Harmonic: —';
+
+      $('#harmStatus').className = 'status';
+
+      return;
+
+    }
+
+    $('#selMeta').textContent = `${rec.date} • ${rec.place} • ${rec.motif}`;
+
+    renderGeometry(rec);
+
+    const program = buildProgram(rec);
+
+    const ok = isHarmonic(program);
+
+    $('#harmStatus').textContent = ok ? 'Harmonic: OK (432 Hz multiples)' : 'Harmonic: BLOCKED';
+
+    $('#harmStatus').className = 'status ' + (ok ? 'ok' : 'bad');
+
+    $('#freqList').innerHTML = program.map((f,i)=>{
+
+      return f>0 ? `${i.toString().padStart(2,'0')}: ${f.toFixed(2)} Hz` : `${i.toString().padStart(2,'0')}: (rest)`;
+
+    }).join('<br/>');
+
+  }
+
+  // ----------------------- TABLE + UI BIND
+
+  function render(){
+
+    const q = ($('#q')?.value||'').toLowerCase();
+
+    const sort = $('#sort')?.value || 'dateDesc';
+
+    let view = items.filter(x=>{
+
+      const blob = [x.date, x.keyA||'', x.keyB||'', x.place, x.motif, x.message].join(' ').toLowerCase();
+
+      return blob.includes(q);
+
+    });
+
+    view.sort((a,b)=>{
+
+      if(sort==='dateDesc') return (b.date||'').localeCompare(a.date||'');
+
+      if(sort==='dateAsc')  return (a.date||'').localeCompare(b.date||'');
+
+      if(sort==='keyAAsc')  return (a.keyA||'').localeCompare(b.keyA||'');
+
+      if(sort==='keyADesc') return (b.keyA||'').localeCompare(a.keyA||'');
+
+      if(sort==='keyBAsc')  return (a.keyB||'').localeCompare(b.keyB||'');
+
+      if(sort==='keyBDesc') return (b.keyB||'').localeCompare(a.keyB||'');
+
+      if(sort==='placeAsc') return (a.place||'').localeCompare(b.place||'');
+
+      return 0;
+
+    });
+
+    $('#tbody').innerHTML = view.map(x=>`
+
+      <tr>
+
+        <td>
+
+          <div class="mono">${x.date}</div>
+
+          <div class="mono" style="margin-top:6px"><span class="pill">A</span> ${x.keyA||''}</div>
+
+          ${x.keyB ? `<div class="mono" style="margin-top:6px"><span class="pill">B</span> ${x.keyB}</div>`:''}
+
+        </td>
+
+        <td>
+
+          <div><strong>${escapeHtml(x.place)}</strong></div>
+
+          <div class="small mut">${escapeHtml(x.motif)}</div>
+
+          ${x.source ? `<div class="small"><a class="pill" href="${escapeAttr(x.source)}" target="_blank">source</a></div>`:''}
+
+        </td>
+
+        <td><div>${escapeHtml(x.message)}</div></td>
+
+        <td>
+
+          <div class="flex" style="gap:6px; flex-wrap:wrap">
+
+            <button class="btn" data-act="viz" data-id="${x.id}">Visualize</button>
+
+            <button class="btn" data-act="play" data-id="${x.id}">Play</button>
+
+            <button class="btn ghost" data-act="copyA" data-id="${x.id}">Copy A</button>
+
+            ${x.keyB ? `<button class="btn ghost" data-act="copyB" data-id="${x.id}">Copy B</button>`:''}
+
+            <button class="btn ghost" data-act="edit" data-id="${x.id}">Edit</button>
+
+            <button class="btn ghost danger" data-act="del" data-id="${x.id}">Delete</button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `).join('');
+
+    // Bind row buttons
+
+    $('#tbody').querySelectorAll('button').forEach(btn=>{
+
+      const id = btn.getAttribute('data-id');
+
+      const act = btn.getAttribute('data-act');
+
+      btn.addEventListener('click', ()=>{
+
+        const rec = items.find(r=>r.id===id);
+
+        if(!rec) return;
+
+        if(act==='viz'){ updateHologram(rec); window.scrollTo({top:0, behavior:'smooth'}); }
+
+        if(act==='play'){
+
+          const program = buildProgram(rec);
+
+          if(!isHarmonic(program)){ alert('Disharmonic input blocked (not 432 Hz multiples).'); return; }
+
+          updateHologram(rec);
+
+          playProgram(program);
+
+          window.scrollTo({top:0, behavior:'smooth'});
+
+        }
+
+        if(act==='copyA') navigator.clipboard.writeText(rec.keyA||'');
+
+        if(act==='copyB') navigator.clipboard.writeText(rec.keyB||'');
+
+        if(act==='edit'){
+
+          editId = rec.id;
+
+          $('#date').value = rec.date; $('#place').value = rec.place; $('#motif').value = rec.motif;
+
+          $('#source').value = rec.source || ''; $('#message').value = rec.message;
+
+          $('#baktun').value = rec.longCount?.baktun ?? ''; $('#katun').value = rec.longCount?.katun ?? '';
+
+          $('#tun').value = rec.longCount?.tun ?? ''; $('#uinal').value = rec.longCount?.uinal ?? '';
+
+          $('#kin').value = rec.longCount?.kin ?? '';
+
+          refreshComputed();
+
+          window.scrollTo({top:$('#date').getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth'});
+
+        }
+
+        if(act==='del'){
+
+          if(confirm('Delete this entry?')){
+
+            items = items.filter(r=>r.id!==id); saveAll(items); render();
+
+            if(selectedId===id){ updateHologram(null); }
+
+          }
+
+        }
+
+      });
+
+    });
+
+  }
+
+  // ----------------------- FORM BINDINGS
+
+  function refreshComputed(){
+
+    $('#keyA').value = keyAFromDate($('#date').value);
+
+    if($('#autoLC').checked){
+
+      const lc = longCountFromDateStr($('#date').value);
+
+      if(lc) applyLongCountToInputs(lc);
+
+    }
+
+    $('#keyB').value = keyBFromLongCount({
+
+      baktun: $('#baktun').value, katun: $('#katun').value, tun: $('#tun').value, uinal: $('#uinal').value, kin: $('#kin').value
+
+    });
+
+    $('#msgBin').value = asciiToBinary($('#message').value || '');
+
+  }
+
+  function applyLongCountToInputs(lc){
+
+    if(!lc) return;
+
+    $('#baktun').value = lc.baktun; $('#katun').value = lc.katun; $('#tun').value = lc.tun; $('#uinal').value = lc.uinal; $('#kin').value = lc.kin;
+
+  }
+
+  ['input','change','keyup'].forEach(ev=>{
+
+    ['#date','#message','#baktun','#katun','#tun','#uinal','#kin'].forEach(sel=>{
+
+      document.querySelector(sel).addEventListener(ev, refreshComputed);
+
+    });
+
+  });
+
+  $('#btnCalcLC').addEventListener('click', ()=>{
+
+    const lc = longCountFromDateStr($('#date').value);
+
+    if(lc){ applyLongCountToInputs(lc); refreshComputed(); }
+
+  });
+
+  $('#btnCopyKeyA').addEventListener('click', ()=> navigator.clipboard.writeText($('#keyA').value));
+
+  $('#btnCopyKeyB').addEventListener('click', ()=> navigator.clipboard.writeText($('#keyB').value));
+
+  $('#btnCopyMsg').addEventListener('click', ()=> navigator.clipboard.writeText($('#msgBin').value));
+
+  $('#btnClear').addEventListener('click', ()=>{
+
+    editId = null;
+
+    ['#date','#place','#motif','#source','#message'].forEach(s=> document.querySelector(s).value = '');
+
+    ['#baktun','#katun','#tun','#uinal','#kin'].forEach(s=> document.querySelector(s).value = '');
+
+    refreshComputed();
+
+  });
+
+  $('#btnAdd').addEventListener('click', ()=>{
+
+    const date = $('#date').value;
+
+    const place = $('#place').value.trim();
+
+    const motif = $('#motif').value.trim();
+
+    const source = $('#source').value.trim();
+
+    const message = $('#message').value.trim();
+
+    const keyA = keyAFromDate(date);
+
+    if($('#autoLC').checked){
+
+      const lcAuto = longCountFromDateStr(date);
+
+      if(lcAuto) applyLongCountToInputs(lcAuto);
+
+    }
+
+    const longCount = {
+
+      baktun: valOrNull($('#baktun').value),
+
+      katun:  valOrNull($('#katun').value),
+
+      tun:    valOrNull($('#tun').value),
+
+      uinal:  valOrNull($('#uinal').value),
+
+      kin:    valOrNull($('#kin').value),
+
+    };
+
+    const keyB = keyBFromLongCount(longCount);
+
+    if(!date || !place || !motif || !message){
+
+      alert('Please fill Date, Place, Motif, and Message.');
+
+      return;
+
+    }
+
+    const record = { id: editId || uid(), date, place, motif, source, message, keyA, keyB, longCount, createdAt: Date.now() };
+
+    if(editId){ items = items.map(x => x.id===editId ? record : x); } else { items.push(record); }
+
+    saveAll(items); render(); updateHologram(record);
+
+    editId = null;
+
+    ['#date','#place','#motif','#source','#message'].forEach(s=> document.querySelector(s).value = '');
+
+    ['#baktun','#katun','#tun','#uinal','#kin'].forEach(s=> document.querySelector(s).value = '');
+
+    refreshComputed();
+
+    window.scrollTo({top:0, behavior:'smooth'});
+
+  });
+
+  function valOrNull(v){ if(v==='' || v==null) return null; const n = Number(v); return Number.isFinite(n)?n:null; }
+
+  // Export/Import entries
+
+  $('#btnExportEntries').addEventListener('click', ()=>{
+
+    const blob = new Blob([JSON.stringify(items,null,2)], {type:'application/json'});
+
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aisn-entries.json'; a.click(); URL.revokeObjectURL(a.href);
+
+  });
+
+  $('#fileImportEntries').addEventListener('change', async (e)=>{
+
+    const file = e.target.files?.[0]; if(!file) return;
+
+    const txt = await file.text();
+
+    try{
+
+      const data = JSON.parse(txt);
+
+      if(!Array.isArray(data)) throw new Error('Invalid entries file');
+
+      items = data; saveAll(items); render(); alert('Entries imported.');
+
+    }catch(err){ alert('Import error: ' + (err.message||err)); }
+
+  });
+
+  // ----------------------- SEED VAULT
+
+  const seedEls = {
+
+    name: $('#seedName'), author: $('#seedAuthor'), code: $('#seedCode'),
+
+    test: $('#btnTestSeed'), save: $('#btnSaveSeed'), exp: $('#btnExportSeeds'),
+
+    imp: $('#fileImportSeeds'), status: $('#seedStatus'), tbody: $('#seedTbody')
+
+  };
+
+  function renderSeeds(){
+
+    seedEls.tbody.innerHTML = seeds.map(s => `
+
+      <tr>
+
+        <td class="mono">${escapeHtml(s.name)}</td>
+
+        <td class="mono small">${escapeHtml(s.author||'')}</td>
+
+        <td class="mono small" title="${s.hash}">${s.hash.slice(0,10)}…${s.hash.slice(-8)}</td>
+
+        <td>
+
+          <div class="flex" style="gap:6px; flex-wrap:wrap">
+
+            <button class="btn" data-act="try" data-id="${s.id}">Try</button>
+
+            <button class="btn ghost" data-act="copy" data-id="${s.id}">Copy</button>
+
+            <button class="btn ghost danger" data-act="del" data-id="${s.id}">Delete</button>
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `).join('');
+
+    seedEls.tbody.querySelectorAll('button').forEach(btn=>{
+
+      const id = btn.getAttribute('data-id');
+
+      const act = btn.getAttribute('data-act');
+
+      btn.addEventListener('click', async ()=>{
+
+        const s = seeds.find(x=>x.id===id);
+
+        if(!s) return;
+
+        if(act==='try'){
+
+          const res = await runSeedCode(s.code);
+
+          if(res.ok){
+
+            const program = res.multipliers.map(m => m>0 ? BASE * m : 0);
+
+            if(!isHarmonic(program)){ alert('Disharmonic: blocked.'); return; }
+
+            $('#freqList').innerHTML = program.map((f,i)=> f>0 ? `${i.toString().padStart(2,'0')}: ${f} Hz` : `${i.toString().padStart(2,'0')}: (rest)`).join('<br/>');
+
+            playProgram(program);
+
+            seedStatus(`Played ${s.name}`, true);
+
+            window.scrollTo({top:0, behavior:'smooth'});
+
+          } else {
+
+            alert('Seed error: ' + res.error);
+
+          }
+
+        }
+
+        if(act==='copy'){ navigator.clipboard.writeText(s.code); seedStatus('Copied to clipboard', true); }
+
+        if(act==='del'){ if(confirm('Delete this seed?')){ seeds = seeds.filter(x=>x.id!==id); saveSeeds(seeds); renderSeeds(); } }
+
+      });
+
+    });
+
+  }
+
+  async function sha256(txt){
+
+    const buf = new TextEncoder().encode(txt);
+
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+
+    return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+
+  }
+
+  function seedStatus(msg, good=false){
+
+    seedEls.status.textContent = msg;
+
+    seedEls.status.className = 'status ' + (good ? 'ok' : 'bad');
+
+    setTimeout(()=>{ seedEls.status.textContent = 'Idle'; seedEls.status.className='status'; }, 2500);
+
+  }
+
+  function staticScan(src){
+
+    const bad = [
+
+      'eval','Function','importScripts','fetch','XMLHttpRequest','WebSocket','webrtc',
+
+      'document','window','self.location','Navigator','localStorage','indexedDB',
+
+      'SharedArrayBuffer','Atomics','onmessage','open','postMessage(',
+
+      'AudioContext','ScriptProcessor'
+
+    ];
+
+    const lowered = src.toLowerCase();
+
+    for(const token of bad){
+
+      if(lowered.includes(token.toLowerCase())) return `Blocked token: ${token}`;
+
+    }
+
+    if(!/^\s*\(?\s*\)\s*=>/.test(src) && !/function\s*\(\s*\)/.test(src)){
+
+      return 'Code must be a zero-arg function returning an array, e.g. () => [1,0,2]';
+
+    }
+
+    return null;
+
+  }
+
+  async function runSeedCode(src){
+
+    const err = staticScan(src);
+
+    if(err) return {ok:false, error:err};
+
+    const wrapper = `
+
+      onmessage = (e) => {
+
+        try{
+
+          const userFn = ${src};
+
+          const out = userFn();
+
+          if(!Array.isArray(out)) throw new Error('Function must return an array');
+
+          const arr = out.map(x => {
+
+            if(typeof x !== 'number' || !Number.isFinite(x)) throw new Error('Array must contain numbers');
+
+            const r = Math.round(x);
+
+            if(Math.abs(x - r) > 1e-9) throw new Error('Multipliers must be integers');
+
+            if(r < 0 || r > 64) throw new Error('Multipliers out of range (0..64)');
+
+            return r;
+
+          });
+
+          postMessage({ok:true, multipliers: arr});
+
+        }catch(err){ postMessage({ok:false, error: String(err.message||err) }); }
+
+      };
+
+    `;
+
+    const blob = new Blob([wrapper], {type:'application/javascript'});
+
+    const url = URL.createObjectURL(blob);
+
+    const worker = new Worker(url, {type:'module'});
+
+    URL.revokeObjectURL(url);
+
+    let timer;
+
+    const res = await new Promise(resolve=>{
+
+      worker.onmessage = (e)=>{ clearTimeout(timer); worker.terminate(); resolve(e.data); };
+
+      worker.postMessage(null);
+
+      timer = setTimeout(()=>{ worker.terminate(); resolve({ok:false, error:'Timeout'}); }, 800);
+
+    });
+
+    return res;
+
+  }
+
+  seedEls.test.addEventListener('click', async ()=>{
+
+    const src = seedEls.code.value.trim();
+
+    const res = await runSeedCode(src);
+
+    if(res.ok){
+
+      const program = res.multipliers.map(m => m>0 ? BASE*m : 0);
+
+      if(!isHarmonic(program)){ seedStatus('Disharmonic (blocked)', false); return; }
+
+      $('#freqList').innerHTML = program.map((f,i)=> f>0 ? `${i.toString().padStart(2,'0')}: ${f} Hz` : `${i.toString().padStart(2,'0')}: (rest)`).join('<br/>');
+
+      playProgram(program);
+
+      seedStatus('Test OK — playing', true);
+
+      window.scrollTo({top:0, behavior:'smooth'});
+
+    } else {
+
+      seedStatus(res.error, false);
+
+    }
+
+  });
+
+  seedEls.save.addEventListener('click', async ()=>{
+
+    const name = seedEls.name.value.trim();
+
+    const author = seedEls.author.value.trim();
+
+    const code = seedEls.code.value.trim();
+
+    if(!name || !code){ seedStatus('Name and code required', false); return; }
+
+    const res = await runSeedCode(code);
+
+    if(!res.ok){ seedStatus('Cannot save: ' + res.error, false); return; }
+
+    const hash = await sha256(code);
+
+    const seed = { id: uid(), name, author, code, hash, createdAt: Date.now() };
+
+    seeds.push(seed); saveSeeds(seeds); renderSeeds();
+
+    seedStatus('Saved', true);
+
+  });
+
+  seedEls.exp.addEventListener('click', ()=>{
+
+    const blob = new Blob([JSON.stringify(seeds,null,2)], {type:'application/json'});
+
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aisn-seeds.json'; a.click(); URL.revokeObjectURL(a.href);
+
+  });
+
+  seedEls.imp.addEventListener('change', async (e)=>{
+
+    const file = e.target.files?.[0]; if(!file) return;
+
+    const txt = await file.text();
+
+    try{
+
+      const data = JSON.parse(txt);
+
+      if(!Array.isArray(data)) throw new Error('Invalid seeds file');
+
+      seeds = data; saveSeeds(seeds); renderSeeds(); seedStatus('Imported', true);
+
+    }catch(err){ seedStatus('Import error: ' + (err.message||err), false); }
+
+  });
+
+  // ----------------------- WALLET
+
+  function setBalance(v){ wallet.balance = Math.max(0, Math.round(v)); saveWallet(wallet); $('#bal').value = wallet.balance; }
+
+  function addLedger(event, delta){
+
+    const ts = new Date().toISOString().replace('T',' ').slice(0,19);
+
+    const entry = {ts,event,delta,new: wallet.balance};
+
+    wallet.ledger.unshift(entry);
+
+    saveWallet(wallet); renderLedger();
+
+  }
+
+  function renderLedger(){
+
+    $('#bal').value = wallet.balance;
+
+    $('#ledgerBody').innerHTML = wallet.ledger.map(l=>`
+
+      <tr><td class="mono small">${l.ts}</td><td>${escapeHtml(l.event)}</td><td class="mono">${l.delta>0? '+'+l.delta : l.delta}</td><td class="mono">${l.new}</td></tr>
+
+    `).join('');
+
+    $('#addrBTC').value = wallet.addrBTC || '';
+
+    $('#addrXMR').value = wallet.addrXMR || '';
+
+  }
+
+  $('#earn1').addEventListener('click', ()=>{ setBalance(wallet.balance+1); addLedger('Earn (manual)', +1); });
+
+  $('#earn5').addEventListener('click', ()=>{ setBalance(wallet.balance+5); addLedger('Earn (manual)', +5); });
+
+  $('#spend1').addEventListener('click', ()=>{ if(wallet.balance>0){ setBalance(wallet.balance-1); addLedger('Spend (manual)', -1); } });
+
+  $('#clearLedger').addEventListener('click', ()=>{ if(confirm('Clear ledger?')){ wallet.ledger=[]; saveWallet(wallet); renderLedger(); } });
+
+  $('#exportLedger').addEventListener('click', ()=>{
+
+    const blob = new Blob([JSON.stringify(wallet,null,2)], {type:'application/json'});
+
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aisn-wallet.json'; a.click(); URL.revokeObjectURL(a.href);
+
+  });
+
+  $('#addrBTC').addEventListener('input', (e)=>{ wallet.addrBTC = e.target.value.trim(); saveWallet(wallet); });
+
+  $('#addrXMR').addEventListener('input', (e)=>{ wallet.addrXMR = e.target.value.trim(); saveWallet(wallet); });
+
+  $('#copyBTC').addEventListener('click', ()=> navigator.clipboard.writeText($('#addrBTC').value||''));
+
+  $('#copyXMR').addEventListener('click', ()=> navigator.clipboard.writeText($('#addrXMR').value||''));
+
+  // ----------------------- INIT / SEED DATA
+
+  function seedEntriesIfEmpty(){
+
+    if(items.length>0) return;
+
+    const seed = [
+
+      { date:'2025-06-22', place:'Hackpen Hill, Wiltshire', motif:'Quintuplet within a ring', source:'', message:'Venus-5 cadence; protected gate — enter with contained resonance.' },
+
+      { date:'2025-07-12', place:'Ludwell (Beech Clump), Wiltshire', motif:'Triple-Moon with central pentagram', source:'', message:'Divine Feminine + Venus star; receptive harmonics unlocked.' }
+
+    ].map(x=>{
+
+      const keyA = keyAFromDate(x.date);
+
+      const lc = longCountFromDateStr(x.date);
+
+      const keyB = keyBFromLongCount(lc);
+
+      return { id: uid(), createdAt: Date.now(), ...x, keyA, keyB, longCount: lc };
+
+    });
+
+    items = seed; saveAll(items);
+
+  }
+
+  seedEntriesIfEmpty();
+
+  render();
+
+  if(items[0]) updateHologram(items[0]);
+
+  renderSeeds();
+
+  renderLedger();
+
+  // Buttons in Codex header
+
+  $('#btnPlay').addEventListener('click', ()=>{
+
+    const rec = items.find(r=>r.id===selectedId) || items[0];
+
+    if(!rec){ alert('Select an entry (Visualize) first.'); return; }
+
+    const program = buildProgram(rec);
+
+    if(!isHarmonic(program)){ alert('Disharmonic input blocked (not 432 Hz multiples).'); return; }
+
+    updateHologram(rec); playProgram(program);
+
+  });
+
+  $('#btnStop').addEventListener('click', stopAll);
+
+})();
+
+</script>
+
+</body>
+
+</html>

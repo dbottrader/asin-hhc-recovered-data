@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Autonomous Resonance Engine (432 Hz)</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a2c; --ink:#dbe8ff; --muted:#95b3ff55;
+    --accent:#7af0d5; --accent2:#7aa0ff; --ok:#80ffaa;
+  }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+    font:500 16px/1.4 Inter,system-ui,Segoe UI,Roboto,Arial}
+  h1{font-weight:800;margin:16px 0 8px}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px}
+  .grid{display:grid;gap:12px}
+  @media (min-width:900px){ .grid{grid-template-columns:1.2fr .8fr} }
+  .card{background:var(--panel);border-radius:14px;padding:12px;box-shadow:0 0 0 1px #ffffff10}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button, input, select{background:#0f1628;border:1px solid #ffffff22;color:var(--ink);
+    border-radius:10px;padding:8px 10px;font:600 14px/1 Inter}
+  button{cursor:pointer} button.primary{background:#1b2e55;border-color:#355adf}
+  button.good{background:#123a2a;border-color:#2fa26b}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+  .meter{height:8px;background:#ffffff15;border-radius:6px;overflow:hidden}
+  .meter>i{display:block;height:100%;background:linear-gradient(90deg,#77ffd6,#6db1ff)}
+  canvas{width:100%;height:auto;display:block;border-radius:12px;background:radial-gradient(1200px 800px at 50% 45%, #0b162c 0%, #0b1020 55%, #0b1020 100%)}
+  small{opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap grid">
+  <section class="card">
+    <h1>ASIN • Autonomous Resonance Engine</h1>
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <button id="render" class="primary">Render</button>
+        <button id="animate">Animate</button>
+        <button id="freeze">Freeze</button>
+        <button id="exportPng">Export PNG</button>
+        <button id="exportSvg">Export SVG</button>
+      </div>
+      <div class="row">
+        <button id="audio" class="good">Audio: on</button>
+      </div>
+    </div>
+    <canvas id="view" width="1200" height="760"></canvas>
+    <div class="row">
+      <div class="kv" style="min-width:240px;flex:1">
+        <label>Seed Hz</label><input type="number" id="hz" value="432" min="1" step="1"/>
+      </div>
+      <div class="kv" style="min-width:260px;flex:1">
+        <label>Spiral Points</label><input type="number" id="pts" value="800" min="60" step="20"/>
+      </div>
+      <div class="kv" style="min-width:260px;flex:1">
+        <label>Golden Angle (°)</label><input type="number" id="phi" value="137.507764" step="0.001"/>
+      </div>
+    </div>
+    <div class="row">
+      <div class="kv" style="min-width:260px;flex:1">
+        <label>Radial Spokes</label><input type="number" id="spokes" value="12" min="3" step="1"/>
+      </div>
+      <div class="kv" style="min-width:260px;flex:1">
+        <label>Ring Step</label><input type="number" id="ringstep" value="24" min="1" step="1"/>
+      </div>
+      <div class="kv" style="min-width:320px;flex:2">
+        <label>Love-bias</label>
+        <input type="range" id="love" value="60" min="0" max="100"/>
+      </div>
+    </div>
+    <div class="row" style="gap:16px;margin-top:8px">
+      <div style="min-width:180px"><small>Coherence (symmetry+balance)</small><div class="meter"><i id="cohBar" style="width:0%"></i></div></div>
+      <div><small>State:</small> <small id="state">idle</small></div>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h1>Autonomy</h1>
+    <p>Device nudges parameters toward higher coherence automatically. It measures radial symmetry and balance → adjusts <b>Golden Angle</b>, <b>Ring Step</b>, and micro-modulates <b>Seed Hz</b> around <b>432 Hz</b>. Audio reflects the current state.</p>
+    <div class="row">
+      <button id="auto" class="good">Auto-tune: on</button>
+      <select id="palette">
+        <option value="aurora">Aurora</option>
+        <option value="orchid">Orchid</option>
+        <option value="sunset">Sunset</option>
+      </select>
+    </div>
+    <ul>
+      <li><small>AM tremolo rate = φ drift • love-bias</small></li>
+      <li><small>Flash intensity follows coherence</small></li>
+      <li><small>Export keeps 432 Hz “heart” marker</small></li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = sel => document.querySelector(sel);
+  const TAU = Math.PI*2;
+  const rand = (a,b)=>a+Math.random()*(b-a);
+
+  // ---------- state ----------
+  const st = {
+    hz: 432,
+    pts: 800,
+    phi: 137.507764 * Math.PI/180, // radians
+    spokes: 12,
+    ringStep: 24,
+    love: .60,
+    auto: true,
+    anim: false,
+    palette: 'aurora',
+    coh: 0
+  };
+
+  // ---------- audio ----------
+  let ac, osc, gain, trem, tremGain;
+  function bootAudio(){
+    if(ac) return;
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    osc = ac.createOscillator();
+    gain = ac.createGain();
+    trem = ac.createOscillator(); // AM tremolo
+    tremGain = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = st.hz;
+    gain.gain.value = 0.15;
+    trem.frequency.value = 0.7;
+    tremGain.gain.value = 0.5;
+    trem.connect(tremGain).connect(gain.gain);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(); trem.start();
+  }
+
+  function setAudioByState(){
+    if(!ac) return;
+    osc.frequency.exponentialRampToValueAtTime(st.hz, ac.currentTime+0.05);
+    // tremolo follows phi drift & love-bias
+    trem.frequency.linearRampToValueAtTime( (Math.abs(phiDrift)*120 + 0.4) * (0.5+st.love), ac.currentTime+0.1);
+    // loudness by coherence (gentle)
+    const tgt = 0.08 + st.coh*0.18;
+    gain.gain.linearRampToValueAtTime(tgt, ac.currentTime+0.1);
+  }
+
+  // ---------- drawing ----------
+  const can = $("#view"), ctx = can.getContext("2d");
+  const center = ()=>({x:can.width/2, y:can.height/2});
+  function palette(c){
+    const p = {
+      aurora: ['#6bd5ff','#89a7ff','#b199ff','#86ffe0'],
+      orchid: ['#ff83e2','#c393ff','#7aa6ff','#79ffd0'],
+      sunset: ['#ffb36b','#ff7a94','#a07aff','#74ffe0']
+    }[st.palette];
+    return p[c%p.length];
+  }
+
+  function render(){
+    const {x:cx,y:cy} = center();
+    ctx.clearRect(0,0,can.width,can.height);
+
+    // star speckle
+    ctx.save();
+    for(let i=0;i<600;i++){
+      const r = rand(40, Math.min(cx,cy)-6);
+      const a = Math.random()*TAU;
+      const px = cx + Math.cos(a)*r, py = cy + Math.sin(a)*r;
+      const alpha = Math.random()*0.25;
+      ctx.fillStyle = `rgba(200,230,255,${alpha})`;
+      ctx.fillRect(px,py,1,1);
+    }
+    ctx.restore();
+
+    // sunflower lattice
+    const points = [];
+    const R = Math.min(cx,cy)-40;
+    const scale = R/Math.sqrt(st.pts);
+    for(let k=0;k<st.pts;k++){
+      const r = scale*Math.sqrt(k);
+      const a = k*st.phi;
+      const x = cx + r*Math.cos(a);
+      const y = cy + r*Math.sin(a);
+      points.push({x,y,k,r,a});
+    }
+
+    // rings + spokes (city arteries)
+    ctx.strokeStyle = "#ffffff0f";
+    ctx.lineWidth = 1;
+    const maxRing = Math.floor(points.length/st.ringStep);
+    for(let i=1;i<=maxRing;i++){
+      ctx.beginPath();
+      ctx.arc(cx,cy, scale*Math.sqrt(i*st.ringStep), 0, TAU);
+      ctx.stroke();
+    }
+    const spokeStep = TAU/st.spokes;
+    for(let i=0;i<st.spokes;i++){
+      const ang = i*spokeStep;
+      ctx.beginPath();
+      ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(ang)*R, cy+Math.sin(ang)*R);
+      ctx.stroke();
+    }
+
+    // petals (tri radial fan)
+    ctx.lineWidth = 1;
+    ctx.globalCompositeOperation = "lighter";
+    const petalSkip = Math.max(5, Math.floor( (1-st.love)*12 ));
+    for(let i=0;i<points.length-1;i+=petalSkip){
+      const a = points[i], b = points[i+1];
+      ctx.strokeStyle = palette(i);
+      ctx.beginPath();
+      ctx.moveTo(a.x,a.y);
+      ctx.lineTo(b.x,b.y);
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    // heart marker (432 Hz)
+    ctx.fillStyle = "#97c8ff";
+    ctx.beginPath(); ctx.arc(cx,cy,6,0,TAU); ctx.fill();
+    ctx.font = "12px Inter"; ctx.fillStyle = "#cfe6ff";
+    ctx.fillText(st.hz.toFixed(0)+" Hz", cx+10, cy+4);
+
+    // coherence meter
+    st.coh = coherence(points, cx, cy);
+    $("#cohBar").style.width = Math.round(st.coh*100)+"%";
+
+    setAudioByState();
+
+    // flash by coherence
+    ctx.strokeStyle = `rgba(122,240,213,${0.1+st.coh*0.15})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx,cy, R, 0, TAU); ctx.stroke();
+  }
+
+  // crude coherence: radial histogram uniformity + bilateral symmetry
+  function coherence(pts, cx, cy){
+    const bins = 72, hist = new Array(bins).fill(0);
+    for(const p of pts){
+      let ang = Math.atan2(p.y-cy, p.x-cx);
+      if(ang<0) ang += TAU;
+      hist[Math.floor(ang/(TAU/bins))]++;
+    }
+    const mean = hist.reduce((a,b)=>a+b,0)/bins;
+    const varSum = hist.reduce((a,b)=>a+(b-mean)*(b-mean),0)/bins;
+    const uniformity = 1/(1+varSum/ (mean*mean+1e-6)); // 0..1
+    // bilateral: compare opposite bins
+    let sym=0;
+    for(let i=0;i<bins/2;i++){
+      sym += 1 - Math.abs(hist[i]-hist[i+bins/2])/(Math.max(hist[i],hist[i+bins/2])+1e-6);
+    }
+    sym /= (bins/2);
+    // mix with love-bias (weights toward symmetry)
+    return Math.max(0, Math.min(1, 0.5*uniformity + 0.5*sym*st.love));
+  }
+
+  // ---------- autonomy loop ----------
+  let rafId=null, phiDrift = 0;
+  function tick(){
+    if(st.anim){
+      // gentle drift toward higher coherence
+      const basePhi = st.phi;
+      const tryDelta = (Math.random()<0.5?-1:1) * (0.0004 + (1-st.love)*0.0015);
+      st.phi += tryDelta;
+      render();
+      const c1 = st.coh;
+      st.phi = basePhi - tryDelta;
+      render();
+      const c2 = st.coh;
+      // choose better direction
+      if(st.auto){
+        if(c1>c2){ st.phi = basePhi + tryDelta; st.coh=c1; phiDrift = +tryDelta; }
+        else { st.phi = basePhi - tryDelta; st.coh=c2; phiDrift = -tryDelta; }
+        // micro nudge ring step & hz
+        st.ringStep = Math.max(4, Math.round(st.ringStep + Math.sign(phiDrift)));
+        st.hz = 432 + Math.sign(phiDrift)*Math.min(6, Math.round((1-st.love)*8));
+        $("#ringstep").value = st.ringStep;
+        $("#hz").value = st.hz;
+      }else{
+        st.phi = basePhi; phiDrift = 0;
+      }
+      render();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  // ---------- UI wiring ----------
+  function syncFromInputs(){
+    st.hz = Number($("#hz").value)||432;
+    st.pts = Math.max(60, Number($("#pts").value)||800);
+    st.phi = (Number($("#phi").value)||137.507764) * Math.PI/180;
+    st.spokes = Math.max(3, Number($("#spokes").value)||12);
+    st.ringStep = Math.max(1, Number($("#ringstep").value)||24);
+    st.love = (Number($("#love").value)||60)/100;
+    st.palette = $("#palette").value;
+  }
+
+  $("#render").onclick = ()=>{ syncFromInputs(); render(); $("#state").textContent="rendered"; };
+  $("#animate").onclick = ()=>{
+    syncFromInputs(); st.anim = true; $("#state").textContent="animating";
+    cancelAnimationFrame(rafId); tick();
+  };
+  $("#freeze").onclick = ()=>{ st.anim=false; cancelAnimationFrame(rafId); $("#state").textContent="frozen"; };
+  $("#exportPng").onclick = ()=>{
+    const a = document.createElement("a");
+    a.download = "asin-autonomy.png"; a.href = can.toDataURL("image/png","1.0"); a.click();
+  };
+  $("#exportSvg").onclick = ()=>{
+    // quick vector approx: export parameters as JSON (future: real SVG painter)
+    const data = {
+      hz:st.hz, pts:st.pts, phiDeg:(st.phi*180/Math.PI), spokes:st.spokes, ringStep:st.ringStep, love:st.love
+    };
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url = URL.createObjectURL(blob); const a=document.createElement("a");
+    a.download="asin-autonomy.stf1.json"; a.href=url; a.click(); URL.revokeObjectURL(url);
+  };
+  $("#audio").onclick = ()=>{
+    if(!ac){ bootAudio(); $("#audio").textContent="Audio: on"; return; }
+    if(ac.state==="running"){ ac.suspend(); $("#audio").textContent="Audio: off"; }
+    else{ ac.resume(); $("#audio").textContent="Audio: on"; }
+  };
+  $("#auto").onclick = ()=>{ st.auto=!st.auto; $("#auto").textContent = "Auto-tune: " + (st.auto?"on":"off"); };
+
+  ["hz","pts","phi","spokes","ringstep","love","palette"].forEach(id=>{
+    $("#"+id).addEventListener("input", ()=>{ syncFromInputs(); render(); });
+  });
+
+  // ---------- boot ----------
+  bootAudio(); // starts muted until phone taps the Audio button; some browsers require user action
+  syncFromInputs(); render();
+})();
+</script>
+</body>
+</html>

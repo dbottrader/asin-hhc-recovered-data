@@ -1,0 +1,19 @@
+{
+  "id": "ASIN_XXXX",
+  "date_key_bin": "YYYYbits.Mbits.Dbits",
+  "anchors": ["JSONJ", "Harmony"],
+  "title": "Example Item",
+  "desc": "Short description for the Codex.",
+  "media": {
+    "glyph": "jsonj_mark.svg",
+    "assets": ["img_001.png","audio_001.mp3"]
+  },
+  "credits": {"creator":"Dennis","assist":"Ace"},
+  "links": {"qr":"qr_jsonj_001.png","post":"..."}
+}function triggerAnchorJSONJ(payload) {
+  const modal = openModal("Anchor Payload (JSONJ)");
+  const json = JSON.stringify(payload, null, 2);
+  modal.showCode(json);
+  modal.addButton("Copy JSON", () => copyToClipboard(json));
+  modal.addButton("Download .json", () => downloadFile("anchor_payload.json", json));
+}

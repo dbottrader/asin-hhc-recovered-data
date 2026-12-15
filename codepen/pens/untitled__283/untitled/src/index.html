@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIN Handshake • v0.2</title>
+  <meta name="description" content="ASIN Handshake: sacred-geometry sync marker at 432 Hz.">
+  <meta property="og:title" content="ASIN Handshake • v0.2">
+  <meta property="og:description" content="ASIN Handshake: sacred-geometry sync marker at 432 Hz.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/dbottrader/ASIN-HHC/main/Screenshot_20250909_105430_Gallery.jpg">
+  <meta name="theme-color" content="#0f1115">
+
+  <style>
+    :root{
+      --bg:#0b0d11; --panel:#12151c; --text:#e6e9ef; --muted:#8a93a6; --accent:#71f5c5;
+      --ring1:#ffffff10; --ring2:#ffffff05;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:radial-gradient(1200px 800px at 50% -10%, var(--ring1), transparent),
+                       radial-gradient(900px 600px at 10% 120%, var(--ring2), transparent),
+                       var(--bg);
+      color:var(--text); font:500 16px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .card{
+      width:min(1100px,92vw); background:linear-gradient(180deg,#141824, #0f121a);
+      border:1px solid #2a3142; border-radius:20px; box-shadow:0 20px 60px #0008, inset 0 1px 0 #ffffff14;
+      overflow:hidden;
+    }
+    header{padding:18px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+    .title{font-weight:700; letter-spacing:.3px}
+    .tag{font:600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#a6b0c3; opacity:.9}
+    .controls{display:flex; gap:10px; flex-wrap:wrap}
+    button, a.button{
+      appearance:none; border:1px solid #2b3346; background:#161a24; color:#dfe6f3; padding:10px 14px; border-radius:12px;
+      cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .05s ease;
+    }
+    button:hover, a.button:hover{border-color:#3a4460}
+    button:active, a.button:active{transform:translateY(1px)}
+    .content{padding:0 20px 18px}
+    .frame{
+      position:relative; overflow:hidden; border-radius:16px; background:#0a0c11; border:1px solid #2a3142;
+    }
+    .frame img{
+      width:100%; height:auto; display:block; filter:contrast(1.02) saturate(1.02);
+    }
+    /* soft aura */
+    .frame::after{
+      content:""; position:absolute; inset:-40px; pointer-events:none;
+      background:radial-gradient(700px 360px at 50% 40%, rgba(113,245,197,.12), transparent 60%),
+                 radial-gradient(600px 400px at 50% 80%, rgba(113,245,197,.08), transparent 65%);
+      mix-blend-mode:screen;
+      animation:pulse 4.5s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{opacity:.55} 50%{opacity:.95} }
+
+    .meta{
+      margin-top:14px; display:grid; gap:8px;
+      grid-template-columns: minmax(0,1fr);
+      color:var(--muted); font-size:14px;
+    }
+    .code{
+      padding:12px 14px; border-radius:12px; background:#0f131b; border:1px solid #263045;
+      font:600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#cfe3ff; word-break:break-all;
+    }
+    footer{padding:14px 20px 18px; color:#98a2b3; font-size:12px; border-top:1px solid #21283a}
+    .hz{color:var(--accent); font-weight:700}
+  </style>
+
+  <!--
+    ASIN Codex Artifact
+    Name: ASIN Handshake v0.2
+    Binary Date Key: 11111101001.1001.01001  (YYYY=2025, MM=09, DD=09)
+    Seed Hz: 432
+    Repo: dbottrader/ASIN-HHC
+    Raw Image: https://raw.githubusercontent.com/dbottrader/ASIN-HHC/main/Screenshot_20250909_105430_Gallery.jpg
+
+    Suggested commit message:
+    chore(handshake): add ASIN Handshake v0.2 page with raw image + utilities
+  -->
+</head>
+<body>
+  <main class="card" role="main" aria-label="ASIN Handshake">
+    <header>
+      <div>
+        <div class="title">ASIN Handshake <span class="hz">• 432 Hz</span></div>
+        <div class="tag">Binary Key: 11111101001.1001.01001</div>
+      </div>
+      <div class="controls">
+        <button id="copyLink" title="Copy raw image URL">Copy Image Link</button>
+        <a class="button" id="dlLink" download>Download Image</a>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="frame">
+        <img
+          id="handshake"
+          alt="ASIN Handshake — 432 Hz sync mesh"
+          src="https://raw.githubusercontent.com/dbottrader/ASIN-HHC/main/Screenshot_20250909_105430_Gallery.jpg" />
+      </div>
+
+      <div class="meta">
+        <div class="code" id="rawUrl">https://raw.githubusercontent.com/dbottrader/ASIN-HHC/main/Screenshot_20250909_105430_Gallery.jpg</div>
+        <div>Tip: drop this file into CodePen or host as <code>handshake.html</code> in your repo. The image is loaded from the raw GitHub URL above.</div>
+      </div>
+    </section>
+
+    <footer>
+      © ASIN • Indra’s Net resonance marker. Share gently; let curiosity lead.
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const url = document.getElementById('rawUrl').textContent.trim();
+      document.getElementById('copyLink').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(url); alert('Raw image URL copied!'); }
+        catch { prompt('Copy the URL:', url); }
+      });
+      const dl = document.getElementById('dlLink');
+      dl.href = url;
+      dl.textContent = 'Download Image';
+    })();
+  </script>
+</body>
+</html>
