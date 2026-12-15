@@ -1,0 +1,240 @@
+[
+  {
+    "file": "654-harmonic-codex.md",
+    "source": "workspace/gemini-library/chats/654-start-research.md",
+    "original_bytes": 44917,
+    "original_sha256": "f5f61791bf2b1e91a33822a503b21b953b1facb87b4a89f8ad97124be8d047c6",
+    "published_bytes": 45325,
+    "published_sha256": "ba83df9a8123faecadffc6ef3cbf45873759ca9361b1310158cd58626eac469b",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "795-tech-fin-legal-harmonyos-cp8-cp9.md",
+    "source": "workspace/gemini-library/chats/795-start-research.md",
+    "original_bytes": 29414,
+    "original_sha256": "eb29ba4025c3f9adc119128544a189c5832013ec69bf14ffb0dcfe234aece0c6",
+    "published_bytes": 29799,
+    "published_sha256": "5169159e6082fccb8c2bc9c34e361d7497a9e208b216b844165d06899ca4f186",
+    "redactions": {
+      "email": 4,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "800-deepspec-harmonyos.md",
+    "source": "workspace/gemini-library/chats/800-start-research.md",
+    "original_bytes": 52073,
+    "original_sha256": "22b1bd768df55f9922a00748d58119ae14e312784e5b7d999b147ed2313045bb",
+    "published_bytes": 52481,
+    "published_sha256": "d3fa79b49cc115467d6b3e9181efc6cc8410b3287aeb49ff720f259890fde9c9",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "382-masf-manifesto.md",
+    "source": "workspace/gemini-library/chats/382-start-research.md",
+    "original_bytes": 32474,
+    "original_sha256": "2441b948c139e0dcb44be94bb2cdb2bfe34d3bc0bb98a37b1fa8e66bf923c4c2",
+    "published_bytes": 32882,
+    "published_sha256": "b2b11c7f16f9e7796c8ac80de606d29bfa1ba347c897bba58267f65722800301",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "749-unified-strike-protocol-phase-011.md",
+    "source": "workspace/gemini-library/chats/749-start-research.md",
+    "original_bytes": 29450,
+    "original_sha256": "cef60b83faa3834869033e1dfae0083dd2a6f7d90b959c1c638ac58ec01323e8",
+    "published_bytes": 29858,
+    "published_sha256": "67aff8b92520b62b31ddf17610999608e7f55a582472332977164159d0939240",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "617-harmonic-echo-1e0695d1618b97d4.md",
+    "source": "workspace/gemini-library/chats/617-edit-the-research-plan.md",
+    "original_bytes": 102611,
+    "original_sha256": "9cb2407bf25a6332bd775bf30e749d0b489e3e8efb187603cff11d9ac516fdb4",
+    "published_bytes": 103019,
+    "published_sha256": "8adbf9017434f5c71c239912d870bee2c9051843abf25730b2295cba647371eb",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "623-harmonic-echo-plan.md",
+    "source": "workspace/gemini-library/chats/623-edit-the-research-plan.md",
+    "original_bytes": 49249,
+    "original_sha256": "f87f55e151bd03ba25f89acc9805390862add0975f499b3cd6f8b8d1dc4c96a3",
+    "published_bytes": 49657,
+    "published_sha256": "ae13fe2f7b78ec3b3ed6b9c817ca33c7a5e95c441d0cdeff3a0bce358121da7f",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "765-algorithmic-accountability-minab-harmonyos.md",
+    "source": "workspace/gemini-library/chats/765-algorithmic-accountability-and-the-epistemic-crisis-a-compre.md",
+    "original_bytes": 259795,
+    "original_sha256": "0e21a70a7537a07a95c694db09fc5cc3d2b47a7a21719f9e1f4d1ee0d9cd50a6",
+    "published_bytes": 260195,
+    "published_sha256": "cfca9984f26e96f2173fc254a287b22ae0cfe1363b8010fe18818b726bbeb957",
+    "redactions": {
+      "email": 4,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "267-harmonyos-74e07e2276a06881.md",
+    "source": "workspace/gemini-library/chats/267-anchor-harmonic-fusion-operator-528-hz-shape-asin-ncea-hybri.md",
+    "original_bytes": 106455,
+    "original_sha256": "bb8cee9a50743964d0d703f4a60f73da6e849c4d0947b0aa92e2d6292a076e80",
+    "published_bytes": 106863,
+    "published_sha256": "92064ae5e22ef205a88b04e2670f78b53a04cc92b4ca152e586a9d9b95f6ce93",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "644-harmonyos-85a075254c2cfc4d.md",
+    "source": "workspace/gemini-library/chats/644-the-result-of-my-patent-work-and-documented-first-use-lmao-m.md",
+    "original_bytes": 60859,
+    "original_sha256": "1d7afe163d52a5d87c8e330dfeb40b61265774f6b92b529a84df7267c517e5aa",
+    "published_bytes": 61269,
+    "published_sha256": "183ad20393117b1764f249258e998bfb08dceb6c57e97b37335bedb17ce26ec6",
+    "redactions": {
+      "email": 1,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "drive-audiobook-recommendations.md",
+    "source": "workspace/google-ai-backup-2026-12-12/docs-json/16oaPzoj47OuJC7g16e0O0Da5Dq-dRBLBUab6miOxyHk__Audiobook_Recommendations_Deep_Research.docs.json",
+    "original_bytes": 215842,
+    "original_sha256": "6a34cfd2a44169f239173d78e763834ec38cc0c7c77d5374f4375ea01a624331",
+    "published_bytes": 26023,
+    "published_sha256": "ad44e3d2f5fa0e427c8b3f9babb568f4580f6bb5e8ee1f6e1caea240bc2e8619",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "drive-harmonic-corrections.md",
+    "source": "workspace/google-ai-backup-2026-12-12/docs-json/12rJfZ2Lqmez-b2RoFPyk3orjc-MIqoTKbyTGla4SeQA__Harmonic_Corrections_Technical_Deep_Dive.docs.json",
+    "original_bytes": 122739,
+    "original_sha256": "9db074409c76d8283a498997a1202e7793f2b90a93b97b9d90d4628863999b1d",
+    "published_bytes": 21172,
+    "published_sha256": "3982d05dfc64296b5f66005ec5d4d78206482297cca3e5920b7bb0ea6d65c484",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "drive-research-blocked-digital-disharmonics.md",
+    "source": "workspace/google-ai-backup-2026-12-12/docs-json/1ge0g5FQ34LpaAdNX_AM2_tYjtDgwoONlOfu1cheORBA__Research_Blocked_Digital_Disharmonics.docs.json",
+    "original_bytes": 184454,
+    "original_sha256": "6e51005b193c2af2c2acd3ecdbf0a35963da8651fbf45f24fd1bea1d278a1e5c",
+    "published_bytes": 30830,
+    "published_sha256": "bd862aae0a701674b87a4fbf0b94848507de1e6634af962339c2b14b56adc2a6",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  },
+  {
+    "file": "drive-darpa-overview.md",
+    "source": "workspace/google-ai-backup-2026-12-12/docs-json/1ioC-LgqzZiasrXBRCpMXC6iFLQb1pyBLaPfPU_mHAck__DARPA_Research_and_Development_Overview.docs.json",
+    "original_bytes": 200625,
+    "original_sha256": "790e8ca570b221d760e43a49b757bb61fe21bba27ba3b85c038230dd9f2609a0",
+    "published_bytes": 31757,
+    "published_sha256": "09545b3cace9af930bc3cb893b267a475a923192d72ad27f4aeb7f221190b39e",
+    "redactions": {
+      "email": 0,
+      "phone": 0,
+      "ssn": 0,
+      "wallet": 0,
+      "street": 0,
+      "secret": 0
+    },
+    "grade": "REPORTED"
+  }
+]
