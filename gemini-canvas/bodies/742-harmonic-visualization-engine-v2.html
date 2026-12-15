@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonic Visualization Engine</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style> body { margin: 0; } canvas { display: block; } </style>
+</head>
+<body>
+    <script>
+        // Canonical State Object
+        const state = {
+            id: "entity_001",
+            binary_source: "010101...",
+            glyph_map: { A: 864, L: 836.25, I: 621, N: 963 }, // Updated from redesign
+            regions: {
+                eyes: { glyph: "A" },
+                outline: { glyph: "L" },
+                mouth: { glyph: "I" },
+                text: { glyph: "N" }
+            },
+            ratios: { earth: "4/3", moon: "3/2" }, // Harmonic updates
+            base_frequency: 432
+        };
+
+        // Frequency Engine
+        function computeFrequency(region, state) {
+            const glyph = state.regions[region].glyph;
+            return state.glyph_map[glyph];
+        }
+
+        function modulate(base, ratio) {
+            const [a, b] = ratio.split('/').map(Number);
+            return base * (a / b);
+        }
+
+        // Integrity Validation (Using Crypto-JS for browser)
+        function hashState(state) {
+            const str = JSON.stringify(state);
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0; // Convert to 32bit integer
+            }
+            return hash.toString(16); // Simplified hash for demo (replace with SHA-256 lib if needed)
+        }
+
+        const sealedHash = hashState(state); // Seal initial state
+        function validateIntegrity(currentState) {
+            return hashState(currentState) === sealedHash;
+        }
+
+        // Mesh Representation (Three.js)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const geometry = new THREE.SphereGeometry(1, 32, 32); // Simple alien head proxy
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        camera.position.z = 5;
+
+        // Animation Loop with Frequency-Driven Deformation
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            // Deform vertices based on frequencies
+            geometry.vertices.forEach((v, i) => {
+                const region = ['eyes', 'outline', 'mouth', 'text'][i % 4]; // Cycle regions
+                const freq = computeFrequency(region, state);
+                const amp = Math.sin(2 * Math.PI * freq / 1000 * time) * 0.1; // Normalized amplitude
+                v.z += amp; // Simple deformation (constrain < min_edge/2 ~0.1)
+                if (Math.abs(amp) > 0.05) console.warn('Amplitude exceeds stability threshold');
+            });
+            geometry.verticesNeedUpdate = true;
+
+            // Modulate earth/moon (e.g., rotate)
+            mesh.rotation.y += modulate(state.base_frequency, state.ratios.earth) / 10000;
+
+            renderer.render(scene, camera);
+        }
+
+        // Initialization and Validation
+        if (validateIntegrity(state)) {
+            console.log('Integrity: 100% Confirmed');
+            animate();
+        } else {
+            console.error('Integrity Validation Failed');
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 9: Propulsion Schematics</title>
+    
+    <style>
+        /* --- CSS for Industrial/Schematic Aesthetic --- */
+        body { 
+            font-family: 'Roboto Mono', 'Courier New', monospace; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #11111a; /* Dark industrial background */
+            color: #ffcc00; /* Amber/Yellow for warnings/data */
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: auto; 
+            background: #1a1a2e; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.3); 
+        }
+        h1 { text-align: center; color: #00ffaa; margin-bottom: 30px; text-shadow: 0 0 5px #00ffaa; }
+        h2 { 
+            border-bottom: 2px solid #ffcc00; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #00ffaa; 
+            font-size: 1.4em;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #00ffaa; 
+            border-radius: 8px; 
+            background-color: #1a1a2e; 
+        }
+        
+        /* Layout for Schematics and Data */
+        .grid-layout { display: flex; gap: 20px; }
+        .schematic-view { flex: 2; }
+        .data-schema { flex: 1; }
+
+        /* Schematic Visualization (SVG/Canvas Placeholder) */
+        #propulsion-schematic {
+            height: 400px;
+            background: #000000; 
+            border: 2px dashed #ffcc00; /* Schematic outline */
+            position: relative;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #00ffaa;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        /* Schematic Elements */
+        .schematic-block {
+            position: absolute;
+            border: 1px solid #00ffaa;
+            padding: 5px;
+            font-size: 0.8em;
+            background-color: rgba(26, 26, 46, 0.8);
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .schematic-block:hover { box-shadow: 0 0 8px #ffcc00; }
+        
+        /* Data Readouts (Schema) */
+        .schema-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #333366; }
+        .schema-label { color: #00ffaa; font-weight: bold; }
+        .schema-value { color: #ffcc00; }
+
+        /* Log/Console */
+        #diagnostic-log {
+            height: 150px;
+            background: #000000;
+            border: 1px solid #ffcc00;
+            padding: 10px;
+            overflow-y: scroll;
+            color: #00ffaa;
+            font-size: 0.85em;
+            margin-top: 15px;
+        }
+
+        /* Buttons */
+        .btn { 
+            padding: 10px 15px; 
+            border: 1px solid #ffcc00;
+            background-color: #2a2a4a;
+            color: #ffcc00;
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-right: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.4);
+        }
+        .btn:hover { background-color: #3c3c6a; box-shadow: 0 0 10px #00ffaa; }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Propulsion System Schematics</h1>
+    <p>Engineering interface for the 528 Hz Harmonic Resonance Drive (HRD) control and diagnostics.</p>
+
+    <div class="grid-layout">
+        
+        <div class="schematic-view">
+            <div class="panel">
+                <h2>HRD Schematic View (Click for Details)</h2>
+                <div id="propulsion-schematic">
+                    <p>Harmonic Resonance Drive (HRD) Schematics - 528 Hz Core</p>
+                    
+                    <div class="schematic-block" id="block-core" style="top: 150px; left: 280px; width: 150px; height: 100px; border-color: #00ffaa;">HRD Core Resonator (528 Hz)</div>
+                    <div class="schematic-block" id="block-power" style="top: 50px; left: 50px;">Power Regulator (Input)</div>
+                    <div class="schematic-block" id="block-field" style="top: 100px; left: 500px;">Thrust Field Emitter (Output)</div>
+                    <div class="schematic-block" id="block-temp" style="top: 300px; left: 350px;">Thermal Recoupler</div>
+
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn" id="run-diag-btn">RUN PROPULSION DIAGNOSTICS</button>
+                    <button class="btn" id="reset-field-btn">RESET FIELD COILS</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-schema">
+            <div class="panel">
+                <h2>Propulsion Schema & Metrics</h2>
+                
+                <div class="schema-item">
+                    <span class="schema-label">Active Drive Status:</span>
+                    <span class="schema-value" id="drive-status">STANDBY</span>
+                </div>
+                <div class="schema-item">
+                    <span class="schema-label">Core Frequency Lock:</span>
+                    <span class="schema-value">528.00 Hz</span>
+                </div>
+                <div class="schema-item">
+                    <span class="schema-label">Required Power Input:</span>
+                    <span class="schema-value" id="power-input">-- MW</span>
+                </div>
+                <div class="schema-item">
+                    <span class="schema-label">Field Coil Charge:</span>
+                    <span class="schema-value" id="coil-charge">--%</span>
+                </div>
+                <div class="schema-item">
+                    <span class="schema-label">Generated Thrust Vector:</span>
+                    <span class="schema-value" id="thrust-vector">0.0 kN</span>
+                </div>
+                <div class="schema-item">
+                    <span class="schema-label">Resonance Stability Index:</span>
+                    <span class="schema-value" id="stability-index">0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="panel">
+        <h2>Diagnostic Log</h2>
+        <textarea id="diagnostic-log" readonly rows="8" style="width: 100%;"></textarea>
+    </div>
+
+</div>
+
+<script>
+    const log = document.getElementById('diagnostic-log');
+    const driveStatus = document.getElementById('drive-status');
+    const powerInput = document.getElementById('power-input');
+    const coilCharge = document.getElementById('coil-charge');
+    const thrustVector = document.getElementById('thrust-vector');
+    const stabilityIndex = document.getElementById('stability-index');
+    
+    const runDiagBtn = document.getElementById('run-diag-btn');
+    const resetFieldBtn = document.getElementById('reset-field-btn');
+
+    // Schematic elements
+    const schematicBlocks = document.querySelectorAll('.schematic-block');
+
+    /**
+     * Logs a message to the diagnostic log.
+     */
+    function logDiagnostic(message) {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+        log.value += `[${time}] ${message}\n`;
+        log.scrollTop = log.scrollHeight;
+    }
+
+    /**
+     * Updates schema values (simulated).
+     */
+    function updateSchema(status, power, charge, thrust, stability) {
+        driveStatus.textContent = status;
+        driveStatus.style.color = status === 'OPERATIONAL' ? '#00ffaa' : (status === 'STANDBY' ? '#ffcc00' : '#ff3333');
+        powerInput.textContent = power;
+        coilCharge.textContent = charge;
+        thrustVector.textContent = thrust;
+        stabilityIndex.textContent = stability;
+    }
+
+    /**
+     * Simulates running the full propulsion system diagnostics.
+     */
+    function runPropulsionDiagnostics() {
+        logDiagnostic("DIAGNOSTICS INITIATED: Scanning all HRD components...");
+        runDiagBtn.disabled = true;
+        resetFieldBtn.disabled = true;
+        
+        // Simulate scanning each component
+        schematicBlocks.forEach(block => {
+            block.style.boxShadow = '0 0 10px #00ffff'; // Flash scan color
+        });
+
+        setTimeout(() => {
+            // Update metrics after successful scan
+            updateSchema('OPERATIONAL', 
+                        (20 + Math.random() * 5).toFixed(2) + ' MW',
+                        (95 + Math.random() * 5).toFixed(0) + '%',
+                        (5000 + Math.random() * 1000).toFixed(0) + ' kN',
+                        (0.95 + Math.random() * 0.04).toFixed(3)); // High stability
+            
+            logDiagnostic("DIAGNOSTICS COMPLETE. Status: GREEN.");
+            logDiagnostic(`HRD Ready for Thrust. Stability Index: ${stabilityIndex.textContent}`);
+
+            schematicBlocks.forEach(block => {
+                block.style.boxShadow = ''; // Reset shadow
+            });
+            runDiagBtn.disabled = false;
+            resetFieldBtn.disabled = false;
+        }, 3000);
+    }
+
+    /**
+     * Simulates resetting the thrust field coils.
+     */
+    function resetFieldCoils() {
+        logDiagnostic("WARNING: Initiating Field Coil Reset...");
+        runDiagBtn.disabled = true;
+        resetFieldBtn.disabled = true;
+        
+        // Simulate power drop and reset
+        updateSchema('RESETTING', '-- MW', '0%', '0.0 kN', '0.00');
+        
+        setTimeout(() => {
+            updateSchema('STANDBY', '5.00 MW', '10%', '0.0 kN', '0.500'); // Low charge standby
+            logDiagnostic("FIELD COILS RESET. Charge cycle re-initiated.");
+            runDiagBtn.disabled = false;
+            resetFieldBtn.disabled = false;
+        }, 2000);
+    }
+
+    /**
+     * Handler for clicking on schematic blocks.
+     */
+    function schematicDetail(e) {
+        const id = e.target.id;
+        const text = e.target.textContent;
+        
+        switch(id) {
+            case 'block-core': 
+                logDiagnostic(`DETAIL: ${text} is locked to 528.00 Hz base frequency.`);
+                break;
+            case 'block-power': 
+                logDiagnostic(`DETAIL: ${text} reports current input: ${powerInput.textContent}`);
+                break;
+            case 'block-field': 
+                logDiagnostic(`DETAIL: ${text} is at ${coilCharge.textContent} charge. Thrust potential active.`);
+                break;
+            case 'block-temp': 
+                logDiagnostic(`DETAIL: ${text} maintains core temperature at optimal delta.`);
+                break;
+            default:
+                logDiagnostic(`DETAIL: Component ${id} selected.`);
+        }
+    }
+
+    // --- Event Listeners ---
+    runDiagBtn.addEventListener('click', runPropulsionDiagnostics);
+    resetFieldBtn.addEventListener('click', resetFieldCoils);
+    schematicBlocks.forEach(block => {
+        block.addEventListener('click', schematicDetail);
+    });
+
+    // Initial setup
+    logDiagnostic("Harmonic Propulsion Schematics Interface Online.");
+    updateSchema('STANDBY', '0.00 MW', '0%', '0.0 kN', '0.500'); // Initial state
+</script>
+
+</body>
+</html>

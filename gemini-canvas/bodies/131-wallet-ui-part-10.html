@@ -1,0 +1,91 @@
+<section id="settings" class="page-content hidden">
+        <h2 class="text-3xl font-bold mb-6">Wallet Settings</h2>
+        
+        <div class="flex flex-col md:flex-row gap-6">
+
+            <div class="w-full md:w-1/4 bg-gray-800 p-4 rounded-xl shadow-2xl">
+                <nav class="flex md:flex-col space-x-2 md:space-x-0 md:space-y-2" id="settings-nav">
+                    <button class="settings-tab-btn active-setting-tab" data-setting="general">
+                        <i class="fas fa-cog mr-2"></i> General
+                    </button>
+                    <button class="settings-tab-btn" data-setting="security">
+                        <i class="fas fa-shield-alt mr-2"></i> Security
+                    </button>
+                    <button class="settings-tab-btn" data-setting="network">
+                        <i class="fas fa-network-wired mr-2"></i> Network
+                    </button>
+                    <button class="settings-tab-btn" data-setting="about">
+                        <i class="fas fa-info-circle mr-2"></i> About
+                    </button>
+                </nav>
+            </div>
+
+            <div class="w-full md:w-3/4 bg-gray-800 p-6 rounded-xl shadow-2xl">
+                
+                <div id="setting-general" class="setting-content">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">General Preferences</h3>
+                    
+                    <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                        <label for="currency-select" class="text-gray-300">Default Currency</label>
+                        <select id="currency-select" class="bg-gray-700 text-white p-2 rounded-lg border-none focus:ring-indigo-500">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                        <span class="text-gray-300">Dark Mode</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="setting-security" class="setting-content hidden">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Security & Access</h3>
+                    
+                    <div class="py-3 border-b border-gray-700">
+                        <button id="view-seed-phrase-btn" class="w-full bg-red-600 text-white py-3 rounded-xl font-bold hover:bg-red-700 transition-colors">
+                            <i class="fas fa-key mr-2"></i> View Recovery Phrase (CAUTION)
+                        </button>
+                        <p class="text-sm text-gray-400 mt-2">Never share this phrase with anyone. Store it safely in your HOS Vault.</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center py-3">
+                        <label for="session-timeout" class="text-gray-300">Auto-lock Session (Minutes)</label>
+                        <input type="number" id="session-timeout" value="15" min="1" class="w-20 bg-gray-700 text-white p-2 rounded-lg border-none focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div id="setting-network" class="setting-content hidden">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">Network Configuration</h3>
+                    
+                    <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                        <label for="network-select" class="text-gray-300">Active Blockchain</label>
+                        <select id="network-select" class="bg-gray-700 text-white p-2 rounded-lg border-none focus:ring-indigo-500">
+                            <option value="mainnet">Ethereum Mainnet</option>
+                            <option value="polygon">Polygon (Matic)</option>
+                            <option value="arbitrum">Arbitrum One</option>
+                        </select>
+                    </div>
+
+                    <div class="py-3">
+                        <label for="custom-rpc" class="text-gray-300 block mb-2">Custom RPC URL (Advanced)</label>
+                        <input type="text" id="custom-rpc" placeholder="e.g., https://my.custom.rpc" class="w-full bg-gray-700 text-white p-2 rounded-lg border-none focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div id="setting-about" class="setting-content hidden">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-700 pb-2">About WhiteLabel Wallet</h3>
+                    <p class="text-gray-400 mb-2">Version: ASIN-HHC-2025-V1.1 (HOS Mode)</p>
+                    <p class="text-gray-400 mb-2">Harmonic Core Status: **ONLINE**</p>
+                    <p class="text-gray-400 mb-4">Developed under **HOS Law V3.2** patent filing specifications.</p>
+                    
+                    <a href="#" class="text-indigo-400 hover:text-indigo-300 transition-colors">Terms of Service</a>
+                </div>
+
+            </div>
+        </div>
+    </section>

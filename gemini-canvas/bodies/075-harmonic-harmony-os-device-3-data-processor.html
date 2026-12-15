@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 3: Data Processor</title>
+    
+    <style>
+        /* --- CSS for Styling the UI (Consistent Theme) --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #1a1a2e; color: #e9e4f5; }
+        .container { max-width: 1000px; margin: auto; background: #2a2a4a; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); }
+        h1 { text-align: center; color: #4CAF50; margin-bottom: 30px; }
+        h2 { border-bottom: 2px solid #5a5a8a; padding-bottom: 5px; margin-top: 25px; color: #e9e4f5; }
+        .control-group, .display-area { margin-bottom: 25px; padding: 20px; border: 1px solid #3c3c6a; border-radius: 8px; background-color: #33335a; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+
+        /* Inputs and Textarea */
+        input[type="text"], textarea { 
+            width: 98%; 
+            padding: 10px; 
+            border: 1px solid #5a5a8a; 
+            border-radius: 4px; 
+            background-color: #2a2a4a; 
+            color: #e9e4f5; 
+            resize: vertical; 
+            margin-bottom: 10px;
+        }
+
+        /* Canvas for Visualization */
+        canvas { border: 2px solid #5a5a8a; display: block; margin-top: 15px; background-color: #1a1a2e; border-radius: 4px; }
+
+        /* Buttons */
+        .btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; margin-right: 15px; font-weight: bold; transition: background-color 0.3s, transform 0.1s; margin-top: 10px; }
+        #process-btn { background-color: #e94560; color: white; }
+        #process-btn:hover { background-color: #d83451; transform: scale(1.02); }
+        .export-btn { background-color: #4CAF50; color: white; }
+        .export-btn:hover { background-color: #45a049; }
+        .import-btn { background-color: #5a5a8a; color: white; }
+        .import-btn:hover { background-color: #6c6cc1; }
+
+        .binary-output {
+            background-color: #1a1a2e;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #4CAF50;
+            word-wrap: break-word;
+            min-height: 40px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Visualization & Data Processor</h1>
+    <p>Focuses on visualizing, interpreting, and managing harmonic data packets.</p>
+
+    <div class="control-group">
+        <h2>Input & Interpretation</h2>
+        <label for="raw-harmonic-data">Raw Harmonic Data String (Simulated):</label>
+        <textarea id="raw-harmonic-data" placeholder="Enter a simulated data packet, e.g., Freq:528|Amp:0.8|Harmonics:1,0.5,0.25|Binary:10110010" rows="3"></textarea>
+        
+        <button class="btn" id="process-btn">PROCESS & VISUALIZE DATA</button>
+
+        <h3 style="margin-top: 20px;">Binary Interpretation (Harmonically Derived)</h3>
+        <div id="binary-result" class="binary-output">Awaiting data processing...</div>
+    </div>
+    
+    <div class="display-area">
+        <h2>Harmonic Visualization</h2>
+        <p>Dynamic visualization of the processed harmonic profile:</p>
+        <canvas id="visual-canvas" width="960" height="250"></canvas>
+    </div>
+
+    <div class="control-group">
+        <h2>Data Management (Import/Export)</h2>
+        <p>Save and load processed harmonic data structures.</p>
+        
+        <button class="btn export-btn" id="export-png-btn">EXPORT VISUALIZATION (PNG)</button>
+        <button class="btn export-btn" id="export-svg-btn">EXPORT VISUALIZATION (SVG)</button>
+        <button class="btn export-btn" id="export-data-btn">EXPORT RAW DATA (JSON)</button>
+        
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+        <button class="btn import-btn" onclick="document.getElementById('import-file').click()">IMPORT DATA (JSON)</button>
+    </div>
+
+</div>
+
+<script>
+    const dataInput = document.getElementById('raw-harmonic-data');
+    const processBtn = document.getElementById('process-btn');
+    const binaryResult = document.getElementById('binary-result');
+    const visualCanvas = document.getElementById('visual-canvas');
+    const canvasCtx = visualCanvas.getContext('2d');
+    
+    const exportPngBtn = document.getElementById('export-png-btn');
+    const exportSvgBtn = document.getElementById('export-svg-btn');
+    const exportDataBtn = document.getElementById('export-data-btn');
+    const importFileInput = document.getElementById('import-file');
+
+    let currentProcessedData = null; 
+
+    /**
+     * Parses the raw input string into a structured data object.
+     * @param {string} rawData The pipe-separated input string.
+     * @returns {object} Structured data.
+     */
+    function parseHarmonicData(rawData) {
+        const data = {};
+        rawData.split('|').forEach(part => {
+            const [key, value] = part.split(':');
+            if (key && value) {
+                const cleanKey = key.trim().toLowerCase();
+                const cleanValue = value.trim();
+                if (cleanKey === 'harmonics') {
+                    data[cleanKey] = cleanValue.split(',').map(n => parseFloat(n.trim()));
+                } else if (cleanKey === 'freq' || cleanKey === 'amp') {
+                    data[cleanKey] = parseFloat(cleanValue);
+                } else {
+                    data[cleanKey] = cleanValue;
+                }
+            }
+        });
+        return data;
+    }
+
+    /**
+     * Simulates visualization of the harmonic profile on the canvas.
+     * This is a bar chart representing the amplitude of each harmonic.
+     * @param {object} data The structured harmonic data.
+     */
+    function drawVisualization(data) {
+        canvasCtx.clearRect(0, 0, visualCanvas.width, visualCanvas.height);
+        
+        const harmonics = data.harmonics || [1, 0, 0, 0];
+        const barWidth = 50;
+        const spacing = 10;
+        let x = 30;
+
+        canvasCtx.fillStyle = '#e9e4f5';
+        canvasCtx.font = '12px Arial';
+        canvasCtx.textAlign = 'center';
+
+        harmonics.forEach((amp, index) => {
+            const harmonicNumber = index + 1;
+            const height = amp * 200 * (data.amp || 1); 
+            const y = visualCanvas.height - height;
+            
+            // Draw bar
+            canvasCtx.fillStyle = amp > 0.1 ? '#e94560' : '#5a5a8a';
+            canvasCtx.fillRect(x, y, barWidth, height);
+
+            // Label harmonic number
+            canvasCtx.fillStyle = '#e9e4f5';
+            canvasCtx.fillText(`H${harmonicNumber}`, x + barWidth / 2, visualCanvas.height - 5);
+
+            // Label amplitude
+            canvasCtx.fillText(amp.toFixed(2), x + barWidth / 2, y - 10);
+
+            x += barWidth + spacing;
+        });
+        
+        // Label the fundamental frequency
+        canvasCtx.fillStyle = '#4CAF50';
+        canvasCtx.fillText(`Fundamental: ${data.freq || 'N/A'} Hz`, visualCanvas.width / 2, 20);
+    }
+
+    /**
+     * Processes the input data, updates the binary result, and draws the visualization.
+     */
+    function processData() {
+        const rawData = dataInput.value;
+        const data = parseHarmonicData(rawData);
+        currentProcessedData = data;
+
+        if (data.binary) {
+            const interpretation = `Binary Payload: ${data.binary} | Meaning: **${interpretBinaryMeaning(data.binary)}**`;
+            binaryResult.innerHTML = interpretation;
+        } else {
+            binaryResult.textContent = 'Binary data not found in packet.';
+        }
+
+        drawVisualization(data);
+    }
+
+    /**
+     * Provides a conceptual meaning for the binary code.
+     */
+    function interpretBinaryMeaning(binary) {
+        switch (binary) {
+            case '10110010': return "Data Stream Initiation";
+            case '11110000': return "Max Harmonic Power";
+            case '00001111': return "Harmonic Damping/Rest";
+            case '10010001': return "Echo Confirmation Request";
+            default: return "Unknown Harmonic Instruction";
+        }
+    }
+
+    /**
+     * Utility function to trigger a file download.
+     */
+    function downloadFile(content, fileName, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // --- Export Functions ---
+    
+    function exportVisualizationPNG() {
+        if (!currentProcessedData) return alert("Process data first.");
+        const link = document.createElement('a');
+        link.download = `harmonic_viz_${currentProcessedData.freq || 'data'}.png`;
+        link.href = visualCanvas.toDataURL('image/png');
+        link.click();
+    }
+    
+    function exportVisualizationSVG() {
+        if (!currentProcessedData) return alert("Process data first.");
+        // This is a conceptual function; true canvas-to-SVG conversion requires a library.
+        const svgContent = generateConceptualSVG(currentProcessedData);
+        downloadFile(svgContent, `harmonic_viz_${currentProcessedData.freq || 'data'}.svg`, 'image/svg+xml');
+        alert("SVG export initiated (Conceptual - check download).");
+    }
+
+    function exportRawDataJSON() {
+        if (!currentProcessedData) return alert("Process data first.");
+        const jsonContent = JSON.stringify(currentProcessedData, null, 2);
+        downloadFile(jsonContent, `harmonic_data_${currentProcessedData.freq || 'data'}.json`, 'application/json');
+    }
+
+    function generateConceptualSVG(data) {
+        // Simple SVG structure for demonstration
+        const harmonics = data.harmonics || [1, 0.5, 0.2];
+        let svg = `<svg width="500" height="250" xmlns="http://www.w3.org/2000/svg">`;
+        let x = 50;
+        harmonics.forEach((amp, index) => {
+            const height = amp * 200;
+            const y = 250 - height;
+            const color = amp > 0.1 ? '#e94560' : '#5a5a8a';
+            svg += `<rect x="${x}" y="${y}" width="40" height="${height}" fill="${color}"/>`;
+            svg += `<text x="${x + 20}" y="245" font-size="12" fill="#e9e4f5" text-anchor="middle">H${index + 1}</text>`;
+            x += 50;
+        });
+        svg += `<text x="250" y="20" font-size="16" fill="#4CAF50" text-anchor="middle">Harmonic Profile: ${data.freq || 'N/A'} Hz</text>`;
+        svg += `</svg>`;
+        return svg;
+    }
+
+    // --- Import Function ---
+    function importDataJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                // Convert JSON back to the raw string format for display/processing
+                let rawString = `Freq:${data.freq || 'N/A'}|Amp:${data.amp || 1}`;
+                if (data.harmonics) {
+                    rawString += `|Harmonics:${data.harmonics.join(',')}`;
+                }
+                if (data.binary) {
+                    rawString += `|Binary:${data.binary}`;
+                }
+                dataInput.value = rawString;
+                processData(); // Process the imported data immediately
+                alert("Harmonic Data Imported and Processed.");
+            } catch (error) {
+                alert("Error reading file: Invalid JSON format or data structure.");
+            }
+        };
+        reader.readAsText(file);
+    }
+    
+    // --- Event Listeners ---
+    processBtn.addEventListener('click', processData);
+    exportPngBtn.addEventListener('click', exportVisualizationPNG);
+    exportSvgBtn.addEventListener('click', exportVisualizationSVG);
+    exportDataBtn.addEventListener('click', exportRawDataJSON);
+    importFileInput.addEventListener('change', importDataJSON);
+    
+    // Initial State: Load with sample data
+    dataInput.value = "Freq:528|Amp:0.9|Harmonics:1.0,0.6,0.3,0.15|Binary:10110010";
+    processData();
+</script>
+
+</body>
+</html>

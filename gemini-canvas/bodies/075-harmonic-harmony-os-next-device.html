@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Next Device</title>
+    
+    <style>
+        /* --- CSS for Styling the UI (Consistent Theme) --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #1a1a2e; color: #e9e4f5; }
+        .container { max-width: 1000px; margin: auto; background: #2a2a4a; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); }
+        h1 { text-align: center; color: #e94560; margin-bottom: 30px; }
+        h2 { border-bottom: 2px solid #5a5a8a; padding-bottom: 5px; margin-top: 25px; color: #e9e4f5; }
+        .control-group, .display-area { margin-bottom: 25px; padding: 20px; border: 1px solid #3c3c6a; border-radius: 8px; background-color: #33335a; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+
+        /* Buttons */
+        .btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; margin-right: 15px; font-weight: bold; transition: background-color 0.3s, transform 0.1s; }
+        #receive-btn { background-color: #4CAF50; color: white; }
+        #receive-btn:hover { background-color: #45a049; transform: scale(1.02); }
+        #transmit-btn { background-color: #5a5a8a; color: white; }
+        #transmit-btn:hover { background-color: #6c6cc1; transform: scale(1.02); }
+        #clear-log-btn { background-color: #e94560; color: white; margin-top: 10px; }
+        
+        /* Display Area */
+        #harmonic-log { 
+            width: 100%; 
+            height: 200px; 
+            padding: 10px; 
+            border: 1px solid #5a5a8a; 
+            border-radius: 4px; 
+            background-color: #1a1a2e; 
+            color: #4CAF50; /* Output text color */
+            font-family: 'Courier New', monospace;
+            overflow-y: scroll;
+        }
+        #frequency-input {
+            padding: 8px;
+            width: 150px;
+            border: 1px solid #5a5a8a;
+            border-radius: 4px;
+            background-color: #2a2a4a;
+            color: #e9e4f5;
+            margin-right: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Harmony OS - Communication Device</h1>
+    <p>A two-way device for receiving, analyzing, and transmitting harmonically coded data.</p>
+
+    <div class="control-group">
+        <h2>Communication Interface</h2>
+        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+            <button class="btn" id="receive-btn">START HARMONIC RECEIVE</button>
+            <button class="btn" id="stop-receive-btn" disabled>STOP RECEIVING</button>
+            <span id="status-indicator" style="margin-left: 20px; color: #e94560; font-weight: bold;">[OFFLINE]</span>
+        </div>
+
+        <h3>Transmit Command</h3>
+        <label for="frequency-input">Base Frequency (Hz) for Transmission:</label>
+        <input type="number" id="frequency-input" value="528" min="100" max="1000">
+        <label for="transmit-data">Binary Data to Transmit (e.g., 10101101):</label>
+        <input type="text" id="transmit-data" placeholder="Enter 8-bit binary code (0s and 1s)" maxlength="8" style="width: 300px;">
+        <button class="btn" id="transmit-btn">TRANSMIT HARMONIC DATA</button>
+    </div>
+    
+    <div class="display-area">
+        <h2>Harmonic Data Log & Interpretation</h2>
+        <pre id="harmonic-log">Awaiting harmonic transmission...</pre>
+        <button class="btn" id="clear-log-btn">CLEAR LOG</button>
+    </div>
+
+</div>
+
+<script>
+    const receiveBtn = document.getElementById('receive-btn');
+    const stopReceiveBtn = document.getElementById('stop-receive-btn');
+    const transmitBtn = document.getElementById('transmit-btn');
+    const clearLogBtn = document.getElementById('clear-log-btn');
+    const statusIndicator = document.getElementById('status-indicator');
+    const harmonicLog = document.getElementById('harmonic-log');
+    const freqInput = document.getElementById('frequency-input');
+    const dataInput = document.getElementById('transmit-data');
+
+    let receiveInterval = null;
+    let logCount = 0;
+
+    /**
+     * Translates a received binary code into a human-readable interpretation.
+     * This simulates the "binary interpretation harmonically and audibly" requirement.
+     * @param {string} binary The 8-bit binary string.
+     * @returns {string} The interpreted meaning.
+     */
+    function interpretBinary(binary) {
+        switch (binary) {
+            case '10101010': return "📡 Signal Acquisition - Ready";
+            case '11100011': return "🔋 Energy Signature Detected - Full Power";
+            case '00110011': return "💬 Awaiting User Input - Standby";
+            case '10010001': return "✅ Command Confirmation - Successful";
+            default: return `[Data Payload] Unrecognized Binary Sequence: ${binary}`;
+        }
+    }
+
+    /**
+     * Simulates the RECEIVING and ANALYSIS of harmonic data.
+     */
+    function startHarmonicReceive() {
+        if (receiveInterval) return;
+
+        logMessage("Starting Harmonic Receiver. Scanning for 528 Hz base signal...", "INFO");
+        statusIndicator.textContent = "[RECEIVING]";
+        statusIndicator.style.color = '#4CAF50';
+        receiveBtn.disabled = true;
+        stopReceiveBtn.disabled = false;
+
+        // Simulate receiving a signal every 3 seconds
+        receiveInterval = setInterval(() => {
+            logCount++;
+            const baseFreq = (Math.random() * 50 + 500).toFixed(2); // Freq near 528 Hz
+            const binaryCode = Math.floor(Math.random() * 256).toString(2).padStart(8, '0');
+            const interpretation = interpretBinary(binaryCode);
+
+            logMessage(`--- Transmission #${logCount} Received ---`, "SUCCESS");
+            logMessage(`[Base Freq] ${baseFreq} Hz`, "DATA");
+            logMessage(`[Binary Code] ${binaryCode}`, "DATA");
+            logMessage(`[Interpretation] ${interpretation}`, "ANALYSIS");
+
+        }, 3000);
+    }
+
+    /**
+     * Stops the harmonic receiver simulation.
+     */
+    function stopHarmonicReceive() {
+        if (receiveInterval) {
+            clearInterval(receiveInterval);
+            receiveInterval = null;
+        }
+        logMessage("Harmonic Receiver stopped. System back to standby.", "WARN");
+        statusIndicator.textContent = "[OFFLINE]";
+        statusIndicator.style.color = '#e94560';
+        receiveBtn.disabled = false;
+        stopReceiveBtn.disabled = true;
+    }
+
+    /**
+     * Simulates the TRANSMISSION of a harmonic data packet.
+     */
+    function transmitHarmonicData() {
+        const freq = freqInput.value;
+        const binary = dataInput.value.trim().replace(/[^01]/g, '');
+
+        if (binary.length !== 8) {
+            alert("Please enter exactly 8 bits (0s and 1s) for transmission.");
+            return;
+        }
+
+        logMessage(`Initiating Transmission...`, "INFO");
+        logMessage(`[Transmitting] Base Freq: ${freq} Hz | Binary: ${binary}`, "TRANSMIT");
+        logMessage(`Transmission successful. Waiting for harmonic echo...`, "SUCCESS");
+
+        // Simulate an audio click or visual feedback here if using Web Audio API
+    }
+
+    /**
+     * Utility function to append messages to the log area with color coding.
+     * @param {string} message The log content.
+     * @param {string} type The type of message (e.g., INFO, SUCCESS).
+     */
+    function logMessage(message, type) {
+        const logEntry = document.createElement('div');
+        logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+        
+        // Simple color coding for visibility
+        switch (type) {
+            case 'INFO': logEntry.style.color = 'lightblue'; break;
+            case 'WARN': logEntry.style.color = 'yellow'; break;
+            case 'SUCCESS': logEntry.style.color = '#4CAF50'; break;
+            case 'DATA': logEntry.style.color = 'orange'; break;
+            case 'ANALYSIS': logEntry.style.color = 'white'; break;
+            case 'TRANSMIT': logEntry.style.color = '#e94560'; break;
+            default: logEntry.style.color = '#e9e4f5';
+        }
+
+        harmonicLog.appendChild(logEntry);
+        // Scroll to the bottom
+        harmonicLog.scrollTop = harmonicLog.scrollHeight;
+    }
+
+    /**
+     * Clears the log area.
+     */
+    function clearLog() {
+        harmonicLog.innerHTML = '';
+        logCount = 0;
+        logMessage("Log cleared. System ready.", "INFO");
+    }
+
+    // --- Event Listeners ---
+    receiveBtn.addEventListener('click', startHarmonicReceive);
+    stopReceiveBtn.addEventListener('click', stopHarmonicReceive);
+    transmitBtn.addEventListener('click', transmitHarmonicData);
+    clearLogBtn.addEventListener('click', clearLog);
+
+    // Initial log message
+    logMessage("Harmonic Communication Device initialized. Ready for command.", "INFO");
+
+</script>
+
+</body>
+</html>

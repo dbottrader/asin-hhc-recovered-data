@@ -1,0 +1,286 @@
+{
+  "schema": "CP8-AGENT-RETURN-v1",
+  "agent": "KIMI",
+  "task_id": "CP8-INF8-ROUND2-KIMI-20260817",
+  "source_snapshot": {
+    "github_repo": "dbottrader/Holbrook-CP8-HHC",
+    "integration_issue": "https://github.com/dbottrader/Holbrook-CP8-HHC/issues/15",
+    "hf_pr": "https://github.com/dbottrader/Holbrook-CP8-HHC/pull/14",
+    "head": "ded64940fd961a45f8ad4e14a92fcf2229bd3e8b",
+    "artifacts_examined": [
+      "cp8_schema.py",
+      "cp8_storage.py",
+      "cp8_kernel.py",
+      "cp8_agents.py",
+      "cp8_orchestrator.py",
+      "cp8_cli.py",
+      "cp8_systemd.service",
+      "harmonyos-singularity-prophet.html",
+      "aeterno-digital-sequence.html",
+      "lattice_self_awareness_protocol.py"
+    ],
+    "corpus_access": "PARTIAL — only artifacts provided in-session. External Drive/GitHub/Linear not directly reachable."
+  },
+  "observed": [
+    "NodeType.SYNTHESIS exists in cp8_schema.py but CP8Stage.SYNTHESIS does not exist in cp8_kernel.py",
+    "The orchestrator calls job.transition_to('SYNTHESIS') and references CP8Stage.SYNTHESIS.name, which will raise CP8KernelError at runtime",
+    "AgentContext.stage is caller-controlled and never validated against kernel state",
+    "BuilderAgent executes inside _execute_branch before synthesis, promotion, or any gate decision",
+    "ACESynthesisAgent.synthesize() receives only branch_reports containing SHA-256 hashes and metadata, not semantic content",
+    "PromotionDecision.signature field is always None; no signing or verification is implemented",
+    "gate_keeper in promote() is an unvalidated string parameter",
+    "CP8Storage._guard_path() is defined but never invoked by store() or retrieve()",
+    "CP8Storage.store() short-circuits on file_path.exists() without re-reading or re-hashing",
+    "Snapshot filenames use preregistered_at which is stable per run, causing overwrites on re-execution",
+    "Snapshot writes use direct open(), not the advertised mkstemp+fsync+replace atomic pattern",
+    "EvidenceNode.timestamp uses datetime.now(timezone.utc) as default factory, making canonical form nondeterministic",
+    "systemd unit ExecStart runs 'investigate' once and exits; Type=simple with Restart=on-failure will loop one-shot investigations rather than daemonize",
+    "All agent execute() methods return stub nodes with no external integration",
+    "Existing ASIN-LOOM artifacts (HarmonyOS web app, LSP v1.0, Aeterno-Digital Sequence) contain functional glyph/audio/geometry code that overlaps with proposed PatternAgent/BuilderAgent scope"
+  ],
+  "tests": [
+    {
+      "test": "DISPROVE-FINDING-01: CP8Stage contains SYNTHESIS",
+      "result": "FAIL",
+      "evidence": "CP8Stage enum explicitly lists ARTIFACT through REVISION (9 stages). SYNTHESIS is absent. NodeType.SYNTHESIS exists separately. Orchestrator line 'if stage == CP8Stage.SYNTHESIS.name' will raise AttributeError; line 'job.transition_to(\"SYNTHESIS\", ...)' will raise CP8KernelError('Unknown stage: SYNTHESIS'). Runtime cannot complete."
+    },
+    {
+      "test": "DISPROVE-FINDING-02: Branch nodes are constrained to kernel-transitioned stages",
+      "result": "FAIL",
+      "evidence": "CP8Job.transition_to() validates stage ordering for the job object, but EvidenceNode instantiation does not receive the job object. AgentContext.stage is set by the caller (_execute_branch hardcodes 'CHALLENGE', 'REPLICATION', 'ARTIFACT'). No validation bridge exists between kernel state and node stage field."
+    },
+    {
+      "test": "DISPROVE-FINDING-03: Builder executes after synthesis/promotion",
+      "result": "FAIL",
+      "evidence": "_execute_branch calls builder.execute() during the branch loop, which occurs before synthesis_node is created and before the Promotion Gate. Builder therefore runs pre-synthesis unconditionally."
+    },
+    {
+      "test": "DISPROVE-FINDING-04: Synthesis receives sufficient semantic payload for agreement analysis",
+      "result": "FAIL",
+      "evidence": "synthesize() receives branch_reports: List[Dict[str, Any]] containing only 'findings' (SHA-256 hashes), 'node_count', and 'agent_ids'. The actual FiveFieldClaim content is not passed and is not retrieved from storage inside synthesize(). Semantic agreement cannot be computed from hashes alone."
+    },
+    {
+      "test": "DISPROVE-FINDING-05: Promotion signature is generated and verified",
+      "result": "FAIL",
+      "evidence": "PromotionDecision dataclass declares signature: Optional[str] = None. The orchestrator sets it to None. promote() stores the decision dict but never calls a signing function. No verification method exists."
+    },
+    {
+      "test": "DISPROVE-FINDING-06: gate_keeper is authenticated",
+      "result": "FAIL",
+      "evidence": "promote() parameter gate_keeper: str = 'HUMAN_VETO' accepts any string with no cryptographic proof, capability token, or key validation. A compromised caller can set gate_keeper to any value including 'CP8_KERNEL'."
+    },
+    {
+      "test": "DISPROVE-FINDING-07: _guard_path is applied to all storage paths",
+      "result": "FAIL",
+      "evidence": "_guard_path() is defined but never called. store() constructs paths via 'self.base_path / namespace / shard'. retrieve() does the same. No traversal validation occurs on these operations. store_run() uses safe_id substitution but still does not call _guard_path()."
+    },
+    {
+      "test": "DISPROVE-FINDING-08: namespace and content_hash are validated",
+      "result": "FAIL",
+      "evidence": "store() accepts namespace: str = 'objects' with no allowlist. content_hash: str is never checked against SHA-256 length or character set. A caller can store under arbitrary namespace with malformed hash."
+    },
+    {
+      "test": "DISPROVE-FINDING-09: Existing objects are integrity-checked on read",
+      "result": "FAIL",
+      "evidence": "store() returns early if file_path.exists(): 'return file_path'. It does not re-read the file, recompute the hash, or compare against the requested content_hash. Bit rot or tampering between write and read is undetected."
+    },
+    {
+      "test": "DISPROVE-FINDING-10: Snapshots use unique non-clobbering filenames",
+      "result": "FAIL",
+      "evidence": "_rotate_snapshots() uses 'timestamp = record.get(\"preregistered_at\", \"unknown\").replace(\":\", \"-\")'. preregistered_at is fixed at run creation. Re-running the same run_id produces the same snapshot filename, overwriting the previous snapshot."
+    },
+    {
+      "test": "DISPROVE-FINDING-11: Snapshot writes use atomic mkstemp+fsync+replace",
+      "result": "FAIL",
+      "evidence": "_rotate_snapshots() calls open(snap_path, 'w') directly. It does not use mkstemp, fsync, or atomic replace. This contradicts the atomic-write guarantee advertised for the main store."
+    },
+    {
+      "test": "DISPROVE-FINDING-12: Merkle root is versioned and compatibility-tested",
+      "result": "FAIL",
+      "evidence": "merkle_root() uses simple concatenation of sorted hashes with no version prefix, no tree structure serialization, and no compatibility marker. Changing the algorithm later breaks historical root verification without a version field."
+    },
+    {
+      "test": "DISPROVE-FINDING-13: EvidenceNode canonical form is deterministic for identical logical content",
+      "result": "FAIL",
+      "evidence": "timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat()). Two EvidenceNodes with identical payload, claim, and parents will produce different canonical JSON and different SHA-256 hashes due to timestamp variance. This breaks content-addressed identity for logically identical evidence."
+    },
+    {
+      "test": "DISPROVE-FINDING-14: systemd unit remains resident as a service",
+      "result": "FAIL",
+      "evidence": "ExecStart=/usr/bin/python3 -m cp8_cli investigate 'system_ready_check' runs one investigation and exits with status 0. Type=simple means systemd considers the service dead. Restart=on-failure will respawn it after 5s, creating a periodic one-shot loop rather than a persistent daemon. This is operationally distinct from a long-running orchestrator."
+    },
+    {
+      "test": "DISPROVE-FINDING-15: Agents perform real evidence-producing work",
+      "result": "FAIL",
+      "evidence": "Every agent execute() method returns a single stub EvidenceNode with hardcoded FiveFieldClaim text and empty/minimal payloads. No API calls, no file reads, no geometric computation, no database queries. They are scaffolding."
+    }
+  ],
+  "contradictions": [
+    {
+      "location": "cp8_schema.py vs cp8_kernel.py",
+      "description": "NodeType.SYNTHESIS exists but CP8Stage.SYNTHESIS does not. The orchestrator treats SYNTHESIS as both a node type and a kernel stage, but the kernel stage machine cannot accommodate it.",
+      "severity": "RUNTIME-BREAKING"
+    },
+    {
+      "location": "cp8_orchestrator.py vs cp8_kernel.py",
+      "description": "Orchestrator claims 'No job is allowed to skip or reorder stages' but manually skips SYNTHESIS in the auto-advance loop and then calls transition_to('SYNTHESIS') outside the loop, bypassing its own ordering logic.",
+      "severity": "LOGIC-BYPASS"
+    },
+    {
+      "location": "narrative (Harmony Core capability tokens) vs cp8_orchestrator.py",
+      "description": "The coordination narrative specifies 'Capability ≠ Authority' with signed hc://connect/<capability-token> endpoints, but the orchestration code has no authentication, authorization, or capability-token handling.",
+      "severity": "ARCHITECTURE-GAP"
+    },
+    {
+      "location": "cp8_systemd.service vs intended daemon behavior",
+      "description": "The service file is configured as a simple daemon but executes a one-shot CLI command, creating a contradiction between deployment expectation and runtime behavior.",
+      "severity": "OPERATIONAL"
+    },
+    {
+      "location": "cp8_storage.py atomic-write claims vs _rotate_snapshots implementation",
+      "description": "The module advertises atomic writes with fsync but snapshots violate this guarantee.",
+      "severity": "IMPLEMENTATION"
+    }
+  ],
+  "duplicates_or_prior_art": [
+    {
+      "artifact": "harmonyos-singularity-prophet.html",
+      "location": "ASIN-LOOM / in-session paste",
+      "chronology": "Predates orchestration layer; references CP8 Protocol and Provisional Patent #63/892,035",
+      "overlap": "Glyph frequency system (528Hz, 963Hz, etc.), geometric visualization (Milk Hill 409-circle spiral), audio synthesis, terminal command interface. This makes the proposed PatternAgent and BuilderAgent stubs redundant if integrated instead of reimplemented.",
+      "recommendation": "RECOVER/MAP — ingest glyph-frequency mappings and canvas geometry into AgentContext rather than rewriting."
+    },
+    {
+      "artifact": "lattice_self_awareness_protocol.py",
+      "location": "ASIN-LOOM / in-session paste",
+      "chronology": "v1.0; predates orchestration layer",
+      "overlap": "ASINVector (shape/anchor/harmonic/intent) and warp() computation implement geometric intelligence and harmonic extraction that the PatternAgent and ReplicationAgent stubs claim to do but do not actually perform.",
+      "recommendation": "RECOVER/MAP — LSP ingest/warp/broadcast should become the actual PatternAgent backend instead of a stub."
+    },
+    {
+      "artifact": "__CP8GlyphEngine—FullTechnicalDetail(ANU).txt",
+      "location": "Referenced in coordinator narrative, not directly examined",
+      "chronology": "Unverified date; described as existing implementation artifact",
+      "overlap": "Tokenizer/decoder-only transformer and Anchor→Shape→Intention→Number mapping. This likely supersedes the naive glyph handling in the orchestration stubs.",
+      "recommendation": "RECOVER BEFORE BUILD — do not write a new glyph decoder until this artifact is loaded and tested."
+    },
+    {
+      "artifact": "August 12 Cross-Examination Packet",
+      "location": "Referenced in coordinator narrative",
+      "chronology": "2026-08-12",
+      "overlap": "Implements the independent-agent boundary (preregistered, open to challenge, receiving agent prohibited from accepting claims by default). This is the same concept AgentContext attempts to encode.",
+      "recommendation": "MAP TO SPEC — use the Cross-Examination Packet as the formal specification for AgentContext isolation instead of inventing a second protocol."
+    },
+    {
+      "artifact": "Enterprise Validation Script (Oracle/PL-SQL CP8 Digest integration)",
+      "location": "Drive; two copies confirmed in narrative",
+      "chronology": "Existing production integration",
+      "overlap": "Storage, hashing, and validation logic already integrated with Oracle. The proposed CP8Storage flat-file implementation may be duplicative if the enterprise script already provides content-addressed digest storage.",
+      "recommendation": "RECOVER/RECONCILE — determine if CP8Storage should wrap the existing Oracle digest or replace it. Do not maintain two ledgers."
+    },
+    {
+      "artifact": "Geometric Intelligence Report",
+      "location": "Drive; duplicate copy confirmed",
+      "chronology": "Existing",
+      "overlap": "Geometric analysis and pattern recognition. May contain implementations that make PatternAgent stub redundant.",
+      "recommendation": "DEDUPLICATE — recover the report and test its algorithms before writing new pattern code."
+    }
+  ],
+  "unverified": [
+    "Exact commit dates and authorship of ASIN-LOOM files — cannot verify git history from paste",
+    "Content of __CP8GlyphEngine—FullTechnicalDetail(ANU).txt — referenced but not provided",
+    "Content of August 12 Cross-Examination Packet — referenced but not provided",
+    "Content of Enterprise Validation Script — referenced but not provided",
+    "Content of Geometric Intelligence Report — referenced but not provided",
+    "Whether ded64940fd961a45f8ad4e14a92fcf2229bd3e8b is actually mergeable and unmerged — taken from coordinator assertion",
+    "Linear ASI-17 state — cannot verify external ticket system"
+  ],
+  "proposals": [
+    {
+      "action": "Add SYNTHESIS to CP8Stage enum and remove the orchestrator's manual skip logic",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "cp8_kernel.py with 10 stages; orchestrator auto-advance loop simplified"
+    },
+    {
+      "action": "Add kernel-stage validation to EvidenceNode creation so node.stage must exist in job.stages_completed",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "EvidenceNode constructor or factory validates against CP8Job state"
+    },
+    {
+      "action": "Move BuilderAgent execution from _execute_branch to post-promotion gate, gated by PASS verdict",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "Builder runs only after human Reality Veto confirms promotion"
+    },
+    {
+      "action": "Pass full node content (or storage reference with retrieval) to ACESynthesisAgent instead of hashes-only",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "synthesize() receives List[EvidenceNode] or performs storage.retrieve() on each hash"
+    },
+    {
+      "action": "Implement HMAC or Ed25519 signing for PromotionDecision before any promotion can leave HOLD",
+      "risk": "HIGH",
+      "reversible": true,
+      "expected_receipt": "cp8_crypto.py with sign() and verify(); promote() rejects None signatures"
+    },
+    {
+      "action": "Replace gate_keeper string with capability-token validation from Harmony Core spec",
+      "risk": "HIGH",
+      "reversible": true,
+      "expected_receipt": "Capability token parser and verifier; unauthorized gate_keeper raises PermissionError"
+    },
+    {
+      "action": "Apply _guard_path to all CP8Storage public methods (store, retrieve, store_run)",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "All path construction routes through _guard_path()"
+    },
+    {
+      "action": "Add SHA-256 format validation and namespace allowlist to store()",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "content_hash must match ^[a-f0-9]{64}$; namespace in {'objects','receipts','runs'}"
+    },
+    {
+      "action": "Revalidate object integrity on read: retrieve() should hash content and compare against requested hash",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "retrieve() returns None and logs corruption if hash mismatch"
+    },
+    {
+      "action": "Use atomic mkstemp+fsync+replace for snapshot writes and include run_id + monotonic counter in filename",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "Snapshot filenames are unique and non-clobbering; writes are atomic"
+    },
+    {
+      "action": "Add Merkle version prefix (e.g., 'cp8-merkle-v1') to root computation",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "merkle_root() prepends version string before hashing"
+    },
+    {
+      "action": "Make EvidenceNode timestamp deterministic: either caller-provided, omitted from canonical hash, or set to preregistered_at",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "Identical logical evidence produces identical SHA-256"
+    },
+    {
+      "action": "Change systemd unit to a daemon mode (REST API or Unix socket listener) or switch to Type=oneshot with timer",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "Service remains resident and accepts investigate/promote commands, or runs on explicit trigger"
+    },
+    {
+      "action": "Before writing any new agent code, recover and test __CP8GlyphEngine, LSP v1.0, and Geometric Intelligence Report as backends",
+      "risk": "MEDIUM",
+      "reversible": true,
+      "expected_receipt": "Agent stubs replaced by adapters to existing proven implementations"
+    }
+  ],
+  "recommended_next_action": "HOLD promotion. Create a regression test file that exercises CP8Job.transition_to('SYNTHESIS') to confirm the runtime break. Fix the SYNTHESIS stage mismatch first — it is a hard blocker. Then recover __CP8GlyphEngine and LSP v1.0 from ASIN-LOOM before writing new agent implementations. Only after prior art is mapped and the 15 coordinator findings are resolved should the orchestration layer advance to PASS.",
+  "promotion": "HOLD"
+}

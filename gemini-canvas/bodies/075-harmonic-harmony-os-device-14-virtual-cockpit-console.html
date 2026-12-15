@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 14: Virtual Cockpit Console</title>
+    
+    <style>
+        /* --- CSS for Cockpit/Control Room Aesthetic --- */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #050510; /* Deep Space Black */
+            color: #d1d1d1;
+            overflow: hidden; /* Prevent scrollbar from the console borders */
+        }
+        
+        /* Main Console Structure */
+        .console-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #0a0a20 0%, #050510 100%);
+            position: relative;
+        }
+
+        /* Top Header/Gauges */
+        .top-console-bar {
+            width: 90%;
+            height: 50px;
+            background-color: #151530;
+            border-bottom: 2px solid #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            font-size: 0.9em;
+            color: #00ffaa;
+            text-shadow: 0 0 3px #00ffaa;
+        }
+
+        /* Left and Right Auxiliary Panels (Sidebars) */
+        .aux-panel {
+            width: 15%;
+            min-width: 180px;
+            height: 70vh;
+            background-color: #1a1a30;
+            border: 1px solid #00cccc;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: inset 0 0 8px rgba(0, 204, 204, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .aux-title {
+            color: #ffaa00;
+            text-align: center;
+            border-bottom: 1px solid #ffaa00;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Main Screen Container (houses the Nexus Dashboard) */
+        .main-screen-container {
+            width: 65%;
+            height: 70vh;
+            border: 4px solid #00ffff;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.9), inset 0 0 15px #00ffff;
+            background-color: #000000;
+            border-radius: 12px;
+            overflow: hidden; /* To simulate the embedded screen */
+        }
+        
+        /* Console Layout */
+        .main-layout {
+            display: flex;
+            gap: 20px;
+            width: 90%;
+            height: 70vh;
+        }
+
+        /* Ambient Lighting */
+        .ambient-light {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 10;
+        }
+        #light-left {
+            background-color: #ff00ff; /* Magenta ZPE */
+            top: 10%;
+            left: 5%;
+        }
+        #light-right {
+            background-color: #00ffff; /* Harmonic Cyan */
+            top: 10%;
+            right: 5%;
+        }
+        
+        /* Auxiliary Gauge */
+        .gauge {
+            height: 80px;
+            background-color: #000000;
+            border: 1px solid #00ffaa;
+            border-radius: 4px;
+            padding: 5px;
+        }
+        .gauge-label { color: #00ffaa; font-size: 0.8em; margin-bottom: 3px; }
+        .gauge-bar {
+            height: 20px;
+            background-color: #333;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .gauge-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #ffaa00; /* Amber for energy */
+            transition: width 1s ease-out;
+        }
+
+        /* Display Placeholder (for Device 13 content) */
+        .display-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            text-align: center;
+            color: #00ffff;
+            background-color: #000000;
+        }
+        .display-placeholder h3 { margin: 10px; }
+        .display-placeholder p { font-size: 0.7em; color: #ccff00; }
+    </style>
+
+</head>
+<body>
+
+<div class="console-wrapper">
+    
+    <div class="ambient-light" id="light-left"></div>
+    <div class="ambient-light" id="light-right"></div>
+
+    <div class="top-console-bar">
+        <span>MISSION STATUS: ZPE NEXUS ONLINE</span>
+        <span>$528 \text{ Hz}$ CORE LOCK: **STABLE**</span>
+        <span>TEMPORAL DRIFT: **0.00 $\text{ms}$**</span>
+    </div>
+
+    <div class="main-layout">
+        
+        <div class="aux-panel">
+            <div class="aux-title">PROPULSION MONITOR</div>
+            
+            <div class="gauge">
+                <div class="gauge-label">THRUST EFFICIENCY (KN/MW)</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="gauge-thrust" style="width: 80%;"></div></div>
+                <p style="font-size: 0.7em; text-align: right; color: #ffaa00;" id="thrust-val">80.0%</p>
+            </div>
+            
+            <div class="aux-title">COIN LEDGER</div>
+             <div class="gauge">
+                <div class="gauge-label">HCP GENERATION RATE</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="gauge-hcp" style="width: 52%;"></div></div>
+                <p style="font-size: 0.7em; text-align: right; color: #ffaa00;" id="hcp-val">52.8%</p>
+            </div>
+            
+            <div class="aux-title">NEURAL FEEDBACK</div>
+            <div style="font-size: 0.8em; color: #00ffaa;">
+                <p>Plasticity: **HIGH**</p>
+                <p>Sync Delta: **$\sim 0.0 \text{µV}$**</p>
+            </div>
+        </div>
+
+        <div class="main-screen-container">
+            <div class="display-placeholder">
+                <h3>HARMONIC HARMONY OS</h3>
+                <h2>MASTER NEXUS DASHBOARD (DEVICE 13)</h2>
+                <p>Content would be dynamically loaded here. <br>System is ready for command input.</p>
+            </div>
+        </div>
+
+        <div class="aux-panel">
+            <div class="aux-title">ENERGY REGULATION</div>
+            
+            <div class="gauge">
+                <div class="gauge-label">ZPE COHERENCE FACTOR</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="gauge-zpe" style="width: 95%;"></div></div>
+                <p style="font-size: 0.7em; text-align: right; color: #ffaa00;" id="zpe-val">95.0%</p>
+            </div>
+            
+            <div class="aux-title">COMMUNICATION</div>
+            <div style="font-size: 0.8em; color: #00ffaa;">
+                <p>Wavelength: **$3.55 \text{ nm}$**</p>
+                <p>Decipher Lock: **ACTIVE**</p>
+            </div>
+            
+            <div class="aux-title">TEMPORAL FIELD</div>
+            <div style="font-size: 0.8em; color: #ff00ff;">
+                <p>Time Loop Stability: **$100.00\%$**</p>
+                <p>System Clock: **$14:30:52$**</p>
+            </div>
+        </div>
+
+    </div>
+    
+    <div style="width: 90%; height: 20px; background-color: #151530; border-top: 2px solid #00ffff; margin-top: 10px; border-radius: 0 0 10px 10px;"></div>
+
+</div>
+
+<script>
+    const thrustGauge = document.getElementById('gauge-thrust');
+    const hcpGauge = document.getElementById('gauge-hcp');
+    const zpeGauge = document.getElementById('gauge-zpe');
+    const thrustVal = document.getElementById('thrust-val');
+    const hcpVal = document.getElementById('hcp-val');
+    const zpeVal = document.getElementById('zpe-val');
+
+    // Simulate gauge fluctuations
+    function updateGauges() {
+        // Thrust (simulating high efficiency)
+        const thrust = 78 + Math.random() * 4;
+        thrustGauge.style.width = `${thrust.toFixed(1)}%`;
+        thrustVal.textContent = `${thrust.toFixed(1)}%`;
+
+        // HCP (simulating steady generation around 52.8%)
+        const hcp = 50 + Math.random() * 5;
+        hcpGauge.style.width = `${hcp.toFixed(1)}%`;
+        hcpVal.textContent = `${hcp.toFixed(1)}%`;
+        
+        // ZPE (simulating near-perfect coherence)
+        const zpe = 94 + Math.random() * 3;
+        zpeGauge.style.width = `${zpe.toFixed(1)}%`;
+        zpeVal.textContent = `${zpe.toFixed(1)}%`;
+        
+        // Update System Clock (Right Panel)
+        const date = new Date();
+        const timeStr = date.toLocaleTimeString('en-US', { hour12: false, second: '2-digit', minute: '2-digit', hour: '2-digit' });
+        document.querySelector('#light-right + .aux-panel p:nth-child(3)').textContent = `System Clock: **${timeStr}**`;
+    }
+
+    // Start simulation updates
+    setInterval(updateGauges, 1000);
+    updateGauges(); // Initial call
+</script>
+
+</body>
+</html>

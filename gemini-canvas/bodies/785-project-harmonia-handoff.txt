@@ -1,0 +1,31 @@
+project-harmonia/
+├── backend/
+│   ├── app/
+│   │   ├── archivist.py          (full Python class)
+│   │   ├── main.py                (FastAPI app with all endpoints)
+│   │   ├── models.py              (Pydantic models)
+│   │   └── data/
+│   │       └── tsh_database.json  (list of 42 compounds)
+│   ├── requirements.txt           (fastapi, uvicorn, rdkit, sqlalchemy, etc.)
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── MolecularViewer3D.tsx
+│   │   │   ├── TSHCodeInput.tsx
+│   │   │   └── ...
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── App.tsx
+│   ├── package.json
+│   └── Dockerfile
+├── ml-models/
+│   ├── tsh_gnn_model.py
+│   ├── train_qsar.py
+│   └── data/
+├── database/
+│   ├── init.sql
+│   └── seed_data.sql
+├── nginx/
+│   └── nginx.conf
+└── docker-compose.yml

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 6: K-3D Spatial Modeler</title>
+    
+    <style>
+        /* --- CSS for Advanced 3D/Tech Aesthetic --- */
+        body { 
+            font-family: 'Consolas', 'Courier New', monospace; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #0d0d1a; /* Dark background */
+            color: #00ff99; /* Neon Green/Tech Glow */
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: auto; 
+            background: #1a1a33; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 20px rgba(0, 255, 153, 0.5); /* Glowing shadow */
+        }
+        h1 { text-align: center; color: #ff33cc; margin-bottom: 30px; text-shadow: 0 0 5px #ff33cc; }
+        h2 { 
+            border-bottom: 2px solid #00ff99; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #00ff99; 
+            text-shadow: 0 0 3px #00ff99;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 15px; 
+            border: 1px solid #ff33cc; 
+            border-radius: 5px; 
+            background-color: #1a1a33; 
+        }
+        
+        /* Layout for 3D View and Controls */
+        .grid-layout { display: flex; gap: 20px; }
+        .grid-layout > div { flex: 1; }
+        .main-view { flex: 2; }
+
+        /* 3D Visualization Placeholder */
+        #k3d-viewer {
+            height: 400px;
+            background: linear-gradient(45deg, #0d0d1a, #2a005a); /* Dark gradient for depth */
+            border: 3px solid #ff33cc;
+            box-shadow: 0 0 10px #ff33cc;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            color: #00ff99;
+        }
+        
+        /* Control Sliders */
+        label { display: block; margin-top: 10px; color: #00ff99; }
+        input[type="range"] { 
+            width: 95%; 
+            height: 5px; 
+            background: #333366; 
+            border-radius: 3px; 
+            -webkit-appearance: none; 
+            margin-bottom: 5px;
+        }
+        input[type="range"]::-webkit-slider-thumb { 
+            -webkit-appearance: none; 
+            appearance: none; 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            background: #ff33cc; 
+            box-shadow: 0 0 5px #ff33cc; 
+            cursor: pointer; 
+        }
+
+        /* Console Output */
+        #console-output {
+            height: 120px;
+            background: #0d0d1a;
+            border: 1px solid #00ff99;
+            padding: 10px;
+            overflow-y: scroll;
+            color: #00ff99;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        /* Buttons */
+        .btn { 
+            padding: 10px 15px; 
+            border: 1px solid #00ff99;
+            background-color: #2a2a4a;
+            color: #00ff99;
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-right: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 5px rgba(0, 255, 153, 0.5);
+        }
+        .btn:hover { background-color: #3c3c6a; box-shadow: 0 0 10px #ff33cc; }
+
+        .param-value { float: right; color: #ff33cc; }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Resonance 3D Spatial Modeler (K-3D)</h1>
+    
+    <div class="grid-layout">
+        
+        <div class="main-view">
+            <div class="panel">
+                <h2>Harmonic Field Visualization</h2>
+                <div id="k3d-viewer">
+                    [K-3D ENGINE: Voxel Resonance Model Loading...]
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn" id="render-btn">RE-RENDER 3D MODEL</button>
+                    <button class="btn" id="snapshot-btn">EXPORT VOXEL SNAPSHOT</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel">
+                <h2>K-3D Modulation Parameters</h2>
+                
+                <label for="axis-x">Spatial Axis X Shift (Resonance Focus) <span class="param-value" id="axis-x-val">0.0</span></label>
+                <input type="range" id="axis-x" min="-10" max="10" value="0" step="0.1">
+
+                <label for="axis-y">Spatial Axis Y Damping (Gravimetric Lock) <span class="param-value" id="axis-y-val">0.0</span></label>
+                <input type="range" id="axis-y" min="0" max="10" value="0" step="0.1">
+
+                <label for="field-depth">Harmonic Field Depth (Z) <span class="param-value" id="field-depth-val">10</span></label>
+                <input type="range" id="field-depth" min="1" max="100" value="10" step="1">
+
+                <label for="voxel-density">Voxel Density (Resolution) <span class="param-value" id="voxel-density-val">50%</span></label>
+                <input type="range" id="voxel-density" min="1" max="100" value="50" step="1">
+
+                <button class="btn" id="apply-mod-btn" style="width: 100%;">APPLY SPATIAL MODULATION</button>
+            </div>
+
+            <div class="panel">
+                <h2>System Console</h2>
+                <div id="console-output">
+                    [04:29:36] K-3D Terminal initialized. Awaiting user input...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const consoleOutput = document.getElementById('console-output');
+    const viewer = document.getElementById('k3d-viewer');
+    const renderBtn = document.getElementById('render-btn');
+    const applyModBtn = document.getElementById('apply-mod-btn');
+    const snapshotBtn = document.getElementById('snapshot-btn');
+    
+    // Sliders and Value Displays
+    const sliders = {
+        'axis-x': document.getElementById('axis-x'),
+        'axis-y': document.getElementById('axis-y'),
+        'field-depth': document.getElementById('field-depth'),
+        'voxel-density': document.getElementById('voxel-density')
+    };
+    const valueDisplays = {
+        'axis-x': document.getElementById('axis-x-val'),
+        'axis-y': document.getElementById('axis-y-val'),
+        'field-depth': document.getElementById('field-depth-val'),
+        'voxel-density': document.getElementById('voxel-density-val')
+    };
+
+    /**
+     * Logs a message to the console area.
+     */
+    function logToConsole(message) {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+        const entry = document.createElement('div');
+        entry.textContent = `[${time}] ${message}`;
+        consoleOutput.appendChild(entry);
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    }
+
+    /**
+     * Updates the value display next to the slider and logs the change.
+     */
+    function updateSlider(e) {
+        const id = e.target.id;
+        const val = e.target.value;
+        valueDisplays[id].textContent = id === 'voxel-density' ? `${val}%` : val;
+    }
+
+    /**
+     * Simulates applying the spatial modulation parameters.
+     */
+    function applyModulation() {
+        logToConsole('>>> APPLYING MODULATION BLOCK...');
+        
+        const params = {
+            x: sliders['axis-x'].value,
+            y: sliders['axis-y'].value,
+            z: sliders['field-depth'].value,
+            density: sliders['voxel-density'].value
+        };
+
+        logToConsole(`MOD-X: ${params.x} | MOD-Y: ${params.y} | DEPTH: ${params.z} | DENSITY: ${params.density}%`);
+        
+        // Simulate a complex calculation
+        viewer.textContent = `[K-3D ENGINE: Calculating new spatial resonance at X=${params.x}, Y=${params.y}]`;
+        
+        setTimeout(() => {
+            viewer.textContent = `[K-3D ENGINE: Rendering Complete. Resonance Stability: ${Math.random().toFixed(2)}]`;
+            logToConsole('MODULATION APPLIED. READY FOR RENDER.');
+        }, 1500);
+    }
+    
+    /**
+     * Simulates the 3D re-render process.
+     */
+    function reRenderModel() {
+        logToConsole('>>> INITIATING 3D RENDER SEQUENCE...');
+        viewer.textContent = '[K-3D ENGINE: 3D Field Re-Rendering in Progress...]';
+
+        setTimeout(() => {
+            viewer.textContent = `[K-3D ENGINE: Voxel Resonance Model RENDERED. Field Locked to 528 Hz.]`;
+            logToConsole('RENDER COMPLETE. FIELD ANALYSIS GREEN.');
+        }, 2000);
+    }
+
+    /**
+     * Simulates exporting the voxel snapshot.
+     */
+    function exportSnapshot() {
+        logToConsole('>>> EXPORTING VOXEL DATA SNAPSHOT...');
+        alert("Voxel data snapshot exported as HARMONIC_K3D_SNAPSHOT.h3d (Conceptual)");
+        logToConsole('EXPORT SUCCESS. SNAPSHOT HASH: ' + Math.random().toString(16).substring(2, 8).toUpperCase());
+    }
+
+    // --- Event Listeners ---
+    Object.values(sliders).forEach(slider => {
+        slider.addEventListener('input', updateSlider);
+    });
+
+    applyModBtn.addEventListener('click', applyModulation);
+    renderBtn.addEventListener('click', reRenderModel);
+    snapshotBtn.addEventListener('click', exportSnapshot);
+    
+    // Initial State
+    logToConsole('K-3D Spatial Modeler is online.');
+</script>
+
+</body>
+</html>

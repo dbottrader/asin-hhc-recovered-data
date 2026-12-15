@@ -1,0 +1,56 @@
+// --- NEW CONFIGURATION CONSTANTS ---
+const PREF_STORAGE_KEY = 'whitelabel_user_prefs';
+
+// --- NEW STATE MANAGEMENT ---
+let userPreferences = {
+    currency: 'USD',
+    darkMode: true,
+    network: 'mainnet',
+    sessionTimeout: 15
+};
+
+/**
+ * 10. Loads user preferences from localStorage and applies them to the UI.
+ */
+function loadUserPreferences() {
+    const savedPrefs = localStorage.getItem(PREF_STORAGE_KEY);
+    
+    if (savedPrefs) {
+        userPreferences = JSON.parse(savedPrefs);
+    }
+    
+    // --- Apply Preferences to UI ---
+    
+    // 1. Apply Dark Mode (Theme)
+    const darkModeToggle = document.querySelector('#setting-general input[type="checkbox"]');
+    if (userPreferences.darkMode) {
+        document.body.classList.remove('bg-gradient-to-br', 'from-purple-900', 'to-indigo-900');
+        document.body.classList.add('bg-gray-900'); // Use a solid dark color for theme switch simplicity
+        if (darkModeToggle) darkModeToggle.checked = true;
+    } else {
+        // Re-apply original gradient or a light theme
+        document.body.classList.add('bg-gradient-to-br', 'from-purple-900', 'to-indigo-900');
+        document.body.classList.remove('bg-gray-900');
+        if (darkModeToggle) darkModeToggle.checked = false;
+    }
+    
+    // 2. Apply Currency and Network selections
+    const currencySelect = document.getElementById('currency-select');
+    if (currencySelect) currencySelect.value = userPreferences.currency;
+    
+    const networkSelect = document.getElementById('network-select');
+    if (networkSelect) networkSelect.value = userPreferences.network;
+
+    const timeoutInput = document.getElementById('session-timeout');
+    if (timeoutInput) timeoutInput.value = userPreferences.sessionTimeout;
+
+    console.log('User preferences loaded and applied.');
+}
+
+/**
+ * 11. Saves the current user preferences to localStorage.
+ */
+function saveUserPreferences() {
+    localStorage.setItem(PREF_STORAGE_KEY, JSON.stringify(userPreferences));
+    console.log('User preferences saved.');
+}

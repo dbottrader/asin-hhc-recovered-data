@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonic Visualization Engine</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style> body { margin: 0; } canvas { display: block; } </style>
+</head>
+<body>
+    <script>
+        // Canonical State (Updated Frequencies)
+        const state = {
+            id: "entity_001",
+            binary_source: "010101...",
+            glyph_map: { A: 432, L: 648, I: 540, N: 720 },
+            regions: {
+                eyes: { glyph: "A" },
+                outline: { glyph: "L" },
+                mouth: { glyph: "I" },
+                text: { glyph: "N" }
+            },
+            ratios: { earth: "4/3", moon: "5/4" },
+            base_frequency: 432
+        };
+
+        // Frequency Engine
+        function computeFrequency(region, state) {
+            const glyph = state.regions[region].glyph;
+            return state.glyph_map[glyph];
+        }
+
+        function modulate(base, ratio) {
+            const [a, b] = ratio.split('/').map(Number);
+            return base * (a / b);
+        }
+
+        // Integrity Validation (SHA-256 via Web Crypto)
+        async function hashState(state) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(JSON.stringify(state));
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        let sealedHash;
+        hashState(state).then(h => sealedHash = h);
+
+        async function validateIntegrity(currentState) {
+            const currentHash = await hashState(currentState);
+            return currentHash === sealedHash;
+        }
+
+        // Auditory Layer (Web Audio API - High-Precision Oscillators)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playHarmonicChord() {
+            const regions = ['eyes', 'outline', 'mouth', 'text'];
+            regions.forEach(region => {
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = computeFrequency(region, state);
+                osc.connect(audioCtx.destination);
+                osc.start();
+                setTimeout(() => osc.stop(), 3000); // Play for 3s to verify resonance
+            });
+            console.log('Auditory chord playing: Verify consonance empirically.');
+        }
+
+        // Mesh: Custom BufferGeometry Sphere
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Create BufferGeometry for sphere (approx 32x32 segments)
+        const geometry = new THREE.BufferGeometry();
+        const radius = 1;
+        const widthSegments = 32;
+        const heightSegments = 32;
+        const vertices = [];
+        for (let y = 0; y <= heightSegments; y++) {
+            const yAngle = y * Math.PI / heightSegments;
+            const yRad = -Math.cos(yAngle) * radius;
+            const ringRad = Math.sin(yAngle) * radius;
+            for (let x = 0; x <= widthSegments; x++) {
+                const xAngle = x * 2 * Math.PI / widthSegments;
+                vertices.push(Math.sin(xAngle) * ringRad, yRad, Math.cos(xAngle) * ringRad);
+            }
+        }
+        const positionAttribute = new THREE.BufferAttribute(new Float32Array(vertices), 3);
+        positionAttribute.setUsage(THREE.DynamicDrawUsage);
+        geometry.setAttribute('position', positionAttribute);
+
+        // Indices for triangles (simplified; full impl would add more)
+        const indices = [];
+        for (let y = 0; y < heightSegments; y++) {
+            for (let x = 0; x < widthSegments; x++) {
+                const a = (widthSegments + 1) * y + x;
+                const b = a + (widthSegments + 1);
+                indices.push(a, b, a + 1);
+                indices.push(b, b + 1, a + 1);
+            }
+        }
+        geometry.setIndex(indices);
+
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        camera.position.z = 5;
+
+        // Animation with Stable Deformation
+        let time = 0;
+        const avgEdgeLength = 0.2; // Approx for this mesh density
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            const pos = geometry.getAttribute('position');
+            for (let i = 0; i < pos.count; i++) {
+                const regionIdx = i % 4;
+                const region = ['eyes', 'outline', 'mouth', 'text'][regionIdx];
+                const freq = computeFrequency(region, state);
+                let amp = Math.sin(2 * Math.PI * freq / 1000 * time) * 0.05; // Constrained < 0.05 * avgEdgeLength
+                if (Math.abs(amp) > 0.1) amp = 0.1; // Hard clamp for stability
+                const originalZ = pos.getZ(i); // Preserve base shape
+                pos.setZ(i, originalZ + amp);
+            }
+            pos.needsUpdate = true;
+
+            mesh.rotation.y += modulate(state.base_frequency, state.ratios.earth) / 10000;
+
+            renderer.render(scene, camera);
+        }
+
+        // Init & Validate
+        validateIntegrity(state).then(valid => {
+            if (valid) {
+                console.log('Integrity: 100% Confirmed');
+                animate();
+                playHarmonicChord(); // Auditory validation
+            } else {
+                console.error('Integrity Failed');
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

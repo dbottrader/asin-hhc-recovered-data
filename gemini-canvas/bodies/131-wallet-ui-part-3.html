@@ -1,0 +1,81 @@
+// ... (Previous code)
+
+/**
+ * 4. Loads and renders chart data using D3.js.
+ */
+async function loadChartData() {
+    const chartContainer = document.getElementById('price-chart');
+    // Clear previous chart
+    d3.select(chartContainer).html(''); 
+
+    // MOCK CHART DATA: 10 days of portfolio value fluctuations
+    const mockChartData = [
+        { date: '2023-10-15', value: 10000.00 },
+        { date: '2023-10-16', value: 10250.75 },
+        { date: '2023-10-17', value: 9800.20 },
+        { date: '2023-10-18', value: 11000.50 },
+        { date: '2023-10-19', value: 10500.80 },
+        { date: '2023-10-20', value: 10800.10 },
+        { date: '2023-10-21', value: 11500.00 },
+        { date: '2023-10-22', value: 11200.50 },
+        { date: '2023-10-23', value: 12000.90 },
+        { date: '2023-10-24', value: 12543.92 } // Matches mock balance
+    ];
+
+    // Setup dimensions
+    const margin = { top: 10, right: 30, bottom: 30, left: 60 };
+    const width = chartContainer.clientWidth - margin.left - margin.right;
+    const height = chartContainer.clientHeight - margin.top - margin.bottom;
+
+    // Create SVG element
+    const svg = d3.select(chartContainer)
+        .append("svg")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    // Parse the Date / Time
+    const parseDate = d3.timeParse("%Y-%m-%d");
+    mockChartData.forEach(d => { d.date = parseDate(d.date); });
+
+    // 1. Scales
+    const x = d3.scaleTime()
+        .domain(d3.extent(mockChartData, d => d.date))
+        .range([0, width]);
+
+    const y = d3.scaleLinear()
+        .domain([d3.min(mockChartData, d => d.value) * 0.95, d3.max(mockChartData, d => d.value) * 1.05]) // 5% buffer
+        .range([height, 0]);
+
+    // 2. Axes
+    // X-Axis (Date)
+    svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(x).ticks(5).tickFormat(d3.timeFormat("%b %d")))
+        .selectAll("text")
+        .style("fill", "#9CA3AF"); // Tailwind's gray-400
+
+    // Y-Axis (Value)
+    svg.append("g")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format("$.2s")))
+        .selectAll("text")
+        .style("fill", "#9CA3AF");
+
+    // 3. Line Generator
+    const line = d3.line()
+        .x(d => x(d.date))
+        .y(d => y(d.value));
+
+    // 4. Draw the Line
+    svg.append("path")
+        .datum(mockChartData)
+        .attr("fill", "none")
+        .attr("stroke", "#4CAF50") // Tailwind green-500 equivalent
+        .attr("stroke-width", 2)
+        .attr("d", line);
+
+    console.log('D3 chart rendered successfully.');
+}
+
+// ... (Rest of the previous code)

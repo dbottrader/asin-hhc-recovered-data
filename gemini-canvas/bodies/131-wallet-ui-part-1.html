@@ -1,0 +1,69 @@
+<main id="app-content" class="mt-8">
+    <section id="dashboard" class="page-content">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition-all duration-300 hover:shadow-purple-500/50">
+                <p class="text-sm text-gray-400 mb-2">Total Portfolio Balance</p>
+                <h2 class="text-4xl font-extrabold text-green-400" id="total-balance">$0.00</h2>
+                <div class="flex items-center text-sm mt-2">
+                    <i class="fas fa-arrow-up text-green-400 mr-1"></i>
+                    <span class="text-green-400" id="change-percent">0.00%</span>
+                    <span class="text-gray-400 ml-1"> (24h)</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition-all duration-300 hover:shadow-purple-500/50">
+                <p class="text-sm text-gray-400 mb-2">Pending Transactions</p>
+                <h2 class="text-4xl font-extrabold text-yellow-400" id="pending-tx-count">0</h2>
+                <p class="text-sm text-gray-400 mt-2">View all activity</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl transition-all duration-300 hover:shadow-purple-500/50 cursor-pointer" onclick="copyAddress()">
+                <p class="text-sm text-gray-400 mb-2">Wallet Address</p>
+                <div class="flex items-center">
+                    <code class="truncate text-lg font-mono" id="wallet-address">0x... (Not Connected)</code>
+                    <i class="far fa-copy text-gray-500 ml-3 hover:text-white transition-colors"></i>
+                </div>
+                <p class="text-xs text-indigo-400 mt-2">Click to copy</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl mb-8">
+            <h3 class="text-xl font-semibold mb-4">Portfolio Value Over Time</h3>
+            <div id="price-chart" class="w-full h-80">
+                </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+            <h3 class="text-xl font-semibold mb-4">Recent Transactions</h3>
+            <table class="min-w-full divide-y divide-gray-700">
+                <thead>
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Asset</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Amount</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700" id="transaction-list">
+                    <tr class="text-gray-300">
+                        <td class="px-6 py-4 whitespace-nowrap">Receive</td>
+                        <td class="px-6 py-4 whitespace-nowrap">ETH</td>
+                        <td class="px-6 py-4 whitespace-nowrap">+1.50 ETH</td>
+                        <td class="px-6 py-4 whitespace-nowrap"><span class="text-green-400">Completed</span></td>
+                    </tr>
+                    <tr class="text-gray-300">
+                        <td class="px-6 py-4 whitespace-nowrap">Send</td>
+                        <td class="px-6 py-4 whitespace-nowrap">USDC</td>
+                        <td class="px-6 py-4 whitespace-nowrap">-500 USDC</td>
+                        <td class="px-6 py-4 whitespace-nowrap"><span class="text-yellow-400">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    </main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "packet_id": "ulid-001",
+  "origin_node": "user-123",
+  "timestamp": "2025-11-21T11:35:00Z",
+  "segments": [
+    [
+      {"glyph_code": "✶", "glyph_name": "Anu", "frequency_hz": 428, "meaning": "origin", "category": "prime"},
+      {"glyph_code": "◈", "glyph_name": "Sethar", "frequency_hz": 528, "meaning": "heart/coherence", "category": "prime"},
+      {"glyph_code": "𓂀", "glyph_name": "Eye", "frequency_hz": null, "meaning": "perception", "category": "elemental"},
+      {"glyph_code": "✇", "glyph_name": "Broadcast", "frequency_hz": null, "meaning": "broadcast", "category": "signal"}
+    ],
+    [
+      {"glyph_code": "◎", "glyph_name": "Luma", "frequency_hz": 963, "meaning": "awareness", "category": "prime"},
+      {"glyph_code": "𖤐", "glyph_name": "Solun", "frequency_hz": null, "meaning": "light/coherence", "category": "elemental"},
+      {"glyph_code": "◈", "glyph_name": "Sethar", "frequency_hz": 528, "meaning": "heart/coherence", "category": "prime"}
+    ],
+    [
+      {"glyph_code": "ꗃ", "glyph_name": "Nuru", "frequency_hz": 333, "meaning": "motion/flow", "category": "prime"},
+      {"glyph_code": "ᛗ", "glyph_name": "Mira", "frequency_hz": null, "meaning": "water/memory", "category": "elemental"},
+      {"glyph_code": "⚯", "glyph_name": "Uru", "frequency_hz": 144, "meaning": "continuity/unity", "category": "prime"}
+    ],
+    [
+      {"glyph_code": "✦", "glyph_name": "Keth", "frequency_hz": 222, "meaning": "structure/balance", "category": "prime"},
+      {"glyph_code": "∰", "glyph_name": "Multi-node Sync", "frequency_hz": null, "meaning": "network sync", "category": "signal"}
+    ]
+  ],
+  "guardian_signature": "glyph-seq-ALIN",
+  "flags": ["synchronized"]
+}
