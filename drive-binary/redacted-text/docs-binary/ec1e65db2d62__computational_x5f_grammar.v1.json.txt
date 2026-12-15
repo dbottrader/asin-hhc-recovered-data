@@ -1,0 +1,370 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CP8 Computational Grammar v1 Record",
+  "description": "Invariant pipeline: STATE -> TRANSFORM -> COMPUTE -> VERIFY -> RECEIPT -> REPLAY. Blind to mythology.",
+  "type": "object",
+  "required": [
+    "id",
+    "anchor",
+    "state",
+    "transform",
+    "compute",
+    "verify",
+    "receipt",
+    "replay",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique artifact id, e.g., 2023-08-13_roundway_hill"
+    },
+    "anchor": {
+      "type": "object",
+      "required": [
+        "source_url",
+        "timestamp",
+        "sha256_original",
+        "provenance",
+        "tier"
+      ],
+      "properties": {
+        "source_url": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sha256_original": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lon": {
+              "type": "number"
+            },
+            "os_ref": {
+              "type": "string"
+            }
+          }
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "representation",
+        "coordinates_file",
+        "tier"
+      ],
+      "properties": {
+        "representation": {
+          "type": "string",
+          "enum": [
+            "graph",
+            "polar",
+            "image",
+            "vector_field",
+            "unknown"
+          ]
+        },
+        "coordinates_file": {
+          "type": "string"
+        },
+        "center_xy": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "orientation_deg": {
+          "type": "number"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "required": [
+        "operators",
+        "tier"
+      ],
+      "properties": {
+        "operators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "operator",
+              "params",
+              "cost"
+            ],
+            "properties": {
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "rotate",
+                  "reflection",
+                  "scale",
+                  "radial_projection",
+                  "golden_angle",
+                  "recursion",
+                  "graph_transform",
+                  "phase_shift",
+                  "symmetry_breaking",
+                  "sector_substitution",
+                  "delete_sectors",
+                  "merge_sectors",
+                  "replace_center",
+                  "unknown"
+                ]
+              },
+              "params": {
+                "type": "object"
+              },
+              "cost": {
+                "type": "number"
+              },
+              "residual_error": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "compute": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "deterministic",
+        "tier"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "output_file": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "verify": {
+      "type": "object",
+      "required": [
+        "verifier_type",
+        "result",
+        "tier"
+      ],
+      "properties": {
+        "verifier_type": {
+          "type": "string",
+          "enum": [
+            "independent_agent",
+            "image_measure",
+            "proof",
+            "human_visual",
+            "null_model_comparison"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "MATCH",
+            "PARTIAL",
+            "FAIL",
+            "PENDING"
+          ]
+        },
+        "tolerance": {
+          "type": "number"
+        },
+        "control_results": {
+          "type": "object"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "hash_manifest",
+        "identity",
+        "version"
+      ],
+      "properties": {
+        "hash_manifest": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256_coordinates": {
+          "type": "string"
+        },
+        "sha256_processed": {
+          "type": "string"
+        },
+        "sha256_script": {
+          "type": "string"
+        }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "required": [
+        "instructions",
+        "reproducibility"
+      ],
+      "properties": {
+        "instructions": {
+          "type": "string"
+        },
+        "reproducibility": {
+          "type": "string",
+          "enum": [
+            "full",
+            "partial",
+            "none",
+            "untested"
+          ]
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "\ud83d\udfe2 OBSERVED",
+            "\ud83d\udd35 MEASURED",
+            "\ud83d\udfe3 COMPUTED",
+            "\ud83d\udfe1 INFERRED",
+            "\ud83d\udfe0 HYPOTHESIS",
+            "\ud83d\udd34 UNRESOLVED"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "tier_overall",
+        "observed",
+        "inferred",
+        "unresolved"
+      ],
+      "properties": {
+        "tier_overall": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measured": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "computed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inferred": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypothesis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

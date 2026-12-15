@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CP8 Measurement Engine v1</title>
+<style>
+  body { background: #0a0f10; color: #c7d1d0; font-family: 'Courier New', monospace; padding: 20px; }
+  .container { max-width: 1200px; margin: 0 auto; background: #0c1213; border: 1px solid #1a2a2e; padding: 20px; border-radius: 8px; }
+  h1, h2, h3 { color: #00e5c0; letter-spacing: 0.1em; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 10px; background: #1a0a0a; color: #ff4d4d; border: 1px solid #3a0f0f; margin-left: 10px; }
+  .section { border-top: 1px solid #1a2a2e; padding-top: 15px; margin-top: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #1a2a2e; text-align: left; }
+  th { color: #6a8a87; }
+  .highlight { color: #00e5c0; }
+  textarea { width: 100%; background: #050809; border: 1px solid #1e3533; color: #a8c4c1; padding: 10px; font-family: monospace; font-size: 11px; border-radius: 4px; box-sizing: border-box; }
+  button { background: #0a1e1c; border: 1px solid #00e5c0; color: #00e5c0; padding: 6px 20px; border-radius: 4px; cursor: pointer; font-family: inherit; }
+  button:hover { background: #00e5c0; color: #0a0f10; }
+  .grid-overlay { display: grid; grid-template-columns: repeat(234, 1fr); gap: 1px; background: #1a2a2e; height: 60px; overflow: hidden; margin: 10px 0; }
+  .grid-cell { background: #0e1718; }
+  .grid-cell.hl { background: #00e5c0; opacity: 0.35; }
+  pre { background: #050809; padding: 12px; border: 1px solid #1e3533; border-radius: 4px; font-size: 10px; max-height: 260px; overflow: auto; }
+  .note { font-size: 10px; color: #5a6f6d; }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <h1>CP8 MEASUREMENT ENGINE v1 <span class="badge">HOLD</span></h1>
+  <p class="note">source &rarr; hash &rarr; model fit &rarr; BIC &rarr; receipt &nbsp;|&nbsp; offline: pure-JS SHA-256, no network calls</p>
+
+  <div class="section">
+    <h2>1. Source Input</h2>
+    <p class="note">CSV columns: <code>theta_deg, radius_px</code>. Runs auto-loaded synthetic 18-fold sample if left empty.</p>
+    <textarea id="csvInput" rows="6" placeholder="theta_deg, radius_px"></textarea>
+    <div style="margin-top:10px;">
+      <button id="runBtn">RUN MEASUREMENT</button>
+      <span id="hashDisplay" style="margin-left: 20px; font-size: 10px; color: #5a6f6d;"></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. 234-Sector Grid (18&times;13 common refinement)</h2>
+    <div id="gridContainer" class="grid-overlay"></div>
+    <p class="note">Highlighted: sectors aligned to m=18 and m=13 symmetries.</p>
+  </div>
+
+  <div class="section">
+    <h2>3. Model Fit Results</h2>
+    <div id="modelResults"><em style="color: #4a5a58;">Run measurement to see results.</em></div>
+  </div>
+
+  <div class="section">
+    <h2>4. Receipt</h2>
+    <pre id="receiptOutput"></pre>
+    <button id="downloadBtn" style="margin-top:8px;">DOWNLOAD RECEIPT</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ---------- pure-JS SHA-256 (works from file://, no subtle.crypto needed) ---------- */
+  function sha256(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32), result = "";
+    var words = [], bitLen = ascii.length * 8;
+    var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+    var primeCounter = k.length;
+    var isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i); if (j >> 8) return "";
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (bitLen / maxWord) | 0;
+    words[words.length] = bitLen;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (var i0 = 0; i0 < 64; i0++) {
+        var w15 = w[i0 - 15], w2 = w[i0 - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i0]
+          + (w[i0] = (i0 < 16) ? w[i0] : (w[i0 - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i0 - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i0 = 0; i0 < 8; i0++) hash[i0] = (hash[i0] + oldHash[i0]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : "") + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  /* ---------- superformula ---------- */
+  function sfRadius(theta, m, n1, n2, n3, a, b, rot, scale) {
+    var t = theta - rot;
+    var c = Math.cos(m * t / 4), s = Math.sin(m * t / 4);
+    var term = Math.pow(Math.abs(c / a), n2) + Math.pow(Math.abs(s / b), n3);
+    if (term < 1e-12) return scale * 1e6;
+    return scale * Math.pow(term, -1 / n1);
+  }
+
+  function fitSuperformula(theta, r) {
+    // multi-start over m, coordinate descent on remaining params (log-space for positives)
+    var best = null;
+    var ms = []; for (var m = 3; m <= 24; m++) ms.push(m);
+    ms.forEach(function(m) {
+      var x = [1.5, 5, 5, 0, 1, 4.6]; // n1, n2, n3, rot, logA, logScale
+      var steps = [0.4, 0.4, 0.4, 0.3, 0.2, 0.2];
+      function rss(params) {
+        var n1 = Math.max(0.05, params[0]), n2 = Math.max(0.05, params[1]), n3 = Math.max(0.05, params[2]);
+        var rot = params[3], a = Math.exp(params[4]), b = Math.exp(params[4]), scale = Math.exp(params[5]);
+        var s = 0;
+        for (var i = 0; i < theta.length; i++) {
+          var d = r[i] - sfRadius(theta[i], m, n1, n2, n3, a, b, rot, scale);
+          s += d * d;
+        }
+        return s;
+      }
+      var cur = rss(x);
+      for (var pass = 0; pass < 60; pass++) {
+        var improved = false;
+        for (var p = 0; p < 6; p++) {
+          [-1, 1].forEach(function(dir) {
+            var y = x.slice(); y[p] += dir * steps[p];
+            var val = rss(y);
+            if (val < cur) { cur = val; x = y; improved = true; }
+          });
+        }
+        if (!improved) { for (var q = 0; q < 6; q++) steps[q] *= 0.6; if (Math.max.apply(null, steps) < 1e-4) break; }
+      }
+      if (!best || cur < best.rss) {
+        best = { m: m, n1: Math.max(0.05, x[0]), n2: Math.max(0.05, x[1]), n3: Math.max(0.05, x[2]),
+                 rot: x[3], a: Math.exp(x[4]), b: Math.exp(x[4]), scale: Math.exp(x[5]), rss: cur };
+      }
+    });
+    return best;
+  }
+
+  /* ---------- Fourier (equally-spaced theta -> orthogonal DFT) ---------- */
+  function fitFourier(theta, r, maxN) {
+    var n = r.length, mean = 0, i;
+    for (i = 0; i < n; i++) mean += r[i]; mean /= n;
+    var sumR2 = 0; for (i = 0; i < n; i++) sumR2 += r[i] * r[i];
+    var best = null;
+    for (var N = 0; N <= maxN; N++) {
+      var rss = sumR2 - n * mean * mean;
+      for (var k = 1; k <= N; k++) {
+        var ak = 0, bk = 0;
+        for (i = 0; i < n; i++) { ak += r[i] * Math.cos(k * theta[i]); bk += r[i] * Math.sin(k * theta[i]); }
+        ak *= 2 / n; bk *= 2 / n;
+        rss -= n * (ak * ak + bk * bk) / 2;
+      }
+      rss = Math.max(rss, 1e-12);
+      var bic = n * Math.log(rss / n) + (2 * N + 2) * Math.log(n);
+      if (!best || bic < best.bic) best = { nHarmonics: N, rss: rss, bic: bic };
+    }
+    return best;
+  }
+
+  /* ---------- golden-angle (first harmonic at 137.507764 deg) ---------- */
+  function fitGolden(theta, r) {
+    var n = r.length, mean = 0, i;
+    for (i = 0; i < n; i++) mean += r[i]; mean /= n;
+    var gamma = 137.507764 * Math.PI / 180, a = 0;
+    for (i = 0; i < n; i++) a += (r[i] - mean) * Math.cos(theta[i] - gamma);
+    a *= 2 / n;
+    var rss = 0;
+    for (i = 0; i < n; i++) { var d = r[i] - (mean + a * Math.cos(theta[i] - gamma)); rss += d * d; }
+    return { angle: 137.507764, amplitude: a, rss: rss, bic: n * Math.log(rss / n) + 3 * Math.log(n) };
+  }
+
+  /* ---------- null (constant radius) ---------- */
+  function fitNull(theta, r) {
+    var n = r.length, mean = 0, i;
+    for (i = 0; i < n; i++) mean += r[i]; mean /= n;
+    var rss = 0; for (i = 0; i < n; i++) { var d = r[i] - mean; rss += d * d; }
+    return { r0: mean, rss: rss, bic: n * Math.log(rss / n) + 2 * Math.log(n) };
+  }
+
+  /* ---------- pipeline ---------- */
+  function runMeasurement(csvText) {
+    var lines = csvText.split('\n').filter(function(l) { return l.trim() !== ''; });
+    var data = [];
+    lines.forEach(function(line) {
+      var p = line.split(',').map(function(s) { return parseFloat(s.trim()); });
+      if (p.length >= 2 && !isNaN(p[0]) && !isNaN(p[1]) && p[1] > 0) data.push({ theta: p[0], r: p[1] });
+    });
+    if (data.length < 10) { alert('Need at least 10 data points (theta_deg, radius_px).'); return; }
+
+    var hash = sha256(csvText);
+    document.getElementById('hashDisplay').textContent = 'source_hash: ' + hash.slice(0, 16) + '...';
+
+    var gridDiv = document.getElementById('gridContainer');
+    gridDiv.innerHTML = '';
+    for (var i = 0; i < 234; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'grid-cell' + ((i % 13 === 0 || i % 18 === 0) ? ' hl' : '');
+      gridDiv.appendChild(cell);
+    }
+
+    var theta = data.map(function(d) { return d.theta * Math.PI / 180; });
+    var r = data.map(function(d) { return d.r; });
+    var n = r.length;
+
+    var sf = fitSuperformula(theta, r);
+    sf.bic = n * Math.log(sf.rss / n) + 8 * Math.log(n);
+    var fo = fitFourier(theta, r, 12);
+    var go = fitGolden(theta, r);
+    var nu = fitNull(theta, r);
+
+    var models = [
+      { name: 'Superformula', params: 'm=' + sf.m + ', n1=' + sf.n1.toFixed(3) + ', n2=' + sf.n2.toFixed(3) + ', n3=' + sf.n3.toFixed(3) + ', rot=' + sf.rot.toFixed(3), obj: sf },
+      { name: 'Fourier (N<=' + fo.nHarmonics + ')', params: fo.nHarmonics + ' harmonics', obj: fo },
+      { name: 'Golden-angle', params: 'gamma=137.507764, A=' + go.amplitude.toFixed(3), obj: go },
+      { name: 'Null (constant)', params: 'r0=' + nu.r0.toFixed(3), obj: nu }
+    ];
+    var bestBic = Math.min.apply(null, models.map(function(m) { return m.obj.bic; }));
+    models.sort(function(a, b) { return a.obj.bic - b.obj.bic; });
+
+    var html = '<table><tr><th>Rank</th><th>Model</th><th>Parameters</th><th>RSS</th><th>BIC</th><th>&Delta;BIC (vs best)</th></tr>';
+    models.forEach(function(m, idx) {
+      html += '<tr' + (idx === 0 ? ' style="color:#00e5c0;"' : '') + '><td>' + (idx + 1) + '</td><td>' + m.name + '</td><td>' + m.params +
+              '</td><td>' + m.obj.rss.toExponential(4) + '</td><td>' + m.obj.bic.toFixed(2) + '</td><td>' + (m.obj.bic - bestBic).toFixed(2) + '</td></tr>';
+    });
+    html += '</table><p class="note" style="margin-top:8px;">Best model: <span class="highlight">' + models[0].name + '</span> (BIC = ' + bestBic.toFixed(2) + '). &Delta;BIC &gt; 10 = strong evidence for best.</p>';
+    document.getElementById('modelResults').innerHTML = html;
+
+    var receipt = {
+      source_hash: hash,
+      timestamp: new Date().toISOString(),
+      data_points: n,
+      models: { superformula: sf, fourier: fo, golden: go, null: nu },
+      best_model: models[0].name,
+      governance: { hold: true, reason: 'NO RECEIPT = NO PROMOTION until physical replication' },
+      code_version: 'CP8_Measurement_Engine_v1'
+    };
+    var receiptStr = JSON.stringify(receipt, null, 2);
+    document.getElementById('receiptOutput').textContent = receiptStr;
+
+    document.getElementById('downloadBtn').onclick = function() {
+      var blob = new Blob([receiptStr], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'measurement_receipt_' + hash.slice(0, 8) + '.json'; a.click();
+      URL.revokeObjectURL(url);
+    };
+  }
+
+  /* ---------- synthetic 18-fold sample ---------- */
+  function generateSampleData() {
+    var csv = 'theta_deg, radius_px\n';
+    for (var i = 0; i < 360; i++) {
+      var t = i * Math.PI / 180, m = 18, n1 = 2, n2 = 10, n3 = 10;
+      var term = Math.pow(Math.abs(Math.cos(m * t / 4)), n2) + Math.pow(Math.abs(Math.sin(m * t / 4)), n3);
+      var r = 100 * Math.pow(term, -1 / n1) + 1.5 * (Math.random() - 0.5);
+      csv += i + ', ' + r.toFixed(4) + '\n';
+    }
+    return csv;
+  }
+
+  document.getElementById('runBtn').addEventListener('click', function() {
+    var input = document.getElementById('csvInput').value.trim();
+    if (input === '') { var s = generateSampleData(); document.getElementById('csvInput').value = s; runMeasurement(s); }
+    else runMeasurement(input);
+  });
+
+  window.addEventListener('load', function() {
+    var s = generateSampleData();
+    document.getElementById('csvInput').value = s;
+    runMeasurement(s);
+  });
+})();
+</script>
+</body>
+</html>
