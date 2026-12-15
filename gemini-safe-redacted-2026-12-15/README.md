@@ -1,0 +1,3 @@
+# Gemini drive-files-157 + gem-zips — safe redacted subset 2026-12-15
+
+Clean text only: secret/PII pattern scan (email, PAT, AWS, private key, SSN, sk-, bearer, card-like, phone) with zero hits. Drive file IDs stripped from filenames. Held: all images/video/zips/binaries unreviewed, text with scan hits (incl. MASTER_AI_CORPUS/FULL_CHATGPT_EXTRACTION with private-key/sk/bearer patterns, tweets/direct-messages), Gem zip screenshots incl. Cash App + Messages screenshots. Full per-file disposition + sha256 in MANIFEST.json. Held != published; missing stays missing until image/binary review. MIT for published subset.

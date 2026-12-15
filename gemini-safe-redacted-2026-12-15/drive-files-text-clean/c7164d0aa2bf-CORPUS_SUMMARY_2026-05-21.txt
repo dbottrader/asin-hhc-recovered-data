@@ -1,0 +1,10 @@
+
+
+CORPUS SUMMARY
+────────────────────────────────────────
+Total words: 5,299,237
+  • ChatGPT conversations: 5,211,047 words
+  • Kimi Agent docs: 64,102 words
+  • ASIN/HarmonyOS docs: 13,634 words
+  • Gemini docs: 9,332 words
+  • Meta AI/Kimi corpus: 1,122 words
