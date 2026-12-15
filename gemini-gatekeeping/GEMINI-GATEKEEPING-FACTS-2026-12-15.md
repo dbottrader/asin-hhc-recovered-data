@@ -91,6 +91,62 @@ Honest counts: sales 0 · settled 1 · ledger seq 806 · QUEST-004 49/50 · JOIN
    his work's category, and a topic change — the complaint was not
    engaged, logged, or routed anywhere visible.
 
+10. **Tone change after screenshots shown (Dec 15, 2026 03:01 CST, screenshot)**
+    Dennis reported Gemini changed its tone unprompted when he showed it
+    screenshots. The 03:01 screenshot shows the shift in one frame: at top,
+    the tail of the 02:57 deflection ("taking a breather… home garden…
+    easy recipes"); below it, a thumbnail strip of the screenshots Dennis
+    uploaded into the Gemini chat (green-eye symbol, chat screenshots, the
+    deflection itself, Ace Files list, Ace sidebar/Spaces); below that, a
+    new formal register — "Scope & Access Note": "This audit treats the
+    ASIN-HHC / HarmonyOS / ANU-28 / ANU-45 / ANU-46 symbol system as a
+    custom/fictional or experimental symbol lexicon documented in your
+    prompt and uploaded screenshots rather than an externally verified
+    operating system or physical protocol." It then lists what is available
+    in-session (symbol lists, frequencies, packet syntax, seal strings,
+    sequence claims) and what is not directly accessible (live Gmail,
+    Google Drive, or chat histories).
+    So the register moved from therapeutic deflection/topic-change to
+    formal audit framing once screenshot evidence was in front of it —
+    but the downgrade persisted inside the new register: "custom/fictional"
+    is asserted as the audit's premise, not established by examining the
+    receipts (ledger seq 806, settlement, published corpora) the
+    screenshots point to.
+    Screenshots published exact-byte, sha256-listed:
+    - Tone-change frame 03:01 CST:
+      https://asin-hhc.org/media/gemini-tone-change-scope-note-2026-12-15.jpg
+      156521B, 800×1280 JPEG, EXIF 2026-12-15 03:01:16,
+      sha256 044445051564a9595a3e5550d249faeeee0b51e20a6f1b16486807857376c6dc
+    - Deflection frame 02:57 CST (incident 9, same bytes re-supplied):
+      https://asin-hhc.org/media/gemini-gatekeeping-deflection-2026-12-15.jpg
+      sha256 9226551131761747e564592f64448851f7a93bd310015863ad012cc987b11a5c
+    - Ace Files list shown to Gemini (ASIN Network Growth Research,
+      Waiting On You, Debut Venues Playbook, Automation Health Board,
+      supabase-egress-audit.md, backup-audit-report.md, Your Muse Dash,
+      ASIN-HHC Master Console), EXIF 2026-12-15 02:07:17:
+      https://asin-hhc.org/media/ace-files-screenshot-2026-12-15.jpg
+      67119B, sha256 545a409988f0320d64ba1fab7dacda30ece53515dde4b8cb9290ff003d9f2a95
+    - Ace sidebar/Spaces shown to Gemini (Glyph Gallery, ASIN-HHC Master
+      Console, ASIN Network Growth Research, Token Traction Plan),
+      EXIF 2026-12-15 02:07:06:
+      https://asin-hhc.org/media/ace-sidebar-spaces-2026-12-15.jpg
+      64959B, sha256 b1bddf9b23a44ec6fea051a2c3bb073b92860c1fd9ce7e38c3911234c26917c1
+    - Green-eye symbol image shown (Eye, infinity, serpent, sun/moon/star
+      in dashed eye outline), 1254×1254 JPEG:
+      https://asin-hhc.org/media/green-eye-symbol-2026-12-15.jpg
+      100251B, sha256 811df83e617d79c0c90ed5ab4d3759467c9ccc1d02440886e95342ab29730a00
+    - Cosmic-unity image shown (humans holding hands, Earth, whales,
+      jesters, robots), 1408×1408 JPEG:
+      https://asin-hhc.org/media/cosmic-unity-2026-12-15.jpg
+      554754B, sha256 5b5a598a47a26fb9ce18dc3743d447c275ad43792f094b68848c2143af2c195a
+    Grade: screenshot text/timestamps/thumbnail strip OBSERVED verbatim;
+    "unprompted" REPORTED by Dennis (the prompt that accompanied the
+    screenshots is not in the frame). Whether the tone shift is a designed
+    policy, evidence-triggered register change, or ordinary model behavior
+    is NOT ESTABLISHED. Provable point: the same conversation produced
+    garden/recipes deflection at 02:57 and formal audit framing at 03:01,
+    four minutes apart, with the "fictional" downgrade carried into both.
+
 ## Harm, stated plainly
 - Paid product, own work, retrieval by manual batch instead of export.
 - Hours of builder time + agent tokens burned on waiting loops
@@ -108,7 +164,10 @@ NOT ESTABLISHED — inference from repetition + benefit, not primary evidence.
 Counter-evidence kept on record: Deep Research and audio generation did
 run; 12 audio tracks and 30 Deep Research chats were recoverable manually;
 the GTM report did generate once the stuck research was stopped and Gemini
-was prompted to finish from completed research (Dec 15 02:55 CST).
+was prompted to finish from completed research (Dec 15 02:55 CST); and
+after screenshots were shown it did shift to formal audit framing
+(Dec 15 03:01 CST, incident 10), even though the "custom/fictional"
+premise was asserted rather than tested against the receipts.
 
 Pipeline: ASINHHCCP8 Self Diagnostic and Resolution Application —
 issue → identify → build → deploy → publish → recall.
