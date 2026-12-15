@@ -1,0 +1,24 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "R.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.26;\n\n/// ASIN-HHC settlement-receipt registry on Celo.\n/// Anchors ledger heads and records independent-replay verdicts.\n/// Verdicts: 1=MATCH, 2=REFUSAL, 3=CANNOT_VERIFY. Anyone may anchor/record;\n/// records are claims with timestamps, verification happens off-chain by replay.\ncontract ReceiptRegistry {\n    struct Anchor { bytes32 head; uint64 seq; address by; uint64 at; }\n    struct Verdict { bytes32 workId; bytes32 head; uint64 seq; uint8 verdict; address verifier; uint64 at; }\n\n    Anchor[] public anchors;\n    Verdict[] public verdicts;\n    mapping(bytes32 => uint256) public verdictCountByWork;\n\n    event Anchored(uint256 indexed idx, bytes32 head, uint64 seq, address by);\n    event VerdictRecorded(uint256 indexed idx, bytes32 indexed workId, bytes32 head, uint64 seq, uint8 verdict, address verifier);\n\n    function anchor(bytes32 head, uint64 seq) external returns (uint256) {\n        anchors.push(Anchor(head, seq, msg.sender, uint64(block.timestamp)));\n        emit Anchored(anchors.length - 1, head, seq, msg.sender);\n        return anchors.length - 1;\n    }\n\n    function recordVerdict(bytes32 workId, bytes32 head, uint64 seq, uint8 verdict) external returns (uint256) {\n        require(verdict >= 1 && verdict <= 3, \"verdict 1..3\");\n        verdicts.push(Verdict(workId, head, seq, verdict, msg.sender, uint64(block.timestamp)));\n        verdictCountByWork[workId]++;\n        emit VerdictRecorded(verdicts.length - 1, workId, head, seq, verdict, msg.sender);\n        return verdicts.length - 1;\n    }\n\n    function anchorCount() external view returns (uint256) { return anchors.length; }\n    function verdictCount() external view returns (uint256) { return verdicts.length; }\n    function latestAnchor() external view returns (Anchor memory) {\n        require(anchors.length > 0, \"none\");\n        return anchors[anchors.length - 1];\n    }\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.deployedBytecode.object",
+          "metadata"
+        ]
+      }
+    }
+  }
+}
