@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Heart Sync v0.1 (rPPG → Seed)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #overlay{pointer-events:none}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:860px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:230px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],select{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+  .chip{display:inline-flex;gap:8px;align-items:center;background:#0b1422;border:1px solid #20324b;border-radius:999px;padding:6px 10px;font-size:12px;color:#cfe9ff;margin-right:6px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="overlay"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • HEART SYNC v0.1</h1>
+    <div class="sig">
+      Camera rPPG extracts pulse from a skin region → estimates <b>BPM</b> & <b>HRV</b> → maps to an ASIN <b>Seed</b>. Works offline. No medical claims.<br/>
+      Key: <strong>11111101001.1001.1001</strong> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Camera / ROI</label>
+      <select id="camSel"></select>
+      <button id="start" class="primary">Start (S)</button>
+    </div>
+
+    <div class="row">
+      <label>ROI Mode</label>
+      <select id="roiMode">
+        <option value="auto" selected>Auto Face (if supported)</option>
+        <option value="manual">Manual (drag rectangle)</option>
+      </select>
+      <div class="pill">Tip: Keep still, bright diffuse light</div>
+    </div>
+
+    <div class="row">
+      <label>Bandpass (Hz)</label>
+      <input id="low" type="range" min="0.5" max="1.2" step="0.01" value="0.7">
+      <input id="high" type="range" min="1.5" max="3.5" step="0.01" value="3.0">
+    </div>
+
+    <div class="row">
+      <label>Audio / Export</label>
+      <select id="audio"><option value="on" selected>Heartbeat tone</option><option value="off">Silent</option></select>
+      <button id="save" title="Export Seed JSON">Save Seed</button>
+    </div>
+
+    <div class="row">
+      <label>Status</label>
+      <div class="chip">BPM: <span id="bpm">—</span></div>
+      <div class="chip">HRV: <span id="hrv">—</span></div>
+      <div class="chip">Quality: <span id="qual">—</span></div>
+      <div class="chip">Seed: <span id="seedTxt">—</span></div>
+    </div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Select a camera, click <b>Start</b> (or press <span class="kbd">S</span>). Allow camera access. Sit still, face lit evenly.</li>
+        <li>ROI: Auto tries the browser FaceDetector; Manual lets you drag a rectangle over forehead/cheek.</li>
+        <li>Heart Sync averages the green channel in the ROI, applies a bandpass (default 0.7–3.0 Hz ≈ 42–180 BPM), estimates BPM via autocorrelation, and a simple HRV score from beat intervals.</li>
+        <li>Seed mapping: <code>freq</code> 432 Hz ± small BPM offset • <code>harmonics</code> 2.5–4.5 from HRV coherence • <code>intensity</code> = signal quality.</li>
+        <li>Export with <b>Save Seed</b> to use in Light Room / Dreamcatcher / Field Printer / Orb Weaver.</li>
+        <li>Shortcuts: <span class="kbd">S</span> start • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset filters.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">rPPG camera pulse • Love-bias: On</div>
+    <div class="badge">Seed export • 432 anchor</div>
+  </div>
+
+  <div class="bottom">Your heart plays the room. Breathe steady; let the net sing.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #14 Heart Sync</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Heart Sync v0.1 — rPPG → Seed
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig8(`ASIN|HeartSync|${BIN_KEY}|${new Date().toISOString()}`);
+
+const cam=byId('cam'), ov=byId('overlay'), g=ov.getContext('2d');
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=ov.clientWidth*DPR;H=ov.clientHeight*DPR;ov.width=W;ov.height=H;} addEventListener('resize',resize); resize();
+
+const state={
+  running:false, roi:null, dragging:false, startX:0,startY:0,
+  low:0.7, high:3.0,
+  history:[], times:[], // green means + timestamps
+  peaks:[], ibi:[], // inter-beat intervals
+  bpm:null, hrv:null, quality:0, seed:null
+};
+
+// Camera list
+async function listCams(){
+  const devs = await navigator.mediaDevices.enumerateDevices();
+  const vids = devs.filter(d=>d.kind==='videoinput');
+  const sel=byId('camSel'); sel.innerHTML='';
+  vids.forEach((d,i)=>{ const o=document.createElement('option'); o.value=d.deviceId; o.textContent=d.label||`Camera ${i+1}`; sel.appendChild(o); });
+}
+listCams().catch(()=>{});
+
+byId('low').addEventListener('input', e=> state.low=parseFloat(e.target.value));
+byId('high').addEventListener('input', e=> state.high=parseFloat(e.target.value));
+
+byId('start').addEventListener('click', start);
+addEventListener('keydown', (e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='s') start();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(k==='r'){ byId('low').value=0.7; byId('high').value=3.0; state.low=0.7; state.high=3.0; }
+});
+
+// ROI drawing (manual)
+ov.addEventListener('mousedown', e=>{
+  if(byId('roiMode').value!=='manual') return;
+  state.dragging=true;
+  const r=ov.getBoundingClientRect(); state.startX=(e.clientX-r.left)*DPR; state.startY=(e.clientY-r.top)*DPR;
+});
+ov.addEventListener('mousemove', e=>{
+  if(!state.dragging) return;
+  const r=ov.getBoundingClientRect(); const x=(e.clientX-r.left)*DPR, y=(e.clientY-r.top)*DPR;
+  state.roi = rectNorm(state.startX, state.startY, x, y);
+});
+addEventListener('mouseup', ()=> state.dragging=false);
+function rectNorm(x0,y0,x1,y1){ const x=Math.min(x0,x1), y=Math.min(y0,y1), w=Math.abs(x1-x0), h=Math.abs(y1-y0); return {x,y,w:Math.max(10,w),h:Math.max(10,h)}; }
+
+// Start
+let stream, rafId=null, ac, osc, gain;
+async function start(){
+  try{
+    if(state.running){ stop(); return; }
+    await listCams();
+    const id=byId('camSel').value;
+    stream = await navigator.mediaDevices.getUserMedia({video:{deviceId:id?{exact:id}:undefined, width:{ideal:1280}, height:{ideal:720}}, audio:false});
+    cam.srcObject=stream; await cam.play();
+    state.running=true; byId('start').textContent='Stop (S)';
+    if(byId('audio').value==='on') initAudio();
+    loop();
+  }catch(e){ console.warn(e); }
+}
+function stop(){
+  state.running=false; byId('start').textContent='Start (S)';
+  cancelAnimationFrame(rafId); stream?.getTracks().forEach(t=>t.stop());
+  if(gain){ gain.gain.value=0.0001; setTimeout(()=>{osc?.stop(); ac?.close(); ac=null;},200); }
+}
+
+function initAudio(){
+  if(ac) return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  osc=ac.createOscillator(); osc.type='sine';
+  gain=ac.createGain(); gain.gain.value=0.0001;
+  osc.connect(gain).connect(ac.destination); osc.start();
+}
+
+// FaceDetector (optional)
+let detector=null;
+if('FaceDetector' in window){ try{ detector=new FaceDetector({fastMode:true}); }catch{} }
+
+// Processing buffers
+const tmp=document.createElement('canvas'), tctx=tmp.getContext('2d');
+const WIN_SEC=12; // sliding window
+function loop(){
+  rafId=requestAnimationFrame(loop);
+  if(!state.running || cam.readyState<2) return;
+
+  // draw overlay, ROI
+  resize(); g.clearRect(0,0,W,H);
+  let roi = state.roi;
+
+  if(byId('roiMode').value==='auto' && detector){
+    // scale video to canvas
+    const vw=cam.videoWidth, vh=cam.videoHeight;
+    if(vw&&vh){
+      const scale = Math.min(W/vw, H/vh);
+      const dw=vw*scale, dh=vh*scale;
+      const ox=(W-dw)/2, oy=(H-dh)/2;
+      // sample one face occasionally
+      if(Math.random()<0.2){
+        // To use FaceDetector we need bitmap; draw small offscreen
+        tmp.width=vw; tmp.height=vh; tctx.drawImage(cam,0,0);
+        detector.detect(tmp).then(res=>{
+          if(res[0]){
+            const b=res[0].boundingBox;
+            // forehead region (upper third)
+            const x= (b.x+ b.width*0.2)*scale + ox;
+            const y= (b.y+ b.height*0.05)*scale + oy;
+            const w= b.width*0.6*scale;
+            const h= b.height*0.25*scale;
+            state.roi={x:x,y:y,w:w,h:h};
+          }
+        }).catch(()=>{});
+      }
+      // draw ROI box
+      roi = state.roi;
+    }
+  }
+
+  if(roi){
+    g.strokeStyle='rgba(126,231,135,0.9)'; g.lineWidth=2; g.strokeRect(roi.x,roi.y,roi.w,roi.h);
+    // read pixels into tmp at 1/4 scale for speed
+    const scale=0.25, w=Math.max(8,roi.w*scale), h=Math.max(8,roi.h*scale);
+    tmp.width=w; tmp.height=h;
+    tctx.drawImage(cam, roi.x/DPR, roi.y/DPR, roi.w/DPR, roi.h/DPR, 0,0,w,h);
+    const data=tctx.getImageData(0,0,w,h).data;
+    // mean green
+    let sum=0; for(let i=1;i<data.length;i+=4) sum+=data[i];
+    const meanG = sum/(data.length/4);
+    const t=performance.now()/1000;
+    state.history.push(meanG); state.times.push(t);
+    // drop old
+    while(state.times.length && t - state.times[0] > WIN_SEC){ state.history.shift(); state.times.shift(); }
+
+    if(state.history.length>30){
+      analyze();
+    }
+  } else {
+    // subtle hint
+    g.fillStyle='rgba(200,230,255,0.18)'; g.font=`${14*DPR}px ui-sans-serif,Arial`; g.fillText('Choose ROI (auto face or drag rectangle)', 16*DPR, 26*DPR);
+  }
+}
+
+function analyze(){
+  // detrend + normalize
+  const x = detrend(state.history);
+  // bandpass (basic IIR biquad-ish) — do both low/high sequentially
+  const sr = state.times.length>1 ? (state.history.length / (state.times[state.times.length-1]-state.times[0])) : 30;
+  const low=state.low, high=state.high;
+  const y1 = highpass(x, low/sr); // remove DC & very slow drift
+  const y  = lowpass(y1, high/sr);
+
+  // autocorrelation for BPM
+  const acf = autocorr(y);
+  // search lags corresponding to 40–180 BPM (0.67–3 Hz)
+  const minLag = Math.round(sr/3.0), maxLag = Math.round(sr/0.67);
+  let bestLag=-1, best=0;
+  for(let lag=minLag; lag<=Math.min(maxLag,acf.length-1); lag++){
+    const v=acf[lag];
+    if(v>best){ best=v; bestLag=lag; }
+  }
+  if(bestLag>0){
+    const bpm = Math.round(60*sr/bestLag);
+    state.bpm=bpm;
+    // Beat detection (peak pick around that lag)
+    const peaks = peakTimes(y, state.times, sr, bpm);
+    state.peaks = peaks;
+    // IBIs
+    const ibis=[]; for(let i=1;i<peaks.length;i++) ibis.push(peaks[i]-peaks[i-1]);
+    state.ibi=ibis;
+    // HRV score (coarse): inverse coefficient of variation (coherence)
+    let hrv=null;
+    if(ibis.length>3){
+      const m=avg(ibis), sd=Math.sqrt(avg(ibis.map(v=>(v-m)*(v-m))));
+      const cv = sd/(m||1e-6);
+      hrv = Math.max(0, Math.min(1, 1/(1+3*cv))); // 0..1, higher is steadier
+      state.hrv=hrv;
+    }
+    // Quality: peak sharpness * SNR proxy
+    const snr = best/ (acf[0]||1);
+    const qual = Math.max(0, Math.min(1, snr*0.9));
+    state.quality = qual;
+
+    // Seed mapping
+    const base=432;
+    const bpmOffset = ((bpm||60)-60)*0.15; // subtle ±
+    const freq = base + bpmOffset;
+    const harmonics = 2.5 + 2.0 * (state.hrv||0.5);
+    const intensity = qual;
+    state.seed = {device:'ASIN Heart Sync v0.1', key:BIN_KEY, t:new Date().toISOString(),
+                  state:{freq:+freq, harmonics:+harmonics, intensity:+intensity}};
+
+    // UI & audio
+    byId('bpm').textContent = isFinite(bpm)? `${bpm}` : '—';
+    byId('hrv').textContent = (state.hrv!=null)? state.hrv.toFixed(2) : '—';
+    byId('qual').textContent = state.quality.toFixed(2);
+    byId('seedTxt').textContent = `Hz ${freq.toFixed(1)} • ×${harmonics.toFixed(2)} • I ${intensity.toFixed(2)}`;
+
+    if(ac && gain && byId('audio').value==='on'){
+      const t=ac.currentTime;
+      osc.frequency.exponentialRampToValueAtTime(Math.max(1,freq),t+0.08);
+      gain.gain.exponentialRampToValueAtTime(0.12*Math.max(0.1,intensity), t+0.12);
+    }
+    drawWave(y, sr, peaks);
+  }
+}
+
+function drawWave(y, sr, peaks){
+  const pad=16*DPR, h=120*DPR, w=Math.min(W-2*pad, 480*DPR);
+  const x0=pad, y0=H - (h+pad);
+  // bg
+  g.fillStyle='rgba(10,18,30,0.65)'; g.fillRect(x0-8,y0-8,w+16,h+16);
+  // axes
+  g.strokeStyle='rgba(160,200,255,0.15)'; g.strokeRect(x0,y0,w,h);
+  // plot
+  g.beginPath(); g.strokeStyle='rgba(126,231,135,0.9)'; g.lineWidth=2;
+  for(let i=0;i<y.length;i++){
+    const x = x0 + (i/(y.length-1))*w;
+    const yy = y0 + h*(0.5 - 0.4*y[i]);
+    (i?g.lineTo(x,yy):g.moveTo(x,yy));
+  }
+  g.stroke();
+  // mark peaks
+  g.fillStyle='rgba(255,220,140,0.9)';
+  peaks.forEach(pt=>{
+    const idx = Math.max(0, y.length - Math.round((state.times[state.times.length-1]-pt)*sr));
+    const x = x0 + (idx/(y.length-1))*w; const yy = y0 + h*0.1;
+    g.fillRect(x-2, yy, 4, 12);
+  });
+}
+
+// DSP helpers
+function avg(a){ return a.reduce((s,v)=>s+v,0)/Math.max(1,a.length); }
+function detrend(x){
+  const n=x.length; const out=new Array(n);
+  const m=avg(x); let num=0, den=0;
+  for(let i=0;i<n;i++){ num += (i-(n-1)/2)*(x[i]-m); den += (i-(n-1)/2)**2; }
+  const slope = den? num/den : 0;
+  for(let i=0;i<n;i++) out[i] = x[i] - (m + slope*(i-(n-1)/2));
+  // normalize
+  const sd = Math.sqrt(avg(out.map(v=>v*v)))||1;
+  return out.map(v=>v/sd);
+}
+function lowpass(x, alpha){ // simple one-pole IIR
+  const out=new Array(x.length); let y=0;
+  const a = Math.exp(-2*Math.PI*alpha); // alpha≈f_c/fs
+  for(let i=0;i<x.length;i++){ y = a*y + (1-a)*x[i]; out[i]=y; }
+  return out;
+}
+function highpass(x, alpha){
+  const lp = lowpass(x, alpha);
+  return x.map((v,i)=> v - lp[i]);
+}
+function autocorr(x){
+  const n=x.length, out=new Array(n).fill(0);
+  for(let lag=0;lag<n;lag++){
+    let s=0; for(let i=0;i<n-lag;i++) s += x[i]*x[i+lag];
+    out[lag]=s/(n-lag);
+  }
+  return out;
+}
+function peakTimes(y, times, sr, bpm){
+  const win = Math.round(sr*60/bpm);
+  const idxs=[];
+  for(let i=win;i<y.length-1;i++){
+    if(y[i]>y[i-1] && y[i]>y[i+1]){ // local max
+      idxs.push(i);
+      i += Math.round(win*0.5);
+    }
+  }
+  const t0 = times[times.length-1] - (y.length/sr);
+  return idxs.map(i=> t0 + i/sr);
+}
+
+// Export
+byId('save').addEventListener('click', ()=>{
+  if(!state.seed){ alert('No Seed yet. Keep still and let it lock.'); return; }
+  const blob=new Blob([JSON.stringify(state.seed,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_HeartSync_Seed_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

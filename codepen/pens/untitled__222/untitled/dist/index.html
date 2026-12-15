@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN-HHC | HarmonyOS Generator (ASIN Mode)</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+<style>
+
+html,body{
+
+  margin:0;
+
+  height:100%;
+
+  background:#03060d;
+
+  color:#e6f7ff;
+
+  font-family:monospace;
+
+  overflow:hidden;
+
+}
+
+#ui{
+
+  position:fixed;
+
+  top:10px; left:10px;
+
+  background:#0b1730cc;
+
+  padding:8px 12px;
+
+  border-radius:8px;
+
+  border:1px solid #2a4f80;
+
+}
+
+label,input,select,button{display:block;margin:4px 0;}
+
+canvas{display:block;margin:auto;}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="ui">
+
+  <label>Mode:
+
+    <select id="mode">
+
+      <option value="pulse">Pulse</option>
+
+      <option value="wave">Wave</option>
+
+    </select>
+
+  </label>
+
+  <label>Rings:<input type="number" id="rings" value="9" min="1" max="64"></label>
+
+  <button id="exportBtn">Export ASIN</button>
+
+</div>
+
+<script>
+
+// ======== ASIN CORE METADATA ========
+
+const ASIN = {
+
+  system:"ASIN-HHC/HarmonyOS",
+
+  mode:"Lattice",
+
+  schema:"Y25",
+
+  seed:"11111101001.1010.10111",
+
+  rooms:["Vault","Resonance","Workshop","Bridge","Expansion"],
+
+  base_hz:[432,528,963],
+
+  ratios:{phi:1.618,tau:6.283},
+
+  signature:"CP8-ACE",
+
+  status:"Live-Harmonic"
+
+};
+
+// ======== VISUAL ENGINE ========
+
+let modeSel, ringInput;
+
+function setup(){
+
+  createCanvas(windowWidth,windowHeight);
+
+  noFill(); strokeWeight(1.5);
+
+  modeSel=document.getElementById('mode');
+
+  ringInput=document.getElementById('rings');
+
+  document.getElementById('exportBtn').onclick=exportASIN;
+
+}
+
+function draw(){
+
+  background(3,6,13,40);
+
+  translate(width/2,height/2);
+
+  let rings=int(ringInput.value);
+
+  let t=millis()/1000;
+
+  for(let r=1;r<=rings;r++){
+
+    let freq=ASIN.base_hz[r%3];
+
+    let radius=r*40+sin(t*freq/250)*8;
+
+    let c=(r%3===0)?color(150,200,255):(r%3===1)?color(255,170,220):color(150,255,180);
+
+    if(modeSel.value==="pulse"){
+
+      let a=128+127*sin(t*(freq/200));
+
+      stroke(red(c),green(c),blue(c),a);
+
+    } else {
+
+      stroke(c);
+
+      rotate(0.002*frameCount);
+
+    }
+
+    ellipse(0,0,radius*2);
+
+  }
+
+  // Outer resonance halo
+
+  let a = 128 + 127*sin(frameCount/60);
+
+  stroke(255,255,200,a);
+
+  ellipse(0,0,rings*40*2.3);
+
+  // ASIN seal
+
+  noStroke(); fill(180); textAlign(RIGHT,BOTTOM); textSize(10);
+
+  text(ASIN.signature+" | "+ASIN.seed,width/2-8,height/2-8);
+
+}
+
+function windowResized(){resizeCanvas(windowWidth,windowHeight);}
+
+// ======== EXPORT ========
+
+function exportASIN(){
+
+  const payload={
+
+    ...ASIN,
+
+    parameters:{rings:ringInput.value,animation:modeSel.value},
+
+    timestamp:new Date().toISOString()
+
+  };
+
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+
+  const a=document.createElement('a');
+
+  a.href=URL.createObjectURL(blob);
+
+  a.download="ASIN_HHC_ASINmode.json";
+
+  a.click();
+
+}
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

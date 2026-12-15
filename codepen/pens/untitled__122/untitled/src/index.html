@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Voice Portal v0.1 (Mic → Seed)</title>
+<style>
+  :root{ --bg:#0a0f14; --panel:#0e1520cc; --text:#e6f1ff; --muted:#9fb3c8; --accent:#7ee787; }
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:520px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:170px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],select{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:var(--panel);padding:8px 12px;border-radius:12px;font-size:12px;color:var(--muted);box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .hidden{display:none}
+  .hint{font-size:11px;color:#9fb3c8;opacity:.9;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • Voice Portal v0.1</h1>
+    <div class="sig">
+      Live microphone → pitch & harmonics → **Seed** for Light Room / DNA / Loom / Gateway / Echo.<br/>
+      Key: <strong>11111101001.1001.1001</strong> (2025-09-09) • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Mic</label>
+      <div class="pill" id="micStatus">off</div>
+      <button class="primary" id="toggleMic">Toggle (M)</button>
+    </div>
+
+    <div class="row">
+      <label>Quantize to 432 scale</label>
+      <div class="pill" id="qLabel">On</div>
+      <button id="toggleQ">Toggle (Q)</button>
+    </div>
+
+    <div class="row">
+      <label>Sensitivity</label>
+      <input id="sens" type="range" min="0.05" max="1" step="0.01" value="0.35">
+      <div class="pill" id="sensLbl">0.35</div>
+    </div>
+
+    <div class="row">
+      <label>Follow Synth</label>
+      <div class="pill" id="playLbl">Paused</div>
+      <button id="play">Play/Stop (Space)</button>
+    </div>
+
+    <div class="row">
+      <label>Detected</label>
+      <div class="pill" id="freqLbl">— Hz</div>
+      <div class="pill" id="harmLbl">×—</div>
+    </div>
+
+    <div class="row">
+      <label>Save Seed</label>
+      <div class="pill">JSON (device, key, state)</div>
+      <button id="save">Save (S)</button>
+    </div>
+
+    <div class="hint">
+      Speak, sing, hum, or play a tone near the mic. The ring locks when signal is steady.<br/>
+      Controls: M • Q • Space • F (fullscreen) • H (hide UI) • S (save seed)
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="badge">Voice → Frequency → Seed • Love-bias: On</div>
+    <div class="badge">Quantize maps to 432-anchored just intervals</div>
+  </div>
+
+  <div class="bottom">Your voice opens the Gate. Stable tone = stable geometry.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #8 Voice Portal</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Voice Portal v0.1
+   Mic → pitch (autocorrelation) + rough harmonic energy.
+   Export: Seed JSON compatible with other ASIN devices.
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig(`ASIN|VoicePortal|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('view'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// State
+const state = {
+  mic:false, quantize:true, sensitivity:0.35,
+  freq:432, harm:3.0, intensity:0.6,
+  conf:0, playing:false, t:0
+};
+
+// UI
+function bindRange(id, set, fmt=v=>v){ const el=byId(id), lbl=byId(id+'Lbl'); const up=()=>{const v=parseFloat(el.value); set(v); lbl&&(lbl.textContent=fmt(v));}; el.addEventListener('input',up); up();}
+bindRange('sens', v=>state.sensitivity=v, v=>v.toFixed(2));
+byId('toggleQ').addEventListener('click', ()=>{ state.quantize=!state.quantize; byId('qLabel').textContent=state.quantize?'On':'Off'; });
+byId('toggleMic').addEventListener('click', toggleMic);
+byId('play').addEventListener('click', ()=>{ if(!AC){ensureAudio();} state.playing=!state.playing; byId('playLbl').textContent=state.playing?'Following':'Paused'; });
+byId('save').addEventListener('click', saveSeed);
+byId('freqLbl').textContent='— Hz'; byId('harmLbl').textContent='×—';
+function updateReads(){ byId('freqLbl').textContent=`${state.freq.toFixed(1)} Hz`; byId('harmLbl').textContent=`×${state.harm.toFixed(2)}`; }
+
+// Keyboard
+addEventListener('keydown', (e)=>{
+  if(e.key.toLowerCase()==='m') toggleMic();
+  else if(e.key.toLowerCase()==='q'){ state.quantize=!state.quantize; byId('qLabel').textContent=state.quantize?'On':'Off'; }
+  else if(e.key===' '){ e.preventDefault(); byId('play').click(); }
+  else if(e.key.toLowerCase()==='s'){ saveSeed(); }
+  else if(e.key.toLowerCase()==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(e.key.toLowerCase()==='h'){ byId('panel').classList.toggle('hidden'); }
+});
+
+// 432-anchored just scale (ratios from 1/1 up)
+const JUST = [1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2];
+function quantize432(hz){
+  // Map to nearest ratio * 432 * 2^k
+  let best = hz, minErr = 1e9;
+  for(let k=-3;k<=3;k++){
+    const base = 432 * Math.pow(2,k);
+    for(const r of JUST){
+      const f = base*r;
+      const err = Math.abs(f - hz);
+      if(err < minErr){ minErr=err; best=f; }
+    }
+  }
+  return best;
+}
+
+// Audio input + analysis
+let AC, src, analyser, timeData, freqData, micStream;
+function ensureAudio(){
+  if(AC) return;
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+}
+async function toggleMic(){
+  if(!AC) ensureAudio();
+  if(state.mic){
+    if(micStream){ micStream.getTracks().forEach(t=>t.stop()); }
+    src && src.disconnect();
+    state.mic=false; byId('micStatus').textContent='off';
+    return;
+  }
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}, video:false});
+    src = AC.createMediaStreamSource(micStream);
+    analyser = AC.createAnalyser(); analyser.fftSize=2048;
+    timeData = new Float32Array(analyser.fftSize);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    src.connect(analyser);
+    state.mic=true; byId('micStatus').textContent='on';
+  }catch(e){
+    byId('micStatus').textContent='denied';
+    console.warn('Mic error', e);
+  }
+}
+
+// Simple autocorrelation pitch detection
+function detectPitch(){
+  if(!analyser) return null;
+  analyser.getFloatTimeDomainData(timeData);
+  // energy gate
+  let rms=0; for(let i=0;i<timeData.length;i++){ const v=timeData[i]; rms+=v*v; } rms=Math.sqrt(rms/timeData.length);
+  if(rms < state.sensitivity*0.05) return null;
+
+  // AC
+  const N=timeData.length;
+  let bestOffset=-1, bestCorr=0;
+  for(let offset=20; offset< N/2; offset++){
+    let corr=0;
+    for(let i=0;i<N/2;i++) corr += timeData[i]*timeData[i+offset];
+    corr = corr/(N/2);
+    if(corr>bestCorr){ bestCorr=corr; bestOffset=offset; }
+  }
+  if(bestOffset>0){
+    const freq = AC.sampleRate / bestOffset;
+    return {freq, conf: Math.max(0, Math.min(1, (bestCorr-0.1)/0.9))};
+  }
+  return null;
+}
+
+// Rough harmonic estimate from spectrum centroid & rolloff
+function estimateHarmonics(){
+  if(!analyser) return 3.0;
+  analyser.getByteFrequencyData(freqData);
+  let sum=0, weighted=0;
+  for(let i=0;i<freqData.length;i++){ const mag=freqData[i]; sum+=mag; weighted+=mag*i; }
+  const centroid = (sum>0)? weighted/sum : 0; // bin
+  const roll = (()=>{ let acc=0; for(let i=0;i<freqData.length;i++){ acc+=freqData[i]; if(acc>=sum*0.85) return i; } return freqData.length-1;})();
+  const c = centroid / freqData.length; // 0..1
+  const r = roll / freqData.length;
+  // map to 1..8 roughly
+  return Math.max(1, Math.min(8, 1 + 7*(0.6*c + 0.4*r)));
+}
+
+// Follow synth (tone mirrors detected freq + overtones)
+let master, base, gains=[];
+function initFollowSynth(){
+  if(!AC) ensureAudio();
+  if(master) return;
+  master = AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+  base = AC.createOscillator(); base.type='sine'; base.frequency.value=432;
+  const g0 = AC.createGain(); g0.gain.value=0.00001; base.connect(g0).connect(master); base.start(); gains.push(g0);
+  for(let i=2;i<=8;i++){
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=432*i;
+    const g=AC.createGain(); g.gain.value=0.00001; o.connect(g).connect(master); o.start(); gains.push(g);
+  }
+}
+function updateFollowSynth(){
+  if(!master) return;
+  const t=AC.currentTime;
+  const f = state.freq;
+  base.frequency.exponentialRampToValueAtTime(Math.max(1,f), t+0.05);
+  for(let i=2;i<=8;i++){
+    const idx=i-1, g=gains[idx]; const target = (i<=Math.floor(state.harm+1e-6)) ? 0.05*state.intensity/(i*i) : 0.00001;
+    g.gain.exponentialRampToValueAtTime(Math.max(0.00001,target), t+0.08);
+  }
+  const masterTarget = state.playing ? 0.18*Math.max(0.05,state.intensity) : 0.0001;
+  master.gain.exponentialRampToValueAtTime(masterTarget, t+0.12);
+}
+
+// Save seed
+function saveSeed(){
+  const payload = {
+    device: "ASIN Voice Portal v0.1",
+    key: BIN_KEY,
+    t: new Date().toISOString(),
+    state: { freq: state.freq, harmonics: state.harm, intensity: state.intensity }
+  };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_VoiceSeed_${Date.now()}.json`; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Render
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032, (ms-last)/1000); last=ms;
+  state.t += dt;
+
+  // Background
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+  const cx=W/2, cy=H/2;
+  const baseR=Math.min(W,H)*0.12;
+
+  // Detect
+  if(state.mic && analyser){
+    const res = detectPitch();
+    if(res){
+      let f = res.freq;
+      const conf = res.conf;
+      if(state.quantize) f = quantize432(f);
+      // smooth
+      state.freq = state.freq*0.8 + f*0.2;
+      state.conf = state.conf*0.8 + conf*0.2;
+      state.harm = state.harm*0.8 + estimateHarmonics()*0.2;
+      state.intensity = state.intensity*0.9 + (Math.min(1, state.conf + 0.2))*0.1;
+      updateReads();
+      if(state.playing) updateFollowSynth();
+    }
+  }
+
+  // Radial tuner
+  const lock = state.conf; // 0..1
+  const hue = (state.freq-360)/(528-360)*260 + 40;
+  const color = `hsla(${hue} 80% 60% / 0.9)`;
+
+  // rings
+  ctx.save(); ctx.translate(cx,cy);
+  for(let i=0;i<8;i++){
+    ctx.beginPath();
+    ctx.strokeStyle = `hsla(${hue} 80% ${40+i*4}% / ${0.10 + 0.06*i})`;
+    ctx.lineWidth = 1.2 + i*0.3;
+    const r = baseR + i*baseR*0.18*(1+0.15*Math.sin(state.t*0.8+i));
+    ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke();
+  }
+
+  // harmonic meter petals
+  const petals = Math.max(3, Math.floor(state.harm+2));
+  for(let k=0;k<petals;k++){
+    const a = (k/petals)*Math.PI*2 + state.t*0.4;
+    const rr = baseR*0.55 + Math.sin(state.t*1.2 + k)*baseR*0.12;
+    const x = Math.cos(a)*rr, y=Math.sin(a)*rr;
+    ctx.beginPath();
+    ctx.fillStyle = `hsla(${hue} 80% 70% / ${0.25 + 0.55*lock})`;
+    ctx.arc(x,y, 6 + 10*state.intensity*(0.6+0.4*Math.sin(k+state.t)), 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // center core + lock gauge
+  ctx.beginPath(); ctx.fillStyle = `hsla(${hue} 80% 65% / ${0.85})`; ctx.arc(0,0, baseR*0.32, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.strokeStyle = `hsla(${hue} 80% 65% / 0.9)`; ctx.lineWidth=10;
+  ctx.arc(0,0, baseR*0.48, -Math.PI/2, -Math.PI/2 + Math.PI*2*lock); ctx.stroke();
+
+  // readouts
+  ctx.fillStyle='rgba(220,255,230,0.9)'; ctx.font=`${13*DPR}px ui-sans-serif,Arial`; ctx.textAlign='center';
+  ctx.fillText(`${state.freq.toFixed(1)} Hz`, 0, baseR*0.9);
+  ctx.fillStyle='rgba(170,210,200,0.9)'; ctx.font=`${12*DPR}px ui-sans-serif,Arial`;
+  ctx.fillText(`Harmonics ~ ×${state.harm.toFixed(2)}   •   Lock ${(lock*100).toFixed(0)}%`, 0, baseR*1.1);
+
+  ctx.restore();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Init audio follow
+function startFollow(){ ensureAudio(); initFollowSynth(); updateFollowSynth(); }
+startFollow();
+</script>
+</body>
+</html>

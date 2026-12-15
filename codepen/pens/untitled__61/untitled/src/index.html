@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCD-9 DECODE — Formation 791 | ASIN-HHC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void: #0a0a0f;
+            --deep: #12121a;
+            --surface: #1a1a2e;
+            --accent: #c9a227;
+            --accent-glow: rgba(201, 162, 39, 0.3);
+            --core: #e8d5b7;
+            --petal-point: #ff6b35;
+            --petal-round: #4ecdc4;
+            --halo: #fff5e6;
+            --text: #e0e0e0;
+            --text-dim: #888;
+            --success: #00ff88;
+            --warning: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--void);
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .field-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: drift 20s infinite linear;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        .codex {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 0 30px var(--accent-glow);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .header .meta {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item .glyph {
+            font-size: 1.2rem;
+        }
+
+        .formation-view {
+            position: relative;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            box-shadow: 0 0 60px rgba(201, 162, 39, 0.1);
+        }
+
+        .formation-view img {
+            width: 100%;
+            display: block;
+            filter: contrast(1.1) saturate(0.9);
+        }
+
+        .formation-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                transparent 60%,
+                rgba(10, 10, 15, 0.8) 100%
+            );
+            pointer-events: none;
+        }
+
+        .formation-badge {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(10, 10, 15, 0.9);
+            border: 1px solid var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+        }
+
+        .section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--deep);
+            border: 1px solid rgba(201, 162, 39, 0.15);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), transparent);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title .icon {
+            font-size: 1.8rem;
+        }
+
+        .asin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .asin-card {
+            background: var(--surface);
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .asin-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .asin-card .letter {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+        }
+
+        .asin-card .label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .asin-card .content {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .asin-card .highlight {
+            color: var(--core);
+            font-weight: 700;
+        }
+
+        .harmonic-stack {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .harmonic-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 100px;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--surface);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .harmonic-row.core { border-left-color: #ff6b6b; }
+        .harmonic-row.form { border-left-color: #4ecdc4; }
+        .harmonic-row.intent { border-left-color: #ffe66d; }
+        .harmonic-row.pulse { border-left-color: #a8e6cf; }
+
+        .harmonic-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .harmonic-bar-container {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .harmonic-bar {
+            height: 100%;
+            border-radius: 4px;
+            position: relative;
+            animation: pulse-bar 3s ease-in-out infinite;
+        }
+
+        .harmonic-bar.core { background: linear-gradient(90deg, #ff6b6b, #ff8e8e); width: 100%; }
+        .harmonic-bar.form { background: linear-gradient(90deg, #4ecdc4, #6ee7df); width: 85%; }
+        .harmonic-bar.intent { background: linear-gradient(90deg, #ffe66d, #fff0a0); width: 70%; }
+        .harmonic-bar.pulse { background: linear-gradient(90deg, #a8e6cf, #c8f6e0); width: 45%; }
+
+        @keyframes pulse-bar {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .harmonic-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--core);
+            text-align: right;
+        }
+
+        .harmonic-reason {
+            grid-column: 1 / -1;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .glyph-sequence {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .glyph-node {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: var(--surface);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            animation: glyph-pulse 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .glyph-node:nth-child(1) { animation-delay: 0s; }
+        .glyph-node:nth-child(3) { animation-delay: 0.4s; }
+        .glyph-node:nth-child(5) { animation-delay: 0.8s; }
+        .glyph-node:nth-child(7) { animation-delay: 1.2s; }
+        .glyph-node:nth-child(9) { animation-delay: 1.6s; }
+
+        @keyframes glyph-pulse {
+            0%, 100% { box-shadow: 0 0 10px var(--accent-glow); transform: scale(1); }
+            50% { box-shadow: 0 0 30px var(--accent-glow); transform: scale(1.1); }
+        }
+
+        .glyph-arrow {
+            font-size: 1.5rem;
+            color: var(--accent);
+            opacity: 0.6;
+            animation: arrow-blink 1s ease-in-out infinite;
+        }
+
+        @keyframes arrow-blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .verdict {
+            background: linear-gradient(135deg, var(--deep), var(--surface));
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verdict::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            animation: verdict-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes verdict-glow {
+            0%, 100% { transform: rotate(0deg); opacity: 0.3; }
+            50% { transform: rotate(180deg); opacity: 0.6; }
+        }
+
+        .verdict-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .verdict-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .verdict-class {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--success);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .verdict-text {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .number-cell {
+            background: var(--surface);
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .number-cell .value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .number-cell .desc {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .footer .sigil {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .hash {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            word-break: break-all;
+            margin-top: 0.5rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5rem; }
+            .section { padding: 1rem; }
+            .harmonic-row { grid-template-columns: 80px 1fr 80px; }
+            .glyph-node { width: 45px; height: 45px; font-size: 1.3rem; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--void);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="field-bg" id="fieldBg"></div>
+
+    <div class="codex">
+        <header class="header">
+            <h1>⚓ CCD-9 DECODE</h1>
+            <div class="subtitle">Crop Circle Decryption — Formation 791</div>
+            <div class="meta">
+                <div class="meta-item">
+                    <span class="glyph">🖤</span>
+                    <span>ASIN-HHC v2.2</span>
+                </div>
+                <div class="meta-item">
+                    <span class="glyph">⏳</span>
+                    <span>June 29, 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="glyph">📍</span>
+                    <span>UK Grain Field</span>
+                </div>
+                <div class="meta-item">
+                    <span class="glyph">🔆</span>
+                    <span>Solar Apex Capture</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="formation-view">
+            <img src="data:image/png;base64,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+dIGDBgwYMBysH///kd3POL+fHTHI/v37QOApaXXDx86tHrNmiuvvOpXfvXXzX+/9Mu/9hPv/UkAGI/Ht1p2ddNNt/z6b/6Tf/Jb//xXf+03z9hyBgDs3r37qSef7KDMPXdX7OqDH/rw5i1bAICAeAIEWFhYAMUfLZ448fhjjz5w/317docufrw0/tIX/+bIYTkmV45LAFi9Ztq7tCcewTp06ND9998HAD/5U+9fu3atmOYH33/4m9/8BgD89m//zpYzzkDEf/HbvxOkWbVq1cKqVeMTJ4gIANqk4bjj9u8sLp5wyc4448xL3nypCaTd9q1b7777rk9+8tOXXubttnv++ef+7LN/euWVb3GL1hyHDx9+yl+9TuOpJ394+PDhDRs2iL/2Je3ll18W0yNAWCP5IIAHN5z23NpVa0r64L5DXtf57sNw+Ch86GaT16oDR7BcfoYDBgwYMGBZcOErAxfEOnHixNJ4vGbt2k2bw6e/y7J87NEdR48cAYD169dff8MNJuRzzrnnbr/6mvvvu+fosWMvPP8cwLuzNLnn7u9961vfBIDrr7/huuve8cD992XdXpbl1//ha5e8+c3nnnveXXfecePNt5zD9ho9/vije3a/fOTIkfWKk3V46MEHn376qeuue/uVb7kqS4EOmDjBem7njwDg3HPOXb169T9+4x/27N69avXqSy5589XXvNUtcp111lkLCwtnnnnmuvXh45oOTz/15IkTJ1YtLFxw4YUd0jz+2I7Dhw+/8U0XAcDi4ok77/zu5s2bP/2ZXzrzzK1PPfkEANxxx3fefOll/NnGe++5GwAef/wxkWDdd+/dr/sUe82aNZs2bd6/71V3fWE0uvSyy3e98MKhw4deX1q679673/eT7xc170vawYNyDGzz5i3v/+kPfPu2b+3d+0o34vPwhrX//vyzzsfiTCwuPvH6lm8/dOiaN9c/P/LU7seePu2//M2Gn31P8U65137j61/b8cgPAGD71dd84IMf7qTFgAEDBgzIwNvedq1ZdHMoEAHgyJEjAICIJ46fuPWb39j7yivr12945w03bNt2DhE988zTJvFll12+sFA///SWt1y1evXq48ePr9+gOmsRjl0BQBDLaIlX9uxZe9ppb7lqOwC84/obHn/sMUewDh44sOuF5y+88I1t5Lz22sHnn39uzZo1JwPB2r37ZQB46eWX/vi//pHjCs888/TTTz/18U98yjy59qaLLv7d3/tXCwsL8aa5u793V1mOTZBz1cLCRz76C5s2be6QBgA2bNjwiU9+2nx/7rmdf/5n/+OO27/jyNPu3btffumlc887z/x58OCBp55KhUAfeeQH/M8C8Td+87e2bDlj795X/vyz/8M81fjRX/jEeee94T//we+7WzSC1Ze0gwcOagpfdPElF118yRNPPP7lv/1iolwi/vicLbdt3vBv16z7lYU1qwHg+Gv0B1+87w/+NU+zuOX0537zZ0dHjxd7X1n/v3xyfJq3yP2Nr3/tgQfuN9/Nl4FjDRgwYMCkcf4FckjCEKzDhw9/97u3u4tPPvnEBz/0M5dfceWe3bvNVPzcc8/jz61vOeOMd15/Q64OnF11xuLi4rp11e7tTadveurJJ973kz8FAGVZ3n33XTfedIuJicwVprFEaL5ctf2aG2+6eWFh4fHHdtx66zefffaZHY/84Nrr3m5+1TaA33bbre7726697qKLLu6WJsAb3/imbdu2/ehHz5o/L7/8ij27dz/xxOOOYD35wx+uWbPm0ksv28FWrx2WlpaCFeIbbrzZbAU7++xt/+xf/PYD99971fZrtm7d+tWvfNltijJ3mQXmCUkzVEzDaDS66qrtb3rTRQ8+cN89d3/v9Xabrp46bfV3Nq3/k7Ubbxo195bxurVjgANvfXNwfYfPIHc88oOBYA0YMGDApLHrhedLf89MgXj+BRcePnzYfN+8ecslb770ued27tmz+8Ti4te//rVt55x77FjlSjZs2GAWdl54/vldu15wrqooilve1WqJ8I7bv8M5XGds3rLlrjvvWDxxYvWaNT969ll3/emnnjrnnHM3t3hOf/qYOME6caLa+fTBD33YBKiuv+Gm3bt379jxyKM7HnEES8Ov/Oqvl+PxoUOHHnrogQceuP+VV1751Kc/EzwC0CZNgMXFxYMHD56+8XTzZ1mWb33btffde/ct73r36tWry7L8/sMPXXPN28pyLN4enJK66fTTb7jxprIsX927d+tZZ23YsMHsE3zm6ad+8IPvpwvYu7RGrF27duvWszZs2Lj/wP7GxGPEf3/+Wb+9et1NowUggO8+RL//l7BrN5zouJV+wIABAwZMDQ8//FCwQnL11decf8GF69atu/DCN27cuPH6G24855xz3bFH4/H4ySefcImLogpfvbDr+XvvvtvN4RdGozYE67ZvffPuu7/XS0E2bty4/eq3fumLf3P6pk3r128wJ28fPnz4iccf+5mf+0gvWfSOiRMs81jftm3b+PLfxRdfsmPHIy/semE8HqePzXSrqpdedvl//aM/fP755x7dsSOgZW3SAMCr+/Y9/tijADAejx99dMfx48ff976fMj+9/vri5Vdc8e1vf+u5nT+69LLLX3zxx6/sfeVDP/OzDz/0oFyo0WjN6jWGOyLAR3/hE6tWrfrK3/3to4/u+In3vu/GG28uiqIsy2/f9i1+1+pVq+PwVb/STlt7WiKIVZbliz/e9fnP/+Xx48e1NAF2rVl1bFT81qo1AAC7X6X/+d+9+LGf+PG/+eWWtztsv/oat0Ro/syVMGDAgAEDcnHLu97z6I5HXBCrQLzllncDwC3vejdnSGvWrL34kkseeOB+IHrt4MF169cZV3L02FHz0Nim0zed

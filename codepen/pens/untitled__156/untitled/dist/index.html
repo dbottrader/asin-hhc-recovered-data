@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #9 — Space Clearing Scheduler</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#0f162c; --line:#1f2b4a; --ink:#e8f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --good:#8fffc1; --warn:#ffd66b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);color:var(--ink);
+     font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji,Emoji}
+header{padding:16px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+input[type="time"],input[type="number"]{background:#0b1320;border:1px solid #1e2b40;color:#dff5ff;border-radius:8px;padding:8px}
+.badge{border:1px solid #2a6; color:#bfffd9; background:#113128; padding:4px 8px; border-radius:10px; font-size:11px}
+.hint{color:#9ec7d6;font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 8px;border-bottom:1px solid #1a2a46}
+td small{color:#9ec7d6}
+@media (max-width:900px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #9 — Space Clearing Scheduler</h1>
+  <div class="sub">Load your **WAV** from Device #8 (or any audio), schedule clears at **sunrise/sunset** or custom times, log sessions, and get notifications.</div>
+</header>
+
+<main>
+  <section class="grid">
+    <!-- Left: Player & Schedule -->
+    <section class="card">
+      <h3>Audio • Schedule</h3>
+      <div class="pad">
+        <div class="controls">
+          <input id="file" type="file" accept="audio/wav,audio/mp3,audio/*">
+          <button id="testPlay">▶︎ Test Play</button>
+          <button id="stopPlay">⏹ Stop</button>
+          <span id="loaded" class="badge" style="display:none">loaded</span>
+        </div>
+        <audio id="player" preload="auto" controls style="width:100%;margin-top:8px"></audio>
+
+        <hr style="border-color:#1a2a46;margin:12px 0">
+
+        <div class="controls">
+          <button id="geo">Use My Location</button>
+          <span id="loc" class="hint">no location yet</span>
+        </div>
+        <div class="controls">
+          <label>Latitude <input id="lat" type="number" step="0.000001" style="width:120px"></label>
+          <label>Longitude <input id="lng" type="number" step="0.000001" style="width:120px"></label>
+          <label>UTC Offset <input id="tz" type="number" step="0.25" value="0" style="width:90px"></label>
+        </div>
+
+        <div class="controls" style="margin-top:8px">
+          <button id="calcSun">Calc Sunrise/Sunset</button>
+          <span id="sunInfo" class="hint"></span>
+        </div>
+
+        <hr style="border-color:#1a2a46;margin:12px 0">
+
+        <div class="controls">
+          <label><input type="checkbox" id="atSunrise"> At Sunrise</label>
+          <label><input type="checkbox" id="atSunset"> At Sunset</label>
+        </div>
+        <div class="controls">
+          <label>Custom #1 <input id="t1" type="time" value="08:00"></label>
+          <label>Custom #2 <input id="t2" type="time" value="20:00"></label>
+          <label>Duration (min) <input id="mins" type="number" value="10" min="1" max="120" style="width:80px"></label>
+        </div>
+
+        <div class="controls">
+          <button id="arm">✅ Arm Today</button>
+          <button id="armDaily">✅ Arm Daily</button>
+          <button id="disarm">⛔ Disarm</button>
+          <span id="armed" class="badge" style="display:none">armed</span>
+        </div>
+
+        <div class="hint" style="margin-top:6px">⚠️ Browser must be open/awake for exact-time playback. Use notifications/alarms as backup. Mobile may suspend tabs — keep screen on during tests.</div>
+      </div>
+    </section>
+
+    <!-- Right: Upcoming & Log -->
+    <section class="card">
+      <h3>Upcoming • Log</h3>
+      <div class="pad">
+        <div class="controls">
+          <button id="notify">Enable Notifications</button>
+          <button id="exportCSV">Export Log CSV</button>
+          <button id="exportICS">Export .ics</button>
+        </div>
+        <div style="margin:8px 0" class="hint">Next Triggers (local time):</div>
+        <table id="upTable">
+          <thead><tr><th>When</th><th>Type</th><th>Length</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div style="margin:8px 0" class="hint">Session Log:</div>
+        <table id="logTable">
+          <thead><tr><th>Started</th><th>Ended</th><th>Type</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li>Sunrise/sunset computed locally via a standard solar equation (no internet).</li>
+        <li>**Notifications** require permission; they’re used as a safety ping and reminder.</li>
+        <li>All schedules & logs are stored in your browser (<span class="mono">localStorage</span>).</li>
+        <li>For precise unattended runs, export **ICS** and add to your calendar, or run on a dedicated device.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // --- Elements ---
+  const $ = s=>document.querySelector(s);
+  const file = $('#file'), player = $('#player'), loaded = $('#loaded');
+  const testPlay = $('#testPlay'), stopPlay = $('#stopPlay');
+  const geo = $('#geo'), lat = $('#lat'), lng = $('#lng'), tz = $('#tz'), calcSun = $('#calcSun'), sunInfo = $('#sunInfo'), loc = $('#loc');
+  const atSunrise = $('#atSunrise'), atSunset = $('#atSunset'), t1 = $('#t1'), t2 = $('#t2'), mins = $('#mins');
+  const arm = $('#arm'), armDaily = $('#armDaily'), disarm = $('#disarm'), armed = $('#armed');
+  const upTable = $('#upTable tbody'), logTable = $('#logTable tbody');
+  const notifyBtn = $('#notify'), exportCSV = $('#exportCSV'), exportICS = $('#exportICS');
+
+  // --- State ---
+  let timers = []; // active setTimeout handles
+  const store = {
+    save(k,v){ localStorage.setItem(k, JSON.stringify(v)); },
+    load(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; } catch{ return d; } }
+  };
+
+  // --- Audio load ---
+  file.addEventListener('change', e=>{
+    const f = e.target.files[0];
+    if(!f) return;
+    const url = URL.createObjectURL(f);
+    player.src = url;
+    loaded.style.display = 'inline-block';
+    store.save('asin9_audioName', f.name);
+  });
+  testPlay.onclick = ()=>{ try{ player.currentTime=0; player.play(); }catch{} };
+  stopPlay.onclick = ()=>{ try{ player.pause(); }catch{} };
+
+  // --- Geo helpers ---
+  geo.onclick = ()=>{
+    if(!navigator.geolocation){ alert('Geolocation not available.'); return; }
+    navigator.geolocation.getCurrentPosition(pos=>{
+      lat.value = pos.coords.latitude.toFixed(6);
+      lng.value = pos.coords.longitude.toFixed(6);
+      // rough local offset in hours
+      tz.value = - (new Date().getTimezoneOffset())/60;
+      loc.textContent = `lat ${lat.value}, lng ${lng.value}, UTC${(+tz.value>=0?'+':'')+tz.value}`;
+    }, err=> alert('Location error: '+err.message));
+  };
+
+  // --- Sunrise/Sunset (NOAA simplified) ---
+  function toRad(x){ return x*Math.PI/180; }
+  function toDeg(x){ return x*180/Math.PI; }
+  function julianDay(date){
+    const y=date.getUTCFullYear(), m=date.getUTCMonth()+1, d=date.getUTCDate();
+    const A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+  }
+  function solarTimes(date, latDeg, lonDeg, tzHours){
+    // returns sunrise/sunset local Date objects (approx)
+    // based on NOAA algorithm
+    function calc(isSunrise){
+      const Jday = julianDay(new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())));
+      const Jcent = (Jday - 2451545.0)/36525.0;
+      const GeomMeanLongSun = (280.46646 + Jcent*(36000.76983 + Jcent*0.0003032))%360;
+      const GeomMeanAnomSun = 357.52911 + Jcent*(35999.05029 - 0.0001537*Jcent);
+      const Eccent = 0.016708634 - Jcent*(0.000042037 + 0.0000001267*Jcent);
+      const SunEq = Math.sin(toRad(GeomMeanAnomSun))*(1.914602 - Jcent*(0.004817 + 0.000014*Jcent))
+                   + Math.sin(toRad(2*GeomMeanAnomSun))*(0.019993 - 0.000101*Jcent)
+                   + Math.sin(toRad(3*GeomMeanAnomSun))*0.000289;
+      const SunTrueLong = GeomMeanLongSun + SunEq;
+      const SunAppLong  = SunTrueLong - 0.00569 - 0.00478*Math.sin(toRad(125.04 - 1934.136*Jcent));
+      const MeanObliq = 23 + (26+((21.448 - Jcent*(46.815 + Jcent*(0.00059 - Jcent*0.001813))))/60)/60;
+      const ObliqCorr = MeanObliq + 0.00256*Math.cos(toRad(125.04 - 1934.136*Jcent));
+      const SunDeclin = toDeg(Math.asin(Math.sin(toRad(ObliqCorr))*Math.sin(toRad(SunAppLong))));
+      const varY = Math.tan(toRad(ObliqCorr/2))*Math.tan(toRad(ObliqCorr/2));
+      const EqTime = 4*toDeg( varY*Math.sin(2*toRad(GeomMeanLongSun)) - 2*Eccent*Math.sin(toRad(GeomMeanAnomSun))
+          + 4*Eccent*varY*Math.sin(toRad(GeomMeanAnomSun))*Math.sin(2*toRad(GeomMeanLongSun))
+          - 0.5*varY*varY*Math.sin(4*toRad(GeomMeanLongSun)) - 1.25*Eccent*Eccent*Math.sin(2*toRad(GeomMeanAnomSun)) );
+      const ha = toDeg(Math.acos( Math.cos(toRad(90.833)) / (Math.cos(toRad(latDeg))*Math.cos(toRad(SunDeclin))) - Math.tan(toRad(latDeg))*Math.tan(toRad(SunDeclin)) ));
+      const solarNoon = (720 - 4*lonDeg - EqTime + tzHours*60)/1440;
+      const eventTime = isSunrise ? solarNoon - ha*4/1440 : solarNoon + ha*4/1440;
+      const minutes = eventTime*1440;
+      const hh = Math.floor(minutes/60), mm = Math.round(minutes%60);
+      const local = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
+      local.setHours(hh, mm, 0, 0);
+      return local;
+    }
+    return { sunrise: calc(true), sunset: calc(false) };
+  }
+
+  calcSun.onclick = ()=>{
+    if(lat.value===''||lng.value===''||tz.value===''){ alert('Enter lat, lng, and UTC offset first.'); return; }
+    const d = new Date();
+    const s = solarTimes(d, +lat.value, +lng.value, +tz.value);
+    sunInfo.textContent = `Sunrise: ${s.sunrise.toLocaleTimeString()} • Sunset: ${s.sunset.toLocaleTimeString()}`;
+    store.save('asin9_sun', {lat:+lat.value,lng:+lng.value,tz:+tz.value, today:[s.sunrise,s.sunset]});
+  };
+
+  // --- Scheduling ---
+  function parseHHMM(str){
+    if(!str) return null;
+    const [h,m] = str.split(':').map(n=>parseInt(n,10));
+    if(Number.isNaN(h) || Number.isNaN(m)) return null;
+    const d=new Date(); d.setHours(h,m,0,0); return d;
+  }
+
+  function clearTimers(){
+    timers.forEach(id=>clearTimeout(id)); timers=[];
+  }
+
+  function scheduleOne(when, kind){
+    const now = new Date();
+    if(when <= now) return; // today only in this call
+    // schedule
+    const ms = when - now;
+    const id = setTimeout(()=>{
+      // play
+      try{ player.currentTime=0; player.play(); }catch{}
+      notify(`ASIN Clearing: ${kind}`, `Started at ${when.toLocaleTimeString()}`);
+      const dur = Math.max(1, +mins.value||10);
+      const started = new Date();
+      // stop after duration
+      setTimeout(()=>{
+        try{ player.pause(); }catch{}
+        appendLog(started, new Date(), kind);
+      }, dur*60*1000);
+    }, ms);
+    timers.push(id);
+    addUpcoming(when, kind, `${mins.value}m`);
+  }
+
+  function armToday(){
+    clearUpcoming();
+    clearTimers();
+    const now = new Date();
+    const items = [];
+
+    // sunrise/sunset
+    if(atSunrise.checked || atSunset.checked){
+      if(lat.value===''||lng.value===''||tz.value===''){ alert('Need lat/lng/UTC first (Use My Location).'); return; }
+      const s = solarTimes(now, +lat.value, +lng.value, +tz.value);
+      if(atSunrise.checked) items.push({time:s.sunrise, type:'sunrise'});
+      if(atSunset.checked)  items.push({time:s.sunset,  type:'sunset'});
+    }
+    // custom
+    const c1 = parseHHMM(t1.value); if(c1) items.push({time:c1, type:'custom#1'});
+    const c2 = parseHHMM(t2.value); if(c2) items.push({time:c2, type:'custom#2'});
+
+    // arm
+    items.sort((a,b)=>a.time-b.time);
+    items.forEach(it=> scheduleOne(it.time, it.type));
+    armed.style.display = items.length ? 'inline-block' : 'none';
+    store.save('asin9_daily', {sunrise:atSunrise.checked, sunset:atSunset.checked, t1:t1.value, t2:t2.value, mins:+mins.value});
+    refreshUpcomingTable();
+  }
+
+  function armRecurringDaily(){
+    // store preference; on next page open, call armToday(). For demo, just arm today now.
+    store.save('asin9_recurring', {enabled:true, lat:+lat.value||null, lng:+lng.value||null, tz:+tz.value||0});
+    armToday();
+  }
+
+  function disarmAll(){
+    clearTimers();
+    armed.style.display='none';
+    clearUpcoming();
+    store.save('asin9_recurring', {enabled:false});
+  }
+
+  arm.onclick = armToday;
+  armDaily.onclick = armRecurringDaily;
+  disarm.onclick = disarmAll;
+
+  // --- Notifications ---
+  notifyBtn.onclick = async ()=>{
+    try{
+      const perm = await Notification.requestPermission();
+      alert(perm==='granted' ? 'Notifications enabled.' : 'Notifications not granted.');
+    }catch(e){ alert('Notifications not available: '+e.message); }
+  };
+  function notify(title, body){
+    try{
+      if(Notification.permission==='granted'){
+        new Notification(title, {body});
+      }
+    }catch{}
+  }
+
+  // --- Upcoming table ---
+  const upcoming = [];
+  function clearUpcoming(){ upcoming.length=0; refreshUpcomingTable(); }
+  function addUpcoming(when, type, len){ upcoming.push({when, type, len}); upcoming.sort((a,b)=>a.when-b.when); refreshUpcomingTable(); }
+  function refreshUpcomingTable(){
+    upTable.innerHTML='';
+    const rows = upcoming.slice(0,8).map(u=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${u.when.toLocaleString()}</td><td>${u.type}</td><td>${u.len}</td>`;
+      return tr;
+    });
+    rows.forEach(r=>upTable.appendChild(r));
+  }
+
+  // --- Log table + CSV ---
+  function appendLog(started, ended, type){
+    const row = {started: started.toISOString(), ended: ended.toISOString(), type};
+    const log = store.load('asin9_log', []);
+    log.push(row); store.save('asin9_log', log);
+    renderLog();
+  }
+  function renderLog(){
+    const log = store.load('asin9_log', []);
+    logTable.innerHTML='';
+    log.slice(-100).reverse().forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${new Date(r.started).toLocaleString()}</td><td>${new Date(r.ended).toLocaleString()}</td><td>${r.type}</td>`;
+      logTable.appendChild(tr);
+    });
+  }
+  exportCSV.onclick = ()=>{
+    const log = store.load('asin9_log', []);
+    const lines = ['started,ended,type', ...log.map(r=>`${r.started},${r.ended},${r.type}`)];
+    const blob = new Blob([lines.join('\n')], {type:'text/csv'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_space_clearing_log.csv'; a.click();
+  };
+
+  // --- ICS export (next 7 days of chosen events) ---
+  exportICS.onclick = ()=>{
+    if(lat.value===''||lng.value===''||tz.value===''){ alert('Enter lat/lng/UTC first.'); return; }
+    const days = 7, tzH = +tz.value||0;
+    let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ASIN//Space Clearing//EN\r\n';
+    const durationMin = Math.max(1, +mins.value||10);
+
+    for(let d=0; d<days; d++){
+      const baseDay = new Date(); baseDay.setDate(baseDay.getDate()+d);
+      const items = [];
+      if(atSunrise.checked || atSunset.checked){
+        const s = solarTimes(baseDay, +lat.value, +lng.value, tzH);
+        if(atSunrise.checked) items.push({time:s.sunrise, type:'sunrise'});
+        if(atSunset.checked)  items.push({time:s.sunset,  type:'sunset'});
+      }
+      const c1 = parseHHMM(t1.value), c2 = parseHHMM(t2.value);
+      if(c1){ const t = new Date(baseDay); t.setHours(c1.getHours(), c1.getMinutes(),0,0); items.push({time:t, type:'custom#1'}); }
+      if(c2){ const t = new Date(baseDay); t.setHours(c2.getHours(), c2.getMinutes(),0,0); items.push({time:t, type:'custom#2'}); }
+
+      items.forEach(it=>{
+        const start = it.time;
+        const end = new Date(+start + durationMin*60*1000);
+        const dt = (d0)=> d0.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+        ics += `BEGIN:VEVENT\r\nDTSTART:${dt(start)}\r\nDTEND:${dt(end)}\r\nSUMMARY:ASIN Space Clearing (${it.type})\r\nEND:VEVENT\r\n`;
+      });
+    }
+    ics += 'END:VCALENDAR\r\n';
+    const blob = new Blob([ics], {type:'text/calendar'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_space_clearing.ics'; a.click();
+  };
+
+  // --- Restore last settings ---
+  (function restore(){
+    const sun=store.load('asin9_sun',null);
+    if(sun){ lat.value=sun.lat; lng.value=sun.lng; tz.value=sun.tz; loc.textContent=`lat ${sun.lat}, lng ${sun.lng}, UTC${(sun.tz>=0?'+':'')+sun.tz}`; }
+    const daily=store.load('asin9_daily',null);
+    if(daily){
+      atSunrise.checked=!!daily.sunrise; atSunset.checked=!!daily.sunset;
+      t1.value=daily.t1||'08:00'; t2.value=daily.t2||'20:00'; mins.value=daily.mins||10;
+    }
+    renderLog();
+  })();
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

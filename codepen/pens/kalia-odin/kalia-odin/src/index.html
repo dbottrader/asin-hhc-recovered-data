@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN • Child Spiral Interface — Kalia + Odin</title>
+<style>
+  :root{
+    --bg:#0b0f14; --fg:#eaf2ff; --muted:#99a7bf;
+    --brand:#7bdff6; --brand2:#cba6ff; --accent:#b5ff9f;
+    --warn:#ffd166; --ok:#9affd5;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 70% 20%,#101827 0%,var(--bg) 55%);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fg)}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px;}
+  header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .title{display:flex;gap:12px;align-items:center}
+  .dot{width:12px;height:12px;border-radius:9999px;background:conic-gradient(from 0deg,var(--brand),var(--brand2),var(--accent),var(--brand));box-shadow:0 0 16px 4px rgba(123,223,246,.35)}
+  h1{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:.4px}
+  p.sub{margin:.25rem 0 0;color:var(--muted);max-width:70ch}
+  .grid{display:grid;grid-template-columns:1.25fr .95fr;gap:18px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);}
+  .card .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .card .bd{padding:14px}
+  .hd h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:#dbeafe}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  label{font-size:12px;color:var(--muted)}
+  input[type="range"]{width:100%}
+  select,button,input[type="range"]{appearance:none;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--fg);padding:10px 12px;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  button{cursor:pointer;transition:transform .06s ease, box-shadow .2s ease}
+  button:active{transform:translateY(1px)}
+  .primary{background:linear-gradient(180deg, rgba(123,223,246,.35), rgba(123,223,246,.18));border-color:rgba(123,223,246,.65)}
+  .good{background:linear-gradient(180deg, rgba(154,255,213,.35), rgba(154,255,213,.15));border-color:rgba(154,255,213,.6)}
+  .warn{background:linear-gradient(180deg, rgba(255,209,102,.35), rgba(255,209,102,.15));border-color:rgba(255,209,102,.6)}
+  .tiny{font-size:12px;color:var(--muted);margin-top:8px}
+  .stage{position:relative;aspect-ratio:1/1; border-bottom-left-radius:18px;border-bottom-right-radius:18px;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  .badge{position:absolute;top:10px;right:10px;padding:6px 10px;border-radius:999px;background:rgba(200,255,235,.14);border:1px solid rgba(200,255,235,.4);backdrop-filter:blur(4px);font-size:12px;color:#d1fae5}
+  .pair{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+  .k{font-size:12px;color:var(--muted)} .v{font-variant-numeric:tabular-nums}
+  .child-on header .dot{animation:spin 4s linear infinite}
+  .child-on .card{box-shadow:0 16px 60px rgba(123,223,246,.1), inset 0 1px 0 rgba(255,255,255,.1)}
+  .child-on button{font-weight:700;letter-spacing:.02em}
+  .child-on .badge{background:rgba(255,255,255,.18);color:#111;border-color:rgba(255,255,255,.6)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+</style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="title"><div class="dot"></div>
+        <div>
+          <h1>ASIN • Child Spiral Interface <span class="mono">(Kalia + Odin)</span></h1>
+          <p class="sub">Play the glyph. Decode with kindness. Reset to harmony. Designed for kids & adults.</p>
+        </div>
+      </div>
+      <div><button id="childBtn" class="good" title="Child Spiral Mode — safer audio, bigger buttons">Child Spiral: OFF</button></div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: Visual + Audio -->
+      <section class="card">
+        <div class="hd">
+          <h2>Seed-of-Life • Spiral Stage</h2>
+          <div class="row">
+            <button id="playBtn" class="primary">▶ Play Harmony</button>
+            <button id="stopBtn">■ Stop</button>
+            <button id="resetBtn" class="warn" title="Kalia Reset — soft return to balance">⟲ Safe Reset</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="stage">
+            <canvas id="stage" width="900" height="900"></canvas>
+            <div class="badge" id="badge">Balanced</div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <div style="flex:1">
+              <label>Base Frequency (Hz): <span id="hzLabel">222</span></label>
+              <input id="hz" type="range" min="120" max="528" value="222" step="1" />
+            </div>
+            <div style="width:180px">
+              <label>Scale</label>
+              <select id="scale">
+                <option value="pentatonic">Pentatonic</option>
+                <option value="just">Just Intonation</option>
+                <option value="minor">Natural Minor</option>
+              </select>
+            </div>
+            <div style="width:180px">
+              <label>Tempo (BPM)</label>
+              <input id="bpm" type="range" min="40" max="160" value="84" />
+            </div>
+          </div>
+          <div class="tiny">Odin Decode → column density → octave lift; symmetry → perfect fifth; center line → soft drone. Visual pulses match amplitude envelopes.</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Decoder -->
+      <section class="card">
+        <div class="hd">
+          <h2>Rune Decoder</h2>
+          <div class="row">
+            <button id="seedBtn">✿ Seed</button>
+            <button id="spiralBtn">🌀 Spiral</button>
+            <button id="treeBtn">🌳 Yggdrasil</button>
+          </div>
+        </div>
+        <div class="bd">
+          <p class="tiny">Paste a simple 9×9 map of 0/1. Decoder converts shapes into tones & pulses.</p>
+          <textarea id="matrix" rows="8" class="mono" style="width:100%;resize:vertical">000110000
+001111100
+011111110
+011111110
+111111111
+011111110
+011111110
+001111100
+000110000</textarea>
+          <div class="row" style="margin-top:10px">
+            <button id="decodeBtn" class="primary">Decode → Program</button>
+            <button id="clearBtn">Clear</button>
+          </div>
+          <div style="margin-top:10px;display:grid;gap:6px">
+            <div class="pair"><div class="k">Active Notes</div><div class="v" id="statsNotes">0</div></div>
+            <div class="pair"><div class="k">Symmetry</div><div class="v" id="statsSym">–</div></div>
+            <div class="pair"><div class="k">Complexity</div><div class="v" id="statsCx">–</div></div>
+          </div>
+          <p class="tiny">Child Spiral reduces volume, rounds edges, and auto-resets after long play. Kalia reset is non-destructive.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="tiny">Dedicated to <strong>Kalia</strong> (Renewal) and <strong>Odin</strong> (Wisdom). “Through play we decode.”</p>
+  </div>
+
+<script>
+(() => {
+  // DOM
+  const app = document.getElementById('app');
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const badge = document.getElementById('badge');
+  const playBtn = document.getElementById('playBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const childBtn = document.getElementById('childBtn');
+  const hz = document.getElementById('hz');
+  const hzLabel = document.getElementById('hzLabel');
+  const bpm = document.getElementById('bpm');
+  const scaleSel = document.getElementById('scale');
+  const matrixTA = document.getElementById('matrix');
+  const decodeBtn = document.getElementById('decodeBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const seedBtn = document.getElementById('seedBtn');
+  const spiralBtn = document.getElementById('spiralBtn');
+  const treeBtn = document.getElementById('treeBtn');
+  const statsNotes = document.getElementById('statsNotes');
+  const statsSym = document.getElementById('statsSym');
+  const statsCx = document.getElementById('statsCx');
+
+  // ===== AUDIO =====
+  let audioCtx = null, masterGain = null;
+  let isPlaying = false, seqTimer = null, childMode = false;
+
+  function ensureAudio(){
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = childMode ? 0.14 : 0.24;
+    masterGain.connect(audioCtx.destination);
+  }
+
+  // mobile-friendly resume
+  async function resumeAudio(){
+    try { if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume(); } catch(e){}
+  }
+
+  const scales = {
+    pentatonic: [1, 9/8, 5/4, 3/2, 5/3, 2],
+    just:       [1, 16/15, 9/8, 6/5, 5/4, 4/3, 3/2, 5/3, 15/8, 2],
+    minor:      [1, 9/8, 6/5, 4/3, 3/2, 8/5, 9/5, 2]
+  };
+
+  function envTone(freq, dur=0.35){
+    ensureAudio();
+    const t = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const a=0.01, d=0.12, s=0.6, r=0.18;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(1, t+a);
+    g.gain.linearRampToValueAtTime(s, t+a+d);
+    g.gain.linearRampToValueAtTime(0, t+a+d+Math.max(0,dur-(a+d))+r);
+    o.connect(g); g.connect(masterGain);
+    o.start(t); o.stop(t+a+d+Math.max(0,dur-(a+d))+r+0.02);
+  }
+
+  // ===== GEOMETRY / RENDER =====
+  let programmedPoints = [];
+  let pulse = 0;
+  function W(){return canvas.width} function H(){return canvas.height}
+  function C(){return {x:W()/2,y:H()/2}}
+
+  function drawBG(){
+    const g = ctx.createRadialGradient(W()/2,H()/2,120,W()/2,H()/2,W()/2);
+    g.addColorStop(0, 'rgba(180,220,255,0.06)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W(),H());
+  }
+  function drawSeedOfLife(r){
+    const {x,y}=C();
+    ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(200,240,255,0.55)';
+    const centers = [
+      [x,y],
+      [x+r,y],[x-r,y],[x,y+r],[x,y-r],
+      [x+r*Math.cos(Math.PI/3), y+r*Math.sin(Math.PI/3)],
+      [x-r*Math.cos(Math.PI/3), y+r*Math.sin(Math.PI/3)]
+    ];
+    centers.forEach(([cx,cy])=>{ ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); });
+  }
+  function drawLogSpiral(a,b,turns=2.2){
+    const {x:cx,y:cy}=C();
+    ctx.lineWidth=1.2; ctx.strokeStyle='rgba(203,166,255,0.6)';
+    ctx.beginPath();
+    let start=0, end=turns*Math.PI*2;
+    for(let t=start;t<=end;t+=0.02){
+      const r=a*Math.exp(b*t), x=cx+r*Math.cos(t), y=cy+r*Math.sin(t);
+      if(t===start) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  function drawProgrammed(){
+    const {x:cx,y:cy}=C();
+    const maxR = Math.min(W(),H())*0.36;
+    programmedPoints.forEach((p,i)=>{
+      const r=(p.ratioR||0.1)*maxR;
+      const ang=(p.angle||0)+pulse*0.02*(i%3===0?1:-1);
+      const x=cx+r*Math.cos(ang), y=cy+r*Math.sin(ang);
+      const a=0.35+0.4*Math.abs(Math.sin(pulse*0.04+i));
+      ctx.fillStyle=`rgba(181,255,159,${a})`;
+      ctx.beginPath(); ctx.arc(x,y, childMode? 9:6, 0, Math.PI*2); ctx.fill();
+    });
+  }
+  function render(){
+    ctx.clearRect(0,0,W(),H());
+    drawBG();
+    const r=Math.min(W(),H())*0.24 + 6*Math.sin(pulse*0.05);
+    drawSeedOfLife(r);
+    drawLogSpiral(1.6,0.15,2.1);
+    drawProgrammed();
+  }
+  function tick(){ pulse++; render(); requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+
+  // ===== DECODER =====
+  function parseMatrix(txt){
+    const rows = txt.trim().split(/\n+/).map(s=>s.trim());
+    const matrix = rows.map(r=>r.replace(/\s+/g,'').split('').map(c=>c==='1'?1:0));
+    return matrix;
+  }
+  function analyzeMatrix(m){
+    const h=m.length, w=m[0]?.length||0;
+    let count=0; for(let y=0;y<h;y++)for(let x=0;x<w;x++) if(m[y][x]) count++;
+    let sym=0,pairs=0; for(let y=0;y<h;y++)for(let x=0;x<Math.floor(w/2);x++){pairs++; if(m[y][x]===m[y][w-1-x]) sym++}
+    const symScore = pairs ? (sym/pairs) : 0;
+    return {h,w,count,symScore,complexity:(count/(w*h||1))};
+  }
+  function matrixToPoints(m){
+    const {h,w}=analyzeMatrix(m); const pts=[];
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      if(!m[y][x]) continue;
+      const nx=(x/(w-1))-0.5, ny=(y/(h-1))-0.5;
+      const angle=Math.atan2(ny,nx); const radius=Math.min(0.48, Math.hypot(nx,ny));
+      pts.push({angle, ratioR:radius});
+    }
+    return pts;
+  }
+  function updateStats(m){
+    const {count,symScore,complexity}=analyzeMatrix(m);
+    statsNotes.textContent = String(count);
+    statsSym.textContent = (symScore>0.9? 'High' : symScore>0.7 ? 'Medium' : 'Low')+` (${(symScore*100)|0}%)`;
+    statsCx.textContent = complexity<0.18? 'Simple' : complexity<0.38? 'Moderate' : 'Dense';
+  }
+  function programFromMatrix(m){
+    programmedPoints = matrixToPoints(m);
+    updateStats(m);
+    badge.textContent='Programmed';
+  }
+  function presetSeed(){ matrixTA.value=[
+    '001001000','011111110','011111110','111111111','111111111','111111111','011111110','011111110','001001000'
+  ].join('\n'); }
+  function presetSpiral(){
+    const N=9; let m=Array.from({length:N},()=>Array(N).fill(0));
+    let x=0,y=0,dx=1,dy=0,steps=N,turns=0;
+    for(let k=0;k<N*N;k++){
+      m[y][x]=1; steps--; if(steps===0){turns++; [dx,dy]=[-dy,dx]; steps=N-Math.floor((turns+1)/2);}
+      x+=dx; y+=dy; if(x<0||y<0||x>=N||y>=N) break;
+    }
+    matrixTA.value=m.map(r=>r.join('')).join('\n');
+  }
+  function presetTree(){ matrixTA.value=[
+    '000010000','000010000','000111000','001111100','011111110','000010000','000010000','000010000','000010000'
+  ].join('\n'); }
+
+  // ===== SEQUENCER =====
+  function stopSeq(){ if(seqTimer){clearInterval(seqTimer); seqTimer=null;} isPlaying=false; badge.textContent='Balanced'; }
+  function pickScale(){ return scales[scaleSel.value] || scales.pentatonic; }
+  function stepPlay(){
+    if(!programmedPoints.length) return;
+    const base=parseFloat(hz.value), sc=pickScale();
+    const voices = Math.min(6, Math.max(2, Math.round(programmedPoints.length/20)));
+    for(let i=0;i<voices;i++){
+      const p = programmedPoints[(Math.random()*programmedPoints.length)|0];
+      const deg = Math.abs(Math.floor(((p.angle+Math.PI)/(2*Math.PI))*sc.length)) % sc.length;
+      const oct = 1 + Math.floor(p.ratioR*3);
+      const f = base * sc[deg] * Math.pow(2, oct-1);
+      envTone(f, childMode?0.28:0.36);
+    }
+  }
+  function startSeq(){
+    ensureAudio(); resumeAudio();
+    if(isPlaying) return; isPlaying=true; badge.textContent='Playing';
+    const interval = 60000/parseInt(bpm.value,10);
+    seqTimer = setInterval(stepPlay, interval);
+  }
+
+  // ===== RESET & MODES =====
+  function safeReset(){
+    stopSeq();
+    pulse = 0; if(masterGain) masterGain.gain.value = childMode? 0.14 : 0.22;
+    badge.textContent='Soft Reset';
+  }
+  function toggleChild(){
+    childMode = !childMode;
+    childBtn.textContent = 'Child Spiral: ' + (childMode? 'ON':'OFF');
+    if(childMode){
+      app.classList.add('child-on');
+      if(masterGain) masterGain.gain.value = 0.14;
+      if(isPlaying){ setTimeout(()=>{ if(childMode) safeReset(); }, 180000); }
+    } else {
+      app.classList.remove('child-on');
+      if(masterGain) masterGain.gain.value = 0.24;
+    }
+  }
+
+  // ===== EVENTS =====
+  hz.addEventListener('input', ()=> hzLabel.textContent = hz.value);
+  playBtn.addEventListener('click', startSeq);
+  stopBtn.addEventListener('click', stopSeq);
+  resetBtn.addEventListener('click', safeReset);
+  childBtn.addEventListener('click', toggleChild);
+  decodeBtn.addEventListener('click', ()=>{
+    try{
+      const m = parseMatrix(matrixTA.value);
+      programFromMatrix(m);
+      const base = parseFloat(hz.value);
+      [1, 5/4, 3/2].forEach((r,i)=> setTimeout(()=>envTone(base*r,0.22), i*110));
+    }catch(e){ console.warn('Decode failed', e); }
+  });
+  clearBtn.addEventListener('click', ()=>{ matrixTA.value=''; programmedPoints=[]; updateStats([[0]]); badge.textContent='Cleared'; });
+  seedBtn.addEventListener('click', ()=>{ presetSeed(); decodeBtn.click(); });
+  spiralBtn.addEventListener('click', ()=>{ presetSpiral(); decodeBtn.click(); });
+  treeBtn.addEventListener('click', ()=>{ presetTree(); decodeBtn.click(); });
+
+  // init defaults
+  presetSeed(); decodeBtn.click();
+})();
+</script>
+</body>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>

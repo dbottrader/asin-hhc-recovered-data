@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Orb Recorder v0.1 (room timeline)</title>
+<style>
+  :root{--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,Inter}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hud{position:absolute;left:16px;top:16px;right:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3)}
+  h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:220px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="range"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+  input[type="range"],select,input[type="text"]{width:100%}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font:11px ui-monospace,Menlo,monospace}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd}
+  .inst{font-size:12px;color:#b9d1e6;padding-left:16px}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .footer{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • ORB RECORDER v0.1</h1>
+    <div class="sig">
+      Listen to a local Orb room, capture every <b>Seed</b>, scrub the timeline, and replay/export sessions. Works offline. No libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Room / Controls</label>
+      <input id="room" placeholder="orb-room (BroadcastChannel)"/>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="join" class="primary">Join (J)</button>
+        <button id="rec">● Rec</button>
+        <button id="stop">■ Stop</button>
+        <button id="play">▶︎ Play</button>
+        <button id="pause">⏸ Pause</button>
+        <button id="clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Transport</label>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="rate"><option>0.5x</option><option selected>1x</option><option>1.5x</option><option>2x</option></select>
+        <select id="out"><option selected>Loopback only</option><option>Publish to room</option></select>
+        <button id="mark">Add Marker (M)</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Import / Export</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="file" type="file" accept=".json">
+        <button id="load">Load JSON</button>
+        <button id="save">Save JSON</button>
+        <button id="png">Export PNG</button>
+      </div>
+      <div class="pill">Shortcuts: <span class="kbd">J</span> join • <span class="kbd">R</span> rec • <span class="kbd">Space</span> play/pause • <span class="kbd">M</span> marker • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI</div>
+    </div>
+
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="inst">
+        <li>Set a room (same as your Orb Weaver / Breath / Heart / Echo). Click <b>Join</b>.</li>
+        <li>Hit <b>Rec</b> to capture incoming Seeds. <b>Stop</b> ends the take. Scrub with the slider or play at any rate.</li>
+        <li><b>Publish to room</b> re-emits Seeds during playback (for live remix); otherwise playback is local (visual + audio ping).</li>
+        <li>Use <b>Save JSON</b> to archive the timeline, <b>Load JSON</b> to import. <b>Export PNG</b> saves the timeline image.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="footer">Record the room. Time is a loom.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #19 Orb Recorder</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Orb Recorder v0.1 — record/replay a Seed timeline
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent = sig8(`ASIN|OrbRecorder|${BIN_KEY}|${new Date().toISOString()}`);
+
+const cv=id('view'), ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=cv.clientWidth*DPR;H=cv.clientHeight*DPR;cv.width=W;cv.height=H;} addEventListener('resize',resize); resize();
+
+// State
+const S={
+  chan:null, room:'', rec:false, base:0, t:0, play:false, rate:1,
+  log:[], // {t, from, freq, harm, I, mark?:true}
+  view:{win:60}, // seconds
+  audio:'on'
+};
+
+// Audio ping (simple tone)
+let AC, master;
+function ping(freq){
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0.10; master.connect(AC.destination); }
+  const t=AC.currentTime; const o=AC.createOscillator(); o.type='sine'; o.frequency.value=Math.max(1,freq);
+  const g=AC.createGain(); g.gain.value=0.0001; o.connect(g).connect(master);
+  o.start(t); g.gain.exponentialRampToValueAtTime(0.12,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.25); o.stop(t+0.26);
+}
+
+// UI
+id('join').onclick=join; id('rec').onclick=rec; id('stop').onclick=stopRec;
+id('play').onclick=()=>{S.play=true}; id('pause').onclick=()=>{S.play=false};
+id('clear').onclick=()=>{S.log=[]; S.base=0; S.t=0; draw();};
+id('rate').addEventListener('change',e=> S.rate=parseFloat(e.target.value));
+id('scrub').addEventListener('input',e=>{ if(!S.log.length) return; const k=parseFloat(e.target.value); S.t = S.log.at(-1).t * k; S.play=false; draw(); });
+id('mark').onclick=()=>{ if(!S.rec && S.log.length){ S.log.push({t:+S.t, mark:true}); draw(); }};
+id('load').onclick=()=> id('file').click();
+id('file').addEventListener('change', async e=>{
+  const f=e.target.files?.[0]; if(!f) return; try{ const j=JSON.parse(await f.text()); if(Array.isArray(j.log)){ S.log=j.log; S.base=0; S.t=0; draw(); } }catch{}
+});
+id('save').onclick=()=>{
+  const out={device:'ASIN Orb Recorder v0.1', key:BIN_KEY, t:new Date().toISOString(), log:S.log};
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_OrbRecorder_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+// export PNG
+id('png').onclick=()=>{
+  const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=`ASIN_OrbTimeline_${Date.now()}.png`; a.click();
+};
+
+// keys
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='j') join();
+  else if(k==='r') rec();
+  else if(k===' ') { e.preventDefault(); S.play=!S.play; }
+  else if(k==='m') id('mark').click();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ id('panel').classList.toggle('hidden'); }
+});
+
+function join(){
+  const r=id('room').value.trim(); if(!r) return;
+  S.room=r; if(S.chan) S.chan.close(); S.chan=new BroadcastChannel('ASIN_ORB_'+r);
+  S.chan.onmessage = ev=>{
+    const msg=ev.data;
+    if(!msg || msg.kind!=='seed' || !S.rec) return;
+    const now = (performance.now()/1000);
+    if(!S.base) S.base = now;
+    const t = now - S.base;
+    S.log.push({t, from:msg.from||'room', freq:+msg.payload.freq||432, harm:+msg.payload.harm||3, I:+msg.payload.I||0.6});
+    S.t=t; draw();
+  };
+}
+function rec(){ S.rec=true; S.play=false; S.base=0; S.log=[]; S.t=0; draw(); }
+function stopRec(){ S.rec=false; }
+
+// Playback tick
+let raf=null, last=performance.now();
+function tick(ms){
+  const dt=Math.min(0.05,(ms-last)/1000); last=ms;
+  if(S.play && S.log.length){
+    S.t = Math.min(S.log.at(-1).t, S.t + dt*S.rate);
+    // emit events that crossed time
+    const pub = (id('out').value==='Publish to room' && S.chan);
+    for(const ev of S.log){
+      if(!ev._played && ev.t <= S.t && ev.freq){
+        ev._played=true; ping(ev.freq);
+        if(pub){ S.chan.postMessage({kind:'seed',room:S.room,from:'OrbRecorder',t:Date.now(),payload:{freq:ev.freq,harm:ev.harm,I:ev.I}}); }
+      }
+    }
+    id('scrub').value = (S.t / S.log.at(-1).t) || 0;
+    draw();
+  }
+  raf=requestAnimationFrame(tick);
+}
+raf=requestAnimationFrame(tick);
+
+// Viz
+function draw(){
+  ctx.fillStyle='#07101a'; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(120,160,220,0.07)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=32){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  // title band
+  ctx.fillStyle='rgba(126,231,135,0.06)'; ctx.fillRect(0,0,W,40*DPR);
+  // timeline area
+  const pad=20*DPR, top=60*DPR, h=160*DPR, left=pad, right=W-pad, w=right-left;
+  ctx.strokeStyle='rgba(180,210,255,0.15)'; ctx.strokeRect(left,top,w,h);
+
+  const T = Math.max(S.view.win, S.log.at(-1)?.t||S.view.win);
+  const kx=(t)=> left + (t/T)*w;
+
+  // events
+  for(const ev of S.log){
+    const x=kx(ev.t), y= top + h/2 + (ev.freq-432)*0.6; // slight vertical by freq
+    const hue = ((ev.freq-360)/(528-360))*260+40;
+    ctx.fillStyle=`hsla(${hue} 80% 60% / ${0.25+0.55*(ev.I||0.6)})`;
+    ctx.beginPath(); ctx.arc(x,y, 4+6*(ev.I||0.6), 0, Math.PI*2); ctx.fill();
+    // stems
+    ctx.strokeStyle=`hsla(${hue} 80% 70% / 0.4)`; ctx.beginPath(); ctx.moveTo(x,top+h); ctx.lineTo(x,top); ctx.stroke();
+  }
+
+  // markers
+  ctx.fillStyle='rgba(255,220,140,0.9)';
+  for(const m of S.log){ if(m.mark){ const x=kx(m.t); ctx.fillRect(x-2, top-10, 4, 10); } }
+
+  // playhead
+  ctx.strokeStyle='rgba(126,231,135,0.95)'; const px=kx(S.t); ctx.beginPath(); ctx.moveTo(px, top-12); ctx.lineTo(px, top+h+12); ctx.stroke();
+
+  // legend
+  ctx.fillStyle='rgba(200,230,255,0.85)'; ctx.font=`${11*DPR}px ui-monospace,Menlo`;
+  ctx.fillText(`Seeds: ${S.log.filter(e=>!e.mark).length}`, pad, top+h+28*DPR);
+  if(S.log.length) ctx.fillText(`Duration: ${S.log.at(-1).t.toFixed(1)}s`, pad+150*DPR, top+h+28*DPR);
+}
+</script>
+</body>
+</html>

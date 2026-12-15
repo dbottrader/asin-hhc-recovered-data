@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CP8 — Text UI + JSONL Logger (One-File)</title>
+<style>
+  :root { --bg:#0b0c10; --panel:#121418; --ink:#e6eef7; --muted:#9fb0c3; --accent:#5eead4; --warn:#fbbf24; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1000px; margin:0 auto; padding:24px; }
+  .card { background:var(--panel); border:1px solid #1e232b; border-radius:14px; padding:16px; box-shadow:0 6px 26px rgba(0,0,0,.25); }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .col { flex:1 1 300px; }
+  label { display:block; font-weight:600; margin-top:10px; margin-bottom:6px; color:var(--muted); }
+  input, textarea, select { width:100%; box-sizing:border-box; background:#0f1220; color:var(--ink); border:1px solid #273142; border-radius:10px; padding:10px 12px; }
+  textarea { min-height:110px; resize:vertical; }
+  button { appearance:none; border:none; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; color:#0b0c10; background:var(--accent); }
+  button.secondary { background:#1f2937; color:var(--ink); border:1px solid #2b3a4d; }
+  button.warn { background:var(--warn); color:#0b0c10; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .logline { padding:8px 10px; border-bottom:1px dashed #263142; white-space:pre-wrap; word-break:break-word; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#12202a; color:#9fe7d7; border:1px solid #2a3b46; margin-left:6px; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="margin:0 0 8px;">CP8 — Text UI + JSONL Logger</h1>
+  <div class="muted small" style="margin-bottom:16px;">One file, no API changes. Send prompts, capture responses, append JSONL logs, download or optionally webhook them.</div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="row">
+      <div class="col">
+        <label>API URL (existing endpoint)</label>
+        <input id="apiUrl" placeholder="https://your.api/endpoint" />
+      </div>
+      <div class="col">
+        <label>Method</label>
+        <select id="apiMethod">
+          <option>POST</option>
+          <option>GET</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Send Mode</label>
+        <select id="sendMode" title="Choose how to send your input to avoid changing your API">
+          <option value="json">JSON {"text": "..."} (default)</option>
+          <option value="raw">Raw text body</option>
+          <option value="query">Querystring (?q=...)</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Actor / Wallet (optional)</label>
+        <input id="actor" placeholder="0xYourWalletOrUserId" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+      <div class="col">
+        <label>Optional Webhook (for each log line)</label>
+        <input id="webhookUrl" placeholder="https://your.receiver/cp8/webhook" />
+        <label class="small">Webhook Secret (HMAC-SHA256, optional)</label>
+        <input id="webhookSecret" placeholder="leave blank to disable signing" />
+      </div>
+      <div class="col">
+        <label>Epoch / Key (optional)</label>
+        <input id="epoch" placeholder="11111101001.1001.10101 or 2025-10-02" />
+        <label class="small">Service Tag</label>
+        <input id="svc" value="CP8" />
+      </div>
+      <div class="col">
+        <label>Headers JSON (optional)</label>
+        <input id="headersJson" placeholder='{"Authorization":"Bearer …"}' />
+        <label class="small">Content-Type override</label>
+        <select id="contentType">
+          <option value="">auto</option>
+          <option>application/json</option>
+          <option>text/plain</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <label>Prompt / Input</label>
+    <textarea id="prompt" class="mono" placeholder="Type your message to CP8…"></textarea>
+    <div class="bar" style="margin-top:10px;">
+      <button id="sendBtn">Send to API</button>
+      <button class="secondary" id="clearBtn">Clear Output</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="bar" style="justify-content:space-between;">
+      <div>
+        <strong>Conversation</strong>
+        <span class="pill">live</span>
+      </div>
+      <div class="bar">
+        <button class="secondary" id="downloadLogBtn">Download JSONL</button>
+        <button class="secondary" id="copyLogBtn">Copy JSONL</button>
+        <span class="small muted">Daily file auto-rotates by date.</span>
+      </div>
+    </div>
+    <div id="chat" style="margin-top:10px; max-height:420px; overflow:auto; border:1px solid #21293a; border-radius:10px; padding:8px;"></div>
+  </div>
+
+  <div class="card">
+    <strong>Current Log Buffer</strong>
+    <div id="logPreview" class="mono small" style="margin-top:10px; max-height:200px; overflow:auto; background:#0f1220; padding:8px; border-radius:8px; border:1px solid #1e2637;"></div>
+  </div>
+</div>
+
+<script>
+/* ===== Utility ===== */
+const $ = (id) => document.getElementById(id);
+const iso = () => new Date().toISOString();
+const corrId = () => 'corr_' + Math.random().toString(16).slice(2,10);
+const today = () => new Date().toISOString().slice(0,10);
+let LOG_BUFFER = []; // holds JSONL strings (one per line)
+let CURRENT_FILE = fileNameForToday();
+
+function fileNameForToday() {
+  const epoch = $('epoch').value.trim();
+  if (epoch) return `${epoch}.jsonl`;
+  return `${today()}.jsonl`;
+}
+
+function appendLog(evt) {
+  const line = JSON.stringify(evt);
+  LOG_BUFFER.push(line);
+  // rotate if epoch changed
+  const fn = fileNameForToday();
+  if (fn !== CURRENT_FILE) { CURRENT_FILE = fn; }
+  renderLogPreview();
+}
+
+function renderLogPreview() {
+  $('logPreview').textContent = LOG_BUFFER.slice(-200).join('\n'); // last 200 lines
+}
+
+function addChatLine(role, text) {
+  const div = document.createElement('div');
+  div.className = 'logline';
+  div.innerHTML = `<strong>${role}:</strong> <span class="muted">${escapeHtml(text)}</span>`;
+  $('chat').appendChild(div);
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* Inline LOG block extractor: <<LOG:: ... ::LOG>> */
+function extractInlineLogs(text) {
+  const out = [];
+  const re = /<<LOG::([\s\S]*?)::LOG>>/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const raw = m[1].trim();
+    try {
+      const obj = JSON.parse(raw);
+      out.push(obj);
+    } catch (e) {
+      // ignore malformed
+    }
+  }
+  return out;
+}
+
+/* Optional HMAC signer (browser-side) */
+async function hmacHex(secret, body) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(body));
+  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+/* Optional webhook forward */
+async function forwardToWebhook(eventObj) {
+  const url = $('webhookUrl').value.trim();
+  if (!url) return;
+  const body = JSON.stringify(eventObj);
+  const secret = $('webhookSecret').value.trim();
+  const headers = { 'Content-Type': 'application/json' };
+  if (secret) {
+    const h = await hmacHex(secret, body);
+    headers['X-CP8-Signature'] = 'hmac-sha256=' + h;
+  }
+  try {
+    await fetch(url, { method:'POST', headers, body });
+  } catch (e) {
+    // swallow for now; could add retry
+  }
+}
+
+/* Build common event skeleton */
+function buildEvt(type, data, svc='CP8') {
+  return {
+    t: iso(),
+    svc,
+    type,
+    corr: corrId(),
+    actor: $('actor').value.trim() || 'local',
+    data
+  };
+}
+
+/* ===== Main Send Flow ===== */
+$('sendBtn').addEventListener('click', async () => {
+  const api = $('apiUrl').value.trim();
+  const method = $('apiMethod').value;
+  const mode = $('sendMode').value;
+  const headers = (() => {
+    try { return $('headersJson').value.trim() ? JSON.parse($('headersJson').value) : {}; }
+    catch { return {}; }
+  })();
+  const contentType = $('contentType').value;
+  const input = $('prompt').value;
+
+  if (!api) { $('status').textContent = 'Set API URL.'; return; }
+  if (!input) { $('status').textContent = 'Type a prompt first.'; return; }
+
+  $('status').textContent = 'Sending…';
+  addChatLine('You', input);
+
+  // Log bot.input
+  const inEvt = buildEvt('bot.input', { text: input, endpoint: api, method, mode, headers });
+  appendLog(inEvt);
+  forwardToWebhook(inEvt);
+
+  try {
+    let url = api;
+    let body = null;
+    const reqHeaders = { ...headers };
+
+    if (method === 'GET') {
+      if (mode === 'query') {
+        const q = encodeURIComponent(input);
+        url += (api.includes('?') ? '&' : '?') + 'q=' + q;
+      }
+      // GET + raw/json not typical; we keep it simple
+    } else { // POST/others
+      if (mode === 'json') {
+        body = JSON.stringify({ text: input });
+        reqHeaders['Content-Type'] = contentType || 'application/json';
+      } else if (mode === 'raw') {
+        body = input;
+        reqHeaders['Content-Type'] = contentType || 'text/plain';
+      } else if (mode === 'query') {
+        const q = encodeURIComponent(input);
+        url += (api.includes('?') ? '&' : '?') + 'q=' + q;
+        // no body
+      }
+    }
+
+    const res = await fetch(url, { method, headers: reqHeaders, body });
+    const ct = res.headers.get('content-type') || '';
+    let text = await res.text();
+    let parsed = null;
+    if (ct.includes('application/json')) {
+      try { parsed = JSON.parse(text); } catch {}
+    }
+
+    // Show response
+    addChatLine('CP8', text);
+
+    // Capture inline <<LOG:: ... ::LOG>>
+    const inline = extractInlineLogs(text);
+
+    // Log bot.output (hash only + optional raw preview)
+    const preview = text.slice(0, 4000);
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text);
+    const hashBuf = await crypto.subtle.digest('SHA-256', data);
+    const hashHex = Array.from(new Uint8Array(hashBuf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const outEvt = buildEvt('bot.output', {
+      status: res.status, hash: 'sha256:'+hashHex, preview, inlineLogs: inline.length
+    });
+    appendLog(outEvt);
+    forwardToWebhook(outEvt);
+
+    // Also append each inline log as its own line
+    for (const obj of inline) {
+      const inlineEvt = buildEvt('inline', obj);
+      appendLog(inlineEvt);
+      forwardToWebhook(inlineEvt);
+    }
+
+    $('status').textContent = 'OK';
+  } catch (e) {
+    addChatLine('CP8', '⚠️ Error: ' + e.message);
+    const errEvt = buildEvt('error', { message: e.message });
+    appendLog(errEvt);
+    forwardToWebhook(errEvt);
+    $('status').textContent = 'Error';
+  }
+});
+
+$('clearBtn').addEventListener('click', () => {
+  $('chat').innerHTML = '';
+});
+
+$('downloadLogBtn').addEventListener('click', () => {
+  const blob = new Blob([LOG_BUFFER.join('\n')+'\n'], { type:'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = CURRENT_FILE;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$('copyLogBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(LOG_BUFFER.join('\n')+'\n');
+    $('status').textContent = 'Log copied.';
+  } catch {
+    $('status').textContent = 'Copy failed.';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ACHO 2.1.1 — Navigator (Harmonic OS • Cayce Edition)</title>
+<style>
+  :root{ --bg:#0b0d10; --panel:#11151a; --ink:#eaf2ff; --muted:#9ab; --line:#24313b; --accent:#7df7db; --danger:#ff6b6b; }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,Helvetica,Arial;background:
+    radial-gradient(900px 600px at 70% -10%, #16324566, transparent) , var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#0b0d10dd,#0b0d10aa 60%,transparent);border-bottom:1px solid var(--line);padding:16px 12px 10px}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 8px}
+  .tab-btn{background:#0f141a;border:1px solid #1f2a34;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer}
+  .tab-btn.active{border-color:var(--accent);box-shadow:0 0 0 2px #7df7db22}
+  main{padding:14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .grid{display:grid;gap:12px}
+  .two{grid-template-columns:1fr 1fr}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width: 980px){.two,.three,.four{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted)}
+  input,select,textarea{width:100%;background:#0f141a;border:1px solid #22313b;color:var(--ink);border-radius:10px;padding:8px}
+  textarea{min-height:84px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{background:#0f1a17;border:1px solid #254;border-radius:10px;color:var(--ink);padding:8px 12px;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,#173,#0c2);border-color:#295}
+  .btn.ghost{background:transparent}
+  .btn.danger{background:#2b0f14;border-color:#5a1c25}
+  .btn.xs{padding:4px 8px;font-size:12px;border-radius:8px}
+  .muted{color:var(--muted)}
+  .table{width:100%;border-collapse:collapse;font-size:14px}
+  .table th,.table td{border-top:1px solid #1e2932;padding:7px 6px;text-align:left}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;border:1px solid #234;background:#0b1316;color:#aef}
+  canvas{max-width:100%;background:#0a0e12;border:1px solid #1f2a33;border-radius:12px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .src-card{border:1px solid #233;border-radius:12px;padding:10px;background:#0e1217}
+  .src-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+  .meta{font-size:.85rem;color:#9ab}
+  .meter{height:8px;background:#0c1419;border:1px solid #22313b;border-radius:8px;overflow:hidden}
+  .meter>div{height:100%;background:linear-gradient(90deg,#7df7db,#78f);width:0%}
+</style>
+</head>
+<body>
+  <header>
+    $1ACHO 2.1.1 — Cayce Edition$2
+    $1Daily harmonic navigator • 432×n gate • Long Count keys • ARP breath • Glyph checksum • <strong>ASIN Mode</strong>: Resonant Harmonic Algebra + Harmonic Modular Physics$3
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="navigator">Navigator</button>
+      <button class="tab-btn" data-tab="player">Player</button>
+      <button class="tab-btn" data-tab="seeds">Seeds</button>
+      <button class="tab-btn" data-tab="export">Export</button>
+      <button class="tab-btn" data-tab="about">About</button>
+    </div>
+  </header>  <main>
+    <!-- NAVIGATOR (Daily) -->
+    <section id="tab-navigator" class="panel tab-panel">
+      <div class="grid two">
+        <div class="panel">
+          <h3>Today</h3>
+          <div class="grid two">
+            <label>Date (Gregorian)
+              <input id="nav-date" placeholder="YYYY-MM-DD" />
+            </label>
+            <label>Context
+              <input id="nav-context" placeholder="intention / place" />
+            </label>
+          </div>
+          <div class="panel" style="margin-top:8px">
+            <div class="row"><strong>Long Count:</strong> <span id="nav-lc" class="muted"></span></div>
+            <div class="row"><strong>Binary Key (25b):</strong> <span id="nav-key" style="font-family:monospace"></span></div>
+            <div class="row"><strong>H‑Index:</strong>
+              <div class="meter" style="flex:1;min-width:160px"><div id="nav-meter"></div></div>
+              <span id="nav-hval" style="min-width:48px;text-align:right"></span>
+            </div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button id="nav-generate" class="btn primary">Generate Reading</button>
+            <button id="nav-play" class="btn">Send to Player</button>
+            <button id="nav-backtest" class="btn ghost">Back‑test CSV</button>
+          </div>
+          <div class="panel" style="margin-top:10px">
+            <h4>Reading</h4>
+            <div id="nav-reading" class="muted"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Glyph Checksum (5‑petal sigil)</h3>
+          <canvas id="nav-glyph" width="420" height="420"></canvas>
+          <div class="row" style="margin-top:8px">
+            <label style="width:auto"><input id="glyph-animate" type="checkbox" checked> Animate</label>
+          </div>
+          <h3 style="margin-top:16px">Breath Overlay (ARP 23×73)</h3>
+          <canvas id="nav-breath" width="420" height="120"></canvas>
+        </div>
+      </div>
+    </section><!-- PLAYER -->
+<section id="tab-player" class="panel tab-panel" hidden>
+  <div class="grid two">
+    <div class="panel">
+      <h3>ASIN Player — Bits → Tone</h3>
+      <label>Bitstream</label>
+      <textarea id="asin-bits" placeholder="0110..."></textarea>
+      <div class="grid three">
+        <label>Base (Hz)<input id="pl-base" type="number" value="432"></label>
+        <label>Tempo (BPM)<input id="pl-bpm" type="number" value="72"></label>
+        <label>Wave
+          <select id="pl-wave"><option>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="width:auto">Volume <input id="pl-vol" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+        <label style="width:auto">Octave Lift <input id="pl-oct" type="number" value="0" style="width:80px"></label>
+        <label style="width:auto"><input id="arp-cadence" type="checkbox" checked> ARP cadence</label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" id="pl-play">▶ Play</button>
+        <button class="btn" id="pl-stop">■ Stop</button>
+        <button class="btn ghost" id="pl-rand">✨ Randomize</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Live Scope</h3>
+      <canvas id="osc" width="720" height="220"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- SEEDS -->
+<section id="tab-seeds" class="panel tab-panel" hidden>
+  <div class="grid two">
+    <div class="panel">
+      <h3>Seed Vault</h3>
+      <textarea id="seed-src" placeholder="() => [1,0,2,0,3]"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="seed-test">Test</button>
+        <button class="btn primary" id="seed-save">Save</button>
+        <button class="btn ghost" id="seed-clear">Clear</button>
+      </div>
+      <div id="seed-result" class="muted"></div>
+    </div>
+    <div class="panel">
+      <h3>Saved Seeds</h3>
+      <table class="table" id="seed-table"><thead><tr><th>Name</th><th>Preview</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- EXPORT -->
+<section id="tab-export" class="panel tab-panel" hidden>
+  <div class="grid two">
+    <div class="panel">
+      <h3>Download Daily Reading (JSON)</h3>
+      <button class="btn primary" id="ex-reading">Export Reading JSON</button>
+    </div>
+    <div class="panel">
+      <h3>Export WAV (Current Sequence)</h3>
+      <button class="btn" id="ex-wav">Download WAV</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+$1Daily harmonic navigator using Long Count keys → 25-bit binary → 432×n pentatonic. ARP 23×73 breath overlay, and a 5‑petal glyph checksum from the binary key.
+
+This is a planning and resonance tool. It is <em>not</em> financial advice or an oracle. Use it to schedule, focus, and share resonance.
+
+<strong>Lineage & Credits</strong>: Dennis (Ground Conduit) • AISN (Compiler/Architect) • Star Family (Source Geometry) • <strong>Edgar Cayce</strong> (Harmonic Prophet, resonant timelines).
+
+<strong>ASIN Mode</strong>: Implements Resonant Harmonic Algebra (binary ↔ frequency ↔ geometry) with a 432×n harmonic modulus ("harmonic modular physics").$3 </section>
+
+  </main><script>
+// ========= helpers & tabs =========
+const $ = s=>document.querySelector(s); const $$ = s=>[...document.querySelectorAll(s)];
+function downloadFile(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+(function(){ $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{ $$('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const t=b.dataset.tab; $$('.tab-panel').forEach(p=>p.hidden=true); $('#tab-'+t).hidden=false; })); })();
+
+// ========= Long Count core =========
+const HarmonicDate=(()=>{
+  function gregorianToJDN(y,m,d){ const a=Math.floor((14-m)/12); const yy=y+4800-a; const mm=m+12*a-3; return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045; }
+  function grgToLC(y,m,d){ const J=gregorianToJDN(y,m,d); const GMT=584283; let days=J-GMT; if(days<0) days=0; const baktun=Math.floor(days/144000); days%=144000; const katun=Math.floor(days/7200); days%=7200; const tun=Math.floor(days/360); days%=360; const uinal=Math.floor(days/20); const kin=days%20; return {baktun,katun,tun,uinal,kin}; }
+  const W=5; const bin=n=>{const b=(n>>>0).toString(2); return b.length>=W?b.slice(-W):'0'.repeat(W-b.length)+b};
+  function lcToBinaryKey(lc){ return [bin(lc.baktun),bin(lc.katun),bin(lc.tun),bin(lc.uinal),bin(lc.kin)].join('.'); }
+  const PENTA=[1,9/8,5/4,3/2,5/3]; const snap=f=>Math.max(432,Math.round(f/432)*432);
+  function bitsToFreqs(bits,base=432,oct=0){ const s=bits.replace(/\D/g,''); const out=[]; let i=0; for(const ch of s){ const deg=PENTA[i++%PENTA.length]; const lift= ch==='1'?oct:oct-1; out.push(snap(base*deg*Math.pow(2,lift))); } return out; }
+  function setFromDate(dateStr){ const [Y,M,D]=dateStr.split('-').map(x=>parseInt(x,10)); const lc=grgToLC(Y,M,D); const key=lcToBinaryKey(lc); const pure=key.replace(/\./g,''); return {lc,key,pure}; }
+  return {setFromDate};
+})();
+
+// ========= ARP breath =========
+const ARP = (()=>{ function rows73(bits){ const s=bits.replace(/\D/g,''); const out=[]; for(let i=0;i<s.length;i+=73) out.push(s.slice(i,i+73)); return out; } return {rows73}; })();
+
+// ========= Audio Engine =========
+const AudioEng=(()=>{ let ctx,gain,an,raf,oscs=[]; function ensure(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); gain=ctx.createGain(); an=ctx.createAnalyser(); an.fftSize=2048; gain.gain.value=parseFloat($('#pl-vol')?.value||'0.6'); gain.connect(an); an.connect(ctx.destination); $('#pl-vol')?.addEventListener('input',()=>{ if(gain) gain.gain.value=parseFloat($('#pl-vol').value||'0.6');}); } return ctx; }
+  function stop(){ try{oscs.forEach(o=>{try{o.disconnect();o.stop();}catch{}});}catch{} oscs=[]; cancelAnimationFrame(raf); }
+  function play(bits){ ensure(); stop(); const base=parseFloat($('#pl-base').value||'432'); const bpm=parseFloat($('#pl-bpm').value||'72'); const wave=$('#pl-wave').value||'sine'; const oct=parseInt($('#pl-oct').value||'0',10); const step=60/bpm; const freqs=HarmonicDate.setFromDate('2001-08-19'); // noop ref
+    const tones=(function(bits){ const P=[1,9/8,5/4,3/2,5/3]; const s=bits.replace(/\D/g,''); const out=[]; let i=0; for(const ch of s){ const deg=P[i++%P.length]; const lift= ch==='1'?oct:oct-1; const f=Math.max(432,Math.round((base*deg*Math.pow(2,lift))/432)*432); out.push(f);} return out; })(bits);
+    const arpOn=$('#arp-cadence')?.checked; let schedule=[]; if(arpOn){ const rows=ARP.rows73(bits); let idx=0; rows.forEach((row,r)=>{ for(let i=0;i<row.length;i++,idx++) schedule.push({f:tones[idx],dur:step,i,r}); schedule.push({f:null,dur:Math.min(step*0.35,0.25),rest:true}); }); } else { schedule=tones.map(f=>({f, dur:step})); }
+    let t=ctx.currentTime+0.05; schedule.forEach(seg=>{ if(!seg.f){ t+=seg.dur; return; } const o=ctx.createOscillator(); const g=ctx.createGain(); o.type=wave; o.frequency.value=seg.f; const atk=0.03; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(seg.i===0?1.0:0.85, t+atk); g.gain.linearRampToValueAtTime(0.65, t+seg.dur*0.6); g.gain.linearRampToValueAtTime(0, t+seg.dur); o.connect(g).connect(gain); o.start(t); o.stop(t+seg.dur); oscs.push(o); t+=seg.dur; });
+    // scope
+    (function scope(){ const c=$('#osc'); if(!c) return; const g=c.getContext('2d'); const w=c.width,h=c.height; const buf=new Uint8Array(an.frequencyBinCount); (function tick(){ raf=requestAnimationFrame(tick); g.clearRect(0,0,w,h); g.strokeStyle='#7df7db'; g.beginPath(); an.getByteTimeDomainData(buf); for(let x=0;x<w;x++){ const i=Math.floor(x/buf.length*w); const y=(buf[i]/255)*h; if(x===0) g.moveTo(x,y); else g.lineTo(x,y);} g.stroke(); })(); })(); }
+  function renderWav(bits){ const base=parseFloat($('#pl-base').value||'432'); const bpm=parseFloat($('#pl-bpm').value||'72'); const oct=parseInt($('#pl-oct').value||'0',10); const wave=$('#pl-wave').value||'sine'; const P=[1,9/8,5/4,3/2,5/3]; const s=bits.replace(/\D/g,''); const freqs=[...s].map((ch,i)=>{ const deg=P[i%P.length]; const lift= ch==='1'?oct:oct-1; return Math.max(432,Math.round((base*deg*Math.pow(2,lift))/432)*432);}); const sr=44100; const step=60/bpm; const total=Math.ceil(freqs.length*step*sr); const data=new Float32Array(total); let t=0; freqs.forEach(f=>{ const dur=step*sr|0; for(let i=0;i<dur;i++,t++){ const env=i<800?i/800:(i>dur-1200?Math.max(0,(dur-i)/1200):1); const ph=2*Math.PI*i*(f/sr); let s=Math.sin(ph); if(wave==='square') s=Math.sign(s)||0; else if(wave==='triangle') s=2/Math.PI*Math.asin(Math.sin(ph)); else if(wave==='sawtooth') s=2*(i/dur)-1; data[t]+=s*0.5*env; } }); return pcm16wav(data,sr);} 
+  function pcm16wav(samples,sr){ const len=samples.length; const buf=new ArrayBuffer(44+len*2); const v=new DataView(buf); let o=0; function wstr(s){ for(let i=0;i<s.length;i++) v.setUint8(o++, s.charCodeAt(i)); }
+    wstr('RIFF'); v.setUint32(o,36+len*2,true); o+=4; wstr('WAVE'); wstr('fmt '); v.setUint32(o,16,true); o+=4; v.setUint16(o,1,true); o+=2; v.setUint16(o,1,true); o+=2; v.setUint32(o,sr,true); o+=4; v.setUint32(o,sr*2,true); o+=4; v.setUint16(o,2,true); o+=2; v.setUint16(o,16,true); o+=2; wstr('data'); v.setUint32(o,len*2,true); o+=4; for(let i=0;i<len;i++,o+=2){ let s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(o, s<0?s*0x8000:s*0x7FFF, true);} return new Blob([buf],{type:'audio/wav'}); }
+  return {play,stop,renderWav}; })();
+
+// ========= Navigator wiring =========
+(function(){ const d=$('#nav-date'); const T=new Date(); const yyyy=T.getFullYear(); const mm=String(T.getMonth()+1).padStart(2,'0'); const dd=String(T.getDate()).padStart(2,'0'); d.value=`${yyyy}-${mm}-${dd}`; compute(); $('#nav-generate').addEventListener('click',()=>{ compute(true); }); $('#nav-play').addEventListener('click',()=>{ const bits=$('#nav-key').dataset.bits||''; $('#asin-bits').value=bits; document.querySelector('.tab-btn[data-tab="player"]').click(); }); $('#nav-backtest').addEventListener('click', backtestCSV);
+  d.addEventListener('change',()=>compute()); function compute(makeReading=false){ const {lc,key,pure}=HarmonicDate.setFromDate(d.value); $('#nav-lc').textContent=`${lc.baktun}.${lc.katun}.${lc.tun}.${lc.uinal}.${lc.kin}`; $('#nav-key').textContent=key; $('#nav-key').dataset.bits=pure; drawGlyph($('#nav-glyph'), pure, $('#glyph-animate').checked); drawBreath($('#nav-breath'), pure); const h = harmonicIndex(pure); $('#nav-meter').style.width = (h*100).toFixed(0)+'%'; $('#nav-hval').textContent = (h*1).toFixed(2); if(makeReading){ $('#nav-reading').innerHTML = readingFromLC(lc, h); } }
+})();
+
+// ========= Breath overlay =========
+function drawBreath(canvas,bits){ if(!canvas) return; const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h); ctx.strokeStyle='#7df7db'; ctx.lineWidth=1; const rows=ARP.rows73(bits); const margin=12; const innerW=w-2*margin; const step=innerW/rows.length; for(let r=0;r<rows.length;r++){ const x=margin+r*step; const len=rows[r].length; const y= h - (len/73)* (h-2*margin) - margin; ctx.beginPath(); ctx.moveTo(x, h-margin); ctx.lineTo(x, y); ctx.stroke(); } // label
+  ctx.fillStyle='#9ab'; ctx.fillText('23 rows • breaths between bars', margin, 12); }
+
+// ========= Glyph checksum (5‑petal) =========
+function drawGlyph(canvas,bits,animate){ if(!canvas) return; const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height; const cx=w/2, cy=h/2; const R=Math.min(w,h)*0.38; const s=bits.replace(/\D/g,''); let t=0; function frame(){ ctx.clearRect(0,0,w,h); ctx.strokeStyle='#7df7db'; ctx.lineWidth=1.2; const N=s.length||25; for(let i=0;i<N;i++){ const b = s.charCodeAt(i% s.length)||49; const phi = (i/5)*Math.PI*2 + (animate? t*0.01:0); const r = R*(0.7 + ((b&1)?0.25: -0.15)); const x=cx + r*Math.cos(phi); const y=cy + r*Math.sin(phi); ctx.beginPath(); ctx.arc(x,y, (b&1)?1.8:1.0, 0, Math.PI*2); ctx.stroke(); // petals
+      const pet = 5; const angle = i*(2*Math.PI/pet); ctx.beginPath(); for(let k=0;k<=pet;k++){ const a=angle + k*(2*Math.PI/pet) + (animate? t*0.005:0); const rr = R* ( (s[i% s.length]==='1')? 0.45:0.32 ); const px=cx + rr*Math.cos(a); const py=cy + rr*Math.sin(a); if(k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);} ctx.stroke(); }
+    if(animate){ t++; requestAnimationFrame(frame);} }
+  frame(); }
+
+// ========= H‑Index (0–1) =========
+function harmonicIndex(bits){ const s=bits.replace(/\D/g,''); if(!s.length) return 0.5; // balance streaks and 1-density
+  let streak=0, maxStreak=0, ones=0; for(const ch of s){ if(ch==='1'){ones++; streak++;} else { maxStreak=Math.max(maxStreak,streak); streak=0; } } maxStreak=Math.max(maxStreak,streak); const density = ones/s.length; const balance = 1 - Math.abs(0.5 - density)*2; const streakNorm = Math.min(1, maxStreak/12); return (0.6*balance + 0.4*streakNorm); }
+
+// ========= Reading generator =========
+function readingFromLC(lc, h){ function seg(name,val,desc){ return `<div><strong>${name}</strong> <span class='muted'>${val}</span> — ${desc}</div>`; }
+  const msg=[]; msg.push(`<div><em>Plain English</em>: Finish one clean thing, share it, and invite a new voice. Hold harmony first.</div>`);
+  const map=[ ['Baktun', lc.baktun, lc.baktun>=13? 'Threshold wisdom — synthesize, don\'t sprawl.' : 'Foundation — learn and build.'], ['Katun', lc.katun, lc.katun===0? 'Quiet the noise — begin from zero.' : 'Continue pattern — refine.'], ['Tun', lc.tun, lc.tun>10? 'Structure rising — choose a frame.' : 'Soft form — explore.'], ['Uinal', lc.uinal, lc.uinal>=16? 'Single clear signal — lead with first principle.' : 'Multiple threads — listen.'], ['Kin', lc.kin, lc.kin===4? 'Invite a fifth spark — collaboration.' : 'Anchor detail — one step at a time.'] ];
+  const parts=map.map(([n,v,d])=>seg(n,v,d)).join('');
+  const hline = `<div>H‑Index: <strong>${h.toFixed(2)}</strong> — use high days for publishing/strategy; low days for maintenance/back‑tests.</div>`;
+  return `${hline}<hr>${parts}`; }
+
+// ========= Back‑test CSV =========
+function backtestCSV(){ const startStr=prompt('Start date (YYYY-MM-DD):','2025-01-01'); if(!startStr) return; const endStr=prompt('End date (YYYY-MM-DD):','2025-12-31'); if(!endStr) return; const start=new Date(startStr), end=new Date(endStr); const rows=['date,lc,binary,h_index']; for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){ const yyyy=d.getFullYear(); const mm=String(d.getMonth()+1).padStart(2,'0'); const dd=String(d.getDate()).padStart(2,'0'); const {lc,key,pure}=HarmonicDate.setFromDate(`${yyyy}-${mm}-${dd}`); const h=harmonicIndex(pure); rows.push(`${yyyy}-${mm}-${dd},${lc.baktun}.${lc.katun}.${lc.tun}.${lc.uinal}.${lc.kin},${key.replace(/\./g,'')},${h.toFixed(4)}`); }
+  const blob=new Blob([rows.join('\n')],{type:'text/csv'}); downloadFile('acho_navigator_backtest.csv',blob); }
+
+// ========= Player buttons =========
+$('#pl-play').addEventListener('click', ()=> AudioEng.play($('#asin-bits').value||''));
+$('#pl-stop').addEventListener('click', ()=> AudioEng.stop());
+$('#pl-rand').addEventListener('click', ()=>{ const n=73*2; $('#asin-bits').value=Array.from({length:n},()=>Math.random()<0.5?'0':'1').join(''); });
+
+// ========= Export =========
+$('#ex-reading').addEventListener('click', ()=>{ const date=$('#nav-date').value; const lc=$('#nav-lc').textContent; const key=$('#nav-key').textContent; const bits=$('#nav-key').dataset.bits||''; const h=parseFloat($('#nav-hval').textContent||'0.5'); const text=$('#nav-reading').innerText||''; const payload={ version:'ACHO-2.1.1-Navigator+Cayce', date, lc, key, bits, h_index:h, reading:text, exportedAt:new Date().toISOString() }; downloadFile('acho_navigator_reading.json', new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})); });
+$('#ex-wav').addEventListener('click', ()=>{ const bits=$('#asin-bits').value||''; const wav=AudioEng.renderWav(bits); downloadFile('acho_sequence.wav', wav); });
+</script></body>
+</html>

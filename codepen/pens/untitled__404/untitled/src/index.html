@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <g id="petal">
+      <circle cx="0" cy="0" r="160" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.08"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1024" fill="none"/>
+  <!-- simple tiled flower-of-life (7-circle rosette) -->
+  <g transform="translate(512,512)">
+    <use href="#petal"/>
+    <g transform="rotate(60)"><use href="#petal"/></g>
+    <g transform="rotate(120)"><use href="#petal"/></g>
+    <g transform="rotate(180)"><use href="#petal"/></g>
+    <g transform="rotate(240)"><use href="#petal"/></g>
+    <g transform="rotate(300)"><use href="#petal"/></g>
+    <g transform="translate(0,-160)"><use href="#petal"/></g>
+  </g>
+</svg>

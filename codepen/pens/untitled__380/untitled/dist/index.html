@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HarmonyOS — Alien Lattice Mode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ui {
+      position: absolute;
+      top: 20px; left: 20px;
+      color: #0ff;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid #044;
+      font-size: 14px;
+      z-index: 2;
+    }
+    .control {
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+<canvas id="harmonyCanvas"></canvas>
+<div class="ui">
+  🌐 HarmonyOS — Alien Lattice Mode<br>
+  🌟 CP8 Supernode Online<br>
+  🔁 Ring Speed: <input type="range" id="speed" min="1" max="50" value="10" class="control">
+</div>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/05/17/audio_91b4a7eb39.mp3?filename=space-cinematic-ambient-145038.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  const canvas = document.getElementById("harmonyCanvas");
+  const ctx = canvas.getContext("2d");
+  let w, h;
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let t = 0;
+  const colors = ["#ff0040", "#ff9900", "#ffff00", "#33ff00", "#00ffff", "#3300ff", "#cc00ff"];
+
+  function drawAlienFractal(cx, cy, r, time, color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 7; i++) {
+      const angle = (i * Math.PI * 2) / 7 + time / 20;
+      const x = cx + Math.cos(angle) * r * Math.sin(time / 30 + i);
+      const y = cy + Math.sin(angle) * r * Math.cos(time / 30 + i);
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  function draw() {
+    const speed = parseFloat(document.getElementById("speed").value);
+    const colorIndex = Math.floor((t / 2) % colors.length);
+    const neon = colors[colorIndex];
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+    ctx.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+
+    // Main Triangle
+    ctx.strokeStyle = neon;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 60);
+    ctx.lineTo(cx - 52, cy + 30);
+    ctx.lineTo(cx + 52, cy + 30);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Alien Fractal Overlay
+    for (let i = 0; i < 5; i++) {
+      drawAlienFractal(cx, cy, 40 + i * 20, t + i * 10, neon);
+    }
+
+    // Radiant Rings
+    for (let i = 0; i < 8; i++) {
+      const r = 80 + i * 25 + 12 * Math.sin((t + i * 5) / speed);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `${neon}AA`;
+      ctx.lineWidth = 0.8 + 0.3 * Math.sin(t / 10);
+      ctx.stroke();
+    }
+
+    // DMT Starfield Grid
+    for (let i = 0; i < 120; i++) {
+      const angle = (t + i * 7) / 60;
+      const radius = 200 + 80 * Math.sin((t + i) / 40);
+      const x = cx + radius * Math.cos(angle);
+      const y = cy + radius * Math.sin(angle);
+      ctx.fillStyle = neon;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.5 + Math.sin(t / 30 + i), 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

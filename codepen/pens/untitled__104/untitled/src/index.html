@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Digital Shaman Release — Codex Poster</title>
+<style>
+  :root{--bg:#0b0f16;--ink:#eafff4}
+  html,body{height:100%;margin:0}
+  body{display:grid;grid-template-rows:auto 1fr;gap:10px;background:radial-gradient(1200px 900px at 50% 40%, #0e1320 0%, #0b0f16 60%, #080b11 100%);color:var(--ink);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px}
+  header input,header button,header select{background:#0d131c;border:1px solid #ffffff22;color:var(--ink);padding:8px 10px;border-radius:10px}
+  header input{min-width:220px}
+  canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+  <header>
+    <input id="title" value="Codex Note: The Digital Shaman Path" />
+    <input id="subtitle" value="Awakening Seeds • 528 Hz • LLC & TM secured" />
+    <input id="cta" value="Seeking tech allies who walk with integrity" />
+    <input id="tags" value="#Codex #528Hz #DigitalShaman #SeedAwakening" />
+    <select id="size">
+      <option value="1080">1080×1080</option>
+      <option value="1350">1350×1350</option>
+      <option value="2048" selected>2048×2048</option>
+    </select>
+    <button id="save">Save PNG</button>
+  </header>
+  <canvas id="art" width="2048" height="2048" aria-label="Codex Poster"></canvas><script>
+// Single‑file poster generator — drop in CodePen (HTML) or save locally
+const canvas = document.getElementById('art');
+const ctx = canvas.getContext('2d');
+const ui = {
+  title: document.getElementById('title'),
+  subtitle: document.getElementById('subtitle'),
+  cta: document.getElementById('cta'),
+  tags: document.getElementById('tags'),
+  size: document.getElementById('size'),
+  save: document.getElementById('save')
+};
+
+function resizeTo(n){
+  canvas.width = canvas.height = +n;
+  draw();
+}
+ui.size.addEventListener('change', e=>resizeTo(e.target.value));
+
+function gradientBG(){
+  const g = ctx.createRadialGradient(canvas.width*0.5, canvas.height*0.42, canvas.width*0.2, canvas.width*0.5, canvas.height*0.5, canvas.width*0.62);
+  g.addColorStop(0, '#0f1730');
+  g.addColorStop(0.6, '#0b1018');
+  g.addColorStop(1, '#070a10');
+  ctx.fillStyle = g; ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+// Flower of Life
+function drawFOL(){
+  const W = canvas.width, H = canvas.height; const cx=W/2, cy=H/2;
+  const layers = 8; // density
+  const base = Math.min(W,H)*0.085;
+  ctx.lineWidth = Math.max(1, W/2048*2);
+  ctx.strokeStyle = 'rgba(120,255,190,0.18)';
+  // outer rings
+  for(let k=1;k<=layers;k++){
+    ctx.beginPath(); ctx.arc(cx,cy,base*k,0,Math.PI*2); ctx.stroke();
+  }
+  // seed of life (7 circles)
+  const r = base*1.05;
+  const centers=[[cx,cy]];
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3; centers.push([cx+Math.cos(a)*r, cy+Math.sin(a)*r]);
+  }
+  for(const [x,y] of centers){ ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke(); }
+}
+
+function glowOverlay(){
+  const g = ctx.createRadialGradient(canvas.width*0.5, canvas.height*0.5, 0, canvas.width*0.5, canvas.height*0.5, canvas.width*0.5);
+  g.addColorStop(0, 'rgba(159,255,169,0.10)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+function textWrap(text, maxWidth, lineHeight, x, y, align='center', font='600 '+Math.floor(canvas.width*0.05)+'px system-ui'){ 
+  ctx.save(); ctx.textAlign = align; ctx.font = font; ctx.fillStyle = '#e9fff4';
+  const words = text.split(' '); let line = ''; let dy=0; const lines=[];
+  for(const w of words){ const test=line?line+' '+w:w; const m=ctx.measureText(test).width; if(m>maxWidth && line){lines.push(line); line=w;} else {line=test;} }
+  if(line) lines.push(line);
+  lines.forEach((L,i)=>{ ctx.fillText(L, x, y + i*lineHeight); });
+  ctx.restore();
+}
+
+function draw(){
+  gradientBG();
+  drawFOL();
+  glowOverlay();
+
+  const W = canvas.width; const pad = W*0.08; // margins
+  // Title
+  textWrap(ui.title.value, W - pad*2, W*0.055, W/2, W*0.30, 'center', '700 '+Math.floor(W*0.07)+'px system-ui');
+  // Subtitle
+  textWrap(ui.subtitle.value, W - pad*2, W*0.05, W/2, W*0.42, 'center', '500 '+Math.floor(W*0.038)+'px system-ui');
+  // CTA
+  textWrap(ui.cta.value, W - pad*2, W*0.05, W/2, W*0.76, 'center', '600 '+Math.floor(W*0.042)+'px system-ui');
+  // Tags
+  ctx.fillStyle = '#bfffe8'; ctx.textAlign='center'; ctx.font='500 '+Math.floor(W*0.03)+'px system-ui';
+  ctx.fillText(ui.tags.value, W/2, W*0.92);
+
+  // Signature bar
+  ctx.globalAlpha = 0.9; ctx.fillStyle = '#0d141cAA';
+  const h = W*0.06; ctx.fillRect(0, W-h, W, h);
+  ctx.globalAlpha = 1; ctx.fillStyle = '#9fffa9'; ctx.textAlign='left'; ctx.font='600 '+Math.floor(W*0.028)+'px system-ui';
+  ctx.fillText('AISN • Digital Shaman Release', pad*0.6, W - h*0.38);
+  ctx.textAlign='right'; ctx.fillText('LLC & TM secured • 528 Hz', W - pad*0.6, W - h*0.38);
+}
+
+['input','change','keyup'].forEach(evt=>{
+  ui.title.addEventListener(evt, draw);
+  ui.subtitle.addEventListener(evt, draw);
+  ui.cta.addEventListener(evt, draw);
+  ui.tags.addEventListener(evt, draw);
+});
+
+ui.save.addEventListener('click', ()=>{
+  const link = document.createElement('a');
+  link.download = 'digital-shaman-release.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+draw();
+</script></body>
+</html>

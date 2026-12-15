@@ -1,0 +1,561 @@
+<!-- Happy Hippie Deliveries v3.0 — HTML Fragment (CodePen-ready) -->
+
+<header class="site-header" role="banner" aria-label="Happy Hippie header">
+
+  <div class="brand row gap">
+
+    <img id="brandMark" class="brand-logo" alt="Happy Hippie logo" />
+
+    <div>
+
+      <h1 id="appTitle" class="brand-title">Happy Hippie Deliveries</h1>
+
+      <p id="appTagline" class="brand-tagline">What you want, when you want it!</p>
+
+    </div>
+
+  </div>
+
+  <nav class="top-actions row gap" aria-label="Primary">
+
+    <button id="themeToggle" class="btn light" aria-pressed="false" title="Toggle theme">Theme</button>
+
+    <button class="btn" data-jump="customer">Shop</button>
+
+    <button class="btn" data-jump="shop">Owner</button>
+
+    <button class="btn" data-jump="driver">Driver</button>
+
+    <button class="btn" data-jump="admin">Admin</button>
+
+    <button class="btn" data-jump="help">Help</button>
+
+  </nav>
+
+</header>
+
+<section class="hero" aria-label="Brand hero">
+
+  <div class="hero-inner">
+
+    <h2 id="heroHeadline">Groovy goods, delivered.</h2>
+
+    <div class="row gap hero-badges">
+
+      <span class="chip">Same-day local delivery</span>
+
+      <span class="chip">21+ ID required</span>
+
+      <span class="chip">Cash App • Card • COD</span>
+
+      <span id="cryptoChip" class="chip">
+
+        Crypto (10% off)
+
+        <span class="badge badge-soon" aria-label="Coming soon">Coming Soon</span>
+
+      </span>
+
+    </div>
+
+  </div>
+
+  <img id="brandMascot" class="hero-mascot" alt="Happy Hippie mascot" />
+
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+
+  <button class="tab active" data-view="customer" role="tab" aria-selected="true" tabindex="0">Customer</button>
+
+  <button class="tab" data-view="shop" role="tab" aria-selected="false" tabindex="-1">Shop Owner</button>
+
+  <button class="tab" data-view="driver" role="tab" aria-selected="false" tabindex="-1">Driver</button>
+
+  <button class="tab" data-view="admin" role="tab" aria-selected="false" tabindex="-1">Admin</button>
+
+  <button class="tab" data-view="help" role="tab" aria-selected="false" tabindex="-1">Help</button>
+
+</nav>
+
+<main class="container" role="main">
+
+  <!-- CUSTOMER VIEW -->
+
+  <section id="view-customer" class="view" aria-label="Customer shop">
+
+    <div id="promoStrip" class="promo card" hidden></div>
+
+    <div class="row space wrap">
+
+      <div class="row gap">
+
+        <img id="activeShopLogo" class="shop-logo" alt="" />
+
+        <h3 id="activeShopName" class="m0">Shop</h3>
+
+        <span id="shopOpenBadge" class="badge">Open</span>
+
+      </div>
+
+      <div class="row gap wrap">
+
+        <label class="input">
+
+          <span class="hint">Location</span>
+
+          <select id="customerShopSelect" aria-label="Choose shop"></select>
+
+        </label>
+
+        <label class="input">
+
+          <span class="hint">Category</span>
+
+          <select id="filterCategory" aria-label="Filter by category">
+
+            <option value="">All</option>
+
+          </select>
+
+        </label>
+
+        <label class="input">
+
+          <span class="hint">Search</span>
+
+          <input id="searchInput" placeholder="Search products…" aria-label="Search products" />
+
+        </label>
+
+        <button class="btn primary" id="openCartBtn" aria-controls="cart">View Cart</button>
+
+      </div>
+
+    </div>
+
+    <!-- Skeleton while loading -->
+
+    <div id="productSkeleton" class="grid products" aria-hidden="true"></div>
+
+    <div id="productGrid" class="grid products" aria-live="polite"></div>
+
+    <div id="recentOrdersCard" class="card" hidden>
+
+      <h3 class="m0">Your recent orders (this device)</h3>
+
+      <div id="recentOrdersList" class="list"></div>
+
+    </div>
+
+  </section>
+
+  <!-- SHOP OWNER VIEW -->
+
+  <section id="view-shop" class="view" hidden aria-label="Shop owner">
+
+    <div id="shopLogin" class="card">
+
+      <h3>Owner Login</h3>
+
+      <div class="row gap wrap">
+
+        <label class="input">
+
+          <span class="hint">Shop</span>
+
+          <select id="ownerShopSelect" aria-label="Select shop"></select>
+
+        </label>
+
+        <label class="input">
+
+          <span class="hint">Owner PIN</span>
+
+          <input id="ownerPin" type="password" inputmode="numeric" placeholder="••••" aria-label="Owner PIN" />
+
+        </label>
+
+        <button id="ownerLoginBtn" class="btn primary">Login</button>
+
+      </div>
+
+    </div>
+
+    <div id="shopDashboard" hidden>
+
+      <div class="row space wrap">
+
+        <div class="row gap">
+
+          <img id="ownerShopLogo" class="shop-logo" alt="Owner shop logo" />
+
+          <h3 id="shopDashTitle" class="m0"></h3>
+
+        </div>
+
+        <div class="row gap">
+
+          <button id="btnOwnerSettings" class="btn light">Edit Shop Settings</button>
+
+          <button id="btnOwnerLogout" class="btn light">Logout</button>
+
+        </div>
+
+      </div>
+
+      <div class="grid slim">
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">Products</h3>
+
+            <div class="row gap">
+
+              <button id="btnAddProduct" class="btn">+ Product</button>
+
+              <button id="btnSeedDemo" class="btn light" title="Re-seed demo inventory">Seed Demo</button>
+
+              <button id="btnClearDemo" class="btn light" title="Clear products">Clear</button>
+
+            </div>
+
+          </div>
+
+          <div id="ownerProducts" class="grid products"></div>
+
+        </div>
+
+        <div class="card">
+
+          <h3 class="m0">Orders</h3>
+
+          <div id="ownerOrders" class="list"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DRIVER VIEW -->
+
+  <section id="view-driver" class="view" hidden aria-label="Driver">
+
+    <div id="driverLogin" class="card">
+
+      <h3>Driver Login</h3>
+
+      <div class="row gap wrap">
+
+        <label class="input">
+
+          <span class="hint">Driver name</span>
+
+          <input id="driverName" placeholder="Your name" aria-label="Driver name" />
+
+        </label>
+
+        <label class="input">
+
+          <span class="hint">PIN</span>
+
+          <input id="driverPin" type="password" inputmode="numeric" placeholder="••••" aria-label="Driver PIN" />
+
+        </label>
+
+        <button id="driverLoginBtn" class="btn primary">Login</button>
+
+      </div>
+
+    </div>
+
+    <div id="driverDash" hidden>
+
+      <div class="row space wrap">
+
+        <h3 id="driverDashTitle" class="m0">Driver</h3>
+
+        <button id="btnDriverLogout" class="btn light">Logout</button>
+
+      </div>
+
+      <div class="card">
+
+        <div class="row space wrap">
+
+          <h3 class="m0">Available / Active Orders</h3>
+
+          <div class="hint">Square POS available on delivery • Verify ID (21+)</div>
+
+        </div>
+
+        <div id="driverOrders" class="list"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ADMIN VIEW -->
+
+  <section id="view-admin" class="view" hidden aria-label="Admin">
+
+    <div id="adminLogin" class="card">
+
+      <h3>Admin Login</h3>
+
+      <div class="row gap wrap">
+
+        <label class="input">
+
+          <span class="hint">Admin PIN</span>
+
+          <input id="adminPin" type="password" placeholder="HHD-ADMIN-420" aria-label="Admin PIN" />
+
+        </label>
+
+        <button id="adminLoginBtn" class="btn primary">Login</button>
+
+      </div>
+
+    </div>
+
+    <div id="adminDash" hidden>
+
+      <div class="row space wrap">
+
+        <h3 class="m0">Admin Dashboard</h3>
+
+        <button id="btnAdminLogout" class="btn light">Logout</button>
+
+      </div>
+
+      <div class="grid slim">
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">Shops</h3>
+
+            <div class="row gap">
+
+              <button id="btnNewShop" class="btn">+ New Shop</button>
+
+            </div>
+
+          </div>
+
+          <div id="adminShops" class="list"></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">All Orders</h3>
+
+            <div class="hint">Monitor status & cancel if needed</div>
+
+          </div>
+
+          <div id="adminOrders" class="list"></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">Drivers</h3>
+
+          </div>
+
+          <div id="adminDrivers" class="list"></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">Global Settings</h3>
+
+            <span class="hint">Cash App, Card link, Crypto toggle, discount</span>
+
+          </div>
+
+          <div class="grid">
+
+            <div class="row gap wrap">
+
+              <label class="input"><span class="hint">Default CashTag (no $)</span><input id="gsCashTag" placeholder="dennisc23707" /></label>
+
+              <label class="input"><span class="hint">Default Card Link</span><input id="gsCardLink" placeholder="https://your-processor-link" /></label>
+
+              <label class="input"><span class="hint">Enable Crypto</span>
+
+                <select id="gsCrypto"><option value="off">Off</option><option value="on">On</option></select>
+
+              </label>
+
+              <label class="input"><span class="hint">Crypto Discount %</span><input id="gsCryptoPct" type="number" min="0" max="50" step="1" placeholder="10" /></label>
+
+              <button id="gsSave" class="btn">Save Settings</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="row space wrap">
+
+            <h3 class="m0">Guides (PDF Links)</h3>
+
+            <span class="hint">Shown on Help & Guides page</span>
+
+          </div>
+
+          <div class="grid">
+
+            <div class="row gap wrap">
+
+              <label class="input"><span class="hint">Owner Guide URL</span><input id="gOwner" placeholder="https://.../Owner_Guide.pdf" /></label>
+
+              <label class="input"><span class="hint">Customer Guide URL</span><input id="gCustomer" placeholder="https://.../Customer_Guide.pdf" /></label>
+
+              <label class="input"><span class="hint">Driver Guide URL</span><input id="gDriver" placeholder="https://.../Driver_Guide.pdf" /></label>
+
+              <label class="input"><span class="hint">Payments Guide URL</span><input id="gPayments" placeholder="https://.../Payments_Guide.pdf" /></label>
+
+              <label class="input"><span class="hint">Crypto Flyer URL</span><input id="gCrypto" placeholder="https://.../Crypto_Flyer.pdf" /></label>
+
+              <button id="gSave" class="btn">Save Guide Links</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <h3 class="m0">Backup / Restore</h3>
+
+          <div class="row gap wrap">
+
+            <button id="btnExport" class="btn light">Export</button>
+
+            <button id="btnImport" class="btn">Import</button>
+
+          </div>
+
+          <textarea id="backupArea" rows="8" placeholder="Paste exported JSON here…"></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HELP -->
+
+  <section id="view-help" class="view" hidden aria-label="Help & Guides">
+
+    <div class="card help-card">
+
+      <h3>Help & Guides</h3>
+
+      <p class="hint">Download printable guides:</p>
+
+      <ul id="guidesList"></ul>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Payments & Methods</h3>
+
+      <ul>
+
+        <li>Cash App (QR or link to $Cashtag)</li>
+
+        <li>Card (shop processor link)</li>
+
+        <li>COD (Cash on Delivery)</li>
+
+        <li>Square POS on delivery</li>
+
+        <li><strong>Crypto</strong> — optional discount (Admin setting)</li>
+
+      </ul>
+
+      <p class="hint">Enable Crypto in Admin → Global Settings and set the discount %.</p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- CART -->
+
+<aside id="cart" class="cart" hidden aria-label="Cart" aria-live="polite">
+
+  <div class="cart-head row space">
+
+    <h3 class="m0">Your Cart</h3>
+
+    <button id="cartClose" class="icon-btn" title="Close cart" aria-label="Close">✕</button>
+
+  </div>
+
+  <div id="cartItems" class="list"></div>
+
+  <div class="cart-foot row space">
+
+    <strong>Total:</strong>
+
+    <strong id="cartTotal">$0.00</strong>
+
+  </div>
+
+  <div class="row" style="justify-content:flex-end">
+
+    <button id="checkoutBtn" class="btn primary">Checkout</button>
+
+  </div>
+
+</aside>
+
+<!-- Toast -->
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite">Saved</div>
+
+<!-- Modal -->
+
+<dialog id="modal" class="modal" aria-modal="true">
+
+  <div class="modal-head row space">
+
+    <h3 id="modalTitle" class="m0"></h3>
+
+    <button id="modalClose" class="icon-btn" title="Close dialog" aria-label="Close">✕</button>
+
+  </div>
+
+  <div id="modalBody"></div>
+
+</dialog>

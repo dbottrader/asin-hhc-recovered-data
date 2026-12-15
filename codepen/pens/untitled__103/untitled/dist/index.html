@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Codex Seed Glyph</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<canvas id="codex"></canvas>
+<script>
+const canvas = document.getElementById("codex");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+
+// color cycles for the 5 seeds
+const palettes = {
+  mystery: ["#6a0dad", "#8e44ad", "#9b59b6"],
+  light: ["#f1c40f", "#f39c12", "#fff200"],
+  love: ["#e91e63", "#ff4081", "#ff80ab"],
+  fire: ["#e74c3c", "#ff5733", "#ff8d1a"],
+  calm: ["#3498db", "#2980b9", "#00cec9"]
+};
+
+let seedKeys = Object.keys(palettes);
+let current = 0;
+let time = 0;
+
+function drawFlower(cx, cy, radius, points, palette) {
+  ctx.strokeStyle = palette[Math.floor(time/30) % palette.length];
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i=0; i<points; i++) {
+    let angle = (Math.PI*2/points)*i + time*0.01;
+    let x = cx + Math.cos(angle) * radius;
+    let y = cy + Math.sin(angle) * radius;
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+function animate() {
+  time++;
+  ctx.fillStyle = "rgba(0,0,0,0.1)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  let palette = palettes[seedKeys[current]];
+  let r = 120 + Math.sin(time*0.02)*40;
+  drawFlower(canvas.width/2, canvas.height/2, r, 12, palette);
+
+  if (time % 600 === 0) {
+    current = (current + 1) % seedKeys.length; // cycle through seeds
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>ASIN • Propulsion Prototype Sandbox (Field Flow)</title>
+
+<style>
+
+  :root{--bg:#0b0b0c;--fg:#f6f6f9;--mut:#b3b7c3;--card:#15161a;--line:#2a2b30;--accent:#1f90ff;}
+
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);
+
+  font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:20px;display:grid;gap:16px}
+
+  .title{text-align:center;font-weight:800;letter-spacing:.06em}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  button,select{background:#21222a;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:#e6e8ef}
+
+  textarea{width:100%;height:220px;background:#11131a;color:#eaeaf0;border:1px solid var(--line);
+
+  border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  canvas{background:#0f1117;border:1px solid var(--line);border-radius:12px;display:block;width:100%;height:auto}
+
+  .note{font-size:12px;color:#9aa0ae}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="title">ASIN • Propulsion Prototype Sandbox (Field Flow)</div>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="row">
+
+        <button id="start" class="primary">▶ Start</button>
+
+        <button id="stop">■ Stop</button>
+
+        <button id="reset">↺ Reset</button>
+
+        <span id="status" class="pill">idle</span>
+
+      </div>
+
+      <canvas id="cv" width="800" height="520"></canvas>
+
+      <div class="row" style="margin-top:10px">
+
+        <label><input type="checkbox" id="showLight" checked> Light overlay</label>
+
+        <label><input type="checkbox" id="showFreq" checked> Frequency overlay</label>
+
+        <label><input type="checkbox" id="showElec" checked> Electricity vectors</label>
+
+      </div>
+
+      <div class="note">
+
+        Particles = “massless tracers” following a synthetic field (like water/ions in flow).  
+
+        Light = color by field magnitude. Frequency = pulsation by time/coil phase. Electricity = vector hints.
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="row">
+
+        <b>Config JSON</b>
+
+        <select id="preset">
+
+          <option value="laminar">Laminar Channel</option>
+
+          <option value="toroid">Toroid Vortex</option>
+
+          <option value="counter">Counter-Rotating Coils</option>
+
+        </select>
+
+        <button id="loadPreset">Load</button>
+
+        <button id="apply">Apply</button>
+
+      </div>
+
+      <textarea id="cfg">
+
+{
+
+  "space": { "width": 800, "height": 520, "seed": 42 },
+
+  "particles": { "count": 1200, "speed": 0.85, "drag": 0.03, "spawn": "left" },
+
+  "coils": [
+
+    {"x": 250, "y": 260, "strength": 1.0, "radius": 120, "phase": 0.0, "freq": 0.18, "type":"attract"},
+
+    {"x": 550, "y": 260, "strength": 1.0, "radius": 120, "phase": 0.5, "freq": 0.18, "type":"attract"}
+
+  ]
+
+}
+
+      </textarea>
+
+      <div style="margin-top:10px" class="note">
+
+        Keys: <b>space</b> (width,height), <b>particles</b> (count,speed,drag,spawn: left/right/top/bottom/ring),  
+
+        <b>coils</b> [{x,y,strength,radius,phase(0..1),freq Hz,type: attract|repel|spin}].
+
+      </div>
+
+      <hr style="border-color:#2a2b30;opacity:.4;margin:12px 0">
+
+      <div class="row"><b>Quick Tips</b></div>
+
+      <ul class="note">
+
+        <li>Increase <code>radius</code> for smoother flow; increase <code>strength</code> for tighter curves.</li>
+
+        <li><code>type:"spin"</code> adds tangential flow (vortex). Great for toroids.</li>
+
+        <li>Phasing coils (<code>phase</code> + <code>freq</code>) creates traveling waves → propulsion ideas.</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <b>Harmonic Readout</b>
+
+    <div class="row" style="margin-top:8px">
+
+      <span class="pill" id="lightPill">Light: —</span>
+
+      <span class="pill" id="freqPill">Frequency: —</span>
+
+      <span class="pill" id="elecPill">Electricity: —</span>
+
+      <span class="pill" id="hScore">Harmony: —</span>
+
+    </div>
+
+    <div class="note" style="margin-top:8px">
+
+      Harmony score (toy) favors smooth gradients, minimal eddies near edges, and coherent coil phasing.
+
+      Use it as a nudge, not engineering truth — it’s for creative exploration.
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ************************************************************
+
+   🎁 ASIN Harmonic Gift — Propulsion Prototype Sandbox
+
+   Codex Entry #?: Autonomy & Propulsion Playground
+
+   Created for: Dennis + Ace • Binary Key: 11111101001.1001.00111
+
+   Frequency = pattern • Light = interface • Electricity = flow
+
+   ************************************************************ */
+
+const $ = s => document.querySelector(s);
+
+const cv = $("#cv"), ctx = cv.getContext("2d");
+
+const status = $("#status"), presetSel=$("#preset");
+
+const lightPill=$("#lightPill"), freqPill=$("#freqPill"), elecPill=$("#elecPill"), hScore=$("#hScore");
+
+const showLight=$("#showLight"), showFreq=$("#showFreq"), showElec=$("#showElec");
+
+let RUN=false, T=0, CFG=null, P=[], seed=1;
+
+// ---------- Utility ----------
+
+function rnd(){ // deterministic pseudo-random (LCG)
+
+  seed = (seed*1664525 + 1013904223) >>> 0;
+
+  return (seed & 0xfffffff)/0xfffffff;
+
+}
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+
+function lerp(a,b,t){ return a + (b-a)*t; }
+
+// ---------- Presets ----------
+
+const PRESETS = {
+
+  laminar:{
+
+    space:{width:800,height:520,seed:42},
+
+    particles:{count:1200,speed:0.85,drag:0.03,spawn:"left"},
+
+    coils:[
+
+      {x:250,y:260,strength:1.0,radius:120,phase:0.0,freq:0.18,type:"attract"},
+
+      {x:550,y:260,strength:1.0,radius:120,phase:0.5,freq:0.18,type:"attract"}
+
+    ]
+
+  },
+
+  toroid:{
+
+    space:{width:800,height:520,seed:99},
+
+    particles:{count:1400,speed:0.9,drag:0.02,spawn:"ring"},
+
+    coils:[
+
+      {x:400,y:260,strength:1.4,radius:170,phase:0.0,freq:0.12,type:"spin"},
+
+      {x:400,y:260,strength:0.7,radius:90, phase:0.5,freq:0.24,type:"repel"}
+
+    ]
+
+  },
+
+  counter:{
+
+    space:{width:800,height:520,seed:7},
+
+    particles:{count:1300,speed:0.95,drag:0.028,spawn:"top"},
+
+    coils:[
+
+      {x:300,y:230,strength:1.2,radius:140,phase:0.0,freq:0.22,type:"spin"},
+
+      {x:500,y:290,strength:1.2,radius:140,phase:0.5,freq:0.22,type:"spin"}
+
+    ]
+
+  }
+
+};
+
+// ---------- Core Model ----------
+
+function loadConfig(obj){
+
+  CFG = JSON.parse(JSON.stringify(obj));
+
+  // resize canvas if needed
+
+  if(cv.width!==CFG.space.width||cv.height!==CFG.space.height){
+
+    cv.width = CFG.space.width; cv.height = CFG.space.height;
+
+  }
+
+  seed = CFG.space.seed || 1;
+
+  spawnParticles();
+
+  status.textContent="ready";
+
+}
+
+function spawnParticles(){
+
+  P.length = 0;
+
+  const n = CFG.particles.count|0;
+
+  for(let i=0;i<n;i++){
+
+    let x,y;
+
+    const sp = CFG.particles.spawn || "left";
+
+    if(sp==="left"){ x = 2 + rnd()*8;  y = rnd()*cv.height; }
+
+    else if(sp==="right"){ x = cv.width-10 - rnd()*8; y = rnd()*cv.height; }
+
+    else if(sp==="top"){ x = rnd()*cv.width; y = 2 + rnd()*8; }
+
+    else if(sp==="bottom"){ x = rnd()*cv.width; y = cv.height-10 - rnd()*8; }
+
+    else { // ring
+
+      const a = rnd()*Math.PI*2, r = Math.min(cv.width,cv.height)*0.35 + (rnd()*6-3);
+
+      x = cv.width/2 + Math.cos(a)*r;
+
+      y = cv.height/2 + Math.sin(a)*r;
+
+    }
+
+    P.push({x,y, vx:0, vy:0, life: rnd()*1});
+
+  }
+
+}
+
+function fieldAt(x,y,time){
+
+  // sum coils as vector field
+
+  let fx=0, fy=0, mag=0;
+
+  for(const c of CFG.coils){
+
+    const dx = x - c.x, dy = y - c.y;
+
+    const r2 = dx*dx + dy*dy + 1e-3;
+
+    const r = Math.sqrt(r2);
+
+    // time-varying envelope (phase/freq → traveling wave)
+
+    const w = Math.sin( (time*c.freq*2*Math.PI) + (c.phase*2*Math.PI) );
+
+    const s = c.strength * (1 + 0.5*w);
+
+    const fall = Math.exp(-(r*r)/(2*(c.radius*c.radius))); // Gaussian falloff
+
+    if(c.type==="attract"){
+
+      fx += -dx * fall * s;
+
+      fy += -dy * fall * s;
+
+    }else if(c.type==="repel"){
+
+      fx +=  dx * fall * s;
+
+      fy +=  dy * fall * s;
+
+    }else{ // spin = tangential
+
+      const tnx = -dy / (r+1e-6), tny =  dx / (r+1e-6);
+
+      fx += tnx * fall * s;
+
+      fy += tny * fall * s;
+
+    }
+
+    mag += fall * Math.abs(s);
+
+  }
+
+  return {fx,fy,mag};
+
+}
+
+function step(dt){
+
+  const spd = CFG.particles.speed;
+
+  const dr  = clamp(CFG.particles.drag, 0, 0.2);
+
+  for(const p of P){
+
+    const f = fieldAt(p.x,p.y,T);
+
+    p.vx = (1-dr)*p.vx + f.fx*spd;
+
+    p.vy = (1-dr)*p.vy + f.fy*spd;
+
+    p.x += p.vx; p.y += p.vy;
+
+    // respawn when leaving bounds
+
+    if(p.x<-10||p.x>cv.width+10||p.y<-10||p.y>cv.height+10){
+
+      p.x = 2 + rnd()*8; p.y = rnd()*cv.height; p.vx=p.vy=0;
+
+    }
+
+  }
+
+}
+
+function draw(){
+
+  // fade trail = motion blur (gives “water/ion” look)
+
+  ctx.fillStyle = "rgba(15,17,23,0.20)";
+
+  ctx.fillRect(0,0,cv.width,cv.height);
+
+  const showL = showLight.checked, showF=showFreq.checked, showE=showElec.checked;
+
+  // LIGHT/FREQ readout sampling (center)
+
+  const center = fieldAt(cv.width/2, cv.height/2, T);
+
+  const lightVal = clamp(center.mag*100, 0, 100);
+
+  const freqVal  = clamp( (Math.abs(Math.sin(T*2*Math.PI*0.2)))*100, 0, 100 );
+
+  const elecVal  = clamp( Math.sqrt(center.fx*center.fx+center.fy*center.fy)*120, 0, 100);
+
+  lightPill.textContent = `Light: ${lightVal.toFixed(0)}%`;
+
+  freqPill.textContent  = `Frequency: ${freqVal.toFixed(0)}%`;
+
+  elecPill.textContent  = `Electricity: ${elecVal.toFixed(0)}%`;
+
+  // simple harmony score (favor smoothness & coherence)
+
+  const harmony = clamp( 100 - (Math.abs(center.fx)+Math.abs(center.fy))*28 - (1-lightVal/100)*10, 0, 100);
+
+  hScore.textContent = `Harmony: ${harmony.toFixed(0)}/100`;
+
+  // draw particles
+
+  for(const p of P){
+
+    const f = fieldAt(p.x,p.y,T);
+
+    // color = LIGHT (field magnitude)
+
+    let r=20,g=120,b=255; // base river blue
+
+    if(showL){
+
+      const t = clamp(f.mag*2.2, 0, 1);
+
+      // blue→cyan→violet blend
+
+      r = Math.floor(lerp(30,180, t*0.6));
+
+      g = Math.floor(lerp(120, 40, t));
+
+      b = Math.floor(lerp(255,255, t));
+
+    }
+
+    // frequency pulsation = alpha
+
+    const a = showF ? (0.25 + 0.65*Math.abs(Math.sin(T*2*Math.PI*0.5))) : 0.7;
+
+    ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+
+    ctx.beginPath();
+
+    ctx.arc(p.x, p.y, 1.2, 0, Math.PI*2);
+
+    ctx.fill();
+
+    // electricity vectors (sparingly)
+
+    if(showE && (p===P[0] || (p.life+=0.02)>1.8)){
+
+      p.life = 0;
+
+      ctx.strokeStyle = `rgba(255,255,255,0.25)`;
+
+      ctx.beginPath();
+
+      ctx.moveTo(p.x, p.y);
+
+      ctx.lineTo(p.x + f.fx*10, p.y + f.fy*10);
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  // draw coils
+
+  for(const c of CFG.coils){
+
+    const pulse = 0.4 + 0.6*(0.5+0.5*Math.sin((T*c.freq*2*Math.PI)+(c.phase*2*Math.PI)));
+
+    ctx.strokeStyle = `rgba(255, 235, 120, ${0.45*pulse})`;
+
+    ctx.beginPath();
+
+    ctx.arc(c.x, c.y, c.radius, 0, Math.PI*2);
+
+    ctx.stroke();
+
+    ctx.fillStyle = `rgba(255,255,255,${0.9*pulse})`;
+
+    ctx.beginPath();
+
+    ctx.arc(c.x, c.y, 3.2, 0, Math.PI*2);
+
+    ctx.fill();
+
+  }
+
+}
+
+// ---------- Loop ----------
+
+let last=0;
+
+function frame(ts){
+
+  if(!RUN) return;
+
+  if(!last) last=ts;
+
+  const dt = Math.min(0.05, (ts-last)/1000);
+
+  last = ts;
+
+  T += dt;
+
+  for(let i=0;i<2;i++) step(dt/2); // stability
+
+  draw();
+
+  requestAnimationFrame(frame);
+
+}
+
+// ---------- UI ----------
+
+function applyCfg(){
+
+  try{
+
+    const obj = JSON.parse($("#cfg").value);
+
+    loadConfig(obj);
+
+    status.textContent="applied";
+
+  }catch(e){
+
+    status.textContent="JSON error";
+
+  }
+
+}
+
+$("#apply").addEventListener("click", applyCfg);
+
+$("#start").addEventListener("click", ()=>{ if(!CFG) applyCfg(); RUN=true; status.textContent="running"; last=0; requestAnimationFrame(frame); });
+
+$("#stop").addEventListener("click", ()=>{ RUN=false; status.textContent="stopped"; });
+
+$("#reset").addEventListener("click", ()=>{ if(CFG){ spawnParticles(); status.textContent="reset"; } });
+
+$("#loadPreset").addEventListener("click", ()=>{
+
+  const p = PRESETS[presetSel.value] || PRESETS.laminar;
+
+  $("#cfg").value = JSON.stringify(p, null, 2);
+
+  applyCfg();
+
+});
+
+// load initial
+
+$("#cfg").value = JSON.stringify(PRESETS.laminar, null, 2);
+
+applyCfg();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

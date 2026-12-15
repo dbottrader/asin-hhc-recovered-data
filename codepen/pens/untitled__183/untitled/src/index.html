@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>Ezekiel – Wheel Within a Wheel • Archetype Player</title>
+
+<style>
+
+  :root { --bg:#0b0b0c; --fg:#f6f7fb; --mut:#aeb1bb; --card:#15161a; --line:#2a2b30; --glow:#77e9ff; }
+
+  * { box-sizing:border-box; }
+
+  body{ margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial; }
+
+  .wrap{ max-width:980px; margin:0 auto; padding:24px; display:grid; gap:18px; }
+
+  .title{ text-align:center; letter-spacing:.06em; font-weight:700; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+
+  .glyphbox{ display:flex; justify-content:center; align-items:center; min-height:420px; }
+
+  svg{ width:460px; height:460px; max-width:100%; }
+
+  .controls{ display:grid; gap:10px; }
+
+  .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  button{ background:#1f90ff; color:#fff; border:none; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer; }
+
+  button.secondary{ background:#2a2b30; color:#fff; }
+
+  button:disabled{ opacity:.6; cursor:not-allowed; }
+
+  .badge{ padding:6px 10px; border-radius:999px; background:#232428; color:#e9e9ee; font-size:12px; border:1px solid var(--line); }
+
+  .note{ font-size:12px; color:var(--mut); }
+
+  .caption{ text-align:center; color:var(--mut); }
+
+  .legend{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+
+  .chip{ border:1px solid var(--line); border-radius:999px; padding:6px 10px; background:#1a1b20; font-size:12px; }
+
+  .activeGlow { filter: drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 16px var(--glow)); }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="title">EZEKIEL • WHEEL WITHIN A WHEEL — Archetype Harmonic Player</div>
+
+  <div class="grid">
+
+    <div class="card glyphbox">
+
+      <!-- SVG GLYPH -->
+
+      <svg viewBox="0 0 400 400" aria-label="Ezekiel Wheel Glyph">
+
+        <!-- outer guide ring -->
+
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#29313a" stroke-width="2"/>
+
+        <!-- outer + inner wheels -->
+
+        <circle id="outerWheel" cx="200" cy="200" r="170" fill="none" stroke="#00e5ff" stroke-width="4"/>
+
+        <circle id="innerWheel" cx="200" cy="200" r="110" fill="none" stroke="#ff6bff" stroke-width="4"/>
+
+        <!-- eyes (awareness nodes) on outer rim (12) -->
+
+        <g id="eyes" fill="#ffffff" opacity="0.9">
+
+          <circle cx="200" cy="30" r="5"/><circle cx="320" cy="80" r="5"/><circle cx="370" cy="200" r="5"/>
+
+          <circle cx="320" cy="320" r="5"/><circle cx="200" cy="370" r="5"/><circle cx="80" cy="320" r="5"/>
+
+          <circle cx="30" cy="200" r="5"/><circle cx="80" cy="80" r="5"/>
+
+          <circle cx="260" cy="55" r="4"/><circle cx="345" cy="260" r="4"/>
+
+          <circle cx="140" cy="345" r="4"/><circle cx="55" cy="140" r="4"/>
+
+        </g>
+
+        <!-- center radiant core -->
+
+        <defs>
+
+          <radialGradient id="glow">
+
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+
+          </radialGradient>
+
+        </defs>
+
+        <circle cx="200" cy="200" r="60" fill="url(#glow)" stroke="#ffffff" stroke-width="2"/>
+
+        <!-- quadrant labels (Archetypes) -->
+
+        <g font-family="ui-sans-serif, system-ui" font-size="13" text-anchor="middle" fill="#eaf3ff">
+
+          <text x="200" y="48">EAGLE • SPIRIT / NORTH • 963 Hz</text>
+
+          <text x="340" y="206" transform="rotate(90 340 206)">LION • FIRE / EAST • 528 Hz</text>
+
+          <text x="200" y="392">OX • EARTH / SOUTH • 256 Hz</text>
+
+          <text x="60"  y="206" transform="rotate(-90 60 206)">MAN • MIND / WEST • 432 Hz</text>
+
+        </g>
+
+        <!-- clickable quadrant sectors (transparent paths) -->
+
+        <g id="quads" fill="transparent" stroke="transparent" stroke-width="1">
+
+          <!-- North (Eagle, 963) -->
+
+          <path id="quad-n" d="M200,200 L200,30 A170,170 0 0,1 370,200 Z" />
+
+          <!-- East (Lion, 528) -->
+
+          <path id="quad-e" d="M200,200 L370,200 A170,170 0 0,1 200,370 Z" />
+
+          <!-- South (Ox, 256) -->
+
+          <path id="quad-s" d="M200,200 L200,370 A170,170 0 0,1 30,200 Z" />
+
+          <!-- West (Man, 432) -->
+
+          <path id="quad-w" d="M200,200 L30,200 A170,170 0 0,1 200,30 Z" />
+
+        </g>
+
+        <!-- subtle glow overlays when active -->
+
+        <g id="glows" opacity="0.22">
+
+          <path id="glow-n" d="M200,200 L200,30 A170,170 0 0,1 370,200 Z" fill="#77e9ff" style="display:none"/>
+
+          <path id="glow-e" d="M200,200 L370,200 A170,170 0 0,1 200,370 Z" fill="#ff6bff" style="display:none"/>
+
+          <path id="glow-s" d="M200,200 L200,370 A170,170 0 0,1 30,200 Z"  fill="#ffe86b" style="display:none"/>
+
+          <path id="glow-w" d="M200,200 L30,200 A170,170 0 0,1 200,30 Z"   fill="#9cff8a" style="display:none"/>
+
+        </g>
+
+      </svg>
+
+    </div>
+
+    <div class="card controls">
+
+      <div class="legend">
+
+        <span class="chip">NORTH • EAGLE • SPIRIT • 963 Hz</span>
+
+        <span class="chip">EAST • LION • FIRE • 528 Hz</span>
+
+        <span class="chip">SOUTH • OX • EARTH • 256 Hz</span>
+
+        <span class="chip">WEST • MAN • MIND • 432 Hz</span>
+
+      </div>
+
+      <div class="row">
+
+        <button id="btn-eagle"   class="secondary">Play • EAGLE (963)</button>
+
+        <button id="btn-lion"    class="secondary">Play • LION (528)</button>
+
+        <button id="btn-ox"      class="secondary">Play • OX (256)</button>
+
+        <button id="btn-man"     class="secondary">Play • MAN (432)</button>
+
+        <button id="stopBtn">■ Stop</button>
+
+        <span class="badge" id="status">idle</span>
+
+      </div>
+
+      <div class="row">
+
+        <label><input type="checkbox" id="binaural"> Binaural (±3 Hz L/R split)</label>
+
+      </div>
+
+      <div class="note">
+
+        Web Audio API generates gentle sine waves for **harmonic exploration** (non-medical). Click a quadrant on the wheel or a button to play its tone. Active quadrant will glow.
+
+      </div>
+
+    </div>
+
+    <div class="caption">Screenshot the glyph or share your CodePen link. “Wheel within a wheel” = nested resonance • eyes = omni-awareness • center = source.</div>
+
+  </div>
+
+</div>
+
+<script>
+
+(() => {
+
+  // Audio context + nodes
+
+  let ctx, gain, oscL, oscR, running = false, current = null;
+
+  // Map archetypes to frequency + UI bits
+
+  const modes = {
+
+    eagle: { hz:963, quad:'n', color:'#77e9ff' },
+
+    lion:  { hz:528, quad:'e', color:'#ff6bff' },
+
+    ox:    { hz:256, quad:'s', color:'#ffe86b' },
+
+    man:   { hz:432, quad:'w', color:'#9cff8a' },
+
+  };
+
+  const $ = s => document.querySelector(s);
+
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  const status = $('#status');
+
+  const binaural = $('#binaural');
+
+  const stopBtn = $('#stopBtn');
+
+  const outer = $('#outerWheel'), inner = $('#innerWheel'), eyes = $('#eyes');
+
+  function clearGlows() {
+
+    $$('#glows path').forEach(p => p.style.display = 'none');
+
+    outer.classList.remove('activeGlow');
+
+    inner.classList.remove('activeGlow');
+
+    eyes.classList.remove('activeGlow');
+
+  }
+
+  function highlight(quadKey) {
+
+    clearGlows();
+
+    const g = $('#glow-' + quadKey);
+
+    if (g) g.style.display = 'block';
+
+    outer.classList.add('activeGlow');
+
+    inner.classList.add('activeGlow');
+
+    eyes.classList.add('activeGlow');
+
+  }
+
+  function startTone(hz) {
+
+    if (running) stopTone();
+
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    gain = ctx.createGain();
+
+    gain.gain.value = 0.0;
+
+    gain.connect(ctx.destination);
+
+    // two oscillators for optional binaural offset
+
+    oscL = ctx.createOscillator();
+
+    oscR = ctx.createOscillator();
+
+    const offset = binaural.checked ? 3 : 0; // ±3 Hz (6 Hz split)
+
+    oscL.type = 'sine'; oscR.type = 'sine';
+
+    oscL.frequency.value = hz - offset;
+
+    oscR.frequency.value = hz + offset;
+
+    // pan left/right for subtle stereo
+
+    const panL = new StereoPannerNode(ctx, { pan:-0.6 });
+
+    const panR = new StereoPannerNode(ctx, { pan: 0.6 });
+
+    oscL.connect(panL).connect(gain);
+
+    oscR.connect(panR).connect(gain);
+
+    oscL.start(); oscR.start();
+
+    const now = ctx.currentTime;
+
+    gain.gain.linearRampToValueAtTime(0.0, now);
+
+    gain.gain.linearRampToValueAtTime(0.9, now + 0.7);
+
+    running = true;
+
+  }
+
+  function stopTone() {
+
+    if (!running) return;
+
+    const now = ctx.currentTime;
+
+    gain.gain.cancelScheduledValues(now);
+
+    gain.gain.linearRampToValueAtTime(gain.gain.value, now);
+
+    gain.gain.linearRampToValueAtTime(0.0, now + 0.4);
+
+    setTimeout(() => {
+
+      try { oscL.stop(); oscR.stop(); } catch(e){}
+
+      try { oscL.disconnect(); oscR.disconnect(); gain.disconnect(); } catch(e){}
+
+      ctx.close();
+
+      running = false;
+
+    }, 450);
+
+  }
+
+  function playMode(key) {
+
+    const m = modes[key];
+
+    if (!m) return;
+
+    startTone(m.hz);
+
+    highlight(m.quad);
+
+    current = key;
+
+    status.textContent = `${key.toUpperCase()} • ${m.hz} Hz`;
+
+  }
+
+  // Button bindings
+
+  $('#btn-eagle').addEventListener('click', () => playMode('eagle'));
+
+  $('#btn-lion' ).addEventListener('click', () => playMode('lion'));
+
+  $('#btn-ox'   ).addEventListener('click', () => playMode('ox'));
+
+  $('#btn-man'  ).addEventListener('click', () => playMode('man'));
+
+  stopBtn.addEventListener('click', () => { stopTone(); clearGlows(); status.textContent = 'idle'; current = null; });
+
+  // Quadrant click bindings
+
+  $('#quad-n').addEventListener('click', () => playMode('eagle'));
+
+  $('#quad-e').addEventListener('click', () => playMode('lion'));
+
+  $('#quad-s').addEventListener('click', () => playMode('ox'));
+
+  $('#quad-w').addEventListener('click', () => playMode('man'));
+
+  // Live binaural toggle (keeps playing if already running)
+
+  binaural.addEventListener('change', () => { if (current) playMode(current); });
+
+})();
+
+</script>
+
+</body>
+
+</html>

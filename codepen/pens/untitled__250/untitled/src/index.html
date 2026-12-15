@@ -1,0 +1,192 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<title>ASIN-HHC Glyph Demo v0.1</title>
+
+<style>
+
+body{font-family:system-ui,Segoe UI,sans-serif;background:#f7f7f7;margin:0;padding:1rem;}
+
+#app{max-width:900px;margin:auto;background:white;padding:1rem 2rem;border-radius:12px;box-shadow:0 0 12px #0002;}
+
+textarea,input,select,button{font-family:inherit;font-size:14px;}
+
+button{cursor:pointer;}
+
+pre{white-space:pre-wrap;word-break:break-word;}
+
+svg{max-width:100%;height:auto;display:block;margin:auto;}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+
+.box{border:1px solid #ccc;padding:.75rem;border-radius:8px;background:#fff;}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="app">
+
+<h2>ASIN-HHC Glyph System – Demo v0.1</h2>
+
+<p>Build a radial glyph, export SVG, decode the frame. (ECC stubbed v0.1)</p>
+
+<div>
+
+<label>Type</label>
+
+<select id="type">
+
+  <option value="1">0x1 – Proof-of-Interaction</option>
+
+  <option value="2" selected>0x2 – Reward Voucher</option>
+
+  <option value="3">0x3 – Delivery Ticket</option>
+
+  <option value="4">0x4 – Node Beacon</option>
+
+</select>
+
+<label style="margin-left:1rem;">Issuer (16-bit)</label>
+
+<input id="issuer" value="1337" size="6"/>
+
+</div>
+
+<div style="margin-top:1rem;">
+
+<label>Payload (JSON)</label><br/>
+
+<textarea id="payload" rows="6" style="width:100%;"></textarea>
+
+</div>
+
+<div style="margin-top:.6rem;">
+
+<button id="build">Build Glyph</button>
+
+<button id="driver">Quick: Driver Ticket</button>
+
+<button id="poi">Quick: Proof-of-Interaction</button>
+
+<button id="copy">Copy SVG</button>
+
+<button id="download">Download SVG</button>
+
+</div>
+
+<div class="stats">
+
+  <div class="box" id="statsBox"></div>
+
+  <div class="box" id="decodedBox"></div>
+
+</div>
+
+<div id="svgBox" style="margin-top:1rem;text-align:center;">
+
+  <div>No glyph yet</div>
+
+</div>
+
+</div>
+
+<script>
+
+const PER_RING=128;
+
+function byteBits(b){let a=[];for(let i=0;i<8;i++)a[i]=(b>>(7-i))&1;return a;}
+
+function wordBits(v,n){let a=[];for(let i=0;i<n;i++)a[i]=(v>>(n-1-i))&1;return a;}
+
+function packBits(p){let o=[];for(const[x,n]of p)o.push(...wordBits(x,n));return o;}
+
+function bitsToInt(b,s,l){let v=0;for(let i=0;i<l;i++)v=(v<<1)|b[s+i];return v>>>0;}
+
+function crc16ccitt(dataBits){let crc=0xffff;for(let i=0;i<dataBits.length;i+=8){let byte=0;for(let b=0;b<8&&i+b<dataBits.length;b++)byte=(byte<<1)|dataBits[i+b];crc^=byte<<8;for(let k=0;k<8;k++)crc=(crc&0x8000)?((crc<<1)^0x1021)&0xffff:(crc<<1)&0xffff;}return crc&0xffff;}
+
+function layoutRings(bits){let r=[];for(let i=0;i<bits.length;i+=PER_RING)r.push(bits.slice(i,i+PER_RING));return r;}
+
+function addRotationMarker(rings){if(rings.length>=2){rings[1][0]=rings[1][1]=rings[1][2]=1;}}
+
+function polarSegmentPath(cx,cy,r0,r1,a0,a1){const P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[x0,y0]=P(r0,a0),[x1,y1]=P(r0,a1),[X0,Y0]=P(r1,a0),[X1,Y1]=P(r1,a1);const large=a1-a0>Math.PI?1:0;const f=(x,y)=>`${x.toFixed(2)} ${y.toFixed(2)}`;return`M ${f(x0,y0)} A ${r0} ${r0} 0 ${large} 1 ${f(x1,y1)} L ${f(X1,Y1)} A ${r1} ${r1} 0 ${large} 0 ${f(X0,Y0)} Z`;}
+
+function encodeFrame(frame){const h=packBits([[frame.header&0xffff,16],[frame.version&0xf,4],[frame.type&0xf,4],[frame.issuer&0xffff,16],[frame.epoch&0xfff,12],[frame.nonce&0xfff,12],[frame.payload.length,12]]);const pb=Array.from(frame.payload).flatMap(byteBits);const stream=[...h,...pb];const crc=crc16ccitt(stream);const crcBits=wordBits(crc,16);const full=[...stream,...crcBits];const rings=layoutRings(full);addRotationMarker(rings);return{bits:full,rings};}
+
+function decodeFrame(bits){let p=0;const r=n=>{let v=bitsToInt(bits,p,n);p+=n;return v;};const header=r(16),version=r(4),type=r(4),issuer=r(16),epoch=r(12),nonce=r(12),len=r(12);const payloadBits=bits.slice(p,p+len*8);p+=len*8;const crc=r(16);const check=crc16ccitt(bits.slice(0,p-16));const payload=new Uint8Array(Array.from({length:len},(_,i)=>bitsToInt(payloadBits,i*8,8)));return{header,version,type,issuer,epoch,nonce,len,payload,crc,crcValid:crc===check};}
+
+function renderGlyphSVG(rings,size=560){const cx=size/2,cy=size/2,rc=Math.max(rings.length,3),contentR=size*0.46,ringW=contentR/rc;let paths="";for(let r=0;r<rings.length;r++){const ring=rings[r],r0=size*0.04+r*ringW,r1=r0+ringW*0.72;for(let i=0;i<ring.length;i++){if(!ring[i])continue;const a0=2*Math.PI*i/PER_RING,a1=2*Math.PI*(i+1)/PER_RING;paths+=`<path d="${polarSegmentPath(cx,cy,r0,r1,a0,a1)}" fill="black"/>`;}}return`<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" fill="white"/>${paths}</svg>`;}
+
+function utf8Bytes(s){return new TextEncoder().encode(s);}
+
+function nowEpochHours(){return Math.floor(Date.now()/3600000);}
+
+function randomNonce(){return Math.floor(Math.random()*0xfff);}
+
+function hex(n,w=4){return"0x"+n.toString(16).toUpperCase().padStart(w,"0");}
+
+// ==== UI logic ====
+
+const typeEl=document.getElementById("type");
+
+const issuerEl=document.getElementById("issuer");
+
+const payloadEl=document.getElementById("payload");
+
+const svgBox=document.getElementById("svgBox");
+
+const statsBox=document.getElementById("statsBox");
+
+const decodedBox=document.getElementById("decodedBox");
+
+payloadEl.value=JSON.stringify({kind:"voucher",uid:"demo-user-1",points:42,routeId:"DRV-001",expires:nowEpochHours()+24},null,0);
+
+let currentSVG="";
+
+document.getElementById("build").onclick=()=>build();
+
+document.getElementById("driver").onclick=()=>{payloadEl.value=JSON.stringify({kind:"ticket",driver:"Dennis",routeId:`RT-${Math.floor(Math.random()*999).toString().padStart(3,"0")}`,stopCount:6,miles:12.4,dropWindow:[nowEpochHours(),nowEpochHours()+4]},null,0);typeEl.value="3";issuerEl.value="4200";};
+
+document.getElementById("poi").onclick=()=>{payloadEl.value=JSON.stringify({kind:"poi",uid:`user-${Math.floor(Math.random()*10000)}`,action:"like",weight:1.0,quorum:["device","stake","behavior"]},null,0);typeEl.value="1";};
+
+document.getElementById("copy").onclick=async()=>{if(!currentSVG)return;await navigator.clipboard.writeText(currentSVG);alert("SVG copied");};
+
+document.getElementById("download").onclick=()=>{if(!currentSVG)return;const blob=new Blob([currentSVG],{type:"image/svg+xml"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`asin-glyph-${Date.now()}.svg`;a.click();URL.revokeObjectURL(a.href);};
+
+function build(){
+
+  const payload=utf8Bytes(payloadEl.value);
+
+  const frame={header:0xa55a,version:1,type:Number(typeEl.value)&0xf,issuer:Number(issuerEl.value)&0xffff,epoch:nowEpochHours()&0xfff,nonce:randomNonce(),payload};
+
+  const {bits,rings}=encodeFrame(frame);
+
+  const svg=renderGlyphSVG(rings,560);
+
+  currentSVG=svg;
+
+  const d=decodeFrame(bits);
+
+  svgBox.innerHTML=svg;
+
+  statsBox.innerHTML=`<b>Stats</b><br/>Bits: ${bits.length}<br/>Rings: ${rings.length}<br/>Wedges/ring: ${PER_RING}`;
+
+  decodedBox.innerHTML=`<b>Decoded</b><br/>header: ${hex(d.header)}<br/>version: ${d.version}<br/>type: ${hex(d.type,1)}<br/>issuer: ${hex(d.issuer)}<br/>epoch: ${d.epoch}<br/>nonce: ${d.nonce}<br/>len: ${d.len} bytes<br/>crc: ${hex(d.crc)}<br/>crcValid: ${d.crcValid}<br/><br/><pre>${new TextDecoder().decode(d.payload)}</pre>`;
+
+}
+
+</script>
+
+</body>
+
+</html>

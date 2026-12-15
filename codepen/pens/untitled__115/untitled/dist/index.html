@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Echo Chorus v0.1 (Seeds → spatial call-and-response)</title>
+<style>
+  :root{--bg:#070b11;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1100px 760px at 50% 50%, #0f1724 0%, #08131f 65%, #050a12 100%);color:var(--text);font-family:ui-sans-serif,system-ui,Inter,Segoe UI,Roboto}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:900px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;color:var(--accent);text-transform:uppercase}
+  .sig{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.35}
+  .row{display:grid;grid-template-columns:220px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="file"],input[type="range"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+  input[type="range"],select,input[type="text"]{width:100%}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="view"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • ECHO CHORUS v0.1</h1>
+    <div class="sig">
+      Seeds become ripples that answer each other around the circle; each echo is a short tone and (optionally) a MIDI note. Works offline. No libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Room / Import</label>
+      <input id="room" type="text" placeholder="orb-room (listen for Seeds)"/>
+      <div style="display:flex;gap:8px">
+        <input id="file" type="file" accept=".json" />
+        <button id="load">Load JSON</button>
+      </div>
+      <button id="join" class="primary">Join Room (J)</button>
+    </div>
+
+    <div class="row">
+      <label>Echo Engine</label>
+      <input id="decay" type="range" min="0.3" max="0.99" step="0.01" value="0.92">
+      <input id="spread" type="range" min="0.1" max="2.0" step="0.01" value="0.80">
+      <div class="pill">Decay • Spatial spread</div>
+    </div>
+
+    <div class="row">
+      <label>Voices / Tempo</label>
+      <input id="voices" type="range" min="1" max="8" step="1" value="4">
+      <input id="tempo" type="range" min="40" max="160" step="1" value="80">
+      <div class="pill">Voices • BPM</div>
+    </div>
+
+    <div class="row">
+      <label>Audio / MIDI</label>
+      <select id="audio"><option value="on" selected>On</option><option value="off">Off</option></select>
+      <select id="midi"><option value="off" selected>MIDI Off</option><option value="on">Try Enable</option></select>
+      <button id="tap">Tap Tone (Space)</button>
+    </div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Set a <b>Room</b> and click <b>Join</b> to listen for Seeds from Orb Weaver / Breath / Heart / Voice, or <b>Load JSON</b> for a one-shot seed.</li>
+        <li>Each Seed spawns a ring at angle=freq map; rings expand and fade by <b>Decay</b>; neighbouring echoes answer across the circle with <b>Spread</b>.</li>
+        <li>Audio: short sine pings; <b>MIDI</b> mirrors notes on your default output (if supported).</li>
+        <li>Shortcuts: <span class="kbd">J</span> join • <span class="kbd">Space</span> tap tone • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Seeds → ripples • call-and-response</div>
+    <div class="badge">Audio + optional WebMIDI</div>
+  </div>
+
+  <div class="bottom">Echo answers echo; the net sings back.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #16 Echo Chorus</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Echo Chorus v0.1 — Seeds → spatial call-and-response
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig8(`ASIN|EchoChorus|${BIN_KEY}|${new Date().toISOString()}`);
+
+const cv=byId('view'), ctx=cv.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=cv.clientWidth*DPR;H=cv.clientHeight*DPR;cv.width=W;cv.height=H;} addEventListener('resize',resize); resize();
+
+const S={
+  chan:null, room:'', events:[], voices:4, decay:0.92, spread:0.8, bpm:80,
+  t:0, last:performance.now(), audio:'on'
+};
+
+// Color/position helpers
+function hueFromFreq(f){ return ( (f-360)/(528-360)*260 + 40 ); }
+function colFromFreq(f,a=.9){ return `hsla(${hueFromFreq(f)} 80% 60% / ${a})`; }
+function angleFromFreq(f){ // 360..528 Hz → 0..2π
+  const n = Math.max(360, Math.min(528, f));
+  return ( (n-360)/(528-360) )*Math.PI*2;
+}
+
+// AUDIO
+let AC, master;
+function acEnsure(){
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0.14; master.connect(AC.destination); }
+}
+function ping(freq, t0){
+  if(S.audio!=='on') return;
+  acEnsure(); const now=AC.currentTime; const t= Math.max(now, t0||now);
+  const o=AC.createOscillator(); o.type='sine'; o.frequency.value=Math.max(1,freq);
+  const g=AC.createGain(); g.gain.value=0.0001;
+  o.connect(g).connect(master); o.start(t);
+  g.gain.exponentialRampToValueAtTime(0.12, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+0.25);
+  o.stop(t+0.26);
+}
+
+// MIDI (optional)
+let midi=null, midiOut=null;
+byId('midi').addEventListener('change', async e=>{
+  if(e.target.value==='on' && !midi){
+    try{
+      midi = await navigator.requestMIDIAccess(); midiOut = [...midi.outputs.values()][0]||null;
+    }catch{}
+  }
+});
+function midiNote(freq, dur=240){
+  if(!midiOut) return;
+  // freq → nearest MIDI note
+  const n = Math.round(69 + 12*Math.log2(freq/440));
+  midiOut.send([0x90, Math.max(0,Math.min(127,n)), 96]); // note on
+  setTimeout(()=> midiOut && midiOut.send([0x80, Math.max(0,Math.min(127,n)), 0]), dur);
+}
+
+// UI
+byId('join').onclick = joinRoom;
+byId('load').onclick = ()=> byId('file').click();
+byId('file').addEventListener('change', async e=>{
+  const f=e.target.files?.[0]; if(!f) return;
+  try{ const json = JSON.parse(await f.text()); injectSeedFromJSON(json); }catch{}
+});
+byId('decay').addEventListener('input',e=>S.decay=parseFloat(e.target.value));
+byId('spread').addEventListener('input',e=>S.spread=parseFloat(e.target.value));
+byId('voices').addEventListener('input',e=>S.voices=parseInt(e.target.value,10));
+byId('tempo').addEventListener('input',e=>S.bpm=parseInt(e.target.value,10));
+byId('audio').addEventListener('change',e=>S.audio=e.target.value);
+byId('tap').addEventListener('click',()=> spawnEcho({freq:432,harm:3,I:0.8}));
+
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k===' ') { e.preventDefault(); spawnEcho({freq:432,harm:3,I:0.8}); }
+  else if(k==='j') joinRoom();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ byId('panel').classList.toggle('hidden'); }
+});
+
+function joinRoom(){
+  const r=byId('room').value.trim();
+  if(!r) return;
+  S.room=r;
+  if(S.chan) S.chan.close();
+  S.chan = new BroadcastChannel('ASIN_ORB_'+r);
+  S.chan.onmessage = ev=>{
+    const msg=ev.data;
+    if(msg?.kind==='seed' && msg.payload){
+      spawnEcho({freq:+msg.payload.freq||432, harm:+msg.payload.harm||3, I:+msg.payload.I||0.6}, msg.from||'room');
+    }
+  };
+}
+
+// JSON ingestion (various ASIN devices)
+function injectSeedFromJSON(j){
+  if(j?.state?.freq){ spawnEcho({freq:+j.state.freq, harm:+j.state.harmonics||3, I:+j.state.intensity||0.7}, j.device||'json'); return; }
+  if(Array.isArray(j.seeds) && j.seeds[0]){ const s=j.seeds[0]; spawnEcho({freq:+s.freq, harm:+s.harm||3, I:+s.intensity||0.7}, j.device||'json'); return; }
+  if(Array.isArray(j.log) && j.log[0]){ const a=j.log; const f=a.reduce((s,x)=>s+(+x.freq||0),0)/a.length; const I=a.reduce((s,x)=>s+(+x.strength||0.6),0)/a.length; spawnEcho({freq:f,harm:3,I}, j.device||'json'); }
+}
+
+// Core echo model
+function spawnEcho(seed, from='local'){
+  const ang = angleFromFreq(seed.freq);
+  const hue = hueFromFreq(seed.freq);
+  const voiceCount = S.voices;
+  const step = (Math.PI*2)/voiceCount;
+  const tnow = performance.now()/1000;
+  const interval = 60/S.bpm;
+
+  for(let i=0;i<voiceCount;i++){
+    const a = ang + i*step*S.spread;
+    const when = tnow + i*interval;
+    const freq = seed.freq * (1 + 0.02*i*Math.sin(i));
+    S.events.push({
+      a, hue, start:when, r:0, I: Math.max(0.05, seed.I*(1 - i*0.08)),
+      life: 3.0 + i*0.3
+    });
+    ping(freq, undefined);
+    midiNote(freq);
+  }
+}
+
+// Render
+function frame(ms){
+  const dt=Math.min(0.05, (ms - S.last)/1000); S.last=ms; S.t += dt;
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+
+  const cx=W/2, cy=H/2;
+  // backdrop
+  ctx.beginPath(); ctx.fillStyle='rgba(126,231,135,0.06)'; ctx.arc(cx,cy,Math.min(W,H)*0.06,0,Math.PI*2); ctx.fill();
+
+  // update & draw events
+  const Rmax = Math.min(W,H)*0.48;
+  const keep=[];
+  for(const e of S.events){
+    const age = (performance.now()/1000 - e.start);
+    if(age<0){ keep.push(e); continue; } // not yet
+    const k = Math.pow(S.decay, age*2);
+    const r = Rmax*(1 - Math.exp(-1.6*age));
+    const x = cx + Math.cos(e.a)*r*0.02; // slight angular drift
+    const y = cy + Math.sin(e.a)*r*0.02;
+
+    const alpha = Math.max(0, Math.min(1, (e.I*0.9) * k ));
+    if(alpha>0.01){
+      // ring
+      ctx.beginPath();
+      ctx.strokeStyle=`hsla(${e.hue} 80% 60% / ${alpha})`;
+      ctx.lineWidth = 2 + 3*alpha;
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.stroke();
+
+      // comet head
+      const px = cx + Math.cos(e.a)*r;
+      const py = cy + Math.sin(e.a)*r;
+      ctx.beginPath();
+      ctx.fillStyle=`hsla(${e.hue} 80% 70% / ${Math.min(0.9,alpha+0.1)})`;
+      ctx.arc(px,py, 3+6*alpha, 0, Math.PI*2);
+      ctx.fill();
+
+      if(age < e.life) keep.push(e);
+    }
+  }
+  S.events = keep;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Project Two — Audio Transmitter/Recorder (2-FSK)</title>
+<style>
+:root{ --bg:#061327; --panel:#0b1730; --line:#1a2a46; --ink:#e6f7ff; --mut:#9ec7d6; --ok:#8cffc9; --bad:#ff9aa2; --btn:#11263b; --btnb:#2b4d6e;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto}
+header{padding:14px 16px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 4px;font-size:18px} small{color:var(--mut)}
+main{padding:14px;display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,button,textarea{background:var(--btn);border:1px solid var(--btnb);border-radius:10px;color:#e8f7ff;padding:8px 10px}
+button{cursor:pointer}
+button:hover{background:#16364f}
+textarea{width:100%;height:130px;font-family:ui-monospace}
+.kbd{font:600 11px ui-monospace;padding:2px 6px;border:1px solid #214a66;border-radius:6px;color:#bfeefc}
+canvas{width:100%;height:180px;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+@media (max-width:1000px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Project Two — Audio Transmitter/Recorder (2-FSK)</h1>
+  <small>Speaker TX + Mic scope + Packet import/export • Preamble 0x55×20 • Frame = LEN(2)+UTF-8+CRC32(4)</small>
+</header>
+
+<main>
+  <section class="grid">
+    <section class="card">
+      <h3>Transmit (Speaker)</h3>
+      <div class="pad">
+        <div class="row">
+          <label>Low Hz <input id="f0" type="number" step="1" value="1200"></label>
+          <label>High Hz <input id="f1" type="number" step="1" value="2200"></label>
+          <label>Baud <input id="baud" type="number" step="1" value="100"></label>
+          <label>Level <input id="level" type="number" step="0.01" value="0.28"></label>
+        </div>
+        <div class="row">
+          <button id="txHello">TX Test (“HELLO”)</button>
+          <button id="txCustom">TX Custom</button>
+          <button id="txStop">Stop</button>
+        </div>
+        <textarea id="payload" placeholder='Custom payload (text). Optional JSON: {"truth_sha256":"...64hex...","note":"seed 432Hz"}'></textarea>
+        <small>Tip: Start Receiver then hold your phone speaker near mic for loopback.</small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Receive (Mic Scope)</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="rxStart">Start Listening</button>
+          <button id="rxStop">Stop</button>
+          <span id="rxStatus" class="status">—</span>
+        </div>
+        <canvas id="scope" width="800" height="180"></canvas>
+        <small>This is a spectrum visualizer. (Full symbol sync/decoder comes in Project Three.)</small>
+      </div>
+    </section>
+  </section>
+
+  <section class="grid">
+    <section class="card">
+      <h3>Packets — Export/Import</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="exportPkt">Export Current (.asinpkt)</button>
+          <input id="importPkt" type="file" accept=".asinpkt,application/json"/>
+        </div>
+        <textarea id="pktOut" placeholder="Packet JSON…"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Truth Check</h3>
+      <div class="pad">
+        <div class="row">
+          <input id="truthHex" placeholder="Expected SHA-256 hex (optional)"/>
+          <button id="checkTruth">Check Format</button>
+          <span id="truthStatus" class="status">—</span>
+        </div>
+        <small>Use Device #10.2 / Truth Seal Pro to seal & verify bundles against this hash.</small>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script>
+(()=>{
+// ---------- Utils ----------
+const $ = s=>document.querySelector(s);
+function u16(n){ return new Uint8Array([n&0xff,(n>>>8)&0xff]); }
+function u32(n){ return new Uint8Array([n&0xff,(n>>>8)&0xff,(n>>>16)&0xff,(n>>>24)&0xff]); }
+function concat(...arrs){ let L=0; for(const a of arrs) L+=a.length; const out=new Uint8Array(L); let o=0; for(const a of arrs){ out.set(a,o); o+=a.length; } return out; }
+function crc32(buf){
+  let c=~0>>>0;
+  for(let i=0;i<buf.length;i++){ c ^= buf[i]; for(let k=0;k<8;k++) c = (c>>>1) ^ (0xEDB88320 & (-(c&1))); }
+  return (~c)>>>0;
+}
+
+// ---------- Transmit ----------
+let ac=null, gain=null;
+async function txFrame(frame){
+  if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
+  const sr=ac.sampleRate, baud=Math.max(20,Math.min(2000,+$('#baud').value||100));
+  const T=1/baud, f0=+$('#f0').value||1200, f1=+$('#f1').value||2200, level=Math.max(0,Math.min(1,+$('#level').value||0.28));
+  const samples=Math.ceil(frame.length*T*sr*8), buf=ac.createBuffer(1,samples,sr), ch=buf.getChannelData(0);
+  let idx=0;
+  for(let i=0;i<frame.length;i++){
+    let b=frame[i];
+    for(let k=7;k>=0;k--){
+      const bit=(b>>k)&1, freq=bit?f1:f0, start=idx, end=Math.min(samples, Math.floor(start+T*sr));
+      for(let n=start;n<end;n++){ ch[n] = level * Math.sin(2*Math.PI*freq*(n/sr)); }
+      idx=end;
+    }
+  }
+  const src=ac.createBufferSource(); src.buffer=buf;
+  if(!gain){ gain=ac.createGain(); gain.gain.value=0.9; gain.connect(ac.destination); }
+  src.connect(gain); src.start();
+  return new Promise(res=> src.onended=res);
+}
+function makeFrame(text){
+  const enc=new TextEncoder().encode(text), len=u16(enc.length), head=concat(len,enc), c32=u32(crc32(head));
+  const pre=new Uint8Array(20).fill(0x55);
+  return concat(pre, head, c32);
+}
+$('#txHello').onclick = async ()=> { await txFrame(makeFrame('HELLO')); };
+$('#txCustom').onclick = async ()=> { const t=$('#payload').value||'ASIN DEMO'; await txFrame(makeFrame(t)); };
+$('#txStop').onclick = ()=> { try{ ac&&ac.close(); ac=null; }catch{} };
+
+// ---------- Receive (spectrum only; decoder in Project Three) ----------
+let rxAc=null, rxAn=null, rxSrc=null, rxRaf=null, rxData=null;
+const scope=$('#scope'), sctx=scope.getContext('2d');
+function drawScope(arr){
+  sctx.fillStyle='#081529'; sctx.fillRect(0,0,scope.width,scope.height);
+  sctx.strokeStyle='#7fe6c9'; sctx.beginPath();
+  for(let i=0;i<arr.length;i++){ const x=i/arr.length*scope.width; const y=scope.height-(arr[i]/255)*scope.height; i? sctx.lineTo(x,y):sctx.moveTo(x,y); }
+  sctx.stroke();
+}
+function loop(){
+  if(!rxAc) return;
+  rxRaf=requestAnimationFrame(loop);
+  rxAn.getByteFrequencyData(rxData);
+  drawScope(rxData);
+}
+$('#rxStart').onclick = async()=>{
+  if(rxAc) return;
+  rxAc=new (window.AudioContext||window.webkitAudioContext)();
+  const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  rxSrc=rxAc.createMediaStreamSource(st); rxAn=rxAc.createAnalyser(); rxAn.fftSize=4096; rxData=new Uint8Array(rxAn.frequencyBinCount);
+  rxSrc.connect(rxAn); loop(); $('#rxStatus').textContent='listening…';
+};
+$('#rxStop').onclick = ()=>{
+  if(rxRaf) cancelAnimationFrame(rxRaf);
+  rxAc=null; rxAn=null; rxSrc=null; rxRaf=null; rxData=null;
+  $('#rxStatus').textContent='stopped';
+};
+
+// ---------- Packets I/O ----------
+$('#exportPkt').onclick = ()=>{
+  const txt=$('#payload').value||'ASIN DEMO';
+  const pkt={created_utc:new Date().toISOString(), codec:'2FSK-BAUD', params:{f0:+$('#f0').value,f1:+$('#f1').value,baud:+$('#baud').value}, payload_txt:txt};
+  const blob=new Blob([JSON.stringify(pkt,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='packet.asinpkt'; a.click();
+  $('#pktOut').value=JSON.stringify(pkt,null,2);
+  try{ const maybe=JSON.parse(txt); if(maybe.truth_sha256){ $('#truthHex').value=maybe.truth_sha256; } }catch{}
+};
+$('#importPkt').onchange = async (e)=>{
+  const f=e.target.files[0]; if(!f) return;
+  const txt=await f.text(); $('#pktOut').value=txt;
+  try{ const obj=JSON.parse(txt); if(obj.payload_txt){ $('#payload').value=obj.payload_txt; try{ const maybe=JSON.parse(obj.payload_txt); if(maybe.truth_sha256){ $('#truthHex').value=maybe.truth_sha256; } }catch{} } }catch{}
+};
+
+// ---------- Truth Check (format only) ----------
+$('#checkTruth').onclick = ()=>{
+  const th=($('#truthHex').value||'').trim().toLowerCase();
+  const el=$('#truthStatus');
+  if(!th || !/^[0-9a-f]{64}$/.test(th)){ el.textContent='no/invalid hex'; el.className='status bad'; return; }
+  el.textContent='looks like valid SHA-256 (64 hex). Use Truth Seal Pro to verify bundle.'; el.className='status ok';
+};
+
+})();
+</script>
+</body>
+</html>

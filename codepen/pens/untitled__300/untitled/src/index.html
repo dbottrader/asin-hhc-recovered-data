@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASIN • Device #6 — Spiral Crop Disk Composer</title>
+  <style>
+    :root {
+      --bg:#071227;
+      --line:#203356;
+      --ink:#9fc7dd;
+      --mut:#7d9cb8;
+    }
+    body {
+      margin:0;
+      background:radial-gradient(circle at 50% 50%, #0a1226, #060b18);
+      color:var(--ink);
+      font:500 15px/1.6 system-ui,Segoe UI,Roboto,sans-serif;
+    }
+    h1 {font-size:1.2rem;color:#fff;padding:12px;}
+    .panel {
+      max-width:800px;
+      margin:20px auto;
+      background:#0b1730;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 8px 20px rgba(0,0,0,.5);
+    }
+    input,textarea,button {
+      font:inherit;
+      padding:6px 10px;
+      margin:5px 0;
+      border-radius:6px;
+      border:1px solid var(--line);
+      background:#071227;
+      color:var(--ink);
+    }
+    button {cursor:pointer;background:#112330;}
+    button:hover {background:#16344c;}
+    #spiralCanvas {background:#000;border:1px solid #223;width:100%;height:400px;}
+    /* Binary <-> ASCII Panel */
+    #asin-bits-panel {
+      margin-top:12px;
+      padding:12px;
+      border:1px dashed #335;
+      border-radius:10px;
+      background:#0d1a2f;
+    }
+    #asin-bits-panel h3 {margin:0 0 6px;font-size:0.95rem;color:#9fe2ff;}
+    #asin-bits-panel textarea {
+      width:100%;min-height:60px;margin-bottom:8px;
+      background:#020d1f;color:#9fe2ff;
+    }
+    #asin-bits-panel button {margin-right:6px;}
+  </style>
+</head>
+<body>
+  <h1>ASIN • Device #6 — Spiral Crop Disk Composer</h1>
+  <div class="panel">
+    <!-- INPUT -->
+    <label for="device6_input">Message (ASCII or binary “0101…”)</label>
+    <textarea id="device6_input" placeholder="Type text or paste binary…"></textarea>
+
+    <!-- Binary <-> ASCII Converter Panel -->
+    <div id="asin-bits-panel">
+      <h3>Binary ⇄ ASCII Converter</h3>
+      <textarea id="ab_text" placeholder="ASCII text here..."></textarea>
+      <textarea id="ab_bits" placeholder="Binary here (0100 1001)…"></textarea>
+      <div>
+        <button id="ab_toBits">Encode → Binary</button>
+        <button id="ab_toTxt">Decode → Text</button>
+        <button id="ab_clear">Clear</button>
+      </div>
+    </div>
+
+    <!-- Spiral Composer Canvas -->
+    <h3>Spiral Composer</h3>
+    <canvas id="spiralCanvas"></canvas>
+    <div>
+      <button id="render">Render</button>
+      <button id="exportPNG">Export PNG</button>
+    </div>
+  </div>
+
+  <script>
+    // Binary <-> ASCII functions
+    function textToBinary(txt) {
+      return txt.split('').map(c => c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ');
+    }
+    function binaryToText(bin) {
+      return bin.replace(/[^01]/g,'').match(/.{1,8}/g)
+        ?.map(b=>String.fromCharCode(parseInt(b,2))).join('') || '';
+    }
+
+    // Setup converter panel
+    const txtBox=document.getElementById('ab_text');
+    const bitBox=document.getElementById('ab_bits');
+    document.getElementById('ab_toBits').onclick=()=>{
+      bitBox.value=textToBinary(txtBox.value);
+      syncToMain(bitBox.value);
+    };
+    document.getElementById('ab_toTxt').onclick=()=>{
+      txtBox.value=binaryToText(bitBox.value);
+      syncToMain(bitBox.value);
+    };
+    document.getElementById('ab_clear').onclick=()=>{
+      txtBox.value='';bitBox.value='';document.getElementById('device6_input').value='';
+    };
+
+    // Sync panel <-> main input
+    const mainInput=document.getElementById('device6_input');
+    function syncToMain(val){ mainInput.value=val; }
+    mainInput.addEventListener('input',()=>{
+      const v=mainInput.value.trim();
+      if(/^[01 ]+$/.test(v)){ bitBox.value=v; txtBox.value=binaryToText(v); }
+      else { txtBox.value=v; bitBox.value=textToBinary(v); }
+    });
+
+    // Spiral renderer
+    const canvas=document.getElementById('spiralCanvas');
+    const ctx=canvas.getContext('2d');
+    function resize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight;}
+    resize();window.onresize=resize;
+
+    function renderSpiral(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const bits=bitBox.value.replace(/[^01]/g,'');
+      const cx=canvas.width/2,cy=canvas.height/2;
+      const step=6,turn=20;
+      ctx.beginPath();ctx.strokeStyle='#0f9';ctx.lineWidth=2;
+      let angle=0,r=10;
+      for(let i=0;i<bits.length;i++){
+        ctx.strokeStyle=bits[i]==='1'?'#0f9':'#09f';
+        ctx.beginPath();
+        ctx.arc(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r,3,0,2*Math.PI);
+        ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+        angle+=step*Math.PI/180;r+=turn/360;
+      }
+    }
+
+    document.getElementById('render').onclick=renderSpiral;
+    document.getElementById('exportPNG').onclick=()=>{
+      const url=canvas.toDataURL("image/png");
+      const a=document.createElement('a');a.href=url;a.download="spiral.png";a.click();
+    };
+  </script>
+</body>
+</html><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>

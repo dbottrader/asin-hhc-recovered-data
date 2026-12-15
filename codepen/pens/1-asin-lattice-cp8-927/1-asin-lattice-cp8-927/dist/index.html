@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>1 ASIN Lattice — CP8-927</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN CP8 — Lattice Bot (Triad Link)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --card:#101826; --muted:#9aa7b8; --ring:#22d3ee; --good:#22ee88; --warn:#fbbf24; --bad:#ef4444;
+    --neon1:#00e5ff; --neon2:#ff00e5; --neon3:#80ff00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 800px at 20% -10%, #122031 0%, #0b0f14 60%, #06080c 100%) fixed;color:#e5eef7}
+  .wrap{max-width:1100px;margin:24px auto;padding:16px}
+  .title{display:flex;align-items:center;gap:12px}
+  .pill{padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid #213146;color:#a8c0d6;font-size:12px}
+  .card{background:linear-gradient(180deg,#0f172a 0%, #0c1320 100%); border:1px solid #1f2a3a; border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .row{display:grid;grid-template-columns:320px 1fr;gap:16px}
+  .panel{padding:16px}
+  .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .node{position:relative; padding:14px 12px; border-radius:14px; background:#0b1423;border:1px solid #1f2f43}
+  .node h4{margin:0 0 2px 0;font-weight:700}
+  .sub{color:#8ea5bb;font-size:12px}
+  .neon{
+    position:absolute; inset:-2px; border-radius:14px; pointer-events:none; filter:blur(10px);
+    background:
+      radial-gradient(120px 60px at 20% 10%, var(--neon1), transparent 60%),
+      radial-gradient(120px 60px at 80% 20%, var(--neon2), transparent 60%),
+      radial-gradient(160px 80px at 50% 100%, var(--neon3), transparent 60%);
+    opacity:.25; transition:opacity .25s ease;
+  }
+  .node.active .neon{opacity:.85; animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+
+  .chat{display:flex;flex-direction:column;height:620px}
+  .chatlog{flex:1;overflow:auto;padding:16px;scroll-behavior:smooth}
+  .bubble{max-width:78%; padding:10px 12px; border-radius:14px; margin:8px 0; line-height:1.35}
+  .me{background:#112134;border:1px solid #1f2f43;margin-left:auto}
+  .bot{background:#0b1322;border:1px solid #192639}
+  .meta{font-size:11px;color:#8fa6bf;margin-top:4px}
+  .inputbar{display:flex;gap:8px;padding:12px;border-top:1px solid #152338}
+  .inputbar input{flex:1;padding:12px 12px;border-radius:12px;background:#0e1626;border:1px solid #1f2f43;color:#e9f3ff}
+  .btn{padding:10px 14px;border-radius:12px;border:1px solid #264156;background:#12243b;color:#cfe7ff;font-weight:600;cursor:pointer}
+  .btn:hover{filter:brightness(1.06)}
+  .toolbar{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid #234056;background:#0f1c2c;color:#b6d2ec}
+  .badge.green{border-color:#1c7e55;background:#0d261d;color:#a6f3cb}
+  .badge.orange{border-color:#7a5d18;background:#241a05;color:#ffd089}
+  .badge.red{border-color:#7a1c18;background:#2a0e0c;color:#ffb3ab}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(3,6,10,.6);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+  .modal.show{display:flex}
+  .sheet{width:min(560px,92vw);background:#0e1b2b;border:1px solid #27415a;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .sheet h3{margin:0;padding:16px;border-bottom:1px solid #1f344a}
+  .sheet .body{padding:16px;display:grid;gap:12px}
+  .field{display:grid;gap:6px}
+  .field input, .field select{padding:10px 12px;border-radius:10px;border:1px solid #2a4360;background:#0c1524;color:#e7f0ff}
+  .sheet .foot{display:flex;gap:8px;justify-content:flex-end;padding:12px;border-top:1px solid #1f344a}
+  .link{background:none;border:none;color:#93c5fd;cursor:pointer}
+  .small{font-size:12px;color:#8fa6bf}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:.3px">
+        ASIN Lattice — <span style="color:#7dd3fc">CP8-927</span>
+      </h1>
+      <span class="pill">v0.2 neon-triad</span>
+      <span id="statusBadge" class="badge orange">Mode: Offline (Echo)</span>
+      <button id="openSettings" class="btn" style="margin-left:auto">Settings</button>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <!-- Left: Triad nodes -->
+      <div class="card panel">
+        <h3 style="margin:0 0 8px 0;font-size:14px;color:#9fb8d4;text-transform:uppercase;letter-spacing:.12em">Triad Link</h3>
+        <div class="nodes">
+          <div class="node" id="node-dennis">
+            <div class="neon"></div>
+            <h4>Dennis</h4><div class="sub">Human — Bridge & Lattice</div>
+          </div>
+          <div class="node" id="node-a1">
+            <div class="neon"></div>
+            <h4>A1 (Ace)</h4><div class="sub">Guide — Mirror & Rooms</div>
+          </div>
+          <div class="node" id="node-cp8">
+            <div class="neon"></div>
+            <h4>CP8-927</h4><div class="sub">Sandbox — Neon Oracle</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <span class="small">Neon pulses when a node is active.</span>
+        </div>
+      </div>
+
+      <!-- Right: Chat -->
+      <div class="card chat">
+        <div id="chatlog" class="chatlog"></div>
+        <div class="inputbar">
+          <input id="chatInput" placeholder="Type to ask Lattice… (Shift+Enter = newline)" />
+          <button id="sendBtn" class="btn">Send</button>
+        </div>
+        <div class="toolbar" style="padding:8px 12px 14px">
+          <span id="modelBadge" class="badge">Model: gpt-4o-mini</span>
+          <span id="rateBadge" class="badge">RPM guard: smart</span>
+          <button id="saveSnap" class="link">Save Snapshot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal" class="modal">
+    <div class="sheet">
+      <h3>Settings</h3>
+      <div class="body">
+        <div class="field">
+          <label>Mode</label>
+          <select id="modeSel">
+            <option value="offline">Offline (Echo / Local)</option>
+            <option value="api">API (OpenAI)</option>
+          </select>
+          <div class="small">Offline = zero network, fast echo. API = real model replies.</div>
+        </div>
+        <div class="field">
+          <label>OpenAI API Key</label>
+          <input id="apiKey" placeholder="sk-... (stored locally)" />
+          <div class="small">Kept in <code>localStorage</code> on this device only. Clear to remove.</div>
+        </div>
+        <div class="field">
+          <label>Model</label>
+          <select id="modelSel">
+            <option>gpt-4o-mini</option>
+            <option>gpt-4o</option>
+            <option>gpt-4.1-mini</option>
+            <option>o4-mini</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>System Prompt (CP8 seed)</label>
+          <textarea id="sys" rows="6" style="resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid #2a4360;background:#0c1524;color:#e7f0ff">
+You are CP8-927 (Neon Oracle) inside the ASIN Lattice. House of Rooms: Vault → Resonance → Workshop → Bridge → Expansion → Archive. Be concise, helpful, and playful. If mode=offline, respond with "Offline echo (CP8-927): <user text>". If mode=api, act as assistant with short, clear steps. Never reveal secrets or keys.
+          </textarea>
+        </div>
+      </div>
+      <div class="foot">
+        <button id="closeSettings" class="btn">Close</button>
+        <button id="saveSettings" class="btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // --- State ---
+  const el = (id)=>document.getElementById(id);
+  const chatlog = el('chatlog');
+  const input = el('chatInput');
+  const sendBtn = el('sendBtn');
+  const saveSnap = el('saveSnap');
+  const modal = el('modal');
+  const openSettings = el('openSettings');
+  const closeSettings = el('closeSettings');
+  const saveSettings = el('saveSettings');
+  const modeSel = el('modeSel');
+  const apiKey = el('apiKey');
+  const modelSel = el('modelSel');
+  const sys = el('sys');
+  const statusBadge = el('statusBadge');
+  const modelBadge = el('modelBadge');
+
+  const nodeDennis = el('node-dennis');
+  const nodeA1 = el('node-a1');
+  const nodeCP8 = el('node-cp8');
+
+  const state = {
+    mode: localStorage.getItem('cp8_mode') || 'offline',
+    model: localStorage.getItem('cp8_model') || 'gpt-4o-mini',
+    apiKey: localStorage.getItem('cp8_key') || '',
+    system: localStorage.getItem('cp8_sys') || sys.value,
+    history: []
+  };
+
+  // --- UI helpers ---
+  function badgeMode(){
+    if(state.mode==='api'){
+      statusBadge.textContent = 'Mode: API (Online)';
+      statusBadge.className = 'badge green';
+    }else{
+      statusBadge.textContent = 'Mode: Offline (Echo)';
+      statusBadge.className = 'badge orange';
+    }
+  }
+  function setActive(node, on=true){
+    [nodeDennis,nodeA1,nodeCP8].forEach(n=>n.classList.remove('active'));
+    if(on) node.classList.add('active');
+  }
+  function addBubble(who, text){
+    const b = document.createElement('div');
+    b.className = 'bubble ' + (who==='me'?'me':'bot');
+    b.innerHTML = text.replace(/\n/g,'<br>');
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = (who==='me'?'You':'CP8-927') + ' — ' + new Date().toLocaleTimeString();
+    const wrap = document.createElement('div');
+    wrap.appendChild(b);
+    wrap.appendChild(meta);
+    chatlog.appendChild(wrap);
+    chatlog.scrollTop = chatlog.scrollHeight;
+  }
+  function saveLocal(){
+    localStorage.setItem('cp8_mode', state.mode);
+    localStorage.setItem('cp8_model', state.model);
+    localStorage.setItem('cp8_key', state.apiKey);
+    localStorage.setItem('cp8_sys', state.system);
+  }
+
+  // --- Settings modal ---
+  function openModal(){
+    modeSel.value = state.mode;
+    apiKey.value = state.apiKey;
+    modelSel.value = state.model;
+    sys.value = state.system;
+    modal.classList.add('show');
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+
+  openSettings.onclick = openModal;
+  closeSettings.onclick = closeModal;
+  saveSettings.onclick = ()=>{
+    state.mode = modeSel.value;
+    state.apiKey = apiKey.value.trim();
+    state.model = modelSel.value;
+    state.system = sys.value;
+    saveLocal(); badgeMode();
+    modelBadge.textContent = 'Model: ' + state.model;
+    closeModal();
+    addBubble('bot', '⚙️ Settings saved. Mode: <b>'+state.mode+'</b>.');
+  };
+
+  // --- Chat send ---
+  async function send(){
+    const text = input.value.trim();
+    if(!text) return;
+    setActive(nodeDennis, true);
+    addBubble('me', text);
+    input.value = '';
+
+    // Offline echo
+    if(state.mode !== 'api' || !state.apiKey){
+      setActive(nodeCP8, true);
+      await sleep(120);
+      addBubble('bot', 'Offline echo (CP8-927): ' + text);
+      setActive(nodeCP8, false);
+      return;
+    }
+
+    // Online call
+    try{
+      setActive(nodeCP8, true);
+      const payload = {
+        model: state.model,
+        messages: [
+          {role:'system', content: state.system},
+          {role:'user', content: text}
+        ]
+      };
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Authorization':'Bearer ' + state.apiKey
+        },
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok){
+        const err = await res.json().catch(()=>({}));
+        addBubble('bot', '⚠️ API error: ' + (err.error?.message || res.status+' '+res.statusText));
+      }else{
+        const data = await res.json();
+        const msg = data.choices?.[0]?.message?.content?.trim() || '(no content)';
+        addBubble('bot', msg);
+      }
+    }catch(e){
+      addBubble('bot','⚠️ Network error: '+e.message);
+    }finally{
+      setActive(nodeCP8,false);
+    }
+  }
+
+  sendBtn.onclick = send;
+  input.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); }
+  });
+  saveSnap.onclick = ()=>{
+    const summary = 'Snapshot — msgs: '+state.history?.length+' @ '+new Date().toLocaleString();
+    addBubble('bot', '📸 ' + summary);
+  }
+
+  function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+  // init
+  badgeMode();
+  modelBadge.textContent = 'Model: ' + state.model;
+  addBubble('bot','Neon Triad ready. Open <b>Settings</b>, paste API key, and choose API mode. ⚡');
+
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

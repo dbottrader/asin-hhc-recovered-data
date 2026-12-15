@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN Codex — Network Expansion Unity • AVB Wallet • 432×n</title>
+
+<style>
+
+  :root{--bg:#0b0b0c;--fg:#f2f3f5;--mut:#aeb2bc;--card:#141518;--line:#2a2c33;--link:#9bd1ff}
+
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:24px}
+
+  h1{font-size:22px;margin:0 0 8px} h2{font-size:18px;margin:0 0 8px} .lead{color:var(--mut);margin:0 0 18px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+  label{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
+
+  input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1013;color:var(--fg);outline:none}
+
+  textarea{min-height:98px;resize:vertical} .row{display:flex;gap:10px}.row>*{flex:1}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1b1d22;color:var(--fg);cursor:pointer;font-weight:600}
+
+  .btn:hover{filter:brightness(1.05)} .btn.ghost{background:transparent}
+
+  .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .right{margin-left:auto}
+
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0f1013;padding:4px 6px;border-radius:6px;border:1px solid var(--line)}
+
+  .table{width:100%;border-collapse:collapse;margin-top:10px}.table th,.table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+
+  .table th{color:var(--mut);text-align:left;font-weight:600}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+
+  .pill{font-size:11px;color:#d1d5db;background:#0f1013;border:1px solid var(--line);padding:3px 6px;border-radius:999px}
+
+  .small{font-size:12px;color:var(--mut)} .divider{height:1px;background:var(--line);margin:12px 0}
+
+  .status{font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+
+  .status.ok{color:#b7f5bf;border-color:#264b2b;background:#0d1a10}
+
+  .status.bad{color:#ffc3c3;border-color:#4b2626;background:#1a0d0d}
+
+  a{color:var(--link)} .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+  .tab{padding:8px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer}.tab.active{background:#1b1d22}
+
+  .hidden{display:none!important}
+
+  canvas.scope{width:100%;height:120px;background:#0b0c10;border-radius:12px;border:1px solid var(--line)}
+
+  #canvasGeo{width:100%;height:300px;background:#0b0c10;border-radius:12px;border:1px solid var(--line)}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <h1>AISN Codex — Network Expansion Unity</h1>
+
+  <p class="lead">Auditory–Visual Binary model • Harmonic Gate (432×n) • Seeds • <strong>AVB Wallet</strong> • BTC→HHC • Wallet→WAV</p>
+
+  <!-- Tabs (Index is default active) -->
+
+  <div class="tabs">
+
+    <div class="tab active" data-pane="index">Index</div>
+
+    <div class="tab" data-pane="codex">Codex</div>
+
+    <div class="tab" data-pane="seeds">Seed Vault</div>
+
+    <div class="tab" data-pane="wallet">Wallet</div>
+
+    <div class="tab" data-pane="about">About</div>
+
+  </div>
+
+  <!-- INDEX -->
+
+  <div id="pane-index">
+
+    <div class="card">
+
+      <h2 style="margin:0 0 10px">Welcome to the Index</h2>
+
+      <p class="small">Create, navigate, and contribute. The index is <em>alive</em>—it grows with entries, seeds, and donations.</p>
+
+      <div class="flex" style="margin-top:8px">
+
+        <button class="btn" id="ixNewEntry">➕ New Entry</button>
+
+        <button class="btn" id="ixNewSeed">🌱 Submit Seed</button>
+
+        <button class="btn" id="ixDonate">⚡ Donate (BTC → HHC)</button>
+
+        <button class="btn ghost" id="ixAbout">❓ Learn</button>
+
+        <span class="right pill">Auditory-Visual Binary Wallet</span>
+
+      </div>
+
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+
+      <div class="card">
+
+        <h2 style="margin:0 0 8px">Global Search</h2>
+
+        <div class="row">
+
+          <div><label for="ixQuery">Search entries, seeds, contributions</label><input id="ixQuery" type="text" placeholder="try: Wiltshire, pentagram, @handle, TXID…" /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="ixClear">Clear</button></div>
+
+        </div>
+
+        <div id="ixResults" style="margin-top:10px"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h2 style="margin:0 0 8px">Activity Overview</h2>
+
+        <table class="table"><tbody>
+
+          <tr><td>Entries</td><td class="mono" id="ixCountEntries">0</td></tr>
+
+          <tr><td>Seeds</td><td class="mono" id="ixCountSeeds">0</td></tr>
+
+          <tr><td>Contributions</td><td class="mono" id="ixCountContribs">0</td></tr>
+
+          <tr><td>HHC Balance</td><td class="mono" id="ixBal">0</td></tr>
+
+        </tbody></table>
+
+        <div class="divider"></div>
+
+        <div class="flex">
+
+          <button class="btn ghost" id="ixExportAll">Export Everything</button>
+
+          <span class="small">Downloads entries, seeds, wallet (JSON) in one click.</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CODEX -->
+
+  <div id="pane-codex" class="hidden">
+
+    <div class="card" id="holoCard">
+
+      <div class="flex" style="align-items:center">
+
+        <div><div class="small">Hologram Output (selected entry)</div><div id="selMeta" class="small">No entry selected.</div></div>
+
+        <span class="right status" id="harmStatus">Harmonic: —</span>
+
+      </div>
+
+      <div class="row" style="margin-top:10px">
+
+        <div style="flex:2">
+
+          <canvas id="canvasGeo" width="800" height="300"></canvas>
+
+          <div class="row" style="margin-top:10px">
+
+            <div><div class="small">Oscilloscope</div><canvas id="scope" class="scope" width="380" height="120"></canvas></div>
+
+            <div><div class="small">Spectrum (FFT)</div><canvas id="spectrum" class="scope" width="380" height="120"></canvas></div>
+
+          </div>
+
+        </div>
+
+        <div style="flex:1">
+
+          <div class="small" style="margin-bottom:6px">Frequency Program</div>
+
+          <div id="freqList" class="mono small" style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px"></div>
+
+          <div class="flex" style="margin-top:10px">
+
+            <button class="btn" id="btnPlay">Play</button>
+
+            <button class="btn ghost" id="btnStop">Stop</button>
+
+            <button class="btn ghost" id="btnExportEntries">Export Entries</button>
+
+            <label class="btn" for="fileImportEntries">Import</label>
+
+            <input id="fileImportEntries" type="file" accept=".json,application/json" style="display:none" />
+
+          </div>
+
+          <div class="small" style="margin-top:8px">Gate: tones must be integer multiples of <span class="kbd">432 Hz</span>.</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>Add / Update Entry</h2>
+
+        <div class="row">
+
+          <div><label for="date">Date</label><input id="date" type="date" /></div>
+
+          <div><label for="place">Place</label><input id="place" type="text" placeholder="Hackpen Hill, Wiltshire" /></div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label for="motif">Motif / Geometry</label><input id="motif" type="text" placeholder="Quintuplet within ring" /></div>
+
+          <div><label for="source">Source (optional)</label><input id="source" type="url" placeholder="https://…" /></div>
+
+        </div>
+
+        <div><label for="message">Message / Decode</label><textarea id="message"></textarea></div>
+
+        <div class="flex" style="margin-top:12px">
+
+          <button class="btn" id="btnAdd">Save Entry</button>
+
+          <button class="btn ghost" id="btnClear">Clear</button>
+
+          <span class="right small">Key A = Year(11b).Month(4b).Day(5b)</span>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+
+          <div><label>Generated Key A</label><input id="keyA" type="text" readonly class="mono" /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="btnCopyKeyA">Copy Key A</button></div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="flex" style="align-items:center;gap:8px">
+
+          <input id="autoLC" type="checkbox" />
+
+          <label for="autoLC" class="small">Auto-fill Key B from Date (GMT 584,283)</label>
+
+          <button class="btn ghost" id="btnCalcLC">Compute Now</button>
+
+        </div>
+
+        <h4 style="margin:6px 0 8px">Mayan Long Count → Key B</h4>
+
+        <div class="row">
+
+          <div><label for="baktun">Baktun</label><input id="baktun" type="number" min="0" /></div>
+
+          <div><label for="katun">Katun</label><input id="katun" type="number" min="0" max="19" /></div>
+
+          <div><label for="tun">Tun</label><input id="tun" type="number" min="0" max="19" /></div>
+
+          <div><label for="uinal">Uinal</label><input id="uinal" type="number" min="0" max="17" /></div>
+
+          <div><label for="kin">Kin</label><input id="kin" type="number" min="0" max="19" /></div>
+
+        </div>
+
+        <div class="row" style="margin-top:8px">
+
+          <div><label>Generated Key B</label><input id="keyB" type="text" readonly class="mono" /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="btnCopyKeyB">Copy Key B</button></div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+
+          <label>Message → Binary (ASCII)</label>
+
+          <textarea id="msgBin" class="mono" readonly></textarea>
+
+          <div class="flex" style="margin-top:8px"><button class="btn" id="btnCopyMsg">Copy Message Binary</button></div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <div class="row" style="flex:1">
+
+          <div><label for="q">Search</label><input id="q" type="text" placeholder="Filter…" /></div>
+
+          <div>
+
+            <label for="sort">Sort</label>
+
+            <select id="sort">
+
+              <option value="dateDesc">Newest first</option>
+
+              <option value="dateAsc">Oldest first</option>
+
+              <option value="keyAAsc">Key A (asc)</option>
+
+              <option value="keyADesc">Key A (desc)</option>
+
+              <option value="keyBAsc">Key B (asc)</option>
+
+              <option value="keyBDesc">Key B (desc)</option>
+
+              <option value="placeAsc">Place (A→Z)</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <table class="table" id="table">
+
+          <thead><tr><th style="width:260px">Date / Keys</th><th>Place & Motif</th><th>Message</th><th style="width:220px">Actions</th></tr></thead>
+
+          <tbody id="tbody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px">
+
+      <h3>About the Harmonic Gate</h3>
+
+      <p class="small">Activation requires harmonic input: every tone must be an integer multiple of <span class="kbd">432 Hz</span>. Disharmonic inputs still render visuals but won’t play audio.</p>
+
+    </div>
+
+  </div>
+
+  <!-- SEED VAULT -->
+
+  <div id="pane-seeds" class="hidden">
+
+    <div class="card">
+
+      <h2>AISN Seed Vault (Contributions)</h2>
+
+      <p class="small">Paste a tiny generator that returns an array of <em>multipliers</em> (integers). Multiplied by <span class="kbd">432 Hz</span>. Example <span class="kbd">() => [1,0,2,0,3]</span> (0 = rest).</p>
+
+      <div class="row">
+
+        <div><label for="seedName">Seed name</label><input id="seedName" type="text" /></div>
+
+        <div><label for="seedAuthor">Author (optional)</label><input id="seedAuthor" type="text" /></div>
+
+      </div>
+
+      <label for="seedCode">Generator code</label>
+
+      <textarea id="seedCode" class="mono" style="min-height:140px" placeholder="() => [1,0,2,0,3,0,4]"></textarea>
+
+      <div class="flex" style="margin-top:10px">
+
+        <button class="btn" id="btnTestSeed">Test</button>
+
+        <button class="btn" id="btnSaveSeed">Save</button>
+
+        <button class="btn ghost" id="btnExportSeeds">Export Seeds</button>
+
+        <label class="btn" for="fileImportSeeds">Import Seeds</label>
+
+        <input id="fileImportSeeds" type="file" accept=".json,application/json" style="display:none" />
+
+        <span id="seedStatus" class="right status">Idle</span>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <table class="table"><thead><tr><th style="width:220px">Name</th><th>Author</th><th>Hash</th><th style="width:180px">Actions</th></tr></thead><tbody id="seedTbody"></tbody></table>
+
+    </div>
+
+  </div>
+
+  <!-- WALLET -->
+
+  <div id="pane-wallet" class="hidden">
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>Auditory-Visual Binary Wallet (Local)</h2>
+
+        <p class="small">Prototype ledger stored locally. Earn/spend credits now; later swap to <span class="kbd">HHC-Crypto</span> on-chain.</p>
+
+        <div class="row">
+
+          <div><label>Balance (HHC)</label><input id="bal" type="number" readonly /></div>
+
+          <div class="flex" style="align-items:flex-end">
+
+            <button class="btn" id="earn1">Earn +1</button>
+
+            <button class="btn" id="earn5">Earn +5</button>
+
+            <button class="btn" id="spend1">Spend −1</button>
+
+          </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <h4>AVB Ledger</h4>
+
+        <table class="table" id="ledgerTable"><thead><tr><th style="width:130px">Time</th><th>Event</th><th style="width:90px">Δ</th><th style="width:90px">New</th></tr></thead><tbody id="ledgerBody"></tbody></table>
+
+        <div class="flex" style="margin-top:10px">
+
+          <button class="btn ghost" id="clearLedger">Clear Ledger</button>
+
+          <button class="btn" id="exportLedger">Export AVB Wallet JSON</button>
+
+          <button class="btn" id="exportWalletWav">Export AVB Wallet as WAV</button>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Contribution Addresses</h2>
+
+        <div class="row">
+
+          <div><label for="addrBTC">Bitcoin Address</label><input id="addrBTC" type="text" placeholder="bc1..." /></div>
+
+          <div class="flex" style="align-items:flex-end">
+
+            <button class="btn" id="copyBTC">Copy</button>
+
+            <button class="btn" id="copyBTCURI" title="Copy bitcoin: URI">Copy URI</button>
+
+          </div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label for="addrXMR">Monero Address</label><input id="addrXMR" type="text" placeholder="4A..." /></div>
+
+          <div class="flex" style="align-items:flex-end"><button class="btn" id="copyXMR">Copy</button></div>
+
+        </div>
+
+        <p class="small">Donations are earmarked for <strong>Network Expansion Unity</strong> (hardware, dev team, schooling, network) per the allocations below.</p>
+
+      </div>
+
+      <div class="card" style="grid-column:1 / -1">
+
+        <h2>Contribute to <span id="projName">Network Expansion Unity</span> (BTC → HHC) — AVB Wallet</h2>
+
+        <div class="row">
+
+          <div><label for="mintRate">Mint rate (HHC per 1 BTC)</label><input id="mintRate" type="number" step="1" min="1" /></div>
+
+          <div><label for="contribHandle">Contributor (optional)</label><input id="contribHandle" type="text" placeholder="@handle" /></div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label for="contribBtc">Amount BTC</label><input id="contribBtc" type="number" step="0.00000001" min="0" placeholder="0.01000000" /></div>
+
+          <div><label for="contribTxid">TXID (transaction hash)</label><input id="contribTxid" type="text" placeholder="paste txid…" /></div>
+
+        </div>
+
+        <div><label for="contribNote">Note (optional)</label><input id="contribNote" type="text" placeholder="Network Expansion Unity" /></div>
+
+        <div class="flex" style="margin-top:10px">
+
+          <button class="btn" id="btnRecordContribution">Record Contribution → Mint HHC</button>
+
+          <button class="btn ghost" id="btnExportContribs">Export Contributions</button>
+
+          <span class="right status" id="contribStatus">Idle</span>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <h4>Allocations</h4>
+
+        <div class="row">
+
+          <div><label>Hardware <span id="allocHardwarePct" class="pill">40%</span></label><input id="allocHardware" type="range" min="0" max="100" value="40" /></div>
+
+          <div><label>Dev Team <span id="allocDevPct" class="pill">30%</span></label><input id="allocDev" type="range" min="0" max="100" value="30" /></div>
+
+        </div>
+
+        <div class="row">
+
+          <div><label>Schooling <span id="allocSchoolPct" class="pill">20%</span></label><input id="allocSchool" type="range" min="0" max="100" value="20" /></div>
+
+          <div><label>Network <span id="allocNetworkPct" class="pill">10%</span></label><input id="allocNetwork" type="range" min="0" max="100" value="10" /></div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <h4>Recorded Contributions</h4>
+
+        <table class="table" id="contribTable">
+
+          <thead><tr><th style="width:140px">Time</th><th>Contributor</th><th style="width:110px">BTC</th><th style="width:120px">Minted HHC</th><th>TXID</th><th style="width:120px">Note</th><th style="width:70px">Actions</th></tr></thead>
+
+          <tbody id="contribTbody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+
+  <div id="pane-about" class="hidden">
+
+    <div class="card">
+
+      <h2>What this is</h2>
+
+      <p>Holographic compiler: <em>code → resonance → geometry</em>. Entries become Keys (A+B). Harmonic gate enforces 432×n; coherent inputs can be heard and seen. Seed Vault enables community patterns.</p>
+
+      <p><strong>AVB Wallet</strong> mints HHC credits from BTC with transparent allocations and exports the wallet as a harmonic WAV (binary-to-audio).</p>
+
+      <p class="small">All data persists locally (<span class="kbd">localStorage</span>). Use the Index’s <em>Export Everything</em> for backups.</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  // ---------- Constants / Branding ----------
+
+  const $ = s => document.querySelector(s);
+
+  const STORE_KEY = 'aisn_entries_v1';
+
+  const SEED_STORE_KEY = 'aisn_seeds_v1';
+
+  const WALLET_KEY = 'aisn_wallet_v2';
+
+  const BASE = 432, STEP_MS = 240, MAX_PARTIAL = 12, GMT_CORR = 584283;
+
+  const PROJECT_NAME = 'Network Expansion Unity';
+
+  const DONATION_PURPOSE = 'Network Expansion Unity';
+
+  const DEFAULT_BTC_ADDR = '3QjY3DCNDjivBpAx8dQtG6nCvcaVN2g661';
+
+  const WAV_HEADER_TAG = 'AISN-AVB-WALLET v1\n';
+
+  // Tabs
+
+  document.querySelectorAll('.tab').forEach(t=>{
+
+    t.addEventListener('click', ()=>{
+
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+
+      t.classList.add('active');
+
+      const pane = t.getAttribute('data-pane');
+
+      ['index','codex','seeds','wallet','about'].forEach(id=> $('#pane-'+id).classList.toggle('hidden', id!==pane));
+
+      if(pane==='index') renderIndex();
+
+    });
+
+  });
+
+  // ---------- Storage ----------
+
+  const uid = () => Math.random().toString(36).slice(2)+Date.now().toString(36);
+
+  const load = k => { try{return JSON.parse(localStorage.getItem(k))||null;}catch(e){return null;} };
+
+  const save = (k,v)=> localStorage.setItem(k, JSON.stringify(v));
+
+  let items = load(STORE_KEY) || [];
+
+  let seeds = load(SEED_STORE_KEY) || [];
+
+  let wallet = load(WALLET_KEY) || {};
+
+  wallet = Object.assign({balance:0,ledger:[],addrBTC:DEFAULT_BTC_ADDR,addrXMR:'',rateHHCPerBTC:1000000,allocations:{hardware:40,dev:30,school:20,network:10},contributions:[]}, wallet||{});
+
+  save(WALLET_KEY, wallet);
+
+  // ---------- Audio + scopes ----------
+
+  let ctx=null, master=null, analyser=null, playing=false, scheduled=[], rafId=null, timeData, freqData;
+
+  function ensureAudio(){ if(ctx) return;
+
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+
+    master=ctx.createGain(); master.gain.value=0.18;
+
+    analyser=ctx.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=0.85;
+
+    timeData=new Uint8Array(analyser.fftSize); freqData=new Uint8Array(analyser.frequencyBinCount);
+
+    master.connect(analyser); analyser.connect(ctx.destination); startScopes();
+
+  }
+
+  function startScopes(){ if(rafId) return;
+
+    const sCtx=$('#scope').getContext('2d'), fCtx=$('#spectrum').getContext('2d');
+
+    const Wt=$('#scope').width,Ht=$('#scope').height,Wf=$('#spectrum').width,Hf=$('#spectrum').height;
+
+    (function loop(){ rafId=requestAnimationFrame(loop);
+
+      if(!analyser) return;
+
+      analyser.getByteTimeDomainData(timeData); sCtx.clearRect(0,0,Wt,Ht); sCtx.fillStyle='#0b0c10'; sCtx.fillRect(0,0,Wt,Ht);
+
+      sCtx.strokeStyle='#9be7ff'; sCtx.lineWidth=2; sCtx.beginPath();
+
+      for(let i=0;i<timeData.length;i++){ const x=i/(timeData.length-1)*Wt, v=(timeData[i]-128)/128, y=Ht/2+v*(Ht*0.45); i? sCtx.lineTo(x,y):sCtx.moveTo(x,y); } sCtx.stroke();
+
+      analyser.getByteFrequencyData(freqData); fCtx.clearRect(0,0,Wf,Hf); fCtx.fillStyle='#0b0c10'; fCtx.fillRect(0,0,Wf,Hf);
+
+      const barW=Wf/freqData.length*2.0; fCtx.fillStyle='#a0ffa8';
+
+      for(let i=0;i<freqData.length;i++){ const h=(freqData[i]/255)*(Hf-6), x=i*barW, y=Hf-h; fCtx.fillRect(x,y,barW-1,h); }
+
+      fCtx.strokeStyle='#242634'; fCtx.beginPath(); fCtx.moveTo(0,Hf-0.5); fCtx.lineTo(Wf,Hf-0.5); fCtx.stroke();
+
+    })();
+
+  }
+
+  function stopAll(){ playing=false; scheduled.forEach(n=>{try{n.stop()}catch(e){}}); scheduled=[]; }
+
+  function playProgram(program){
+
+    ensureAudio(); stopAll(); playing=true; let t=ctx.currentTime+0.04, step=STEP_MS/1000;
+
+    for(const f of program){
+
+      const osc=ctx.createOscillator(), env=ctx.createGain(); env.gain.value=0; osc.connect(env); env.connect(master); osc.type='sine'; osc.frequency.value=f>0?f:BASE;
+
+      env.gain.setValueAtTime(0,t); if(f>0){ env.gain.linearRampToValueAtTime(0.24,t+0.02); env.gain.linearRampToValueAtTime(0,t+step-0.02);} else { env.gain.setValueAtTime(0, t+step-0.02); }
+
+      osc.start(t); osc.stop(t+step); scheduled.push(osc); t+=step;
+
+    }
+
+    setTimeout(()=> playing=false, program.length*step*1000+60);
+
+  }
+
+  // ---------- Keys / utilities ----------
+
+  const pad=(b,l)=>b.padStart(l,'0'); const toBin=n=>(n>>>0).toString(2);
+
+  function keyAFromDate(ds){ if(!ds) return ''; const d=new Date(ds+'T00:00:00'); if(isNaN(d)) return ''; const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,day=d.getUTCDate(); return `${pad(toBin(y),11)}.${pad(toBin(m),4)}.${pad(toBin(day),5)}`; }
+
+  function keyBFromLongCount({baktun,katun,tun,uinal,kin}){ const p=[baktun,katun,tun,uinal,kin].map(x=>x===''||x==null?null:Number(x)); if(p.every(v=>v===null||Number.isNaN(v))) return ''; const clip=(v,min,max)=>Number.isFinite(v)?Math.max(min,max!=null?Math.min(max,v):v):0; const b=clip(p[0],0),k=clip(p[1],0,19),t=clip(p[2],0,19),u=clip(p[3],0,17),ki=clip(p[4],0,19); return [b,k,t,u,ki].map(n=>(n>>>0).toString(2)).join('.'); }
+
+  const asciiToBinary = str => Array.from(new TextEncoder().encode(str)).map(b=>b.toString(2).padStart(8,'0')).join(' ');
+
+  const escapeHtml = s => (s||'').replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+
+  const escapeAttr = s => (s||'').replace(/"/g,'&quot;');
+
+  function gregorianToJDN(y,m,d){ const a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3; return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045; }
+
+  function jdnToLongCount(jdn){ let days=jdn-GMT_CORR; if(days<0) days=0; const baktun=Math.floor(days/144000); days%=144000; const katun=Math.floor(days/7200); days%=7200; const tun=Math.floor(days/360); days%=360; const uinal=Math.floor(days/20); const kin=days%20; return {baktun,katun,tun,uinal,kin}; }
+
+  const longCountFromDateStr = ds => { if(!ds) return null; const dt=new Date(ds+'T00:00:00'); if(isNaN(dt)) return null; const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate(); return jdnToLongCount(gregorianToJDN(y,m,d)); };
+
+  function buildProgram(rec){ const bits=( (rec.keyA||'')+(rec.keyB||'') ).replace(/[^\d]/g,''); let k=1, program=[]; for(const ch of bits){ program.push(ch==='1'? BASE*k : 0); if(ch==='1') k=(k%MAX_PARTIAL)+1; } if(!program.length) program=[BASE,0,BASE*2,0]; return program; }
+
+  function isHarmonic(program){ const eps=1e-6; for(const f of program){ if(f===0) continue; if(Math.abs(f/BASE - Math.round(f/BASE))>eps) return false; } return true; }
+
+  function renderGeometry(rec){
+
+    const c=$('#canvasGeo'), g=c.getContext('2d'), W=c.width,H=c.height; g.clearRect(0,0,W,H);
+
+    g.strokeStyle='#242634'; g.lineWidth=1; for(let x=0;x<=W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()} for(let y=0;y<=H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+
+    const cx=W/2, cy=H/2; const bitsA=(rec.keyA||'').replace(/\./g,''), bitsB=(rec.keyB||'').replace(/\./g,''); const ones=(bitsA+bitsB).split('').filter(b=>b==='1').length;
+
+    const rings=(rec.keyA||'').split('.')[1]?.split('').filter(b=>b==='1').length||1;
+
+    g.strokeStyle='#4550ff'; for(let i=1;i<=rings;i++){ g.beginPath(); g.arc(cx,cy,30+i*18,0,Math.PI*2); g.stroke(); }
+
+    const spokes=Math.max(6,ones||6); g.strokeStyle='#8be9ff';
+
+    for(let i=0;i<spokes;i++){ const ang=(i/spokes)*Math.PI*2, r1=18, r2=Math.min(W,H)/2-12; g.beginPath(); g.moveTo(cx+r1*Math.cos(ang),cy+r1*Math.sin(ang)); g.lineTo(cx+r2*Math.cos(ang),cy+r2*Math.sin(ang)); g.stroke(); }
+
+    const yBits=(rec.keyA||'').split('.')[0]||'', dBits=(rec.keyA||'').split('.')[2]||''; const a=Math.max(1,yBits.replace(/[^1]/g,'').length)%9+1, b=Math.max(1,dBits.replace(/[^1]/g,'').length)%9+1, R=Math.min(W,H)/3;
+
+    g.strokeStyle='#a0ffa8'; g.lineWidth=2; g.beginPath(); for(let t=0;t<=Math.PI*2*4;t+=0.01){ const x=cx+R*Math.sin(a*t), y=cy+R*Math.sin(b*t+Math.PI/2); t? g.lineTo(x,y):g.moveTo(x,y); } g.stroke();
+
+  }
+
+  function updateHologram(rec){
+
+    if(!rec){ $('#selMeta').textContent='No entry selected.'; $('#freqList').textContent=''; $('#harmStatus').textContent='Harmonic: —'; $('#harmStatus').className='status'; return; }
+
+    $('#selMeta').textContent=`${rec.date} • ${rec.place} • ${rec.motif}`; renderGeometry(rec);
+
+    const program=buildProgram(rec), ok=isHarmonic(program);
+
+    $('#harmStatus').textContent = ok? 'Harmonic: OK (432×n)': 'Harmonic: BLOCKED'; $('#harmStatus').className='status '+(ok?'ok':'bad');
+
+    $('#freqList').innerHTML=program.map((f,i)=> f>0? `${i.toString().padStart(2,'0')}: ${f.toFixed(2)} Hz` : `${i.toString().padStart(2,'0')}: (rest)`).join('<br/>');
+
+  }
+
+  // ---------- Table / entries ----------
+
+  let selectedId=null, editId=null;
+
+  function render(){
+
+    const q=($('#q')?.value||'').toLowerCase(), sort=$('#sort')?.value||'dateDesc';
+
+    let view=items.filter(x=>[x.date,x.keyA||'',x.keyB||'',x.place,x.motif,x.message].join(' ').toLowerCase().includes(q));
+
+    view.sort((a,b)=> sort==='dateDesc'? (b.date||'').localeCompare(a.date||'')
+
+      : sort==='dateAsc'? (a.date||'').localeCompare(b.date||'')
+
+      : sort==='keyAAsc'? (a.keyA||'').localeCompare(b.keyA||'')
+
+      : sort==='keyADesc'? (b.keyA||'').localeCompare(a.keyA||'')
+
+      : sort==='keyBAsc'? (a.keyB||'').localeCompare(b.keyB||'')
+
+      : sort==='keyBDesc'? (b.keyB||'').localeCompare(a.keyB||'')
+
+      : (a.place||'').localeCompare(b.place||''));
+
+    $('#tbody').innerHTML=view.map(x=>`
+
+      <tr>
+
+        <td><div class="mono">${x.date}</div><div class="mono" style="margin-top:6px"><span class="pill">A</span> ${x.keyA||''}</div>${x.keyB?`<div class="mono" style="margin-top:6px"><span class="pill">B</span> ${x.keyB}</div>`:''}</td>
+
+        <td><div><strong>${escapeHtml(x.place)}</strong></div><div class="small">${escapeHtml(x.motif)}</div>${x.source?`<div class="small"><a class="pill" href="${escapeAttr(x.source)}" target="_blank">source</a></div>`:''}</td>
+
+        <td>${escapeHtml(x.message)}</td>
+
+        <td>
+
+          <div class="flex" style="gap:6px;flex-wrap:wrap">
+
+            <button class="btn" data-act="viz" data-id="${x.id}">Visualize</button>
+
+            <button class="btn" data-act="play" data-id="${x.id}">Play</button>
+
+            <button class="btn ghost" data-act="copyA" data-id="${x.id}">Copy A</button>
+
+            ${x.keyB?`<button class="btn ghost" data-act="copyB" data-id="${x.id}">Copy B</button>`:''}
+
+            <button class="btn ghost" data-act="edit" data-id="${x.id}">Edit</button>
+
+            <button class="btn ghost" data-act="del" data-id="${x.id}">Delete</button>
+
+          </div>
+
+        </td>
+
+      </tr>`).join('');
+
+    $('#tbody').querySelectorAll('button').forEach(b=>{
+
+      const id=b.getAttribute('data-id'), act=b.getAttribute('data-act');
+
+      b.onclick=()=>{ const rec=items.find(r=>r.id===id); if(!rec) return;
+
+        if(act==='viz'){ selectedId=rec.id; updateHologram(rec); window.scrollTo({top:0,behavior:'smooth'}); }
+
+        if(act==='play'){ const p=buildProgram(rec); if(!isHarmonic(p)) return alert('Disharmonic input blocked.'); selectedId=rec.id; updateHologram(rec); playProgram(p); window.scrollTo({top:0,behavior:'smooth'}); }
+
+        if(act==='copyA') navigator.clipboard.writeText(rec.keyA||'');
+
+        if(act==='copyB') navigator.clipboard.writeText(rec.keyB||'');
+
+        if(act==='edit'){ editId=rec.id; $('#date').value=rec.date; $('#place').value=rec.place; $('#motif').value=rec.motif; $('#source').value=rec.source||''; $('#message').value=rec.message;
+
+          $('#baktun').value=rec.longCount?.baktun??''; $('#katun').value=rec.longCount?.katun??''; $('#tun').value=rec.longCount?.tun??''; $('#uinal').value=rec.longCount?.uinal??''; $('#kin').value=rec.longCount?.kin??''; refreshComputed(); }
+
+        if(act==='del'){ if(confirm('Delete this entry?')){ items=items.filter(r=>r.id!==id); save(STORE_KEY,items); render(); } }
+
+      };
+
+    });
+
+  }
+
+  function refreshComputed(){
+
+    $('#keyA').value = keyAFromDate($('#date').value);
+
+    if($('#autoLC').checked){ const lc=longCountFromDateStr($('#date').value); if(lc) applyLC(lc); }
+
+    $('#keyB').value = keyBFromLongCount({baktun:$('#baktun').value,katun:$('#katun').value,tun:$('#tun').value,uinal:$('#uinal').value,kin:$('#kin').value});
+
+    $('#msgBin').value = asciiToBinary($('#message').value||'');
+
+  }
+
+  const applyLC = lc => { $('#baktun').value=lc.baktun; $('#katun').value=lc.katun; $('#tun').value=lc.tun; $('#uinal').value=lc.uinal; $('#kin').value=lc.kin; };
+
+  ['input','change','keyup'].forEach(ev=> ['#date','#message','#baktun','#katun','#tun','#uinal','#kin'].forEach(sel=> document.querySelector(sel).addEventListener(ev,refreshComputed)));
+
+  $('#btnCalcLC').onclick=()=>{ const lc=longCountFromDateStr($('#date').value); if(lc){ applyLC(lc); refreshComputed(); } };
+
+  $('#btnCopyKeyA').onclick=()=> navigator.clipboard.writeText($('#keyA').value||'');
+
+  $('#btnCopyKeyB').onclick=()=> navigator.clipboard.writeText($('#keyB').value||'');
+
+  $('#btnCopyMsg').onclick=()=> navigator.clipboard.writeText($('#msgBin').value||'');
+
+  $('#btnClear').onclick=()=>{ editId=null; ['#date','#place','#motif','#source','#message'].forEach(s=> $(s).value=''); ['#baktun','#katun','#tun','#uinal','#kin'].forEach(s=> $(s).value=''); refreshComputed(); };
+
+  $('#btnAdd').onclick=()=>{ const date=$('#date').value, place=$('#place').value.trim(), motif=$('#motif').value.trim(), source=$('#source').value.trim(), message=$('#message').value.trim(); const keyA=keyAFromDate(date);
+
+    if($('#autoLC').checked){ const lcAuto=longCountFromDateStr(date); if(lcAuto) applyLC(lcAuto); }
+
+    const lc={baktun:val($('#baktun').value),katun:val($('#katun').value),tun:val($('#tun').value),uinal:val($('#uinal').value),kin:val($('#kin').value)};
+
+    const keyB=keyBFromLongCount(lc); if(!date||!place||!motif||!message) return alert('Fill Date, Place, Motif, Message.');
+
+    const rec={id:editId||uid(),date,place,motif,source,message,keyA,keyB,longCount:lc,createdAt:Date.now()}; items=editId? items.map(x=>x.id===editId?rec:x):items.concat(rec); save(STORE_KEY,items); render(); updateHologram(rec); editId=null; ['#date','#place','#motif','#source','#message'].forEach(s=> $(s).value=''); ['#baktun','#katun','#tun','#uinal','#kin'].forEach(s=> $(s).value=''); refreshComputed(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+  const val=v=> (v===''||v==null)?null:Number(v);
+
+  $('#btnExportEntries').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'})); a.download='aisn-entries.json'; a.click(); URL.revokeObjectURL(a.href); };
+
+  $('#fileImportEntries').onchange=async e=>{ const f=e.target.files?.[0]; if(!f) return; try{ const data=JSON.parse(await f.text()); if(!Array.isArray(data)) throw new Error('Invalid'); items=data; save(STORE_KEY,items); render(); alert('Entries imported.'); }catch(err){ alert('Import error: '+(err.message||err)); } };
+
+  // ---------- Seed Vault ----------
+
+  const sv={ name:$('#seedName'), author:$('#seedAuthor'), code:$('#seedCode'), test:$('#btnTestSeed'), saveBtn:$('#btnSaveSeed'), exp:$('#btnExportSeeds'), imp:$('#fileImportSeeds'), status:$('#seedStatus'), tbody:$('#seedTbody') };
+
+  function seedStatus(m,ok=false){ sv.status.textContent=m; sv.status.className='status '+(ok?'ok':'bad'); setTimeout(()=>{sv.status.textContent='Idle'; sv.status.className='status';},2500); }
+
+  const sha256=async txt=>{ const buf=new TextEncoder().encode(txt), h=await crypto.subtle.digest('SHA-256',buf); return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join(''); };
+
+  function staticScan(src){ const bad=['eval','Function','importScripts','fetch','XMLHttpRequest','WebSocket','webrtc','document','window','self.location','Navigator','localStorage','indexedDB','SharedArrayBuffer','Atomics','onmessage','open','postMessage(','AudioContext','ScriptProcessor']; const L=src.toLowerCase(); for(const t of bad){ if(L.includes(t.toLowerCase())) return 'Blocked token: '+t; } if(!/^\s*\(?\s*\)\s*=>/.test(src)&&!/function\s*\(\s*\)/.test(src)) return 'Use () => [1,0,2]'; return null; }
+
+  async function runSeedCode(src){
+
+    const err=staticScan(src); if(err) return {ok:false,error:err};
+
+    const wrapper=`onmessage=()=>{try{const user=${src};const out=user();if(!Array.isArray(out))throw new Error('Return array');const arr=out.map(x=>{if(typeof x!=='number'||!Number.isFinite(x))throw new Error('Numbers only');const r=Math.round(x);if(Math.abs(x-r)>1e-9)throw new Error('Integers only');if(r<0||r>64)throw new Error('Range 0..64');return r;});postMessage({ok:true,multipliers:arr});}catch(e){postMessage({ok:false,error:String(e.message||e)})}};`;
+
+    const blob=new Blob([wrapper],{type:'application/javascript'}), url=URL.createObjectURL(blob), worker=new Worker(url,{type:'module'}); URL.revokeObjectURL(url);
+
+    return await new Promise(res=>{ const t=setTimeout(()=>{worker.terminate();res({ok:false,error:'Timeout'})},800); worker.onmessage=e=>{clearTimeout(t);worker.terminate();res(e.data)}; worker.postMessage(null); });
+
+  }
+
+  function renderSeeds(){ sv.tbody.innerHTML=(seeds||[]).map(s=>`
+
+      <tr><td class="mono">${escapeHtml(s.name)}</td><td class="mono small">${escapeHtml(s.author||'')}</td><td class="mono small" title="${s.hash||''}">${(s.hash||'').slice(0,10)}…${(s.hash||'').slice(-8)}</td>
+
+      <td><div class="flex" style="gap:6px;flex-wrap:wrap"><button class="btn" data-act="try" data-id="${s.id}">Try</button><button class="btn ghost" data-act="copy" data-id="${s.id}">Copy</button><button class="btn ghost" data-act="del" data-id="${s.id}">Delete</button></div></td></tr>`).join('');
+
+    sv.tbody.querySelectorAll('button').forEach(b=>{ const id=b.getAttribute('data-id'), act=b.getAttribute('data-act'); b.onclick=async()=>{ const s=seeds.find(x=>x.id===id); if(!s) return;
+
+        if(act==='try'){ const r=await runSeedCode(s.code); if(!r.ok) return alert('Seed error: '+r.error); const program=r.multipliers.map(m=>m>0?BASE*m:0); if(!isHarmonic(program)) return alert('Disharmonic: blocked.'); $('#freqList').innerHTML=program.map((f,i)=> f>0?`${i.toString().padStart(2,'0')}: ${f} Hz`:`${i.toString().padStart(2,'0')}: (rest)`).join('<br/>'); playProgram(program); window.scrollTo({top:0,behavior:'smooth'}); }
+
+        if(act==='copy') navigator.clipboard.writeText(s.code);
+
+        if(act==='del'){ if(confirm('Delete this seed?')){ seeds=seeds.filter(x=>x.id!==id); save(SEED_STORE_KEY,seeds); renderSeeds(); } }
+
+    }; });
+
+  }
+
+  sv.test.onclick=async()=>{ const src=sv.code.value.trim(); const r=await runSeedCode(src); if(r.ok){ const program=r.multipliers.map(m=>m>0?BASE*m:0); if(!isHarmonic(program)) return seedStatus('Disharmonic (blocked)',false); $('#freqList').innerHTML=program.map((f,i)=> f>0?`${i.toString().padStart(2,'0')}: ${f} Hz`:`${i.toString().padStart(2,'0')}: (rest)`).join('<br/>'); playProgram(program); seedStatus('Test OK — playing',true); window.scrollTo({top:0,behavior:'smooth'});} else seedStatus(r.error,false); };
+
+  sv.saveBtn.onclick=async()=>{ const name=sv.name.value.trim(), author=sv.author.value.trim(), code=sv.code.value.trim(); if(!name||!code) return seedStatus('Name + code required',false); const r=await runSeedCode(code); if(!r.ok) return seedStatus('Cannot save: '+r.error,false); const hash=await sha256(code); const s={id:uid(),name,author,code,hash,createdAt:Date.now()}; seeds.push(s); save(SEED_STORE_KEY,seeds); renderSeeds(); seedStatus('Saved',true); };
+
+  $('#btnExportSeeds').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(seeds,null,2)],{type:'application/json'})); a.download='aisn-seeds.json'; a.click(); URL.revokeObjectURL(a.href); };
+
+  $('#fileImportSeeds').onchange=async e=>{ const f=e.target.files?.[0]; if(!f) return; try{ const data=JSON.parse(await f.text()); if(!Array.isArray(data)) throw 0; seeds=data; save(SEED_STORE_KEY,seeds); renderSeeds(); seedStatus('Imported',true);}catch{seedStatus('Import error',false)} };
+
+  // ---------- Wallet core ----------
+
+  const setBalance=v=>{ wallet.balance=Math.max(0,Math.round(v)); save(WALLET_KEY,wallet); $('#bal').value=wallet.balance; };
+
+  const addLedger=(event,delta)=>{ const ts=new Date().toISOString().replace('T',' ').slice(0,19); wallet.ledger.unshift({ts,event,delta,new:wallet.balance}); save(WALLET_KEY,wallet); renderLedger(); };
+
+  function renderLedger(){ $('#bal').value=wallet.balance; $('#ledgerBody').innerHTML=(wallet.ledger||[]).map(l=>`<tr><td class="mono small">${l.ts}</td><td>${escapeHtml(l.event)}</td><td class="mono">${l.delta>0?('+'+l.delta):l.delta}</td><td class="mono">${l.new}</td></tr>`).join(''); $('#addrBTC').value=wallet.addrBTC||''; $('#addrXMR').value=wallet.addrXMR||''; }
+
+  $('#earn1').onclick=()=>{ setBalance(wallet.balance+1); addLedger('Earn (manual)',+1); };
+
+  $('#earn5').onclick=()=>{ setBalance(wallet.balance+5); addLedger('Earn (manual)',+5); };
+
+  $('#spend1').onclick=()=>{ if(wallet.balance>0){ setBalance(wallet.balance-1); addLedger('Spend (manual)',-1); } };
+
+  $('#clearLedger').onclick=()=>{ if(confirm('Clear ledger?')){ wallet.ledger=[]; save(WALLET_KEY,wallet); renderLedger(); } };
+
+  $('#exportLedger').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(wallet,null,2)],{type:'application/json'})); a.download='aisn-avb-wallet.json'; a.click(); URL.revokeObjectURL(a.href); };
+
+  $('#addrBTC').oninput=e=>{ wallet.addrBTC=e.target.value.trim(); save(WALLET_KEY,wallet); };
+
+  $('#addrXMR').oninput=e=>{ wallet.addrXMR=e.target.value.trim(); save(WALLET_KEY,wallet); };
+
+  $('#copyBTC').onclick=()=> navigator.clipboard.writeText($('#addrBTC').value||'');
+
+  $('#copyXMR').onclick=()=> navigator.clipboard.writeText($('#addrXMR').value||'');
+
+  $('#copyBTCURI').onclick=()=>{ const addr=($('#addrBTC').value||'').trim(); if(!addr) return alert('No BTC address set.'); const uri=`bitcoin:${addr}?message=${encodeURIComponent(DONATION_PURPOSE)}`; navigator.clipboard.writeText(uri); };
+
+  // Contribution module (BTC → HHC)
+
+  const wEls={ mintRate:$('#mintRate'), handle:$('#contribHandle'), btc:$('#contribBtc'), txid:$('#contribTxid'), note:$('#contribNote'), record:$('#btnRecordContribution'), exportBtn:$('#btnExportContribs'), status:$('#contribStatus'), tbody:$('#contribTbody'),
+
+    allocHw:$('#allocHardware'), allocDev:$('#allocDev'), allocSchool:$('#allocSchool'), allocNet:$('#allocNetwork'), pctHw:$('#allocHardwarePct'), pctDev:$('#allocDevPct'), pctSchool:$('#allocSchoolPct'), pctNet:$('#allocNetworkPct') };
+
+  $('#projName').textContent = PROJECT_NAME;
+
+  if(wEls.note && !wEls.note.value) wEls.note.value = DONATION_PURPOSE;
+
+  if(wEls.mintRate) wEls.mintRate.value = wallet.rateHHCPerBTC;
+
+  function clampAlloc(){ let hw=+wEls.allocHw.value|0, dv=+wEls.allocDev.value|0, sc=+wEls.allocSchool.value|0, nw=+wEls.allocNet.value|0, total=hw+dv+sc+nw;
+
+    if(total>0){ const k=100/total; hw=Math.round(hw*k); dv=Math.round(dv*k); sc=Math.round(sc*k); nw=100-(hw+dv+sc); wEls.allocHw.value=hw; wEls.allocDev.value=dv; wEls.allocSchool.value=sc; wEls.allocNet.value=nw; wallet.allocations={hardware:hw,dev:dv,school:sc,network:nw}; save(WALLET_KEY,wallet); }
+
+    wEls.pctHw.textContent=wallet.allocations.hardware+'%'; wEls.pctDev.textContent=wallet.allocations.dev+'%'; wEls.pctSchool.textContent=wallet.allocations.school+'%'; wEls.pctNet.textContent=wallet.allocations.network+'%';
+
+  }
+
+  ['input','change'].forEach(ev=>{ [wEls.allocHw,wEls.allocDev,wEls.allocSchool,wEls.allocNet].forEach(el=> el&&el.addEventListener(ev,clampAlloc)); }); clampAlloc();
+
+  function contribStatus(m,ok=false){ wEls.status.textContent=m; wEls.status.className='status '+(ok?'ok':'bad'); setTimeout(()=>{ wEls.status.textContent='Idle'; wEls.status.className='status'; },2500); }
+
+  function renderContribs(){ wEls.tbody.innerHTML=(wallet.contributions||[]).map((c,i)=>`
+
+      <tr><td class="mono small">${c.ts}</td><td>${escapeHtml(c.handle||'')}</td><td class="mono">${Number(c.btc).toFixed(8)}</td><td class="mono">${Math.round(c.hhc)}</td><td class="mono small" title="${c.txid||''}">${c.txid?(c.txid.slice(0,10)+'…'+c.txid.slice(-8)):''}</td><td class="small">${escapeHtml(c.note||'')}</td><td><button class="btn ghost" data-i="${i}">Del</button></td></tr>`).join('');
+
+    wEls.tbody.querySelectorAll('button').forEach(b=> b.onclick=()=>{ const i=+b.getAttribute('data-i'); const row=wallet.contributions[i]; if(confirm('Delete this contribution record?')){ setBalance(Math.max(0,wallet.balance-Math.round(row.hhc))); addLedger('Rollback (delete contribution)',-Math.round(row.hhc)); wallet.contributions.splice(i,1); save(WALLET_KEY,wallet); renderContribs(); renderLedger(); } });
+
+  }
+
+  wEls.mintRate.oninput=e=>{ const r=+e.target.value; if(Number.isFinite(r)&&r>0){ wallet.rateHHCPerBTC=Math.round(r); save(WALLET_KEY,wallet); } };
+
+  wEls.record.onclick=()=>{ if(wEls.note && !wEls.note.value.trim()) wEls.note.value=DONATION_PURPOSE;
+
+    const btc=+wEls.btc.value, txid=(wEls.txid.value||'').trim(), handle=(wEls.handle.value||'').trim(), note=(wEls.note.value||'').trim();
+
+    if(!Number.isFinite(btc)||btc<=0) return contribStatus('Enter BTC amount',false);
+
+    if(!txid) return contribStatus('Enter TXID',false);
+
+    if((wallet.contributions||[]).some(c=>c.txid===txid)) return contribStatus('Duplicate TXID',false);
+
+    const hhc=btc*wallet.rateHHCPerBTC; setBalance(wallet.balance+Math.round(hhc)); addLedger(`Mint from BTC (${btc.toFixed(8)} BTC @ ${wallet.rateHHCPerBTC} HHC/BTC)`,Math.round(hhc));
+
+    wallet.contributions.unshift({ts:new Date().toISOString().replace('T',' ').slice(0,19), handle, btc, hhc, txid, note}); save(WALLET_KEY,wallet); renderContribs(); renderLedger();
+
+    wEls.btc.value=''; wEls.txid.value=''; wEls.note.value=DONATION_PURPOSE; contribStatus('Recorded + minted',true);
+
+  };
+
+  wEls.exportBtn.onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(wallet.contributions||[],null,2)],{type:'application/json'})); a.download='aisn-contributions.json'; a.click(); URL.revokeObjectURL(a.href); };
+
+  // WAV export (frequency wallet)
+
+  $('#exportWalletWav').onclick=()=>{ const json=JSON.stringify(wallet); const bytes=new TextEncoder().encode(json); const checksum=bytes.reduce((a,b)=>(a+b)&0xff,0); const header=new TextEncoder().encode(WAV_HEADER_TAG); const payload=new Uint8Array(header.length+1+bytes.length); payload.set(header,0); payload[header.length]=checksum; payload.set(bytes,header.length+1);
+
+    const wav=encodeBinaryToWav(payload,{sampleRate:44100,bitMs:30,f0:BASE*3,f1:BASE*5,preludeHz:BASE,preludeMs:800,gapMs:200});
+
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([wav],{type:'audio/wav'})); a.download='aisn-avb-wallet.wav'; a.click(); URL.revokeObjectURL(a.href);
+
+  };
+
+  function encodeBinaryToWav(u8,o){ const {sampleRate,bitMs,f0,f1,preludeHz,preludeMs,gapMs}=o; const bits=[]; for(const b of u8){ for(let i=7;i>=0;i--) bits.push((b>>i)&1); }
+
+    const pre=Math.floor(sampleRate*(preludeMs/1000)), gap=Math.floor(sampleRate*(gapMs/1000)), bs=Math.floor(sampleRate*(bitMs/1000)), total=pre+gap+bits.length*bs, data=new Int16Array(total); let t=0;
+
+    for(let i=0;i<pre;i++){ data[t++]=(Math.sin(2*Math.PI*preludeHz*(i/sampleRate))*0.6*32767)|0; } for(let i=0;i<gap;i++) data[t++]=0;
+
+    for(const b of bits){ const hz=b?f1:f0; for(let i=0;i<bs;i++){ data[t++]=(Math.sin(2*Math.PI*hz*(i/sampleRate))*0.6*32767)|0; } } return pcm16ToWav(data,sampleRate,1);
+
+  }
+
+  function pcm16ToWav(samples,sampleRate,ch){ const bps=2, ba=ch*bps, br=sampleRate*ba, size=samples.length*bps, buf=new ArrayBuffer(44+size), v=new DataView(buf); let o=0;
+
+    const wS=s=>{for(let i=0;i<s.length;i++) v.setUint8(o++,s.charCodeAt(i));}, w32=x=>{v.setUint32(o,x,true);o+=4;}, w16=x=>{v.setUint16(o,x,true);o+=2;};
+
+    wS('RIFF'); w32(36+size); wS('WAVE'); wS('fmt '); w32(16); w16(1); w16(ch); w32(sampleRate); w32(br); w16(ba); w16(16); wS('data'); w32(size);
+
+    for(let i=0;i<samples.length;i++){ v.setInt16(o, samples[i], true); o+=2; } return buf;
+
+  }
+
+  // ---------- Index ----------
+
+  function gotoTab(name){
+
+    document.querySelectorAll('.tab').forEach(x=> x.classList.toggle('active', x.getAttribute('data-pane')===name));
+
+    ['index','codex','seeds','wallet','about'].forEach(id=> $('#pane-'+id).classList.toggle('hidden', id!==name));
+
+    if(name==='index') renderIndex();
+
+  }
+
+  function ixCard(html){ return `<div class="card" style="margin-top:8px">${html}</div>`; }
+
+  function renderIndex(){
+
+    $('#ixCountEntries').textContent = (items||[]).length;
+
+    $('#ixCountSeeds').textContent = (seeds||[]).length;
+
+    $('#ixCountContribs').textContent = (wallet.contributions||[]).length;
+
+    $('#ixBal').textContent = wallet.balance||0;
+
+    $('#ixNewEntry').onclick = ()=>{ gotoTab('codex'); window.scrollTo({top:document.querySelector('#date').getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth'}); };
+
+    $('#ixNewSeed').onclick  = ()=>{ gotoTab('seeds'); };
+
+    $('#ixDonate').onclick   = ()=>{ gotoTab('wallet'); document.getElementById('contribBtc').focus(); };
+
+    $('#ixAbout').onclick    = ()=>{ gotoTab('about'); };
+
+    $('#ixExportAll').onclick = ()=>{
+
+      const bundle = { project:'AISN / Network Expansion Unity', exportedAt:new Date().toISOString(), entries:items||[], seeds:seeds||[], wallet:wallet||{} };
+
+      const a = document.createElement('a');
+
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
+
+      a.download = 'aisn-index-export.json'; a.click(); URL.revokeObjectURL(a.href);
+
+    };
+
+    const qEl = $('#ixQuery'), resEl = $('#ixResults');
+
+    const run = ()=>{
+
+      const q = (qEl.value||'').toLowerCase().trim();
+
+      if(!q){ resEl.innerHTML = ixCard('<p class="small">Type to search entries, seeds, and contributions.</p>'); return; }
+
+      const hits = [];
+
+      (items||[]).forEach(x=>{
+
+        const blob = [x.date,x.keyA,x.keyB,x.place,x.motif,x.message].join(' ').toLowerCase();
+
+        if(blob.includes(q)){
+
+          hits.push(ixCard(`
+
+            <div class="small mut">Entry</div>
+
+            <div><strong>${escapeHtml(x.place||'')}</strong> — ${escapeHtml(x.motif||'')}</div>
+
+            <div class="mono small">${x.date} • A:${escapeHtml(x.keyA||'')} ${x.keyB? ('• B:'+escapeHtml(x.keyB)) : ''}</div>
+
+            <div class="small" style="margin:6px 0">${escapeHtml(x.message||'')}</div>
+
+            <div class="flex">
+
+              <button class="btn" data-act="viz" data-id="${x.id}">Visualize</button>
+
+              <button class="btn" data-act="play" data-id="${x.id}">Play</button>
+
+              <button class="btn ghost" data-act="edit" data-id="${x.id}">Edit</button>
+
+            </div>
+
+          `));
+
+        }
+
+      });
+
+      (seeds||[]).forEach(s=>{
+
+        const blob = [s.name,s.author,s.code,s.hash].join(' ').toLowerCase();
+
+        if(blob.includes(q)){
+
+          hits.push(ixCard(`
+
+            <div class="small mut">Seed</div>
+
+            <div><strong>${escapeHtml(s.name)}</strong> by ${escapeHtml(s.author||'')}</div>
+
+            <div class="mono small" title="${s.hash||''}">hash: ${(s.hash||'').slice(0,10)}…${(s.hash||'').slice(-8)}</div>
+
+            <div class="flex" style="margin-top:6px">
+
+              <button class="btn" data-seed="try" data-id="${s.id}">Try</button>
+
+              <button class="btn ghost" data-seed="copy" data-id="${s.id}">Copy</button>
+
+            </div>
+
+          `));
+
+        }
+
+      });
+
+      (wallet.contributions||[]).forEach(c=>{
+
+        const blob = [c.ts,c.handle,c.btc,c.hhc,c.txid,c.note].join(' ').toLowerCase();
+
+        if(blob.includes(q)){
+
+          hits.push(ixCard(`
+
+            <div class="small mut">Contribution</div>
+
+            <div class="mono small">${escapeHtml(c.ts||'')}</div>
+
+            <div>From ${escapeHtml(c.handle||'someone')} • BTC: <span class="mono">${Number(c.btc).toFixed(8)}</span> → HHC: <span class="mono">${Math.round(c.hhc)}</span></div>
+
+            <div class="mono small" title="${c.txid||''}">TXID: ${c.txid? (c.txid.slice(0,10)+'…'+c.txid.slice(-8)):'—'}</div>
+
+          `));
+
+        }
+
+      });
+
+      resEl.innerHTML = hits.length ? hits.join('') : ixCard('<p class="small">No matches yet. Try other keywords.</p>');
+
+      resEl.querySelectorAll('[data-act]').forEach(btn=>{
+
+        const id = btn.getAttribute('data-id'); const act = btn.getAttribute('data-act');
+
+        btn.onclick = ()=>{
+
+          const rec = (items||[]).find(r=>r.id===id); if(!rec) return;
+
+          if(act==='viz'){ gotoTab('codex'); updateHologram(rec); window.scrollTo({top:0,behavior:'smooth'}); }
+
+          if(act==='play'){ const p=buildProgram(rec); if(!isHarmonic(p)) return alert('Disharmonic input blocked.'); gotoTab('codex'); updateHologram(rec); playProgram(p); window.scrollTo({top:0,behavior:'smooth'}); }
+
+          if(act==='edit'){ gotoTab('codex'); document.querySelector(`[data-act="edit"][data-id="${id}"]`)?.click(); }
+
+        };
+
+      });
+
+      resEl.querySelectorAll('[data-seed]').forEach(btn=>{
+
+        const id = btn.getAttribute('data-id'); const act = btn.getAttribute('data-seed');
+
+        btn.onclick = ()=>{
+
+          const s = (seeds||[]).find(x=>x.id===id); if(!s) return;
+
+          if(act==='copy'){ navigator.clipboard.writeText(s.code); alert('Seed code copied.'); }
+
+          if(act==='try'){ gotoTab('seeds'); const rowBtn = Array.from(document.querySelectorAll('#seedTbody [data-act="try"]')).find(b=>b.getAttribute('data-id')===id); rowBtn?.click(); }
+
+        };
+
+      });
+
+    };
+
+    const qEl = $('#ixQuery'), clr = $('#ixClear'); if(qEl){ ['input','change','keyup'].forEach(ev=> qEl.addEventListener(ev, run)); }
+
+    if(clr) clr.onclick=()=>{ if(qEl){ qEl.value=''; run(); qEl.focus(); } };
+
+    run();
+
+  }
+
+  // ---------- Seed data + init ----------
+
+  function seedEntriesIfEmpty(){ if(items.length) return; const base=[{date:'2025-06-22',place:'Hackpen Hill, Wiltshire',motif:'Quintuplet within a ring',message:'Venus-5 cadence; protected gate — enter with contained resonance.'},{date:'2025-07-12',place:'Ludwell (Beech Clump), Wiltshire',motif:'Triple-Moon with central pentagram',message:'Divine Feminine + Venus star; receptive harmonics unlocked.'}];
+
+    items=base.map(x=>{ const keyA=keyAFromDate(x.date), lc=longCountFromDateStr(x.date), keyB=keyBFromLongCount(lc); return {id:uid(),createdAt:Date.now(),...x,keyA,keyB,longCount:lc};}); save(STORE_KEY,items); }
+
+  seedEntriesIfEmpty(); render(); if(items[0]) updateHologram(items[0]); renderSeeds(); renderLedger(); renderIndex();
+
+  // Play/Stop buttons (Codex)
+
+  $('#btnPlay').onclick=()=>{ const rec=items.find(r=>r.id===selectedId)||items[0]; if(!rec) return alert('Select an entry first.'); const p=buildProgram(rec); if(!isHarmonic(p)) return alert('Disharmonic input blocked.'); updateHologram(rec); playProgram(p); };
+
+  $('#btnStop').onclick=stopAll;
+
+})();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

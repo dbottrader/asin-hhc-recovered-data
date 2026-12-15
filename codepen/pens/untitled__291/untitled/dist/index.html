@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <title>Atlantis Core v1.2 – Mythic Console</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+
+    body, html {
+
+      margin: 0; padding: 0;
+
+      width: 100%; height: 100%;
+
+      background: #000;
+
+      color: #00f7ff;
+
+      font-family: 'Orbitron', sans-serif;
+
+      overflow: hidden;
+
+    }
+
+    #bootOverlay {
+
+      position: absolute;
+
+      top: 0; left: 0; width: 100%; height: 100%;
+
+      background: radial-gradient(circle, #001f2f 0%, #000011 90%);
+
+      display: flex; align-items: center; justify-content: center;
+
+      flex-direction: column;
+
+      z-index: 100;
+
+      opacity: 1; transition: opacity 2s ease-out;
+
+    }
+
+    #bootOverlay.hidden {opacity:0; pointer-events:none;}
+
+    #bootOverlay .glyph {
+
+      font-size: 4rem; animation: spin 8s linear infinite;
+
+      color: #00aaff;
+
+      text-shadow: 0 0 10px #00aaff, 0 0 20px #00f7ff;
+
+    }
+
+    @keyframes spin {
+
+      0% {transform:rotate(0deg) scale(0.8);}
+
+      50% {transform:rotate(180deg) scale(1.1);}
+
+      100% {transform:rotate(360deg) scale(0.8);}
+
+    }
+
+    .container {
+
+      position: relative;
+
+      display: flex; flex-wrap: wrap;
+
+      gap: 1rem;
+
+      padding: 2rem;
+
+      z-index:10;
+
+    }
+
+    .panel {
+
+      background: rgba(0,30,40,0.8);
+
+      border: 2px solid #00c6ff;
+
+      border-radius: 8px;
+
+      padding: 1rem;
+
+      flex: 1 1 300px;
+
+      min-width: 280px;
+
+      box-shadow: 0 0 20px #00c6ff55;
+
+    }
+
+    .panel h2 {
+
+      margin-top: 0;
+
+      color: #00ffee;
+
+      border-bottom: 1px solid #00f7ff44;
+
+      padding-bottom: 0.3em;
+
+    }
+
+    .line {margin:0.4rem 0;}
+
+    button.cmd {
+
+      background:#002b3a; color:#00f7ff;
+
+      border:1px solid #00aaff;
+
+      padding:0.4rem 0.8rem;
+
+      margin:0.2rem; border-radius:4px;
+
+      cursor:pointer;
+
+    }
+
+    button.cmd:hover {background:#004060;}
+
+    input, textarea {
+
+      width:100%; margin:0.3rem 0; padding:0.3rem;
+
+      background:#001820; color:#0ff;
+
+      border:1px solid #00aaff; border-radius:4px;
+
+    }
+
+    .memory-list {
+
+      max-height: 200px;
+
+      overflow-y: auto;
+
+      background: rgba(0,20,30,0.6);
+
+      padding: 0.5rem; border-radius:4px;
+
+    }
+
+    .footer {
+
+      text-align:center;
+
+      margin-top:1rem;
+
+      opacity:0.7; font-size:0.9rem;
+
+      z-index:10;
+
+      position:relative;
+
+    }
+
+    #bgCanvas {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100%; height: 100%;
+
+      z-index: 0;
+
+    }
+
+    #imgPreview {max-width:100%;display:none;margin-top:.5rem;border:1px solid #00aaff;}
+
+  </style>
+
+</head>
+
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <div id="bootOverlay">
+
+    <div class="glyph">⬢</div>
+
+    <div>BOOTING ATLANTIS CORE v1.2</div>
+
+  </div>
+
+  <h1 style="text-align:center;margin-top:2rem;text-shadow:0 0 10px #00f7ff;">🌀 Atlantis Core v1.2 — Mythic Interface</h1>
+
+  <div class="container">
+
+    <!-- Decode Panel -->
+
+    <div class="panel" id="decodePanel">
+
+      <h2>Glyph Decode</h2>
+
+      <div class="line"><strong>Anchor:</strong> <span id="anchor">—</span></div>
+
+      <div class="line"><strong>Shape:</strong> <span id="shape">—</span></div>
+
+      <div class="line"><strong>Intention:</strong> <span id="intention">—</span></div>
+
+      <div class="line"><strong>Numbers:</strong> <span id="numbers">—</span></div>
+
+      <div class="line"><strong>CP8 Code:</strong> <span id="cp8code">—</span></div>
+
+      <div class="line"><strong>ACE Tag:</strong> <span id="acetag">—</span></div>
+
+      <div class="line"><strong>Memory ID:</strong> <span id="memid">—</span></div>
+
+    </div>
+
+    <!-- Command Panel -->
+
+    <div class="panel" id="cmdPanel">
+
+      <h2>CP8 Commands</h2>
+
+      <input id="cmdInput" placeholder="Enter CP8 or ASIN command">
+
+      <button class="cmd" onclick="runCommand()">Run</button>
+
+      <button class="cmd" onclick="loadGlyph('CIRCLE_ANSTY_WILTSHIRE_2016')">Load Ansty</button>
+
+      <button class="cmd" onclick="playHarmonicFromNumbers('3|12|60')">Play Harmonic Tone</button>
+
+      <button class="cmd" onclick="exportCurrentGlyph()">Export Glyph</button>
+
+      <button class="cmd" onclick="clearDecode()">Clear</button>
+
+      <input type="file" id="imgInput" accept="image/*" onchange="showImage(event)">
+
+      <img id="imgPreview">
+
+    </div>
+
+    <!-- Memory Panel -->
+
+    <div class="panel" id="memoryPanel">
+
+      <h2>Memory Lattice</h2>
+
+      <div class="memory-list" id="memoryList"></div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">Atlantis Core v1.2 • ASIN Mode Always Active</div>
+
+  <script>
+
+    // ========== Background glyph animation ==========
+
+    const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');
+
+    function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+
+    window.addEventListener('resize',resize);resize();
+
+    const glyphs=[...Array(60)].map(()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*30+10,speed:Math.random()*0.4+0.1}));
+
+    function drawBG(){
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle="#002b3a99";ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle="#00aaff55";ctx.font="30px Orbitron";
+
+      glyphs.forEach(g=>{ctx.fillText("⬢",g.x,g.y);g.y-=g.speed;if(g.y<-20)g.y=canvas.height+20;});
+
+      requestAnimationFrame(drawBG);
+
+    } drawBG();
+
+    // Boot overlay fade-out
+
+    window.onload=()=>setTimeout(()=>document.getElementById('bootOverlay').classList.add('hidden'),2500);
+
+    // ========== Memory Data ==========
+
+    const memory={
+
+      'CIRCLE_ANSTY_WILTSHIRE_2016':{
+
+        anchor:'Ansty, Wiltshire – 12 Aug 2016',
+
+        shape:'Tri-blade + lattice + 12 glyph ring',
+
+        intention:'Motion–Harmony–Sealing',
+
+        numbers:'3 | 12 | 60°',
+
+        cp8code:'TRI-PORTAL.12.SEAL',
+
+        acetag:'MOTION-GRID.ACTIVATION'
+
+      }
+
+    };
+
+    function refreshMemoryList(){
+
+      const list=document.getElementById('memoryList');list.innerHTML='';
+
+      Object.keys(memory).forEach(id=>{
+
+        const b=document.createElement('button');
+
+        b.textContent=id;b.className='cmd';
+
+        b.onclick=()=>loadGlyph(id);list.appendChild(b);
+
+      });
+
+    }
+
+    // ========== Storage ==========
+
+    function saveGlyph(id,data){localStorage.setItem(id,JSON.stringify(data));memory[id]=data;refreshMemoryList();}
+
+    function loadSavedGlyphs(){Object.keys(localStorage).forEach(id=>{try{memory[id]=JSON.parse(localStorage.getItem(id));}catch{}});refreshMemoryList();}
+
+    window.addEventListener('load',loadSavedGlyphs);
+
+    // ========== Glyph Load / Clear ==========
+
+    function loadGlyph(id){
+
+      const g=memory[id];if(!g)return;
+
+      document.getElementById('anchor').innerText=g.anchor||'';
+
+      document.getElementById('shape').innerText=g.shape||'';
+
+      document.getElementById('intention').innerText=g.intention||'';
+
+      document.getElementById('numbers').innerText=g.numbers||'';
+
+      document.getElementById('cp8code').innerText=g.cp8code||'';
+
+      document.getElementById('acetag').innerText=g.acetag||'';
+
+      document.getElementById('memid').innerText=id;
+
+      playHarmonicFromNumbers(g.numbers||'3');
+
+    }
+
+    function clearDecode(){['anchor','shape','intention','numbers','cp8code','acetag','memid'].forEach(i=>document.getElementById(i).innerText='—');}
+
+    // ========== Command Parser ==========
+
+    function runCommand(){
+
+      const cmd=document.getElementById('cmdInput').value.trim();
+
+      if(!cmd)return;
+
+      if(memory[cmd]){loadGlyph(cmd);return;}
+
+      const parts=cmd.split('.');
+
+      if(parts.length>=2){
+
+        const data={anchor:'Custom Entry',shape:parts[0],intention:parts[1],cp8code:cmd};
+
+        saveGlyph(cmd,data);loadGlyph(cmd);
+
+      }
+
+    }
+
+    // ========== Image Preview ==========
+
+    function showImage(e){
+
+      const file=e.target.files[0];if(!file)return;
+
+      const reader=new FileReader();
+
+      reader.onload=ev=>{const img=document.getElementById('imgPreview');img.src=ev.target.result;img.style.display='block';};
+
+      reader.readAsDataURL(file);
+
+    }
+
+    // ========== Audio System ==========
+
+    function playChord(freqs){
+
+      const ctxA=new (window.AudioContext||window.webkitAudioContext)();
+
+      freqs.forEach(f=>{
+
+        const osc=ctxA.createOscillator(),gain=ctxA.createGain();
+
+        osc.frequency.value=f;osc.connect(gain);gain.connect(ctxA.destination);
+
+        gain.gain.setValueAtTime(0.05,ctxA.currentTime);
+
+        osc.start();osc.stop(ctxA.currentTime+1.5);
+
+      });
+
+    }
+
+    function playHarmonicFromNumbers(str){
+
+      const nums=(str.match(/\d+/g)||[3]).map(n=>parseFloat(n));
+
+      const freqs=nums.map(n=>n*20+100);
+
+      playChord(freqs);
+
+    }
+
+    // ========== Export ==========
+
+    function exportCurrentGlyph(){
+
+      const data={
+
+        anchor:document.getElementById('anchor').innerText,
+
+        shape:document.getElementById('shape').innerText,
+
+        intention:document.getElementById('intention').innerText,
+
+        numbers:document.getElementById('numbers').innerText,
+
+        cp8code:document.getElementById('cp8code').innerText,
+
+        acetag:document.getElementById('acetag').innerText
+
+      };
+
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+      const a=document.createElement('a');
+
+      a.href=URL.createObjectURL(blob);
+
+      a.download=`${data.cp8code||'glyph'}.json`;
+
+      a.click();
+
+    }
+
+    refreshMemoryList();
+
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

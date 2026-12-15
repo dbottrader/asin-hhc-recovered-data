@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN • Device #7 — Harmonic Receiver/Decoder (STF-1 → Text/Audio/Light)</title>
+<style>
+:root{
+  --bg:#071227; --ink:#e6f7ff; --mut:#9fd7dd; --line:#203356; --card:#0b1730;
+  --accent:#5bd0ff; --ok:#8ff3b3; --warn:#ffd87a; --bad:#ff8b8b;
+  --pill:#112330; --pillb:#143a5a; --pillink:#cfe9ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:radial-gradient(1200px 600px at 50% 40%, #0a1226 0, #0a1226 60%, #061020 100%);
+  color:var(--ink);font:500 14px/1.6 system-ui,Segoe UI,Roboto,Apple Color Emoji;
+}
+header{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:800}
+main{max-width:1180px;margin:14px auto;padding:12px;display:grid;gap:12px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+h2{margin:0 0 8px 0}
+.grid{display:grid;gap:12px}
+.cols-2{grid-template-columns: 1.1fr 1fr}
+.cols-3{grid-template-columns: 1fr 1fr 1fr}
+label{display:block;font-weight:700;margin:.25rem 0 .35rem;color:var(--mut)}
+input[type="text"], input[type="number"], textarea, select{
+  width:100%;background:#0f2144;border:1px solid #18335f;color:var(--ink);
+  padding:10px;border-radius:9px;outline:none
+}
+textarea{min-height:96px;resize:vertical}
+button{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border-radius:9px;
+  background:var(--pill);color:var(--pillink);border:1px solid var(--pillb);cursor:pointer
+}
+button.primary{background:#12395f;border-color:#1a5a94;color:#d9f2ff}
+button:disabled{opacity:.6;cursor:not-allowed}
+.kv{display:grid;grid-template-columns: 140px 1fr;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .6rem;background:#0f1f3b;border:1px solid #1e375f;border-radius:999px}
+small.mut{color:var(--mut)}
+hr{border:none;border-top:1px solid #193159;margin:10px 0}
+.bad{color:var(--bad)} .ok{color:var(--ok)} .warn{color:var(--warn)}
+.canvas-wrap{background:#06142a;border:1px solid #1a3156;border-radius:12px;padding:8px;display:flex;justify-content:center;align-items:center}
+#rings{width:100%;max-width:520px;aspect-ratio:1/1}
+.footer-note{opacity:.8;font-size:12px}
+.code{background:#0c1b35;border:1px solid #17305a;border-radius:8px;padding:10px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap}
+.tabbar button{background:#0e1f3f}
+.badge{font:700 11px/1 ui-monospace;padding:.35rem .5rem;border-radius:6px;border:1px solid #274a7b;background:#0d2143}
+</style>
+</head>
+<body>
+<header>ASIN • Device #7 — Harmonic Receiver/Decoder <span class="pill"><span>STF-1</span> <span>verify • visualize • play</span></span></header>
+<main class="grid cols-2">
+
+  <!-- LEFT: INPUT / VERIFY / DECODE -->
+  <section class="section grid" id="left">
+    <h2>Input → Verify → Decode</h2>
+
+    <div class="grid cols-2">
+      <div class="section">
+        <label>Import STF-1 JSON (bundle)</label>
+        <textarea id="jsonIn" placeholder='{"header":{"magic":"STF1",...},"mapping":{...},"payload":{"bits":"0101..."}, "audio":{...}, "seal":{"sha256":"..."}}'></textarea>
+        <div class="tabbar">
+          <button id="loadJson" class="primary">Load Bundle</button>
+          <button id="clearJson">Clear</button>
+        </div>
+        <hr>
+        <label>Or, paste raw Bit Stream (“0101…”)</label>
+        <textarea id="bitsIn" placeholder="Paste 0/1…"></textarea>
+        <div class="tabbar">
+          <button id="useBits" class="primary">Use Bits</button>
+          <button id="clearBits">Clear</button>
+        </div>
+        <small class="mut">Note: If both are provided, STF-1 JSON takes precedence.</small>
+      </div>
+
+      <div class="section">
+        <label>Truth Seal (SHA-256)</label>
+        <div class="kv"><span>Expected (from bundle)</span><input id="sealExpected" type="text" placeholder="—" readonly></div>
+        <div class="kv"><span>Computed (local)</span><input id="sealComputed" type="text" placeholder="—" readonly></div>
+        <div class="kv"><span>Status</span><div id="sealStatus" class="badge">—</div></div>
+        <hr>
+        <label>Decoded Text (UTF-8)</label>
+        <textarea id="textOut" placeholder="(auto)"></textarea>
+        <div class="tabbar">
+          <button id="copyText">Copy text</button>
+          <button id="copyBits">Copy bits</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="section">
+        <label>Audio (playback)</label>
+        <div class="kv"><span>Base Hz</span><input id="baseHz" type="number" value="432" step="1"></div>
+        <div class="kv"><span>Low× / High×</span>
+          <input id="lowMul" type="text" value="1/1" >
+        </div>
+        <div class="kv"><span></span><input id="highMul" type="text" value="3/2"></div>
+        <div class="kv"><span>BPM</span><input id="bpm" type="number" step="1" value="120"></div>
+        <div class="tabbar">
+          <button id="playAudio" class="primary">Play</button>
+          <button id="stopAudio">Stop</button>
+        </div>
+        <small class="mut">Playback: “1” = tone (high), “0” = tone (low). Duty auto-scaled.</small>
+      </div>
+
+      <div class="section">
+        <label>Light (screen flash)</label>
+        <div class="kv"><span>Flash ms</span><input id="flashMs" type="number" value="60"></div>
+        <div class="tabbar">
+          <button id="playLight">Play Flash</button>
+          <button id="stopLight">Stop</button>
+        </div>
+        <small class="mut">Uses background brightness to strobe 0/1. Keep brightness low.</small>
+      </div>
+
+      <div class="section">
+        <label>Mapping</label>
+        <div class="kv"><span>Bit order</span>
+          <select id="bitOrder">
+            <option value="ring_major">ring_major</option>
+            <option value="sector_major">sector_major</option>
+          </select>
+        </div>
+        <div class="kv"><span>Interpretation</span>
+          <select id="interpret">
+            <option value="utf8">Bytes → UTF-8</option>
+            <option value="raw">Raw (no decode)</option>
+          </select>
+        </div>
+        <small class="mut">This should match the original encoding (Device #6).</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: VISUALIZER / HEADER / HARDWARE -->
+  <section class="section grid" id="right">
+    <h2>Visualizer • Header • Hardware</h2>
+
+    <div class="grid cols-2">
+      <div class="section">
+        <label>Spiral/Ring Visualizer</label>
+        <div class="canvas-wrap"><canvas id="rings"></canvas></div>
+        <div class="grid cols-3" style="margin-top:8px">
+          <div class="kv"><span>Rings</span><input id="ringsCount" type="number" value="6" min="1" max="32"></div>
+          <div class="kv"><span>Sectors/ring</span><input id="sectorsPer" type="number" value="64" min="4" max="512"></div>
+          <div class="kv"><span>Start°</span><input id="startDeg" type="number" value="-90" step="1"></div>
+        </div>
+        <div class="grid cols-3" style="margin-top:4px">
+          <div class="kv"><span>Gap px</span><input id="gapPx" type="number" value="3"></div>
+          <div class="kv"><span>Mode</span>
+            <select id="mode">
+              <option value="rings">rings</option>
+              <option value="single_spiral">single_spiral</option>
+            </select>
+          </div>
+          <div class="kv"><span>Dir</span>
+            <select id="dir">
+              <option value="cw">cw</option>
+              <option value="ccw">ccw</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabbar" style="margin-top:8px">
+          <button id="render" class="primary">Render</button>
+          <button id="exportPNG">Export PNG</button>
+          <button id="exportSVG">Export SVG</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>STF-1 Header (read-only)</label>
+        <pre id="headerView" class="code">{}</pre>
+        <hr>
+        <label>Hardware (compact)</label>
+        <div class="code">
+UART/BLE • 2-FSK • seed=baseHz
+<br>TX: “1”→ highMul×base, “0”→ lowMul×base, bpm→bit-tempo
+<br>Optical: screen flash ms = (60,000 / bpm)
+<br>Pinout: Vcc, GND, RX, TX • I²C alt: SDA/SCL @ 100k
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note mut">© ASIN • Harmony • Love & Light • Device #7 pairs with Device #6 (Composer). Use Truth Seal to verify authenticity.</div>
+  </section>
+</main>
+
+<script>
+/* ========= Helpers ========= */
+const $ = sel => document.querySelector(sel);
+const ctx = $('#rings').getContext('2d');
+let audioCtx, osc, gain, flashTimer;
+let state = {
+  bits:"", text:"", sealExpected:"", sealComputed:"",
+  header:{
+    header:{magic:"STF1",version:1},
+    layout:{mode:"rings",rings:6,sectors:64,start_deg:-90,dir:"cw",gap:3},
+    mapping:{bit_order:"ring_major"},
+    payload:{bits:""},
+    audio:{base_hz:432, low_mul:"1/1", high_mul:"3/2", bpm:120, duty:100},
+    seal:{sha256:""}
+  }
+};
+
+function fracToFloat(s){
+  if(String(s).includes('/')){ const [a,b]=String(s).split('/').map(parseFloat); return a/b; }
+  return parseFloat(s);
+}
+function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+
+/* SHA-256 (browser subtle crypto) */
+async function sha256Hex(str){
+  const enc = new TextEncoder().encode(str);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  const arr = Array.from(new Uint8Array(buf));
+  return arr.map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* Bits/Text */
+function cleanBits(s){ return (s||"").replace(/[^01]/g,''); }
+function textToBits(s){
+  const enc = new TextEncoder().encode(s||"");
+  return Array.from(enc).map(b=>b.toString(2).padStart(8,'0')).join('');
+}
+function bitsToText(bits){
+  bits = cleanBits(bits);
+  const out = [];
+  for(let i=0;i+7<bits.length;i+=8){
+    out.push(parseInt(bits.slice(i,i+8),2));
+  }
+  try{ return new TextDecoder().decode(new Uint8Array(out)); }
+  catch{ return ""; }
+}
+
+/* Header compute + verify */
+async function computeSeal(hdr){
+  const payload = hdr.payload.bits;
+  const head = JSON.stringify({layout:hdr.layout, audio:hdr.audio});
+  return await sha256Hex(payload + "|" + head);
+}
+function updateHeaderView(){ $('#headerView').textContent = JSON.stringify(state.header,null,2); }
+
+/* Visualizer */
+function renderRings(){
+  const {layout} = state.header;
+  const w = $('#rings').width = $('#rings').clientWidth * devicePixelRatio;
+  const h = $('#rings').height = $('#rings').clientWidth * devicePixelRatio;
+  ctx.clearRect(0,0,w,h);
+  ctx.save(); ctx.translate(w/2,h/2);
+  const R = Math.min(w,h)*0.45;
+  const gap = +$('#gapPx').value;
+  const rings = +$('#ringsCount').value;
+  const sectors = +$('#sectorsPer').value;
+  const startDeg = (+$('#startDeg').value) * Math.PI/180;
+  const dir = $('#dir').value==="cw" ? 1 : -1;
+  const bits = cleanBits(state.header.payload.bits);
+  const perRing = sectors;
+  let idx = 0;
+  for(let r=0;r<rings;r++){
+    const inner = (R/rings)*r + 8;
+    const outer = inner + (R/rings) - gap;
+    const arc = (Math.PI*2)/sectors;
+    for(let s=0;s<sectors;s++){
+      const bit = bits[idx++] || "0";
+      if(bit==="1"){
+        ctx.beginPath();
+        ctx.fillStyle = "#5bd0ff";
+        const a0 = startDeg + dir * (s*arc);
+        const a1 = a0 + dir*arc*0.9;
+        // draw wedge
+        ctx.moveTo(inner*Math.cos(a0), inner*Math.sin(a0));
+        ctx.arc(0,0,outer,a0,a1,dir<0);
+        ctx.lineTo(inner*Math.cos(a1), inner*Math.sin(a1));
+        ctx.arc(0,0,inner,a1,a0,dir>=0);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/* Audio */
+function setupAudio(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  osc = audioCtx.createOscillator();
+  gain = audioCtx.createGain();
+  osc.type='sine';
+  gain.gain.value = 0;
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start();
+}
+function stopAudio(){ if(gain){gain.gain.value=0} }
+async function playAudio(){
+  setupAudio();
+  const base = clamp(+$('#baseHz').value, 396, 528);
+  const low = fracToFloat($('#lowMul').value||"1/1");
+  const high = fracToFloat($('#highMul').value||"3/2");
+  const bpm = clamp(+$('#bpm').value, 20, 240);
+  const bits = cleanBits(state.header.payload.bits);
+  const beat = 60/bpm; // seconds per bit
+  const now0 = audioCtx.currentTime + 0.05;
+  let t = now0;
+  for(const b of bits){
+    const f = (b==="1") ? base*high : base*low;
+    osc.frequency.setValueAtTime(f, t);
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(.18, t);
+    gain.gain.linearRampToValueAtTime(.02, t+beat*0.92);
+    gain.gain.setValueAtTime(0, t+beat);
+    t += beat;
+  }
+}
+
+/* Light (screen flash) */
+function stopLight(){ clearInterval(flashTimer); document.body.style.background=""; }
+function playLight(){
+  stopLight();
+  const bits = cleanBits(state.header.payload.bits);
+  const bpm = clamp(+$('#bpm').value, 20, 240);
+  const ms = 60000/bpm;
+  const flash = +$('#flashMs').value;
+  let i=0;
+  flashTimer = setInterval(()=>{
+    const b = bits[i++ % bits.length];
+    document.body.style.background = (b==="1") ? "#0e2f66" : "#061020";
+    setTimeout(()=>document.body.style.background="#061020", flash);
+  }, ms);
+}
+
+/* Export images */
+function exportPNG(){
+  const link = document.createElement('a');
+  link.download = 'asin_device7.png';
+  link.href = $('#rings').toDataURL('image/png');
+  link.click();
+}
+function exportSVG(){
+  // quick SVG export matching current canvas look (wedge rectangles)
+  const rings = +$('#ringsCount').value, sectors=+$('#sectorsPer').value;
+  const startDeg = (+$('#startDeg').value);
+  const dir = $('#dir').value;
+  const size = 800, R = 340, gap=+$('#gapPx').value;
+  const bits = cleanBits(state.header.payload.bits);
+  let idx=0, paths=[];
+  for(let r=0;r<rings;r++){
+    for(let s=0;s<sectors;s++){
+      const bit = bits[idx++]||"0";
+      if(bit==="1"){
+        const arc = 360/sectors;
+        const a0 = startDeg + (dir==="cw"?1:-1)*(s*arc);
+        const a1 = a0 + (dir==="cw"?1:-1)*arc*0.9;
+        const inner = (R/rings)*r + 8;
+        const outer = inner + (R/rings) - gap;
+        const p = `M ${pol(inner,a0)} A ${inner} ${inner} 0 0 ${dir==="cw"?1:0} ${pol(inner,a1)} L ${pol(outer,a1)} A ${outer} ${outer} 0 0 ${dir==="cw"?0:1} ${pol(outer,a0)} Z`;
+        paths.push(`<path d="${p}" fill="#5bd0ff"/>`);
+      }
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800" width="1024" height="1024" style="background:#06142a">${paths.join("")}</svg>`;
+  const blob = new Blob([svg], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='asin_device7.svg'; a.click();
+  URL.revokeObjectURL(url);
+}
+function pol(r,deg){ const a=deg*Math.PI/180; return `${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`; }
+
+/* Load JSON / Bits */
+async function loadFromJson(){
+  try{
+    const obj = JSON.parse($('#jsonIn').value);
+    // minimal validation
+    if(!obj.header || obj.header.magic!=="STF1") throw new Error("Not STF-1");
+    state.header = {
+      header: { magic:"STF1", version: +((obj.header&&obj.header.version)||1) },
+      layout: Object.assign({mode:"rings",rings:6,sectors:64,start_deg:-90,dir:"cw",gap:3}, obj.layout||{}),
+      mapping: Object.assign({bit_order:"ring_major"}, obj.mapping||{}),
+      payload: { bits: cleanBits((obj.payload&&obj.payload.bits)||"") },
+      audio: Object.assign({base_hz:432,low_mul:"1/1",high_mul:"3/2",bpm:120,duty:100}, obj.audio||{}),
+      seal: { sha256: (obj.seal&&obj.seal.sha256)||"" }
+    };
+    // push into UI
+    $('#ringsCount').value = state.header.layout.rings;
+    $('#sectorsPer').value = state.header.layout.sectors;
+    $('#startDeg').value = state.header.layout.start_deg;
+    $('#gapPx').value = state.header.layout.gap;
+    $('#mode').value = state.header.layout.mode;
+    $('#dir').value = state.header.layout.dir;
+    $('#bitOrder').value = state.header.mapping.bit_order;
+    $('#baseHz').value = state.header.audio.base_hz;
+    $('#lowMul').value = state.header.audio.low_mul;
+    $('#highMul').value = state.header.audio.high_mul;
+    $('#bpm').value = state.header.audio.bpm;
+
+    state.sealExpected = state.header.seal.sha256||"";
+    $('#sealExpected').value = state.sealExpected;
+
+    await verifyAndDecode();
+  }catch(e){
+    alert("Invalid JSON / STF-1. " + e.message);
+  }
+}
+async function useBitsOnly(){
+  const bits = cleanBits($('#bitsIn').value);
+  state.header.payload.bits = bits;
+  // keep other params from current UI
+  state.header.layout = {
+    mode: $('#mode').value,
+    rings: +$('#ringsCount').value,
+    sectors: +$('#sectorsPer').value,
+    start_deg: +$('#startDeg').value,
+    dir: $('#dir').value,
+    gap: +$('#gapPx').value
+  };
+  state.header.mapping = { bit_order: $('#bitOrder').value };
+  state.header.audio = {
+    base_hz:+$('#baseHz').value,
+    low_mul:$('#lowMul').value,
+    high_mul:$('#highMul').value,
+    bpm:+$('#bpm').value,
+    duty:100
+  };
+  state.sealExpected = "";
+  $('#sealExpected').value = "";
+  await verifyAndDecode();
+}
+
+/* Verify + Decode */
+async function verifyAndDecode(){
+  // compute seal
+  state.sealComputed = await computeSeal(state.header);
+  $('#sealComputed').value = state.sealComputed;
+  // status
+  const exp = (state.sealExpected||"").toLowerCase();
+  const got = state.sealComputed.toLowerCase();
+  const status = (exp && exp===got) ? '✔ verified' : (exp ? '⚠ mismatch' : '— (no expected)');
+  const el = $('#sealStatus');
+  el.textContent = status;
+  el.style.borderColor = exp ? (exp===got?'#2c7a5b':'#7a5a2c') : '#274a7b';
+  el.style.background = exp ? (exp===got?'#0f2e24':'#2b1e0f') : '#0d2143';
+  el.style.color = exp ? (exp===got?'#8ff3b3':'#ffd87a') : '#cfe9ff';
+
+  // decode
+  const bits = state.header.payload.bits;
+  const text = ($('#interpret').value==="utf8") ? bitsToText(bits) : bits;
+  state.text = text;
+  $('#textOut').value = text;
+  updateHeaderView();
+  renderRings();
+}
+
+/* Copy helpers */
+function copy(id){
+  const el = $(id); el.select(); document.execCommand('copy');
+}
+
+/* Wire up */
+$('#loadJson').onclick = loadFromJson;
+$('#clearJson').onclick = ()=>{$('#jsonIn').value="";};
+$('#useBits').onclick = useBitsOnly;
+$('#clearBits').onclick = ()=>{$('#bitsIn').value="";};
+$('#copyText').onclick = ()=>copy('#textOut');
+$('#copyBits').onclick = ()=>{ const ta=document.createElement('textarea'); ta.value=state.header.payload.bits; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); };
+$('#render').onclick = renderRings;
+$('#exportPNG').onclick = exportPNG;
+$('#exportSVG').onclick = exportSVG;
+
+$('#playAudio').onclick = playAudio;
+$('#stopAudio').onclick = stopAudio;
+$('#playLight').onclick = playLight;
+$('#stopLight').onclick = stopLight;
+
+/* Init with a friendly sample */
+(async function init(){
+  // default from the phrase below (so you see it work instantly)
+  const sampleText = "WE LOVE YOU";
+  const bits = textToBits(sampleText);
+  $('#bitsIn').value = bits;
+  await useBitsOnly();
+})();
+</script>
+</body><!-- ASIN Stage Badge + Updater (no backdoors) -->
+<style>
+  .asin-stage {position:fixed; top:10px; right:10px; z-index:9999;
+    display:flex; gap:8px; align-items:center; background:#0b1730cc; backdrop-filter:blur(6px);
+    border:1px solid #203356; border-radius:12px; padding:8px 10px; color:#e6f7ff; font:600 12px/1.2 ui-monospace,monospace;}
+  .asin-stage .badge {display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; border:1px solid #2a4f80;}
+  .asin-stage .a {background:#12395f;} .asin-stage .b {background:#1a4f3a;} .asin-stage .o {background:#5a2a3a;}
+  .asin-stage small {opacity:.8}
+  .asin-stage button {margin-left:6px; background:#0e1f3f; color:#cfe9ff; border:1px solid #1c3a69;
+    border-radius:8px; padding:4px 8px; cursor:pointer}
+</style>
+
+<div id="asinStage" class="asin-stage" aria-live="polite">
+  <span class="badge a" id="asinStageBadge">Α</span>
+  <div>
+    <div id="asinStageLabel">Alpha</div>
+    <small id="asinStageInfo">Truth-sealed, evolving.</small>
+  </div>
+  <button id="asinCheck">Check Update</button>
+</div>
+
+<script>
+/**
+ * ASIN Stage Manager (no network by default, no auto-exec).
+ * Stages: alpha -> beta -> omega.
+ * Manifest is a JSON you paste OR load from a user-provided URL.
+ * Upgrade only proceeds if the manifest's seal matches (SHA-256).
+ */
+(function(){
+  const STAGES = { alpha:{sym:'Α', cls:'a', label:'Alpha', info:'Truth-sealed, evolving.'},
+                   beta :{sym:'Β', cls:'b', label:'Beta',  info:'Stabilized rails + HW bridge.'},
+                   omega:{sym:'Ω', cls:'o', label:'Omega', info:'Final, autonomous, sealed.'}};
+
+  // Per-device identity (fill these once per page)
+  const DEVICE = {
+    id:  "asin-device-7",            // unique slug for this page
+    name:"Harmonic Wallet Module",
+    // current stage (default). You can set from localStorage if present:
+    stage: localStorage.getItem('asin.stage.'+"asin-device-7") || "alpha",
+    // local STF-1 seal of current code/settings (optional: compute elsewhere and pass in)
+    seal: "" // can be filled by your device after it computes its own SHA-256
+  };
+
+  // UI
+  const $ = s => document.querySelector(s);
+  const badge = $('#asinStageBadge');
+  const label = $('#asinStageLabel');
+  const info  = $('#asinStageInfo');
+  function apply(stage){
+    const s = STAGES[stage] || STAGES.alpha;
+    badge.textContent = s.sym;
+    badge.className = 'badge '+s.cls;
+    label.textContent = s.label;
+    info.textContent  = s.info;
+  }
+  apply(DEVICE.stage);
+
+  // Persist helper
+  function saveStage(stage){ localStorage.setItem('asin.stage.'+DEVICE.id, stage); }
+
+  // Simple SHA-256
+  async function sha256Hex(str){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  /**
+   * Update flow (manual, explicit)
+   * 1) Ask user for a Manifest JSON (paste string) OR URL (same-origin or CORS allowed).
+   * 2) Verify manifest.seal == SHA256(manifest.payload + "|" + JSON(manifest.meta))
+   * 3) If stage increases (alpha->beta->omega), store and update UI.
+   * 4) Optionally let your page read manifest.payload to tweak non-executable settings.
+   *
+   * Manifest shape (example):
+   * {
+   *   "device_id":"asin-device-7",
+   *   "from":"alpha","to":"beta",
+   *   "meta":{"ts": "...", "author":"...", "notes":"..."},
+   *   "payload":{"settings":{ "hz_min":396, "hz_max":528 }},
+   *   "seal":{"sha256":"<hex>"}
+   * }
+   * seal.sha256 = SHA256( JSON.stringify(payload) + "|" + JSON.stringify(meta) )
+   */
+  async function verifyManifest(m){
+    if(m.device_id !== DEVICE.id) throw "Manifest device mismatch.";
+    const canon = JSON.stringify(m.payload||{}) + "|" + JSON.stringify(m.meta||{});
+    const calc = await sha256Hex(canon);
+    if(!m.seal || (m.seal.sha256||"").toLowerCase() !== calc) throw "Truth-seal mismatch.";
+    const order = ["alpha","beta","omega"];
+    if(order.indexOf(m.from)<0 || order.indexOf(m.to)<0) throw "Bad stage values.";
+    if(order.indexOf(m.to) <= order.indexOf(m.from)) throw "Stage must move forward.";
+    return true;
+  }
+
+  async function promptUpdate(){
+    const choice = prompt(
+`ASIN update:
+- Paste Manifest JSON directly, or
+- Enter a https:// URL that returns JSON (CORS must allow fetch).
+
+(Leave blank to cancel.)`);
+    if(!choice) return;
+
+    let text;
+    if(/^https?:\/\//i.test(choice)){
+      try{
+        const r = await fetch(choice, {mode:'cors', cache:'no-store'});
+        text = await r.text();
+      }catch(e){ alert("Fetch failed. Paste JSON instead."); return; }
+    } else {
+      text = choice;
+    }
+
+    let manifest;
+    try{ manifest = JSON.parse(text); } catch(e){ alert("Invalid JSON."); return; }
+
+    try{
+      await verifyManifest(manifest);
+      // OPTIONAL: apply non-exec settings from payload (safe fields only)
+      // e.g., window.ASIN_SETTINGS = {...window.ASIN_SETTINGS, ...manifest.payload.settings}
+
+      // advance stage
+      DEVICE.stage = manifest.to;
+      saveStage(DEVICE.stage);
+      apply(DEVICE.stage);
+      alert(`Stage upgraded to ${manifest.to.toUpperCase()} ✔`);
+    }catch(e){
+      alert("Update refused: "+e);
+    }
+  }
+
+  $('#asinCheck').addEventListener('click', promptUpdate);
+
+  // expose minimal API if device wants to set its own seal later
+  window.ASIN_STAGE = {
+    get: ()=>DEVICE.stage,
+    setSeal: (hex)=>{ DEVICE.seal = hex; },
+    safeApply: (kv={})=>{
+      // optional: devices can call this to show notes without stage change
+      if(kv.info) info.textContent = kv.info;
+    }
+  };
+})();
+</script>
+</html>

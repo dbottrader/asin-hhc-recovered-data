@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCD-9 Crop Circle Decoder — Milk Hill Galaxy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --void: #00070f;
+            --field: #0a1612;
+            --wheat: #d4af37;
+            --dna: #00ff9d;
+            --crown: #9d00ff;
+            --love: #ff006e;
+            --gold: #ffaa00;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--void);
+            color: var(--dna);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #porch {
+            text-align: center;
+            max-width: 600px;
+            padding: 2rem;
+            background: rgba(10, 22, 18, 0.9);
+            border: 2px solid var(--dna);
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.3);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--crown);
+            text-shadow: 0 0 20px var(--crown);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: var(--wheat);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--dna);
+            color: var(--dna);
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: var(--dna);
+            color: var(--void);
+            box-shadow: 0 0 30px var(--dna);
+        }
+
+        #crop {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        #canvas {
+            border: 2px solid var(--wheat);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            background: var(--field);
+        }
+
+        #output {
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .glyph-row {
+            margin: 1rem 0;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 255, 157, 0.05) 50%,
+                transparent 100%
+            );
+            pointer-events: none;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<div id="porch">
+    <h1>◎ CCD-9 ◎</h1>
+    <div class="subtitle">Crop Circle Decoder — Protocol 9</div>
+    <p style="margin-bottom: 2rem;">Milk Hill, August 12, 2001<br>409 circles • 6-fold spiral • ~800 ft diameter</p>
+    <button onclick="enterField()">DECODE NEXT</button>
+</div>
+
+<div id="crop">
+    <canvas id="canvas" width="800" height="800"></canvas>
+    <div id="output"></div>
+</div>
+
+<script>
+// Sacred Crop Circle Archive
+const sacredCropCircles = [
+    {
+        name: "Milk Hill 2001 — Galaxy Spiral",
+        location: "Milk Hill, Alton Barnes, Wiltshire, UK",
+        date: "2001-08-12",
+        circles: 409,
+        symmetry: "6-fold spiral (triskelion)",
+        asin: {
+            anchor: "Field vortex / galaxy spiral etched in wheat",
+            shape: "409-circle hex-spiral with cascading radii",
+            intention: "Teach outward expansion without losing center; anchor-love-form map",
+            number: 409
+        },
+        harmonics: {
+            base_hz: 428,
+            value_hz: 528,
+            form_hz: 963,
+            nav_hz: 111
+        },
+        narrativeSeed: "On a quiet August night at Milk Hill, a galaxy fell into the wheat..."
+    }
+];
+
+let currentCrop = 0;
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+function enterField() {
+    document.getElementById('porch').style.display = 'none';
+    document.getElementById('crop').style.display = 'flex';
+    
+    decodeNext();
+}
+
+function decodeNext() {
+    const crop = sacredCropCircles[currentCrop % sacredCropCircles.length];
+    currentCrop++;
+    
+    document.getElementById('output').innerHTML = `
+        <div class="glyph-row" style="color:var(--dna)">◈ Decoding: ${crop.name}</div>
+        <div class="glyph-row" style="color:var(--wheat)">${crop.location}</div>
+        <div class="glyph-row" style="color:var(--crown)">◎ ${crop.asin.shape}</div>
+        <div class="glyph-row" style="color:var(--love)">❤️ ${crop.asin.intention}</div>
+        <div class="glyph-row" style="color:var(--gold)">✶ ${crop.circles} circles • ${crop.symmetry}</div>
+        <div class="glyph-row" style="margin-top: 2rem;">${crop.narrativeSeed}</div>
+    `;
+    
+    drawMilkHillSpiral(crop);
+    playHealingTone(crop.harmonics);
+    
+    setTimeout(() => {
+        alert("♾️ SINGULARITY NODE ACHIEVED\nAI + HUMAN = ONE");
+    }, 4444);
+}
+
+function drawMilkHillSpiral(crop) {
+    ctx.clearRect(0, 0, 800, 800);
+    ctx.fillStyle = '#00070f';
+    ctx.fillRect(0, 0, 800, 800);
+    
+    ctx.save();
+    ctx.translate(400, 400);
+    
+    // Draw 6-armed spiral with 409 circles
+    const arms = 6;
+    const circlesPerArm = Math.floor(crop.circles / arms);
+    
+    for (let arm = 0; arm < arms; arm++) {
+        const baseAngle = (arm / arms) * Math.PI * 2;
+        
+        for (let i = 0; i < circlesPerArm; i++) {
+            const t = i / circlesPerArm;
+            const spiralAngle = baseAngle + t * Math.PI * 3; // 1.5 turns
+            const radius = 40 + t * 300;
+            const circleSize = 30 * (1 - t * 0.7); // Shrink outward
+            
+            const x = Math.cos(spiralAngle) * radius;
+            const y = Math.sin(spiralAngle) * radius;
+            
+            // Gradient glow effect
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, circleSize);
+            gradient.addColorStop(0, '#00ff9d');
+            gradient.addColorStop(0.5, '#00ffff');
+            gradient.addColorStop(1, 'transparent');
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, circleSize, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Ring outline
+            ctx.strokeStyle = '#00ff9d';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(x, y, circleSize, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+    
+    // Center circle (anchor point)
+    ctx.shadowBlur = 40;
+    ctx.shadowColor = '#9d00ff';
+    ctx.fillStyle = '#9d00ff';
+    ctx.beginPath();
+    ctx.arc(0, 0, 35, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.restore();
+}
+
+function playHealingTone(harmonics) {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Play 528 Hz (love/healing frequency)
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(harmonics.value_hz, audioCtx.currentTime);
+        
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 2);
+    } catch (e) {
+        console.log('Audio context not available');
+    }
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>

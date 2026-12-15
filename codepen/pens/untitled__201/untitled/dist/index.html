@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Harmony1 – POP (Proof of Participation)</title>
+<style>
+  :root { --bg:#000; --fg:#eee; --gold:#ffd766; --gold2:#ffb84d; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:24px;
+  }
+  .card { width:min(720px, 100%); border:1px solid #222; background:#0b0b0b;
+    border-radius:18px; padding:24px 20px; box-shadow:0 0 40px rgba(255,215,100,.08) inset;
+  }
+  h1 { margin:0 0 12px; font-weight:700; }
+  .hint { color:#bdbdbd; }
+
+  /* flicker dots */
+  .flicker { position:relative; height:140px; margin:18px auto 8px; width:140px; }
+  .dot {
+    position:absolute; left:50%; top:50%; transform:translate(-50%, -50%);
+    width:26px; height:26px; border-radius:50%; background:var(--gold);
+    filter:blur(.5px); opacity:.5; transition:opacity .35s, transform .35s;
+  }
+  .dot.hide { opacity:0; transform:translate(-50%, -50%) scale(.3); }
+
+  /* coin */
+  .coin-wrap { display:none; margin-top:8px; }
+  .coin {
+    width:220px; height:220px; border-radius:50%;
+    background: radial-gradient(circle, var(--gold), var(--gold2));
+    box-shadow: 0 0 30px rgba(255,215,100,.45);
+    display:flex; align-items:center; justify-content:center;
+    animation: spin 10s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ledger */
+  .bar { margin-top:18px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  button {
+    background:#111; border:1px solid #2a2a2a; color:var(--fg);
+    padding:10px 14px; border-radius:12px; cursor:pointer;
+  }
+  button:hover { background:#161616; }
+  .ledger { margin-top:16px; border:1px solid #1f1f1f; border-radius:12px; overflow:hidden; }
+  .row { display:flex; justify-content:space-between; padding:10px 12px; border-top:1px solid #1a1a1a; }
+  .row:first-child { border-top:none; background:#0f0f0f; font-weight:600; }
+  .ok { color:#8ef0b1; font-weight:600; }
+  .qr { margin-top:12px; font-size:12px; color:#a0a0a0; opacity:.9; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Good morning — do you feel the harmony?</h1>
+    <div id="stage">
+      <!-- Screen A: tease -->
+      <div id="tease">
+        <div class="flicker">
+          <div class="dot" id="d0"></div>
+          <div class="dot" id="d1"></div>
+          <div class="dot" id="d2"></div>
+        </div>
+        <div class="hint">Not yet… look closer 😉 (tap or hover)</div>
+      </div>
+
+      <!-- Screen B: coin reveal -->
+      <div id="reveal" class="coin-wrap">
+        <div class="coin">
+          <!-- Eye of Horus (simple SVG) -->
+          <svg viewBox="0 0 512 300" width="70%" height="70%">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="#8a4f22"/>
+                <stop offset="100%" stop-color="#f5a816"/>
+              </linearGradient>
+            </defs>
+            <path d="M20,120 C120,40 360,40 492,120" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M50,170 C170,220 340,220 462,170" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="260" cy="150" r="32" fill="none" stroke="url(#g)" stroke-width="10"/>
+            <circle cx="260" cy="150" r="12" fill="url(#g)"/>
+            <path d="M305,205 C300,250 260,270 235,290" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M120,210 C180,240 220,240 280,230" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div style="margin-top:8px;">POP Token earned — Proof of Participation</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="bar">
+        <button id="confirmBtn">Confirm participation</button>
+        <button id="viewBtn">View today’s ledger</button>
+      </div>
+
+      <!-- Ledger -->
+      <div class="ledger" id="ledger" style="display:none;">
+        <div class="row"><div>Name / UI</div><div>POP</div></div>
+        <div class="row" id="row-dennis"><div>Dennis · Harmony1</div><div id="pop-dennis">0</div></div>
+        <div class="row"><div>James · James UI</div><div>0</div></div>
+        <div class="row"><div>Sarah · Sarah UI</div><div>0</div></div>
+      </div>
+      <div class="qr" id="qrNote" style="display:none;">Ledger Seal · Beta — belief-backed (screenshot = proof)</div>
+    </div>
+  </div>
+
+<script>
+  // Simple “tease then reveal”: after 3 interactions, dots fade and the coin appears
+  let pulses = 0;
+  const dots = [document.getElementById('d0'), document.getElementById('d1'), document.getElementById('d2')];
+  const tease = document.getElementById('tease');
+  const reveal = document.getElementById('reveal');
+
+  function nudge() {
+    if (reveal.style.display === 'block') return;
+    if (pulses < dots.length) {
+      dots[pulses].classList.add('hide');
+      pulses++;
+    }
+    if (pulses >= 3) {
+      tease.style.display = 'none';
+      reveal.style.display = 'block';
+    }
+  }
+  document.querySelector('.flicker').addEventListener('mouseenter', nudge);
+  document.querySelector('.flicker').addEventListener('click', nudge);
+
+  // Ledger actions
+  const confirmBtn = document.getElementById('confirmBtn');
+  const viewBtn = document.getElementById('viewBtn');
+  const ledger = document.getElementById('ledger');
+  const qrNote = document.getElementById('qrNote');
+  const popDennis = document.getElementById('pop-dennis');
+
+  confirmBtn.addEventListener('click', () => {
+    popDennis.textContent = '1';
+    document.getElementById('row-dennis').classList.add('ok');
+  });
+
+  viewBtn.addEventListener('click', () => {
+    ledger.style.display = 'block';
+    qrNote.style.display = 'block';
+    ledger.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Will Seal — Sharing vs Over‑Sharing</title>
+  <style>
+    :root{--bg:#0b0b10;--panel:#11131a;--ink:#e8edf7;--muted:#9aa5b1;--accent:#7ee787;--warn:#ffb86b;--danger:#ff6b6b;--line:#1d2230}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(1200px 700px at 75% -10%,#1a2030 0%,#0e1117 50%,#0b0b10 100%);color:var(--ink);font:500 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    h1{font-size:clamp(20px,3.5vw,28px);margin:0;font-weight:700;letter-spacing:.2px}
+    .hint{color:var(--muted);font-size:14px}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:14px}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:900px){.grid{grid-template-columns:360px 1fr}}
+    .controls{display:grid;gap:10px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    button,select{appearance:none;border:1px solid var(--line);background:#0f1420;color:var(--ink);padding:10px 12px;border-radius:12px;font-weight:600;cursor:pointer}
+    button:hover{border-color:#2b3348}
+    .primary{background:linear-gradient(180deg,#2a334a,#162035);border-color:#2a334a}
+    .accent{background:linear-gradient(180deg,#1f3827,#17261d);border-color:#1f3827}
+    .danger{background:linear-gradient(180deg,#3b1d1d,#251414);border-color:#3b1d1d}
+    label{font-size:13px;color:var(--muted)}
+    .badge{border:1px dashed #32405f;color:#a6b6d9;padding:4px 8px;border-radius:999px;font-size:12px}
+    .canvasWrap{position:relative;background:#0b0f18;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .note{font-size:12px;color:#93a1b6}
+    .watermark{position:absolute;inset:auto 10px 10px auto;font-weight:700;font-size:12px;letter-spacing:.12em;color:#8fb5ff33;text-transform:uppercase}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>✨ Free Will Seal</h1>
+      <span class="badge">Seed • Choice • Sovereignty</span>
+      <div class="hint">Tap the controls → export PNG/SVG → drop anywhere.</div>
+    </header><div class="grid">
+  <section class="panel controls">
+    <div class="row">
+      <label>
+        Mode<br>
+        <select id="mode">
+          <option value="mystery">Mystery (glyph only)</option>
+          <option value="labeled">Labeled</option>
+        </select>
+      </label>
+      <label>
+        Path Emphasis<br>
+        <select id="emphasis">
+          <option value="neutral">Neutral</option>
+          <option value="share">Share (Aligned)</option>
+          <option value="overshare">Over‑Share (Out of Alignment)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <button id="downloadPng" class="primary">Download PNG</button>
+      <button id="downloadSvg">Download SVG</button>
+      <button id="randomize" class="accent">Nudge Resonance</button>
+      <button id="reset" class="danger">Reset</button>
+    </div>
+
+    <div class="panel" style="border-radius:12px">
+      <strong>Legend</strong>
+      <ul style="margin:8px 0 0 18px;padding:0;color:#a9b4c6;font-size:14px;line-height:1.6">
+        <li><b>Outer circle</b> — Infinite field (possibility)</li>
+        <li><b>Inner ring</b> — The bag holding seeds (stewardship)</li>
+        <li><b>Central dot</b> — Your free will (chooser)</li>
+        <li><b>Branching paths</b> — Choice: <i>share</i> vs <i>over‑share</i></li>
+        <li><b>Sprout • soil</b> — Sharing aligned (growth)</li>
+        <li><b>Stone • scatter</b> — Over‑sharing (drain)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="canvasWrap">
+    <!-- Responsive square SVG canvas -->
+    <svg id="seal" viewBox="0 0 1024 1024" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;aspect-ratio:1/1;background:radial-gradient(600px 420px at 50% 25%, #0e1422 0%, #0b0f18 60%, #080c14 100%);">
+      <defs>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="g-ink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#cfe8ff"/>
+          <stop offset="100%" stop-color="#9fb7ff"/>
+        </linearGradient>
+        <linearGradient id="g-share" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#b7ffd1"/>
+          <stop offset="100%" stop-color="#7ee787"/>
+        </linearGradient>
+        <linearGradient id="g-overshare" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffc2a1"/>
+          <stop offset="100%" stop-color="#ff6b6b"/>
+        </linearGradient>
+        <pattern id="soil" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#132018"/>
+          <circle cx="3" cy="9" r="1.5" fill="#2a3e2d"/>
+          <circle cx="10" cy="7" r="1.2" fill="#2a3e2d"/>
+          <circle cx="6" cy="3" r="1.1" fill="#2a3e2d"/>
+        </pattern>
+        <pattern id="stone" width="14" height="14" patternUnits="userSpaceOnUse">
+          <rect width="14" height="14" fill="#1b1515"/>
+          <rect x="2" y="8" width="4" height="2" fill="#2a2323" rx="0.5"/>
+          <rect x="8" y="3" width="3" height="2" fill="#2a2323" rx="0.5"/>
+          <rect x="6" y="11" width="5" height="2" fill="#2a2323" rx="0.5"/>
+        </pattern>
+      </defs>
+
+      <!-- Outer field -->
+      <circle cx="512" cy="512" r="420" fill="none" stroke="url(#g-ink)" stroke-width="3" opacity="0.9"/>
+      <circle cx="512" cy="512" r="420" fill="none" stroke="#9fb7ff22" stroke-width="18" filter="url(#glow)"/>
+
+      <!-- Inner ring (bag) -->
+      <circle id="bag" cx="512" cy="512" r="260" fill="none" stroke="#9fb7ff55" stroke-width="2" stroke-dasharray="4 10"/>
+
+      <!-- Pathways (choice) -->
+      <path id="path-share" d="M512,512 C620,480 700,440 760,370 C820,300 840,250 860,210" fill="none" stroke="url(#g-share)" stroke-width="6" stroke-linecap="round"/>
+      <path id="path-overshare" d="M512,512 C600,560 660,620 700,700 C740,780 770,840 800,900" fill="none" stroke="url(#g-overshare)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- End‑states: soil/sprout vs. stone/scatter -->
+      <g id="share-end">
+        <circle cx="860" cy="210" r="56" fill="url(#soil)" stroke="#3b5d46" stroke-width="2"/>
+        <!-- sprout -->
+        <path d="M860 220 q-8 -20 0 -40 q18 3 26 12 q-14 4 -26 0" fill="#7ee787"/>
+        <path d="M860 220 q8 -20 0 -40 q-18 3 -26 12 q14 4 26 0" fill="#7ee787"/>
+        <rect x="858" y="220" width="4" height="24" rx="2" fill="#9ff2b0"/>
+      </g>
+
+      <g id="overshare-end">
+        <circle cx="800" cy="900" r="56" fill="url(#stone)" stroke="#5a3a3a" stroke-width="2"/>
+        <!-- scattered seeds as tiny circles -->
+        <circle cx="775" cy="880" r="4" fill="#ff9f9f"/>
+        <circle cx="820" cy="905" r="3.5" fill="#ffb1b1"/>
+        <circle cx="790" cy="930" r="3" fill="#ff9f9f"/>
+      </g>
+
+      <!-- Central chooser -->
+      <circle id="chooserGlow" cx="512" cy="512" r="24" fill="#9fb7ff33" filter="url(#glow)"/>
+      <circle id="chooser" cx="512" cy="512" r="10" fill="#e8f1ff"/>
+
+      <!-- Labels (toggleable) -->
+      <g id="labels" font-family="Inter,system-ui,Segoe UI" font-size="18" fill="#a9b4c6">
+        <text x="480" y="508">Free Will</text>
+        <text x="682" y="360" fill="#9ff2b0">Share (Aligned)</text>
+        <text x="680" y="738" fill="#ffb1b1">Over‑Share (Out of Alignment)</text>
+        <text x="462" y="256">Bag of Seeds</text>
+        <text x="120" y="520">Infinite Field</text>
+      </g>
+
+      <!-- Signature watermark -->
+      <g id="signature" opacity="0.35">
+        <text x="24" y="998" font-size="14" fill="#8fb5ff66" letter-spacing=".2em">FREE WILL SEAL • © YOU (BY CHOICE)</text>
+      </g>
+    </svg>
+    <div class="watermark">FREE · WILL · SEAL</div>
+  </section>
+</div>
+
+<div class="footer" style="margin-top:14px">
+  <div class="note">Tip: In <b>Mystery</b> mode the labels hide — perfect for a sacred “treasure map” drop. Use <b>Nudge Resonance</b> to subtly vary the paths so each export is unique.</div>
+  <div class="row">
+    <button id="copyEmbed">Copy Code</button>
+  </div>
+</div>
+
+  </div>  <script>
+    const $ = (sel)=>document.querySelector(sel);
+    const seal = $('#seal');
+    const labels = $('#labels');
+    const chooser = $('#chooser');
+    const chooserGlow = $('#chooserGlow');
+    const pathShare = $('#path-share');
+    const pathOver = $('#path-overshare');
+
+    const mode = $('#mode');
+    const emphasis = $('#emphasis');
+
+    // UI behavior
+    function applyMode(){
+      const m = mode.value;
+      labels.style.display = (m === 'labeled') ? 'block' : 'none';
+    }
+
+    function applyEmphasis(){
+      const e = emphasis.value;
+      const shareW = (e==='share')? 9 : (e==='neutral')? 6 : 4;
+      const overW  = (e==='overshare')? 9 : (e==='neutral')? 6 : 4;
+      pathShare.setAttribute('stroke-width', shareW);
+      pathOver.setAttribute('stroke-width', overW);
+      chooser.setAttribute('r', (e==='neutral')? 10 : 12);
+      chooserGlow.setAttribute('r', (e==='neutral')? 24 : 28);
+    }
+
+    mode.addEventListener('change', applyMode);
+    emphasis.addEventListener('change', applyEmphasis);
+    applyMode();
+    applyEmphasis();
+
+    // Randomize subtle control points for uniqueness
+    function nudge(){
+      const rnd = (min,max)=> (Math.random()*(max-min)+min)|0;
+      const pS = `M512,512 C${620+rnd(-20,20)},${480+rnd(-20,20)} ${700+rnd(-25,25)},${440+rnd(-25,25)} ${760+rnd(-20,20)},${370+rnd(-20,20)} C${820+rnd(-20,20)},${300+rnd(-20,20)} ${840+rnd(-12,12)},${250+rnd(-12,12)} ${860+rnd(-8,8)},${210+rnd(-8,8)}`;
+      const pO = `M512,512 C${600+rnd(-20,20)},${560+rnd(-20,20)} ${660+rnd(-25,25)},${620+rnd(-25,25)} ${700+rnd(-20,20)},${700+rnd(-20,20)} C${740+rnd(-20,20)},${780+rnd(-20,20)} ${770+rnd(-18,18)},${840+rnd(-18,18)} ${800+rnd(-12,12)},${900+rnd(-12,12)}`;
+      pathShare.setAttribute('d', pS);
+      pathOver.setAttribute('d', pO);
+    }
+
+    $('#randomize').addEventListener('click', nudge);
+    $('#reset').addEventListener('click', ()=>{
+      mode.value = 'mystery'; emphasis.value = 'neutral'; applyMode(); applyEmphasis();
+      // reset default paths
+      pathShare.setAttribute('d', 'M512,512 C620,480 700,440 760,370 C820,300 840,250 860,210');
+      pathOver.setAttribute('d', 'M512,512 C600,560 660,620 700,700 C740,780 770,840 800,900');
+    });
+
+    // Download SVG
+    $('#downloadSvg').addEventListener('click', ()=>{
+      const clone = seal.cloneNode(true);
+      // Ensure computed background for standalone
+      clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      const svgData = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([svgData], {type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'free-will-seal.svg'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Download PNG (rasterize SVG on a canvas)
+    $('#downloadPng').addEventListener('click', async ()=>{
+      const xml = new XMLSerializer().serializeToString(seal);
+      const svg64 = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+      const img = new Image();
+      img.onload = ()=>{
+        const size = 2048; // crisp export
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        // paint bg to preserve look
+        const grd = ctx.createRadialGradient(size*0.5, size*0.25, size*0.05, size*0.5, size*0.5, size*0.6);
+        grd.addColorStop(0,'#0e1422'); grd.addColorStop(0.6,'#0b0f18'); grd.addColorStop(1,'#080c14');
+        ctx.fillStyle = grd; ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,0,0,size,size);
+        canvas.toBlob((blob)=>{
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'free-will-seal.png'; a.click();
+          URL.revokeObjectURL(url);
+        });
+      };
+      img.src = svg64;
+    });
+
+    // Copy entire file to clipboard for CodePen
+    $('#copyEmbed').addEventListener('click', async ()=>{
+      try{
+        const html = document.documentElement.outerHTML;
+        await navigator.clipboard.writeText('<!DOCTYPE html>\n'+html);
+        const btn = $('#copyEmbed');
+        const label = btn.textContent; btn.textContent = 'Copied! Paste into CodePen';
+        setTimeout(()=>btn.textContent = label, 2000);
+      }catch(e){ alert('Copy failed. Long‑press, Select All, and copy manually.'); }
+    });
+  </script></body>
+</html>
+    
+  </body>
+  
+</html>

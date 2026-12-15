@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASIN-HHC™ | HarmonyOS™ Token Gateway</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;600&display=swap');
+
+    :root {
+      --neon-cyan: #00fff6;
+      --neon-green: #00ffaa;
+      --dark-bg: #0a0a0a;
+      --panel-bg: rgba(20, 20, 20, 0.85);
+      --accent-glow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at center, #020202 0%, #121212 100%);
+      color: #e8e8e8;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flower-of-Life%2C-color.svg/1920px-Flower-of-Life%2C-color.svg.png');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      overflow-x: hidden;
+    }
+
+    h2, .branding {
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--neon-cyan);
+      text-shadow: var(--accent-glow);
+      letter-spacing: 1px;
+    }
+
+    .section {
+      background: var(--panel-bg);
+      border: 1px solid #00fff6;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px rgba(0, 255, 246, 0.1);
+      transition: 0.3s ease;
+    }
+    .section:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 246, 0.3);
+      transform: translateY(-2px);
+    }
+
+    input, textarea, button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      background: #111;
+      color: #00ffcc;
+      box-shadow: inset 0 0 5px #00fff6;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      box-shadow: 0 0 12px var(--neon-cyan);
+    }
+
+    button {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+      color: #000;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      transform: scale(1.03);
+      box-shadow: 0 0 15px var(--neon-green);
+    }
+
+    #aiResponse, #tokenResponse {
+      background: #000;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      color: #00ffcc;
+      min-height: 60px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 8px #00ffaa;
+    }
+
+    .wallet-button {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+      color: #000;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: bold;
+      padding: 1rem;
+      font-size: 1.3rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+
+    .wallet-button:hover {
+      filter: brightness(1.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 25px var(--neon-green);
+    }
+
+    .creator-signature {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      color: #aaa;
+      text-shadow: 0 0 8px #00fff6;
+    }
+
+    .shine {
+      animation: shimmer 2s infinite linear;
+      background: linear-gradient(to right, #00fff6 10%, #00ffaa 50%, #00fff6 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    @keyframes shimmer {
+      from { background-position: -200px 0; }
+      to { background-position: 200px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="section">
+    <div class="branding">🔺 ASIN-HHC™ | HarmonyOS™ Token Gateway</div>
+    <input id="username" placeholder="Create your username (optional)" />
+    <textarea id="userInput" placeholder="Ask Harmony anything..." rows="6"></textarea>
+    <input type="file" id="fileInput" accept="image/*" />
+    <button onclick="askHarmony()">Ask Harmony</button>
+    <div id="aiResponse">💠 Ready for transmission...</div>
+  </div>
+
+  <div class="section">
+    <div class="branding">🪙 Redeem HHC Token</div>
+    <input type="text" id="tokenInput" placeholder="Paste your SHA or Token Image Link" />
+    <button onclick="redeemToken()">Submit Token</button>
+    <div id="tokenResponse"></div>
+  </div>
+
+  <div class="wallet-button">💠 HHC Wallet Access</div>
+
+  <div class="creator-signature">
+    <span class="shine">🌸 HarmonyOS™ by CP8</span> — All rights reserved. 💠
+  </div>
+
+  <script>
+    const openai_key = "[REDACTED-API-KEY]"; // Use env-proxy later for safety
+
+    async function askHarmony() {
+      const input = document.getElementById("userInput").value.trim();
+      const user = document.getElementById("username").value.trim();
+      const output = document.getElementById("aiResponse");
+      if (!input) return (output.innerText = "⚠️ Please type something first.");
+      output.innerText = "⏳ HarmonyOS is thinking...";
+
+      try {
+        const result = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${openai_key}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+              { role: "system", content: "You are the HarmonyOS AI Agent, luminous, helpful, creative, and practical. Respond concisely with a calm, harmonic tone." },
+              { role: "user", content: user ? `(${user}) ${input}` : input }
+            ]
+          })
+        });
+
+        const data = await result.json();
+        const reply = data.choices?.[0]?.message?.content || "[No response]";
+        output.innerText = "🤖 " + reply;
+      } catch (err) {
+        output.innerText = "❌ Network error: " + err.message;
+      }
+    }
+
+    function redeemToken() {
+      const token = document.getElementById("tokenInput").value.trim();
+      const display = document.getElementById("tokenResponse");
+      if (!token) return (display.innerText = "⚠️ Enter a token first.");
+      display.innerText = `✅ Token '${token}' received. Harmony credit process initiated.`;
+    }
+  </script>
+</body>
+</html>
