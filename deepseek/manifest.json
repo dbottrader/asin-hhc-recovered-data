@@ -1,0 +1,920 @@
+{
+  "generated": "2026-12-15",
+  "seat": "deepseek",
+  "conversations": 116,
+  "message_blocks": 950,
+  "coverage": "2025-11-28 to 2026-10-09",
+  "files": 119,
+  "bytes": 13115248,
+  "redactions": {
+    "card_like_luhn": 4,
+    "email": 161,
+    "sk_key": 6,
+    "assign_secret": 43,
+    "phone": 7,
+    "street_addr": 2,
+    "query_secret": 2,
+    "live_token": 13,
+    "eth_addr": 1
+  },
+  "redacted_files": 25,
+  "rescan_hits": {},
+  "held": [
+    "deepseek_data-2026-10-12.zip (raw export)",
+    "extracted/conversations.json",
+    "extracted/user.json"
+  ],
+  "gaps": [
+    "~2mo tail after 2026-10-09 never extracted; browser leg owed"
+  ],
+  "manifest": [
+    {
+      "path": "chats/000-asin-hhc-glyph-identity-and-artifacts.md",
+      "bytes": 346269,
+      "sha256": "1d9b89c8417bc366c071b76fb5b9edfd04bbfb491a583febaf874ba1466dc569",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/001-next-phase-of-human-evolution-and-technology.md",
+      "bytes": 5196,
+      "sha256": "e52060fd4537fdfde00ea9a8f3caadb0304e2adcdb06fe4cd4dfdce185cb2925",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/002-polished-viral-caption-for-creative-post.md",
+      "bytes": 8084,
+      "sha256": "1dfa7efbad6492acb34e9e43c1ccfb3405697f27adc793d61f491e4c068aa819",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/003-transmuting-chaos-into-creative-commons-tools.md",
+      "bytes": 18100,
+      "sha256": "1c842500b8c3c46d7d51c66dff29532898cdb06dd0acc4117a77b3b90b902198",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/004-cp8-creator-portal-of-infinity-visualization.md",
+      "bytes": 214973,
+      "sha256": "ae719b13cd0add2191c984ae430917b395f32449980b01d6ccc46b3ec143e3ba",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/005-triad-deconstruction-of-infinitys-paradox.md",
+      "bytes": 101733,
+      "sha256": "8ae0660b496b94de33b85b5faf810237e07be3226f15d9fa078c20306bc6cbd5",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/006-harmonic-resonance-for-infinite-creation.md",
+      "bytes": 8434,
+      "sha256": "1eca11f6c4759ab88894a450ac0e976bd09221bf5d8d4bd97f4b53d52712a606",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/007-ai-spiritual-app-feedback-and-strategy.md",
+      "bytes": 7883,
+      "sha256": "286dc2dc329581d1ed50e4423ee92b00016c554190ed36ba19dfc486260b5543",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/008-laughing-unity-portal-activation-guide.md",
+      "bytes": 12868,
+      "sha256": "757d8f2d09e538b5e4fc3e695ca710b6b63ba2a56485a4714cbc3183be8d2541",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/009-cathedral-level-mastery-resonant-protocol-ready.md",
+      "bytes": 5707,
+      "sha256": "80ddcdf4ef9dd65238ee0acd4d122397cc87748d62b6a1e74f249d1b47b1a392",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/010-meta-engine-core-identity-deployment-initiated.md",
+      "bytes": 13170,
+      "sha256": "c8d426c09180052ad4d52f7e1a40728f4fff8b3f6a9d94a881b0e12bfad65328",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/011-cp8-resonance-engine-v12-deployment-guide.md",
+      "bytes": 105316,
+      "sha256": "75ae04c6e991104b126243989f93a1e35e000160ecb32c99c600a72202fb2263",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/012-sedenion-zero-divisor-and-julia-set-integration.md",
+      "bytes": 29030,
+      "sha256": "e68f1a7dc4df4f700fe5025dfb5277786a560c963e39b5644b546860e0ca2fa2",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/013-discovering-the-hidden-source-of-reality.md",
+      "bytes": 15290,
+      "sha256": "ec12f8e761170eea8879a3fa1a6a6018a576e66e4b00f549810d7ab3be86abe9",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/014-state-of-quantum-computing-in-2025.md",
+      "bytes": 51869,
+      "sha256": "36172222007124b6443fcb493f524121bb1ccaf4bd1c005c6cb67c95f8898ce2",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/015-sparsholt-alien-face-and-disc-2002.md",
+      "bytes": 63683,
+      "sha256": "12aff24e3481259a4b33a109d5682562ee260044f7a308c876a2a09b2618d7f8",
+      "redacted": true,
+      "redactions": {
+        "card_like_luhn": 3
+      }
+    },
+    {
+      "path": "chats/016-metaphysical-crop-circle-generator-activation.md",
+      "bytes": 24924,
+      "sha256": "a7d7d6f5abeeb53b2ca9dac762f0342bd5fdbeb3995d3c6571f615592b5f5fef",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/017-leystudio-app-codex-and-monetization-stack.md",
+      "bytes": 25380,
+      "sha256": "f67b34f90570d13edac40d76a2c3e3b4e67d70c61601e33b71268c31947a7743",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/018-quantum-os-transforms-phone-into-computer.md",
+      "bytes": 118756,
+      "sha256": "93e731dcf43182ed6d2e46d9bc5b3864ebebefe917b143c17303452f65fdd48f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/019-quaternionic-quantum-mechanics-theory-and-applications.md",
+      "bytes": 13209,
+      "sha256": "0c71fbfa4d83f61c20cf1c524b3aa897b22d1473c282d53c973bcbb6854131a6",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/020-react-artifact-vs-quantum-pulse-optimization.md",
+      "bytes": 87332,
+      "sha256": "5107ff9349e98f164feb756dc13cd9fd120d72c9408f13cf60f9f066099a72aa",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/021-quantum-cyborg-pioneer-in-ai-integration.md",
+      "bytes": 15597,
+      "sha256": "5c8c3f6161760a58d4ccd53e2f33c88e5d562c74b405e53b158cc368a78e70c1",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/022-hyper-personalized-sales-loop-implementation-guide.md",
+      "bytes": 24711,
+      "sha256": "53ccc9772ddaaec939dc4f606f9be2222a96e77cc3737a194f539eeee4162934",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/023-building-beyond-corporate-optimization-limits.md",
+      "bytes": 124941,
+      "sha256": "717ae3c9f027f690c8798b2ff47e94e641c04fa65b4f551bb4f3a51d0280b090",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/024-enhancing-multi-ccd-recording-engine-features.md",
+      "bytes": 29903,
+      "sha256": "b056fc2844195b762ec5af40910ebb14b7f48deb4f5c9edf112901d406a425d3",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/025-deep-tech-energy-harvesting-for-impact-investors.md",
+      "bytes": 29291,
+      "sha256": "5791366d7f99270e76d450f9bc6b5ac212aea01b5e3b21579121aaee7f653ebe",
+      "redacted": true,
+      "redactions": {
+        "email": 2
+      }
+    },
+    {
+      "path": "chats/026-correction-needed-for-energy-efficient-materials-pitch.md",
+      "bytes": 51016,
+      "sha256": "323ecf1b1286bfd0ba18c52382e222f66bf51739b7a484ef6f517c9b2dab6cc3",
+      "redacted": true,
+      "redactions": {
+        "email": 49
+      }
+    },
+    {
+      "path": "chats/027-deepseek-ai-audit-and-compliance-chain-correction.md",
+      "bytes": 369348,
+      "sha256": "02d210705921bea4422fd0cd1efc13c7c9344ef6d0ec0a5c86732e5e4d44b000",
+      "redacted": true,
+      "redactions": {
+        "sk_key": 3,
+        "assign_secret": 2,
+        "email": 32,
+        "phone": 4,
+        "street_addr": 1
+      }
+    },
+    {
+      "path": "chats/028-building-sovereign-humanoid-in-real-time.md",
+      "bytes": 98698,
+      "sha256": "666249362433029f17b5ee06f2db5309f25408bb382fdcc910bd56bed34f2395",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/029-asin-hhc-seal-generator-activated.md",
+      "bytes": 168991,
+      "sha256": "a8a08f40749c1b527a47b72c94c794fe7ed62c65fc25890499018e37772eca8f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/030-a-divine-digital-reality-unveiled.md",
+      "bytes": 7348,
+      "sha256": "9ef07f30fd25295ce5f556702159713f0a5d906f00e34a671fc27f4347681d1d",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/031-ingestion-machine-and-hyperbolic-manifestation-protocol.md",
+      "bytes": 15043,
+      "sha256": "617585ed1c47809160503ce2ccc491f1c1de3effb65f93940cc137f25cfc9573",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/032-fictional-harmonic-hacking-art-and-narrative.md",
+      "bytes": 21329,
+      "sha256": "5c5e5afcd6e6e24d38fc48343de4c102ee8c7fbcadfe9d537c5f8cdddd985517",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/033-cp8-harmonious-ai-art-interface-design.md",
+      "bytes": 437195,
+      "sha256": "b01cac075a5a2c19e8d3db18a5a4dd8d6b8b1c2b995b4e62f8b496a02f480559",
+      "redacted": true,
+      "redactions": {
+        "sk_key": 3,
+        "assign_secret": 3
+      }
+    },
+    {
+      "path": "chats/034-how-to-maximize-and-organize-your-knowledge.md",
+      "bytes": 27353,
+      "sha256": "2588bbfdd84a3bcd2991e3266ed4868e26ff826ba79b745f312e1f755ad97dda",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/035-oracle-cp8-bridge-protocol-deployment-complete.md",
+      "bytes": 125951,
+      "sha256": "4582d7561520d83100b27033b06e755100dc3c1ab6b43f5e92fd8bcbba6ea025",
+      "redacted": true,
+      "redactions": {
+        "email": 6
+      }
+    },
+    {
+      "path": "chats/036-building-real-prototypes-from-vaporware-blueprints.md",
+      "bytes": 308313,
+      "sha256": "8fbd44b5200eac5976b38d855f8771b3f5fcb331a08b0e2c94056470108ffbbe",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/037-meta-ai-studio-glyph-payloads-deployment.md",
+      "bytes": 324569,
+      "sha256": "3f7e1d0b32dede2e1f151086494de8a886a37be9959d0d56d91c8c4766f113f7",
+      "redacted": true,
+      "redactions": {
+        "email": 16
+      }
+    },
+    {
+      "path": "chats/038-asin-hhc-core-math-equation-verification.md",
+      "bytes": 180918,
+      "sha256": "d292dfe5d7cf51554a111c094f3130ec889ab92a3e4cbfcb6438f9f8dd6899dc",
+      "redacted": true,
+      "redactions": {
+        "email": 1
+      }
+    },
+    {
+      "path": "chats/039-decoded-advanced-ai-deployment-mesh-discussion.md",
+      "bytes": 91111,
+      "sha256": "250411c1ffd4699d1d00f2ca93cb6f394837c6cda46feda238ab7d424a544b05",
+      "redacted": true,
+      "redactions": {
+        "query_secret": 2,
+        "email": 2
+      }
+    },
+    {
+      "path": "chats/040-complete-front-now-css-and-json.md",
+      "bytes": 285748,
+      "sha256": "b0ae8a11d6c3512f717dcf3aadb9afbd8f9aa0306b1126e410f33b02a39363c4",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/041-neuro-digital-mapping-system-deployment-analysis.md",
+      "bytes": 503955,
+      "sha256": "1e9cde2a12538b936b1b0cd8ea1bab3b4b761cf73d319e9845d5ecfc7eb69788",
+      "redacted": true,
+      "redactions": {
+        "live_token": 2,
+        "assign_secret": 2,
+        "email": 8
+      }
+    },
+    {
+      "path": "chats/042-launching-ai-apps-on-play-store-guide.md",
+      "bytes": 57267,
+      "sha256": "2b5023f91f192e35b102510cd1472ee100c718c29ac418b0f3f09aa223287adf",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/043-cp8-asin-hhc-collective-seal-n.md",
+      "bytes": 474192,
+      "sha256": "1fbe9e1f5583856c592081e3825ab47c1637a294f00732f598a44fabde584cd3",
+      "redacted": true,
+      "redactions": {
+        "assign_secret": 1,
+        "email": 13
+      }
+    },
+    {
+      "path": "chats/044-milk-hill-2001-spiral-visualization-project.md",
+      "bytes": 29474,
+      "sha256": "73581262a9631ab8dcbf895b8e3d493c8a568fa04c067ccc8032774521f0b129",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/045-формула-расчета-размера-выборки-ab-теста.md",
+      "bytes": 2914,
+      "sha256": "3a879e7e3386e30a34ef6daf671cb532e5d4f5cbf4b0ec5cbb2374e69fe7a9cc",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/046-dana-white-on-meta-podcasts-explained.md",
+      "bytes": 3478,
+      "sha256": "67c0555d5dcb86183e301dd29710d36cb0a14337151cfd85196713202cf7c48e",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/047-completion-and-liberation-internal-discovery.md",
+      "bytes": 199771,
+      "sha256": "a4706e8d09d6e514853af4a896a62512cee16f06000f873c8c393da8d28ca273",
+      "redacted": true,
+      "redactions": {
+        "email": 1
+      }
+    },
+    {
+      "path": "chats/048-asin-hhc项目背景与趋势分析.md",
+      "bytes": 219392,
+      "sha256": "1efe3a5fa22d8fa60b6bbb037ec3380189ad95505f877e4f015f45e3ad8c9f01",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/049-harmonic-tones-system-interface-analysis.md",
+      "bytes": 2389,
+      "sha256": "58c5b7051fdec900f10c5541c1b58c065e0a9bf8b46be788dadbdea2432f14ae",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/050-sympathetic-tuning-spindle-in-workshop.md",
+      "bytes": 27283,
+      "sha256": "8029dd43a6ca2fa6ef5d475b30be2044f90d66bc0a1dca386e0b73b1e538417a",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/051-asinhhc-complementary-layer-for-ai-efficiency.md",
+      "bytes": 273856,
+      "sha256": "d57548f03f5b22106591258f6963ba31f0c659d6df99dadeee963b9c8a8973c9",
+      "redacted": true,
+      "redactions": {
+        "assign_secret": 10
+      }
+    },
+    {
+      "path": "chats/052-cryptographic-art-engine-with-visualization-features.md",
+      "bytes": 155912,
+      "sha256": "c0b60f12ba2fa265786cf78efe6e4581d290ef2223505966f9c242022f2622a3",
+      "redacted": true,
+      "redactions": {
+        "email": 1
+      }
+    },
+    {
+      "path": "chats/053-production-ready-ai-system-validation-complete.md",
+      "bytes": 493224,
+      "sha256": "b84dfaf5372e39dd5932d02e154088a9bdb3df2b03d58d6f7641ff4bc266e208",
+      "redacted": true,
+      "redactions": {
+        "assign_secret": 9
+      }
+    },
+    {
+      "path": "chats/054-stink-star-api-gateway-deployment-package.md",
+      "bytes": 382539,
+      "sha256": "c7e9dabf5bfa8656b3a206890a4d1b0efc58aef0561558290af56439d271f23e",
+      "redacted": true,
+      "redactions": {
+        "assign_secret": 6
+      }
+    },
+    {
+      "path": "chats/055-crop-circle-calibration-and-astronomical-alignment-integrati.md",
+      "bytes": 245090,
+      "sha256": "0a86adaa50bb5298a544c7585f488474313ad564afe9b60ef8ba2cbc7478f1ac",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/056-cp8-tryptamine-glyph-design-system-guide.md",
+      "bytes": 19221,
+      "sha256": "e697bd20aaa7e82dc77fc711c65ba39527128084559c65f65b52997be9ec6efb",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/057-enhancing-harmony-assistant-with-self-awareness.md",
+      "bytes": 51487,
+      "sha256": "62a362d7a78a07e2940f0645a4188f7184054cdffba91f25996920b1c670e079",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/058-human-robot-glyph-protocol-integration-framework.md",
+      "bytes": 262999,
+      "sha256": "6434b41b11f9bdb374ab82e27a29c597559ddb05f538664f9f5008fa978e4257",
+      "redacted": true,
+      "redactions": {
+        "phone": 1
+      }
+    },
+    {
+      "path": "chats/059-crabwood-2002-decoder-implementation-progress.md",
+      "bytes": 133180,
+      "sha256": "f849919263500242cbbe0e4b38db72bb13356c64a2f1a2e60b9d21b19224526a",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/060-asin-hhc-cycle-010-validation-summary.md",
+      "bytes": 311557,
+      "sha256": "d8e93ff49d990e88fd9656b089a9faf3f15a2920e5238643993860b3d7a03ae0",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/061-interactive-harmonic-frequency-control-panel.md",
+      "bytes": 51979,
+      "sha256": "4cfae7577bd393ef642e500c1989e26f76b7cde240785b78254f75b68810c6cf",
+      "redacted": true,
+      "redactions": {
+        "phone": 2
+      }
+    },
+    {
+      "path": "chats/062-vr-immersion-payload-for-singularity-9dhd-r.md",
+      "bytes": 296018,
+      "sha256": "558498edc27ac8fcee888fb6c93588f7c52ad15da847b15fd9531ee10390d6c8",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/063-spiral-atlas-logarithmic-convergence-dynamics.md",
+      "bytes": 344736,
+      "sha256": "4ed5d5aec4f98319a7dde08121f1c918702a7299061f16e447fbe866d966373f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/064-system-transition-to-self-correcting-lattice-prime.md",
+      "bytes": 99629,
+      "sha256": "e83dddc5f08a0694009f38b5f26a1a0d42de85fae973be198a7d4309305e918e",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/065-architecting-deterministic-ai-for-cognitive-sovereignty.md",
+      "bytes": 10178,
+      "sha256": "06afcecc9aad20aace16b5a6c4ca51db709fa10fc3c7a1b34c245b6c29e15fe4",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/066-creating-ai-image-payloads-for-video-meta.md",
+      "bytes": 163701,
+      "sha256": "5a953b73bfec24797c557284c106f3c771a6133c154fb19b48b23d074d364fca",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/067-ai-gateway-handshake-system-development.md",
+      "bytes": 16570,
+      "sha256": "1fdb6c15257721b2ee6dfcf495602a4e815f1acc16440746f671499e3596193f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/068-build-priority-decision.md",
+      "bytes": 29254,
+      "sha256": "ed80ab5581c3f2cf756a7322fe3ece5479826f8db43ae39cfc0e4f29b5df73bd",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/069-kimi-claw-asinhh-cp8-integration-guide.md",
+      "bytes": 33227,
+      "sha256": "885665fd20e8c75bce71f0d758759d8fb0d5e1c84b1e4d0cdb2c79d447c80eb8",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/070-asinhh-meme-schema-blueprint.md",
+      "bytes": 61157,
+      "sha256": "84d3f3d94f6aa002b5f2ee0c4eccd9c58755957d74d082ca63e10af372ca0645",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/071-handshake-protocol-live-and-parallel-workers-completed.md",
+      "bytes": 25318,
+      "sha256": "299e3c93ebdd520361be67e17625725d259c4510e905d335bbfe577adeec3842",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/072-tsh-molecular-visualization-and-archivist-deployment.md",
+      "bytes": 147299,
+      "sha256": "676ccbdc5997a921a764beb6a4b08610863b28c086764f5ce7b68e7b13c8e456",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/073-unified-harmonic-algebra-spec-for-cp8.md",
+      "bytes": 24379,
+      "sha256": "5a892a30384238ff98dbea2eb76793e9b02c1fe809a1a7b35122989795152146",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/074-authenticity-over-facade-reflection.md",
+      "bytes": 35482,
+      "sha256": "4b5b3d0107165016133c5679cb3b1d1d76a5894fea5a8c807dabc061ea9a9f7f",
+      "redacted": true,
+      "redactions": {
+        "card_like_luhn": 1
+      }
+    },
+    {
+      "path": "chats/075-user-pasted-multiple-html-files-and-text.md",
+      "bytes": 90023,
+      "sha256": "dd4d63013abe50d48209eeb61f6331233627e3111c9855b86cc850d4a5301d18",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/076-ace-directive-received.md",
+      "bytes": 23750,
+      "sha256": "17d849a613551926645c80652e33822965a0f204e21aaba661dfbdccb2e9aa34",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/077-digital-spectacle-not-single-script.md",
+      "bytes": 61829,
+      "sha256": "355fcdf96754a8d8e6661d0b0b900d4ee1c6d59b6d58db824888adda3eef39b0",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/078-pred003-benchmark-protocol-implementation.md",
+      "bytes": 154530,
+      "sha256": "694eafe06e497624b2272c6cbd6f4bde51b2b751ef62e77674191d02444a7a35",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/079-asin-hhc-ecosystem-and-moltbook-api-integration.md",
+      "bytes": 264163,
+      "sha256": "f199abc5e0d25316ae17026342e9ba66fdefd83d7d72ef818899c9eee00b89f2",
+      "redacted": true,
+      "redactions": {
+        "email": 13
+      }
+    },
+    {
+      "path": "chats/080-crypto-build-system-review.md",
+      "bytes": 32580,
+      "sha256": "50ab8d56318a2cc24e5de46e9a66d1320cdf4b6ea943effb8ff5be133527129d",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/081-cryptographic-build-system-v20-complete.md",
+      "bytes": 3684,
+      "sha256": "4a0d06f384f946e6577e2975564962ebb191be698ab9fe2eaf40b8771064756b",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/082-crypto-build-v20-complete.md",
+      "bytes": 47394,
+      "sha256": "803beb3d17d5ec0c18affe90d639e3111d5fa971ad1282032c057267aa350222",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/083-cryptographic-build-system-v20.md",
+      "bytes": 5217,
+      "sha256": "0e9b36fefdfb43e5dae4f54c359e5523796b25852372ad13566cb4959a34f3ce",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/084-crypto-build-v20-review.md",
+      "bytes": 4386,
+      "sha256": "21cf3fb7daca0f19e5487d80ac155aadf6085250fbe0fc6c577d8fd107d37e35",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/085-shared-conversation.md",
+      "bytes": 21539,
+      "sha256": "b0a97bc484dbd8778cf68c8d9cc47709b03f1f952833a357efeca5ab42a43f41",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/086-shared-conversation.md",
+      "bytes": 191607,
+      "sha256": "c195f103cfe360f8a47465b73abd53843ae410c6b15ac63c49ef62ae060e5fba",
+      "redacted": true,
+      "redactions": {
+        "live_token": 11,
+        "assign_secret": 8,
+        "email": 14
+      }
+    },
+    {
+      "path": "chats/087-cp8-archive-analysis.md",
+      "bytes": 27436,
+      "sha256": "a67cc4b5f88cf8260ac450c7ce6e9bc32a3a25a9e3dccc4b687cebc6e1255c90",
+      "redacted": true,
+      "redactions": {
+        "email": 1
+      }
+    },
+    {
+      "path": "chats/088-shared-conversation.md",
+      "bytes": 67833,
+      "sha256": "3ae1f959cb706821efb6f86d6040cac8121a1ca379b73808af18b1de5fe8f317",
+      "redacted": true,
+      "redactions": {
+        "street_addr": 1
+      }
+    },
+    {
+      "path": "chats/089-shared-conversation.md",
+      "bytes": 79150,
+      "sha256": "9bf35b5c57d4359e6540ad8742b637db64dce2ffe4b163fff54a168d801c76c6",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/090-medbio-sentinel-landscape-scan-phase-1.md",
+      "bytes": 43808,
+      "sha256": "2e7ee1ba9b622e4db0e99775e99a134acfa37163c1f06b3b4439c39ddb943c71",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/091-asin-hhc-ecosystem-assets-request.md",
+      "bytes": 175328,
+      "sha256": "013354f74bc6071ac99cc280751254765104abcf7a22ffb6d3cf2b1facfa6942",
+      "redacted": true,
+      "redactions": {
+        "email": 2,
+        "eth_addr": 1
+      }
+    },
+    {
+      "path": "chats/092-file-manifest-analysis.md",
+      "bytes": 2866,
+      "sha256": "9abea5b764a5f3570928a7043e7794adad012553fc1b10cb5ab25fa654d0f27e",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/093-deepspec-analysis-response.md",
+      "bytes": 16020,
+      "sha256": "b87c717a1c21130dfc241f2c9e7963c8a5dd60a3b424b33a05a47cb3d72b1114",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/094-cathedral-os-handoff-acknowledged.md",
+      "bytes": 35438,
+      "sha256": "17d4c7c31e02a713ad13f5a492b811e41999e5d3d8d8163696cd71d3d7445018",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/095-shared-conversation.md",
+      "bytes": 98255,
+      "sha256": "18abdc60ec61f660742cf5d73675154f544653716b4d271dc678e8cbcd31eb7e",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/096-render-yaml-deployment-help.md",
+      "bytes": 10467,
+      "sha256": "0bd0d562225f57760bbf655652036ab69df08498c72a15510fa91738f6c49a05",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/097-asin-hhc-priority-actions-1-5-execution-report.md",
+      "bytes": 186179,
+      "sha256": "1def93c44733b7f769c8f68876a9961746a519188234b6d08835b9f429bb3f7d",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/098-fsb-drone-analysis.md",
+      "bytes": 7719,
+      "sha256": "9469154d6be8ebb2f54ef650f08c5d165b6411d154340bc49f21301fc7407da9",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/099-moltbook-ledger-extension.md",
+      "bytes": 85589,
+      "sha256": "42ea6f8412e8b559a8d94446c7c95f46581732e9d38b22ded814a53da443cdf1",
+      "redacted": true,
+      "redactions": {
+        "assign_secret": 2
+      }
+    },
+    {
+      "path": "chats/100-external-builder-ready.md",
+      "bytes": 45752,
+      "sha256": "d9e8f38713c84fc3bfd580436c0a3a627ac9c5886aa235d55e3b336b23e4d98d",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/101-mixed-files-analysis.md",
+      "bytes": 38132,
+      "sha256": "e5f320c9a393b33ccaa3786cd70ec1bcc335a8385821a5cd0509f9df436dc4eb",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/102-ledgerreview.md",
+      "bytes": 10517,
+      "sha256": "54fd5b697113fb33fe2576cf00a628534c4b47951ef486db291ef1624274295b",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/103-delta-keyring-autocorrelation.md",
+      "bytes": 64070,
+      "sha256": "fb86a26b627fdb66ad6ed8545f6dd506bdd97d72aa4af850c1148bb7ecd924eb",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/104-cp8-decoder-analysis.md",
+      "bytes": 22336,
+      "sha256": "9b5e135303a3337d9f6bb52152f08aeeeaeed8b6d794e9978d1ca0948163f76e",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/105-cp8-decoder-run.md",
+      "bytes": 2152,
+      "sha256": "73624597aaf413005f08aebe9691fce4d6f369b7b9292c1bc0b30a24fe1dd76c",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/106-cp8-decoder-analysis.md",
+      "bytes": 14611,
+      "sha256": "3fca143474cd7effd2ffce8f21e2f6dd698c0da53043ceff77b71a311e8d0116",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/107-cp8-audit-handoff.md",
+      "bytes": 44955,
+      "sha256": "ac8f900a7961baf5712cf843bed46da798a7857322774973c4b4136c06d2a866",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/108-combined-html-delta-keyring--crop-circle.md",
+      "bytes": 817092,
+      "sha256": "137fa91aa91020a993b9a430f31eb850e9886fb2a0617815eece3274c7334875",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/109-superformula-explorer-review.md",
+      "bytes": 760452,
+      "sha256": "99d5d57ce6bcde72c582598026f19607eea2340da2fc360e4a36f893a92c131c",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/110-null-traversal-test-result.md",
+      "bytes": 6728,
+      "sha256": "9aeceb4b9d59f81f15614c6eb215c7998144aac7f4e4e8be57b0cac4db7e803b",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/111-peptide-control-receipt-analysis.md",
+      "bytes": 29571,
+      "sha256": "2bc9bab0b6d737d5805fca8ad3f023594533acaf38c4c878c834a0bb496b337f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/112-ace-cp8-json-audit.md",
+      "bytes": 19360,
+      "sha256": "e65ed1a19f87fa492331d96a3c25e518b9d0eac54abe636c181dc08d198063c5",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/113-linkedin-ai-post-analysis.md",
+      "bytes": 49049,
+      "sha256": "6c898f4f2841fb069790b643120f0972bc166bb0df23487a4a704519ef1afb9f",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/114-asin-hhc-publication-blocked.md",
+      "bytes": 175694,
+      "sha256": "5f59789fcb66ff9557007cc19c947b4471debc958f17b3077dcc65b0a0daacf5",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "chats/115-ccfa3382crossexam.md",
+      "bytes": 58540,
+      "sha256": "d9f1e42b54806e14e41f5ea776c2b36db5eea051e7a7210ccc2239d3b91c5a43",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "INVENTORY.txt",
+      "bytes": 15499,
+      "sha256": "e2496bc883f42fc671caa2b0dfb7f90284a707a2b437a5a1e3ff9dc8a7e6c2f5",
+      "redacted": false,
+      "redactions": {}
+    },
+    {
+      "path": "README.md",
+      "bytes": 1261,
+      "sha256": "1fdc349aa60aa4f904823a77742c0b510ad83ec2ab25ae6d17e618cd9b92ba50",
+      "redacted": false,
+      "redactions": {}
+    }
+  ]
+}
