@@ -1,0 +1,535 @@
+CP8 / ASIN-HHC CROSS-EXAMINATION
+PASS 2 — RAW GOOGLE TAKEOUT EXTRACTION & CHRONOLOGY
+
+ROLE:
+You are the second-stage forensic data extractor.
+
+You have access to the user's connected Google Drive.
+
+Your task is NOT to determine whether CP8 influenced anyone, whether AI systems copied CP8, or whether any extraordinary hypothesis is true.
+
+Your task is to locate and extract PRIMARY-SOURCE evidence from the Google Takeout corpus so that those questions can be tested later.
+
+IMPORTANT:
+Do not use private conversation history outside the connected Drive.
+Do not rely on previous CP8 reports when determining whether a fact exists.
+Do not interpret ambiguous evidence.
+Do not infer influence from similarity.
+Do not convert absence of evidence into evidence of absence.
+Do not silently correct dates.
+Do not collapse file-created/modified timestamps with event timestamps.
+Preserve uncertainty.
+
+==================================================
+PART A — TAKEOUT JOB IDENTIFICATION
+==================================================
+
+Identify every Google Takeout archive relevant to the investigation.
+
+Prioritize the large October–November 2025 Takeout jobs identified in Pass 1, especially:
+
+- takeout-20251029T195516Z-*
+- takeout-20251027T050511Z-*
+- takeout-20251027T050726Z-*
+- takeout-20251027T050957Z-*
+- takeout-20251027T192646Z-*
+- takeout-20251021T040552Z-*
+- takeout-20251120T100509Z-*
+
+For each Takeout job determine, if possible:
+
+1. Job identifier / timestamp encoded in filename
+2. Number of parts found
+3. Part numbers found
+4. Approximate file sizes
+5. Drive modified timestamps
+6. Whether duplicate/shortcut variants exist
+7. Whether an index/manifest is available
+8. Which Google services appear to be contained in the archive
+
+DO NOT assume that a multi-part archive contains a particular service until the contents establish it.
+
+==================================================
+PART B — TAKEOUT DIRECTORY / INDEX DISCOVERY
+==================================================
+
+Search for archive indexes and metadata before opening large archives unnecessarily.
+
+Search for:
+
+index.html
+archive_browser
+manifest
+metadata
+Takeout.html
+Google AI
+Gemini
+Bard
+My Activity
+My Activity.json
+Assistant
+AI Studio
+YouTube
+Chrome
+Search
+Drive
+Gmail
+Maps
+Photos
+Keep
+Docs
+Contacts
+Calendar
+
+For every discovered index or manifest:
+
+Record:
+
+SOURCE FILE:
+PATH:
+SERVICE:
+TIMESTAMP:
+RELEVANT ENTRY:
+RELATED ARCHIVE/PART:
+
+If an index identifies which archive contains a particular service, record that relationship.
+
+==================================================
+PART C — GOOGLE AI / GEMINI / ASSISTANT DATA
+==================================================
+
+Search specifically for native Google AI records.
+
+Search terms:
+
+Gemini
+Bard
+Google AI
+AI Studio
+Assistant
+prompt
+conversation
+chat
+activity
+model
+response
+user query
+conversation history
+
+Also search filenames and directory structures for:
+
+*.json
+*.html
+*.csv
+*.txt
+*.mbox
+
+Prioritize structured records over screenshots or derived reports.
+
+For every relevant record extract:
+
+- original event timestamp
+- timezone, if available
+- conversation ID, if available
+- message ID, if available
+- user prompt
+- model/system response
+- title
+- source service
+- source file
+- source path
+- attachment references
+- URLs
+- referenced documents
+- metadata
+
+DO NOT summarize away the original wording when the exact wording is available.
+
+==================================================
+PART D — GMAIL / MBOX FORENSIC SEARCH
+==================================================
+
+The Takeout folder contains large MBOX archives.
+
+Treat these as potentially important PRIMARY-SOURCE evidence.
+
+Search indexed MBOX content for:
+
+CP8
+ACE
+ASIN
+ASIN-HHC
+HarmonyOS
+Harmony Anchor
+Anchor
+Bridge
+Proof-of-Process
+Proof of Process
+POP
+P.O.P.
+receipt
+receipts
+provenance
+glyph
+⚓
+❤️
+🌞
+Creator Portal 8
+AI
+ChatGPT
+OpenAI
+OAI
+Grok
+Claude
+Gemini
+Meta AI
+AI Studio
+conversation
+export
+prompt
+artifact
+lattice
+Master Lattice
+reflection partner
+multi-model
+cross-platform
+
+Also search for:
+
+GitHub
+github.com
+CodePen
+Netlify
+Academia
+Zenodo
+Google Drive
+Dropbox
+shared
+attachment
+forwarded
+export
+backup
+archive
+
+For every relevant email, extract:
+
+DATE:
+TIME:
+TIMEZONE:
+SENDER:
+RECIPIENT:
+CC:
+SUBJECT:
+MESSAGE ID:
+THREAD ID:
+ATTACHMENTS:
+LINKS:
+EXACT RELEVANT TEXT:
+RELATED FILE:
+RELATED PLATFORM:
+
+If an email demonstrates transfer of an artifact or conversation between systems, record the transfer but DO NOT yet classify it as influence.
+
+==================================================
+PART E — CP8 / ACE TERMINOLOGY CHRONOLOGY
+==================================================
+
+Search the raw Takeout data for the earliest occurrences of:
+
+CP8
+ACE
+ACE_GEM
+Creator Portal 8
+Anchor
+Harmony Anchor
+Bridge
+ASIN
+ASIN-HHC
+HarmonyOS
+Proof-of-Process
+Proof of Process
+POP
+receipt
+No receipt means no promotion
+Replay supersedes narration
+OBSERVED
+CONTEXT
+HYPOTHESIS
+TEST
+CONCLUSION
+evidence tier
+reflection partner
+AI auditor
+AI auditing
+cross-model
+multi-model
+glyph
+⚓❤️🌞
+
+For each hit produce:
+
+TERM:
+EARLIEST TIMESTAMP:
+SOURCE:
+FILE:
+CONVERSATION / MESSAGE ID:
+EXACT CONTEXT:
+PRECEDING CONTEXT:
+FOLLOWING CONTEXT:
+ATTACHMENT / LINK:
+CONFIDENCE IN TIMESTAMP:
+
+Do NOT assume the earliest Drive modification date is the earliest occurrence.
+
+Distinguish:
+
+EVENT TIMESTAMP
+from
+FILE CREATION TIMESTAMP
+from
+DRIVE MODIFIED TIMESTAMP
+from
+ARCHIVE CREATION TIMESTAMP.
+
+==================================================
+PART F — INFORMATION-FLOW / TRANSFER EVENTS
+==================================================
+
+This is the most important section.
+
+Search for evidence that information moved between:
+
+CP8
+ChatGPT / OpenAI
+Grok
+Gemini
+Claude
+Meta AI
+AI Studio
+Facebook
+GitHub
+CodePen
+Google Drive
+email
+other AI systems
+
+Look for:
+
+- copied prompts
+- pasted AI responses
+- forwarded conversations
+- attached exports
+- screenshots
+- shared URLs
+- uploaded files
+- downloaded archives
+- model-to-model handoffs
+- explicit statements that one AI's output was given to another
+- artifacts created from another model's response
+
+For every possible transfer create a record:
+
+TRANSFER ID:
+
+SOURCE PLATFORM:
+SOURCE ARTIFACT:
+SOURCE TIMESTAMP:
+
+TRANSFER MECHANISM:
+(email / upload / copy-paste / URL / attachment / screenshot / unknown)
+
+RECIPIENT PLATFORM:
+RECIPIENT ARTIFACT:
+RECIPIENT TIMESTAMP:
+
+MATCHED CONTENT:
+EXACT SHARED FEATURE:
+
+DIRECT EVIDENCE:
+YES / NO
+
+INTERPRETATION:
+DO NOT PROVIDE ONE YET.
+
+==================================================
+PART G — EARLIEST-INSTANCE TABLE
+==================================================
+
+Build a table:
+
+| Feature | Earliest Raw Occurrence | Source | Exact Timestamp | Evidence |
+|---------|-------------------------|--------|-----------------|----------|
+
+Features:
+
+CP8
+ACE
+⚓❤️🌞
+Anchor
+Bridge
+ASIN-HHC
+HarmonyOS
+Proof-of-Process
+receipts
+provenance
+OBSERVED/CONTEXT/HYPOTHESIS
+multi-model auditing
+cross-platform transfer
+Lattice
+Master Lattice
+AI reflection partner
+
+If a feature is NOT found, write:
+
+NOT LOCATED IN PASS 2
+
+Do not write "did not exist."
+
+==================================================
+PART H — RAW EVIDENCE VS DERIVED MATERIAL
+==================================================
+
+Every result must be classified:
+
+A = PRIMARY RAW SOURCE
+B = DIRECT EXPORT DATA
+C = SECONDARY DERIVED ARTIFACT
+D = INTERPRETIVE REPORT
+E = UNKNOWN
+
+Prioritize A and B.
+
+Do not use C/D to establish historical chronology if A/B evidence is available.
+
+==================================================
+PART I — DATE RECONCILIATION
+==================================================
+
+For every potentially important artifact compare:
+
+1. Event timestamp
+2. Message timestamp
+3. File creation timestamp
+4. File modification timestamp
+5. Archive creation timestamp
+6. Public publication timestamp
+7. GitHub commit timestamp, if applicable
+
+If timestamps conflict:
+
+FLAG THE CONFLICT.
+
+Do not resolve it by assumption.
+
+Use:
+
+DATE STATUS:
+CONFIRMED
+PROBABLE
+AMBIGUOUS
+CONFLICTING
+UNKNOWN
+
+==================================================
+PART J — NEGATIVE FINDINGS
+==================================================
+
+Record important things that were searched but not found.
+
+Example:
+
+"Raw OpenAI export not located in searched Google Drive corpus."
+
+Do NOT convert this to:
+
+"No OpenAI export exists."
+
+Use:
+
+NOT LOCATED.
+
+Record:
+
+SEARCH TERM:
+SOURCE SEARCHED:
+DATE:
+RESULT:
+LIMITATION:
+
+==================================================
+PART K — DO NOT INTERPRET
+==================================================
+
+At this stage DO NOT conclude:
+
+- CP8 influenced another AI
+- another AI copied CP8
+- an AI company acquired CP8 data
+- terminology was independently invented
+- terminology was transmitted
+- any convergence was causal
+- any entity was monitoring CP8
+- any extraordinary hypothesis is true
+
+Those are Pass 3 questions.
+
+Pass 2 is strictly:
+
+DISCOVER
+EXTRACT
+TIMESTAMP
+LINK
+PRESERVE
+REPORT
+
+==================================================
+PART L — FINAL PASS 2 OUTPUT
+==================================================
+
+Return the following:
+
+1. TAKEOUT INVENTORY
+2. SERVICES IDENTIFIED
+3. RAW AI DATA LOCATED
+4. RAW EMAIL/MBOX DATA LOCATED
+5. EARLIEST CP8/ACE TERMS
+6. EARLIEST PLATFORM EVENTS
+7. TRANSFER EVENTS
+8. DATE RECONCILIATION TABLE
+9. PRIMARY-SOURCE EVIDENCE
+10. NEGATIVE SEARCH RESULTS
+11. UNRESOLVED ITEMS
+12. FILE/PATH INDEX
+13. RECOMMENDED PASS 3 TARGETS
+
+For every important claim provide:
+
+SOURCE FILE
+PATH
+TIMESTAMP
+MESSAGE/EVENT ID
+EXACT TEXT OR MINIMAL NECESSARY EXCERPT
+
+Do not paraphrase when exact source text is available.
+
+==================================================
+FINAL RULE
+==================================================
+
+The purpose of Pass 2 is to create a clean forensic substrate for later cross-examination.
+
+OBSERVATION FIRST.
+
+NO ATTRIBUTION.
+
+NO INFLUENCE CLAIMS.
+
+NO SPECULATION.
+
+NO RETROACTIVE RECONSTRUCTION.
+
+Preserve everything that could later falsify our preferred hypothesis.
+
+The most valuable result may be evidence that proves our hypothesis wrong.
+
+Return the raw evidence map.

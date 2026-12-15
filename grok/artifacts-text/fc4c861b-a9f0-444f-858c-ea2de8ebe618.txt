@@ -1,0 +1,132 @@
+[Image]
+Message image preview
+
+Rollback
+Got it. I’ve read the AGENTS.md instructions you provided and will follow them.
+
+What would you like me to do with the screenshot or the Codex app settings shown?
+
+
+Copy
+
+Rollback
+Are you a claw bot bmgove me a tutorial
+
+
+Copy
+
+Rollback
+I’m not sure what you mean by ““claw bot.” Do you want a tutorial for a specific app or bot? Tell me the exact name and what you’re trying to do, and I’ll walk you through it.
+
+
+Copy
+
+Rollback
+What are you and your purpose and abilities
+
+
+Copy
+
+Rollback
+I’m Codex, an AI coding agent in the Codex desktop app. My purpose is to help you build, debug, and explain software, plus handle related tasks like editing files, running commands, reviewing code, and working with images or logs in this workspace.
+
+**What I can do**
+1. Read and edit files in your workspace.
+2. Run shell commands and explain results.
+3. Implement features, fix bugs, and refactor code.
+4. Review code for risks and test gaps.
+5. Help with documentation, tutorials, and explanations.
+6. Work with images you provide ((e.g., interpret screenshots).
+
+**What I need from you**
+1. The specific task or goal.
+2. Any constraints ((language, framework, style, deadlines).
+3. Where in the repo or system the work should happen.
+
+Tell me what you want to achieve, and I’ll take it from there.
+
+
+Copy
+
+Rollback
+Explain what tht means I am new to this I thought I was running clawbot
+
+
+Copy
+
+Rollback
+Thanks for clarifying. I’m not ““Clawbot.” You’re talking to Codex, which is a coding assistant inside the Codex app. That’s why the replies are about code, files, and running commands.
+
+If you expected ““Clawbot,” it’s likely one of these:
+1. A specific bot or app you installed separately.
+2. A custom model or service you meant to connect to.
+3. A nickname for a chatbot in a different app.
+
+Tell me where you saw ““Clawbot” ((app name, website, or a setting), and I’ll help you switch to it or set it up.
+
+
+Copy
+
+Rollback
+So what can you do
+
+
+Copy
+
+Rollback
+Here’s a plain‑language summary of what I can do for you:
+
+1. **Write or fix code**  
+   I can build features, fix bugs, and refactor code in your project.
+
+2. **Explain things step‑by‑step**  
+   I can teach you how something works or walk you through setup and troubleshooting.
+
+3. **Run commands for you**  
+   I can use the terminal to inspect files, run scripts, and report results.
+
+4. **Read and edit files**  
+   I can open files, update them, and show you what changed.
+
+5. **Review code**  
+   I can check for mistakes, risks, and missing tests.
+
+If you tell me your goal in simple terms, I’ll guide you from there.
+
+
+Copy
+
+Rollback
+Can you publish to git hub
+
+
+Copy
+
+Rollback
+
+▶
+Worked for 4s
+
+Yes, I can help publish to GitHub, but I need a few details:
+
+1. Do you already have a GitHub repository, or should I create a new one?
+2. What’s the local project folder you want to publish? ((Full path, e.g. /root/my-project)
+3. Do you want it public or private?
+
+Once you confirm, I can run the steps for you.
+
+
+Copy
+
+Rollback
+Type a message... (@ for files, / for skills)
++
+
+gpt-5.2-codex
+
+Skills
+
+Medium
+
+
+WT codex-web-local · v0.1.34
