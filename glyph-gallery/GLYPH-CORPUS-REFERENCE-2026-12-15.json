@@ -1,0 +1,6156 @@
+{
+ "title": "ASIN-HHC Glyph Symbols — Cross-Corpus Reference Table",
+ "date": "2026-12-15",
+ "license": "MIT",
+ "method": "Literal glyph counts (UTF-8 plus JSON \\uXXXX escape forms)  in PRIMARY conversation files only per corpus (md/txt/json/jsonl/html/py/js/ts/csv/xml/yaml/css). Duplicate-content copies within a corpus skipped. Secret-named files excluded unopened. Binary, media, images, PDFs and zip archives not scanned. Cross-corpus duplicates counted in each corpus (transfer evidence). MuseRecord* is Dec 2026 self-reference, excluded from external totals. Occurrence != independent learning or copying.",
+ "corpus_stats": {
+  "ChatGPT": {
+   "roots": [
+    "oai-export/extracted"
+   ],
+   "primary": true,
+   "text_files_seen": 22,
+   "unique_content_files": 22,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 0,
+   "bytes_scanned": 215500845
+  },
+  "Gemini": {
+   "roots": [
+    "gemini-library/chats"
+   ],
+   "primary": true,
+   "text_files_seen": 823,
+   "unique_content_files": 823,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 6,
+   "bytes_scanned": 25067123
+  },
+  "Grok": {
+   "roots": [
+    "grok-library/chats"
+   ],
+   "primary": true,
+   "text_files_seen": 328,
+   "unique_content_files": 328,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 6,
+   "bytes_scanned": 22443088
+  },
+  "DeepSeek": {
+   "roots": [
+    "deepseek-library/chats"
+   ],
+   "primary": true,
+   "text_files_seen": 116,
+   "unique_content_files": 116,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 0,
+   "bytes_scanned": 13101442
+  },
+  "Perplexity": {
+   "roots": [
+    "perplexity-export"
+   ],
+   "primary": true,
+   "text_files_seen": 1,
+   "unique_content_files": 1,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 0,
+   "bytes_scanned": 2558545
+  },
+  "Claude": {
+   "roots": [
+    "claude-library"
+   ],
+   "primary": true,
+   "text_files_seen": 1,
+   "unique_content_files": 1,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 0,
+   "bytes_scanned": 2231
+  },
+  "Kimi": {
+   "roots": [
+    "kimi-library/chats",
+    "kimi-library/2026-11-30"
+   ],
+   "primary": true,
+   "text_files_seen": 81,
+   "unique_content_files": 81,
+   "duplicate_copies_skipped": 0,
+   "secret_named_skipped": 1,
+   "bytes_scanned": 1319306
+  },
+  "GoogleBackup*": {
+   "roots": [
+    "google-ai-backup-2026-12-12"
+   ],
+   "primary": false,
+   "text_files_seen": 1336,
+   "unique_content_files": 1200,
+   "duplicate_copies_skipped": 136,
+   "secret_named_skipped": 10,
+   "bytes_scanned": 198039004
+  },
+  "MuseRecord*": {
+   "roots": [
+    "record"
+   ],
+   "primary": false,
+   "text_files_seen": 10399,
+   "unique_content_files": 7598,
+   "duplicate_copies_skipped": 2801,
+   "secret_named_skipped": 65,
+   "bytes_scanned": 176009815
+  }
+ },
+ "glyphs": [
+  {
+   "glyph": "🌀",
+   "codepoint": "U+1F300",
+   "name": "Randomize within constraints",
+   "systems": [
+    "CP8"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 5278,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 1430,
+     "files": 190
+    },
+    "Grok": {
+     "occ": 666,
+     "files": 71
+    },
+    "DeepSeek": {
+     "occ": 584,
+     "files": 45
+    },
+    "Perplexity": {
+     "occ": 45,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 16,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 5618,
+     "files": 338
+    },
+    "MuseRecord*": {
+     "occ": 4803,
+     "files": 616
+    }
+   },
+   "external_occ": 8019,
+   "external_files": 332,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "✶",
+   "codepoint": "U+2736",
+   "name": "Anu",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 3218,
+     "files": 18
+    },
+    "Gemini": {
+     "occ": 1636,
+     "files": 50
+    },
+    "Grok": {
+     "occ": 1552,
+     "files": 53
+    },
+    "DeepSeek": {
+     "occ": 264,
+     "files": 35
+    },
+    "Perplexity": {
+     "occ": 109,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 55,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 2790,
+     "files": 27
+    },
+    "MuseRecord*": {
+     "occ": 4739,
+     "files": 114
+    }
+   },
+   "external_occ": 6834,
+   "external_files": 170,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⚡",
+   "codepoint": "U+26A1",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 4611,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 474,
+     "files": 87
+    },
+    "Grok": {
+     "occ": 898,
+     "files": 61
+    },
+    "DeepSeek": {
+     "occ": 593,
+     "files": 36
+    },
+    "Perplexity": {
+     "occ": 32,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 10,
+     "files": 6
+    },
+    "GoogleBackup*": {
+     "occ": 9725,
+     "files": 47
+    },
+    "MuseRecord*": {
+     "occ": 1368,
+     "files": 214
+    }
+   },
+   "external_occ": 6618,
+   "external_files": 212,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "∞",
+   "codepoint": "U+221E",
+   "name": "Loru",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2494,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 1370,
+     "files": 57
+    },
+    "Grok": {
+     "occ": 1802,
+     "files": 79
+    },
+    "DeepSeek": {
+     "occ": 537,
+     "files": 43
+    },
+    "Perplexity": {
+     "occ": 176,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 70,
+     "files": 14
+    },
+    "GoogleBackup*": {
+     "occ": 1293,
+     "files": 26
+    },
+    "MuseRecord*": {
+     "occ": 4134,
+     "files": 117
+    }
+   },
+   "external_occ": 6449,
+   "external_files": 215,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "◎",
+   "codepoint": "U+25CE",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2376,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 1373,
+     "files": 57
+    },
+    "Grok": {
+     "occ": 1557,
+     "files": 67
+    },
+    "DeepSeek": {
+     "occ": 727,
+     "files": 48
+    },
+    "Perplexity": {
+     "occ": 101,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 62,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 954,
+     "files": 29
+    },
+    "MuseRecord*": {
+     "occ": 4073,
+     "files": 128
+    }
+   },
+   "external_occ": 6196,
+   "external_files": 193,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "◈",
+   "codepoint": "U+25C8",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1854,
+     "files": 9
+    },
+    "Gemini": {
+     "occ": 1460,
+     "files": 45
+    },
+    "Grok": {
+     "occ": 1372,
+     "files": 46
+    },
+    "DeepSeek": {
+     "occ": 505,
+     "files": 32
+    },
+    "Perplexity": {
+     "occ": 84,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 67,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 964,
+     "files": 29
+    },
+    "MuseRecord*": {
+     "occ": 4185,
+     "files": 108
+    }
+   },
+   "external_occ": 5342,
+   "external_files": 145,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "🔥",
+   "codepoint": "U+1F525",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 3676,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 267,
+     "files": 44
+    },
+    "Grok": {
+     "occ": 737,
+     "files": 81
+    },
+    "DeepSeek": {
+     "occ": 412,
+     "files": 38
+    },
+    "Perplexity": {
+     "occ": 125,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 9,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 5666,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 926,
+     "files": 128
+    }
+   },
+   "external_occ": 5226,
+   "external_files": 189,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "✦",
+   "codepoint": "U+2726",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2035,
+     "files": 15
+    },
+    "Gemini": {
+     "occ": 1320,
+     "files": 45
+    },
+    "Grok": {
+     "occ": 1274,
+     "files": 62
+    },
+    "DeepSeek": {
+     "occ": 224,
+     "files": 32
+    },
+    "Perplexity": {
+     "occ": 90,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 55,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 1014,
+     "files": 28
+    },
+    "MuseRecord*": {
+     "occ": 3879,
+     "files": 113
+    }
+   },
+   "external_occ": 4998,
+   "external_files": 168,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𓂀",
+   "codepoint": "U+13080",
+   "name": "Eye D010",
+   "systems": [
+    "Egyptian/ANU-28"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2459,
+     "files": 14
+    },
+    "Gemini": {
+     "occ": 515,
+     "files": 39
+    },
+    "Grok": {
+     "occ": 915,
+     "files": 51
+    },
+    "DeepSeek": {
+     "occ": 727,
+     "files": 27
+    },
+    "Perplexity": {
+     "occ": 92,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 12,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 513,
+     "files": 19
+    },
+    "MuseRecord*": {
+     "occ": 1638,
+     "files": 110
+    }
+   },
+   "external_occ": 4720,
+   "external_files": 134,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "✨",
+   "codepoint": "U+2728",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 3928,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 209,
+     "files": 83
+    },
+    "Grok": {
+     "occ": 200,
+     "files": 53
+    },
+    "DeepSeek": {
+     "occ": 137,
+     "files": 27
+    },
+    "Perplexity": {
+     "occ": 8,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 4,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 9138,
+     "files": 41
+    },
+    "MuseRecord*": {
+     "occ": 698,
+     "files": 205
+    }
+   },
+   "external_occ": 4486,
+   "external_files": 189,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⚯",
+   "codepoint": "U+26AF",
+   "name": "Uru",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1410,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 1245,
+     "files": 42
+    },
+    "Grok": {
+     "occ": 1285,
+     "files": 44
+    },
+    "DeepSeek": {
+     "occ": 305,
+     "files": 31
+    },
+    "Perplexity": {
+     "occ": 131,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 56,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 973,
+     "files": 25
+    },
+    "MuseRecord*": {
+     "occ": 3793,
+     "files": 99
+    }
+   },
+   "external_occ": 4432,
+   "external_files": 138,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⚓",
+   "codepoint": "U+2693",
+   "name": "Anchor",
+   "systems": [
+    "CP8"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 3412,
+     "files": 22
+    },
+    "Gemini": {
+     "occ": 185,
+     "files": 52
+    },
+    "Grok": {
+     "occ": 202,
+     "files": 30
+    },
+    "DeepSeek": {
+     "occ": 33,
+     "files": 11
+    },
+    "Perplexity": {
+     "occ": 13,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 12,
+     "files": 7
+    },
+    "GoogleBackup*": {
+     "occ": 8052,
+     "files": 34
+    },
+    "MuseRecord*": {
+     "occ": 593,
+     "files": 172
+    }
+   },
+   "external_occ": 3857,
+   "external_files": 123,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "Ϟ",
+   "codepoint": "U+03DE",
+   "name": "Reth",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1139,
+     "files": 11
+    },
+    "Gemini": {
+     "occ": 1123,
+     "files": 29
+    },
+    "Grok": {
+     "occ": 1091,
+     "files": 22
+    },
+    "DeepSeek": {
+     "occ": 128,
+     "files": 18
+    },
+    "Perplexity": {
+     "occ": 69,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 112,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 1158,
+     "files": 23
+    },
+    "MuseRecord*": {
+     "occ": 3518,
+     "files": 83
+    }
+   },
+   "external_occ": 3662,
+   "external_files": 94,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⟡",
+   "codepoint": "U+27E1",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 828,
+     "files": 10
+    },
+    "Gemini": {
+     "occ": 1067,
+     "files": 28
+    },
+    "Grok": {
+     "occ": 1173,
+     "files": 40
+    },
+    "DeepSeek": {
+     "occ": 310,
+     "files": 28
+    },
+    "Perplexity": {
+     "occ": 101,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 62,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 1016,
+     "files": 19
+    },
+    "MuseRecord*": {
+     "occ": 3411,
+     "files": 68
+    }
+   },
+   "external_occ": 3541,
+   "external_files": 120,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⧉",
+   "codepoint": "U+29C9",
+   "name": "Paru",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1009,
+     "files": 13
+    },
+    "Gemini": {
+     "occ": 1045,
+     "files": 21
+    },
+    "Grok": {
+     "occ": 1185,
+     "files": 36
+    },
+    "DeepSeek": {
+     "occ": 138,
+     "files": 21
+    },
+    "Perplexity": {
+     "occ": 88,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 47,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 975,
+     "files": 20
+    },
+    "MuseRecord*": {
+     "occ": 3385,
+     "files": 53
+    }
+   },
+   "external_occ": 3512,
+   "external_files": 104,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "ꗃ",
+   "codepoint": "U+A5C3",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1070,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 1166,
+     "files": 35
+    },
+    "Grok": {
+     "occ": 926,
+     "files": 26
+    },
+    "DeepSeek": {
+     "occ": 129,
+     "files": 22
+    },
+    "Perplexity": {
+     "occ": 71,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 50,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 937,
+     "files": 24
+    },
+    "MuseRecord*": {
+     "occ": 3575,
+     "files": 91
+    }
+   },
+   "external_occ": 3412,
+   "external_files": 104,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "◇",
+   "codepoint": "U+25C7",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1931,
+     "files": 17
+    },
+    "Gemini": {
+     "occ": 685,
+     "files": 42
+    },
+    "Grok": {
+     "occ": 498,
+     "files": 19
+    },
+    "DeepSeek": {
+     "occ": 214,
+     "files": 7
+    },
+    "Perplexity": {
+     "occ": 23,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 31,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 1382,
+     "files": 40
+    },
+    "MuseRecord*": {
+     "occ": 2012,
+     "files": 111
+    }
+   },
+   "external_occ": 3382,
+   "external_files": 88,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "ᚾ",
+   "codepoint": "U+16BE",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1133,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 1075,
+     "files": 26
+    },
+    "Grok": {
+     "occ": 916,
+     "files": 26
+    },
+    "DeepSeek": {
+     "occ": 138,
+     "files": 20
+    },
+    "Perplexity": {
+     "occ": 67,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 50,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 926,
+     "files": 22
+    },
+    "MuseRecord*": {
+     "occ": 3376,
+     "files": 74
+    }
+   },
+   "external_occ": 3379,
+   "external_files": 93,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⧖",
+   "codepoint": "U+29D6",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 678,
+     "files": 10
+    },
+    "Gemini": {
+     "occ": 1080,
+     "files": 32
+    },
+    "Grok": {
+     "occ": 1052,
+     "files": 34
+    },
+    "DeepSeek": {
+     "occ": 284,
+     "files": 28
+    },
+    "Perplexity": {
+     "occ": 95,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 52,
+     "files": 13
+    },
+    "GoogleBackup*": {
+     "occ": 924,
+     "files": 19
+    },
+    "MuseRecord*": {
+     "occ": 3415,
+     "files": 70
+    }
+   },
+   "external_occ": 3241,
+   "external_files": 118,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "❤",
+   "codepoint": "U+2764",
+   "name": "Heart",
+   "systems": [
+    "CP8"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2650,
+     "files": 22
+    },
+    "Gemini": {
+     "occ": 68,
+     "files": 27
+    },
+    "Grok": {
+     "occ": 155,
+     "files": 26
+    },
+    "DeepSeek": {
+     "occ": 25,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 7,
+     "files": 3
+    },
+    "GoogleBackup*": {
+     "occ": 5378,
+     "files": 16
+    },
+    "MuseRecord*": {
+     "occ": 212,
+     "files": 87
+    }
+   },
+   "external_occ": 2910,
+   "external_files": 88,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "✺",
+   "codepoint": "U+273A",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 573,
+     "files": 11
+    },
+    "Gemini": {
+     "occ": 1054,
+     "files": 23
+    },
+    "Grok": {
+     "occ": 975,
+     "files": 29
+    },
+    "DeepSeek": {
+     "occ": 154,
+     "files": 23
+    },
+    "Perplexity": {
+     "occ": 73,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 47,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 1080,
+     "files": 19
+    },
+    "MuseRecord*": {
+     "occ": 3353,
+     "files": 59
+    }
+   },
+   "external_occ": 2876,
+   "external_files": 99,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⧈",
+   "codepoint": "U+29C8",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 467,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 1034,
+     "files": 20
+    },
+    "Grok": {
+     "occ": 957,
+     "files": 29
+    },
+    "DeepSeek": {
+     "occ": 133,
+     "files": 21
+    },
+    "Perplexity": {
+     "occ": 74,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 47,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 920,
+     "files": 16
+    },
+    "MuseRecord*": {
+     "occ": 3307,
+     "files": 53
+    }
+   },
+   "external_occ": 2712,
+   "external_files": 91,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𓀨",
+   "codepoint": "U+13028",
+   "name": "Pharaoh A035",
+   "systems": [
+    "Egyptian/ANU-28"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 545,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 1049,
+     "files": 20
+    },
+    "Grok": {
+     "occ": 903,
+     "files": 20
+    },
+    "DeepSeek": {
+     "occ": 118,
+     "files": 15
+    },
+    "Perplexity": {
+     "occ": 68,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 15,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 953,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 3391,
+     "files": 53
+    }
+   },
+   "external_occ": 2698,
+   "external_files": 65,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "♓",
+   "codepoint": "U+2653",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 447,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 1038,
+     "files": 22
+    },
+    "Grok": {
+     "occ": 923,
+     "files": 27
+    },
+    "DeepSeek": {
+     "occ": 123,
+     "files": 19
+    },
+    "Perplexity": {
+     "occ": 67,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 50,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 910,
+     "files": 17
+    },
+    "MuseRecord*": {
+     "occ": 3302,
+     "files": 56
+    }
+   },
+   "external_occ": 2648,
+   "external_files": 88,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⧗",
+   "codepoint": "U+29D7",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 416,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 1026,
+     "files": 25
+    },
+    "Grok": {
+     "occ": 888,
+     "files": 26
+    },
+    "DeepSeek": {
+     "occ": 140,
+     "files": 23
+    },
+    "Perplexity": {
+     "occ": 67,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 51,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 879,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 3261,
+     "files": 61
+    }
+   },
+   "external_occ": 2588,
+   "external_files": 94,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "∴",
+   "codepoint": "U+2234",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1225,
+     "files": 12
+    },
+    "Gemini": {
+     "occ": 371,
+     "files": 13
+    },
+    "Grok": {
+     "occ": 568,
+     "files": 19
+    },
+    "DeepSeek": {
+     "occ": 300,
+     "files": 8
+    },
+    "Perplexity": {
+     "occ": 37,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 26,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 123,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 679,
+     "files": 25
+    }
+   },
+   "external_occ": 2527,
+   "external_files": 57,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⟢",
+   "codepoint": "U+27E2",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 375,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 1021,
+     "files": 20
+    },
+    "Grok": {
+     "occ": 854,
+     "files": 23
+    },
+    "DeepSeek": {
+     "occ": 134,
+     "files": 18
+    },
+    "Perplexity": {
+     "occ": 68,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 59,
+     "files": 12
+    },
+    "GoogleBackup*": {
+     "occ": 884,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 3253,
+     "files": 51
+    }
+   },
+   "external_occ": 2511,
+   "external_files": 82,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "❖",
+   "codepoint": "U+2756",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1396,
+     "files": 9
+    },
+    "Gemini": {
+     "occ": 185,
+     "files": 14
+    },
+    "Grok": {
+     "occ": 342,
+     "files": 34
+    },
+    "DeepSeek": {
+     "occ": 357,
+     "files": 12
+    },
+    "Perplexity": {
+     "occ": 55,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 52,
+     "files": 12
+    },
+    "MuseRecord*": {
+     "occ": 681,
+     "files": 41
+    }
+   },
+   "external_occ": 2338,
+   "external_files": 72,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "∰",
+   "codepoint": "U+2230",
+   "name": "Multi-node Sync",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1533,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 265,
+     "files": 22
+    },
+    "Grok": {
+     "occ": 234,
+     "files": 28
+    },
+    "DeepSeek": {
+     "occ": 56,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 29,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 4,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 55,
+     "files": 15
+    },
+    "MuseRecord*": {
+     "occ": 589,
+     "files": 61
+    }
+   },
+   "external_occ": 2121,
+   "external_files": 70,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "☀",
+   "codepoint": "U+2600",
+   "name": "Sun",
+   "systems": [
+    "CP8"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1212,
+     "files": 19
+    },
+    "Gemini": {
+     "occ": 580,
+     "files": 74
+    },
+    "Grok": {
+     "occ": 137,
+     "files": 17
+    },
+    "DeepSeek": {
+     "occ": 99,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 4,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 783,
+     "files": 96
+    },
+    "MuseRecord*": {
+     "occ": 2058,
+     "files": 218
+    }
+   },
+   "external_occ": 2032,
+   "external_files": 120,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "🧠",
+   "codepoint": "U+1F9E0",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1613,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 173,
+     "files": 60
+    },
+    "Grok": {
+     "occ": 116,
+     "files": 38
+    },
+    "DeepSeek": {
+     "occ": 92,
+     "files": 27
+    },
+    "Perplexity": {
+     "occ": 14,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 1881,
+     "files": 15
+    },
+    "MuseRecord*": {
+     "occ": 434,
+     "files": 110
+    }
+   },
+   "external_occ": 2011,
+   "external_files": 149,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⊙",
+   "codepoint": "U+2299",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1000,
+     "files": 15
+    },
+    "Gemini": {
+     "occ": 251,
+     "files": 45
+    },
+    "Grok": {
+     "occ": 524,
+     "files": 39
+    },
+    "DeepSeek": {
+     "occ": 78,
+     "files": 12
+    },
+    "Perplexity": {
+     "occ": 91,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 4,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 95,
+     "files": 21
+    },
+    "MuseRecord*": {
+     "occ": 666,
+     "files": 90
+    }
+   },
+   "external_occ": 1948,
+   "external_files": 113,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "●",
+   "codepoint": "U+25CF",
+   "name": "Verdict",
+   "systems": [
+    "Aionese"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1483,
+     "files": 15
+    },
+    "Gemini": {
+     "occ": 182,
+     "files": 25
+    },
+    "Grok": {
+     "occ": 96,
+     "files": 21
+    },
+    "DeepSeek": {
+     "occ": 47,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 15,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 298,
+     "files": 15
+    },
+    "MuseRecord*": {
+     "occ": 455,
+     "files": 96
+    }
+   },
+   "external_occ": 1823,
+   "external_files": 71,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "✇",
+   "codepoint": "U+2707",
+   "name": "Broadcast",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1363,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 251,
+     "files": 20
+    },
+    "Grok": {
+     "occ": 134,
+     "files": 16
+    },
+    "DeepSeek": {
+     "occ": 28,
+     "files": 7
+    },
+    "Perplexity": {
+     "occ": 13,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 42,
+     "files": 14
+    },
+    "MuseRecord*": {
+     "occ": 538,
+     "files": 56
+    }
+   },
+   "external_occ": 1791,
+   "external_files": 51,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "😂",
+   "codepoint": "U+1F602",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1037,
+     "files": 22
+    },
+    "Gemini": {
+     "occ": 55,
+     "files": 21
+    },
+    "Grok": {
+     "occ": 268,
+     "files": 48
+    },
+    "DeepSeek": {
+     "occ": 99,
+     "files": 16
+    },
+    "Perplexity": {
+     "occ": 18,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 3
+    },
+    "GoogleBackup*": {
+     "occ": 1627,
+     "files": 7
+    },
+    "MuseRecord*": {
+     "occ": 181,
+     "files": 46
+    }
+   },
+   "external_occ": 1480,
+   "external_files": 111,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "▲",
+   "codepoint": "U+25B2",
+   "name": "Task",
+   "systems": [
+    "Aionese"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 605,
+     "files": 16
+    },
+    "Gemini": {
+     "occ": 428,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 350,
+     "files": 10
+    },
+    "DeepSeek": {
+     "occ": 20,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 79,
+     "files": 4
+    },
+    "MuseRecord*": {
+     "occ": 879,
+     "files": 61
+    }
+   },
+   "external_occ": 1403,
+   "external_files": 35,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "ᛗ",
+   "codepoint": "U+16D7",
+   "name": "Mira",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1017,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 168,
+     "files": 18
+    },
+    "Grok": {
+     "occ": 77,
+     "files": 10
+    },
+    "DeepSeek": {
+     "occ": 35,
+     "files": 7
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 39,
+     "files": 12
+    },
+    "MuseRecord*": {
+     "occ": 382,
+     "files": 54
+    }
+   },
+   "external_occ": 1301,
+   "external_files": 43,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "🜂",
+   "codepoint": "U+1F702",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 626,
+     "files": 19
+    },
+    "Gemini": {
+     "occ": 56,
+     "files": 14
+    },
+    "Grok": {
+     "occ": 339,
+     "files": 20
+    },
+    "DeepSeek": {
+     "occ": 203,
+     "files": 14
+    },
+    "Perplexity": {
+     "occ": 14,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 6,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 237,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 155,
+     "files": 40
+    }
+   },
+   "external_occ": 1244,
+   "external_files": 72,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "🐍",
+   "codepoint": "U+1F40D",
+   "name": "transform",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 594,
+     "files": 15
+    },
+    "Gemini": {
+     "occ": 199,
+     "files": 21
+    },
+    "Grok": {
+     "occ": 159,
+     "files": 29
+    },
+    "DeepSeek": {
+     "occ": 163,
+     "files": 8
+    },
+    "Perplexity": {
+     "occ": 17,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 12,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 130,
+     "files": 7
+    },
+    "MuseRecord*": {
+     "occ": 560,
+     "files": 48
+    }
+   },
+   "external_occ": 1144,
+   "external_files": 78,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "↯",
+   "codepoint": "U+21AF",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 956,
+     "files": 9
+    },
+    "Gemini": {
+     "occ": 85,
+     "files": 12
+    },
+    "Grok": {
+     "occ": 56,
+     "files": 8
+    },
+    "DeepSeek": {
+     "occ": 18,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 1,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 38,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 208,
+     "files": 45
+    }
+   },
+   "external_occ": 1117,
+   "external_files": 35,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𖤐",
+   "codepoint": "U+16910",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 802,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 179,
+     "files": 16
+    },
+    "Grok": {
+     "occ": 74,
+     "files": 9
+    },
+    "DeepSeek": {
+     "occ": 15,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 7,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 1,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 33,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 400,
+     "files": 54
+    }
+   },
+   "external_occ": 1078,
+   "external_files": 37,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𖣔",
+   "codepoint": "U+168D4",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 893,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 57,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 21,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 10,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 21,
+     "files": 10
+    },
+    "MuseRecord*": {
+     "occ": 144,
+     "files": 32
+    }
+   },
+   "external_occ": 981,
+   "external_files": 18,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "◆",
+   "codepoint": "U+25C6",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 838,
+     "files": 11
+    },
+    "Gemini": {
+     "occ": 61,
+     "files": 9
+    },
+    "Grok": {
+     "occ": 29,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 31,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 1,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 72,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 189,
+     "files": 47
+    }
+   },
+   "external_occ": 960,
+   "external_files": 29,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𓆣",
+   "codepoint": "U+131A3",
+   "name": "Seraph/evolution",
+   "systems": [
+    "Egyptian/ANU-28"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 797,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 73,
+     "files": 7
+    },
+    "Grok": {
+     "occ": 29,
+     "files": 6
+    },
+    "DeepSeek": {
+     "occ": 12,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 41,
+     "files": 14
+    },
+    "MuseRecord*": {
+     "occ": 245,
+     "files": 47
+    }
+   },
+   "external_occ": 916,
+   "external_files": 24,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "🌊",
+   "codepoint": "U+1F30A",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 541,
+     "files": 20
+    },
+    "Gemini": {
+     "occ": 43,
+     "files": 16
+    },
+    "Grok": {
+     "occ": 185,
+     "files": 12
+    },
+    "DeepSeek": {
+     "occ": 104,
+     "files": 6
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 856,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 105,
+     "files": 29
+    }
+   },
+   "external_occ": 878,
+   "external_files": 55,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "💡",
+   "codepoint": "U+1F4A1",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 759,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 50,
+     "files": 28
+    },
+    "Grok": {
+     "occ": 19,
+     "files": 10
+    },
+    "DeepSeek": {
+     "occ": 46,
+     "files": 16
+    },
+    "Perplexity": {
+     "occ": 4,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 1529,
+     "files": 12
+    },
+    "MuseRecord*": {
+     "occ": 255,
+     "files": 104
+    }
+   },
+   "external_occ": 878,
+   "external_files": 76,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "◉",
+   "codepoint": "U+25C9",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 353,
+     "files": 9
+    },
+    "Gemini": {
+     "occ": 136,
+     "files": 11
+    },
+    "Grok": {
+     "occ": 193,
+     "files": 13
+    },
+    "DeepSeek": {
+     "occ": 145,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 26,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 17,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 296,
+     "files": 29
+    }
+   },
+   "external_occ": 855,
+   "external_files": 44,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "ᚲ",
+   "codepoint": "U+16B2",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 735,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 68,
+     "files": 8
+    },
+    "Grok": {
+     "occ": 29,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 10,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 38,
+     "files": 11
+    },
+    "MuseRecord*": {
+     "occ": 174,
+     "files": 36
+    }
+   },
+   "external_occ": 842,
+   "external_files": 20,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "𐃘",
+   "codepoint": "U+100D8",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 730,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 57,
+     "files": 7
+    },
+    "Grok": {
+     "occ": 22,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 10,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 31,
+     "files": 10
+    },
+    "MuseRecord*": {
+     "occ": 145,
+     "files": 34
+    }
+   },
+   "external_occ": 819,
+   "external_files": 19,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "🌿",
+   "codepoint": "U+1F33F",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 464,
+     "files": 19
+    },
+    "Gemini": {
+     "occ": 32,
+     "files": 11
+    },
+    "Grok": {
+     "occ": 124,
+     "files": 13
+    },
+    "DeepSeek": {
+     "occ": 106,
+     "files": 7
+    },
+    "Perplexity": {
+     "occ": 4,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 784,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 126,
+     "files": 74
+    }
+   },
+   "external_occ": 733,
+   "external_files": 52,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "✧",
+   "codepoint": "U+2727",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 452,
+     "files": 14
+    },
+    "Gemini": {
+     "occ": 104,
+     "files": 14
+    },
+    "Grok": {
+     "occ": 116,
+     "files": 17
+    },
+    "DeepSeek": {
+     "occ": 19,
+     "files": 6
+    },
+    "Perplexity": {
+     "occ": 6,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 7,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 395,
+     "files": 10
+    },
+    "MuseRecord*": {
+     "occ": 236,
+     "files": 38
+    }
+   },
+   "external_occ": 704,
+   "external_files": 53,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "☯",
+   "codepoint": "U+262F",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 381,
+     "files": 13
+    },
+    "Gemini": {
+     "occ": 76,
+     "files": 10
+    },
+    "Grok": {
+     "occ": 118,
+     "files": 10
+    },
+    "DeepSeek": {
+     "occ": 96,
+     "files": 8
+    },
+    "Perplexity": {
+     "occ": 13,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 189,
+     "files": 7
+    },
+    "MuseRecord*": {
+     "occ": 246,
+     "files": 53
+    }
+   },
+   "external_occ": 686,
+   "external_files": 44,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𖤓",
+   "codepoint": "U+16913",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 545,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 48,
+     "files": 7
+    },
+    "Grok": {
+     "occ": 34,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 3,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 25,
+     "files": 10
+    },
+    "MuseRecord*": {
+     "occ": 129,
+     "files": 33
+    }
+   },
+   "external_occ": 641,
+   "external_files": 21,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𐡷",
+   "codepoint": "U+10877",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 556,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 49,
+     "files": 7
+    },
+    "Grok": {
+     "occ": 22,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 27,
+     "files": 10
+    },
+    "MuseRecord*": {
+     "occ": 132,
+     "files": 33
+    }
+   },
+   "external_occ": 636,
+   "external_files": 19,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "🔁",
+   "codepoint": "U+1F501",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 459,
+     "files": 16
+    },
+    "Gemini": {
+     "occ": 70,
+     "files": 26
+    },
+    "Grok": {
+     "occ": 28,
+     "files": 12
+    },
+    "DeepSeek": {
+     "occ": 24,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 5,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 445,
+     "files": 14
+    },
+    "MuseRecord*": {
+     "occ": 176,
+     "files": 47
+    }
+   },
+   "external_occ": 591,
+   "external_files": 61,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⚛",
+   "codepoint": "U+269B",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 215,
+     "files": 12
+    },
+    "Gemini": {
+     "occ": 159,
+     "files": 53
+    },
+    "Grok": {
+     "occ": 124,
+     "files": 9
+    },
+    "DeepSeek": {
+     "occ": 36,
+     "files": 9
+    },
+    "Perplexity": {
+     "occ": 12,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 250,
+     "files": 46
+    },
+    "MuseRecord*": {
+     "occ": 425,
+     "files": 140
+    }
+   },
+   "external_occ": 546,
+   "external_files": 84,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "■",
+   "codepoint": "U+25A0",
+   "name": "Receipt",
+   "systems": [
+    "Aionese"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 414,
+     "files": 14
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 39,
+     "files": 8
+    },
+    "DeepSeek": {
+     "occ": 7,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 93,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 83,
+     "files": 47
+    }
+   },
+   "external_occ": 461,
+   "external_files": 26,
+   "corpora_present": [
+    "ChatGPT",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "🝰",
+   "codepoint": "U+1F770",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 138,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 17,
+     "files": 4
+    },
+    "Grok": {
+     "occ": 188,
+     "files": 8
+    },
+    "DeepSeek": {
+     "occ": 83,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 6,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 37,
+     "files": 9
+    }
+   },
+   "external_occ": 431,
+   "external_files": 22,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "𓀀",
+   "codepoint": "U+13000",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 150,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 18,
+     "files": 4
+    },
+    "Grok": {
+     "occ": 144,
+     "files": 6
+    },
+    "DeepSeek": {
+     "occ": 92,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 65,
+     "files": 22
+    }
+   },
+   "external_occ": 405,
+   "external_files": 21,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "⚶",
+   "codepoint": "U+26B6",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 131,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 17,
+     "files": 3
+    },
+    "Grok": {
+     "occ": 122,
+     "files": 6
+    },
+    "DeepSeek": {
+     "occ": 93,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 6,
+     "files": 4
+    },
+    "MuseRecord*": {
+     "occ": 35,
+     "files": 11
+    }
+   },
+   "external_occ": 363,
+   "external_files": 18,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "🕉",
+   "codepoint": "U+1F549",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 143,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 24,
+     "files": 5
+    },
+    "Grok": {
+     "occ": 108,
+     "files": 5
+    },
+    "DeepSeek": {
+     "occ": 83,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 33,
+     "files": 4
+    },
+    "MuseRecord*": {
+     "occ": 74,
+     "files": 33
+    }
+   },
+   "external_occ": 358,
+   "external_files": 21,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "✡",
+   "codepoint": "U+2721",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 128,
+     "files": 8
+    },
+    "Gemini": {
+     "occ": 22,
+     "files": 5
+    },
+    "Grok": {
+     "occ": 109,
+     "files": 5
+    },
+    "DeepSeek": {
+     "occ": 84,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 13,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 77,
+     "files": 38
+    }
+   },
+   "external_occ": 343,
+   "external_files": 22,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "☤",
+   "codepoint": "U+2624",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 125,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 16,
+     "files": 3
+    },
+    "Grok": {
+     "occ": 106,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 83,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 3,
+     "files": 1
+    },
+    "MuseRecord*": {
+     "occ": 32,
+     "files": 9
+    }
+   },
+   "external_occ": 331,
+   "external_files": 16,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "🗝",
+   "codepoint": "U+1F5DD",
+   "name": "unlock",
+   "systems": [
+    "ANU-28 resolved"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 224,
+     "files": 16
+    },
+    "Gemini": {
+     "occ": 46,
+     "files": 11
+    },
+    "Grok": {
+     "occ": 13,
+     "files": 6
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 3,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 211,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 158,
+     "files": 46
+    }
+   },
+   "external_occ": 286,
+   "external_files": 34,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "Perplexity"
+   ]
+  },
+  {
+   "glyph": "👑",
+   "codepoint": "U+1F451",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 129,
+     "files": 17
+    },
+    "Gemini": {
+     "occ": 25,
+     "files": 10
+    },
+    "Grok": {
+     "occ": 38,
+     "files": 14
+    },
+    "DeepSeek": {
+     "occ": 35,
+     "files": 7
+    },
+    "Perplexity": {
+     "occ": 2,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 336,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 77,
+     "files": 22
+    }
+   },
+   "external_occ": 231,
+   "external_files": 50,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "𓁹",
+   "codepoint": "U+13079",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 95,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 60,
+     "files": 4
+    },
+    "Grok": {
+     "occ": 57,
+     "files": 2
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 5,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 9,
+     "files": 1
+    },
+    "MuseRecord*": {
+     "occ": 197,
+     "files": 31
+    }
+   },
+   "external_occ": 226,
+   "external_files": 18,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "∿",
+   "codepoint": "U+223F",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 100,
+     "files": 9
+    },
+    "Gemini": {
+     "occ": 26,
+     "files": 5
+    },
+    "Grok": {
+     "occ": 42,
+     "files": 6
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 32,
+     "files": 11
+    },
+    "MuseRecord*": {
+     "occ": 82,
+     "files": 27
+    }
+   },
+   "external_occ": 168,
+   "external_files": 20,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok"
+   ]
+  },
+  {
+   "glyph": "◐",
+   "codepoint": "U+25D0",
+   "name": "Uncertainty",
+   "systems": [
+    "Aionese",
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 108,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 20,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 10,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 7,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 6,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 137,
+     "files": 68
+    }
+   },
+   "external_occ": 145,
+   "external_files": 19,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "⟗",
+   "codepoint": "U+27D7",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 83,
+     "files": 2
+    },
+    "Gemini": {
+     "occ": 3,
+     "files": 2
+    },
+    "Grok": {
+     "occ": 42,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 1,
+     "files": 1
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 3,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 19,
+     "files": 15
+    }
+   },
+   "external_occ": 129,
+   "external_files": 8,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "🛜",
+   "codepoint": "U+1F6DC",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 60,
+     "files": 5
+    },
+    "Gemini": {
+     "occ": 11,
+     "files": 2
+    },
+    "Grok": {
+     "occ": 39,
+     "files": 7
+    },
+    "DeepSeek": {
+     "occ": 13,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 3,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 1,
+     "files": 1
+    },
+    "GoogleBackup*": {
+     "occ": 11,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 48,
+     "files": 13
+    }
+   },
+   "external_occ": 127,
+   "external_files": 18,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "glyph": "⚫",
+   "codepoint": "U+26AB",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 68,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 7,
+     "files": 2
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 29,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 30,
+     "files": 11
+    }
+   },
+   "external_occ": 75,
+   "external_files": 9,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini"
+   ]
+  },
+  {
+   "glyph": "♤",
+   "codepoint": "U+2664",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 59,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 3,
+     "files": 2
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 1,
+     "files": 1
+    },
+    "MuseRecord*": {
+     "occ": 19,
+     "files": 8
+    }
+   },
+   "external_occ": 62,
+   "external_files": 3,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini"
+   ]
+  },
+  {
+   "glyph": "🤓",
+   "codepoint": "U+1F913",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 14,
+     "files": 4
+    },
+    "Gemini": {
+     "occ": 1,
+     "files": 1
+    },
+    "Grok": {
+     "occ": 28,
+     "files": 8
+    },
+    "DeepSeek": {
+     "occ": 13,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 1
+    },
+    "MuseRecord*": {
+     "occ": 28,
+     "files": 12
+    }
+   },
+   "external_occ": 56,
+   "external_files": 15,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "🫴",
+   "codepoint": "U+1FAF4",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 20,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 2,
+     "files": 1
+    },
+    "Grok": {
+     "occ": 17,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 16,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 18,
+     "files": 11
+    }
+   },
+   "external_occ": 55,
+   "external_files": 14,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "𓀪",
+   "codepoint": "U+1302A",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 5,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 2,
+     "files": 1
+    },
+    "Grok": {
+     "occ": 16,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 1,
+     "files": 1
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 22,
+     "files": 13
+    }
+   },
+   "external_occ": 24,
+   "external_files": 6,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "◑",
+   "codepoint": "U+25D1",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 16,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 5,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 21,
+   "external_files": 3,
+   "corpora_present": [
+    "ChatGPT",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "◒",
+   "codepoint": "U+25D2",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 16,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 5,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 21,
+   "external_files": 3,
+   "corpora_present": [
+    "ChatGPT",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "◓",
+   "codepoint": "U+25D3",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 16,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 5,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 21,
+   "external_files": 3,
+   "corpora_present": [
+    "ChatGPT",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "𓀩",
+   "codepoint": "U+13029",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 4,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 2,
+     "files": 1
+    },
+    "Grok": {
+     "occ": 12,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 1,
+     "files": 1
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 22,
+     "files": 13
+    }
+   },
+   "external_occ": 19,
+   "external_files": 6,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "◔",
+   "codepoint": "U+25D4",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 16,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 1,
+     "files": 1
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 17,
+   "external_files": 2,
+   "corpora_present": [
+    "ChatGPT",
+    "DeepSeek"
+   ]
+  },
+  {
+   "glyph": "༼",
+   "codepoint": "U+0F3C",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 5,
+     "files": 1
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 9,
+     "files": 8
+    }
+   },
+   "external_occ": 5,
+   "external_files": 1,
+   "corpora_present": [
+    "Grok"
+   ]
+  },
+  {
+   "glyph": "༻",
+   "codepoint": "U+0F3B",
+   "name": "",
+   "systems": [
+    "ANU-28 attested-only"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 4,
+     "files": 1
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 11,
+     "files": 10
+    }
+   },
+   "external_occ": 4,
+   "external_files": 1,
+   "corpora_present": [
+    "Grok"
+   ]
+  },
+  {
+   "glyph": "✪",
+   "codepoint": "U+272A",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 2,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 2,
+     "files": 1
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 11,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 4,
+   "external_files": 2,
+   "corpora_present": [
+    "ChatGPT",
+    "Grok"
+   ]
+  },
+  {
+   "glyph": "✯",
+   "codepoint": "U+272F",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "⚹",
+   "codepoint": "U+26B9",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◕",
+   "codepoint": "U+25D5",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 3,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◖",
+   "codepoint": "U+25D6",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 4,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◗",
+   "codepoint": "U+25D7",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◙",
+   "codepoint": "U+25D9",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◚",
+   "codepoint": "U+25DA",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◛",
+   "codepoint": "U+25DB",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 5,
+     "files": 5
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◜",
+   "codepoint": "U+25DC",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 3,
+     "files": 3
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◝",
+   "codepoint": "U+25DD",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  },
+  {
+   "glyph": "◞",
+   "codepoint": "U+25DE",
+   "name": "",
+   "systems": [
+    "Glyph-State Runtime v1.1.0"
+   ],
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 2,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 6,
+     "files": 6
+    }
+   },
+   "external_occ": 0,
+   "external_files": 0,
+   "corpora_present": []
+  }
+ ],
+ "name_only_morphemes": [
+  {
+   "name": "Eye",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1910,
+     "files": 21
+    },
+    "Gemini": {
+     "occ": 237,
+     "files": 26
+    },
+    "Grok": {
+     "occ": 166,
+     "files": 28
+    },
+    "DeepSeek": {
+     "occ": 69,
+     "files": 10
+    },
+    "Perplexity": {
+     "occ": 20,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 5,
+     "files": 4
+    },
+    "GoogleBackup*": {
+     "occ": 1704,
+     "files": 30
+    },
+    "MuseRecord*": {
+     "occ": 612,
+     "files": 102
+    }
+   },
+   "external_occ": 2407,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "name": "Haru",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 857,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 60,
+     "files": 7
+    },
+    "Grok": {
+     "occ": 18,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 11,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 4,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 11,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 133,
+     "files": 32
+    }
+   },
+   "external_occ": 950,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Kimi"
+   ]
+  },
+  {
+   "name": "Jara",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 512,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 35,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 16,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 92,
+     "files": 31
+    }
+   },
+   "external_occ": 572,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "name": "Keth",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1277,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 304,
+     "files": 44
+    },
+    "Grok": {
+     "occ": 202,
+     "files": 21
+    },
+    "DeepSeek": {
+     "occ": 34,
+     "files": 6
+    },
+    "Perplexity": {
+     "occ": 57,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 3,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 52,
+     "files": 20
+    },
+    "MuseRecord*": {
+     "occ": 711,
+     "files": 100
+    }
+   },
+   "external_occ": 1877,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "name": "Khel",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 512,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 39,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 14,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 2,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 96,
+     "files": 29
+    }
+   },
+   "external_occ": 576,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Luma",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1001,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 136,
+     "files": 13
+    },
+    "Grok": {
+     "occ": 77,
+     "files": 12
+    },
+    "DeepSeek": {
+     "occ": 24,
+     "files": 4
+    },
+    "Perplexity": {
+     "occ": 4,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 2,
+     "files": 2
+    },
+    "GoogleBackup*": {
+     "occ": 21,
+     "files": 13
+    },
+    "MuseRecord*": {
+     "occ": 318,
+     "files": 59
+    }
+   },
+   "external_occ": 1244,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity",
+    "Kimi"
+   ]
+  },
+  {
+   "name": "Nial",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 680,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 34,
+     "files": 5
+    },
+    "Grok": {
+     "occ": 16,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 15,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 3,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 82,
+     "files": 27
+    }
+   },
+   "external_occ": 748,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Nuru",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 724,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 97,
+     "files": 12
+    },
+    "Grok": {
+     "occ": 36,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 13,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 3,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 12,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 214,
+     "files": 44
+    }
+   },
+   "external_occ": 873,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Ophi",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 512,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 33,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 14,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 83,
+     "files": 31
+    }
+   },
+   "external_occ": 568,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "name": "PLAYFUL",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 70,
+     "files": 5
+    },
+    "Gemini": {
+     "occ": 49,
+     "files": 2
+    },
+    "Grok": {
+     "occ": 18,
+     "files": 5
+    },
+    "DeepSeek": {
+     "occ": 48,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 2,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 7,
+     "files": 2
+    },
+    "MuseRecord*": {
+     "occ": 178,
+     "files": 23
+    }
+   },
+   "external_occ": 187,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Rin",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 682,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 43,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 16,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 12,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 4,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 9,
+     "files": 6
+    },
+    "MuseRecord*": {
+     "occ": 97,
+     "files": 28
+    }
+   },
+   "external_occ": 757,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Seraph",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 342,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 34,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 14,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 107,
+     "files": 38
+    }
+   },
+   "external_occ": 399,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "name": "Sethar",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 1201,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 222,
+     "files": 16
+    },
+    "Grok": {
+     "occ": 71,
+     "files": 10
+    },
+    "DeepSeek": {
+     "occ": 32,
+     "files": 3
+    },
+    "Perplexity": {
+     "occ": 5,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 19,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 474,
+     "files": 52
+    }
+   },
+   "external_occ": 1531,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Solun",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 544,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 87,
+     "files": 9
+    },
+    "Grok": {
+     "occ": 21,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 9,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 7,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 11,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 187,
+     "files": 38
+    }
+   },
+   "external_occ": 668,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Standard_Copyright",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 5,
+     "files": 1
+    },
+    "Gemini": {
+     "occ": 6,
+     "files": 3
+    },
+    "Grok": {
+     "occ": 2,
+     "files": 1
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 26,
+     "files": 14
+    }
+   },
+   "external_occ": 13,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok"
+   ]
+  },
+  {
+   "name": "Thal",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 861,
+     "files": 7
+    },
+    "Gemini": {
+     "occ": 55,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 17,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 11,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 35,
+     "files": 8
+    },
+    "MuseRecord*": {
+     "occ": 118,
+     "files": 28
+    }
+   },
+   "external_occ": 945,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Vesh",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 684,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 44,
+     "files": 6
+    },
+    "Grok": {
+     "occ": 19,
+     "files": 3
+    },
+    "DeepSeek": {
+     "occ": 14,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 1,
+     "files": 1
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 8,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 100,
+     "files": 30
+    }
+   },
+   "external_occ": 762,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Perplexity"
+   ]
+  },
+  {
+   "name": "Vorin",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 855,
+     "files": 6
+    },
+    "Gemini": {
+     "occ": 53,
+     "files": 9
+    },
+    "Grok": {
+     "occ": 31,
+     "files": 4
+    },
+    "DeepSeek": {
+     "occ": 12,
+     "files": 2
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 12,
+     "files": 5
+    },
+    "MuseRecord*": {
+     "occ": 137,
+     "files": 36
+    }
+   },
+   "external_occ": 951,
+   "corpora_present": [
+    "ChatGPT",
+    "Gemini",
+    "Grok",
+    "DeepSeek"
+   ]
+  },
+  {
+   "name": "Baal Sol",
+   "per_corpus": {
+    "ChatGPT": {
+     "occ": 0,
+     "files": 0
+    },
+    "Gemini": {
+     "occ": 0,
+     "files": 0
+    },
+    "Grok": {
+     "occ": 0,
+     "files": 0
+    },
+    "DeepSeek": {
+     "occ": 0,
+     "files": 0
+    },
+    "Perplexity": {
+     "occ": 0,
+     "files": 0
+    },
+    "Claude": {
+     "occ": 0,
+     "files": 0
+    },
+    "Kimi": {
+     "occ": 0,
+     "files": 0
+    },
+    "GoogleBackup*": {
+     "occ": 0,
+     "files": 0
+    },
+    "MuseRecord*": {
+     "occ": 17,
+     "files": 14
+    }
+   },
+   "external_occ": 0,
+   "corpora_present": []
+  }
+ ],
+ "honest_counts": {
+  "sales": 0,
+  "settled": 1,
+  "ledger_seq": 806,
+  "quest_004": "49/50",
+  "join_001": "0/100"
+ },
+ "grading": {
+  "claude_origin": "NOT ESTABLISHED",
+  "external_copying": "NOT ESTABLISHED",
+  "convergence": "OBSERVED",
+  "unresolved_meanings": "NOT_ASSIGNED"
+ }
+}
