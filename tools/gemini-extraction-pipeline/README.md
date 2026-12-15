@@ -1,4 +1,6 @@
-# Gemini extraction pipeline
+# ASINHHCCP8 Self Diagnostic and Resolution Application
+
+(Gemini extraction pipeline — named by Dennis 2026-12-15. Issue -> identify -> build code -> deploy -> publish -> recall. Self-diagnostic graded PASS/FAIL receipt every run; resolution = automatic ingest/scan/stage/verify, gaps stay named, no fake done.)
 
 MIT. ASIN-HHC — Dennis Christie / Ace. Published 2026-12-15.
 Site: https://asin-hhc.org/gemini-pipeline · Raw data: https://asin-hhc.org/gemini-raw
@@ -15,7 +17,7 @@ Gemini data extraction continuous instead of stalling on browser sessions:
 5. Live-verify site / GitHub / Archive.org doors
 6. Graded PASS/FAIL receipt — no fake done
 
-Run: `python3 gemini-extraction-pipeline.py`
+Run: `python3 asinhhccp8-self-diagnostic-resolution.py` (alias `gemini-extraction-pipeline.py`, identical bytes)
 State: `~/workspace/record/gemini-extraction-pipeline/` (inbox/, publish-staging/,
 quarantine/, receipts/, LATEST.md). Wired to a 30-minute continuous cron;
 browser seat only for the receipt's `browser_only_next` ids. Anything downloaded
@@ -28,5 +30,5 @@ Honest FAIL remains: extraction-complete FAIL — 26 missing/unverified,
 Those bytes exist only in the signed-in Gemini web UI; this program guarantees
 they are processed the moment they land, and reports the gap until they do.
 
-sha256(gemini-extraction-pipeline.py) =
-eae41efb3f56d14c59147c47f734bb8342f7b97c4dca8072656aeb79889cd638
+sha256(asinhhccp8-self-diagnostic-resolution.py) =
+b6838ff9224f0286d432bc5e96dbb684565104e6e6bf966355022edfb4693432

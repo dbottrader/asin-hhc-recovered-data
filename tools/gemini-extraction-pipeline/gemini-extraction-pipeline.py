@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""ASIN-HHC Gemini extraction pipeline (local VM / VPS, stdlib only).
+"""ASINHHCCP8 Self Diagnostic and Resolution Application.
+
+ASIN-HHC Gemini extraction pipeline (local VM / VPS, stdlib only).
+Named by Dennis 2026-12-15: issue -> identify -> build code -> deploy ->
+publish -> recall. Self-diagnostic: graded PASS/FAIL receipt every run;
+resolution: ingest/scan/stage/verify automatically, gaps stay named.
 
 Dennis 2026-12-15: "Use a program tool or system or write the code and run
 it yourself on your machine or our VPN VPS whatever" + continuous, no stall.
@@ -31,6 +36,8 @@ VPS:  same file runs unchanged on OVH VPS (stdlib only); rsync inbox/ and
 import argparse, hashlib, json, os, re, sys, tarfile, time, urllib.request
 from pathlib import Path
 
+APP_NAME = "ASINHHCCP8 Self Diagnostic and Resolution Application"
+APP_SLUG = "asinhhccp8-self-diagnostic-resolution"
 HOME = Path.home()
 WS = HOME / "workspace"
 ROOT = WS / "record" / "gemini-extraction-pipeline"
@@ -195,7 +202,7 @@ def verify_live():
         body, status, err = b"", None, None
         for _attempt in range(3):  # VM egress drops reads; retry, grade honestly
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "asin-hhc-pipeline/1"})
+                req = urllib.request.Request(url, headers={"User-Agent": APP_SLUG + "/1"})
                 with urllib.request.urlopen(req, timeout=20) as r:
                     status = r.status
                     try:
@@ -228,7 +235,7 @@ def verify_live():
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=APP_NAME)
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()
     ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -249,7 +256,8 @@ def main():
         ("extraction complete (0 missing)", len(gp["missing"]) == 0),
     ]
     receipt = {
-        "schema": "asin-hhc/gemini-extraction-receipt/1", "ts_utc": ts,
+        "schema": "asin-hhc/gemini-extraction-receipt/1", "application": APP_NAME,
+        "app_slug": APP_SLUG, "ts_utc": ts,
         "host": os.uname().nodename, "inventory": inv, "gaps": gp,
         "ingest": ing, "publish": pub, "live": live,
         "checks": [{"name": n, "result": "PASS" if ok else "FAIL"} for n, ok in checks],
@@ -261,14 +269,14 @@ def main():
     rp = RECEIPTS / f"receipt-{ts.replace(':', '')}.json"
     rp.write_text(json.dumps(receipt, indent=2))
     (ROOT / "LATEST.md").write_text(
-        f"# Gemini extraction pipeline — {ts}\n"
+        f"# {APP_NAME} — {ts}\n"
         f"Checks: " + ", ".join(f"{n}={'PASS' if ok else 'FAIL'}" for n, ok in checks) + "\n"
         f"Missing/unverified: {len(gp['missing'])} "
         f"(browser-only: {len(receipt['browser_only_next'])})\n"
         f"Ingest: {len(ing['staged'])} staged, {len(ing['quarantined'])} quarantined, "
         f"{ing['duplicates_skipped']} dup skipped\n"
         f"Publish tarball: {pub.get('tarball')}\nReceipt: {rp}\n")
-    print(json.dumps({"ts": ts, "checks": receipt["checks"],
+    print(json.dumps({"application": APP_NAME, "ts": ts, "checks": receipt["checks"],
                       "missing": len(gp["missing"]),
                       "browser_only": len(receipt["browser_only_next"]),
                       "staged": len(ing["staged"]),
