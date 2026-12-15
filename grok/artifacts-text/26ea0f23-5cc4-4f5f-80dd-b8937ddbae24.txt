@@ -1,11 +1,1 @@
-{
-  "name": "harmony-assistant-ui",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "express": "^4.19.2",
-    "multer": "^1.4.5-lts.1",
-    "node-fetch": "^3.3.2"
-  }
-}
+WITHHELD — topic pass 2026-12-15: non-pertinent or personal-risk raw. Pertinent ASIN-HHC work only, redacted derivatives in critical-work/ after pre-screen + post-audit. No personal/health/kids/financial/passwords/images/secrets.

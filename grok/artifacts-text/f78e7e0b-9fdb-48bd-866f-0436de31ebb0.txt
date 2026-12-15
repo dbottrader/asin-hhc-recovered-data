@@ -1,7 +1,1 @@
-{
-  "backend": "ollama",
-  "url": "http://localhost:11434",
-  "model": "phi3:mini",
-  "title": "Harmony Assistant \u2014 CP8",
-  "protocol_readonly": true
-}
+WITHHELD — topic pass 2026-12-15: non-pertinent or personal-risk raw. Pertinent ASIN-HHC work only, redacted derivatives in critical-work/ after pre-screen + post-audit. No personal/health/kids/financial/passwords/images/secrets.
