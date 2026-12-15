@@ -1,0 +1,59 @@
+[
+ {
+  "original": "chatgpt/conversations/15/1595-github-file-push-guide-6a190812.json",
+  "bytes": 4408796,
+  "sha256": "b75d683aea9e335f0aa81c08632eda95434ee5e5e779b545d94c3443ad5b7fc9",
+  "parts": [
+   "chatgpt/conversations/15/1595-github-file-push-guide-6a190812.json.part00.txt",
+   "chatgpt/conversations/15/1595-github-file-push-guide-6a190812.json.part01.txt",
+   "chatgpt/conversations/15/1595-github-file-push-guide-6a190812.json.part02.txt"
+  ],
+  "restore": "cat parts in order > original filename (drop .partNN.txt)"
+ },
+ {
+  "original": "chatgpt/conversations/16/1673-holbrook-repo-feedback-6a49b17d.json",
+  "bytes": 4548299,
+  "sha256": "05990a27e74be76b811c81c5a7f17b3a3857baeaf283ed010e9c7c76ef241d35",
+  "parts": [
+   "chatgpt/conversations/16/1673-holbrook-repo-feedback-6a49b17d.json.part00.txt",
+   "chatgpt/conversations/16/1673-holbrook-repo-feedback-6a49b17d.json.part01.txt",
+   "chatgpt/conversations/16/1673-holbrook-repo-feedback-6a49b17d.json.part02.txt"
+  ],
+  "restore": "cat parts in order > original filename (drop .partNN.txt)"
+ },
+ {
+  "original": "chatgpt/conversations/17/1713-asin-hhc-cp8-model-6a52e163.json",
+  "bytes": 3225501,
+  "sha256": "20260e668adbb6adef6c8cfbad07632f926dfd78388b2fc59dd53ee320d3e3c0",
+  "parts": [
+   "chatgpt/conversations/17/1713-asin-hhc-cp8-model-6a52e163.json.part00.txt",
+   "chatgpt/conversations/17/1713-asin-hhc-cp8-model-6a52e163.json.part01.txt"
+  ],
+  "restore": "cat parts in order > original filename (drop .partNN.txt)"
+ },
+ {
+  "original": "chatgpt/conversations/17/1762-ace-cp8-recovery-6a660289.json",
+  "bytes": 6576294,
+  "sha256": "e23e991561cda5b7ddeaf0b62ea397741360d252f78cb3cdc9f0d7ae73f615cb",
+  "parts": [
+   "chatgpt/conversations/17/1762-ace-cp8-recovery-6a660289.json.part00.txt",
+   "chatgpt/conversations/17/1762-ace-cp8-recovery-6a660289.json.part01.txt",
+   "chatgpt/conversations/17/1762-ace-cp8-recovery-6a660289.json.part02.txt",
+   "chatgpt/conversations/17/1762-ace-cp8-recovery-6a660289.json.part03.txt"
+  ],
+  "restore": "cat parts in order > original filename (drop .partNN.txt)"
+ },
+ {
+  "original": "chatgpt/export-meta/group_chats.json",
+  "bytes": 7820192,
+  "sha256": "1bce9e79cf77c93408678d6735141dd23ab404202deda5824f4d48b7d3855f3e",
+  "parts": [
+   "chatgpt/export-meta/group_chats.json.part00.txt",
+   "chatgpt/export-meta/group_chats.json.part01.txt",
+   "chatgpt/export-meta/group_chats.json.part02.txt",
+   "chatgpt/export-meta/group_chats.json.part03.txt",
+   "chatgpt/export-meta/group_chats.json.part04.txt"
+  ],
+  "restore": "cat parts in order > original filename (drop .partNN.txt)"
+ }
+]
