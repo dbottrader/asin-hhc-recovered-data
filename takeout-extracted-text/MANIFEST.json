@@ -1,0 +1,234 @@
+[
+ {
+  "path": "ARCHIVE-ONLY/Takeout/My Activity/Gemini Apps/MyActivity.json",
+  "orig_bytes": 37720495,
+  "orig_sha256": "e48c3cb0792d1f1591cad12d84493a001a13e064ba87615340e6eee6d7637011",
+  "public_bytes": 37714435,
+  "public_sha256": "174a67a685d0337f30f9eaad26cdb550af58dffa524111a7d1e8eda054aecc64",
+  "redactions": {
+   "email": 560,
+   "phone": 120,
+   "apikey": 5,
+   "bearer": 16,
+   "credassign": 13
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/requirements-202c250e2de65d10.txt",
+  "orig_bytes": 15,
+  "orig_sha256": "69260f1a588b9c6586ee124139ece1c30d60e919a12628108929836df224ece6",
+  "public_bytes": 15,
+  "public_sha256": "69260f1a588b9c6586ee124139ece1c30d60e919a12628108929836df224ece6",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/index-4e4b00c31518a2d2.html",
+  "orig_bytes": 842,
+  "orig_sha256": "7ab215176b26ddc960801256f835be3c72d9599011c086bb20996d5b058061e2",
+  "public_bytes": 842,
+  "public_sha256": "7ab215176b26ddc960801256f835be3c72d9599011c086bb20996d5b058061e2",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/push_to_github-d0dfac4024e64503.sh",
+  "orig_bytes": 3788,
+  "orig_sha256": "f52c39fcffa726a38e456345cabaaa41ae837686a222e00cefdf70c34bf95dcf",
+  "public_bytes": 3788,
+  "public_sha256": "be61eadac612e9853a4eda5010a260c1420e594d4c1a7017cf7355ae2d9c672e",
+  "redactions": {
+   "email": 1
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/main-202c250e2de65d10.py",
+  "orig_bytes": 151,
+  "orig_sha256": "ee377dc5442033aa37e9e916cfc05023ab355f84fcd16fe648863ac5cefb6784",
+  "public_bytes": 151,
+  "public_sha256": "ee377dc5442033aa37e9e916cfc05023ab355f84fcd16fe648863ac5cefb6784",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/harmonic_algebra-c55c88b30bfd015b.py",
+  "orig_bytes": 12683,
+  "orig_sha256": "45cc7e0df224cd7dbec32787c7b460b54ee50f5d9326ecbc6d8c0d97701ec20d",
+  "public_bytes": 12683,
+  "public_sha256": "45cc7e0df224cd7dbec32787c7b460b54ee50f5d9326ecbc6d8c0d97701ec20d",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/validate-46f08fba65441f65.sh",
+  "orig_bytes": 2560,
+  "orig_sha256": "5d71cf32f2eb2a5553faef2eadc7750847675880ecdf0bc91ee777424f45f05c",
+  "public_bytes": 2560,
+  "public_sha256": "5d71cf32f2eb2a5553faef2eadc7750847675880ecdf0bc91ee777424f45f05c",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/deploy_harmonic-38b2f8b2b389f271.sh",
+  "orig_bytes": 6643,
+  "orig_sha256": "cf9c3f942ae5135cc919dd9e943c6558f8717d083f0ddc8873405dd6969e5abd",
+  "public_bytes": 6643,
+  "public_sha256": "cf9c3f942ae5135cc919dd9e943c6558f8717d083f0ddc8873405dd6969e5abd",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/deploy-1374659c8308394a.sh",
+  "orig_bytes": 10760,
+  "orig_sha256": "4dd75031d867b4f114095b65372c133222e9a8dadf4164be94eb12596450d1c6",
+  "public_bytes": 10760,
+  "public_sha256": "4dd75031d867b4f114095b65372c133222e9a8dadf4164be94eb12596450d1c6",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/unified_bridge_v2-d6ad2164559c2cf9.py",
+  "orig_bytes": 29863,
+  "orig_sha256": "ba709cc27e2b4b66e39dbcc95a788ee89a4e56d63cb8f060fa324db441dcb3e5",
+  "public_bytes": 29863,
+  "public_sha256": "ba709cc27e2b4b66e39dbcc95a788ee89a4e56d63cb8f060fa324db441dcb3e5",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/unified_bridge_v2.1-45dcf9997bd6465a.py",
+  "orig_bytes": 33174,
+  "orig_sha256": "547b201b8bce6863f79ce07c8f85de8dfac4917b8040843835573693d3138dc6",
+  "public_bytes": 33174,
+  "public_sha256": "547b201b8bce6863f79ce07c8f85de8dfac4917b8040843835573693d3138dc6",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/share_temp_1778560477382-be1056038a56a940.txt",
+  "orig_bytes": 4808,
+  "orig_sha256": "ba32a7193741b0e0de085e5145cd061c2f645dd24dccf670633debafda3550d5",
+  "public_bytes": 4808,
+  "public_sha256": "ba32a7193741b0e0de085e5145cd061c2f645dd24dccf670633debafda3550d5",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/share_temp_1778427954042-53f6e86aaab3d724.txt",
+  "orig_bytes": 40992,
+  "orig_sha256": "b0600f41fb62e3f73564764d2a2186be7c565b21e9d40269ae7f137bc5e52ce5",
+  "public_bytes": 40990,
+  "public_sha256": "54abf0c2b995d1a808b9e1a22df473f0819f8234f25b9fed3f9c997ce195361d",
+  "redactions": {
+   "email": 1
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN-HHC_v1_Master_Architecture-439b4574844c3f78",
+  "orig_bytes": 18696,
+  "orig_sha256": "d6d3dd0abe66274960dae9ab8da0ad5768a4b77269fb17609bd04d148ae99afd",
+  "public_bytes": 18696,
+  "public_sha256": "d6d3dd0abe66274960dae9ab8da0ad5768a4b77269fb17609bd04d148ae99afd",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN-HHC_v1_Master_Architecture-32e7dea89d34eed7",
+  "orig_bytes": 18696,
+  "orig_sha256": "d6d3dd0abe66274960dae9ab8da0ad5768a4b77269fb17609bd04d148ae99afd",
+  "public_bytes": 18696,
+  "public_sha256": "d6d3dd0abe66274960dae9ab8da0ad5768a4b77269fb17609bd04d148ae99afd",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN_HarmonyOS_Codex_Master_Index-4e4b00c31518a2d2.pdf.txt",
+  "orig_bytes": 8721,
+  "orig_sha256": "9821d3f49b3879b34c441601eb912ef1c6810ab8250129a0860c1857c76f86b8",
+  "public_bytes": 8709,
+  "public_sha256": "c9dcdd64b4ffa66f7e912841e9cd31aafe3b9ae17ce852c4c2b9632b9956a260",
+  "redactions": {
+   "email": 1
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN_HarmonyOS_Codex_Master_Ind-4e4b00c31518a2d2_1.pdf.txt",
+  "orig_bytes": 8721,
+  "orig_sha256": "9821d3f49b3879b34c441601eb912ef1c6810ab8250129a0860c1857c76f86b8",
+  "public_bytes": 8709,
+  "public_sha256": "c9dcdd64b4ffa66f7e912841e9cd31aafe3b9ae17ce852c4c2b9632b9956a260",
+  "redactions": {
+   "email": 1
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN_HarmonyOS_Codex_Master_Ind-4e4b00c31518a2d2.pdf.txt",
+  "orig_bytes": 8721,
+  "orig_sha256": "9821d3f49b3879b34c441601eb912ef1c6810ab8250129a0860c1857c76f86b8",
+  "public_bytes": 8709,
+  "public_sha256": "c9dcdd64b4ffa66f7e912841e9cd31aafe3b9ae17ce852c4c2b9632b9956a260",
+  "redactions": {
+   "email": 1
+  }
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/DeepSpec_Engineering_Review_with_-f657e082c55446ce.pdf.txt",
+  "orig_bytes": 1843,
+  "orig_sha256": "b70ca451d85dd763f63bc57c9375dcd99a8496c0d94e7ff66853e7ba7f4bedb9",
+  "public_bytes": 1843,
+  "public_sha256": "b70ca451d85dd763f63bc57c9375dcd99a8496c0d94e7ff66853e7ba7f4bedb9",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/DEEPSPEC_ANALYSIS-2-1-f657e082c55446ce.docx.txt",
+  "orig_bytes": 30479,
+  "orig_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "public_bytes": 30479,
+  "public_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/DEEPSPEC_ANALYSIS-4e4b00c31518a2d2.docx.txt",
+  "orig_bytes": 30479,
+  "orig_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "public_bytes": 30479,
+  "public_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/DEEPSPEC_ANALYSIS-2-1-4e4b00c31518a2d2.docx.txt",
+  "orig_bytes": 30479,
+  "orig_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "public_bytes": 30479,
+  "public_sha256": "b4b85981ad374c0d926e565989112b945f6e059c5c792266490e4424048c64a2",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/DeepSpec_Engineering_Review_with_-4e4b00c31518a2d2.pdf.txt",
+  "orig_bytes": 1843,
+  "orig_sha256": "b70ca451d85dd763f63bc57c9375dcd99a8496c0d94e7ff66853e7ba7f4bedb9",
+  "public_bytes": 1843,
+  "public_sha256": "b70ca451d85dd763f63bc57c9375dcd99a8496c0d94e7ff66853e7ba7f4bedb9",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/ASIN_HHC_HEARTBLOCK_1111_Broadcas-202c250e2de65d10.pdf.txt",
+  "orig_bytes": 1260,
+  "orig_sha256": "f92a0583cdcaba0b5ea8660d856aada4bf80fd114b2e146549c86d247b2ff6fb",
+  "public_bytes": 1260,
+  "public_sha256": "f92a0583cdcaba0b5ea8660d856aada4bf80fd114b2e146549c86d247b2ff6fb",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/My Activity/Gemini Apps/CP8_CP9_Geometric_Intelligence_Re-6b5fa1d68b794d45.docx.txt",
+  "orig_bytes": 222551,
+  "orig_sha256": "10fbebcedc0f5bcaa3601054d01db686edcea6a2936f5a387bb95212429a6ac0",
+  "public_bytes": 222551,
+  "public_sha256": "10fbebcedc0f5bcaa3601054d01db686edcea6a2936f5a387bb95212429a6ac0",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/Gemini/gemini_scheduled_actions_data.html",
+  "orig_bytes": 438,
+  "orig_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "public_bytes": 438,
+  "public_sha256": "09c7c0009bd6a112d199f73fcd35a4ba41309adceca9b6720ca7675ff3e0978f",
+  "redactions": {}
+ },
+ {
+  "path": "Takeout/Gemini/gemini_gems_data.html",
+  "orig_bytes": 75241,
+  "orig_sha256": "d3743a04ff5e4c6a5ec091a58672b40e5cf88c1f57ffb0504bf26259f456dbd6",
+  "public_bytes": 75241,
+  "public_sha256": "d3743a04ff5e4c6a5ec091a58672b40e5cf88c1f57ffb0504bf26259f456dbd6",
+  "redactions": {}
+ }
+]

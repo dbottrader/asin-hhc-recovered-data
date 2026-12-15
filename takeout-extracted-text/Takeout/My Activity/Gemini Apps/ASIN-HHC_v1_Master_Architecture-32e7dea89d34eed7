@@ -1,0 +1,638 @@
+# ASIN-HHC v1.0 --- Sovereign AI, Evidence, Governance & Proof Architecture
+
+**Status:** Consolidated technical specification\
+**Source lineage:** ASIN-HHC / CP8 / HOS artifacts + recent Gemini
+architecture input\
+**Compilation date:** 2026-09-29
+
+## 1. Executive Definition
+
+ASIN-HHC is a governed human-AI execution and evidence architecture. Its
+defining property is not any individual model, token, frequency
+convention, ledger, or interface. The core is the controlled
+transformation:
+
+**Intent → validated payload → governed execution → cryptographic
+receipt → replay → independent verification → promotion**
+
+The constitutional rule is:
+
+> No mechanism may silently convert uncertainty into authority.
+
+The system therefore separates capability, execution, evidence, and
+authority.
+
+## 2. Architectural Planes
+
+### Plane A --- Sovereign Execution
+
+Private/local inference and data processing occur on the data host
+whenever sovereignty requirements demand it. Model adapters may connect
+to local or compatible inference endpoints. Streaming infrastructure can
+feed telemetry and events into the runtime.
+
+### Plane B --- Trust & Identity
+
+Two distinct Proof-of-Possession concepts are maintained:
+
+1.  **Technical PoP:** cryptographic proof that an authorized
+    runtime/key produced a transaction or payload.
+2.  **Governance PoP:** proof that a governance participant satisfies
+    the system's identity/uniqueness requirements.
+
+These must never be conflated. Technical possession of a key does not
+establish personhood.
+
+### Plane C --- Evidence
+
+Every consequential operation can produce a receipt containing the
+canonical input, policy decision, execution identity, timestamps,
+hashes, outputs, and verification state.
+
+### Plane D --- Governance
+
+Policies determine whether an action may execute, must escalate, or must
+be blocked. Promotion is separate from execution.
+
+### Plane E --- Distribution
+
+Public artifacts may use content-addressed storage such as IPFS,
+conventional repositories, or other distribution channels. Distribution
+integrity is distinct from availability.
+
+### Plane F --- Experience
+
+The Harmonic Echo / Codex interfaces provide human-facing visualization,
+onboarding, demonstration, and optional symbolic metadata. UX
+conventions do not acquire scientific authority merely by appearing in
+the runtime.
+
+## 3. Canonical Execution Pipeline
+
+``` text
+REQUEST
+  ↓
+IDENTITY / AUTHENTICATION
+  ↓
+PAYLOAD PARSE
+  ↓
+SCHEMA VALIDATION
+  ↓
+TIMESTAMP VALIDATION
+  ↓
+NODE / ACTOR SANITIZATION
+  ↓
+HASH / SIGNATURE VALIDATION
+  ↓
+POLICY EVALUATION
+  ↓
+ALLOW | BLOCK | ESCALATE
+  ↓
+ISOLATED EXECUTION
+  ↓
+OUTPUT NORMALIZATION
+  ↓
+RECEIPT + CONTENT HASH
+  ↓
+APPEND-ONLY CHRONICLE
+  ↓
+REPLAY
+  ↓
+INDEPENDENT VERIFICATION
+  ↓
+EVIDENCE LEVEL
+  ↓
+PROMOTION OR HOLD
+```
+
+## 4. Payload Intake and Sealing
+
+The Gemini-described `orbital_aligner_v0_2.py` pipeline maps cleanly
+into the intake gate.
+
+  ----------------------------------------------------------------------------------------
+  Stage                   Function                               Architectural role
+  ----------------------- -------------------------------------- -------------------------
+  JSON parsing            `extract_metadata_from_payload`        Reject malformed input
+
+  Timestamp               `is_valid_timestamp`                   Validate declared epoch
+                                                                 representation
+
+  Node sanitization       `is_cyclic_pattern`                    Reject
+                                                                 pathological/repetitive
+                                                                 identifiers
+
+  Hash validation         `matches_hash_pattern`                 Validate 64-character
+                                                                 hexadecimal SHA-256 form
+
+  Key normalization       `capitalize_and_replace_underscores`   Canonical presentation
+                                                                 schema
+
+  Sealing                 `sha256_payload`                       Hash exact canonical/raw
+                                                                 bytes before derived
+                                                                 metadata
+  ----------------------------------------------------------------------------------------
+
+Important correction: a SHA-256 seal proves integrity of the bytes
+hashed. It does not prove truth of the content, correctness of the
+timestamp, or identity of the observer.
+
+The canonical receipt should therefore contain both: - the original
+payload hash, and - the normalized/canonical payload hash when
+normalization occurs.
+
+## 5. Technical PoP
+
+Recommended transaction envelope:
+
+``` json
+{
+  "request_id": "...",
+  "nonce": "...",
+  "issued_at": "...",
+  "expires_at": "...",
+  "key_id": "...",
+  "payload_hash": "...",
+  "signature": "..."
+}
+```
+
+Recommended cryptographic model: - hardware-backed private key where
+available - Ed25519 or another explicitly selected modern signature
+scheme - unique server/client nonce - expiration - canonical
+serialization - key identifier - signature over the canonical envelope
+
+This provides authenticity and replay resistance under the defined
+protocol. It does not replace secure transport, endpoint authentication,
+certificate validation, authorization, or host security.
+
+## 6. Governance PoP
+
+Governance identity is a separate protocol.
+
+A production design requires: - uniqueness criterion - credential
+issuer - zero-knowledge proof mechanism where privacy is required -
+credential revocation - recovery - Sybil resistance - rate limits -
+governance scope - explicit failure behavior
+
+The architecture must not claim "proof of personhood" until those
+components are implemented and tested.
+
+## 7. HOS Evidence Constitution
+
+### State vocabulary
+
+-   **OBSERVED:** directly encountered artifact or event.
+-   **PROVENANCE:** source, timestamp, content identity, and lineage
+    recorded.
+-   **EXECUTED:** operation actually ran.
+-   **REPLAYED:** operation was re-executed from a preserved manifest.
+-   **REPRODUCED:** an independent environment or party reproduced the
+    result.
+-   **ESTABLISHED:** promotion threshold has been satisfied.
+-   **HOLD:** evidence is insufficient or contradictory.
+-   **FAILED:** a specified test or operation failed.
+-   **SPECIFICATION:** designed but not demonstrated.
+-   **IMPLEMENTED:** code or mechanism exists.
+-   **TESTED:** a defined test has actually run.
+
+### Constitutional rules
+
+1.  Capability ≠ Authority.
+2.  No Receipt = No Promotion.
+3.  Specification ≠ Implementation.
+4.  Execution ≠ Reproduction.
+5.  AI Review ≠ Independent Reproduction.
+6.  Correlated Agreement ≠ Independent Confirmation.
+7.  Replay Supersedes Narration.
+8.  Provenance Precedes Interpretation.
+9.  Negative Controls are first-class evidence.
+10. Reality retains veto.
+11. When required evidence is absent, HOLD.
+
+## 8. Evidence Ladder
+
+A practical consolidated ladder is:
+
+-   **E0 / T0 --- Narrative:** description only.
+-   **E1 / T1 --- Located:** artifact exists at an identified source.
+-   **E2 / T2 --- Pinned:** artifact has reproducible cryptographic
+    identity.
+-   **E3 / T3 --- Executed:** specified operation ran and produced a
+    receipt.
+-   **E4 --- Replayed:** preserved manifest successfully re-executed.
+-   **E5 --- Independently reproduced:** independent environment/node
+    reproduces the result.
+-   **E6 --- Established:** governance criteria for promotion are
+    satisfied.
+
+No higher level may be inferred merely from a lower-level artifact.
+
+## 9. Existing Implementation Lineage
+
+The recovered project material shows that ASIN-HHC already contains
+meaningful implementation work.
+
+### Existing Full-Stack Bridge
+
+`ASIN_HHC_CP8_FullStack.py` contains a FastAPI application with: -
+`/heartbeat` - `/health` - `/telemetry/pulse` - `/telemetry/stream` -
+`/contract/forge` - `/contract/{id}` - `/ledger/pulse` -
+`/ledger/state` - `/decode/harmonic` - an interactive Codex Seal
+frontend
+
+The existing bridge uses in-memory telemetry/contract state and
+SHA-256-derived identifiers/Merkle-style state hashing. It should
+therefore be treated as an architectural prototype rather than a
+production evidence ledger until persistence, deterministic manifests,
+authentication, policy enforcement, and replay are attached.
+
+### Existing Evidence OS
+
+The recovered Evidence OS material already expresses: - explicit
+OBSERVED / SPECIFICATION / IMPLEMENTED / TESTED / SYMBOLIC / UNVERIFIED
+/ FAILED states - blocker-driven dependencies - hash-pinning tiers -
+overclaim registers - negative results - protocol-gated validation -
+executable action queues - claim boundaries
+
+Its documented state at recovery was deliberately conservative: no blind
+validation had been established, no passing receipts had been
+established, and several artifacts remained below cryptographic pinning.
+
+### Existing Governance/Receipt Architecture
+
+The recovered Weaver/AI-governance material describes modules for: -
+policy evaluation - enforcement decisions - receipt issuance - receipt
+chains - replay - tests and integration - CLI/SDK interfaces
+
+This maps directly into the ASIN-HHC constitutional runtime and should
+become the governance core rather than rebuilding an unrelated parallel
+architecture.
+
+## 10. Unified Runtime
+
+The completed architecture should converge the existing pieces into:
+
+``` text
+asin_hhc/
+├── identity/
+│   ├── technical_pop/
+│   └── governance_pop/
+├── intake/
+│   ├── schema.py
+│   ├── timestamps.py
+│   ├── identifiers.py
+│   └── canonicalize.py
+├── crypto/
+│   ├── hashing.py
+│   ├── signing.py
+│   └── nonce.py
+├── policy/
+│   ├── schema.py
+│   ├── evaluator.py
+│   └── enforcement.py
+├── execution/
+│   ├── sandbox.py
+│   └── adapters/
+├── receipts/
+│   ├── models.py
+│   ├── issue.py
+│   ├── verify.py
+│   └── chain.py
+├── replay/
+│   ├── manifest.py
+│   └── engine.py
+├── evidence/
+│   ├── registry.py
+│   ├── promotion.py
+│   └── claims.py
+├── storage/
+│   ├── sqlite.py
+│   ├── postgres.py
+│   └── content_store.py
+├── api/
+│   └── main.py
+├── cli/
+│   └── main.py
+└── tests/
+```
+
+## 11. Receipt Schema
+
+Minimum receipt:
+
+``` json
+{
+  "receipt_version": "1.0",
+  "receipt_id": "...",
+  "request_id": "...",
+  "parent_receipt": null,
+  "actor": {
+    "key_id": "...",
+    "identity_class": "technical"
+  },
+  "input": {
+    "content_hash": "...",
+    "schema_hash": "...",
+    "payload": "canonical-or-referenced"
+  },
+  "policy": {
+    "policy_id": "...",
+    "policy_version": "...",
+    "decision": "ALLOW"
+  },
+  "execution": {
+    "runtime": "...",
+    "model": "...",
+    "adapter": "...",
+    "environment_hash": "...",
+    "started_at": "...",
+    "finished_at": "..."
+  },
+  "output": {
+    "content_hash": "...",
+    "artifact_refs": []
+  },
+  "verification": {
+    "state": "EXECUTED",
+    "tests": [],
+    "replay_manifest": "..."
+  },
+  "signature": "..."
+}
+```
+
+## 12. Replay
+
+Replay is not a screenshot and not a narrative comparison.
+
+A replay manifest must freeze: - input bytes - model
+identifier/version - model artifact hash where available - prompt/system
+instructions - tool versions - environment/container identity - policy
+version - random seeds where applicable - external dependency
+snapshots - expected output constraints
+
+The replay engine then reports: - exact match - deterministic-equivalent
+match - bounded/non-deterministic match - mismatch - unable to reproduce
+
+## 13. Promotion Gate
+
+Promotion should be machine-enforced:
+
+``` text
+if state < required_evidence:
+    HOLD
+
+if receipt_missing:
+    HOLD
+
+if provenance_missing:
+    HOLD
+
+if replay_required and replay_missing:
+    HOLD
+
+if independent_reproduction_required and reproduction_missing:
+    HOLD
+
+if negative_control_failed:
+    HOLD
+
+otherwise:
+    PROMOTE
+```
+
+The promotion engine should never accept prose such as "AI verified
+this" as a substitute for a receipt.
+
+## 14. Harmonic Echo
+
+Harmonic Echo belongs in the experience layer.
+
+The existing 111 / 428 / 963 conventions can be represented as metadata:
+
+``` json
+{
+  "resonance_profile": {
+    "chronal_anchor": 111,
+    "coherence_marker": 428,
+    "activation_marker": 963
+  }
+}
+```
+
+Unless experiments establish causal effects, these are symbolic/UX
+parameters rather than security primitives, scientific constants, or
+consensus rules.
+
+This preserves the ASIN-HHC symbolic system without allowing symbolism
+to silently become technical authority.
+
+## 15. Distribution
+
+IPFS/content addressing may be used for: - public evidence bundles -
+manifests - media - signed receipts - immutable references
+
+A production availability design additionally needs: - multiple pinning
+providers or nodes - retrieval monitoring - gateway independence - local
+archival copies - manifest verification
+
+"Content-addressed" and "available" are separate properties.
+
+## 16. Economic Model
+
+The Gemini figures should enter the system as explicit assumptions:
+
+-   CAC target: approximately \$10/user
+-   CAC reduction target: 30%
+-   ARPU increase target: 25%
+-   LTV:CAC target: 3.8:1
+-   ARR scenario: \$50M--\$65M by Q4 2026
+
+These are not technical facts. The runtime should store them as model
+assumptions with: - source - date - calculation - sensitivity -
+confidence/state
+
+Observed revenue, CAC, conversion, retention, and LTV should eventually
+generate independent receipts.
+
+## 17. Security Boundaries
+
+Threat classes:
+
+### Network
+
+TLS, endpoint authentication, certificate validation, replay protection.
+
+### Credential
+
+Hardware-backed keys, rotation, revocation, scoped credentials.
+
+### Application
+
+Schema validation, canonicalization, injection resistance,
+authorization.
+
+### Agent
+
+Tool allowlists, sandboxing, policy enforcement, execution budgets.
+
+### Evidence
+
+Hash collision considerations, canonical serialization, chain integrity,
+timestamp provenance.
+
+### Governance
+
+Sybil resistance, role separation, quorum rules, escalation, emergency
+stop.
+
+### Supply chain
+
+Dependency pinning, signed releases, container/image provenance,
+reproducible builds where practical.
+
+## 18. Institutional Deployment
+
+The architecture can be mapped to regulated or high-compliance
+deployments:
+
+``` text
+Enterprise / Public Sector Data
+          ↓
+Local/Sovereign Runtime
+          ↓
+Policy + Identity Boundary
+          ↓
+AI / Tool Execution
+          ↓
+Receipt + Chronicle
+          ↓
+Replay / Verification
+          ↓
+Audit / Compliance Evidence
+```
+
+Integration with organizations such as JVIC/SBDC should be described as
+a deployment or collaboration target unless an actual integration
+exists.
+
+## 19. Current Status Matrix
+
+  -----------------------------------------------------------------------
+  Component                           Status
+  ----------------------------------- -----------------------------------
+  ASIN-HHC conceptual architecture    ESTABLISHED AS SPECIFICATION
+
+  HOS evidence principles             ESTABLISHED AS SPECIFICATION
+
+  FastAPI bridge prototype            IMPLEMENTED
+
+  Interactive Codex frontend          IMPLEMENTED
+
+  Evidence OS state model             OBSERVED / IMPLEMENTATION EVIDENCE
+
+  Policy/receipt/replay modules       IMPLEMENTATION EVIDENCE
+
+  Technical PoP                       SPECIFIED; production validation
+                                      required
+
+  Governance PoP                      SPECIFIED; protocol implementation
+                                      required
+
+  Sovereign local inference           ARCHITECTURAL TARGET
+
+  Payload sealing                     PARTIAL IMPLEMENTATION / REQUIRES
+                                      INTEGRATION
+
+  Durable evidence ledger             REQUIRES INTEGRATION
+
+  Deterministic replay                IMPLEMENTATION PATH EXISTS;
+                                      integrated proof required
+
+  Independent reproduction            REQUIRED PER CLAIM
+
+  IPFS distribution                   TARGET / requires operational
+                                      verification
+
+  Harmonic UX layer                   IMPLEMENTED PROTOTYPE
+
+  Economic projections                TARGETS / MODEL ASSUMPTIONS
+
+  \$50M--\$65M ARR                    UNVERIFIED PROJECTION
+  -----------------------------------------------------------------------
+
+## 20. Immediate Integration Sequence
+
+### Phase 1 --- Consolidate
+
+Merge the existing bridge, policy engine, receipt chain, replay engine,
+and evidence registry into one repository/runtime.
+
+### Phase 2 --- Make state durable
+
+Replace in-memory ledger/contract state with SQLite for local mode and
+PostgreSQL/Supabase-compatible storage for distributed deployments.
+
+### Phase 3 --- Make every action receipted
+
+Every consequential API call receives a canonical request hash, policy
+decision, execution record, output hash, and signature.
+
+### Phase 4 --- Add replay
+
+Generate replay manifests automatically and execute them in isolated
+environments.
+
+### Phase 5 --- Add promotion
+
+Implement E0--E6 promotion rules and machine-enforced HOLD states.
+
+### Phase 6 --- Add Technical PoP
+
+Introduce hardware-backed signing, nonce validation, expiration, key
+rotation, and verification.
+
+### Phase 7 --- Add Governance PoP
+
+Implement the actual identity/uniqueness protocol separately from
+technical authentication.
+
+### Phase 8 --- Add sovereign model adapters
+
+Local Ollama/OpenAI-compatible/Hugging Face adapters with model and
+environment provenance.
+
+### Phase 9 --- Add distribution
+
+Publish signed evidence bundles and manifests through Git/IPFS or
+equivalent content-addressed storage.
+
+### Phase 10 --- Independent test
+
+Run the same frozen corpus, manifest, policy, and execution across
+independent nodes and compare receipts.
+
+## 21. Final Architectural Principle
+
+The mature ASIN-HHC system is therefore not:
+
+**AI + blockchain + frequencies + tokens.**
+
+It is:
+
+**AI execution governed by evidence.**
+
+The symbolic layer can provide interface language, resonance metadata,
+identity, and human experience. The economic layer can provide
+incentives. The decentralized layer can provide distribution and
+independent verification.
+
+But the authority path remains:
+
+**Observation → provenance → execution → receipt → replay → reproduction
+→ promotion.**
+
+Everything else remains subordinate to that chain.
+
+**Reality retains veto.**
