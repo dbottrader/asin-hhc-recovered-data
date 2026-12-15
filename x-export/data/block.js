@@ -1,1 +1,1 @@
-window.YTD.block.part0 = [ ]
+WITHHELD — screening specification 2026-12-15: raw personal/social-graph/conversation-derived or unscreened aggregate. Pertinent ASIN-HHC proprietary work only; agent-created Deep Research artifacts only for audio, not conversations/Dennis out-of-character. Local original preserved, not deleted; screened redacted derivative only after P/A/M pre-screen + post-audit. See workflow-product/SCREENING-SPECIFICATION.md
