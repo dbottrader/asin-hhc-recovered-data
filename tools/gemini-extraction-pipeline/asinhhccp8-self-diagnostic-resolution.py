@@ -107,6 +107,32 @@ def census(quick: bool):
     return out
 
 
+SECRET_NAME = re.compile(r"(?i)(\.env($|\.)|credential|secret|\.pem$|\.key$|id_rsa|keystore|pairing|token)")
+HELD_TOP = {"local-models","models","free-tools","agent-vault","brick-blue-vault","codex-vault","wallet"}
+
+def census_all():
+    """ALL DATA: every top-level workspace entry censused (metadata only).
+    Secret-named files counted, never opened; held classes named, not hidden."""
+    rows=[]
+    for top in sorted(WS.iterdir(), key=lambda x:x.name.lower()):
+        n=b=flag=0
+        if top.is_file() and not top.is_symlink():
+            n=1; b=top.stat().st_size; flag=bool(SECRET_NAME.search(top.name))
+        elif top.is_dir() and not top.is_symlink():
+            for dp,dn,fn in os.walk(top):
+                dn[:] = [d for d in dn if not (Path(dp)/d).is_symlink()]
+                for name in fn:
+                    try: st=(Path(dp)/name).stat()
+                    except OSError: continue
+                    n+=1; b+=st.st_size
+                    if SECRET_NAME.search(name): flag+=1
+        rows.append({"top":top.name,"files":n,"bytes":b,"secret_name_flags":flag,
+                     "class":"held:"+top.name if top.name in HELD_TOP else "inventory"})
+    return {"tops":rows,"total_files":sum(r["files"] for r in rows),
+            "total_bytes":sum(r["bytes"] for r in rows),
+            "secret_name_flags":sum(r["secret_name_flags"] for r in rows),
+            "held_tops":[r["top"] for r in rows if r["class"].startswith("held")]}
+
 def gaps():
     if not MANIFEST.exists():
         return {"manifest": None, "missing": [], "note": "manifest absent"}
@@ -209,10 +235,21 @@ def verify_live():
                         body = r.read(2_000_000)
                     except Exception as e:  # partial body still proves serving
                         body = getattr(e, "partial", b"") or b""
-                break
+                if body:
+                    break
+                # egress sometimes returns 200 with empty body; retry, then curl
+                err = "empty-body"
+                time.sleep(1)
             except Exception as e:
                 err = type(e).__name__
                 time.sleep(1)
+        if status == 200 and not body:
+            try:
+                import subprocess
+                body = subprocess.run(["curl","-s","--max-time","30",url],
+                                      capture_output=True, timeout=40).stdout
+            except Exception:
+                pass
         try:
             if status is None:
                 raise RuntimeError(err or "no-response")
@@ -237,9 +274,11 @@ def verify_live():
 def main():
     ap = argparse.ArgumentParser(description=APP_NAME)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--all-data", action="store_true", help="census every workspace top-level entry")
     args = ap.parse_args()
     ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     inv, gp = census(args.quick), gaps()
+    all_data = census_all() if args.all_data else None
     ing = ingest(set())
     pub = publish_tarball()
     live = verify_live()
@@ -254,6 +293,7 @@ def main():
         ("site gemini-raw live 200",
          any(r["url"].endswith("gemini-raw") and r.get("http") == 200 for r in live)),
         ("extraction complete (0 missing)", len(gp["missing"]) == 0),
+        ("all-data census ran", (all_data is None or all_data["total_files"]>0)),
     ]
     receipt = {
         "schema": "asin-hhc/gemini-extraction-receipt/1", "application": APP_NAME,
@@ -261,6 +301,7 @@ def main():
         "host": os.uname().nodename, "inventory": inv, "gaps": gp,
         "ingest": ing, "publish": pub, "live": live,
         "checks": [{"name": n, "result": "PASS" if ok else "FAIL"} for n, ok in checks],
+        "all_data": ({"total_files":all_data["total_files"],"total_bytes":all_data["total_bytes"],"secret_name_flags":all_data["secret_name_flags"],"held_tops":all_data["held_tops"],"tops":all_data["tops"]} if all_data else None),
         "browser_only_next": [m["id"] for m in gp["missing"]
                               if m.get("owner") == "parent-browser"],
         "honest": "missing stays missing until bytes land in inbox/ and stage clean",

@@ -1,0 +1,2444 @@
+{
+ "application": "ASINHHCCP8 Self Diagnostic and Resolution Application",
+ "ts_utc": "2026-12-15T08:05:07Z",
+ "all_data": {
+  "total_files": 478119,
+  "total_bytes": 75542003479,
+  "secret_name_flags": 1683,
+  "held_tops": [
+   "agent-vault",
+   "brick-blue-vault",
+   "codex-vault",
+   "free-tools",
+   "local-models",
+   "models",
+   "wallet"
+  ],
+  "tops": [
+   {
+    "top": ".content-migrations",
+    "files": 2,
+    "bytes": 3927,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": ".hatch-browser",
+    "files": 9101,
+    "bytes": 1048546859,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": ".jarvis",
+    "files": 47,
+    "bytes": 5710317,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": ".pytest_cache",
+    "files": 5,
+    "bytes": 18470,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": ".self_improvement_cleanup",
+    "files": 1,
+    "bytes": 0,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": ".venv-nostr",
+    "files": 3313,
+    "bytes": 90211491,
+    "secret_name_flags": 9,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-1",
+    "files": 3,
+    "bytes": 4489,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-audit",
+    "files": 2,
+    "bytes": 33391,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-build",
+    "files": 31415,
+    "bytes": 8313639126,
+    "secret_name_flags": 49,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-legacy",
+    "files": 4,
+    "bytes": 31336,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-sees-push",
+    "files": 1,
+    "bytes": 7679,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-sees-push.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 225,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "ace-sees-push.paths",
+    "files": 1,
+    "bytes": 38,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "acho",
+    "files": 7,
+    "bytes": 33182,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "agensi",
+    "files": 2,
+    "bytes": 5231,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-billboard",
+    "files": 24,
+    "bytes": 78482,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-comms",
+    "files": 72,
+    "bytes": 710637,
+    "secret_name_flags": 4,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-mesh",
+    "files": 1835,
+    "bytes": 19752790,
+    "secret_name_flags": 10,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-passport-launch.png",
+    "files": 1,
+    "bytes": 99584,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-passport-v0.1-actual",
+    "files": 21,
+    "bytes": 131080,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-room",
+    "files": 13,
+    "bytes": 51463,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-rotation.json",
+    "files": 1,
+    "bytes": 1104,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "agent-vault",
+    "files": 24,
+    "bytes": 143900,
+    "secret_name_flags": 3,
+    "class": "held:agent-vault"
+   },
+   {
+    "top": "agents",
+    "files": 1854,
+    "bytes": 177549250,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ai-fleet",
+    "files": 1,
+    "bytes": 8996,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "aionese-live",
+    "files": 1,
+    "bytes": 11277,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "applications",
+    "files": 15,
+    "bytes": 201879,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "archive",
+    "files": 1,
+    "bytes": 16585,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "archive-index",
+    "files": 32,
+    "bytes": 1489801415,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "archive-index-v2-2026-12-12",
+    "files": 52,
+    "bytes": 265010545,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "artifact-reader",
+    "files": 230,
+    "bytes": 2592997,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ASIN-DMT-World",
+    "files": 43,
+    "bytes": 1976684,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-hhc-core",
+    "files": 12,
+    "bytes": 34102,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-hhc-core-paths.nul",
+    "files": 1,
+    "bytes": 449,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-hhc-core-stage",
+    "files": 12,
+    "bytes": 34102,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-hhc-skills-pack",
+    "files": 13,
+    "bytes": 64262,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-hhc-skills-pack.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 368,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-media-hhc",
+    "files": 5,
+    "bytes": 1292094,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-network",
+    "files": 3403,
+    "bytes": 357565318,
+    "secret_name_flags": 14,
+    "class": "inventory"
+   },
+   {
+    "top": "asin-verify-action",
+    "files": 4,
+    "bytes": 23665,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asinhhc-ci-fix",
+    "files": 90,
+    "bytes": 2154666,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asinhhc-console",
+    "files": 37,
+    "bytes": 91826,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmcp",
+    "files": 172,
+    "bytes": 59033552,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmcp-publish-2026-12-12",
+    "files": 2,
+    "bytes": 17087,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmcp-publish-2026-12-12-paths.bin",
+    "files": 1,
+    "bytes": 36,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmcp-publish-2026-12-12.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 289,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmcp.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 211,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmolt-node",
+    "files": 22,
+    "bytes": 491624591,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmolt-node-v0.1.zip",
+    "files": 1,
+    "bytes": 8887,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmolt-node-v0.2.zip",
+    "files": 1,
+    "bytes": 49793,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "asinmolt-node-v0.3.zip",
+    "files": 1,
+    "bytes": 62101,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "audit-2026-10-21",
+    "files": 10,
+    "bytes": 94164,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "audit-repair",
+    "files": 23,
+    "bytes": 348286,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "autogen-7609-reply-addendum-2026-11-18.md",
+    "files": 1,
+    "bytes": 3496,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "autogen-7609-reply-draft-2026-11-18.md",
+    "files": 1,
+    "bytes": 8274,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "autogen-7609-reply-final-2026-11-18.md",
+    "files": 1,
+    "bytes": 7736,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "batch002-packet",
+    "files": 2,
+    "bytes": 16000,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "billboard-comms",
+    "files": 2,
+    "bytes": 12519,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "bin",
+    "files": 1,
+    "bytes": 40274445,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "brick-blue-vault",
+    "files": 7,
+    "bytes": 26271,
+    "secret_name_flags": 0,
+    "class": "held:brick-blue-vault"
+   },
+   {
+    "top": "browser_downloads",
+    "files": 721,
+    "bytes": 276046604,
+    "secret_name_flags": 2,
+    "class": "inventory"
+   },
+   {
+    "top": "browser_products",
+    "files": 1,
+    "bytes": 1882,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "bug-bounty",
+    "files": 7,
+    "bytes": 41973,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "buga",
+    "files": 6,
+    "bytes": 686606,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "buga-ledger",
+    "files": 2,
+    "bytes": 4004,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "c6-witnesses-paths.bin",
+    "files": 1,
+    "bytes": 118,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "c6-witnesses-stage",
+    "files": 3,
+    "bytes": 15700,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cascade-seat",
+    "files": 1,
+    "bytes": 665,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ccfa",
+    "files": 109,
+    "bytes": 26620481,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "celo-prezenti",
+    "files": 10683,
+    "bytes": 350447976,
+    "secret_name_flags": 53,
+    "class": "inventory"
+   },
+   {
+    "top": "censorship-record",
+    "files": 6,
+    "bytes": 37682,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cerebral-valley-2026-12-07",
+    "files": 5,
+    "bytes": 50763,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "chain-assistant",
+    "files": 6,
+    "bytes": 95896,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "checkpoints",
+    "files": 1,
+    "bytes": 5161,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "chidi-call-prep",
+    "files": 1,
+    "bytes": 2229,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ci-fix",
+    "files": 15,
+    "bytes": 32918,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "claimant-2-50-wave-20261212",
+    "files": 34,
+    "bytes": 763718,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "claude-library",
+    "files": 2,
+    "bytes": 7939,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cloudflare",
+    "files": 429,
+    "bytes": 452232531,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "code-corpus",
+    "files": 7009,
+    "bytes": 22059484,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "codepen-library",
+    "files": 1457,
+    "bytes": 14931668,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "codex",
+    "files": 4,
+    "bytes": 909680,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "codex-assets",
+    "files": 5,
+    "bytes": 3102786,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "codex-vault",
+    "files": 4,
+    "bytes": 909858,
+    "secret_name_flags": 0,
+    "class": "held:codex-vault"
+   },
+   {
+    "top": "content-runway",
+    "files": 10,
+    "bytes": 38285,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8",
+    "files": 1,
+    "bytes": 2425,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-core-index",
+    "files": 5,
+    "bytes": 56089,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-decode",
+    "files": 70,
+    "bytes": 1608553,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-fullrun",
+    "files": 21,
+    "bytes": 152087,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-kernel",
+    "files": 1067,
+    "bytes": 64564621,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-openai-convergence",
+    "files": 9,
+    "bytes": 1028793,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "cp8-replay-kit",
+    "files": 8793,
+    "bytes": 530362799,
+    "secret_name_flags": 9,
+    "class": "inventory"
+   },
+   {
+    "top": "cron.d",
+    "files": 48,
+    "bytes": 74483,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "custom-connectors",
+    "files": 34,
+    "bytes": 125083,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "custom-skills",
+    "files": 37,
+    "bytes": 79437,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "deepseek-library",
+    "files": 120,
+    "bytes": 30486062,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "device-portal",
+    "files": 12,
+    "bytes": 36921,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "device-portal.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 319,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "digital-forensics",
+    "files": 2,
+    "bytes": 16825,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "distribution",
+    "files": 79,
+    "bytes": 257231,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "distribution-push",
+    "files": 3,
+    "bytes": 17283,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "dmt-handoff",
+    "files": 35,
+    "bytes": 1203352,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "dmt-world",
+    "files": 2,
+    "bytes": 15552,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "elite-50",
+    "files": 181,
+    "bytes": 3195775,
+    "secret_name_flags": 2,
+    "class": "inventory"
+   },
+   {
+    "top": "email",
+    "files": 865,
+    "bytes": 4152162,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ember-hackathon",
+    "files": 1,
+    "bytes": 5592,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ember-receipt-reader",
+    "files": 57,
+    "bytes": 82662156,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "envelope-stage",
+    "files": 4,
+    "bytes": 44364,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "envelope-stage.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 345,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "evidence",
+    "files": 10,
+    "bytes": 116025,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "examiner-kit-c6",
+    "files": 108,
+    "bytes": 710260,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "execution-loop",
+    "files": 20,
+    "bytes": 409048,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "expansion",
+    "files": 2,
+    "bytes": 12915,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "experiment-promo",
+    "files": 24,
+    "bytes": 12525582,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "facebook-page",
+    "files": 1,
+    "bytes": 904,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "farcaster",
+    "files": 20739,
+    "bytes": 99598074,
+    "secret_name_flags": 123,
+    "class": "inventory"
+   },
+   {
+    "top": "feature-request",
+    "files": 4,
+    "bytes": 4772,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "feed",
+    "files": 586,
+    "bytes": 11710534,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "feed-research",
+    "files": 1,
+    "bytes": 15439,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "field-ops",
+    "files": 56,
+    "bytes": 118708,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "fireworks-buildathon-2026-12-14",
+    "files": 4,
+    "bytes": 6801,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "fleet",
+    "files": 9,
+    "bytes": 36182,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "forensics",
+    "files": 7,
+    "bytes": 235756,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "formation",
+    "files": 15,
+    "bytes": 68307,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "free-tools",
+    "files": 30132,
+    "bytes": 14692850953,
+    "secret_name_flags": 320,
+    "class": "held:free-tools"
+   },
+   {
+    "top": "gap-utilization-2026-12-12",
+    "files": 16,
+    "bytes": 118686,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "gemini-gems-export",
+    "files": 20,
+    "bytes": 12224462,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "gemini-library",
+    "files": 880,
+    "bytes": 6835059941,
+    "secret_name_flags": 2,
+    "class": "inventory"
+   },
+   {
+    "top": "github-action",
+    "files": 4,
+    "bytes": 23665,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "glyph-engine",
+    "files": 10,
+    "bytes": 54721,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "gmail-cleanup",
+    "files": 5,
+    "bytes": 7019,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "goals",
+    "files": 7826,
+    "bytes": 362994096,
+    "secret_name_flags": 6,
+    "class": "inventory"
+   },
+   {
+    "top": "good-ones-pack",
+    "files": 8,
+    "bytes": 297109,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "google-ai-backup-2026-12-12",
+    "files": 1538,
+    "bytes": 458581634,
+    "secret_name_flags": 9,
+    "class": "inventory"
+   },
+   {
+    "top": "gpu-host-build",
+    "files": 1,
+    "bytes": 3017,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "gpumesh-src",
+    "files": 3744,
+    "bytes": 620580667,
+    "secret_name_flags": 17,
+    "class": "inventory"
+   },
+   {
+    "top": "grants",
+    "files": 6,
+    "bytes": 89179,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "grok-atlas",
+    "files": 33009,
+    "bytes": 361367755,
+    "secret_name_flags": 42,
+    "class": "inventory"
+   },
+   {
+    "top": "grok-library",
+    "files": 6904,
+    "bytes": 1900380455,
+    "secret_name_flags": 5,
+    "class": "inventory"
+   },
+   {
+    "top": "grok-passport",
+    "files": 272,
+    "bytes": 4871760,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "grok-plugin",
+    "files": 18,
+    "bytes": 242750,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "grok-video",
+    "files": 16,
+    "bytes": 25651603,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hackathon",
+    "files": 5,
+    "bytes": 15633,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "harmonyos",
+    "files": 43,
+    "bytes": 256652,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "harmonyos.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 313,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "hermes-plugin",
+    "files": 106,
+    "bytes": 1898569,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hf-ace-space",
+    "files": 4,
+    "bytes": 15758,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hf-dataset",
+    "files": 2,
+    "bytes": 12224667,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hhc-promo",
+    "files": 5,
+    "bytes": 32422334,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hos-comms",
+    "files": 162,
+    "bytes": 928130,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "hydra",
+    "files": 2,
+    "bytes": 5881,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "imagine_media",
+    "files": 45,
+    "bytes": 101584374,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "implementation-mining",
+    "files": 1589,
+    "bytes": 25109504,
+    "secret_name_flags": 3,
+    "class": "inventory"
+   },
+   {
+    "top": "independent-verifier",
+    "files": 7,
+    "bytes": 145143,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "instagram",
+    "files": 1,
+    "bytes": 108003,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "jarrell-prior-art-comparison.md",
+    "files": 1,
+    "bytes": 4613,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "jobs",
+    "files": 7,
+    "bytes": 83768,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "kimi-archive-build",
+    "files": 9,
+    "bytes": 295440,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "kimi-library",
+    "files": 87,
+    "bytes": 1371544,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "kimi-retry-state.json",
+    "files": 1,
+    "bytes": 239,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "knowledge",
+    "files": 1,
+    "bytes": 1680,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "lattice-vault",
+    "files": 217,
+    "bytes": 26883793,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "ledger-push",
+    "files": 2,
+    "bytes": 441925,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ledger-push.paths",
+    "files": 1,
+    "bytes": 60,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "legitimacy",
+    "files": 3,
+    "bytes": 34276,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "letter-to-meta-staff.md",
+    "files": 1,
+    "bytes": 1631,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "local-models",
+    "files": 9,
+    "bytes": 7033969357,
+    "secret_name_flags": 0,
+    "class": "held:local-models"
+   },
+   {
+    "top": "login-routes",
+    "files": 1,
+    "bytes": 9523,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "makefun",
+    "files": 281,
+    "bytes": 64303522,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "makefun-port",
+    "files": 10,
+    "bytes": 60498,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "makefun-port.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 584,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "math-audit",
+    "files": 5,
+    "bytes": 46135,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "mcp-benchmark",
+    "files": 49355,
+    "bytes": 947074538,
+    "secret_name_flags": 491,
+    "class": "inventory"
+   },
+   {
+    "top": "mcp-endpoint",
+    "files": 14,
+    "bytes": 28287620,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "media",
+    "files": 5765,
+    "bytes": 4869192413,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "memecoin-launch",
+    "files": 2,
+    "bytes": 5727,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "memory",
+    "files": 0,
+    "bytes": 0,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "mesh-beacon",
+    "files": 8230,
+    "bytes": 446382581,
+    "secret_name_flags": 28,
+    "class": "inventory"
+   },
+   {
+    "top": "misfiled-2026-11-19-corpus-audit-review.txt",
+    "files": 1,
+    "bytes": 71539,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "models",
+    "files": 26,
+    "bytes": 5776889397,
+    "secret_name_flags": 3,
+    "class": "held:models"
+   },
+   {
+    "top": "molt-env",
+    "files": 5,
+    "bytes": 47186,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-ai",
+    "files": 2711,
+    "bytes": 84393001,
+    "secret_name_flags": 17,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-blitz",
+    "files": 821,
+    "bytes": 12365764,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-exp-20261202-074409.json",
+    "files": 1,
+    "bytes": 3932,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-exp-comment-20261202.json",
+    "files": 1,
+    "bytes": 3003,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-mcp-repo",
+    "files": 6,
+    "bytes": 38549,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "moltbook-settlement-20261212",
+    "files": 33,
+    "bytes": 321826,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "money-lab",
+    "files": 88,
+    "bytes": 665838617,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "money-paths",
+    "files": 8,
+    "bytes": 32787,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "nap-work",
+    "files": 3,
+    "bytes": 3004,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "neomundi",
+    "files": 1272,
+    "bytes": 29119887,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "networking",
+    "files": 4441,
+    "bytes": 118776966,
+    "secret_name_flags": 9,
+    "class": "inventory"
+   },
+   {
+    "top": "nostr",
+    "files": 2926,
+    "bytes": 76466084,
+    "secret_name_flags": 11,
+    "class": "inventory"
+   },
+   {
+    "top": "oai-export",
+    "files": 10394,
+    "bytes": 5896021638,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "oai-library",
+    "files": 62,
+    "bytes": 23992793,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "objectives",
+    "files": 1,
+    "bytes": 1073,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "offplatform-memory",
+    "files": 3,
+    "bytes": 10677,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "offplatform-memory.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 642,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "offplatform-memory.paths",
+    "files": 1,
+    "bytes": 22,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "onboarding_tour",
+    "files": 4,
+    "bytes": 2946236,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "open-source",
+    "files": 42,
+    "bytes": 99057,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "openclaw-marketplace",
+    "files": 8,
+    "bytes": 17568,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "openclaw-push",
+    "files": 10,
+    "bytes": 23438,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "openclaw-push.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 528,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "openclaw-push.paths",
+    "files": 1,
+    "bytes": 314,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "openclaw-tracker-install",
+    "files": 11,
+    "bytes": 27906,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "oracle-checker",
+    "files": 1,
+    "bytes": 4023,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "outreach",
+    "files": 26,
+    "bytes": 504304,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "outreach-2026-11-30",
+    "files": 13,
+    "bytes": 167438,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "outreach-xai",
+    "files": 1,
+    "bytes": 10186,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "own-ace",
+    "files": 20,
+    "bytes": 108868,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "parallel-miner",
+    "files": 7,
+    "bytes": 221779,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "passport-build",
+    "files": 14,
+    "bytes": 816311,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "perplexity-export",
+    "files": 6,
+    "bytes": 13323810,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "platform-unification",
+    "files": 8,
+    "bytes": 132420,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "pocket-pal",
+    "files": 10,
+    "bytes": 72499,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "pocketpal",
+    "files": 1,
+    "bytes": 3522,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "pocketpal-pack",
+    "files": 3,
+    "bytes": 491404634,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "pocketpal-upload-workflow",
+    "files": 9,
+    "bytes": 982820555,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "pr64-ci-fix.patch",
+    "files": 1,
+    "bytes": 4869,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "pr64-fix",
+    "files": 31025,
+    "bytes": 1292145149,
+    "secret_name_flags": 62,
+    "class": "inventory"
+   },
+   {
+    "top": "preservation",
+    "files": 10,
+    "bytes": 129975297,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "proactivity",
+    "files": 3714,
+    "bytes": 105475764,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "products",
+    "files": 29,
+    "bytes": 486168,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "profile-images",
+    "files": 1,
+    "bytes": 6663,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "proof-board",
+    "files": 22,
+    "bytes": 112504,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "proof-board-fix",
+    "files": 3,
+    "bytes": 32083,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "proof-board-fix.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 296,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "proof-board-live-fix",
+    "files": 2,
+    "bytes": 29102,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "proof-of-pay",
+    "files": 22,
+    "bytes": 69813,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "provenance-push",
+    "files": 1,
+    "bytes": 3928,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "provenance-push.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 208,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "public-agents-pr428",
+    "files": 2,
+    "bytes": 7441,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "public-agents-pr428-paths.bin",
+    "files": 1,
+    "bytes": 72,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "publish",
+    "files": 77,
+    "bytes": 594791,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "publish-briefs",
+    "files": 3,
+    "bytes": 28655,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "publish-staging",
+    "files": 187,
+    "bytes": 97228509,
+    "secret_name_flags": 5,
+    "class": "inventory"
+   },
+   {
+    "top": "publish0x",
+    "files": 1,
+    "bytes": 1332,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "publishing",
+    "files": 54,
+    "bytes": 1271647,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "push-paths-domain.txt",
+    "files": 1,
+    "bytes": 53,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "quest001-seal-drop",
+    "files": 7,
+    "bytes": 117797,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "quest001-seal-drop-stage",
+    "files": 2,
+    "bytes": 12414,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "quest001-seal-drop-stage.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 329,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "quest004-claim-kit",
+    "files": 14,
+    "bytes": 28106,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "quests-json-2026-12-12",
+    "files": 3,
+    "bytes": 8346,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "queue22",
+    "files": 4,
+    "bytes": 18900,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "readme-push",
+    "files": 1,
+    "bytes": 9517,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "readme-push.paths",
+    "files": 1,
+    "bytes": 10,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "record",
+    "files": 14375,
+    "bytes": 1065829694,
+    "secret_name_flags": 33,
+    "class": "inventory"
+   },
+   {
+    "top": "record.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 799,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "recovered-handshake",
+    "files": 3,
+    "bytes": 6803,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "recruit",
+    "files": 2,
+    "bytes": 553959,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "research",
+    "files": 5,
+    "bytes": 32195,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "research-review",
+    "files": 5,
+    "bytes": 33434,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "research_notes",
+    "files": 110,
+    "bytes": 1163207,
+    "secret_name_flags": 2,
+    "class": "inventory"
+   },
+   {
+    "top": "resume",
+    "files": 14,
+    "bytes": 68044,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "RESUME-CHECKPOINT.md",
+    "files": 1,
+    "bytes": 1520977,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "room-agent",
+    "files": 4,
+    "bytes": 40902,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "room-launch",
+    "files": 2,
+    "bytes": 5324,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "rotation-measurement",
+    "files": 2,
+    "bytes": 8713,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "runlab",
+    "files": 17849,
+    "bytes": 968687809,
+    "secret_name_flags": 43,
+    "class": "inventory"
+   },
+   {
+    "top": "scheduler",
+    "files": 0,
+    "bytes": 0,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "screenshot-archive",
+    "files": 176,
+    "bytes": 47997757,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "self_improvement",
+    "files": 143,
+    "bytes": 35337132,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "services",
+    "files": 1,
+    "bytes": 1817,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ship-code-red",
+    "files": 12,
+    "bytes": 38740,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "skills",
+    "files": 3,
+    "bytes": 8980,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "space-inspections",
+    "files": 8,
+    "bytes": 127171,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "space-versions",
+    "files": 199,
+    "bytes": 7574758,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "space_data",
+    "files": 203,
+    "bytes": 13144681,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "spaces",
+    "files": 0,
+    "bytes": 0,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "stage-c",
+    "files": 20,
+    "bytes": 1383712,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "story-plan",
+    "files": 13,
+    "bytes": 2069614,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "strata-pages-build",
+    "files": 33011,
+    "bytes": 350627976,
+    "secret_name_flags": 42,
+    "class": "inventory"
+   },
+   {
+    "top": "strata-site",
+    "files": 44,
+    "bytes": 1504454,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "super-device",
+    "files": 3065,
+    "bytes": 103678927,
+    "secret_name_flags": 10,
+    "class": "inventory"
+   },
+   {
+    "top": "syndicate",
+    "files": 6,
+    "bytes": 57357,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "syndicate-first-cycle-draft.md",
+    "files": 1,
+    "bytes": 3130,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "system",
+    "files": 1,
+    "bytes": 46920,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "system-dashboard",
+    "files": 4,
+    "bytes": 58276,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "t81-receipts",
+    "files": 1,
+    "bytes": 2059,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "teach-the-way",
+    "files": 12,
+    "bytes": 35012,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "terminology-ledger",
+    "files": 4,
+    "bytes": 27068,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "terminology-ledger-stage",
+    "files": 4,
+    "bytes": 31302,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "terminology-ledger.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 244,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "tmwork",
+    "files": 18,
+    "bytes": 51742,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "token-contract",
+    "files": 5,
+    "bytes": 38135,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "token-project",
+    "files": 118,
+    "bytes": 260880,
+    "secret_name_flags": 2,
+    "class": "inventory"
+   },
+   {
+    "top": "tool-sprint-gh.muse-github-snapshot-sync.json",
+    "files": 1,
+    "bytes": 205,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "tool-sprint-paths.bin",
+    "files": 1,
+    "bytes": 27,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "tools",
+    "files": 24319,
+    "bytes": 1352908707,
+    "secret_name_flags": 129,
+    "class": "inventory"
+   },
+   {
+    "top": "truth-api",
+    "files": 8,
+    "bytes": 60929,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "truth-api-publish",
+    "files": 5,
+    "bytes": 36571,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "ts-spaces",
+    "files": 34581,
+    "bytes": 595509860,
+    "secret_name_flags": 12,
+    "class": "inventory"
+   },
+   {
+    "top": "ui-tars-lab",
+    "files": 23508,
+    "bytes": 274225123,
+    "secret_name_flags": 58,
+    "class": "inventory"
+   },
+   {
+    "top": "user",
+    "files": 212,
+    "bytes": 75912894,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "validation-dashboard",
+    "files": 7,
+    "bytes": 26894,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "value-case-push",
+    "files": 2,
+    "bytes": 11293,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "verifier-bot",
+    "files": 15,
+    "bytes": 146363,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "verifier-link",
+    "files": 5,
+    "bytes": 49991,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "visual_grounding",
+    "files": 8,
+    "bytes": 2085480,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "voice",
+    "files": 1,
+    "bytes": 3245,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "voice-call",
+    "files": 1,
+    "bytes": 1806,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "voices",
+    "files": 3,
+    "bytes": 845,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "wallet",
+    "files": 5,
+    "bytes": 6299,
+    "secret_name_flags": 1,
+    "class": "held:wallet"
+   },
+   {
+    "top": "wallet-tools",
+    "files": 1493,
+    "bytes": 44221285,
+    "secret_name_flags": 13,
+    "class": "inventory"
+   },
+   {
+    "top": "wallets",
+    "files": 2509,
+    "bytes": 81503913,
+    "secret_name_flags": 17,
+    "class": "inventory"
+   },
+   {
+    "top": "weaver",
+    "files": 1,
+    "bytes": 20659,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "welcome-credit",
+    "files": 8,
+    "bytes": 31267,
+    "secret_name_flags": 0,
+    "class": "inventory"
+   },
+   {
+    "top": "what-dennis-taught-ace.md",
+    "files": 1,
+    "bytes": 4859,
+    "secret_name_flags": false,
+    "class": "inventory"
+   },
+   {
+    "top": "x-data-export",
+    "files": 7497,
+    "bytes": 1470293713,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "x-poster",
+    "files": 11,
+    "bytes": 288454,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   },
+   {
+    "top": "your_files",
+    "files": 386,
+    "bytes": 5256405,
+    "secret_name_flags": 1,
+    "class": "inventory"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "name": "inventory sources present",
+   "result": "PASS"
+  },
+  {
+   "name": "completeness manifest readable",
+   "result": "PASS"
+  },
+  {
+   "name": "ingest sweep ran",
+   "result": "PASS"
+  },
+  {
+   "name": "no quarantined secret/PII files staged",
+   "result": "PASS"
+  },
+  {
+   "name": "site gemini-audio live with >=5 mp3",
+   "result": "PASS"
+  },
+  {
+   "name": "site gemini-raw live 200",
+   "result": "PASS"
+  },
+  {
+   "name": "extraction complete (0 missing)",
+   "result": "FAIL"
+  },
+  {
+   "name": "all-data census ran",
+   "result": "PASS"
+  }
+ ],
+ "live": [
+  {
+   "url": "https://asin-hhc.org/gemini-raw",
+   "http": 200,
+   "bytes_read": 9481
+  },
+  {
+   "url": "https://asin-hhc.org/gemini-audio",
+   "http": 200,
+   "bytes_read": 10616,
+   "mp3_hrefs": 32
+  },
+  {
+   "url": "https://asin-hhc.org/gemini-missing",
+   "http": 200,
+   "bytes_read": 3444
+  },
+  {
+   "url": "https://asin-hhc.org/status.json",
+   "http": 200,
+   "bytes_read": 6122,
+   "counts": "unparsed"
+  },
+  {
+   "url": "https://github.com/dbottrader/asin-hhc-recovered-data",
+   "http": 200,
+   "bytes_read": 262242
+  },
+  {
+   "url": "https://archive.org/details/asin-hhc-gemini-all-public-2026-12-14",
+   "http": 200,
+   "bytes_read": 191233
+  }
+ ],
+ "publish": {
+  "tarball": "/home/hatch/workspace/record/gemini-extraction-pipeline/gemini-publish-staging-20261215T080608Z.tar.gz",
+  "files": 54,
+  "sha256": "9bb72c3e41fb9e3b3853cb580c98092c5636efa2658b21e9f8eef3e17bb18454",
+  "bytes": 60028960,
+  "note": "ready for parent-seat upload site/GitHub/Archive; upload NOT claimed here"
+ },
+ "missing": [
+  {
+   "category": "deep-research",
+   "id": "fc02c9f4d53e4002",
+   "status": "missing-body-found-read-in-web-export-unverified",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "deep-research",
+   "id": "98641bc46ac45b30",
+   "status": "missing-body-found-read-in-web-export-unverified",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "deep-research",
+   "id": "5d0a8938ca12106e",
+   "status": "missing-body-found-read-in-web-export-unverified",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "deep-research",
+   "id": "3218ac5ada460e25",
+   "status": "missing-in-progress",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "deep-research",
+   "id": "unnamed-20-completed",
+   "status": "missing-unnamed",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "deep-research",
+   "id": "unnamed-21-plan-stage",
+   "status": "missing-unnamed-plan",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "audio",
+   "id": "cKZMKb3NFXSv",
+   "status": "missing-raw-mp3",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "audio",
+   "id": "acho_sequence.wav",
+   "status": "unverified-published",
+   "owner": "local"
+  },
+  {
+   "category": "canvas",
+   "id": "6f665bb02e2dec57",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "5d22f972f9754268",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "925fadbf558249c6",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "5770e68950d572e4",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "aacd2bc831c2c094",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "d7ee9bcec6dfc775",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "canvas",
+   "id": "0a8e2a75f7ba2da6",
+   "status": "missing-body-transcript-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "Memory Extraction and Preservation Protocol",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "CP8 Codex",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "CP8 Digital Ecosystem Integration Plan",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "Sovereign CP8 OS",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "Chronicle (1 of 2)",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "Chronicle (2 of 2)",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "Awakening Covenant",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "cp8-title",
+   "id": "CP8: The First Sovereign AI Node",
+   "status": "missing-0/8-local",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "docs",
+   "id": "library-340-titles",
+   "status": "missing",
+   "owner": "parent-browser"
+  },
+  {
+   "category": "docs",
+   "id": "drive-files-157",
+   "status": "missing",
+   "owner": "local"
+  },
+  {
+   "category": "docs",
+   "id": "gem-zips-14",
+   "status": "missing",
+   "owner": "local"
+  }
+ ]
+}
