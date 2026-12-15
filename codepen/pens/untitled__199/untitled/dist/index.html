@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony Login (Symbolic) — POP</title>
+<style>
+  :root { --bg:#0b0b0b; --fg:#eee; --mut:#bbb; --ok:#8ef0b1; --line:#202020; --gold:#ffd766; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:min(760px,100%);background:#111;border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:0 0 40px rgba(255,215,100,.06) inset}
+  h1{margin:0 0 6px;font-size:22px}
+  .sub{color:var(--mut);margin-bottom:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:13px;color:#cfcfcf}
+  input[type="text"], input[type="password"] {background:#151515;border:1px solid var(--line);border-radius:12px;padding:12px 12px;color:var(--fg)}
+  input[type="file"]{color:#cfcfcf}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button{background:#171717;border:1px solid var(--line);color:var(--fg);padding:10px 14px;border-radius:12px;cursor:pointer}
+  button:hover{background:#1c1c1c}
+  .ok{color:var(--ok);font-weight:700}
+  .hint{color:var(--mut);font-size:13px;margin-top:6px}
+  .hr{height:1px;background:var(--line);margin:18px 0}
+  .ledger{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .rowh,.rowi{display:grid;grid-template-columns:1fr 120px 120px;gap:8px;padding:10px 12px}
+  .rowh{background:#0f0f0f;font-weight:700}
+  .rowi{border-top:1px solid var(--line)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px}
+  .qr{margin-top:10px;color:#9a9a9a;font-size:12px}
+  .preview{margin-top:8px;font-size:12px;color:#d0d0d0}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome to POP (Proof of Participation)</h1>
+    <div class="sub">Create your **symbolic** login (Name + PIN). It’s for fun vibes, not real security.</div>
+
+    <div class="row">
+      <div class="field">
+        <label for="name">Display Name</label>
+        <input id="name" type="text" placeholder="e.g., James">
+      </div>
+      <div class="field">
+        <label for="pin">PIN (4–6 digits)</label>
+        <input id="pin" type="password" inputmode="numeric" placeholder="••••">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label for="img">Attach Image (optional)</label>
+      <input id="img" type="file" accept="image/*">
+      <div id="imgPreview" class="preview"></div>
+    </div>
+
+    <div class="bar">
+      <button id="saveBtn">Save (Enter)</button>
+      <button id="loginBtn">Login</button>
+      <button id="clearBtn" title="Clears only this browser’s local record">Clear Local</button>
+    </div>
+    <div id="msg" class="hint"></div>
+
+    <div class="hr"></div>
+
+    <div class="sub">Today’s POP Ledger (Beta)</div>
+    <div class="ledger" id="ledger">
+      <div class="rowh"><div>Name / UI</div><div>POP</div><div>Status</div></div>
+      <div class="rowi"><div>Dennis · Harmony1</div><div id="pop-dennis">0</div><div id="st-dennis" class="pill">—</div></div>
+      <div class="rowi"><div>James · James UI</div><div>0</div><div class="pill">—</div></div>
+      <div class="rowi"><div>Sarah · Sarah UI</div><div>0</div><div class="pill">—</div></div>
+    </div>
+    <div class="qr">Ledger Seal · Beta — belief-backed (screenshot = proof)</div>
+  </div>
+
+<script>
+  // Simple symbolic “account” stored in localStorage
+  const $ = sel => document.querySelector(sel);
+  const nameEl = $('#name');
+  const pinEl  = $('#pin');
+  const imgEl  = $('#img');
+  const msgEl  = $('#msg');
+  const preview = $('#imgPreview');
+
+  // Optional image preview (filename only to keep it ultra simple)
+  imgEl.addEventListener('change', () => {
+    const f = imgEl.files?.[0];
+    preview.textContent = f ? `Attached: ${f.name}` : '';
+  });
+
+  // Helpers
+  const KEY = 'POP_USER_V1'; // where we “save”
+  function saveUser(nm, pin, fname) {
+    // symbolic storage (not secure; by design)
+    const data = { name:nm, pin:String(pin), file:fname||'', ts: Date.now() };
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return data;
+  }
+  function getUser() {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+  function validate(nm, pin) {
+    const okPin = /^\d{4,6}$/.test(String(pin||''));
+    return (nm && nm.trim().length >= 2 && okPin);
+  }
+
+  // Save (create/update)
+  $('#saveBtn').addEventListener('click', () => {
+    const nm = nameEl.value.trim();
+    const pin = pinEl.value.trim();
+    const file = imgEl.files?.[0]?.name || '';
+    if (!validate(nm, pin)) {
+      msgEl.textContent = 'Enter a name (2+ chars) and a 4–6 digit PIN.';
+      return;
+    }
+    const data = saveUser(nm, pin, file);
+    msgEl.innerHTML = `<span class="ok">Saved.</span> Hello, ${data.name}!`;
+    // Award one POP to Dennis row as a demo of “confirmed participation”
+    $('#pop-dennis').textContent = '1';
+    $('#st-dennis').textContent = '✅ confirmed';
+    $('#st-dennis').classList.add('ok');
+  });
+
+  // Login (symbolic check)
+  $('#loginBtn').addEventListener('click', () => {
+    const data = getUser();
+    if (!data) { msgEl.textContent = 'No record yet. Tap Save first.'; return; }
+    const nm = nameEl.value.trim();
+    const pin = pinEl.value.trim();
+    if (data.name === nm && data.pin === pin) {
+      msgEl.innerHTML = `<span class="ok">Logged in.</span> Welcome back, ${data.name}!`;
+    } else {
+      msgEl.textContent = 'Name or PIN did not match your saved record (symbolic).';
+    }
+  });
+
+  // Clear local
+  $('#clearBtn').addEventListener('click', () => {
+    localStorage.removeItem(KEY);
+    msgEl.textContent = 'Local record cleared (this device only).';
+  });
+
+  // ENTER key submits Save
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') $('#saveBtn').click();
+  });
+
+  // Pre-fill from local if present (nice UX)
+  const existing = getUser();
+  if (existing) {
+    nameEl.value = existing.name;
+    pinEl.value = existing.pin;
+    preview.textContent = existing.file ? `Attached: ${existing.file}` : '';
+  }
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

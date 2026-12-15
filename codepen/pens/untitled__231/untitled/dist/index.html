@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>HarmonyOS — Y11-M4-D5 Decoder</title>
+
+<style>
+
+body{margin:0;background:#0b1220;color:#dff6ff;font:13px ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+
+h1{font-size:16px;color:#7ee4ff;margin:20px 0 10px}
+
+textarea{width:90%;max-width:900px;height:180px;background:#0b1628;color:#9fffe0;
+
+border:1px solid #203b55;border-radius:8px;padding:8px;white-space:pre-wrap}
+
+button{margin-top:10px;padding:8px 16px;border:0;border-radius:8px;
+
+background:linear-gradient(90deg,#0090ff,#00e1d9);color:#000;font-weight:700;cursor:pointer}
+
+pre{width:90%;max-width:900px;background:#08111f;border:1px solid #1e324d;border-radius:12px;padding:14px;white-space:pre-wrap;overflow:auto}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧮 HarmonyOS — Y11-M4-D5 Decoder</h1>
+
+<textarea id="bits" placeholder="Paste your 0/1 stream here..."></textarea>
+
+<button id="decode">Decode</button>
+
+<pre id="out"></pre>
+
+<script>
+
+function bitsToInt(b){return parseInt(b||"0",2);}
+
+function bitsToBytes(bits){const arr=[];for(let i=0;i+7<bits.length;i+=8)arr.push(parseInt(bits.slice(i,i+8),2));return arr;}
+
+function bytesToUtf8(arr){try{return new TextDecoder("utf-8").decode(new Uint8Array(arr));}catch(e){return "";}}
+
+document.getElementById("decode").onclick=()=>{
+
+  const B=document.getElementById("bits").value.replace(/[^01]/g,"");
+
+  const out=[];
+
+  out.push(`Input length: ${B.length} bits`);
+
+  const Y=11,M=4,D=5,WIN=Y+M+D;
+
+  let found=[];
+
+  for(let i=0;i+WIN<=B.length;i++){
+
+    const y=bitsToInt(B.slice(i,i+Y));
+
+    const m=bitsToInt(B.slice(i+Y,i+Y+M));
+
+    const d=bitsToInt(B.slice(i+Y+M,i+WIN));
+
+    if(y>=1900&&y<=2099&&m>=1&&m<=12&&d>=1&&d<=31){found.push({i,y,m,d});if(found.length>10)break;}
+
+  }
+
+  if(found.length){
+
+    out.push(`Found ${found.length} Y11-M4-D5 candidates:`);
+
+    found.forEach((f,n)=>{out.push(`${n+1}) bit ${f.i}: ${f.y}-${String(f.m).padStart(2,"0")}-${String(f.d).padStart(2,"0")}`);});
+
+  } else out.push("No Y11-M4-D5 date pattern detected.");
+
+  // UTF-8 decode preview
+
+  const bytes=bitsToBytes(B);
+
+  const utf=bytesToUtf8(bytes);
+
+  const ascii=String.fromCharCode(...bytes.filter(n=>n>=32&&n<=126));
+
+  out.push("\nUTF-8 text:\n"+(utf||"(non-text)"));
+
+  out.push("\nASCII printable:\n"+(ascii||"(none)"));
+
+  document.getElementById("out").textContent=out.join("\n");
+
+};
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

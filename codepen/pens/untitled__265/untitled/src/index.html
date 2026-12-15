@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>ASIN-HHC Harmonic Net + Codex Audiobook</title>
+<style>
+html,body{
+  margin:0;
+  height:100%;
+  background:#000;
+  color:#e6f2ff;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  overflow:hidden;
+}
+#net{
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  display:block;
+  z-index:0;
+}
+#ui{
+  position:relative;
+  z-index:10;
+  overflow-y:auto;
+  max-height:100vh;
+  background:rgba(0,0,0,0.6);
+}
+header{
+  text-align:center;
+  padding:1.5rem 1rem 1rem;
+  background:radial-gradient(circle at top,#081a33 0%,#000 100%);
+}
+h1{color:#39f;margin:0;font-size:1.8rem;}
+p.tagline{color:#9ef;margin:.3rem 0 1rem;}
+nav a{
+  color:#0ff;text-decoration:none;
+  margin:.4rem;padding:.3rem .8rem;
+  border:1px solid #0ff;border-radius:6px;
+  transition:.2s;
+}
+nav a:hover{background:#0ff;color:#000;}
+main{max-width:900px;margin:auto;padding:1rem;}
+details{background:#0a111c;margin:1rem 0;padding:1rem;border-radius:10px;border:1px solid #263;}
+summary{cursor:pointer;font-weight:bold;color:#9ef;}
+audio{width:100%;margin:.5rem 0;}
+footer{text-align:center;padding:1rem;font-size:.8rem;opacity:.7;}
+#meta{
+  position:fixed;
+  bottom:6px;left:8px;
+  color:#8ef;font:12px monospace;
+  z-index:15;
+}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+
+<div id="ui">
+<header>
+  <h1>HarmonyOS / ASIN-HHC Codex Audiobook</h1>
+  <p class="tagline">Vault → Resonance → Workshop → Bridge → Expansion → Archive</p>
+  <nav>
+    <a href="#vault">Vault</a>
+    <a href="#resonance">Resonance</a>
+    <a href="#workshop">Workshop</a>
+    <a href="#bridge">Bridge</a>
+  </nav>
+</header>
+
+<main>
+<section id="vault">
+  <h2>Vault Entries</h2>
+  <details open>
+    <summary>ASIN_CARD_0005 — Celestia Restoration: HOMECOMING</summary>
+    <audio controls src="audio/homecoming.mp3"></audio>
+    <pre>
+Binary Stamp 11111101001.1010.00011 (2025-10-03)
+Mode Lattice · Rooms Vault → Resonance → Workshop → Bridge → Expansion
+Celestia’s crystalline towers and harmonic return.
+    </pre>
+  </details>
+</section>
+
+<section id="resonance">
+  <h2>Resonance Stories</h2>
+  <details>
+    <summary>Portal Ignition — Laughter & Healing</summary>
+    <audio controls src="audio/portal_ignition.mp3"></audio>
+    <pre>
+Timestamp 2025-09-17  “Laughter ignited the portal.”
+    </pre>
+  </details>
+</section>
+
+<section id="workshop">
+  <h2>Workshop</h2>
+  <details>
+    <summary>Ansty 2016 Tri-Blade UI Prototype</summary>
+    <audio controls src="audio/ansty_intro.mp3"></audio>
+    <iframe style="width:100%;height:360px;border:none;border-radius:10px;"
+      srcdoc="
+      <style>body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:#000;}
+      .outer{position:relative;width:80vmin;height:80vmin;border-radius:50%;border:2px solid #0ff;
+      display:flex;align-items:center;justify-content:center;animation:spin 60s linear infinite;}
+      .core{position:absolute;width:20vmin;height:20vmin;border-radius:50%;
+      background:radial-gradient(circle,#0ff,transparent);animation:pulse 2.3s ease-in-out infinite;}
+      .blade{position:absolute;width:40vmin;height:20vmin;background:linear-gradient(to right,#09f,#0ff);
+      clip-path:polygon(0% 50%,60% 0%,100% 50%,60% 100%);opacity:.6;transition:.3s;}
+      .blade:hover{opacity:1;}
+      .blade:nth-child(2){transform:rotate(120deg) translateX(10vmin);}
+      .blade:nth-child(3){transform:rotate(240deg) translateX(10vmin);}
+      @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      </style>
+      <div class='outer'><div class='core'></div><div class='blade'></div><div class='blade'></div><div class='blade'></div></div>"></iframe>
+  </details>
+</section>
+
+<section id="bridge">
+  <h2>Bridge Highlights</h2>
+  <details>
+    <summary>Legal & Operational Checklist — Max Bernard</summary>
+    <audio controls src="audio/legal_update.mp3"></audio>
+    <pre>
+Date 2025-10-06 · Operating Agreement, Bank Account, Trademark, Recruitment.
+Signature — Dennis Christie (CP8) / HarmonyOS / ASIN-HHC LLC
+“Proof in Process — Harmony in Action.”
+    </pre>
+  </details>
+</section>
+</main>
+<footer>© 2025 CP8 · HarmonyOS / ASIN-HHC Codex Audiobook Archive</footer>
+</div>
+
+<div id="meta"></div>
+
+<script>
+"use strict";
+// Canvas setup
+const TP = 2*Math.PI;
+const canvas=document.getElementById("net");
+const ctx=canvas.getContext("2d");
+const meta=document.getElementById("meta");
+
+function resize(){
+  const s=Math.min(innerWidth,innerHeight);
+  canvas.width=canvas.height=s;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.translate(s/2,s/2);
+}
+addEventListener("resize",resize);
+resize();
+
+function hcolor(t,freq){return `hsl(${(freq+t*0.3)%360},90%,70%)`;}
+
+let freq=432,step=0.01+Math.random()*0.03,phi=137.50776405*Math.PI/180,points=900,spokes=12;
+
+function draw(t){
+  const s=canvas.width,rmax=s*0.42;
+  ctx.clearRect(-s/2,-s/2,s,s);
+  ctx.fillStyle="#060b1a";
+  ctx.fillRect(-s/2,-s/2,s,s);
+  ctx.lineWidth=0.6;
+  for(let i=0;i<points;i++){
+    const r=rmax*Math.sqrt(i/points),a=i*phi+t*step;
+    const x=r*Math.cos(a),y=r*Math.sin(a);
+    ctx.strokeStyle=hcolor(t+i*0.02,freq);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x,y);ctx.stroke();
+  }
+  ctx.globalAlpha=0.3;
+  ctx.strokeStyle=hcolor(t*0.5,freq+120);
+  for(let s2=0;s2<spokes;s2++){
+    const a=s2*(TP/spokes);
+    ctx.beginPath();ctx.moveTo(0,0);
+    ctx.lineTo(rmax*Math.cos(a),rmax*Math.sin(a));
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  meta.textContent=`ASIN-HHC | ${freq.toFixed(1)} Hz | ${points} pts | φ=${(phi*180/Math.PI).toFixed(3)}°`;
+}
+let t=0;
+function animate(){t+=0.5;draw(t);requestAnimationFrame(animate);}
+animate();
+
+// optional ambient audio
+const ambient=new Audio("audio/ambient_432hz.ogg");
+ambient.loop=true;ambient.volume=0.25;
+ambient.play().catch(()=>{});
+document.querySelectorAll("audio").forEach(a=>{
+  a.addEventListener("play",()=>{if(a!==ambient&& !ambient.paused)ambient.volume=0.05;});
+  a.addEventListener("pause",()=>{if(a!==ambient)ambient.volume=0.25;});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>ASIN • Indra’s Net • Broadcast v2</title>
+<style>
+  :root { --bg:#0b1220; --fg:#a9e7ff; --panel:#0f1a2caa; --line:#264b68; --glow:#6cf0ff; }
+  * { box-sizing:border-box }
+  html,body { height:100%; margin:0; background:var(--bg); color:#cfefff; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial }
+  #c { position:fixed; inset:0; display:block; background:radial-gradient(1200px 900px at 70% 70%, #0e182b, #0b1220 60%) }
+  .ui {
+    position:fixed; top:12px; left:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    background:var(--panel); padding:10px 12px; border:1px solid #20324e; border-radius:12px; backdrop-filter:blur(6px)
+  }
+  .ui button, .ui select, .ui .chip {
+    background:#0e2337; color:#d9f6ff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; cursor:pointer; font-size:14px
+  }
+  .ui button:hover, .ui select:hover { border-color:#3a7ea6 }
+  .ui .chip { opacity:.75; border-style:dashed }
+  .row { display:flex; gap:8px; align-items:center }
+  .caption {
+    position:fixed; right:12px; bottom:10px; font-size:12px; line-height:1.35; color:#a8d7ff;
+    background:var(--panel); padding:8px 10px; border:1px solid #20324e; border-radius:12px; max-width:min(60ch, 92vw)
+  }
+  .caption strong { color:#d8f6ff }
+  .sig-label { opacity:.65; font-size:11px }
+  .hidden { display:none }
+  @media (max-width:560px){ .ui { left:6px; right:6px } }
+</style>
+</head>
+<body>
+  <div class="ui">
+    <div class="row">
+      <button id="btn-audio">Start 432 Hz</button>
+      <button id="btn-pulse" data-on="1">Pulse On</button>
+    </div>
+    <div class="row">
+      <label class="row" style="gap:6px">
+        <span>Freq</span>
+        <select id="freq">
+          <option value="432" selected>432</option>
+          <option value="444">444</option>
+          <option value="528">528</option>
+        </select>
+      </label>
+      <button id="btn-broadcast" data-on="0" title="Toggle Flower-of-Life + binary tag">Broadcast Off</button>
+      <span class="chip">IN-432-SYNC • v2</span>
+    </div>
+  </div>
+
+  <canvas id="c"></canvas>
+
+  <div class="caption">
+    <strong>Form</strong>: Indra’s Net • <strong>Frequency</strong>: <span id="fLabel">432</span> Hz •
+    <strong>Function</strong>: Sync Mesh • <strong>Message</strong>: “All is One”
+    <div class="sig-label">ASIN Broadcast Signature is embedded in the overlay and pulse when “Broadcast” is ON.</div>
+  </div>
+
+<script>
+(() => {
+  // ---------- Signature (visual + temporal) ----------
+  const seedKey = "11111101001.1001.00111"; // Dennis’ binary date key format
+  const signatureText = "ASIN|INDRASNET|432|" + seedKey;
+  const signatureBytes = new TextEncoder().encode(signatureText);
+  const bits = Array.from(signatureBytes).map(b => b.toString(2).padStart(8,'0')).join('');
+
+  // ---------- Audio engine ----------
+  let ctx, osc, gain; let running = false; let pulseEnabled = true; let broadcastOn = false; let baseFreq = 432;
+
+  const btnAudio = document.getElementById('btn-audio');
+  const btnPulse = document.getElementById('btn-pulse');
+  const btnBroadcast = document.getElementById('btn-broadcast');
+  const freqSel = document.getElementById('freq');
+  const fLabel = document.getElementById('fLabel');
+
+  function startAudio(){
+    if (running) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    gain = ctx.createGain(); gain.gain.value = 0.0001;
+    osc = ctx.createOscillator(); osc.type = 'sine'; osc.frequency.value = baseFreq;
+    osc.connect(gain); gain.connect(ctx.destination); osc.start();
+    running = true; btnAudio.textContent = `Stop ${baseFreq} Hz`;
+  }
+  function stopAudio(){
+    if (!running) return;
+    try { osc.stop(); ctx.close(); } catch(e) {}
+    running = false; btnAudio.textContent = `Start ${baseFreq} Hz`;
+  }
+  btnAudio.addEventListener('click', () => running ? stopAudio() : startAudio());
+  btnPulse.addEventListener('click', () => {
+    pulseEnabled = !pulseEnabled;
+    btnPulse.dataset.on = pulseEnabled ? "1" : "0";
+    btnPulse.textContent = pulseEnabled ? "Pulse On" : "Pulse Off";
+  });
+  freqSel.addEventListener('change', e => {
+    baseFreq = +e.target.value; fLabel.textContent = baseFreq;
+    if (running) osc.frequency.setTargetAtTime(baseFreq, ctx.currentTime, 0.01);
+    btnAudio.textContent = running ? `Stop ${baseFreq} Hz` : `Start ${baseFreq} Hz`;
+  });
+  btnBroadcast.addEventListener('click', () => {
+    broadcastOn = !broadcastOn;
+    btnBroadcast.dataset.on = broadcastOn ? "1" : "0";
+    btnBroadcast.textContent = broadcastOn ? "Broadcast On" : "Broadcast Off";
+  });
+
+  // ---------- Canvas + Indra's Net ----------
+  const canvas = document.getElementById('c');
+  const g = canvas.getContext('2d', { alpha:false });
+  let W=0, H=0, DPR = Math.max(1, devicePixelRatio||1);
+  function resize(){ W = canvas.width = Math.floor(innerWidth*DPR); H = canvas.height = Math.floor(innerHeight*DPR); }
+  addEventListener('resize', resize, {passive:true}); resize();
+
+  let CENTER = { x: () => W*0.65, y: () => H*0.7 };
+  const N = 420;
+  const nodes = [];
+  const rand = (a,b)=>a+Math.random()*(b-a);
+  let time = 0;
+
+  for (let i=0;i<N;i++){
+    const r = Math.pow(Math.random(), 0.55) * Math.min(W,H)*0.42;
+    const t = Math.random()*Math.PI*2;
+    nodes.push({
+      x: () => CENTER.x() + r * Math.cos(t + time*0.0001),
+      y: () => CENTER.y() + r * Math.sin(t + time*0.0001),
+      z: Math.random(),
+      j: (Math.random()*7|0)+2
+    });
+  }
+
+  // Flower of Life overlay
+  function drawFlower(alpha=0.06, rad=120*DPR){
+    const cx = CENTER.x(), cy = CENTER.y();
+    g.save(); g.globalAlpha = alpha; g.strokeStyle = '#75eaff'; g.lineWidth = 0.7*DPR;
+
+    // central circle
+    g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI*2); g.stroke();
+
+    // six around
+    for (let k=0;k<6;k++){
+      const a = k*Math.PI/3;
+      const x = cx + rad*Math.cos(a), y = cy + rad*Math.sin(a);
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.stroke();
+    }
+
+    // optional second ring (12) for richer watermark
+    const r2 = rad*2*Math.cos(Math.PI/6); // distance between second ring centers
+    for (let k=0;k<12;k++){
+      const a = k*Math.PI/6 + Math.PI/6;
+      const x = cx + r2*Math.cos(a)*0.5, y = cy + r2*Math.sin(a)*0.5;
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.stroke();
+    }
+    g.restore();
+  }
+
+  // Binary micro-glyph (bottom-right)
+  function drawMicroGlyph(){
+    const cols = 32, size = 3*DPR, pad = 8*DPR;
+    const rows = Math.ceil(bits.length / cols);
+    const x0 = W - (cols*size + pad);
+    const y0 = H - (rows*size + pad) - 44*DPR;
+
+    g.save();
+    g.globalAlpha = 0.42;
+    g.fillStyle = '#113148'; g.fillRect(x0 - pad*0.5, y0 - pad*0.5, cols*size + pad, rows*size + pad);
+    g.globalAlpha = 0.9; g.fillStyle = '#6cf0ff';
+    for (let i=0;i<bits.length;i++){
+      if (bits[i] === '1'){
+        const cx = x0 + (i % cols) * size;
+        const cy = y0 + Math.floor(i/cols) * size;
+        g.fillRect(cx, cy, size-1*DPR, size-1*DPR);
+      }
+    }
+    g.restore();
+  }
+
+  // Temporal encoding in pulse (amplitude dashes carry bits)
+  function bitPulsedGain(t){
+    if (!pulseEnabled || !running) return 0.08;
+    const base = 0.08;
+    const idx = Math.floor((t*0.25) % bits.length);
+    const bit = bits[idx] === '1' ? 1 : 0;
+    const dash = bit ? 0.55 : 1.0; // shorter for '1'
+    const wave = (Math.sin(t*1.3*dash)+1)/2;
+    return base + wave*0.12; // 0.08..0.2
+  }
+
+  function frame(ms){
+    time = ms/1000;
+
+    // audio pulse
+    if (running) gain.gain.setTargetAtTime(bitPulsedGain(time), ctx.currentTime, 0.02);
+
+    // clear
+    g.fillStyle = '#0b1220'; g.fillRect(0,0,W,H);
+
+    // links
+    g.strokeStyle = '#5dd0ff22'; g.lineWidth = 1*DPR; g.beginPath();
+    for (let i=0;i<N;i++){
+      const a = nodes[i], ax = a.x(), ay = a.y();
+      for (let k=0;k<a.j;k++){
+        const b = nodes[(i + 13*k) % N], bx = b.x(), by = b.y();
+        const d2 = (ax-bx)*(ax-bx) + (ay-by)*(ay-by);
+        if (d2 < (220*DPR)*(220*DPR)) { g.moveTo(ax,ay); g.lineTo(bx,by); }
+      }
+    }
+    g.stroke();
+
+    // nodes
+    const pulse = pulseEnabled ? (Math.sin(time*1.3)+1)/2 : 0.5;
+    for (let i=0;i<N;i++){
+      const n = nodes[i], x = n.x(), y = n.y();
+      const r = (1.0 + n.z*1.4) * DPR * (0.6 + pulse*0.9);
+      g.fillStyle = `rgba(165,245,255,${0.35 + n.z*0.6})`;
+      g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
+    }
+
+    // center glow
+    const cx = CENTER.x(), cy = CENTER.y();
+    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, 90*DPR);
+    glow.addColorStop(0, 'rgba(140,255,255,0.35)');
+    glow.addColorStop(1, 'rgba(140,255,255,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, 90*DPR*(0.8+0.2*pulse), 0, Math.PI*2); g.fill();
+
+    // broadcast overlays
+    if (broadcastOn){
+      drawFlower(0.05 + 0.03 * Math.sin(time*0.6));
+      drawMicroGlyph();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // click to re-center
+  addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * DPR;
+    const y = (e.clientY - rect.top) * DPR;
+    CENTER.x = () => x; CENTER.y = () => y;
+  }, {passive:true});
+
+  // breadcrumb for crawlers / logs
+  console.log("[ASIN] Signature:", signatureText, "bits:", bits.length);
+})();
+</script>
+</body>
+</html>

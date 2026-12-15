@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN Devices — Star Compass & Frequency Gate</title>
+<style>
+  :root { --bg:#000; --fg:#eee; --muted:#5a5a5a; --accent:#6df36d; --accent2:#5dd9ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Noto Color Emoji; }
+  header { padding:14px 16px; border-bottom:1px solid #222; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:16px; letter-spacing:.4px; color:#fff; }
+  .pill { padding:4px 10px; border:1px solid #333; border-radius:999px; color:#bbb }
+  main { display:grid; grid-template-columns: 360px 1fr; gap:16px; padding:14px; }
+  @media (max-width: 960px){ main{ grid-template-columns: 1fr; } }
+  .card { background:#0c0c0c; border:1px solid #1a1a1a; border-radius:16px; padding:12px; }
+  .card h2 { margin:0 0 8px 0; font-size:15px; color:#fff; }
+  .field { display:flex; gap:8px; align-items:center; margin:8px 0; }
+  .field textarea, .field input { width:100%; background:#070707; color:#ddd; border:1px solid #1c1c1c; border-radius:10px; padding:10px; resize:vertical; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { background:#111; color:#eee; border:1px solid #2a2a2a; padding:8px 12px; border-radius:10px; cursor:pointer; }
+  button:hover { border-color:#3a3a3a; }
+  .ok { border-color:#2f6; color:#9eff9e; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  canvas, svg { width:100%; height:auto; display:block; background:#000; border-radius:14px; border:1px solid #161616; }
+  .hint { color:#9aa; font-size:12px; }
+  .meter { height:10px; background:#0a0a0a; border:1px solid #1c1c1c; border-radius:999px; overflow:hidden; }
+  .meter > i { display:block; height:100%; width:0%; background:linear-gradient(90deg, #3cf, #6f6); transition:width .25s ease; }
+  .mini { font-size:12px; color:#aaa }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN // Device #5: Star Compass • Device #6: Frequency Gate</h1>
+  <span class="pill">Decoder: binary + non-binary (UTF-8 → 8-bit)</span>
+  <span class="pill">Audio on tap / click “Play”</span>
+</header>
+
+<main>
+  <!-- LEFT: Universal Decoder + Router -->
+  <section class="card">
+    <h2>Universal Decoder & Router</h2>
+    <div class="field">
+      <textarea id="inputText" rows="6" placeholder="Paste binary (1010...), hex (0x4869), or any text/emojis."></textarea>
+    </div>
+    <div class="row">
+      <button id="decodeBtn" class="ok">Decode</button>
+      <button id="clearBtn">Clear</button>
+      <span class="hint" id="decodeHint">Waiting…</span>
+    </div>
+    <div class="field">
+      <textarea id="binaryOut" rows="4" placeholder="Decoded binary appears here…" readonly></textarea>
+    </div>
+    <div class="row">
+      <button id="toCompass">Send → Star Compass</button>
+      <button id="toGate">Send → Frequency Gate</button>
+      <button id="toBoth" class="ok">Send → Both</button>
+    </div>
+    <div class="field">
+      <label class="mini">Gate Smoothness (debounce runs):</label>
+      <input type="range" id="gateSmooth" min="1" max="8" step="1" value="2" />
+    </div>
+    <div class="meter"><i id="meterFill"></i></div>
+    <p class="hint">Tip: Non-binary is encoded to UTF-8 bytes → 8-bit strings. Hex like <code>0x48656c6c6f</code> is decoded to text first.</p>
+  </section>
+
+  <!-- RIGHT: Devices -->
+  <section class="grid">
+    <!-- Device 5: Star Compass -->
+    <div class="card">
+      <h2>Device #5 — Star Compass (Harmonic Tuner/Receiver)</h2>
+      <svg id="compass" viewBox="0 0 600 600" width="600" height="600" aria-label="Star Compass"></svg>
+      <div class="row" style="margin-top:8px">
+        <button id="playCompass">Play Compass</button>
+        <button id="stopCompass">Stop</button>
+        <span class="hint">Tap a point to arm a band • Center = blend</span>
+      </div>
+    </div>
+
+    <!-- Device 6: Frequency Gate -->
+    <div class="card">
+      <h2>Device #6 — Frequency Gate (Six-Blade Aperture)</h2>
+      <canvas id="gate" width="600" height="600"></canvas>
+      <div class="row" style="margin-top:8px">
+        <label class="mini">Aperture:</label>
+        <input type="range" id="aperture" min="0" max="1" step="0.01" value="0.35" />
+        <label class="mini">Rotation:</label>
+        <input type="range" id="rotation" min="-2" max="2" step="0.01" value="0.25" />
+        <button id="playGate">Play Gate</button>
+        <button id="stopGate">Stop</button>
+      </div>
+      <p class="hint">Gate smooths jitter: tiny runs of 0/1 below threshold are absorbed. Output is coherent, ready for Spiral storage.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* -----------------------------
+   UTIL: Universal Decoder
+--------------------------------*/
+const $ = s => document.querySelector(s);
+const meter = $("#meterFill");
+function isBinaryStr(s){ return /^[01\s]+$/.test(s) && /[01]/.test(s); }
+function hexToBytes(hex){
+  hex = hex.replace(/^0x/i,'').replace(/\s+/g,'');
+  if (hex.length % 2) hex = '0'+hex;
+  const out = new Uint8Array(hex.length/2);
+  for(let i=0;i<out.length;i++) out[i] = parseInt(hex.slice(i*2,i*2+2),16);
+  return out;
+}
+function textToUtf8Bytes(str){
+  return new TextEncoder().encode(str);
+}
+function bytesToBinary(u8){
+  return Array.from(u8).map(b => b.toString(2).padStart(8,'0')).join('');
+}
+function normalizeInputToBinary(raw){
+  raw = raw.trim();
+  // HEX?
+  if(/^0x[0-9a-fA-F]+(?:\s|$)/.test(raw)){
+    const bytes = hexToBytes(raw);
+    const text = new TextDecoder().decode(bytes);
+    return bytesToBinary(textToUtf8Bytes(text));
+  }
+  // Pure binary?
+  if(isBinaryStr(raw)){
+    return raw.replace(/\s+/g,'');
+  }
+  // Anything else → UTF-8 → binary
+  return bytesToBinary(textToUtf8Bytes(raw));
+}
+/* Smooth tiny runs: if a run length is < threshold, absorb into neighbors */
+function debounceBinary(bin, threshold){
+  if (threshold <= 1) return bin;
+  const arr = bin.split('');
+  const runs = [];
+  let i=0;
+  while(i<arr.length){
+    let j=i;
+    while(j<arr.length && arr[j]===arr[i]) j++;
+    runs.push({bit:arr[i], len:j-i});
+    i=j;
+  }
+  for(let k=0;k<runs.length;k++){
+    if(runs[k].len < threshold){
+      // absorb: flip to neighbor with greater length (prefer previous)
+      const left = runs[k-1]?.len || 0, right = runs[k+1]?.len || 0;
+      if(left >= right && k>0){ runs[k].bit = runs[k-1].bit; }
+      else if(k<runs.length-1){ runs[k].bit = runs[k+1].bit; }
+    }
+  }
+  return runs.map(r => r.bit.repeat(r.len)).join('');
+}
+function meterFlash(pct){
+  meter.style.width = Math.max(6, Math.min(100, pct*100)) + '%';
+}
+
+/* -----------------------------
+   AUDIO helpers
+--------------------------------*/
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let AC=null;
+function getAC(){ if(!AC) AC = new AudioCtx(); return AC; }
+function seqBeep(binary, opts={}){
+  const ac = getAC();
+  const t0 = ac.currentTime + 0.02;
+  const dur = opts.step || 0.14;
+  const f1 = opts.f1 || 660, f0 = opts.f0 || 330;
+  const type = opts.type || 'sine';
+  const gain = ac.createGain(); gain.gain.value = 0.12; gain.connect(ac.destination);
+  [...binary].forEach((b, i) => {
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = (b==='1'?f1:f0);
+    const g = ac.createGain(); g.gain.setValueAtTime(0, t0+i*dur); g.gain.linearRampToValueAtTime(1, t0+i*dur+0.02);
+    g.gain.linearRampToValueAtTime(0.0001, t0+i*dur+dur-0.02);
+    o.connect(g).connect(gain); o.start(t0+i*dur); o.stop(t0+i*dur+dur);
+  });
+  return () => gain.disconnect();
+}
+
+/* -----------------------------
+   STAR COMPASS (Device #5)
+--------------------------------*/
+const compass = $("#compass");
+let compassBands = [220, 277, 330, 415, 494]; // five “directions”
+let armed = [false,false,false,false,false];   // which points are active
+let binCompass = "101001011010";              // default
+// Draw compass
+(function drawCompass(){
+  const w=600,h=600,cx=300,cy=300,r=230;
+  compass.innerHTML='';
+  // Circle
+  const ring = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  ring.setAttribute('cx',cx); ring.setAttribute('cy',cy); ring.setAttribute('r',r+32);
+  ring.setAttribute('fill','none'); ring.setAttribute('stroke','#133'); ring.setAttribute('stroke-width','2');
+  compass.appendChild(ring);
+  // Star (pentagram)
+  const pts=[];
+  for(let i=0;i<5;i++){
+    const a = -Math.PI/2 + i*2*Math.PI/5;
+    pts.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]);
+  }
+  const order=[0,2,4,1,3,0];
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  const d = order.map((idx,i)=> (i?'L':'M')+pts[idx][0]+','+pts[idx][1]).join(' ')+' Z';
+  path.setAttribute('d', d);
+  path.setAttribute('fill','none'); path.setAttribute('stroke','#3cf'); path.setAttribute('stroke-width','2');
+  compass.appendChild(path);
+  // Points (interactive)
+  pts.forEach((p,i)=>{
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const halo = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    halo.setAttribute('cx',p[0]); halo.setAttribute('cy',p[1]); halo.setAttribute('r',18);
+    halo.setAttribute('fill','rgba(0,255,200,0.08)');
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',p[0]); dot.setAttribute('cy',p[1]); dot.setAttribute('r',7);
+    dot.setAttribute('fill', armed[i] ? '#6df36d' : '#5dd9ff');
+    g.appendChild(halo); g.appendChild(dot); compass.appendChild(g);
+    g.style.cursor='pointer';
+    g.addEventListener('click', ()=>{
+      armed[i] = !armed[i];
+      dot.setAttribute('fill', armed[i] ? '#6df36d' : '#5dd9ff');
+    });
+  });
+  // Center blend
+  const center = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  center.setAttribute('cx',cx); center.setAttribute('cy',cy); center.setAttribute('r',26);
+  center.setAttribute('fill','#061'); center.setAttribute('stroke','#0a3'); center.setAttribute('stroke-width','2');
+  center.style.cursor='pointer';
+  center.addEventListener('click', ()=> { armed = [true,true,true,true,true]; drawCompass(); });
+  compass.appendChild(center);
+})();
+
+let stopCompassAudio = null;
+$("#playCompass").addEventListener('click', ()=>{
+  const ac = getAC();
+  const seq = $("#binaryOut").value.trim() || binCompass;
+  const activeIdx = armed.map((a,i)=>a?i:null).filter(i=>i!==null);
+  const bands = activeIdx.length? activeIdx.map(i=>compassBands[i]) : [330];
+  // turn bits into short chord pulses per bit
+  const t0 = ac.currentTime + 0.03;
+  const step = 0.16;
+  const master = ac.createGain(); master.gain.value=0.12; master.connect(ac.destination);
+  [...seq].forEach((b, i)=>{
+    bands.forEach((f, k)=>{
+      const o = ac.createOscillator(); o.type='sine';
+      const g = ac.createGain();
+      const mult = (b==='1' ? 1 : 0.5) * (1 - (k*0.12));
+      o.frequency.value = f * (b==='1' ? 1 : 0.5);
+      g.gain.setValueAtTime(0, t0+i*step);
+      g.gain.linearRampToValueAtTime(0.9*mult, t0+i*step+0.02);
+      g.gain.linearRampToValueAtTime(0.0001, t0+i*step+step-0.02);
+      o.connect(g).connect(master); o.start(t0+i*step); o.stop(t0+i*step+step);
+    });
+  });
+  stopCompassAudio = ()=> master.disconnect();
+});
+$("#stopCompass").addEventListener('click', ()=>{ if(stopCompassAudio){ stopCompassAudio(); stopCompassAudio=null; }});
+
+/* -----------------------------
+   FREQUENCY GATE (Device #6)
+--------------------------------*/
+const gate = $("#gate"), gctx = gate.getContext('2d');
+let gateBinary = "1010011011101010";
+let aperture = parseFloat($("#aperture").value);
+let rotSpeed = parseFloat($("#rotation").value);
+let rot = 0;
+function drawGate(){
+  const w=gate.width, h=gate.height, cx=w/2, cy=h/2, R=220;
+  gctx.clearRect(0,0,w,h);
+  // Outer ring
+  gctx.save();
+  gctx.translate(cx,cy);
+  gctx.strokeStyle='#133'; gctx.lineWidth=3;
+  gctx.beginPath(); gctx.arc(0,0,R+40,0,Math.PI*2); gctx.stroke();
+
+  rot += rotSpeed*0.01;
+  const blades=6;
+  for(let i=0;i<blades;i++){
+    const a = rot + i*(Math.PI*2/blades);
+    drawBlade(a, R, aperture);
+  }
+  // hub
+  gctx.fillStyle='#051';
+  gctx.beginPath(); gctx.arc(0,0,28,0,Math.PI*2); gctx.fill();
+  gctx.restore();
+  requestAnimationFrame(drawGate);
+}
+function drawBlade(a, R, open){
+  const inner = 40 + 120*open;
+  const outer = R;
+  const w = 34;
+  // blade path (curved quad)
+  gctx.save();
+  gctx.rotate(a);
+  gctx.beginPath();
+  gctx.moveTo(inner, -w);
+  gctx.lineTo(outer, -w*0.35);
+  gctx.lineTo(outer,  w*0.35);
+  gctx.lineTo(inner,  w);
+  gctx.closePath();
+  const grad = gctx.createLinearGradient(inner, -w, outer, w);
+  grad.addColorStop(0, '#0a2');
+  grad.addColorStop(1, '#093');
+  gctx.fillStyle = grad;
+  gctx.fill();
+  gctx.restore();
+}
+drawGate();
+
+let stopGateAudio=null;
+$("#aperture").addEventListener('input', e=> aperture = parseFloat(e.target.value));
+$("#rotation").addEventListener('input', e=> rotSpeed = parseFloat(e.target.value));
+
+$("#playGate").addEventListener('click', ()=>{
+  const smooth = parseInt($("#gateSmooth").value,10);
+  const cleaned = debounceBinary( ($("#binaryOut").value.trim() || gateBinary), smooth );
+  // meter flash shows smoothing effectiveness
+  const pct = cleaned.length / ( ($("#binaryOut").value.trim() || gateBinary).length || 1);
+  meterFlash(pct);
+  stopGateAudio = seqBeep(cleaned, { step: 0.12, f1: 700, f0: 280, type:'triangle' });
+});
+$("#stopGate").addEventListener('click', ()=>{ if(stopGateAudio){ stopGateAudio(); stopGateAudio=null; }});
+
+/* -----------------------------
+   Decoder wiring & routing
+--------------------------------*/
+$("#decodeBtn").addEventListener('click', ()=>{
+  const raw = $("#inputText").value;
+  if(!raw){ $("#decodeHint").textContent = "Nothing to decode."; return; }
+  const bin = normalizeInputToBinary(raw);
+  $("#binaryOut").value = bin;
+  $("#decodeHint").textContent = `Decoded ${bin.length} bits.`;
+  meterFlash( bin.length ? 1 : 0.1 );
+});
+$("#clearBtn").addEventListener('click', ()=>{
+  $("#inputText").value=''; $("#binaryOut").value=''; $("#decodeHint").textContent='Cleared.';
+  meterFlash(0.06);
+});
+$("#toCompass").addEventListener('click', ()=>{
+  const b = $("#binaryOut").value.trim(); if(b) binCompass = b;
+  $("#decodeHint").textContent = "Routed to Star Compass.";
+});
+$("#toGate").addEventListener('click', ()=>{
+  const b = $("#binaryOut").value.trim(); if(b) gateBinary = b;
+  $("#decodeHint").textContent = "Routed to Frequency Gate.";
+});
+$("#toBoth").addEventListener('click', ()=>{
+  const b = $("#binaryOut").value.trim(); if(b){ gateBinary=b; binCompass=b; }
+  $("#decodeHint").textContent = "Routed to BOTH devices.";
+});
+
+/* Warm start */
+$("#inputText").value = "Hello, ASIN 🌱 — Love & Light.";
+$("#decodeBtn").click();
+</script>
+</body>
+</html>

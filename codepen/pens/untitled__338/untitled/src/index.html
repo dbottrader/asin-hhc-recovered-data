@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #10 — Truth Seal</title>
+<style>
+:root{ --bg:#0b0f1e; --panel:#131b34; --line:#1e2b46; --ink:#e6f7ff; --mut:#9ec7d6; --accent:#7fe6c9; }
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #152850 0%, #0b0f1e 60%, #060812 100%);
+     color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto}
+header{padding:18px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.1em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+input[type="file"]{color:#dff5ff}
+textarea{width:100%;height:140px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+canvas{width:100%;background:#070d18;border:1px solid #1a2a40;border-radius:12px}
+.mono{font-family:ui-monospace,monospace}
+.log{height:160px;overflow:auto;background:#0c172c;border:1px solid #173553;border-radius:10px;padding:8px;font-size:12px}
+.hint{color:#9ec7d6;font-size:12px}
+@media (max-width:900px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #10 — Truth Seal</h1>
+  <div class="sub">Generate & verify harmonic checksums for ASIN presets/artifacts. Protects against corruption or disharmony.</div>
+</header>
+
+<main>
+  <section class="grid">
+    <!-- Left side: input -->
+    <section class="card">
+      <h3>Input Artifact</h3>
+      <div class="pad">
+        <div class="controls">
+          <input type="file" id="file">
+          <button id="load">Load</button>
+          <button id="seal">Generate Seal</button>
+        </div>
+        <textarea id="input" placeholder="Paste JSON/text here…"></textarea>
+      </div>
+    </section>
+
+    <!-- Right side: seal -->
+    <section class="card">
+      <h3>Truth Seal</h3>
+      <div class="pad">
+        <canvas id="sealCanvas" width="400" height="400"></canvas>
+        <div id="sealText" class="mono log"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li>Seal = SHA-256 digest + harmonic projection: ratios [1, φ, √2, √3, 2, 3].</li>
+        <li>Visual = radial mandala (binary arcs), text = base64 digest.</li>
+        <li>Recompute seal later to verify authenticity: if the image + hash matches, artifact is true.</li>
+        <li>Intent: protection, integrity, alignment. This is not encryption, it’s a **harmony signature**.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+const fileEl=document.getElementById('file');
+const loadBtn=document.getElementById('load');
+const sealBtn=document.getElementById('seal');
+const input=document.getElementById('input');
+const sealCanvas=document.getElementById('sealCanvas');
+const ctx=sealCanvas.getContext('2d');
+const sealText=document.getElementById('sealText');
+
+loadBtn.onclick=()=>{
+  const f=fileEl.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=e=> input.value=e.target.result;
+  reader.readAsText(f);
+};
+
+sealBtn.onclick=async ()=>{
+  const text=input.value.trim();
+  if(!text){ alert('No input'); return; }
+  // SHA-256
+  const enc=new TextEncoder().encode(text);
+  const buf=await crypto.subtle.digest('SHA-256',enc);
+  const arr=Array.from(new Uint8Array(buf));
+  const hex=arr.map(b=>b.toString(16).padStart(2,'0')).join('');
+  const b64=btoa(String.fromCharCode(...arr));
+  drawSeal(arr);
+  sealText.textContent=`SHA-256 hex:\n${hex}\n\nBase64:\n${b64}`;
+};
+
+function drawSeal(bytes){
+  const W=sealCanvas.width,H=sealCanvas.height;
+  ctx.fillStyle='#070d18'; ctx.fillRect(0,0,W,H);
+  ctx.translate(W/2,H/2);
+  ctx.clearRect(-W/2,-H/2,W,H);
+  ctx.fillStyle='#070d18'; ctx.fillRect(-W/2,-H/2,W,H);
+
+  const ratios=[1,1.618,1.414,1.732,2,3];
+  const n=bytes.length;
+  for(let i=0;i<n;i++){
+    const angle=(i/n)*Math.PI*2;
+    const r=80+ (bytes[i]/255)*120;
+    const ratio=ratios[i%ratios.length];
+    const x=Math.cos(angle)*r*ratio*0.2;
+    const y=Math.sin(angle)*r*ratio*0.2;
+    ctx.beginPath();
+    ctx.arc(x,y,2+ (bytes[i]%5),0,Math.PI*2);
+    ctx.fillStyle=`hsl(${(bytes[i]/255)*360},80%,60%)`;
+    ctx.fill();
+  }
+  ctx.resetTransform();
+}
+})();
+</script>
+</body>
+</html>

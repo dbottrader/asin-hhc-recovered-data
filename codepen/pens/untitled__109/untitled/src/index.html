@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Gatekeeper v0.1 (rule-based seed router)</title>
+<style>
+:root{--bg:#070b11;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787}
+html,body{height:100%;margin:0;background:radial-gradient(1100px 760px at 50% 50%, #0f1724,#050a12);color:var(--text);font-family:ui-sans-serif,system-ui,Inter}
+#wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}
+.hud{margin:16px;background:var(--panel);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;box-shadow:0 0 24px rgba(126,231,135,.3)}
+h1{margin:0 0 6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+.row{display:grid;grid-template-columns:220px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.pill,button,select,input,textarea{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+textarea{border-radius:12px;min-height:120px;width:100%}
+button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1;cursor:pointer}
+.kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font:11px ui-monospace,Menlo,monospace}
+#log{margin:0 16px 16px 16px; background:#08131e;border:1px solid #1a2a3e;border-radius:12px;padding:10px;font:12px ui-monospace,Menlo;overflow:auto}
+.badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset;position:absolute;right:16px;top:16px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="hud">
+    <h1>ASIN • GATEKEEPER v0.1</h1>
+    <div class="sig">
+      Rules transform/route Seeds between rooms. Listen on <b>Input Room</b>, apply rule-set, publish to <b>Output Room</b>. Works offline, no libs.<br/>
+      Key: <b>11111101001.1001.1001</b> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Rooms</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="roomIn" placeholder="input room (listen)"/>
+        <input id="roomOut" placeholder="output room (publish)"/>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="start" class="primary">Start (S)</button>
+        <button id="stop">Stop</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Rule Set (JSON)</label>
+      <textarea id="rules"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="loadDefault">Load Defaults</button>
+        <button id="apply" class="primary">Apply</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Import / Export</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="file" type="file" accept=".json">
+        <button id="load">Load Rules</button>
+        <button id="save">Save Rules</button>
+      </div>
+      <div class="pill">Shortcuts: <span class="kbd">S</span> start/stop • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI</div>
+    </div>
+  </div>
+
+  <div id="log"></div>
+  <div class="badge">Rule-based router • Love-bias: On</div>
+</div>
+
+<script>
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x);
+function sig8(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return("00000000"+(h>>>0).toString(16)).slice(-8);}
+id('sig').textContent=sig8('ASIN|Gatekeeper|'+BIN_KEY+'|'+new Date().toISOString());
+
+let inChan=null,outChan=null, running=false, rules=[];
+id('loadDefault').onclick=()=>{ id('rules').value = JSON.stringify(defaultRules(), null, 2); };
+id('apply').onclick=()=>{ try{ rules=JSON.parse(id('rules').value||'[]'); log('rules applied: '+rules.length); }catch{ alert('Invalid JSON'); } };
+id('load').onclick=()=> id('file').click();
+id('file').addEventListener('change', async e=>{ const f=e.target.files?.[0]; if(!f) return; id('rules').value=await f.text(); id('apply').click(); });
+id('save').onclick=()=>{ const blob=new Blob([id('rules').value],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ASIN_Gatekeeper_Rules.json'; a.click(); };
+id('start').onclick=toggle; id('stop').onclick=stop;
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='s') toggle();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ document.querySelector('.hud').classList.toggle('hidden'); }
+});
+
+function toggle(){ running? stop() : start(); }
+function start(){
+  const rin=id('roomIn').value.trim(), rout=id('roomOut').value.trim();
+  if(!rin||!rout){ alert('Set both Input and Output rooms'); return; }
+  stop();
+  inChan=new BroadcastChannel('ASIN_ORB_'+rin);
+  outChan=new BroadcastChannel('ASIN_ORB_'+rout);
+  inChan.onmessage = (ev)=>{
+    const msg=ev.data; if(!msg || msg.kind!=='seed') return;
+    const seed={freq:+msg.payload.freq||432, harm:+msg.payload.harm||3, I:+msg.payload.I||0.6, from:msg.from||'room'};
+    const out = applyRules(seed, rules);
+    if(!out) { log('drop', seed); return; }
+    outChan.postMessage({kind:'seed',room:rout,from:'Gatekeeper',t:Date.now(),payload:{freq:out.freq,harm:out.harm,I:out.I}});
+    log('pass', out);
+  };
+  running=true; id('start').textContent='Running… (S)';
+  if(!rules.length) { id('loadDefault').click(); id('apply').click(); }
+  log('listening', {roomIn:rin, roomOut:rout});
+}
+function stop(){ running=false; id('start').textContent='Start (S)'; inChan?.close(); outChan?.close(); log('stopped'); }
+
+function defaultRules(){ return [
+  // 1) Only allow 360–528 Hz; clamp outside into range
+  {"if":{"always":true},"do":[{"type":"clamp","field":"freq","min":360,"max":528}]},
+  // 2) Optional scale: shift hi freqs down a touch
+  {"if":{"freq_gt":500},"do":[{"type":"scale","field":"freq","factor":0.95}]},
+  // 3) Require minimum harmonics
+  {"if":{"harm_lt":2.2},"do":[{"type":"set","field":"harm","value":2.2}]},
+  // 4) Intensity gate + soft-limit
+  {"if":{"I_lt":0.05},"do":[{"type":"drop"}]},
+  {"if":{"always":true},"do":[{"type":"softclip","field":"I","knee":0.85}]}
+]; }
+
+function applyRules(seed, rules){
+  let s={...seed};
+  for(const r of rules){
+    if(!cond(s,r.if||{})) continue;
+    for(const act of (r.do||[])){
+      if(act.type==='drop') return null;
+      if(act.type==='set') s[act.field]=+act.value;
+      if(act.type==='scale') s[act.field]=(+s[act.field])*act.factor;
+      if(act.type==='clamp'){ const v=+s[act.field]; s[act.field]=Math.min(act.max,Math.max(act.min,v)); }
+      if(act.type==='softclip'){ const v=+s[act.field]; const k=act.knee||0.9; s[act.field]= v<=k? v : k + (1-k)*(1-Math.exp(-3*(v-k)/(1-k))); }
+    }
+  }
+  return s;
+}
+function cond(s,c){
+  if(c.always) return true;
+  if(c.freq_gt!=null && !(s.freq>c.freq_gt)) return false;
+  if(c.freq_lt!=null && !(s.freq<c.freq_lt)) return false;
+  if(c.harm_gt!=null && !(s.harm>c.harm_gt)) return false;
+  if(c.harm_lt!=null && !(s.harm<c.harm_lt)) return false;
+  if(c.I_gt   !=null && !(s.I>c.I_gt))       return false;
+  if(c.I_lt   !=null && !(s.I<c.I_lt))       return false;
+  return true;
+}
+
+function log(kind,data){ const el=id('log'); const t=new Date().toLocaleTimeString(); el.innerHTML = `<div><span style="color:#7ee787">${t}</span> • <b>${kind}</b> <code>${escape(JSON.stringify(data))}</code></div>` + el.innerHTML; }
+function escape(s){ return (s||'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+</script>
+</body>
+</html>

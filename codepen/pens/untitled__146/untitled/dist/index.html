@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Master Workbench (Codex + Devices 6–11)</title>
+<style>
+:root{ --bg:#070d16; --panel:#0f1930; --line:#1f2b4a; --ink:#e8f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --gold:#ffd66b; }
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);
+     color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+.app{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+.aside{border-right:1px solid var(--line);padding:16px 14px;overflow:auto;max-height:100vh}
+.logo{font-size:18px;font-weight:800;letter-spacing:.2px;margin-bottom:8px}
+.nav{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.nav button{all:unset;display:flex;gap:8px;align-items:center;background:#0f1a33;border:1px solid #1c2b4e;
+  padding:10px 12px;border-radius:12px;cursor:pointer;transition:box-shadow .8s ease}
+.nav button:hover{background:#132447}
+.nav button.active{outline:2px solid #2e7;background:#0f2531;box-shadow:0 0 18px 2px rgba(127,230,201,0.25)}
+.tag{font-size:10px;color:#bfffe1;border:1px solid #2e7;border-radius:999px;padding:2px 6px;margin-left:auto}
+.main{padding:14px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.btn{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button.btn:hover{background:#173347}
+.info{color:#9ec7d6;font-size:12px}
+#frame{width:100%;height:74vh;border:1px solid #1a2a46;border-radius:12px;background:#081529}
+.kbd{font:600 11px ui-monospace,Consolas,Menlo,monospace;color:#bfeefc;border:1px solid #214a66;padding:2px 6px;border-radius:6px;margin-left:6px}
+
+/* Codex styles */
+.codex h1{margin:0 0 6px;font-size:18px}
+.codex .ghost{color:#97b7c6;font-size:12px;margin-bottom:6px}
+.codex h2{margin:14px 0 6px;font-size:14px;color:#cfe9ff;letter-spacing:.08em;text-transform:uppercase}
+.codex ul, .codex ol{margin:6px 0 10px 18px}
+.codex li{margin:3px 0}
+.codex details{background:#0f1a33;border:1px solid #1c2b4e;border-radius:10px;overflow:hidden}
+.codex details summary{cursor:pointer;padding:8px 10px;color:#bfeefc}
+.codex .vid{padding:8px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="aside">
+    <div class="logo">ASIN • Master Workbench</div>
+    <section class="codex">
+      <h1>ASIN Master Codex</h1>
+      <p class="ghost">A living manuscript + device lab. Harmony over disharmony.</p>
+      <h2>Core Law</h2>
+      <ul><li>Harmony seeks balance across geometry, frequency, and behavior.</li></ul>
+      <h2>Design Laws</h2>
+      <ol>
+        <li>Dual Unity (1/0, linear/cyclic) in balance.</li>
+        <li>Sacred Ratios: {1, 5/4, 4/3, 3/2, 5/3, 2, φ, √2, √3}.</li>
+        <li>Primitives: seed/flower-of-life, vesica, stars, rings, spirals.</li>
+        <li>Breath Dynamics: φ-rate amplitude LFO; BPM pulses.</li>
+        <li>Safe-Share: private by default, seal before circulate.</li>
+        <li>Truth before Power: integrity → then effect.</li>
+      </ol>
+      <details class="tutorial" open>
+        <summary>🎬 Tutorial</summary>
+        <div class="vid">
+          <iframe width="100%" height="220"
+            src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+            title="ASIN Portal Tutorial" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </details>
+      <h2>Quickstart</h2>
+      <ol>
+        <li>Use Device #6 to interpret → Bridge → Device #8 preset.</li>
+        <li>Test with Device #7. Seal/bundle with Device #10.2.</li>
+        <li>Transmit/receive with Device #11.</li>
+      </ol>
+    </section>
+    <div class="nav" id="nav"></div>
+  </aside>
+
+  <main class="main">
+    <section class="card">
+      <h3 id="title">Module</h3>
+      <div class="pad">
+        <div class="controls">
+          <button class="btn" id="openNew">Open Module in New Tab</button>
+          <span class="info" id="hint">—</span>
+          <span class="kbd">Hotkeys: ← / →</span>
+        </div>
+        <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-pointer-lock"></iframe>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(()=>{
+
+// ---------- Embedded modules (HTML strings) ----------
+
+// Device #6 — Interpreter (with Copy buttons)
+const MOD6 = `<!doctype html><meta charset=utf-8>
+<title>Device #6 — Interpreter</title>
+<style>
+body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}
+.p{padding:12px}.row{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+canvas{width:100%;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+textarea{width:100%;height:140px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+.small{color:#9ec7d6;font-size:12px}
+</style>
+<div class=p>
+<h3>Device #6 — Crop Circle / Glyph Interpreter</h3>
+<div class=row>
+  <div>
+    <canvas id=cv width=640 height=640></canvas>
+    <div style="margin-top:8px">
+      <button id=spiral>Binary Spiral</button>
+      <button id=decode>Decode</button>
+      <button id=copyBin>Copy Binary</button>
+      <button id=copyTxt>Copy ASCII</button>
+    </div>
+    <div class=small>Tip: Use Copy buttons → paste into Bridge or Device #8.</div>
+  </div>
+  <div>
+    <div>Binary</div><textarea id=bin></textarea>
+    <div>ASCII</div><textarea id=txt></textarea>
+  </div>
+</div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,CX=W/2,CY=H/2;
+function clear(){ctx.fillStyle='#061327';ctx.fillRect(0,0,W,H);}
+function dot(x,y,r){ctx.beginPath();ctx.fillStyle='#cfefff';ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+function preset(){clear();const R=280;for(let k=0;k<2;k++){for(let i=0;i<120;i++){const t=i*.25+k*Math.PI;const r=i/120*R;dot(CX+Math.cos(t)*r,CY+Math.sin(t)*r,2+1.5*Math.sin(i*.3));}}}
+function decode(){
+  const turns=6,spt=160,total=turns*spt,R=300,thr=90;
+  const img=ctx.getImageData(0,0,W,H).data;const bits=[];
+  function samp(x,y){x=Math.max(0,Math.min(W-1,Math.round(x)));y=Math.max(0,Math.min(H-1,Math.round(y)));
+    const i=(y*W+x)*4;return img[i]*.2126+img[i+1]*.7152+img[i+2]*.0722;}
+  for(let i=0;i<total;i++){const t=(i/total)*(Math.PI*2*turns), r=(i/total)*R;
+    const L=samp(CX+Math.cos(t)*r,CY+Math.sin(t)*r);bits.push(L<thr?1:0);}
+  const bytes=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let k=0;k<8;k++){b=(b<<1)|(bits[i+k]||0);}bytes.push(b);}
+  const bin=bytes.map(n=>n.toString(2).padStart(8,'0')).join(' ');document.getElementById('bin').value=bin;
+  let ascii='';bytes.forEach(n=> ascii += (n>=32&&n<=126)?String.fromCharCode(n):'\\\\x'+n.toString(16).padStart(2,'0'));
+  document.getElementById('txt').value=ascii;
+}
+document.getElementById('spiral').onclick=preset;
+document.getElementById('decode').onclick=decode;
+document.getElementById('copyBin').onclick=()=>{navigator.clipboard.writeText(document.getElementById('bin').value)};
+document.getElementById('copyTxt').onclick=()=>{navigator.clipboard.writeText(document.getElementById('txt').value)};
+preset();
+<\/script>`;
+
+// Bridge 6→8 — map text/bin to Base-Hz seed
+const BRIDGE = `<!doctype html><meta charset=utf-8>
+<title>Bridge 6→8</title>
+<style>
+body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}
+textarea,input,button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;margin:4px}
+textarea{width:100%;height:160px;font-family:ui-monospace}
+.small{color:#9ec7d6;font-size:12px}
+</style>
+<div class=p>
+<h3>Bridge — Interpreter → Preset Seed</h3>
+<div class=small>Paste ASCII or Binary from Device #6; get a stable Base Hz seed for Device #8.</div>
+<textarea id=src placeholder="Paste ASCII or binary…"></textarea>
+<div>
+  <button id=seed>Compute Seed (Base Hz)</button>
+  <label>Clamp Min <input id=min type=number step=0.1 value=396></label>
+  <label>Clamp Max <input id=max type=number step=0.1 value=528></label>
+  <button id=copy>Copy Base Hz</button>
+</div>
+<div id=out class=small>—</div>
+</div>
+<script>
+function simpleHash(str){
+  let h=2166136261>>>0;
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=(h*16777619)>>>0;}
+  return h>>>0;
+}
+function mapToHz(h,min,max){
+  const t=(h%100000)/100000; // 0..1
+  return +(min + (max-min)*t).toFixed(3);
+}
+document.getElementById('seed').onclick=()=>{
+  const s=document.getElementById('src').value||'';
+  const min=+document.getElementById('min').value||396;
+  const max=+document.getElementById('max').value||528;
+  const hz=mapToHz(simpleHash(s),min,max);
+  document.getElementById('out').textContent='Base Hz seed: '+hz+' (copy and paste into Device #8)';
+  window.__ASIN_BRIDGE_BASE_HZ__=hz;
+};
+document.getElementById('copy').onclick=()=>{
+  const hz=window.__ASIN_BRIDGE_BASE_HZ__;
+  if(hz) navigator.clipboard.writeText(String(hz));
+};
+<\/script>`;
+
+// Device #7 — Tuner
+const MOD7 = `<!doctype html><meta charset=utf-8>
+<title>Device #7 — Tuner</title>
+<style>
+body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}
+.p{padding:12px}canvas{width:100%;height:240px;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+.small{color:#9ec7d6;font-size:12px}
+</style>
+<div class=p><h3>Device #7 — Harmonic Field Tuner (mini)</h3>
+<button id=start>Start Mic</button> <button id=stop>Stop</button>
+<div class=small>Shows spectrum; picks top peaks.</div>
+<canvas id=cv width=800 height=240></canvas></div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let ac,an,raf,data;
+function draw(arr){ctx.fillStyle='#081529';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#7fe6c9';ctx.beginPath();
+  for(let i=0;i<arr.length;i++){const x=i/arr.length*cv.width;const y=cv.height-(arr[i]/255)*cv.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+function loop(){raf=requestAnimationFrame(loop);an.getByteFrequencyData(data);draw(data);}
+document.getElementById('start').onclick=async()=>{ac=new (window.AudioContext||window.webkitAudioContext)();const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mic=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=2048;data=new Uint8Array(an.frequencyBinCount);mic.connect(an);loop();};
+document.getElementById('stop').onclick=()=>{cancelAnimationFrame(raf);}
+<\/script>`;
+
+// Device #8 — Preset
+const MOD8 = `<!doctype html><meta charset=utf-8>
+<title>Device #8 — Preset</title>
+<style>
+body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}
+textarea{width:100%;height:220px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+input,button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;margin:4px}
+</style>
+<div class=p><h3>Device #8 — Home Clearing Preset</h3>
+<div>
+  <label>Base Hz <input id=base type=number step=0.1 value=432></label>
+  <label>BPM <input id=bpm type=number step=1 value=72></label>
+  <button id=make>Make Preset</button>
+  <button id=copy>Copy JSON</button>
+</div>
+<textarea id=out placeholder="Preset JSON…"></textarea></div>
+<script>
+function preset(base=432,bpm=72){
+  return {record_type:"ASIN::HomeClearingPreset",base_hz:base,bpm:bpm,
+    voices:[{ratio:1,target_hz:+(base).toFixed(3),level:0.33},
+            {ratio:4/3,target_hz:+(base*4/3).toFixed(3),level:0.3},
+            {ratio:3/2,target_hz:+(base*3/2).toFixed(3),level:0.3}],
+    envelope:{breath_hz:0.1618,depth:0.3,master_gain:0.2},
+    render_seconds:60,notes:"from bridge or manual"};
+}
+document.getElementById('make').onclick=()=>{
+  const base=+document.getElementById('base').value||432;
+  const bpm=+document.getElementById('bpm').value||72;
+  out.value = JSON.stringify(preset(base,bpm),null,2);
+};
+document.getElementById('copy').onclick=()=> navigator.clipboard.writeText(document.getElementById('out').value);
+<\/script>`;
+
+// Device #9 — Scheduler
+const MOD9 = `<!doctype html><meta charset=utf-8>
+<title>Device #9 — Scheduler</title>
+<style>
+body{margin:0;background:#061327;color:#dff5ff;font:14px system-ui}.p{padding:12px}.small{color:#9ec7d6;font-size:12px}
+input,button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;margin:3px}
+</style>
+<div class=p><h3>Device #9 — Sunrise/Sunset (mini)</h3>
+<div><label>Lat <input id=lat type=number step=0.0001 value=0></label>
+     <label>Lng <input id=lng type=number step=0.0001 value=0></label>
+     <label>UTC <input id=tz type=number step=0.25 value=0></label>
+     <button id=calc>Calc</button></div>
+<div class=small id=out>—</div></div>
+<script>
+function toRad(x){return x*Math.PI/180} function toDeg(x){return x*180/Math.PI}
+function JD(d){const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524.5;}
+function solar(date,lat,lon,tz){
+  function calc(rise){const J=JD(new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())));const T=(J-2451545)/36525;
+    const L=(280.46646+T*(36000.76983+T*0.0003032))%360;const M=357.52911+T*(35999.05029-0.0001537*T);
+    const e=0.016708634-T*(0.000042037+0.0000001267*T);const C=Math.sin(toRad(M))*(1.914602-T*(0.004817+0.000014*T))+Math.sin(toRad(2*M))*(0.019993-0.000101*T)+Math.sin(toRad(3*M))*0.000289;
+    const lam=L+C-0.00569-0.00478*Math.sin(toRad(125.04-1934.136*T));const eps=23+(26+((21.448-T*(46.815+T*(0.00059-T*0.001813))))/60)/60+0.00256*Math.cos(toRad(125.04-1934.136*T));
+    const dec=toDeg(Math.asin(Math.sin(toRad(eps))*Math.sin(toRad(lam))));const y=Math.tan(toRad(eps/2));const varY=y*y;
+    const EqT=4*toDeg(varY*Math.sin(2*toRad(L))-2*e*Math.sin(toRad(M))+4*e*varY*Math.sin(toRad(M))*Math.sin(2*toRad(L))-0.5*varY*varY*Math.sin(4*toRad(L))-1.25*e*e*Math.sin(2*toRad(M)));
+    const ha=toDeg(Math.acos(Math.cos(toRad(90.833))/(Math.cos(toRad(lat))*Math.cos(toRad(dec)))-Math.tan(toRad(lat))*Math.tan(toRad(dec))));
+    const noon=(720-4*lon-EqT+tz*60)/1440;const t = rise ? noon - ha*4/1440 : noon + ha*4/1440;const mins=t*1440;
+    const hh=Math.floor(mins/60),mm=Math.round(mins%60);const loc=new Date(date.getFullYear(),date.getMonth(),date.getDate(),0,0,0);loc.setHours(hh,mm,0,0);return loc;}
+  return {sunrise:calc(true),sunset:calc(false)};
+}
+document.getElementById('calc').onclick=()=>{
+  const d=new Date(),lat=+document.getElementById('lat').value,lng=+document.getElementById('lng').value,tz=+document.getElementById('tz').value;
+  const s=solar(d,lat,lng,tz); document.getElementById('out').textContent = 'Sunrise '+s.sunrise.toLocaleTimeString()+' • Sunset '+s.sunset.toLocaleTimeString();
+};
+<\/script>`;
+
+// Device #10.2 — Truth Seal Pro (full)
+const MOD102 = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #10.2 — Truth Seal Pro (Folders + Bundle + Proof)</title>
+<style>
+:root{ --bg:#0b0f1e; --panel:#131b34; --line:#1e2b46; --ink:#e6f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --good:#86ffc8; --warn:#ffd66b; --bad:#ff9a9a;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #152850 0%, #0b0f1e 60%, #060812 100%);
+     color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji}
+header{padding:18px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;font-weight:800}
+.sub{color:var(--mut)}
+main{display:grid;gap:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.1em}
+.pad{padding:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:8px 10px;cursor:pointer}
+button:hover{background:#173347}
+.badge{border:1px solid #2a6; color:#bfffd9; background:#113128; padding:3px 8px; border-radius:10px; font-size:11px}
+input[type="file"]{color:#dff5ff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid #1a2a40}
+td .ok{color:var(--good)} td .warn{color:var(--warn)} td .bad{color:var(--bad)}
+tbody tr:hover{background:#101a36}
+.small{color:#9ec7d6;font-size:12px}
+.drop{border:1px dashed #2b4672;border-radius:12px;padding:12px;text-align:center;color:#9ec7d6}
+canvas{width:100%;background:#070d18;border:1px solid #1a2a40;border-radius:12px}
+.preview{display:grid;grid-template-columns:460px 1fr;gap:10px}
+textarea{width:100%;height:120px;background:#0b1320;border:1px solid #1a2a40;color:#dff5ff;border-radius:8px;padding:8px;font-family:ui-monospace}
+@media (max-width:1080px){ .grid{grid-template-columns:1fr} .preview{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #10.2 — Truth Seal Pro</h1>
+  <div class="sub">Folders • Batch Sign/Verify • TAR Bundle • Printable Proof Sheet (no external libraries).</div>
+</header>
+
+<main>
+  <section class="grid">
+    <section class="card">
+      <h3>Batch • Files</h3>
+      <div class="pad">
+        <div class="controls">
+          <input type="file" id="files" multiple webkitdirectory directory />
+          <button id="add">Add Files / Folder</button>
+          <div class="drop" id="drop">Drop files or a folder here</div>
+        </div>
+
+        <div class="controls">
+          <button id="sign" class="ok">Sign (compute seals)</button>
+          <button id="verify">Verify vs Manifest</button>
+          <input type="file" id="manifestIn" accept="application/json" />
+        </div>
+
+        <div class="controls">
+          <button id="exportJson">Export Manifest (JSON)</button>
+          <button id="exportCsv">Export CSV</button>
+          <button id="bundleTar">Bundle (.tar)</button>
+          <button id="proof">Create Proof Sheet</button>
+          <span id="summary" class="badge">0 files</span>
+        </div>
+
+        <div class="small">Tip: <b>Sign</b> to create hashes. <b>Bundle</b> packs originals + <code>asin_truth_manifest.json</code> + all seal PNGs into one <b>.tar</b>.</div>
+
+        <table id="tbl">
+          <thead>
+            <tr><th>#</th><th>Path</th><th>Bytes</th><th>SHA-256 (hex)</th><th>Status</th><th>Seal</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Truth Seal — Preview</h3>
+      <div class="pad preview">
+        <canvas id="sealCanvas" width="460" height="460"></canvas>
+        <div>
+          <div class="small" id="sealMeta">—</div>
+          <div class="controls" style="margin-top:8px">
+            <button id="saveSeal">Save Seal PNG</button>
+            <button id="copyHex">Copy SHA-256</button>
+          </div>
+          <textarea id="manifestSnippet" readonly placeholder="Manifest snippet…"></textarea>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h3>Notes</h3>
+    <div class="pad">
+      <ul>
+        <li><b>Seal =</b> SHA-256 digest + harmonic projection with ratios <span class="small">[1, φ, √2, √3, 2, 3]</span>.</li>
+        <li><b>.tar bundle:</b> includes originals in their folder paths, all generated seal PNGs under <code>/_seals/</code>, and <code>asin_truth_manifest.json</code>.</li>
+        <li><b>Proof Sheet:</b> makes a printable HTML (open in new tab) — use your browser’s “Save as PDF”.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+
+const queue = [];
+let manifest = null;
+let selectedIndex = -1;
+
+const $ = s=>document.querySelector(s);
+const filesEl = $('#files');
+const addBtn = $('#add');
+const drop = $('#drop');
+const signBtn = $('#sign');
+const verifyBtn = $('#verify');
+const manifestIn = $('#manifestIn');
+const exportJson = $('#exportJson');
+const exportCsv = $('#exportCsv');
+const bundleTar = $('#bundleTar');
+const proofBtn = $('#proof');
+const summary = $('#summary');
+const tblBody = $('#tbl tbody');
+const sealCanvas = $('#sealCanvas');
+const sealCtx = sealCanvas.getContext('2d');
+const sealMeta = $('#sealMeta');
+const saveSeal = $('#saveSeal');
+const copyHex = $('#copyHex');
+const manifestSnippet = $('#manifestSnippet');
+
+function escapeHtml(s){ return String(s).replace(/[&<>\"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;' }[m])); }
+
+async function sha256(arrayBuffer){
+  const buf = await crypto.subtle.digest('SHA-256', arrayBuffer);
+  const arr = new Uint8Array(buf);
+  const hex = Array.from(arr).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const b64 = btoa(String.fromCharCode(...arr));
+  return {hex, b64, raw: arr};
+}
+
+function addFiles(list){
+  for(const f of list){
+    const path = f.webkitRelativePath && f.webkitRelativePath.length ? f.webkitRelativePath : f.name;
+    if(f.type === 'application/x-directory') continue;
+    queue.push({file:f, path, size:f.size, hex:null, b64:null, raw:null, sealPngDataUrl:null});
+  }
+  refreshTable();
+}
+
+function refreshTable(results=null){
+  tblBody.innerHTML='';
+  queue.forEach((q,i)=>{
+    const status = results?.[q.path]?.status || (q.hex ? 'signed' : 'pending');
+    const color = status==='match' || status==='signed' ? 'ok' : status==='missing' ? 'warn' : status==='pending' ? '' : 'bad';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td title="${escapeHtml(q.path)}">${escapeHtml(q.path)}</td>
+      <td>${q.size}</td>
+      <td class="mono">${q.hex ? q.hex.slice(0,16)+'…'+q.hex.slice(-8) : '—'}</td>
+      <td><span class="${color}">${status}</span></td>
+      <td><button class="preview" data-i="${i}">Seal</button></td>
+    `;
+    tblBody.appendChild(tr);
+  });
+  summary.textContent = `${queue.length} file${queue.length!==1?'s':''}`;
+  tblBody.querySelectorAll('button.preview').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const i = +btn.dataset.i; selectedIndex = i;
+      const it = queue[i];
+      if(!it.raw) await computeOne(it);
+      drawSeal(it.raw, it.path, it.size, it.hex);
+      manifestSnippet.value = JSON.stringify({name: it.path, size: it.size, sha256_hex: it.hex, sha256_base64: it.b64}, null, 2);
+    };
+  });
+}
+
+function drawSeal(byteArr, name, size, hex){
+  const W=sealCanvas.width,H=sealCanvas.height, ctx=sealCtx;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#070d18'; ctx.fillRect(0,0,W,H);
+  ctx.translate(W/2,H/2);
+
+  ctx.strokeStyle='#153053'; ctx.lineWidth=2;
+  for(let r=60;r<=200;r+=28){ ctx.globalAlpha=.5; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke(); }
+
+  const ratios=[1,1.6180339887,1.4142135624,1.7320508076,2,3];
+  const n=byteArr.length;
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2;
+    const r=70 + (byteArr[i]/255)*120;
+    const k=ratios[i%ratios.length]*0.22;
+    const x=Math.cos(a)*r*k, y=Math.sin(a)*r*k;
+    ctx.beginPath();
+    ctx.fillStyle=\`hsl(\${(byteArr[i]/255)*360},80%,60%)\`;
+    ctx.arc(x,y, 2+(byteArr[i]%5), 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.setTransform(1,0,0,1,0,0);
+  sealMeta.textContent = \`\${name} • \${size} bytes • SHA-256: \${hex}\`;
+  try{ const url = sealCanvas.toDataURL('image/png'); if(selectedIndex>=0) queue[selectedIndex].sealPngDataUrl = url; }catch{}
+}
+
+async function computeOne(item){
+  if(item.hex) return item;
+  const buf = await item.file.arrayBuffer();
+  const digest = await sha256(buf);
+  item.hex = digest.hex; item.b64 = digest.b64; item.raw = digest.raw;
+  return item;
+}
+async function signAll(){
+  for(const q of queue){ await computeOne(q); }
+  for(let i=0;i<queue.length;i++){ selectedIndex = i; drawSeal(queue[i].raw, queue[i].path, queue[i].size, queue[i].hex); }
+  selectedIndex = -1;
+  refreshTable();
+}
+
+async function loadManifest(file){
+  const txt = await file.text();
+  return JSON.parse(txt);
+}
+async function verifyAll(man){
+  const map={}; (man.items||[]).forEach(it=> map[it.name]=it);
+  const results={};
+  for(const q of queue){
+    await computeOne(q);
+    if(!map[q.path]){ results[q.path]={status:'missing'}; continue; }
+    results[q.path] = {status: (q.hex===map[q.path].sha256_hex ? 'match' : 'mismatch')};
+  }
+  for(const name in map){
+    if(!queue.find(q=>q.path===name)) results[name]={status:'missing_in_queue'};
+  }
+  refreshTable(results);
+  const tally = Object.values(results).reduce((a,r)=>{a[r.status]=(a[r.status]||0)+1;return a;}, {});
+  summary.textContent = \`Verified — \${JSON.stringify(tally)}\`;
+}
+
+function currentManifest(){
+  const items = queue.filter(q=>q.hex).map(q=>({name:q.path,size:q.size,sha256_hex:q.hex,sha256_base64:q.b64}));
+  return {
+    asin_truth_seal_version:"1.1",
+    created_utc:new Date().toISOString(),
+    items,
+    notes:"ASIN Truth Seal — manifest for integrity verification."
+  };
+}
+function exportManifestJSON(){
+  const blob = new Blob([JSON.stringify(currentManifest(),null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_truth_manifest.json'; a.click();
+}
+function exportManifestCSV(){
+  const rows=[['name','size','sha256_hex','sha256_base64']];
+  queue.filter(q=>q.hex).forEach(q=>rows.push([q.path,q.size,q.hex,q.b64]));
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='asin_truth_manifest.csv'; a.click();
+}
+
+async function makeTar(files){
+  function pad(buf, size){ const out = new Uint8Array(size); out.set(new Uint8Array(buf)); return out; }
+  function toAscii(str, len){ const b=new Uint8Array(len); const s=new TextEncoder().encode(str); b.set(s.slice(0,len)); return b; }
+  function oct(n, len){ const s = n.toString(8).padStart(len-1,'0') + '\\0'; return toAscii(s, len); }
+  function header(name, size){
+    const buf = new Uint8Array(512);
+    buf.set(toAscii(name,100),0);
+    buf.set(oct(0o644,8),100);
+    buf.set(oct(0,8),108);
+    buf.set(oct(0,8),116);
+    buf.set(oct(size,12),124);
+    const mtime = Math.floor(Date.now()/1000);
+    buf.set(oct(mtime,12),136);
+    buf.set(toAscii('        ',8),148);
+    buf.set(toAscii('0',1),156);
+    buf.set(toAscii('ustar',6),257);
+    buf.set(toAscii('00',2),263);
+    let sum=0; for(let i=0;i<512;i++) sum += buf[i];
+    const chk = oct(sum,8);
+    buf.set(chk,148);
+    return buf;
+  }
+  const chunks=[];
+  for(const f of files){
+    const name = f.name.replace(/^\/+/,'').slice(0,100);
+    const size = f.blob.size;
+    chunks.push(header(name, size));
+    const reader = await f.blob.arrayBuffer();
+    chunks.push(pad(reader, Math.ceil(size/512)*512));
+  }
+  chunks.push(new Uint8Array(512));
+  chunks.push(new Uint8Array(512));
+  let total=0; chunks.forEach(c=> total+=c.length||c.byteLength);
+  const out = new Uint8Array(total);
+  let off=0;
+  for(const c of chunks){
+    const u8 = c instanceof Uint8Array ? c : new Uint8Array(c);
+    out.set(u8, off); off += u8.length;
+  }
+  return new Blob([out], {type:'application/x-tar'});
+}
+
+async function buildBundleTar(){
+  await signAll();
+  const files = [];
+  for(const q of queue){
+    files.push({name:q.path, blob: q.file});
+    if(q.sealPngDataUrl){
+      const res = await fetch(q.sealPngDataUrl);
+      const png = await res.blob();
+      files.push({name:\`_seals/\${q.path.replace(/\\//g,'_')}.seal.png\`, blob:png});
+    }
+  }
+  const manBlob = new Blob([JSON.stringify(currentManifest(),null,2)], {type:'application/json'});
+  files.push({name:'asin_truth_manifest.json', blob:manBlob});
+  const tar = await makeTar(files);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(tar); a.download='asin_truth_bundle.tar'; a.click();
+}
+
+function makeProofHTML(){
+  const rows = queue.filter(q=>q.hex).map(q=>{
+    const seal = q.sealPngDataUrl || '';
+    return \`
+      <div class="row">
+        <img src="\${seal}" alt="seal">
+        <div class="meta">
+          <h3>\${escapeHtml(q.path)}</h3>
+          <div><b>Bytes:</b> \${q.size}</div>
+          <div><b>SHA-256:</b> <span class="mono">\${q.hex}</span></div>
+        </div>
+      </div>\`;
+  }).join('\\n');
+
+  return \`<!doctype html>
+<html><head><meta charset="utf-8">
+<title>ASIN Truth Seal — Proof Sheet</title>
+<style>
+  body{font:14px/1.5 system-ui,Segoe UI,Roboto;margin:24px;background:#fff;color:#111}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{color:#444;margin-bottom:16px}
+  .row{display:flex;gap:14px;align-items:center;border:1px solid #ddd;padding:10px;border-radius:10px;margin:10px 0;break-inside:avoid-page}
+  img{width:180px;height:auto;border:1px solid #ccc;border-radius:10px}
+  .mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .meta h3{margin:0 0 6px;font-size:16px}
+  @media print { body{margin:8mm} .row{page-break-inside:avoid} }
+</style>
+</head>
+<body>
+  <h1>ASIN Truth Seal — Proof Sheet</h1>
+  <div class="sub">Created: \${new Date().toLocaleString()}</div>
+  \${rows || '<p>No signed items.</p>'}
+</body></html>\`;
+}
+function openProofWindow(){
+  const html = makeProofHTML();
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+// Wire up
+addBtn.onclick = ()=> filesEl.click();
+filesEl.onchange = e=> addFiles(e.target.files);
+drop.ondragover = e=>{ e.preventDefault(); drop.style.background='#0e1a33'; };
+drop.ondragleave = e=>{ e.preventDefault(); drop.style.background=''; };
+drop.ondrop = e=>{ e.preventDefault(); drop.style.background=''; addFiles(e.dataTransfer.files); };
+
+signBtn.onclick = signAll;
+manifestIn.onchange = async e=>{
+  if(!e.target.files[0]) return;
+  try{ manifest = await loadManifest(e.target.files[0]); alert('Manifest loaded. Click “Verify vs Manifest”.'); }
+  catch(err){ alert('Manifest parse error: '+err.message); }
+};
+verifyBtn.onclick = ()=> manifest ? verifyAll(manifest) : alert('Load a manifest JSON first.');
+exportJson.onclick = exportManifestJSON;
+exportCsv.onclick = exportManifestCSV;
+bundleTar.onclick = buildBundleTar;
+proofBtn.onclick = openProofWindow;
+
+saveSeal.onclick = ()=>{ const url = sealCanvas.toDataURL('image/png'); const a=document.createElement('a'); a.href=url; a.download='asin_truth_seal.png'; a.click(); };
+copyHex.onclick = ()=>{ try{ navigator.clipboard.writeText(sealMeta.textContent); }catch{} };
+
+})();
+</script>
+</body>
+</html>`;
+
+// Device #11 — Receiver/Recorder (2-FSK demo)
+const MOD11 = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Device #11 — Receiver/Recorder (2-FSK demo)</title>
+<style>
+:root{ --bg:#061327; --panel:#0b1730; --line:#1a2a46; --ink:#e6f7ff; --mut:#9ec7d6; --accent:#7fe6c9; --ok:#8cffc9; --bad:#ff9aa2;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto}
+header{padding:14px;border-bottom:1px solid var(--line)} h1{margin:0 0 4px;font-size:18px}
+main{padding:14px;display:grid;gap:14px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.1em}
+.pad{padding:12px} .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,button,textarea{background:#0d1e36;border:1px solid #29456c;border-radius:10px;color:#e8f7ff;padding:8px 10px}
+button{cursor:pointer} textarea{width:100%;height:120px;font-family:ui-monospace}
+kbd{font:600 11px ui-monospace;padding:2px 6px;border:1px solid #254d70;border-radius:6px;color:#bfeefc}
+small{color:var(--mut)} canvas{width:100%;height:180px;background:#081529;border:1px solid #1a2a46;border-radius:12px}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+@media (max-width:1000px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Device #11 — Receiver/Recorder</h1>
+  <div><small>2-FSK demo • preamble + payload + CRC32 • mic decode + speaker TX • packet import/export</small></div>
+</header>
+<main>
+  <section class="grid">
+    <section class="card">
+      <h3>Transmit (Speaker)</h3>
+      <div class="pad">
+        <div class="row">
+          <label>Low Hz <input id="f0" type="number" step="1" value="1200"></label>
+          <label>High Hz <input id="f1" type="number" step="1" value="2200"></label>
+          <label>Baud <input id="baud" type="number" step="1" value="100"></label>
+          <label>Level <input id="level" type="number" step="0.01" value="0.3"></label>
+        </div>
+        <div class="row">
+          <button id="txHello">TX Test Packet (“HELLO”)</button>
+          <button id="txCustom">TX Custom Payload</button>
+          <button id="stopTx">Stop</button>
+        </div>
+        <textarea id="payload" placeholder='Custom payload (text). Optional: include {"truth_sha256":"...hex..."}'></textarea>
+        <div><small>Preamble: 0x55 × 20 • Frame: LEN (2) + UTF-8 + CRC32 (4).</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Receive (Mic)</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="rxStart">Start Listening</button>
+          <button id="rxStop">Stop</button>
+          <span id="rxStatus" class="status">—</span>
+        </div>
+        <canvas id="scope" width="800" height="180"></canvas>
+        <div><small>Tip: hold speaker near mic for loopback; tweak thresholds if needed.</small></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="grid">
+    <section class="card">
+      <h3>Packets</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="exportPkt">Export Last Packet (.asinpkt)</button>
+          <input id="importPkt" type="file" accept=".asinpkt,application/json"/>
+        </div>
+        <textarea id="pktOut" placeholder="Last decoded packet JSON…"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Manifest / Truth Check</h3>
+      <div class="pad">
+        <div class="row">
+          <input id="truthHex" placeholder="Paste expected SHA-256 hex (optional)"/>
+          <button id="checkTruth">Compare</button>
+          <span id="truthStatus" class="status">—</span>
+        </div>
+        <div><small>If payload JSON contains <kbd>{"truth_sha256":"…"}</kbd>, it will auto-show here.</small></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script>
+(()=>{
+let ac=null, gain=null;
+let rxAc=null, rxAn=null, rxSrc=null, rxRaf=null, rxData=null;
+const scope = document.getElementById('scope'); const sctx = scope.getContext('2d');
+const $ = s=>document.querySelector(s);
+const f0El=$('#f0'), f1El=$('#f1'), baudEl=$('#baud'), lvlEl=$('#level');
+const rxStatus=$('#rxStatus'), truthHex=$('#truthHex'), truthStatus=$('#truthStatus'), pktOut=$('#pktOut');
+
+function crc32(buf){
+  let c=~0>>>0;
+  for(let i=0;i<buf.length;i++){
+    c ^= buf[i];
+    for(let k=0;k<8;k++) c = (c>>>1) ^ (0xEDB88320 & (-(c&1)));
+  }
+  return (~c)>>>0;
+}
+
+function u16(n){ return new Uint8Array([n&0xff,(n>>>8)&0xff]); }
+function u32(n){ return new Uint8Array([n&0xff,(n>>>8)&0xff,(n>>>16)&0xff,(n>>>24)&0xff]); }
+function concat(...arrs){ let L=0; arrs.forEach(a=>L+=a.length); const out=new Uint8Array(L); let o=0; for(const a of arrs){ out.set(a,o); o+=a.length; } return out; }
+
+function makeFrame(text){
+  const enc = new TextEncoder().encode(text);
+  const len = u16(enc.length);
+  const head = concat(len, enc);
+  const c32 = u32(crc32(head));
+  const pre = new Uint8Array(20).fill(0x55);
+  return concat(pre, head, c32);
+}
+
+async function txFrame(frame){
+  if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); }
+  const sr = ac.sampleRate; const baud = Math.max(20, Math.min(2000, +baudEl.value||100));
+  const T = 1/baud; const f0 = +f0El.value||1200; const f1 = +f1El.value||2200;
+  const level = Math.max(0, Math.min(1, +lvlEl.value||0.3));
+  const samples = Math.ceil(frame.length * T * sr * 8);
+  const buf = ac.createBuffer(1, samples, sr);
+  const ch = buf.getChannelData(0);
+  let idx=0;
+  for(let i=0;i<frame.length;i++){
+    let b = frame[i];
+    for(let k=7;k>=0;k--){
+      const bit = (b>>k)&1;
+      const freq = bit?f1:f0;
+      const start = idx;
+      const end = Math.min(samples, Math.floor(start + T*sr));
+      for(let n=start;n<end;n++){
+        ch[n] = level * Math.sin(2*Math.PI*freq*(n/sr));
+      }
+      idx = end;
+    }
+  }
+  const src = ac.createBufferSource(); src.buffer = buf;
+  if(!gain){ gain = ac.createGain(); gain.gain.value = 0.9; gain.connect(ac.destination); }
+  src.connect(gain); src.start();
+  return new Promise(res=> src.onended = res);
+}
+
+function drawScope(arr){
+  sctx.fillStyle='#081529'; sctx.fillRect(0,0,scope.width,scope.height);
+  sctx.strokeStyle='#7fe6c9'; sctx.beginPath();
+  for(let i=0;i<arr.length;i++){
+    const x=i/arr.length*scope.width;
+    const y=scope.height - (arr[i]/255)*scope.height;
+    i? sctx.lineTo(x,y) : sctx.moveTo(x,y);
+  }
+  sctx.stroke();
+}
+
+async function rxStart(){
+  if(rxAc) return;
+  rxAc = new (window.AudioContext||window.webkitAudioContext)();
+  const st = await navigator.mediaDevices.getUserMedia({audio:true});
+  rxSrc = rxAc.createMediaStreamSource(st);
+  rxAn = rxAc.createAnalyser(); rxAn.fftSize=4096;
+  rxData = new Uint8Array(rxAn.frequencyBinCount);
+  rxSrc.connect(rxAn);
+  rxLoop();
+  rxStatus.textContent = 'listening…';
+}
+function rxStop(){
+  if(rxRaf) cancelAnimationFrame(rxRaf);
+  rxAc = null; rxAn = null; rxSrc = null; rxRaf = null;
+  rxStatus.textContent = 'stopped';
+}
+function findPeakFreq(data, sampleRate, fftSize){
+  let max=0, idx=0;
+  for(let i=0;i<data.length;i++){ if(data[i]>max){max=data[i]; idx=i;} }
+  const freq = idx * sampleRate / (fftSize);
+  return {freq, mag:max};
+}
+function rxLoop(){
+  if(!rxAc||!rxAn) return;
+  rxRaf = requestAnimationFrame(rxLoop);
+  rxAn.getByteFrequencyData(rxData);
+  drawScope(rxData);
+  // placeholder for future robust decode
+  const {freq} = findPeakFreq(rxData, rxAc.sampleRate, rxAn.fftSize);
+}
+
+document.getElementById('txHello').onclick = async ()=>{
+  const fr = makeFrame('HELLO');
+  await txFrame(fr);
+};
+document.getElementById('txCustom').onclick = async ()=>{
+  const t = document.getElementById('payload').value || 'ASIN DEMO';
+  const fr = makeFrame(t);
+  await txFrame(fr);
+};
+document.getElementById('stopTx').onclick = ()=>{ try{ ac&&ac.close(); ac=null; }catch{} };
+
+document.getElementById('rxStart').onclick = rxStart;
+document.getElementById('rxStop').onclick  = rxStop;
+
+document.getElementById('exportPkt').onclick = ()=>{
+  const txt = document.getElementById('payload').value || 'ASIN DEMO';
+  const pkt = {created_utc:new Date().toISOString(), codec:'2FSK-BAUD', params:{f0:+f0El.value,f1:+f1El.value,baud:+baudEl.value}, payload_txt:txt };
+  const blob = new Blob([JSON.stringify(pkt,null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='packet.asinpkt'; a.click();
+  document.getElementById('pktOut').value = JSON.stringify(pkt,null,2);
+  try { const maybe = JSON.parse(txt); if(maybe.truth_sha256){ document.getElementById('truthHex').value = maybe.truth_sha256; } } catch{}
+};
+document.getElementById('importPkt').onchange = async (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const txt = await f.text();
+  document.getElementById('pktOut').value = txt;
+  try{ const obj = JSON.parse(txt); if(obj.payload_txt){ 
+    document.getElementById('payload').value = obj.payload_txt;
+    try { const maybe = JSON.parse(obj.payload_txt); if(maybe.truth_sha256){ document.getElementById('truthHex').value = maybe.truth_sha256; } } catch{}
+  }}catch{}
+};
+document.getElementById('checkTruth').onclick = ()=>{
+  const th = (document.getElementById('truthHex').value||'').trim().toLowerCase();
+  const truthStatus=document.getElementById('truthStatus');
+  if(!th || !/^[0-9a-f]{64}$/.test(th)){ truthStatus.textContent='no/invalid hex'; truthStatus.className='status bad'; return; }
+  truthStatus.textContent='hash looks well-formed (64 hex). Use Device #10.2 for verification.';
+  truthStatus.className='status ok';
+};
+})();
+</script>
+</body>
+</html>`;
+
+// ---------- Workbench shell ----------
+
+const modules = [
+  {id:'codex-bridge', name:'Bridge — 6 → 8 (Seed Hz)', hint:'Paste ASCII/bin → Base Hz seed for presets.', html: BRIDGE},
+  {id:'dev6', name:'Device #6 — Interpreter', hint:'Decode geometry → binary → ASCII.', html: MOD6},
+  {id:'dev7', name:'Device #7 — Tuner', hint:'Mic spectrum; peak viz.', html: MOD7},
+  {id:'dev8', name:'Device #8 — Preset', hint:'Build clearing preset JSON.', html: MOD8},
+  {id:'dev9', name:'Device #9 — Scheduler', hint:'Compute sunrise/sunset.', html: MOD9},
+  {id:'dev10.2', name:'Device #10.2 — Truth Seal Pro', hint:'Sign/Verify/Bundle/Proof.', html: MOD102},
+  {id:'dev11', name:'Device #11 — Receiver/Recorder', hint:'2-FSK TX/RX + packets.', html: MOD11}
+];
+
+const $=s=>document.querySelector(s);
+const nav=$('#nav'), title=$('#title'), hint=$('#hint'), frame=$('#frame'), openBtn=$('#openNew');
+let curr= +localStorage.getItem('ASIN_MASTER_TAB') || 0;
+
+modules.forEach((m,i)=>{
+  const btn=document.createElement('button');
+  btn.innerHTML = `<span>${m.name}</span><span class="tag">${m.id}</span>`;
+  btn.onclick = ()=> select(i);
+  nav.appendChild(btn);
+});
+
+function select(i){
+  nav.children[curr]?.classList.remove('active');
+  curr=(i+modules.length)%modules.length;
+  nav.children[curr].classList.add('active');
+  title.textContent = modules[curr].name;
+  hint.textContent  = modules[curr].hint;
+  frame.srcdoc      = modules[curr].html;
+  localStorage.setItem('ASIN_MASTER_TAB', String(curr));
+}
+
+window.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight') select(curr+1);
+  else if(e.key==='ArrowLeft') select(curr-1);
+});
+
+openBtn.onclick = ()=>{
+  const w = window.open('', '_blank');
+  if(!w){ alert('Popup blocked.'); return; }
+  w.document.open(); w.document.write(modules[curr].html); w.document.close();
+};
+
+// init
+select(curr);
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

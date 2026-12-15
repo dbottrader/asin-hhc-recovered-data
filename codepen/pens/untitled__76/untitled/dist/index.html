@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ASIN • Neon Wormhole (Coder-Ready)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{
+    --bg:#040607; --panel:rgba(0,0,0,.45); --text:#e9f5ee; --muted:#b6c6c0;
+  }
+  html,body {height:100%; margin:0; background:var(--bg); color:var(--text); font-family:system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;}
+  #app {height:100vh; width:100vw; overflow:hidden;}
+  #ui {
+    position: fixed; left: 12px; top: 12px; z-index: 10;
+    background: var(--panel); backdrop-filter: blur(8px);
+    border-radius: 14px; padding: 12px 12px 10px 12px; max-width: 360px;
+  }
+  #ui h1 {font-size:16px; margin:0 0 6px 0; letter-spacing:.2px;}
+  #ui .sub {font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .row {display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:6px 0;}
+  button, select, input[type=range] {
+    font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 10px; border: 1px solid #243133; background:#0b1213; color: var(--text);
+  }
+  button:hover {border-color:#3a4e52; cursor:pointer}
+  label {font-size:12px; display:flex; flex-direction:column; gap:6px; margin-top:4px;}
+  input[type=range]{width:180px;}
+  .pill {border-radius: 999px; padding: 6px 10px;}
+  .ghost {background:transparent}
+  .preset {font-size:12px;}
+  .grid {display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:6px;}
+  .muted {color:var(--muted); font-size:12px;}
+  .divider {height:1px; background:#102022; margin:8px 0;}
+  #canvas-holder {width:100%; height:100%;}
+
+  /* Accessibility focus */
+  :focus-visible {outline: 2px solid #6cf; outline-offset: 2px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="ui" aria-label="ASIN Neon Wormhole Controls">
+    <h1>ASIN • Neon Wormhole</h1>
+    <div class="sub">3-sequence engine (Seed → Spiral → Gate), BPM-sync neon, 432 Hz stack</div>
+
+    <div class="row">
+      <button id="play" class="pill">▶ Play</button>
+      <button id="stop" class="pill ghost">■ Stop</button>
+      <select id="preset" class="preset" title="Presets">
+        <option value="seed">🌱 Seed (calm)</option>
+        <option value="spiral">🌀 Spiral (flow)</option>
+        <option value="gate">⚑ Gate (intense)</option>
+      </select>
+    </div>
+
+    <div class="grid">
+      <label>Triangle Count
+        <input id="count" type="range" min="8" max="96" value="36">
+      </label>
+      <label>Depth (Z Spread)
+        <input id="depth" type="range" min="40" max="240" value="140">
+      </label>
+      <label>Spin Speed
+        <input id="speed" type="range" min="0" max="2" step="0.01" value="0.7">
+      </label>
+      <label>Base Hue
+        <input id="hue" type="range" min="0" max="360" value="135">
+      </label>
+      <label>Pulse BPM
+        <input id="bpm" type="range" min="30" max="180" value="72">
+      </label>
+      <label>Glow Strength
+        <input id="glow" type="range" min="0" max="1" step="0.01" value="0.35">
+      </label>
+    </div>
+
+    <div class="divider"></div>
+    <div class="row">
+      <label>Detune (cents)
+        <input id="detune" type="range" min="-50" max="50" step="1" value="0">
+      </label>
+      <label>Master Gain
+        <input id="gain" type="range" min="0" max="1" step="0.01" value="0.14">
+      </label>
+    </div>
+    <div class="muted">Tip: mouse moves the vortex center; drag to orbit camera. Mobile: tap canvas then Play.</div>
+  </div>
+  <div id="canvas-holder" role="img" aria-label="3D neon triangle wormhole visualization"></div>
+</div>
+
+<!-- Three.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.156.1/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+/**
+ * ASIN Neon Wormhole — Coder-Ready
+ * - Clean scene lifecycle
+ * - Deterministic presets
+ * - 3-sequence engine (Seed → Spiral → Gate)
+ * - BPM-synced color pulses
+ * - Safe WebAudio init + teardown
+ * - URL param support (?preset=gate&bpm=90)
+ */
+
+(() => {
+  // ---------- Utilities ----------
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const params = new URLSearchParams(location.search);
+  const pick = (k, d) => params.has(k) ? params.get(k) : d;
+
+  // ---------- DOM refs ----------
+  const UI = {
+    play: $('play'), stop: $('stop'), preset: $('preset'),
+    count: $('count'), depth: $('depth'), speed: $('speed'),
+    hue: $('hue'), bpm: $('bpm'), glow: $('glow'),
+    detune: $('detune'), gain: $('gain'),
+    holder: $('canvas-holder')
+  };
+
+  // ---------- Renderer / Scene ----------
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x020405);
+  scene.fog = new THREE.FogExp2(0x000000, 0.006);
+
+  const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 3000);
+  camera.position.set(0, 0, 70);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  UI.holder.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.enablePan = false; controls.rotateSpeed = 0.6;
+
+  // ---------- Geometry ----------
+  const triangleGeom = (() => {
+    const size = 1;
+    const verts = new Float32Array([
+      0, size, 0,
+      -size * 0.866, -size * 0.5, 0,
+      size * 0.866, -size * 0.5, 0
+    ]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+    return g;
+  })();
+
+  // neon sprite
+  const spriteTexURL = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r152/examples/textures/sprites/circle.png';
+  const loader = new THREE.TextureLoader();
+  const spriteTex = loader.load(spriteTexURL);
+
+  // ---------- Wormhole group ----------
+  const worm = new THREE.Group(); scene.add(worm);
+
+  function neonMaterial(hsl, alpha=1){
+    return new THREE.LineBasicMaterial({
+      color: new THREE.Color(`hsl(${hsl.h},${hsl.s}%,${hsl.l}%)`),
+      transparent: true, opacity: alpha, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+  }
+
+  function buildWormhole(opts){
+    const { count, depth, baseHue, glow } = opts;
+    // clear
+    while (worm.children.length) worm.remove(worm.children[0]);
+
+    for (let i = 0; i < count; i++){
+      const t = i / count;
+      const size = 1 + t * 30;
+      const hueShift = (baseHue + t * 100) % 360;
+      const mat = neonMaterial({h:hueShift, s:100, l:55}, lerp(0.9, 0.35, t));
+      const line = new THREE.LineLoop(triangleGeom, mat);
+
+      line.position.z = -t * depth + 20;
+      line.rotation.z = t * Math.PI * 4.2;
+      line.rotation.x = t * 0.9;
+      const s = 1 - t * 0.02;
+      line.scale.set(s, s, s);
+
+      worm.add(line);
+
+      // subtle bloom sprite
+      const sprMat = new THREE.SpriteMaterial({
+        map: spriteTex,
+        color: new THREE.Color(`hsl(${hueShift},100%,60%)`),
+        blending: THREE.AdditiveBlending, transparent: true, opacity: (0.1 + (1-t)*0.08) * glow
+      });
+      const spr = new THREE.Sprite(sprMat);
+      spr.scale.set(size*0.65, size*0.65, 1);
+      spr.position.set(0, 0, line.position.z);
+      worm.add(spr);
+    }
+  }
+
+  // ---------- Presets ----------
+  const PRESETS = {
+    seed:   {count: 28, depth: 120, speed: 0.45, baseHue: 135, bpm: 66,  glow: 0.28, detune: 0, gain: 0.10},
+    spiral: {count: 42, depth: 160, speed: 0.75, baseHue: 190, bpm: 90,  glow: 0.38, detune: 4,  gain: 0.14},
+    gate:   {count: 72, depth: 200, speed: 1.05, baseHue: 105, bpm: 108, glow: 0.52, detune: 7,  gain: 0.18}
+  };
+
+  // apply preset → UI
+  function applyPreset(name){
+    const p = PRESETS[name] || PRESETS.seed;
+    UI.count.value = p.count;
+    UI.depth.value = p.depth;
+    UI.speed.value = p.speed;
+    UI.hue.value   = p.baseHue;
+    UI.bpm.value   = p.bpm;
+    UI.glow.value  = p.glow;
+    UI.detune.value= p.detune;
+    UI.gain.value  = p.gain;
+    buildWormhole(currentOpts());
+    updateAudioParams();
+  }
+
+  // read current UI → options
+  function currentOpts(){
+    return {
+      count: parseInt(UI.count.value,10),
+      depth: parseFloat(UI.depth.value),
+      speed: parseFloat(UI.speed.value),
+      baseHue: parseFloat(UI.hue.value),
+      bpm: parseInt(UI.bpm.value,10),
+      glow: parseFloat(UI.glow.value)
+    };
+  }
+
+  // ---------- Audio (safe init) ----------
+  let audioCtx = null, masterGain = null, oscillators = [], lfo = null;
+
+  function initAudio(){
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = parseFloat(UI.gain.value);
+    masterGain.connect(audioCtx.destination);
+
+    // 3-voice stack (Seed triad) at 432 Hz base
+    const base = 432;
+    const voices = [
+      {type:'sine',     freq: base,      level: 0.9},
+      {type:'triangle', freq: base*1.5,  level: 0.22}, // perfect fifth
+      {type:'triangle', freq: base*2.0,  level: 0.18}  // octave
+    ];
+
+    voices.forEach(v => {
+      const osc = audioCtx.createOscillator();
+      const g   = audioCtx.createGain();
+      osc.type = v.type;
+      osc.frequency.value = v.freq;
+      osc.detune.value = parseFloat(UI.detune.value);
+      g.gain.value = v.level;
+      osc.connect(g); g.connect(masterGain);
+      osc.start();
+      oscillators.push({osc, g});
+    });
+
+    // Slow LFO for gentle vibrato
+    lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.07;
+    lfoGain.gain.value = 4; // cents
+    lfo.connect(lfoGain);
+    oscillators.forEach(o => lfoGain.connect(o.osc.detune));
+    lfo.start();
+  }
+
+  function stopAudio(){
+    if(!audioCtx) return;
+    try { lfo.stop(); } catch(e){}
+    oscillators.forEach(o => { try { o.osc.stop(); } catch(e){} });
+    try { masterGain.disconnect(); } catch(e){}
+    audioCtx.close();
+    audioCtx = null; masterGain = null; oscillators = []; lfo = null;
+  }
+
+  function updateAudioParams(){
+    if(!audioCtx || !oscillators.length) return;
+    const det = parseFloat(UI.detune.value);
+    const gain = parseFloat(UI.gain.value);
+    masterGain.gain.value = gain;
+    oscillators.forEach(o => o.osc.detune.value = det);
+  }
+
+  // ---------- 3-Sequence Engine (Seed → Spiral → Gate) ----------
+  // Drives visual & subtle audio pulsing via BPM.
+  let clock = new THREE.Clock();
+  let mouse = {x:0, y:0};
+  window.addEventListener('mousemove', e => {
+    mouse.x = (e.clientX / innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+  }, {passive:true});
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    const opts = currentOpts();
+
+    // BPM pulse in [0..1]
+    const beatSec = 60 / clamp(opts.bpm, 30, 240);
+    const phase = (t % beatSec) / beatSec;
+    // 3-stage envelope across the beat
+    // Seed (0-0.33), Spiral (0.33-0.66), Gate (0.66-1)
+    let seq = 0; // 0,1,2
+    if (phase < 0.33) seq = 0; else if (phase < 0.66) seq = 1; else seq = 2;
+
+    // Color pulse shifts hue slightly per sequence
+    const seqHueAdd = seq===0 ? 0 : (seq===1 ? 12 : -18);
+    const hue = (parseFloat(UI.hue.value) + seqHueAdd) % 360;
+
+    // Update materials’ hue & sprite glow
+    let idx = 0;
+    for (let child of worm.children){
+      // Only update materials; children = line, sprite, line, sprite...
+      if (child.isLine){
+        const tNorm = (idx/2) / (worm.children.length/2);
+        const h = (hue + tNorm * 100) % 360;
+        child.material.color.setStyle(`hsl(${h},100%,55%)`);
+      } else if (child.isSprite){
+        // Pulse sprite opacity with beat & sequence
+        const base = parseFloat(UI.glow.value);
+        const pulse = seq===0 ? 0.15 : seq===1 ? 0.25 : 0.35;
+        child.material.opacity = clamp((base * 0.9) + Math.sin(phase * Math.PI*2) * pulse, 0, 1);
+      }
+      idx++;
+    }
+
+    // Worm transforms: speed + mouse drift
+    const spin = parseFloat(UI.speed.value);
+    worm.rotation.z += 0.0025 + spin * 0.0035;
+    worm.rotation.x = Math.sin(t * (0.08 + spin*0.15)) * 0.14;
+    worm.position.x += (mouse.x * 8 - worm.position.x) * 0.06;
+    worm.position.y += (mouse.y * 6 - worm.position.y) * 0.06;
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  // ---------- Events ----------
+  function rebuild(){ buildWormhole(currentOpts()); }
+  ['count','depth','hue','glow'].forEach(id => UI[id].addEventListener('input', rebuild));
+  ['speed','bpm'].forEach(id => UI[id].addEventListener('input', ()=>{})); // live-read in animate
+  UI.detune.addEventListener('input', updateAudioParams);
+  UI.gain.addEventListener('input', updateAudioParams);
+
+  UI.play.addEventListener('click', () => { initAudio(); });
+  UI.stop.addEventListener('click', () => { stopAudio(); });
+
+  UI.preset.addEventListener('change', () => applyPreset(UI.preset.value));
+
+  window.addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  // ---------- Boot ----------
+  // URL params (?preset=gate&bpm=108&hue=120)
+  const presetFromURL = String(pick('preset','seed'));
+  if (PRESETS[presetFromURL]) UI.preset.value = presetFromURL;
+
+  // Optionally override some values from URL
+  ['bpm','hue','count','depth','speed','glow'].forEach(k=>{
+    if (params.has(k)) UI[k].value = params.get(k);
+  });
+
+  buildWormhole(currentOpts());
+  applyPreset(UI.preset.value);
+  animate();
+
+  // Clean up on page hide (mobile)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAudio();
+  });
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

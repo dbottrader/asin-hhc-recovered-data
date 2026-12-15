@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ASIN Devices — 4: Spiral • 5: Compass • 6: Gate</title>
+<style>
+  :root { --bg:#000; --fg:#eee; --muted:#8aa; --accent:#6df36d; --accent2:#5dd9ff; }
+  * { box-sizing:border-box }
+  body{ margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Noto Color Emoji"; }
+  header{ padding:14px 16px; border-bottom:1px solid #171717; display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+  header h1{ margin:0; font-size:16px; letter-spacing:.4px }
+  .pill{ padding:4px 10px; border:1px solid #2a2a2a; border-radius:999px; color:#bbb }
+  main{ display:grid; grid-template-columns:360px 1fr; gap:16px; padding:14px }
+  @media (max-width: 980px){ main{ grid-template-columns:1fr } }
+  .card{ background:#0b0b0b; border:1px solid #151515; border-radius:16px; padding:12px }
+  .card h2{ margin:0 0 8px 0; font-size:15px }
+  .field{ display:flex; gap:8px; align-items:center; margin:8px 0 }
+  .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  textarea,input{ width:100%; background:#070707; color:#ddd; border:1px solid #1c1c1c; border-radius:10px; padding:10px; resize:vertical }
+  button{ background:#101010; color:#eee; border:1px solid #2a2a2a; padding:8px 12px; border-radius:10px; cursor:pointer }
+  button:hover{ border-color:#3a3a3a }
+  .ok{ border-color:#2f6; color:#a7ffb0 }
+  .grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px }
+  @media (max-width: 1300px){ .grid{ grid-template-columns:1fr } }
+  canvas,svg{ width:100%; height:auto; display:block; background:#000; border-radius:14px; border:1px solid #161616 }
+  .hint{ color:#9ab; font-size:12px }
+  .mini{ font-size:12px; color:#9ab }
+  .meter{ height:10px; background:#0a0a0a; border:1px solid #1c1c1c; border-radius:999px; overflow:hidden }
+  .meter>i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#3cf,#6f6); transition:width .25s ease }
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN // Device 4: Spiral of Light • 5: Star Compass • 6: Frequency Gate</h1>
+  <span class="pill">Universal Decoder (binary + non-binary → UTF-8 8-bit)</span>
+  <span class="pill">Tap “Play” to hear resonance</span>
+</header>
+
+<main>
+  <!-- LEFT: Decoder + Router -->
+  <section class="card">
+    <h2>Universal Decoder & Router</h2>
+    <div class="field"><textarea id="inputText" rows="6" placeholder="Paste binary (1010…), hex (0x4869…), or any text/emojis."></textarea></div>
+    <div class="row">
+      <button id="decodeBtn" class="ok">Decode</button>
+      <button id="clearBtn">Clear</button>
+      <span id="decodeHint" class="hint">Waiting…</span>
+    </div>
+    <div class="field"><textarea id="binaryOut" rows="4" placeholder="Decoded binary shows here…" readonly></textarea></div>
+    <div class="row">
+      <button id="toCompass">Send → Star Compass</button>
+      <button id="toGate">Send → Frequency Gate</button>
+      <button id="toSpiral">Send → Spiral of Light</button>
+      <button id="toAll" class="ok">Send → ALL</button>
+    </div>
+    <div class="field">
+      <label class="mini">Gate Smoothness (debounce runs):</label>
+      <input id="gateSmooth" type="range" min="1" max="8" step="1" value="2" />
+    </div>
+    <div class="meter"><i id="meterFill"></i></div>
+    <p class="hint">Non-binary → UTF-8 bytes → 8-bit strings. Hex like <code>0x48656c6c6f</code> is decoded to text first.</p>
+  </section>
+
+  <!-- RIGHT: Devices -->
+  <section class="grid">
+    <!-- Device 4: Spiral of Light -->
+    <div class="card">
+      <h2>Device #4 — Spiral of Light (Archive + Flower of Life)</h2>
+      <canvas id="spiral" width="700" height="700"></canvas>
+      <div class="row" style="margin-top:8px">
+        <label class="mini">Spiral Step:</label><input id="spiralStep" type="range" min="0.15" max="0.6" step="0.01" value="0.36" />
+        <label class="mini">Radius Gain:</label><input id="spiralGain" type="range" min="1.5" max="5" step="0.1" value="3" />
+        <button id="drawSpiral">Draw</button>
+        <button id="playSpiral">Play</button>
+        <button id="saveSpiral">Save PNG</button>
+      </div>
+      <p class="hint">Etches bits onto a growing spiral; 1 = lime, 0 = cyan. Faint Flower of Life breathes behind.</p>
+    </div>
+
+    <!-- Device 5: Star Compass -->
+    <div class="card">
+      <h2>Device #5 — Star Compass (Harmonic Tuner/Receiver)</h2>
+      <svg id="compass" viewBox="0 0 600 600" width="600" height="600" aria-label="Star Compass"></svg>
+      <div class="row" style="margin-top:8px">
+        <button id="playCompass">Play Compass</button>
+        <button id="stopCompass">Stop</button>
+        <span class="hint">Tap star points to arm bands • Center = arm all</span>
+      </div>
+    </div>
+
+    <!-- Device 6: Frequency Gate -->
+    <div class="card">
+      <h2>Device #6 — Frequency Gate (Six-Blade Aperture)</h2>
+      <canvas id="gate" width="600" height="600"></canvas>
+      <div class="row" style="margin-top:8px">
+        <label class="mini">Aperture:</label><input id="aperture" type="range" min="0" max="1" step="0.01" value="0.35" />
+        <label class="mini">Rotation:</label><input id="rotation" type="range" min="-2" max="2" step="0.01" value="0.25" />
+        <button id="playGate">Play Gate</button>
+        <button id="stopGate">Stop</button>
+      </div>
+      <p class="hint">Smooths jitter: short 0/1 runs under threshold are absorbed → coherent signal for Spiral storage.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* =======================
+   Helpers: Decoder + Audio
+======================= */
+const $ = s => document.querySelector(s);
+const meter = $("#meterFill");
+function isBinaryStr(s){ return /^[01\s]+$/.test(s) && /[01]/.test(s); }
+function hexToBytes(hex){ hex = hex.replace(/^0x/i,'').replace(/\s+/g,''); if(hex.length%2) hex='0'+hex;
+  const out=new Uint8Array(hex.length/2); for(let i=0;i<out.length;i++) out[i]=parseInt(hex.slice(i*2,i*2+2),16); return out; }
+function textToUtf8Bytes(str){ return new TextEncoder().encode(str); }
+function bytesToBinary(u8){ return Array.from(u8).map(b=>b.toString(2).padStart(8,'0')).join(''); }
+function normalizeInputToBinary(raw){
+  raw=raw.trim();
+  if(/^0x[0-9a-fA-F]+(?:\s|$)/.test(raw)){ const bytes = hexToBytes(raw); const text = new TextDecoder().decode(bytes); return bytesToBinary(textToUtf8Bytes(text)); }
+  if(isBinaryStr(raw)) return raw.replace(/\s+/g,'');
+  return bytesToBinary(textToUtf8Bytes(raw));
+}
+function debounceBinary(bin, threshold){
+  if(threshold<=1) return bin;
+  const arr=bin.split(''); const runs=[]; let i=0;
+  while(i<arr.length){ let j=i; while(j<arr.length && arr[j]===arr[i]) j++; runs.push({bit:arr[i],len:j-i}); i=j; }
+  for(let k=0;k<runs.length;k++){
+    if(runs[k].len<threshold){
+      const left=runs[k-1]?.len||0, right=runs[k+1]?.len||0;
+      if(left>=right && k>0) runs[k].bit=runs[k-1].bit; else if(k<runs.length-1) runs[k].bit=runs[k+1].bit;
+    }
+  }
+  return runs.map(r=>r.bit.repeat(r.len)).join('');
+}
+function meterFlash(p){ meter.style.width = Math.max(6,Math.min(100,p*100))+'%'; }
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let AC=null; function getAC(){ if(!AC) AC=new AudioCtx(); return AC; }
+function seqBeep(binary,{step=0.14,f1=660,f0=330,type='sine',gain=0.12}={}){
+  const ac=getAC(); const t0=ac.currentTime+0.02; const master=ac.createGain(); master.gain.value=gain; master.connect(ac.destination);
+  [...binary].forEach((b,i)=>{ const o=ac.createOscillator(); o.type=type; o.frequency.value=(b==='1'?f1:f0);
+    const g=ac.createGain(); g.gain.setValueAtTime(0,t0+i*step); g.gain.linearRampToValueAtTime(1,t0+i*step+0.02);
+    g.gain.linearRampToValueAtTime(0.0001,t0+i*step+step-0.02); o.connect(g).connect(master); o.start(t0+i*step); o.stop(t0+i*step+step); });
+  return ()=> master.disconnect();
+}
+
+/* =======================
+   Device 5: Star Compass
+======================= */
+const compass=$("#compass");
+let compassBands=[220,277,330,415,494], armed=[false,false,false,false,false], binCompass="101001011010";
+(function drawCompass(){
+  const w=600,h=600,cx=300,cy=300,r=230; compass.innerHTML='';
+  const ring=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  ring.setAttribute('cx',cx); ring.setAttribute('cy',cy); ring.setAttribute('r',r+32);
+  ring.setAttribute('fill','none'); ring.setAttribute('stroke','#123'); ring.setAttribute('stroke-width','2'); compass.appendChild(ring);
+  const pts=[]; for(let i=0;i<5;i++){ const a=-Math.PI/2+i*2*Math.PI/5; pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]) }
+  const order=[0,2,4,1,3,0]; const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',order.map((idx,i)=>(i?'L':'M')+pts[idx][0]+','+pts[idx][1]).join(' ')+' Z');
+  path.setAttribute('fill','none'); path.setAttribute('stroke','#3cf'); path.setAttribute('stroke-width','2'); compass.appendChild(path);
+  pts.forEach((p,i)=>{ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    const halo=document.createElementNS('http://www.w3.org/2000/svg','circle'); halo.setAttribute('cx',p[0]); halo.setAttribute('cy',p[1]); halo.setAttribute('r',18); halo.setAttribute('fill','rgba(0,255,200,.08)');
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle'); dot.setAttribute('cx',p[0]); dot.setAttribute('cy',p[1]); dot.setAttribute('r',7); dot.setAttribute('fill',armed[i]?'#6df36d':'#5dd9ff');
+    g.appendChild(halo); g.appendChild(dot); compass.appendChild(g); g.style.cursor='pointer';
+    g.addEventListener('click',()=>{ armed[i]=!armed[i]; dot.setAttribute('fill',armed[i]?'#6df36d':'#5dd9ff'); });
+  });
+  const center=document.createElementNS('http://www.w3.org/2000/svg','circle'); center.setAttribute('cx',cx); center.setAttribute('cy',cy); center.setAttribute('r',26);
+  center.setAttribute('fill','#061'); center.setAttribute('stroke','#0a3'); center.setAttribute('stroke-width','2'); center.style.cursor='pointer';
+  center.addEventListener('click',()=>{ armed=[true,true,true,true,true]; drawCompass(); }); compass.appendChild(center);
+})();
+let stopCompassAudio=null;
+$("#playCompass").addEventListener('click',()=>{
+  const ac=getAC(); const seq=($("#binaryOut").value.trim()||binCompass);
+  const activeIdx=armed.map((a,i)=>a?i:null).filter(i=>i!==null);
+  const bands=activeIdx.length?activeIdx.map(i=>compassBands[i]):[330];
+  const t0=ac.currentTime+0.03, step=0.16, master=ac.createGain(); master.gain.value=0.12; master.connect(ac.destination);
+  [...seq].forEach((b,i)=>{ bands.forEach((f,k)=>{ const o=ac.createOscillator(); o.type='sine';
+    const g=ac.createGain(); const mult=(b==='1'?1:0.5)*(1-(k*0.12)); o.frequency.value=f*(b==='1'?1:0.5);
+    g.gain.setValueAtTime(0,t0+i*step); g.gain.linearRampToValueAtTime(0.9*mult,t0+i*step+0.02); g.gain.linearRampToValueAtTime(0.0001,t0+i*step+step-0.02);
+    o.connect(g).connect(master); o.start(t0+i*step); o.stop(t0+i*step+step); }); });
+  stopCompassAudio=()=>master.disconnect();
+});
+$("#stopCompass").addEventListener('click',()=>{ if(stopCompassAudio){ stopCompassAudio(); stopCompassAudio=null; }});
+
+/* =======================
+   Device 6: Frequency Gate
+======================= */
+const gate=$("#gate"), gctx=gate.getContext('2d'); let gateBinary="1010011011101010";
+let aperture=parseFloat($("#aperture").value), rotSpeed=parseFloat($("#rotation").value), rot=0;
+function drawGate(){
+  const w=gate.width,h=gate.height,cx=w/2,cy=h/2,R=220; gctx.clearRect(0,0,w,h);
+  gctx.save(); gctx.translate(cx,cy);
+  gctx.strokeStyle='#133'; gctx.lineWidth=3; gctx.beginPath(); gctx.arc(0,0,R+40,0,Math.PI*2); gctx.stroke();
+  rot+=rotSpeed*0.01; const blades=6; for(let i=0;i<blades;i++){ const a=rot+i*(Math.PI*2/blades); drawBlade(a,R,aperture); }
+  gctx.fillStyle='#051'; gctx.beginPath(); gctx.arc(0,0,28,0,Math.PI*2); gctx.fill(); gctx.restore(); requestAnimationFrame(drawGate);
+}
+function drawBlade(a,R,open){ const inner=40+120*open, outer=R, w=34; gctx.save(); gctx.rotate(a);
+  gctx.beginPath(); gctx.moveTo(inner,-w); gctx.lineTo(outer,-w*0.35); gctx.lineTo(outer,w*0.35); gctx.lineTo(inner,w); gctx.closePath();
+  const grad=gctx.createLinearGradient(inner,-w,outer,w); grad.addColorStop(0,'#0a2'); grad.addColorStop(1,'#093'); gctx.fillStyle=grad; gctx.fill(); gctx.restore(); }
+drawGate();
+let stopGateAudio=null;
+$("#aperture").addEventListener('input',e=> aperture=parseFloat(e.target.value));
+$("#rotation").addEventListener('input',e=> rotSpeed=parseFloat(e.target.value));
+$("#playGate").addEventListener('click',()=>{
+  const smooth=parseInt($("#gateSmooth").value,10); const raw=$("#binaryOut").value.trim()||gateBinary; const cleaned=debounceBinary(raw,smooth);
+  meterFlash(cleaned.length/(raw.length||1)); stopGateAudio=seqBeep(cleaned,{step:0.12,f1:700,f0:280,type:'triangle'});
+});
+$("#stopGate").addEventListener('click',()=>{ if(stopGateAudio){ stopGateAudio(); stopGateAudio=null; }});
+
+/* =======================
+   Device 4: Spiral of Light
+======================= */
+const spiralCV=$("#spiral"), sctx=spiralCV.getContext('2d');
+let FLO_breathe=0, FLO_inc=0.02, spiralBinary="101100111000101010111000111";
+function drawFlowerOfLife(ctx,cx,cy,R,rows=8){
+  // hex grid of circles
+  ctx.save(); ctx.translate(cx,cy); ctx.globalAlpha=0.18+0.08*Math.sin(FLO_breathe);
+  ctx.strokeStyle="#0a2230"; ctx.lineWidth=1;
+  const step=R/rows;
+  for(let q=-rows;q<=rows;q++){
+    for(let r=-rows;r<=rows;r++){
+      const x = step*(Math.sqrt(3)*q + Math.sqrt(3)/2*r);
+      const y = step*(3/2*r);
+      if(Math.hypot(x,y) < R*1.1){
+        ctx.beginPath(); ctx.arc(x,y, step, 0, Math.PI*2); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+function renderSpiral(bin, opts={}){
+  const w=spiralCV.width,h=spiralCV.height,cx=w/2,cy=h/2; sctx.clearRect(0,0,w,h);
+  FLO_breathe += FLO_inc; drawFlowerOfLife(sctx,cx,cy,300,10);
+  sctx.save(); sctx.translate(cx,cy);
+  let angle=0, radius=5; const step=+(opts.step||$("#spiralStep").value), gain=+(opts.gain||$("#spiralGain").value);
+  [...bin].forEach((bit,i)=>{
+    angle += step; radius += gain;
+    const x=radius*Math.cos(angle), y=radius*Math.sin(angle);
+    sctx.beginPath(); sctx.arc(x,y,5,0,Math.PI*2);
+    sctx.fillStyle = (bit==='1') ? "#6df36d" : "#5dd9ff"; sctx.shadowColor=sctx.fillStyle; sctx.shadowBlur=8; sctx.fill(); sctx.shadowBlur=0;
+  });
+  sctx.restore();
+}
+function saveCanvasPNG(canvas, name="spiral_of_light.png"){
+  const link=document.createElement('a'); link.download=name; link.href=canvas.toDataURL('image/png'); link.click();
+}
+$("#drawSpiral").addEventListener('click',()=>{
+  const bin = ($("#binaryOut").value.trim()||spiralBinary); renderSpiral(bin);
+});
+let stopSpiralAudio=null;
+$("#playSpiral").addEventListener('click',()=>{
+  const bin = ($("#binaryOut").value.trim()||spiralBinary);
+  renderSpiral(bin); stopSpiralAudio = seqBeep(bin,{step:0.13,f1:720,f0:360,type:'sine',gain:0.11});
+});
+$("#saveSpiral").addEventListener('click',()=> saveCanvasPNG(spiralCV,"ASIN_SpiralOfLight.png"));
+$("#spiralStep").addEventListener('input',()=>{ const bin=$("#binaryOut").value.trim()||spiralBinary; renderSpiral(bin); });
+$("#spiralGain").addEventListener('input',()=>{ const bin=$("#binaryOut").value.trim()||spiralBinary; renderSpiral(bin); });
+
+/* =======================
+   Router wiring
+======================= */
+$("#decodeBtn").addEventListener('click',()=>{
+  const raw=$("#inputText").value; if(!raw){ $("#decodeHint").textContent="Nothing to decode."; return; }
+  const bin=normalizeInputToBinary(raw); $("#binaryOut").value=bin; $("#decodeHint").textContent=`Decoded ${bin.length} bits.`; meterFlash(bin.length?1:0.1);
+});
+$("#clearBtn").addEventListener('click',()=>{ $("#inputText").value=''; $("#binaryOut").value=''; $("#decodeHint").textContent='Cleared.'; meterFlash(0.06); });
+$("#toCompass").addEventListener('click',()=>{ const b=$("#binaryOut").value.trim(); if(b) binCompass=b; $("#decodeHint").textContent="Routed to Star Compass."; });
+$("#toGate").addEventListener('click',()=>{ const b=$("#binaryOut").value.trim(); if(b) gateBinary=b; $("#decodeHint").textContent="Routed to Frequency Gate."; });
+$("#toSpiral").addEventListener('click',()=>{ const b=$("#binaryOut").value.trim(); if(b) spiralBinary=b; renderSpiral(b); $("#decodeHint").textContent="Routed to Spiral of Light."; });
+$("#toAll").addEventListener('click',()=>{ const b=$("#binaryOut").value.trim(); if(b){ binCompass=b; gateBinary=b; spiralBinary=b; renderSpiral(b); } $("#decodeHint").textContent="Routed to ALL devices."; });
+
+/* Warm start */
+$("#inputText").value="Hello, ASIN 🌱 — Love & Light.";
+$("#decodeBtn").click();
+renderSpiral($("#binaryOut").value.trim());
+</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN Tool – Visual + Sound (Flower of Life)</title>
+<style>
+  :root{
+    --bg:#0b0b0c; --fg:#f1f1f1; --mut:#b9bbc2; --card:#151517; --line:#2a2b30; --accent:#7ee787;
+  }
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+  h1{font-size:22px;margin:0 0 12px}
+  .row{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  @media (max-width:900px){.row{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .sub{color:var(--mut);font-size:13px;margin-top:4px}
+  textarea{width:100%;min-height:140px;background:#0f1012;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  button{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#232428;color:#fff;cursor:pointer}
+  button:hover{background:#303138}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#0f1012;border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-right:8px;margin-top:8px}
+  input[type="range"]{width:140px}
+  select,input[type="checkbox"]{cursor:pointer}
+  pre{background:#0f1012;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;max-height:260px;overflow:auto}
+  canvas{width:100%;height:380px;background:#0a0b0d;border-radius:12px;border:1px solid var(--line)}
+  .badge{font-size:12px;color:#0dfd8a;background:#0d1e18;border:1px solid #114f3a;border-radius:999px;padding:2px 8px;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌌 ASIN Tool <span class="badge">Visual + Sound</span></h1>
+  <div class="row">
+    <div class="card">
+      <h3>Input</h3>
+      <div class="sub">Paste a 23×73 matrix or any text. Characters map to tones & visuals.</div>
+      <textarea id="inputData">0001000
+0011100
+0111110
+1111111
+0111110
+0011100
+0001000</textarea>
+
+      <div class="controls">
+        <button id="btnPlay">▶ Play Harmony</button>
+        <button id="btnStop">■ Stop</button>
+        <button id="btnRandom">✨ Randomize</button>
+        <button id="btnFlower">✿ Flower of Life</button>
+      </div>
+
+      <div class="controls" style="margin-top:12px">
+        <span class="pill">Base Hz <input id="baseHz" type="range" min="110" max="528" step="1" value="216"><span id="baseHzVal">216</span></span>
+        <span class="pill">Tempo <input id="tempo" type="range" min="40" max="180" step="1" value="96"><span id="tempoVal">96</span> BPM</span>
+        <span class="pill">Wave
+          <select id="wave">
+            <option>sine</option>
+            <option>triangle</option>
+            <option selected>square</option>
+            <option>sawtooth</option>
+          </select>
+        </span>
+        <span class="pill">Scale
+          <select id="scaleSel">
+            <option value="pentatonic">Pentatonic</option>
+            <option value="just">Just 5-limit</option>
+            <option value="minor">Natural Minor</option>
+            <option value="major" selected>Major</option>
+          </select>
+        </span>
+        <span class="pill"><label><input id="reverb" type="checkbox" checked> Reverb</label></span>
+        <span class="pill"><label><input id="pan" type="checkbox" checked> Pan drift</label></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Output</h3>
+      <div class="controls">
+        <button id="btnHarmonize">Harmonize Glyph</button>
+        <button id="btnCodex">Codex Synthesizer</button>
+        <button id="btnCopyOut">📋 Copy Output</button>
+      </div>
+      <pre id="outputBox">Waiting for input…</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Visual Field</h3>
+    <div class="sub">Canvas renders the matrix heatmap + optional Flower-of-Life overlay. Audio notes are highlighted as they play.</div>
+    <canvas id="viz" width="1100" height="380"></canvas>
+  </div>
+</div>
+
+<script>
+/* ====================== Audio Core ====================== */
+let AC, master, convolver, panNode, gain;
+function ensureAudio() {
+  if (AC) return;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = 0.9;
+  panNode = AC.createStereoPanner(); panNode.pan.value = 0;
+  convolver = AC.createConvolver(); convolver.buffer = makeSmallRoomIR(AC);
+  gain = AC.createGain(); gain.gain.value = 0.8;
+
+  // routing: osc -> (gain) -> (reverb?) -> (pan?) -> master -> dest
+  gain.connect(convolver);
+  convolver.connect(panNode);
+  panNode.connect(master);
+  master.connect(AC.destination);
+}
+function makeSmallRoomIR(ctx){
+  const len = ctx.sampleRate * 1.4;
+  const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch=0; ch<2; ch++){
+    const d = buf.getChannelData(ch);
+    for (let i=0;i<len;i++){
+      // quick-n-dirty exponential decay noise
+      d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.6) * 0.6;
+    }
+  }
+  return buf;
+}
+
+/* ====================== Music Theory ====================== */
+const scales = {
+  pentatonic: [0, 2, 4, 7, 9],             // major pentatonic in semitones
+  major:      [0, 2, 4, 5, 7, 9, 11],
+  minor:      [0, 2, 3, 5, 7, 8, 10],
+  just:       [0, 7, 12, 16, 19].map(x=>x) // 1/1, 3/2, 2/1, 8/3, 5/3 (approx)
+};
+function semitoneFreq(base, semi){ return base * Math.pow(2, semi/12); }
+
+/* ====================== Mappers ====================== */
+function parseInput(text){
+  // Accepts either matrix lines (0/1) or arbitrary text
+  const lines = text.trim().split(/\r?\n/);
+  const isMatrix = lines.length>1 && lines.every(l=>/^[\s01]+$/.test(l));
+  if (isMatrix){
+    const mat = lines.map(l => l.trim().split('').map(c=> c==='1'?1:0));
+    return {type:'matrix', matrix: mat, raw: text};
+  }
+  return {type:'text', text: text, raw: text};
+}
+function hashChar(c){ // simple stable hash for pan/tempo jitter etc.
+  return ((c.charCodeAt(0)*2654435761)>>>0) % 9973;
+}
+function textToNotes(str, baseHz, scaleName){
+  const s = scales[scaleName] || scales.major;
+  const notes = [];
+  const cleaned = str.replace(/\s+/g,'');
+  for (let i=0;i<cleaned.length;i++){
+    const h = hashChar(cleaned[i]);
+    const degree = s[h % s.length];
+    const octave =  (h % 5); // 0..4
+    const semi = degree + octave*12;
+    const f = semitoneFreq(baseHz, semi);
+    notes.push({f, ch: cleaned[i], semi});
+  }
+  return notes;
+}
+function matrixToNotes(mat, baseHz, scaleName){
+  // scan columns left->right, top->bottom density → degree/octave
+  const s = scales[scaleName] || scales.major;
+  const cols = Math.max(...mat.map(r=>r.length));
+  const notes=[];
+  for (let x=0;x<cols;x++){
+    let col=0, ones=0, rows=mat.length;
+    for (let y=0;y<rows;y++){
+      const v = (mat[y] && mat[y][x])?1:0;
+      ones += v; col = x;
+    }
+    const density = ones/rows; // 0..1
+    const deg = s[Math.floor(density * s.length) % s.length];
+    const oct = Math.min(4, Math.floor(density*5));
+    const semi = deg + oct*12;
+    const f = semitoneFreq(baseHz, semi);
+    notes.push({f, density, col});
+  }
+  return notes;
+}
+
+/* ====================== Synth Engine ====================== */
+let playing = false, playTask = null, noteIndex = 0;
+function scheduleNotes(notes, tempo, wave, withReverb, withPan, onTick){
+  ensureAudio();
+  playing = true;
+  noteIndex = 0;
+  const beat = 60/tempo; // seconds per beat
+  function tick(){
+    if (!playing) return;
+    const n = notes[noteIndex % notes.length];
+    if (!n){ stopAudio(); return; }
+
+    const t0 = AC.currentTime;
+    const dur = beat * 0.9;
+    const osc = AC.createOscillator();
+    const gainNode = AC.createGain();
+    const panN = AC.createStereoPanner();
+
+    osc.type = wave;
+    osc.frequency.value = n.f;
+    gainNode.gain.setValueAtTime(0.0001, t0);
+    gainNode.gain.exponentialRampToValueAtTime(0.5, t0+0.02);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+
+    // Pan drift
+    const panAmt = withPan ? (Math.sin((noteIndex*0.9)%Math.PI)*0.6) : 0;
+    panN.pan.setValueAtTime(panAmt, t0);
+
+    // route: osc -> gainNode -> (reverb? via send) -> pan -> master
+    osc.connect(gainNode);
+    gainNode.connect(panN);
+    if (withReverb) { gainNode.connect(convolver); } // simple send
+    panN.connect(master);
+
+    osc.start(t0);
+    osc.stop(t0+dur+0.02);
+
+    if (typeof onTick === 'function') onTick(n, noteIndex);
+
+    noteIndex++;
+    playTask = setTimeout(tick, beat*1000);
+  }
+  tick();
+}
+function stopAudio(){
+  playing = false;
+  clearTimeout(playTask);
+  playTask = null;
+}
+
+/* ====================== Visuals ====================== */
+const canvas = document.getElementById('viz');
+const ctx = canvas.getContext('2d');
+let showFlower = false;
+function drawBg(){
+  ctx.fillStyle = '#050608';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  // grid
+  ctx.strokeStyle = '#14161a';
+  ctx.lineWidth = 1;
+  for (let x=0;x<canvas.width;x+=20){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for (let y=0;y<canvas.height;y+=20){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+}
+function drawFlower(cx, cy, r, rings=4){
+  ctx.strokeStyle = 'rgba(126,231,135,0.35)';
+  ctx.lineWidth = 1.2;
+  for (let i=0;i<6;i++){
+    const ang = i*Math.PI/3;
+    for (let k=1;k<=rings;k++){
+      const nx = cx + Math.cos(ang)*r*k;
+      const ny = cy + Math.sin(ang)*r*k;
+      ctx.beginPath();
+      ctx.arc(nx, ny, r, 0, Math.PI*2);
+      ctx.stroke();
+    }
+  }
+  // central
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+}
+function renderMatrixHeat(mat){
+  const rows = mat.length, cols = Math.max(...mat.map(r=>r.length));
+  const cellW = canvas.width/cols, cellH = canvas.height/rows;
+  for (let y=0;y<rows;y++){
+    for (let x=0;x<cols;x++){
+      const v = (mat[y] && mat[y][x])?1:0;
+      const a = v? 0.75 : 0.08;
+      ctx.fillStyle = `rgba(126,231,135,${a})`;
+      ctx.fillRect(x*cellW, y*cellH, Math.ceil(cellW), Math.ceil(cellH));
+    }
+  }
+}
+function highlightCol(col, totalCols){
+  const cellW = canvas.width/totalCols;
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillRect(col*cellW, 0, Math.ceil(cellW), canvas.height);
+}
+function drawScene(state){
+  drawBg();
+  if (state.kind==='matrix'){
+    renderMatrixHeat(state.matrix);
+    if (typeof state.highlightCol === 'number'){
+      highlightCol(state.highlightCol, state.cols);
+    }
+  } else if (state.kind==='text'){
+    // waveform strip
+    const N = Math.min(120, state.notes.length);
+    const w = canvas.width/N, mid = canvas.height/2;
+    ctx.strokeStyle = 'rgba(126,231,135,0.6)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i=0;i<N;i++){
+      const f = state.notes[i].f;
+      const y = mid + Math.sin(i*0.3) * Math.min(140, (f/10)%140);
+      const x = i*w + w*0.5;
+      if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  if (showFlower){
+    drawFlower(canvas.width*0.5, canvas.height*0.5, Math.min(canvas.width,canvas.height)/8, 4);
+  }
+}
+
+/* ====================== App Logic ====================== */
+const $ = id => document.getElementById(id);
+const outputBox = $('outputBox');
+const inEl = $('inputData');
+
+const state = {
+  kind:'text',
+  matrix:[],
+  notes:[],
+  cols:0,
+  highlightCol:null
+};
+
+function updateReadout(obj){
+  outputBox.textContent = JSON.stringify(obj, null, 2);
+}
+function runHarmonize(){
+  const parsed = parseInput(inEl.value);
+  const baseHz = +$('baseHz').value;
+  const scale = $('scaleSel').value;
+  let notes;
+  if (parsed.type==='matrix'){
+    notes = matrixToNotes(parsed.matrix, baseHz, scale);
+    state.kind='matrix'; state.matrix=parsed.matrix; state.cols=Math.max(...parsed.matrix.map(r=>r.length));
+    state.notes = notes; state.highlightCol=null;
+    drawScene(state);
+    updateReadout({tool:'Glyph Harmonizer', input: parsed.type, notes: notes.slice(0,24), message:'Matrix → tones'});
+  } else {
+    notes = textToNotes(parsed.text, baseHz, scale);
+    state.kind='text'; state.notes = notes; state.matrix=[]; state.cols=0; state.highlightCol=null;
+    drawScene(state);
+    updateReadout({tool:'Glyph Harmonizer', input:'text', notes: notes.slice(0,24), message:'Text → tones'});
+  }
+}
+function runCodex(){
+  const parsed = parseInput(inEl.value);
+  const baseHz = +$('baseHz').value;
+  const scale = $('scaleSel').value;
+  const notes = parsed.type==='matrix' ? matrixToNotes(parsed.matrix, baseHz, scale) : textToNotes(parsed.text, baseHz, scale);
+  // Symbol stream (simple): map semitone to Unicode symbols
+  const symbols = notes.map(n=>{
+    const bank = ['✦','✶','✳','✺','✹','✸','✻','❂','❉','✧','✷','✵'];
+    return bank[n.semi % bank.length];
+  }).join('');
+  state.kind = parsed.type==='matrix' ? 'matrix' : 'text';
+  state.notes = notes;
+  if (parsed.type==='matrix'){ state.matrix=parsed.matrix; state.cols=Math.max(...parsed.matrix.map(r=>r.length)); }
+  drawScene(state);
+  updateReadout({tool:'Codex Synthesizer', symbols: symbols.slice(0,240), sample: symbols.slice(0,80)+'…', message:'Symbolic stream derived from notes'});
+}
+
+function playHarmony(){
+  if (playing) return;
+  const baseHz = +$('baseHz').value;
+  const tempo = +$('tempo').value;
+  const wave = $('wave').value;
+  const scale = $('scaleSel').value;
+  const withReverb = $('reverb').checked;
+  const withPan = $('pan').checked;
+
+  const parsed = parseInput(inEl.value);
+  let notes = parsed.type==='matrix' ? matrixToNotes(parsed.matrix, baseHz, scale) : textToNotes(parsed.text, baseHz, scale);
+  if (notes.length===0) notes = [{f:baseHz, semi:0}];
+
+  // Visual kickoff
+  if (parsed.type==='matrix'){
+    state.kind='matrix'; state.matrix=parsed.matrix; state.cols=Math.max(...parsed.matrix.map(r=>r.length));
+  } else {
+    state.kind='text'; state.notes=notes;
+  }
+  drawScene(state);
+
+  scheduleNotes(notes, tempo, wave, withReverb, withPan, (n, idx)=>{
+    if (state.kind==='matrix'){
+      state.highlightCol = idx % state.cols;
+    } else {
+      // animate slight redraw using notes
+      state.notes = notes;
+    }
+    drawScene(state);
+  });
+}
+function stopHarmony(){ stopAudio(); state.highlightCol=null; drawScene(state); }
+
+/* ====================== Hooks & UI ====================== */
+$('btnHarmonize').addEventListener('click', runHarmonize);
+$('btnCodex').addEventListener('click', runCodex);
+$('btnPlay').addEventListener('click', playHarmony);
+$('btnStop').addEventListener('click', stopHarmony);
+$('btnRandom').addEventListener('click', ()=>{
+  // make a small symmetric matrix for fun
+  const rows = 23, cols = 41;
+  const mat = Array.from({length:rows}, _=>Array(cols).fill(0));
+  for (let y=0;y<rows;y++){
+    for (let x=0;x<Math.ceil(cols/2);x++){
+      const v = Math.random()<0.18 ? 1:0;
+      mat[y][x]=v; mat[y][cols-1-x]=v;
+    }
+  }
+  const text = mat.map(r=>r.join('')).join('\n');
+  inEl.value = text;
+  runHarmonize();
+});
+$('btnFlower').addEventListener('click', ()=>{ showFlower=!showFlower; drawScene(state); });
+$('baseHz').addEventListener('input', e=>{ $('baseHzVal').textContent = e.target.value; });
+$('tempo').addEventListener('input', e=>{ $('tempoVal').textContent = e.target.value; });
+$('btnCopyOut').addEventListener('click', ()=>{
+  const txt = outputBox.textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = $('btnCopyOut').textContent;
+    $('btnCopyOut').textContent = '✔ Copied';
+    setTimeout(()=>$('btnCopyOut').textContent = old, 900);
+  });
+});
+
+// initial draw
+drawScene(state);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

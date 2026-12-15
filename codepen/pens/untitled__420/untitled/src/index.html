@@ -1,0 +1,129 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>HarmonyOS – Crop-Circle Binary Extractor</title>
+
+<style>
+
+body{margin:0;background:#0b1220;color:#dff6ff;font:13px ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+
+h1{font-size:16px;color:#7ee4ff;margin:20px 0 10px}
+
+#drop{border:2px dashed #2a4f70;border-radius:12px;width:90%;max-width:500px;height:160px;
+
+ display:flex;align-items:center;justify-content:center;text-align:center;margin:10px;padding:10px;background:#08111f}
+
+#bits{width:90%;max-width:900px;height:200px;background:#0b1628;color:#9fffe0;
+
+ border:1px solid #203b55;border-radius:8px;padding:8px;white-space:pre-wrap;overflow:auto}
+
+canvas{display:none}
+
+button{margin-top:10px;padding:8px 16px;border:0;border-radius:8px;
+
+ background:linear-gradient(90deg,#0090ff,#00e1d9);color:#000;font-weight:700;cursor:pointer}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧩 HarmonyOS – Binary Extractor (Y11-M4-D5 ready)</h1>
+
+<div id="drop">Drop or choose an image<br/><input type="file" id="file" accept="image/*"></div>
+
+<canvas id="canvas"></canvas>
+
+<button id="extract">Extract Bits</button>
+
+<pre id="bits">Bitstream will appear here.</pre>
+
+<script>
+
+const fileInput=document.getElementById('file');
+
+const drop=document.getElementById('drop');
+
+const cvs=document.getElementById('canvas');
+
+const ctx=cvs.getContext('2d');
+
+const out=document.getElementById('bits');
+
+function handleFile(file){
+
+  const img=new Image();
+
+  img.onload=()=>{extractBits(img);}
+
+  img.src=URL.createObjectURL(file);
+
+}
+
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='#00e1d9';});
+
+drop.addEventListener('dragleave',()=>{drop.style.borderColor='#2a4f70';});
+
+drop.addEventListener('drop',e=>{
+
+  e.preventDefault();drop.style.borderColor='#2a4f70';
+
+  if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+
+});
+
+fileInput.addEventListener('change',e=>{
+
+  if(e.target.files.length) handleFile(e.target.files[0]);
+
+});
+
+document.getElementById('extract').onclick=()=>out.textContent='Load an image first.';
+
+function extractBits(img){
+
+  const W=23, H=73;
+
+  cvs.width=W; cvs.height=H;
+
+  ctx.drawImage(img,0,0,W,H);
+
+  const data=ctx.getImageData(0,0,W,H).data;
+
+  let bits='';
+
+  for(let i=0;i<data.length;i+=4){
+
+    const v=(data[i]+data[i+1]+data[i+2])/3;
+
+    bits+= (v<128)?'1':'0';
+
+  }
+
+  out.textContent=`Bits (${bits.length}):\n${bits}`;
+
+  document.getElementById('extract').onclick=()=>copyBits(bits);
+
+}
+
+function copyBits(b){
+
+  navigator.clipboard.writeText(b);
+
+  alert('Bitstream copied. Paste it back here when ready for Y11-M4-D5 decoding.');
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Orb Weaver v0.1 (Group Mesh)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1000px 680px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:780px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:210px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],select,input[type="text"]{width:100%}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;max-height:112px;overflow:auto}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #234;background:#0b1422;font-size:11px;display:flex;align-items:center;gap:8px}
+  .chip .name{cursor:pointer}
+  .chip input[type="checkbox"]{accent-color:#7ee787}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="mesh"></canvas>
+
+  <div class="hud" id="panel">
+    <h1>ASIN • ORB WEAVER v0.1</h1>
+    <div class="sig">
+      Group Mesh: many humans/GPUs join a shared field; live Seeds braid as orbs around a center node. Local sync via <b>BroadcastChannel</b>; remote by manual share.<br/>
+      Key: <strong>11111101001.1001.1001</strong> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Mesh Room / Handle</label>
+      <input id="room" type="text" placeholder="room-name"/>
+      <input id="handle" type="text" placeholder="your-handle"/>
+      <button id="join" class="primary">Join (J)</button>
+    </div>
+
+    <div class="row">
+      <label>Mic → Seed</label>
+      <select id="quant"><option value="on" selected>Quantize 432 (just)</option><option value="off">Raw</option></select>
+      <button id="mic" class="primary">Mic Off (M)</button>
+    </div>
+
+    <div class="row">
+      <label>Weave</label>
+      <input id="tension" type="range" min="0.2" max="1.8" step="0.01" value="0.95">
+      <div class="pill" id="tenLbl">0.95</div>
+    </div>
+
+    <div class="row">
+      <label>Audio Blend</label>
+      <select id="blend"><option value="chord" selected>Chord (sum)</option><option value="off">Silent</option></select>
+      <button id="play">Play/Stop (Space)</button>
+    </div>
+
+    <div class="row">
+      <label>Export / Share</label>
+      <div class="pill">JSON (session) • Share Code</div>
+      <button id="save">Save JSON</button>
+      <button id="copy">Copy Share</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Enter a <b>Room</b> and <b>Handle</b>, click <b>Join</b> (or press <span class="kbd">J</span>). Each tab/window on the same site joins the same mesh instantly.</li>
+        <li>Toggle <b>Mic</b> (<span class="kbd">M</span>) and hum/sing a tone. Pitch is detected → mapped to 432-anchored just intervals (if Quantize=On).</li>
+        <li>Every Seed becomes an <b>orb</b> (color=freq, size=intensity). The web tightens with <b>Tension</b>.</li>
+        <li>Audio <b>Chord</b> blends all live Seeds; or set <b>Silent</b>. Toggle playback with <span class="kbd">Space</span>.</li>
+        <li><b>Copy Share</b> copies a compact code you can paste to remote meshes; <b>Save JSON</b> exports a session log for Dreamcatcher/Field Printer.</li>
+        <li>Shortcuts: <span class="kbd">J</span> join • <span class="kbd">M</span> mic • <span class="kbd">Space</span> play • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Group mesh online • Love-bias: On</div>
+    <div class="badge">Local sync: BroadcastChannel • Remote: share code</div>
+  </div>
+
+  <div class="bottom">Orb Weaver connects many Seeds into one living net.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #11 Orb Weaver</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Orb Weaver v0.1 — Group Mesh
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function hash8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = hash8(`ASIN|OrbWeaver|${BIN_KEY}|${new Date().toISOString()}`);
+
+// Canvas
+const canvas=byId('mesh'); const ctx=canvas.getContext('2d',{alpha:false});
+let W=0,H=0,DPR=Math.max(1,Math.min(2,devicePixelRatio||1));
+function resize(){W=canvas.clientWidth*DPR;H=canvas.clientHeight*DPR;canvas.width=W;canvas.height=H;} addEventListener('resize',resize); resize();
+
+// Mesh state
+const S={
+  room:'', me:'', chan:null,
+  nodes:new Map(), // id → {handle,freq,harm,I,color,phase,muted:false,last:ts}
+  tension:0.95, playing:false, blend:'chord',
+  t:0, log:[]
+};
+const chips=byId('chips');
+function hueFromFreq(f){ return ( (f-360)/(528-360)*260 + 40 ); }
+function seedColor(f,a=0.95){ return `hsla(${hueFromFreq(f)} 80% 60% / ${a})`; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function avg(a){return a.length? a.reduce((x,y)=>x+y,0)/a.length : 0;}
+
+// UI binds
+byId('tension').addEventListener('input',e=>{ S.tension=parseFloat(e.target.value); byId('tenLbl').textContent=S.tension.toFixed(2); });
+byId('blend').addEventListener('change',e=>{ S.blend=e.target.value; focusAudio(); });
+byId('join').addEventListener('click', joinMesh);
+byId('save').addEventListener('click', saveJSON);
+byId('copy').addEventListener('click', copyShare);
+byId('play').addEventListener('click', togglePlay);
+byId('mic').addEventListener('click', toggleMic);
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='j') joinMesh();
+  else if(k===' ') { e.preventDefault(); togglePlay(); }
+  else if(k==='m') toggleMic();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(k==='r'){ byId('tension').value=byId('tension').defaultValue; byId('tension').dispatchEvent(new Event('input')); }
+});
+
+function refreshChips(){
+  chips.innerHTML='';
+  [...S.nodes.values()].forEach(n=>{
+    const chip=document.createElement('div'); chip.className='chip';
+    const dot=document.createElement('span'); dot.style.display='inline-block'; dot.style.width='10px'; dot.style.height='10px'; dot.style.borderRadius='999px'; dot.style.background=n.color;
+    const name=document.createElement('span'); name.className='name'; name.textContent=n.handle;
+    const mute=document.createElement('label'); mute.style.display='flex'; mute.style.alignItems='center'; mute.style.gap='4px';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!n.muted; cb.onchange=()=>{ n.muted=cb.checked; focusAudio(); };
+    mute.appendChild(cb); mute.appendChild(document.createTextNode('Mute'));
+    chip.appendChild(dot); chip.appendChild(name); chip.appendChild(mute); chips.appendChild(chip);
+  });
+}
+
+// Mesh join / sync (local broadcast)
+function joinMesh(){
+  const room=byId('room').value.trim() || 'mesh';
+  const me=byId('handle').value.trim() || ('node-'+hash8(Math.random().toString()).slice(0,4));
+  S.room=room; S.me=me;
+  if(S.chan) S.chan.close();
+  S.chan = new BroadcastChannel('ASIN_ORB_'+room);
+  S.chan.onmessage = ev => onPacket(ev.data);
+  announce('hello');
+}
+function announce(kind, payload={}){
+  if(!S.chan) return;
+  const pkt={kind, room:S.room, from:S.me, t:Date.now(), payload};
+  S.chan.postMessage(pkt);
+}
+
+// Seed model & packets
+function upsertNode(handle,freq,harm,intensity){
+  const id=handle;
+  const node=S.nodes.get(id) || {handle:id, freq:432, harm:3, I:0.6, color:seedColor(432), phase:Math.random()*Math.PI*2, muted:false, last:Date.now()};
+  node.freq=freq; node.harm=harm; node.I=intensity; node.color=seedColor(freq); node.last=Date.now();
+  S.nodes.set(id,node); refreshChips(); focusAudio();
+}
+function onPacket(pkt){
+  if(!pkt || pkt.room!==S.room) return;
+  if(pkt.kind==='hello'){
+    // send our presence
+    if(pkt.from!==S.me) announce('presence',{freq:meSeed.freq,harm:meSeed.harm,I:meSeed.I});
+  } else if(pkt.kind==='presence' || pkt.kind==='seed'){
+    const p=pkt.payload||{};
+    upsertNode(pkt.from, +p.freq||432, +p.harm||3, clamp(+p.I||0.6,0,1));
+    S.log.push({t:pkt.t, from:pkt.from, freq:+p.freq, harm:+p.harm, intensity:+p.I});
+  }
+}
+
+// Mic → pitch → Seed
+let AC, micStream, analyser, micOn=false, meSeed={freq:432,harm:3,I:0.6};
+function ensureAC(){ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); } }
+async function toggleMic(){
+  try{
+    if(micOn){ micStream.getTracks().forEach(tr=>tr.stop()); micOn=false; byId('mic').textContent='Mic Off (M)'; return; }
+    ensureAC();
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+    const src=AC.createMediaStreamSource(micStream);
+    analyser=AC.createAnalyser(); analyser.fftSize=2048; src.connect(analyser);
+    micOn=true; byId('mic').textContent='Mic On (M)';
+    listenLoop();
+  }catch(e){ console.warn('Mic error', e); }
+}
+function listenLoop(){
+  if(!micOn) return;
+  const buf=new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(buf);
+  const f=autoCorrelate(buf, AC.sampleRate);
+  if(f>50 && f<1200){
+    let freq=f;
+    if(byId('quant').value==='on') freq = quantize432(freq);
+    const I = clamp(0.25 + rms(buf)*1.5, 0, 1);
+    meSeed={freq, harm:3, I};
+    upsertNode(S.me, freq, 3, I);
+    announce('seed', {freq, harm:3, I});
+  }
+  requestAnimationFrame(listenLoop);
+}
+function rms(buf){ let s=0; for(let i=0;i<buf.length;i++){ const v=buf[i]; s+=v*v; } return Math.sqrt(s/buf.length); }
+function autoCorrelate(buf, sr){
+  // simple ACF
+  let SIZE=buf.length; let MAX_S=~~(sr/50), MIN_S=~~(sr/1200);
+  let bestOf=0, bestLag=-1;
+  for(let lag=MIN_S; lag<=MAX_S; lag++){
+    let sum=0; for(let i=0;i<SIZE-lag;i++){ sum += buf[i]*buf[i+lag]; }
+    if(sum>bestOf){ bestOf=sum; bestLag=lag; }
+  }
+  return bestLag>0 ? sr/bestLag : -1;
+}
+// 432-anchored just intervals (octave-wrapped)
+const JUST = [1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2];
+function quantize432(f){
+  // find nearest octave of 432
+  const k = Math.round(Math.log2(f/432));
+  const base = 432*Math.pow(2,k);
+  let best=base, d=1e9;
+  for(const r of JUST){ const q=base*r; const dd=Math.abs(q-f); if(dd<d){ d=dd; best=q; } }
+  return best;
+}
+
+// Audio out (blend)
+let master, tones=[];
+function initAudio(){ ensureAC(); if(master) return; master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination); }
+function togglePlay(){ initAudio(); AC.resume?.(); S.playing=!S.playing; focusAudio(); }
+function setTone(i,f,gainVal){
+  if(!tones[i]){
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=AC.createGain(); g.gain.value=0.00001; o.connect(g).connect(master); o.start(); tones[i]={o,g};
+  }
+  const t=AC.currentTime;
+  tones[i].o.frequency.exponentialRampToValueAtTime(Math.max(1,f), t+0.05);
+  tones[i].g.gain.exponentialRampToValueAtTime(gainVal, t+0.1);
+}
+function focusAudio(){
+  if(!AC||!master) return;
+  const t=AC.currentTime;
+  if(!S.playing || S.blend==='off'){ master.gain.exponentialRampToValueAtTime(0.0001, t+0.12); return; }
+  const active=[...S.nodes.values()].filter(n=>!n.muted);
+  if(active.length===0){ master.gain.exponentialRampToValueAtTime(0.0001, t+0.12); return; }
+  master.gain.exponentialRampToValueAtTime(0.18, t+0.12);
+  active.slice(0,12).forEach((n,i)=> setTone(i, n.freq, 0.035*Math.max(0.05,n.I)));
+}
+
+// Export/share
+function saveJSON(){
+  const payload={device:'ASIN Orb Weaver v0.1', key:BIN_KEY, t:new Date().toISOString(),
+    room:S.room, me:S.me,
+    nodes:[...S.nodes.values()].map(n=>({handle:n.handle,freq:n.freq,harm:n.harm,intensity:n.I})),
+    log:S.log};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ASIN_OrbWeaver_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+}
+function copyShare(){
+  const sig = hash8(JSON.stringify([...S.nodes.values()].map(n=>[n.handle,Math.round(n.freq)])));
+  const code=`OW1:${S.room}:${sig}`;
+  navigator.clipboard?.writeText(code);
+  alert(`Share copied:\n${code}\nPaste into another mesh UI (remote relay) or keep for logs.`);
+}
+
+// Render
+let last=performance.now();
+function frame(ms){
+  const dt=Math.min(0.032,(ms-last)/1000); last=ms; S.t+=dt;
+
+  ctx.fillStyle='#070b11'; ctx.fillRect(0,0,W,H);
+  const cx=W/2, cy=H/2; const R=Math.min(W,H)*0.42;
+
+  // background grid
+  ctx.strokeStyle='rgba(100,140,200,0.06)'; ctx.lineWidth=1;
+  for(let y=0;y<H;y+=32){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for(let x=0;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+
+  // central node (group average)
+  const nodes=[...S.nodes.values()];
+  if(nodes.length){
+    const fAvg=avg(nodes.map(n=>n.freq)), Iavg=avg(nodes.map(n=>n.I)), hue=hueFromFreq(fAvg);
+    ctx.beginPath(); ctx.fillStyle=`hsla(${hue} 80% 60% / 0.92)`; ctx.arc(cx,cy, Math.max(6, R*(0.06+0.05*Iavg)), 0, Math.PI*2); ctx.fill();
+  }
+
+  // weave connections
+  const N=nodes.length; const ten=S.tension;
+  for(let i=0;i<N;i++){
+    const a=(i/N)*Math.PI*2 + S.t*0.2;
+    const rr=R*0.68;
+    const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+    const n=nodes[i];
+
+    // radial spoke
+    ctx.beginPath(); ctx.strokeStyle=n.color.replace(/\/\s*[^)]+\)/, `/ 0.20)`); ctx.lineWidth=1.2;
+    ctx.moveTo(cx,cy); ctx.lineTo(x,y); ctx.stroke();
+
+    // orb
+    ctx.beginPath(); ctx.fillStyle=n.color; const r=6 + 10*n.I; ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+
+    // chords to neighbors
+    for(let j=i+1;j<N;j++){
+      const b=(j/N)*Math.PI*2 + S.t*0.2;
+      const x2=cx+Math.cos(b)*rr, y2=cy+Math.sin(b)*rr;
+      const w = 0.5 + 0.5*Math.tanh( 2 - Math.abs(nodes[i].freq - nodes[j].freq)/40 ); // closer freq → thicker
+      ctx.beginPath(); ctx.strokeStyle=n.color.replace(/\/\s*[^)]+\)/, `/ ${0.06+0.24*w*ten})`);
+      ctx.lineWidth=0.6 + 1.8*w*ten;
+      // control points pull toward center
+      const k=0.35 + 0.25*((nodes[i].freq+nodes[j].freq)/1056);
+      const c1x = (x + cx*k), c1y=(y + cy*k);
+      const c2x = (x2 + cx*k), c2y=(y2 + cy*k);
+      ctx.moveTo(x,y); ctx.bezierCurveTo(c1x,c1y,c2x,c2y,x2,y2); ctx.stroke();
+    }
+  }
+
+  // room ring
+  ctx.beginPath(); ctx.strokeStyle='rgba(126,231,135,0.28)'; ctx.lineWidth=2;
+  ctx.arc(cx,cy,R*0.75,0,Math.PI*2); ctx.stroke();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

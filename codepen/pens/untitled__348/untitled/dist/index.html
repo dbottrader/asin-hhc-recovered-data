@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>AISN #6 — Mandala Kaleido-Synth (432×n)</title>
+
+<style>
+
+  :root{--bg:#0b0b0c;--fg:#e9edf6;--mut:#9aa3b2;--card:#14161a;--line:#262a33;--accent:#9be7ff}
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui;min-height:100dvh;display:grid;place-items:center}
+
+  .wrap{width:min(1024px,96vw);padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+
+  h1{margin:0 0 4px;font-size:20px}.mut{color:var(--mut)}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1a1d23;color:var(--fg);cursor:pointer;font-weight:600}
+
+  .btn.ghost{background:transparent}
+
+  .pill{padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:#cfe3ff;background:#0f1116}
+
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  .panel{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+
+  .controls{display:grid;grid-template-columns:repeat(6,auto);gap:8px;align-items:center}
+
+  label{font-size:12px;color:var(--mut)}
+
+  input[type="range"], input[type="number"], textarea{background:#0f1116;color:var(--fg);border:1px solid #2a2f3a;border-radius:10px;padding:8px}
+
+  textarea{height:84px;resize:vertical}
+
+  canvas{width:100%;height:420px;background:#0a0c10;border:1px solid var(--line);border-radius:12px}
+
+  #overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:9999}
+
+  #overlay .panel{background:#101319;border:1px solid var(--line);padding:18px;border-radius:14px;text-align:center;max-width:360px}
+
+  #overlay h3{margin:.2rem 0 .6rem}
+
+</style>
+
+<div id="overlay">
+
+  <div class="panel">
+
+    <h3>🔊 Unlock Audio</h3>
+
+    <p class="mut">Tap once to enable sound here, then press <b>Play</b>.</p>
+
+    <button class="btn" id="unlockBtn">Enable Audio</button>
+
+  </div>
+
+</div>
+
+<div class="wrap">
+
+  <h1>AISN #6 — Mandala Kaleido-Synth</h1>
+
+  <div class="mut">Tap to add symmetric dots. Orbit sweeps &amp; plays 432×n notes when it hits your dots.</div>
+
+  <div class="panel">
+
+    <canvas id="mandala" width="960" height="420"></canvas>
+
+    <div class="controls">
+
+      <div class="pill">BASE: <span class="kbd">432 Hz</span></div>
+
+      <div class="pill" id="audioState">Audio: uninit</div>
+
+      <button class="btn" id="play">▶ Play</button>
+
+      <button class="btn ghost" id="stop">■ Stop</button>
+
+      <button class="btn" id="clear">Clear</button>
+
+      <button class="btn ghost" id="random">Random</button>
+
+      <label>Tempo</label>
+
+      <input id="tempo" type="range" min="20" max="220" value="90" />
+
+      <span id="tempoVal" class="kbd">90 BPM</span>
+
+      <label>Slices</label>
+
+      <input id="slices" type="number" min="2" max="16" step="1" value="8" style="width:72px" />
+
+      <label>Rings</label>
+
+      <input id="rings" type="number" min="3" max="8" step="1" value="6" style="width:72px" />
+
+    </div>
+
+  </div>
+
+  <div class="row" style="margin-top:10px">
+
+    <button class="btn" id="saveSeed">Save Seed</button>
+
+    <button class="btn ghost" id="loadSeed">Load Seed</button>
+
+    <textarea id="seedBox" placeholder="Your seed (JSON) appears here on Save. Paste and press Load to restore."></textarea>
+
+  </div>
+
+</div>
+
+<script>
+
+(() => {
+
+  // === Config ===
+
+  const BASE = 432;
+
+  const MAX_RINGS = 8; // map to 432×(1..8)
+
+  // === DOM ===
+
+  const $ = s => document.querySelector(s);
+
+  const canvas = $('#mandala'), ctx2d = canvas.getContext('2d');
+
+  const audioBadge = $('#audioState'), overlay = $('#overlay'), unlockBtn = $('#unlockBtn');
+
+  const playBtn = $('#play'), stopBtn = $('#stop'), clearBtn = $('#clear'), randBtn = $('#random');
+
+  const tempoEl = $('#tempo'), tempoVal = $('#tempoVal');
+
+  const slicesEl = $('#slices'), ringsEl = $('#rings');
+
+  const saveBtn = $('#saveSeed'), loadBtn = $('#loadSeed'), seedBox = $('#seedBox');
+
+  // === Audio ===
+
+  let actx, master;
+
+  function badge(){ audioBadge.textContent = 'Audio: ' + (actx? actx.state : 'uninit'); }
+
+  async function ensureAudio(){
+
+    if(!actx){
+
+      actx = new (window.AudioContext||window.webkitAudioContext)();
+
+      master = actx.createGain(); master.gain.value = 0.22; master.connect(actx.destination);
+
+    }
+
+    if(actx.state!=='running') await actx.resume();
+
+    badge();
+
+  }
+
+  // === Mandala Data ===
+
+  let SLICES = Number(slicesEl.value|0); // symmetry
+
+  let RINGS  = Number(ringsEl.value|0);  // how many radial steps (<=8 for 432×n)
+
+  let radiusInner = 28;                    // inner margin
+
+  let dots = []; // {ring:1..RINGS, ang:0..TAU} base wedge (we replicate around)
+
+  // playback
+
+  let running = false, armAngle = 0, lastTrigCycle = 0; // to avoid retrigger within one pass
+
+  // === Helpers ===
+
+  const TAU = Math.PI*2;
+
+  function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+
+  function ringRadius(r){
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+
+    const maxR = Math.min(cx, cy) - 18;
+
+    return radiusInner + (maxR - radiusInner) * (r-1) / (RINGS-1);
+
+  }
+
+  function drawBackground(){
+
+    const cw = canvas.width, ch = canvas.height, cx = cw/2, cy = ch/2;
+
+    ctx2d.clearRect(0,0,cw,ch);
+
+    // rings
+
+    ctx2d.strokeStyle = '#223041'; ctx2d.lineWidth = 1;
+
+    for(let r=1;r<=RINGS;r++){
+
+      ctx2d.beginPath(); ctx2d.arc(cx, cy, ringRadius(r), 0, TAU); ctx2d.stroke();
+
+    }
+
+    // slices (spokes)
+
+    ctx2d.strokeStyle = '#1b2433';
+
+    for(let i=0;i<SLICES;i++){
+
+      const a = i * TAU/SLICES;
+
+      ctx2d.beginPath();
+
+      ctx2d.moveTo(cx + Math.cos(a)*ringRadius(1), cy + Math.sin(a)*ringRadius(1));
+
+      ctx2d.lineTo(cx + Math.cos(a)*ringRadius(RINGS), cy + Math.sin(a)*ringRadius(RINGS));
+
+      ctx2d.stroke();
+
+    }
+
+    // arm
+
+    if(running){
+
+      ctx2d.strokeStyle = '#9be7ff'; ctx2d.lineWidth = 2;
+
+      ctx2d.beginPath();
+
+      ctx2d.moveTo(cx, cy);
+
+      ctx2d.lineTo(cx + Math.cos(armAngle)*ringRadius(RINGS), cy + Math.sin(armAngle)*ringRadius(RINGS));
+
+      ctx2d.stroke();
+
+    }
+
+  }
+
+  function drawDots(){
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+
+    // base dots replicated around symmetry
+
+    for(const d of dots){
+
+      for(let i=0;i<SLICES;i++){
+
+        const a = d.ang + i * TAU/SLICES;
+
+        const rr = ringRadius(d.ring);
+
+        const x = cx + Math.cos(a)*rr, y = cy + Math.sin(a)*rr;
+
+        // glow
+
+        ctx2d.fillStyle = 'rgba(155,231,255,0.12)';
+
+        ctx2d.beginPath(); ctx2d.arc(x,y,10,0,TAU); ctx2d.fill();
+
+        // core
+
+        ctx2d.fillStyle = '#9be7ff';
+
+        ctx2d.beginPath(); ctx2d.arc(x,y,4,0,TAU); ctx2d.fill();
+
+      }
+
+    }
+
+  }
+
+  function render(){ drawBackground(); drawDots(); }
+
+  // === Interaction: add dots ===
+
+  function toPolar(mx,my){
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+
+    const dx = mx - cx, dy = my - cy;
+
+    let ang = Math.atan2(dy,dx); if(ang<0) ang += TAU;
+
+    const dist = Math.hypot(dx,dy);
+
+    return {ang, dist};
+
+  }
+
+  function nearestRing(dist){
+
+    // pick ring index by nearest radius
+
+    let best=1, bestErr=1e9;
+
+    for(let r=1;r<=RINGS;r++){
+
+      const rr = ringRadius(r);
+
+      const err = Math.abs(dist - rr);
+
+      if(err<bestErr){bestErr=err; best=r;}
+
+    }
+
+    return best;
+
+  }
+
+  canvas.addEventListener('pointerdown', e=>{
+
+    const rect = canvas.getBoundingClientRect();
+
+    const {ang,dist} = toPolar(e.clientX-rect.left, e.clientY-rect.top);
+
+    const ring = nearestRing(dist);
+
+    // snap angle to local wedge so kids get symmetry: store only base sector (0..2π/SLICES)
+
+    const sectorAngle = TAU/SLICES;
+
+    const baseAng = (ang % sectorAngle);
+
+    dots.push({ring, ang: baseAng});
+
+    render();
+
+  });
+
+  // === Playback ===
+
+  function hzForRing(r){ // map 1..8
+
+    const m = clamp(r,1,MAX_RINGS);
+
+    return BASE * m;
+
+  }
+
+  function ping(ring){
+
+    if(!actx) return;
+
+    const f = hzForRing(ring);
+
+    const o = actx.createOscillator(); const g = actx.createGain();
+
+    o.type='sine'; o.frequency.value=f; g.gain.value=0; o.connect(g); g.connect(master);
+
+    const t = actx.currentTime+0.01;
+
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.28,t+0.015); g.gain.linearRampToValueAtTime(0,t+0.14);
+
+    o.start(t); o.stop(t+0.16);
+
+  }
+
+  function step(dt){
+
+    if(!running) return;
+
+    const bpm = Number(tempoEl.value);
+
+    const revPerSec = bpm/60;             // one full sweep per beat? (feels good)
+
+    armAngle = (armAngle + TAU*revPerSec*dt) % TAU;
+
+    // trigger when arm crosses dot angle (with a small window)
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+
+    const window = (TAU / (SLICES*40)); // small tolerance window
+
+    const cycle = Math.floor(performance.now()/1000 * revPerSec); // simple cycle count
+
+    for(const d of dots){
+
+      // consider all replicated angles
+
+      for(let i=0;i<SLICES;i++){
+
+        const a = (d.ang + i*TAU/SLICES) % TAU;
+
+        // detect wrap-around crossing
+
+        let diff = Math.atan2(Math.sin(armAngle-a), Math.cos(armAngle-a)); // [-π,π]
+
+        if (Math.abs(diff) < window && cycle !== lastTrigCycle){
+
+          ping(d.ring);
+
+        }
+
+      }
+
+    }
+
+    lastTrigCycle = cycle;
+
+  }
+
+  let lastT = 0;
+
+  function loop(t){
+
+    const dt = Math.min(0.05, (t - lastT)/1000 || 0);
+
+    lastT = t;
+
+    if(running){ step(dt); render(); } else { render(); }
+
+    requestAnimationFrame(loop);
+
+  }
+
+  requestAnimationFrame(loop);
+
+  // === Controls ===
+
+  playBtn.onclick = async ()=>{ await ensureAudio(); running = true; };
+
+  stopBtn.onclick = ()=>{ running = false; };
+
+  clearBtn.onclick = ()=>{ dots.length = 0; render(); };
+
+  randBtn.onclick = ()=> {
+
+    const n = 8 + Math.floor(Math.random()*8);
+
+    dots.length = 0;
+
+    for(let i=0;i<n;i++){
+
+      const ring = 1 + Math.floor(Math.random()*RINGS);
+
+      const baseAng = Math.random() * (TAU/SLICES);
+
+      dots.push({ring, ang: baseAng});
+
+    }
+
+    render();
+
+  };
+
+  tempoEl.oninput = ()=> tempoVal.textContent = `${tempoEl.value} BPM`;
+
+  slicesEl.onchange = ()=>{ SLICES = clamp(Number(slicesEl.value|0),2,16); render(); };
+
+  ringsEl.onchange  = ()=>{ RINGS = clamp(Number(ringsEl.value|0),3,MAX_RINGS); render(); };
+
+  // === Save / Load Seed ===
+
+  saveBtn.onclick = ()=>{
+
+    const seed = { SLICES, RINGS, dots };
+
+    seedBox.value = JSON.stringify(seed);
+
+  };
+
+  loadBtn.onclick = ()=>{
+
+    try{
+
+      const s = JSON.parse(seedBox.value);
+
+      if(!s || !s.SLICES || !s.RINGS || !Array.isArray(s.dots)) throw 0;
+
+      SLICES = clamp(s.SLICES,2,16); slicesEl.value = SLICES;
+
+      RINGS  = clamp(s.RINGS,3,MAX_RINGS); ringsEl.value = RINGS;
+
+      dots = s.dots.map(d => ({ring: clamp(d.ring,1,MAX_RINGS), ang: ((+d.ang%TAU)+TAU)%TAU}));
+
+      render();
+
+    }catch(e){ alert('Invalid seed JSON'); }
+
+  };
+
+  // === Audio unlock ===
+
+  async function unlock(){ await ensureAudio(); if(actx && actx.state==='running') overlay.style.display='none'; }
+
+  unlockBtn.addEventListener('click', unlock);
+
+  ['click','touchstart','keydown','pointerdown'].forEach(ev => addEventListener(ev, unlock, {passive:true}));
+
+  // init
+
+  document.addEventListener('DOMContentLoaded', ()=>{ badge(); tempoVal.textContent = `${tempoEl.value} BPM`; render(); });
+
+})();
+
+</script>
+    
+  </body>
+  
+</html>

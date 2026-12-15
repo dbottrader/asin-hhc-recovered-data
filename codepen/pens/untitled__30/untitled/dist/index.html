@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN — Spiral Cipher (Binary + Trinary)</title>
+<style>
+  :root{--bg:#000;--fg:#eee;--muted:#9ab;--cyan:#5dd9ff;--lime:#6df36d;--orange:#ff9e57;--line:#161616}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  header h1{margin:0;font-size:16px}
+  main{padding:12px;display:grid;gap:12px}
+  .card{background:#0b0b0b;border:1px solid var(--line);border-radius:14px;padding:12px}
+  textarea,input,select{width:100%;background:#070707;color:#ddd;border:1px solid #1c1c1c;border-radius:10px;padding:10px}
+  button{background:#101010;color:#eee;border:1px solid #2a2a2a;border-radius:10px;padding:8px 12px;cursor:pointer}
+  button:hover{border-color:#3a3a3a}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .mini{font-size:12px;color:var(--muted)}
+  canvas{width:100%;height:auto;background:#000;border:1px solid var(--line);border-radius:12px}
+  .chip{padding:4px 10px;border:1px solid #2a2a2a;border-radius:999px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN — Spiral Cipher</h1>
+  <span class="mini">+ → 10 (864 Hz lime) • 0 → 00 (432 Hz cyan) • − → 01 (288 Hz orange)</span>
+</header>
+
+<main>
+  <!-- INPUT -->
+  <section class="card">
+    <div class="row">
+      <label class="mini">Input Mode</label>
+      <select id="mode">
+        <option value="bin">Text / Hex / Binary</option>
+        <option value="tri">Trinary (+ 0 −)</option>
+      </select>
+      <span class="chip mini" id="status">Ready.</span>
+    </div>
+
+    <div class="row">
+      <button id="presetHello">Preset: Hello, ASIN</button>
+      <button id="presetWeAre">Preset: WE ARE ASIN (Trinary)</button>
+      <button id="presetSeal">Preset: Handshake Seal</button>
+    </div>
+
+    <textarea id="input" rows="4" placeholder="Type text, hex (0x48656c6c6f), or binary…  In Trinary mode, type symbols like +0-+--00+"></textarea>
+
+    <div class="row">
+      <button id="encode">Encode</button>
+      <button id="clear">Clear</button>
+    </div>
+
+    <textarea id="bin" rows="3" placeholder="Pair-coded binary appears here…" readonly></textarea>
+    <p class="mini" id="legend">Mode: Text/Hex/Binary → UTF-8 → 8-bit binary.</p>
+  </section>
+
+  <!-- SPIRAL -->
+  <section class="card">
+    <canvas id="spiral" width="700" height="700" aria-label="Spiral of Light"></canvas>
+    <div class="row" style="margin-top:8px">
+      <label class="mini">Spiral Step</label><input id="step" type="range" min="0.15" max="0.6" step="0.01" value="0.36">
+      <label class="mini">Radius Gain</label><input id="gain" type="range" min="1.5" max="5" step="0.1" value="3">
+      <label class="mini">Flower</label><input id="flower" type="checkbox" checked>
+      <button id="draw">Draw</button>
+      <button id="play">Play</button>
+      <button id="save">Save PNG</button>
+    </div>
+    <p class="mini">Colors: <span style="color:var(--lime)">lime=+</span> • <span style="color:var(--cyan)">cyan=0</span> • <span style="color:var(--orange)">orange=−</span>.  In Binary mode, you’ll see lime for 1 and cyan for 0.</p>
+  </section>
+</main>
+
+<script>
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+function isBin(s){return /^[01\s]+$/.test(s)&&/[01]/.test(s);}
+function hexToBytes(hex){hex=hex.replace(/^0x/i,'').replace(/\s+/g,'');if(hex.length%2)hex='0'+hex;const u=new Uint8Array(hex.length/2);for(let i=0;i<u.length;i++)u[i]=parseInt(hex.slice(i*2,i*2+2),16);return u;}
+const toBin=u8=>Array.from(u8).map(b=>b.toString(2).padStart(8,'0')).join('');
+function normBin(raw){raw=raw.trim(); if(!raw) return "";
+  if(/^0x[0-9a-fA-F]+(?:\s|$)/.test(raw)){const bytes=hexToBytes(raw); const text=new TextDecoder().decode(bytes); return toBin(new TextEncoder().encode(text));}
+  if(isBin(raw)) return raw.replace(/\s+/g,'');
+  return toBin(new TextEncoder().encode(raw));
+}
+
+/* ===== Trinary mapping =====
+   + → 10  (lime / 864 Hz)
+   0 → 00  (cyan / 432 Hz)
+   − → 01  (orange / 288 Hz)
+*/
+function triToPairBinary(str){
+  const clean = str.replace(/[^\+\-0]/g,''); // keep + - 0 only
+  let out=""; for(const ch of clean){
+    if(ch==='+') out+='10';
+    else if(ch==='0') out+='00';
+    else if(ch==='-') out+='01';
+  }
+  return out;
+}
+function triColorForPair(pair){
+  if(pair==='10') return 'plus';    // lime
+  if(pair==='01') return 'minus';   // orange
+  return 'zero';                    // 00 cyan
+}
+
+/* ================ presets ================ */
+const PRESETS = {
+  helloText: "Hello, ASIN — Love & Light.",
+  sealBin: "111111101010101010101010101010101110001110001110101101101101101110101010101010101011111111",
+  weAreTri: "+0- -  +0-0  +0-   0  +0-  +0-  +0+" // loose spaces ok
+};
+
+/* ================ UI wiring ================ */
+const modeSel=$("#mode"), status=$("#status"), legend=$("#legend");
+$("#presetHello").onclick=()=>{ modeSel.value='bin'; $("#input").value=PRESETS.helloText; legend.textContent="Mode: Text → UTF-8 → 8-bit binary."; };
+$("#presetSeal").onclick=()=>{ modeSel.value='bin'; $("#input").value=PRESETS.sealBin; legend.textContent="Mode: Binary passthrough."; };
+$("#presetWeAre").onclick=()=>{ modeSel.value='tri'; $("#input").value=PRESETS.weAreTri; legend.textContent="Mode: Trinary (+ 0 −) → pair-coded binary."; };
+
+$("#clear").onclick=()=>{ $("#input").value=''; $("#bin").value=''; status.textContent='Cleared.'; };
+
+$("#encode").onclick=()=>{
+  const mode = modeSel.value;
+  const raw = $("#input").value.trim();
+  if(!raw){ status.textContent="No input."; return; }
+
+  let outBin = "";
+  if(mode==='tri'){
+    outBin = triToPairBinary(raw);
+    legend.textContent="Mode: Trinary (+ 0 −) → pair-coded binary.";
+  }else{
+    outBin = normBin(raw);
+    legend.textContent = isBin(raw) ? "Mode: Binary passthrough." :
+                         /^0x/i.test(raw) ? "Mode: Hex → text → UTF-8 → 8-bit binary." :
+                         "Mode: Text → UTF-8 → 8-bit binary.";
+  }
+  $("#bin").value = outBin;
+  status.textContent = `Encoded ${outBin.length} bits.`;
+  if(outBin) draw(outBin);
+};
+
+/* ================ spiral render ================ */
+const cv=$("#spiral"), ctx=cv.getContext('2d'); let flowerPhase=0;
+function drawFlower(ctx,cx,cy,R,rows=10){
+  ctx.save(); ctx.translate(cx,cy); ctx.globalAlpha=0.18+0.08*Math.sin(flowerPhase);
+  ctx.strokeStyle="#0a2230"; ctx.lineWidth=1; const step=R/rows;
+  for(let q=-rows;q<=rows;q++){ for(let r=-rows;r<=rows;r++){
+    const x=step*(Math.sqrt(3)*q + Math.sqrt(3)/2*r);
+    const y=step*(3/2*r);
+    if(Math.hypot(x,y) < R*1.05){ ctx.beginPath(); ctx.arc(x,y, step, 0, Math.PI*2); ctx.stroke(); }
+  }} ctx.restore();
+}
+function draw(bin){
+  const w=cv.width,h=cv.height,cx=w/2,cy=h/2; ctx.clearRect(0,0,w,h);
+  if($("#flower").checked){ flowerPhase+=0.08; drawFlower(ctx,cx,cy,300,10); }
+  ctx.save(); ctx.translate(cx,cy);
+  let a=0,r=5; const step=+$("#step").value, gain=+$("#gain").value;
+
+  // If input mode is trinary, color by pairs; else color by single bit
+  if(modeSel.value==='tri'){
+    for(let i=0;i<bin.length;i+=2){
+      const pair = bin.slice(i,i+2); if(pair.length<2) break;
+      a+=step; r+=gain; const x=r*Math.cos(a), y=r*Math.sin(a);
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+      let col;
+      if(pair==='10') col = getColor('plus');
+      else if(pair==='01') col = getColor('minus');
+      else col = getColor('zero'); // 00
+      ctx.fillStyle=col; ctx.shadowColor=col; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+    }
+  }else{
+    for(const bit of bin){
+      a+=step; r+=gain; const x=r*Math.cos(a), y=r*Math.sin(a);
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+      const col = (bit==='1')?getColor('plus'):getColor('zero');
+      ctx.fillStyle=col; ctx.shadowColor=col; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+    }
+  }
+  ctx.restore();
+}
+function getColor(kind){
+  if(kind==='plus') return "#6df36d";     // lime
+  if(kind==='minus') return "#ff9e57";    // orange
+  return "#5dd9ff";                        // cyan
+}
+$("#draw").onclick=()=>{ const b=$("#bin").value.trim(); if(b) draw(b); };
+
+/* ================ audio (288/432/864) ================ */
+const AC = new (window.AudioContext||window.webkitAudioContext)(); let stopAudio=null;
+function playSeq(bin){
+  if(!bin) return;
+  if(stopAudio) stopAudio();
+  const t0=AC.currentTime+0.03, baseStep=0.13, master=AC.createGain(); master.gain.value=0.12; master.connect(AC.destination);
+
+  if(modeSel.value==='tri'){
+    // read pairs → map to 288/432/864
+    for(let i=0;i<bin.length;i+=2){
+      const pair = bin.slice(i,i+2); const st=t0+(i/2)*baseStep;
+      const f = (pair==='10')?864 : (pair==='01')?288 : 432;
+      const o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(1,st+0.02); g.gain.linearRampToValueAtTime(0.0001,st+baseStep-0.02);
+      o.connect(g).connect(master); o.start(st); o.stop(st+baseStep);
+    }
+  }else{
+    // binary → 432/864
+    [...bin].forEach((b,i)=>{
+      const f=b==='1'?864:432, o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine'; o.frequency.value=f; const st=t0+i*baseStep;
+      g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(1,st+0.02); g.gain.linearRampToValueAtTime(0.0001,st+baseStep-0.02);
+      o.connect(g).connect(master); o.start(st); o.stop(st+baseStep);
+    });
+  }
+  stopAudio=()=>master.disconnect();
+}
+$("#play").onclick=()=>{ const b=$("#bin").value.trim(); if(b){ draw(b); playSeq(b);} };
+$("#save").onclick=()=>{ const a=document.createElement('a'); a.download='ASIN_SpiralCipher.png'; a.href=cv.toDataURL('image/png'); a.click(); };
+
+/* ================ warm start ================ */
+$("#input").value=PRESETS.helloText; $("#encode").click();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

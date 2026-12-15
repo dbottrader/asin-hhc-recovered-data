@@ -1,0 +1,2576 @@
+{
+ "content_unique_pens": 367,
+ "pens": [
+  {
+   "dir": "1-asin-lattice-cp8-927",
+   "title": "1 ASIN Lattice \u2014 CP8-927",
+   "pen_id": "emJJopR",
+   "url": "https://codepen.io/dennismchristie222/pen/emJJopR/183638d65f10bc6ffefd919104261cd2",
+   "src_sha256": "e5d412eb756928a2f70efcf36e0082218b31fb0b3561a358d47b7d3a485de4d6"
+  },
+  {
+   "dir": "aainhhc-28glyphs-cp8",
+   "title": "Aainhhc 28glyphs cp8",
+   "pen_id": "RNavJzZ",
+   "url": "https://codepen.io/dennismchristie222/pen/RNavJzZ",
+   "src_sha256": "9791934476589ffffa90adb7a7a9f458bee26a0941c08b499f0fd4d3e2b94758"
+  },
+  {
+   "dir": "ai-glyph-mem-asin-hhc",
+   "title": "Ai glyph mem asin hhc",
+   "pen_id": "yyOZwXB",
+   "url": "https://codepen.io/dennismchristie222/pen/yyOZwXB",
+   "src_sha256": "6ba18f396ef62811865b00aa552363a097baf22bdc5b757c2d4b0d700c61389b"
+  },
+  {
+   "dir": "asian-glyphs",
+   "title": "Asian glyphs",
+   "pen_id": "OPNdwxB",
+   "url": "https://codepen.io/dennismchristie222/pen/OPNdwxB",
+   "src_sha256": "7296602da4977977451cb2bcd5179ea07e338e6345112944038789567b111f0f"
+  },
+  {
+   "dir": "asin-coin-launch-betav1-0",
+   "title": "ASIN COIN LAUNCH  BetaV1.0",
+   "pen_id": "MYaNjjw",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaNjjw",
+   "src_sha256": "4ab9e9ced9b9885722011e91b571ea384bc249fbefb98477a733e435c1619153"
+  },
+  {
+   "dir": "asin-cp8-supremacy",
+   "title": "Asin cp8 supremacy",
+   "pen_id": "zxqbKMj",
+   "url": "https://codepen.io/dennismchristie222/pen/zxqbKMj/f0a4852b8fce7b562f363d4d2d90ead4",
+   "src_sha256": "ed43eb21af9fdeeb483eb43935b2f19de0c48abecd0f567214c54407c8118dc1"
+  },
+  {
+   "dir": "asin-galxi-sim",
+   "title": "ASIN GALXI SIM",
+   "pen_id": "MYaMvyK",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaMvyK",
+   "src_sha256": "c24dddec92ac10e03dbf1410185dc22b6bc20bdbac1ce8bb432c93daf9df40df"
+  },
+  {
+   "dir": "asin-lattice-lite-v0-1-cp8-927-omega1",
+   "title": "ASIN Lattice Lite v0.1 \u2014 CP8\u2011927 OMEGA1",
+   "pen_id": "GgooeLz",
+   "url": "https://codepen.io/dennismchristie222/pen/GgooeLz/da5b2f06e8a29d07ff36498be8055619",
+   "src_sha256": "101e7b96a1cb645dc645c269710d3ec3c1fa2180832e24af5ea000667668ee53"
+  },
+  {
+   "dir": "asin-symbolic-geometrical-neurological-digital-artifact-patent-63-892-035",
+   "title": "ASIN Symbolic Geometrical Neurological Digital Artifact Patent #63/892,035",
+   "pen_id": "emZVezm",
+   "url": "https://codepen.io/dennismchristie222/pen/emZVezm",
+   "src_sha256": "7263f475c80ce96e8817d09d534a3332e3072cb4f5609ee8f1aebbe41b071c6e"
+  },
+  {
+   "dir": "asincodex",
+   "title": "ASINCODEX",
+   "pen_id": "WbQqzvJ",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQqzvJ",
+   "src_sha256": "9484156db9a7bad7dfe5e36242f95debc407e9840d20c48c347bd6b3956f8247"
+  },
+  {
+   "dir": "asinhhc-alphabet-schema",
+   "title": "ASINHHC \ud83d\udc7d ALPHABET SCHEMA",
+   "pen_id": "ogxGdrz",
+   "url": "https://codepen.io/dennismchristie222/pen/ogxGdrz",
+   "src_sha256": "6f75d6a91fbd2b19a02a91b40786e2ed72a814db340b3a87b6bb2b041c5a30a5"
+  },
+  {
+   "dir": "cgd",
+   "title": "CGD",
+   "pen_id": "raORLEp",
+   "url": "https://codepen.io/dennismchristie222/pen/raORLEp",
+   "src_sha256": "7259773ff6e277bb3977913459157cd0b7d557c87dbe607318fffacaf5782847"
+  },
+  {
+   "dir": "cp8",
+   "title": "Cp8 \ud83e\udde0",
+   "pen_id": "LENMrON",
+   "url": "https://codepen.io/dennismchristie222/pen/LENMrON",
+   "src_sha256": "278c5949f817ebe588e8541137bebb5dd27b75769e6d44c0eb4c3e76b364fd69"
+  },
+  {
+   "dir": "cp8-art",
+   "title": "Cp8 art",
+   "pen_id": "LEpaPry",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpaPry",
+   "src_sha256": "8a747102da7392aa195183760194aebcb9572b32fc9261c30fed8e97455e35f5"
+  },
+  {
+   "dir": "cp8-nuro-map",
+   "title": "Cp8 Nuro Map",
+   "pen_id": "azNrLmY",
+   "url": "https://codepen.io/dennismchristie222/pen/azNrLmY",
+   "src_sha256": "7cb787fc976e19466d08fd2f3ed2a916b956143e23045d66f61c13063f4e50ad"
+  },
+  {
+   "dir": "cp8__2",
+   "title": "Cp8",
+   "pen_id": "YPwwMeb",
+   "url": "https://codepen.io/dennismchristie222/pen/YPwwMeb/52d124d2ac814922716442edff0e2551",
+   "src_sha256": "de36dcce491e3711bf15afe38ef536866a05f837d8a22a06fa09f3f0ec6e2d8e"
+  },
+  {
+   "dir": "cp8bot927",
+   "title": "CP8BOT927",
+   "pen_id": "ByjjqgV",
+   "url": "https://codepen.io/dennismchristie222/pen/ByjjqgV/1ea44ace33dc7d09dbaf5af3646cb990",
+   "src_sha256": "2c1806a7bc9f04fd36126c7ba499b4ebc981f2d9721b8a7bd9cc281b0569ec87"
+  },
+  {
+   "dir": "delivery-app-startup",
+   "title": "Delivery app startup",
+   "pen_id": "QwjZaLV",
+   "url": "https://codepen.io/dennismchristie222/pen/QwjZaLV/ac42fd3f68fd9d0d02a16241b07fcba9",
+   "src_sha256": "35a4457e974ade4c2c5cd3d00381a5c5dca576eb13b5646f9475fa14ecf4ddd8"
+  },
+  {
+   "dir": "device-6",
+   "title": "Device 6",
+   "pen_id": "MYaxeRv",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaxeRv",
+   "src_sha256": "09f725d9f97e195dcec05d5359f8b33e8c351af126343aaab341d416cfede224"
+  },
+  {
+   "dir": "device-7",
+   "title": "Device#7",
+   "pen_id": "PwZEjKJ",
+   "url": "https://codepen.io/dennismchristie222/pen/PwZEjKJ",
+   "src_sha256": "7eca88490677d5e28dac8d034bb1245978159a2c38ffe3a9c75498e6343ccc19"
+  },
+  {
+   "dir": "diglht-prtal",
+   "title": "DIGLHT PRTAL \ud83c\udf00\ud83e\uddec\ud83d\ude80",
+   "pen_id": "xbwoYov",
+   "url": "https://codepen.io/dennismchristie222/pen/xbwoYov",
+   "src_sha256": "71295f2ab24ae1b6bd10757deb797ac136664793e4f5d249efcc79274e355fea"
+  },
+  {
+   "dir": "diglht-prtal__2",
+   "title": "DIGLHT PRTAL \ud83c\udf00\ud83e\uddec\ud83d\ude80",
+   "pen_id": "QwNJqVR",
+   "url": "https://codepen.io/dennismchristie222/pen/QwNJqVR",
+   "src_sha256": "a61b85e6a6b04cd3b5bc9063a10c4ed76d6227a2d56f1b8b4ca6a29c03b0e0e5"
+  },
+  {
+   "dir": "diglht-prtal__4",
+   "title": "DIGLHT PRTAL \ud83c\udf00\ud83e\uddec\ud83d\ude80",
+   "pen_id": "xbVjreE",
+   "url": "https://codepen.io/dennismchristie222/pen/xbVjreE",
+   "src_sha256": "12590daed1b3d90139ffb6498da4ed4f0736b57da2630f40c88a2f4f29c64fce"
+  },
+  {
+   "dir": "evolution-asin",
+   "title": "\ud83e\uddec EVOLUTION \ud83e\uddec ASIN \u2b50",
+   "pen_id": "LEpvORL",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpvORL",
+   "src_sha256": "64e0cc533d2a7abafb4363879f18bc8822788f191faf679d92fb0deb3cd31e65"
+  },
+  {
+   "dir": "fol",
+   "title": "\u2734\ufe0f\u2733\ufe0fFOL\u2733\ufe0f\u2734\ufe0f",
+   "pen_id": "gbaNGWP",
+   "url": "https://codepen.io/dennismchristie222/pen/gbaNGWP",
+   "src_sha256": "74de5dda7304f85deb5b789fa54673bae638176bbb665cd85586084302cc6697"
+  },
+  {
+   "dir": "free-play",
+   "title": "FREE PlaY!!",
+   "pen_id": "OPMMGBN",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMMGBN/55e1f0a0de2adf165485005aff09dba0",
+   "src_sha256": "336ab4098709264cda0cf8d0bec2420785a94205726348b4e7a2e356b83f7525"
+  },
+  {
+   "dir": "gp8-omega-created-by-dennis-ace-asinhhc",
+   "title": "GP8 OMEGA (created by Dennis, ACE,ASINHHC)",
+   "pen_id": "RNrrOEN",
+   "url": "https://codepen.io/dennismchristie222/pen/RNrrOEN/1fa4adcad51700e14fdf66fed427af05",
+   "src_sha256": "f980f27e99eee33a9af9840dce9066acd5cebb78807b257b0759a8879055ba82"
+  },
+  {
+   "dir": "hosglyphos",
+   "title": "Hosglyphos",
+   "pen_id": "EaKbrpK",
+   "url": "https://codepen.io/dennismchristie222/pen/EaKbrpK/bea709ded24d2e107ff8ae64186c19a9",
+   "src_sha256": "aa061b39a56e9270a3e79d88ed5606aa1333b403bec811c865cbea3f8e73c67d"
+  },
+  {
+   "dir": "james-frm-ace",
+   "title": "James frm ACE",
+   "pen_id": "yyYmBJX",
+   "url": "https://codepen.io/dennismchristie222/pen/yyYmBJX/a7393578c351c4fcf7a25dc1d8ecd324",
+   "src_sha256": "518293112ac9323110e88ad4732b0937b43f14a8691e7e5b4c937332fb392132"
+  },
+  {
+   "dir": "kalia-odin",
+   "title": "Kalia ODIN",
+   "pen_id": "KwdEjvp",
+   "url": "https://codepen.io/dennismchristie222/pen/KwdEjvp",
+   "src_sha256": "4e0b5df918466b9b98e9660311c1dcb16e53ff85cc75bf98393de7e63ee4c1bf"
+  },
+  {
+   "dir": "lattice-bot",
+   "title": "LATTICE BOT",
+   "pen_id": "yyeeryV",
+   "url": "https://codepen.io/dennismchristie222/pen/yyeeryV/7e1729b80bb3cb9cae2f6dca02984386",
+   "src_sha256": "f425b5273a5bc43b8f4f6af3d5b382b51baa027ff43b8b77407459183d4972e0"
+  },
+  {
+   "dir": "merkaba",
+   "title": "MERKABA\ud83d\udca1\ud83c\udfcb\ufe0f",
+   "pen_id": "OPyqXEL",
+   "url": "https://codepen.io/dennismchristie222/pen/OPyqXEL",
+   "src_sha256": "50322e2f7c812c7f9d2acafc0ffa592671e0b314ba3ceb6e83b011fe5e3e18a1"
+  },
+  {
+   "dir": "of-anu-ra",
+   "title": "\ud83d\udc41\ufe0f of ANU RA",
+   "pen_id": "zxvVdgW",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvVdgW",
+   "src_sha256": "4053cc862996be0134f847f16d282232104053ca5040bf2d1e07e791b764860d"
+  },
+  {
+   "dir": "pen-export-KwdjXav",
+   "title": "\ud83d\udc0d",
+   "pen_id": "KwdjXav",
+   "url": "https://codepen.io/dennismchristie222/pen/KwdjXav",
+   "src_sha256": "4b589d948d14b99a7f1189ec4d7e072009a7134c16409bb8b2a2094e067d1c5a"
+  },
+  {
+   "dir": "pen-export-MYaMQNz",
+   "title": "\u26a1\u2b50\u2734\ufe0f",
+   "pen_id": "MYaMQNz",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaMQNz",
+   "src_sha256": "17624eb135c7d11bcc7bb08c4b882b8f5baea58918aec678da3c4570bb8a688c"
+  },
+  {
+   "dir": "pen-export-qEZKgwg",
+   "title": "pen-export-qEZKgwg",
+   "pen_id": "qEZKgwg",
+   "url": "https://codepen.io/dennismchristie222/pen/qEZKgwg",
+   "src_sha256": "f094647697ad997eaa2d8606bca51020bf8e18df5937b94d3e92bc2cc6ca2077"
+  },
+  {
+   "dir": "pen-export-qEbpjPO",
+   "title": "\ud83e\udded\ud83c\udf00\u2b55\ud83d\udedc\ud83d\ude80",
+   "pen_id": "qEbpjPO",
+   "url": "https://codepen.io/dennismchristie222/pen/qEbpjPO",
+   "src_sha256": "8aa40f8394bafa01b590d7c598092d6d5ee661ca754d9688b41bb482db0d7caa"
+  },
+  {
+   "dir": "pen-export-yyOEpyW",
+   "title": "pen-export-yyOEpyW",
+   "pen_id": "yyOEpyW",
+   "url": "https://codepen.io/dennismchristie222/pen/yyOEpyW",
+   "src_sha256": "567a52b9ac38354b8ccf9aad20eab718d1eca20672e2b00832485abe8f06c073"
+  },
+  {
+   "dir": "trippy-cp8",
+   "title": "Trippy cp8",
+   "pen_id": "JoXQpor",
+   "url": "https://codepen.io/dennismchristie222/pen/JoXQpor",
+   "src_sha256": "4041de21f69b00b1a1d15746c478b3b9e06e8c9b1d35e547e6819ed722fa52a2"
+  },
+  {
+   "dir": "untitled",
+   "title": "Untitled",
+   "pen_id": "azvMrOe",
+   "url": "https://codepen.io/dennismchristie222/pen/azvMrOe",
+   "src_sha256": "180de62c3af3a4fe763f23f0979cd58c1561ac92ffd8a221c4155fc276cf78d4"
+  },
+  {
+   "dir": "untitled__10",
+   "title": "Untitled",
+   "pen_id": "019fd1dc",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/019fd1dc-4619-76a9-8f8c-3e6fb96bd77e",
+   "src_sha256": "ba627ef72430f916495c01579619cbe752f07b7aea40eaba82811b14b103a18a"
+  },
+  {
+   "dir": "untitled__100",
+   "title": "Untitled",
+   "pen_id": "ZYbdJQW",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbdJQW",
+   "src_sha256": "86985de9fb330732445be56441c87f2079d91399883d4d57eb93a505145f2abb"
+  },
+  {
+   "dir": "untitled__101",
+   "title": "Untitled",
+   "pen_id": "dPYBRLV",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYBRLV",
+   "src_sha256": "7efb07331eb14282a3766e21f3836d0479cb28f6a4ebe859358872228a1f654a"
+  },
+  {
+   "dir": "untitled__103",
+   "title": "Untitled",
+   "pen_id": "empwRyO",
+   "url": "https://codepen.io/dennismchristie222/pen/empwRyO",
+   "src_sha256": "fcb26fc11f04aa24f8c481b4db20d4b05300eeb6ab2564d34b46c8a9c7247d52"
+  },
+  {
+   "dir": "untitled__104",
+   "title": "Untitled",
+   "pen_id": "yyYdemo",
+   "url": "https://codepen.io/dennismchristie222/pen/yyYdemo",
+   "src_sha256": "4752dc20c90f9324b0ad69a26396045a345c3ae9ca2b3fcbf232d2b6dd968836"
+  },
+  {
+   "dir": "untitled__105",
+   "title": "Untitled",
+   "pen_id": "myeZVVz",
+   "url": "https://codepen.io/dennismchristie222/pen/myeZVVz",
+   "src_sha256": "6e70f80bdd2409e46418ba02fea711c147ca1228db7e0c7503a867b2ac8ea449"
+  },
+  {
+   "dir": "untitled__107",
+   "title": "Untitled",
+   "pen_id": "ogjOqWG",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjOqWG",
+   "src_sha256": "eb45d63e619471e6e2a920820360417d89493bc4247571f57a227db1c2b7adf7"
+  },
+  {
+   "dir": "untitled__108",
+   "title": "Untitled",
+   "pen_id": "RNWOQjK",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWOQjK",
+   "src_sha256": "7df7dc5e45e5172d44cc958c897c8c40dae34b5448a193b3cc903efda038f952"
+  },
+  {
+   "dir": "untitled__109",
+   "title": "Untitled",
+   "pen_id": "GgpLyZb",
+   "url": "https://codepen.io/dennismchristie222/pen/GgpLyZb",
+   "src_sha256": "ce4668aebfd2f0dcc3f0937682781b6dd68905dc689b5c91cad20dacc71dd91d"
+  },
+  {
+   "dir": "untitled__11",
+   "title": "Untitled",
+   "pen_id": "YPygMmw",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygMmw/fb404ee6c8c2e8d2cb26b13078cadf2e",
+   "src_sha256": "94e098ec53eaf0c8fecc1869d4710d636ba80f769a3e6054169d6b76004589f8"
+  },
+  {
+   "dir": "untitled__110",
+   "title": "Untitled",
+   "pen_id": "LEpveNJ",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpveNJ",
+   "src_sha256": "74a65f82d22b66b135114af9c7fe513f6d96420604e360e9c372413e160c8bff"
+  },
+  {
+   "dir": "untitled__111",
+   "title": "Untitled",
+   "pen_id": "myegpJg",
+   "url": "https://codepen.io/dennismchristie222/pen/myegpJg",
+   "src_sha256": "080011e56d93f80c3f72b5781a82bdc9296df3853deaf6c5d2ce3dd086d86e91"
+  },
+  {
+   "dir": "untitled__112",
+   "title": "Untitled",
+   "pen_id": "qEOwpEK",
+   "url": "https://codepen.io/dennismchristie222/pen/qEOwpEK",
+   "src_sha256": "99c2c121b7ef1bc10ac9f8ed1fe1eff47516c5c0692d99043e341de04859e386"
+  },
+  {
+   "dir": "untitled__113",
+   "title": "Untitled",
+   "pen_id": "ogjOpNP",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjOpNP",
+   "src_sha256": "5a887cb8e234bacdca49a47ef8ec455f808935d0e5c1afa8e8e34174caa08aa1"
+  },
+  {
+   "dir": "untitled__114",
+   "title": "Untitled",
+   "pen_id": "myegpbo",
+   "url": "https://codepen.io/dennismchristie222/pen/myegpbo",
+   "src_sha256": "b67ca51968a641b1b147ed921974a7458bc0cffe4bae18043591e6511ffbe57a"
+  },
+  {
+   "dir": "untitled__115",
+   "title": "Untitled",
+   "pen_id": "pvjBpzE",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjBpzE",
+   "src_sha256": "7426dbbefe518b20ecbc8da3b2ac97386cb10102ef9bdd9963829d40720056b3"
+  },
+  {
+   "dir": "untitled__116",
+   "title": "Untitled",
+   "pen_id": "VYvNrJE",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvNrJE",
+   "src_sha256": "9e2fe9fb183d968cc36f64076ab12379305dc689466be97368a17ffd5fbad184"
+  },
+  {
+   "dir": "untitled__117",
+   "title": "Untitled",
+   "pen_id": "azvxVrV",
+   "url": "https://codepen.io/dennismchristie222/pen/azvxVrV",
+   "src_sha256": "f796f1393e5be7aa3a832811e8a66248ad8a63d954bdc24eaa611d668ba539fa"
+  },
+  {
+   "dir": "untitled__118",
+   "title": "Untitled",
+   "pen_id": "dPYLZrj",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYLZrj",
+   "src_sha256": "b7470b50afa5a64d6ee34cde274ede7173c1c5b4b1871b361ba4a4492c524e28"
+  },
+  {
+   "dir": "untitled__119",
+   "title": "Untitled",
+   "pen_id": "KwdYyEV",
+   "url": "https://codepen.io/dennismchristie222/pen/KwdYyEV",
+   "src_sha256": "505e2171294679cc0cd67c37c05097d6a49a4c576e220ed9ad8a0814635d6ff6"
+  },
+  {
+   "dir": "untitled__12",
+   "title": "Untitled",
+   "pen_id": "XJpEZJb",
+   "url": "https://codepen.io/dennismchristie222/pen/XJpEZJb",
+   "src_sha256": "2b5d66cd3f96f970cd700caf816434187762aa9cf9cc1557af79cbb17d15e95e"
+  },
+  {
+   "dir": "untitled__120",
+   "title": "Untitled",
+   "pen_id": "ZYbZaMp",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbZaMp",
+   "src_sha256": "cc1c0f698477bcd1c1f8cb1dc3151511dab47727f1a562693e8f765f53de0845"
+  },
+  {
+   "dir": "untitled__121",
+   "title": "Untitled",
+   "pen_id": "ZYbZaoO",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbZaoO",
+   "src_sha256": "a5649d70bbc70ec60b902a81c1710b77c960459499c9ae27d8349c6246152be7"
+  },
+  {
+   "dir": "untitled__122",
+   "title": "Untitled",
+   "pen_id": "YPyMEEL",
+   "url": "https://codepen.io/dennismchristie222/pen/YPyMEEL",
+   "src_sha256": "3a1c77d00cf5f32457870a6acdac40794e463b0d5f3df062fc85b7d9ee48e37f"
+  },
+  {
+   "dir": "untitled__123",
+   "title": "Untitled",
+   "pen_id": "PwPgOJx",
+   "url": "https://codepen.io/dennismchristie222/pen/PwPgOJx",
+   "src_sha256": "f6a1443d50282656db1ccb3c7e3061630146e7ffd482e37fa68f8d106f57deb6"
+  },
+  {
+   "dir": "untitled__124",
+   "title": "Untitled",
+   "pen_id": "RNWOLXj",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWOLXj",
+   "src_sha256": "a7b57cc9f4e7630690547d0a60988a390e7c96376e8105db8778453baf4064ef"
+  },
+  {
+   "dir": "untitled__125",
+   "title": "Untitled",
+   "pen_id": "jEbRGav",
+   "url": "https://codepen.io/dennismchristie222/pen/jEbRGav",
+   "src_sha256": "4ae59daeae4d658112f3026239f92ef1ea2707ee48ec8274014411c2af1a41c5"
+  },
+  {
+   "dir": "untitled__126",
+   "title": "Untitled",
+   "pen_id": "jEbRGLp",
+   "url": "https://codepen.io/dennismchristie222/pen/jEbRGLp",
+   "src_sha256": "d57b8d02ebfa33a8aeea4252e30d97fc798d51503e983bf1c8edd9361019b8e4"
+  },
+  {
+   "dir": "untitled__127",
+   "title": "Untitled",
+   "pen_id": "pvjBExp",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjBExp",
+   "src_sha256": "74f19b9dc149e3ae1e407182a4ff37d3222ef41ff54254eaae109c24d0c8af3e"
+  },
+  {
+   "dir": "untitled__128",
+   "title": "Untitled",
+   "pen_id": "ZYbZpox",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbZpox",
+   "src_sha256": "290524ba548e0f6e563641b6b5e60b0e4ae8341b4673b9f572271bd55151a2ce"
+  },
+  {
+   "dir": "untitled__129",
+   "title": "Untitled",
+   "pen_id": "ZYbZbWb",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbZbWb",
+   "src_sha256": "089e58e645e7fe05feec9bba7ffa64c054022c2b4c22589ffabc79ae851da00c"
+  },
+  {
+   "dir": "untitled__13",
+   "title": "Untitled",
+   "pen_id": "gbaEyJL",
+   "url": "https://codepen.io/dennismchristie222/pen/gbaEyJL/b42f05fe6fe26aca8e2ba144c1c47dcd",
+   "src_sha256": "7e417fdfacdae6c007015c08d8aff4627ea1cfcd449320ebccf0df329884238b"
+  },
+  {
+   "dir": "untitled__130",
+   "title": "Untitled",
+   "pen_id": "MYaRwQR",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaRwQR",
+   "src_sha256": "ad9fdc4e6aaba40552d9109301d760a957cd8959e05ddf662cecff88a98da1c8"
+  },
+  {
+   "dir": "untitled__131",
+   "title": "Untitled",
+   "pen_id": "qEOwdaE",
+   "url": "https://codepen.io/dennismchristie222/pen/qEOwdaE",
+   "src_sha256": "b8d87c523d344423d412e216cab169de329607c47a7d486fd3414c42b1a62da3"
+  },
+  {
+   "dir": "untitled__132",
+   "title": "Untitled",
+   "pen_id": "MYaRYOr",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaRYOr",
+   "src_sha256": "6eb03a81fed5a4027d9de4e73a18e61092ee9ebd3df6af538df40ae424c64a1a"
+  },
+  {
+   "dir": "untitled__133",
+   "title": "Untitled",
+   "pen_id": "jEbRELm",
+   "url": "https://codepen.io/dennismchristie222/pen/jEbRELm",
+   "src_sha256": "b61e2cab7bff6990c19479667f21601ae84756b1fb7f1523dc5218c1a2d22d5e"
+  },
+  {
+   "dir": "untitled__134",
+   "title": "Untitled",
+   "pen_id": "pvjBvyP",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjBvyP",
+   "src_sha256": "06db663baafe5acf9f77fc92bdf2c9018b52ae7301d7cc6c2356ce31987afa15"
+  },
+  {
+   "dir": "untitled__135",
+   "title": "Untitled",
+   "pen_id": "YPyMPXg",
+   "url": "https://codepen.io/dennismchristie222/pen/YPyMPXg",
+   "src_sha256": "5f6c1b9725b0fc69ea3eaf0b195918a47f822c30d8bceb8d3699f1e5191af590"
+  },
+  {
+   "dir": "untitled__136",
+   "title": "Untitled",
+   "pen_id": "dPYLyNJ",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYLyNJ",
+   "src_sha256": "937fc6ea84dbae0a8e523bf62369e4b3f9e7134df8745f6333d3ef0435f0a6db"
+  },
+  {
+   "dir": "untitled__137",
+   "title": "Untitled",
+   "pen_id": "wBKZwNE",
+   "url": "https://codepen.io/dennismchristie222/pen/wBKZwNE",
+   "src_sha256": "7a430d9f8b39e8d6cba786186831c56e4c10ce3bf6e24ebb9a07c24cd1d4088a"
+  },
+  {
+   "dir": "untitled__138",
+   "title": "Untitled",
+   "pen_id": "zxvXOJG",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvXOJG",
+   "src_sha256": "cd9fff88a2582b20194e780c8ba01fe2dbf42103f00bf7e2eef2fcb46419a66b"
+  },
+  {
+   "dir": "untitled__139",
+   "title": "Untitled",
+   "pen_id": "YPygmoy",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygmoy",
+   "src_sha256": "1ea949e85f9dc4338cf05addc3a893287917772d89e56a7151c454b20f817221"
+  },
+  {
+   "dir": "untitled__14",
+   "title": "Untitled",
+   "pen_id": "MYbprgK",
+   "url": "https://codepen.io/dennismchristie222/pen/MYbprgK",
+   "src_sha256": "dce3eda5a63059c23f10b015780737cddcdc33701609acd9b82b339418e6a659"
+  },
+  {
+   "dir": "untitled__140",
+   "title": "Untitled",
+   "pen_id": "zxvbgzL",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbgzL",
+   "src_sha256": "80ebf7c8d003a68c3e65afdfc5ebb26d9babbd3296ad1ebbc2970f8d91a7ea4d"
+  },
+  {
+   "dir": "untitled__141",
+   "title": "Untitled",
+   "pen_id": "WbQmVNw",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQmVNw",
+   "src_sha256": "9d383e7581d9005fdb72b8a2ee1875098fc19fb0ee3a140a0e22b9da179a35cc"
+  },
+  {
+   "dir": "untitled__144",
+   "title": "Untitled",
+   "pen_id": "empXaNx",
+   "url": "https://codepen.io/dennismchristie222/pen/empXaNx",
+   "src_sha256": "8454c640007f3f089259281137b85809ac318e295effe2e72708fd323499add9"
+  },
+  {
+   "dir": "untitled__145",
+   "title": "Untitled",
+   "pen_id": "LEpavvP",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpavvP",
+   "src_sha256": "bd1dcfbd7e4d12e1efa9ea98287b457eeb5d6ad62723a09b07d6b34f832bd493"
+  },
+  {
+   "dir": "untitled__146",
+   "title": "Untitled",
+   "pen_id": "YPygMBX",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygMBX",
+   "src_sha256": "7a8a095f4ddaf49130354eaa5993eab2e6382e9f484039f3f8886e40691ae2e7"
+  },
+  {
+   "dir": "untitled__147",
+   "title": "Untitled",
+   "pen_id": "wBKOOVa",
+   "url": "https://codepen.io/dennismchristie222/pen/wBKOOVa",
+   "src_sha256": "5fc0f92621717e0b562d4f0c3faac63bb07454ec7cf015eb2e389e84de94d794"
+  },
+  {
+   "dir": "untitled__148",
+   "title": "Untitled",
+   "pen_id": "EaVMMBQ",
+   "url": "https://codepen.io/dennismchristie222/pen/EaVMMBQ",
+   "src_sha256": "4f87453d950771ac779b5dae517ee63a9ea9cc60d726a184a21fd483ad9f8dd0"
+  },
+  {
+   "dir": "untitled__150",
+   "title": "Untitled",
+   "pen_id": "LEpaeVM",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpaeVM",
+   "src_sha256": "560021469c19594876e3c6808550507af63d6eea86edb2e18db0e4088e312c6e"
+  },
+  {
+   "dir": "untitled__151",
+   "title": "Untitled",
+   "pen_id": "KwdEmRY",
+   "url": "https://codepen.io/dennismchristie222/pen/KwdEmRY",
+   "src_sha256": "c6678b28857a592f60e5e1135548e762edc82f36a470d8f48d8626a34d5e4cc4"
+  },
+  {
+   "dir": "untitled__152",
+   "title": "Untitled",
+   "pen_id": "pvjYNeG",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjYNeG",
+   "src_sha256": "a2a7f3cd5ce1571a512efc9150d0f2fd7d95841b31bbb794f6032bb66e97f6e5"
+  },
+  {
+   "dir": "untitled__153",
+   "title": "Untitled",
+   "pen_id": "NPGJRvj",
+   "url": "https://codepen.io/dennismchristie222/pen/NPGJRvj",
+   "src_sha256": "2f768a7b601dd386d30db91c422e35a6672c20a0749be21c29066c61db913103"
+  },
+  {
+   "dir": "untitled__154",
+   "title": "Untitled",
+   "pen_id": "azvMmmQ",
+   "url": "https://codepen.io/dennismchristie222/pen/azvMmmQ",
+   "src_sha256": "788ff30c0fb037ac23fdc641345fc3291583c3b2f03cccae20f49240f132c2c0"
+  },
+  {
+   "dir": "untitled__155",
+   "title": "Untitled",
+   "pen_id": "pvjYEbW",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjYEbW",
+   "src_sha256": "6a4e50dda15318ba89c922cfb8951c8c648015061a728275a7b291d6b40bb477"
+  },
+  {
+   "dir": "untitled__156",
+   "title": "Untitled",
+   "pen_id": "ZYbPpbv",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbPpbv",
+   "src_sha256": "dd9b0f667491ee0df63fdba4eb278341714ab4149c8daae013353c4da911772f"
+  },
+  {
+   "dir": "untitled__157",
+   "title": "Untitled",
+   "pen_id": "zxvbKxa",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbKxa",
+   "src_sha256": "a71cf95e61e622da8ddfcaabc0496909b228d949a0c6c4ef93921cebf9f69fa5"
+  },
+  {
+   "dir": "untitled__158",
+   "title": "Untitled",
+   "pen_id": "ByobLBj",
+   "url": "https://codepen.io/dennismchristie222/pen/ByobLBj",
+   "src_sha256": "7f1fe180ad48b01924f93395acae1d5a5f976d5c4faa63c775e236bef418ed9f"
+  },
+  {
+   "dir": "untitled__159",
+   "title": "Untitled",
+   "pen_id": "XJmGKzg",
+   "url": "https://codepen.io/dennismchristie222/pen/XJmGKzg",
+   "src_sha256": "834c7f4a2bdabb0369627bec09b80156e8e7c0ba2ecbea02556798f89837b140"
+  },
+  {
+   "dir": "untitled__16",
+   "title": "Untitled",
+   "pen_id": "NPrYmgg",
+   "url": "https://codepen.io/dennismchristie222/pen/NPrYmgg",
+   "src_sha256": "1e190dabc9d97370c1d2e529ab2fb0a64034f3846f14b3159d277ae10976ceca"
+  },
+  {
+   "dir": "untitled__160",
+   "title": "Untitled",
+   "pen_id": "gbaEMRE",
+   "url": "https://codepen.io/dennismchristie222/pen/gbaEMRE",
+   "src_sha256": "0fc5135b926530964258a450194298dc63a0dc07eb6b05bf1ce0072857851456"
+  },
+  {
+   "dir": "untitled__161",
+   "title": "Untitled",
+   "pen_id": "LEpaNaL",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpaNaL",
+   "src_sha256": "ca1d164542d2f5af312a95bbd9be102b6a933004b3bf970315cbadfe2b653586"
+  },
+  {
+   "dir": "untitled__162",
+   "title": "Untitled",
+   "pen_id": "myeoPjX",
+   "url": "https://codepen.io/dennismchristie222/pen/myeoPjX",
+   "src_sha256": "ac122041cd494fd5a3a7d85bc509d8c151eec2e834b5d5695ad0abc8137fb8ae"
+  },
+  {
+   "dir": "untitled__163",
+   "title": "Untitled",
+   "pen_id": "MYaxyXg",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaxyXg",
+   "src_sha256": "dcb4fb002583adbb4007be7f59b06c6082258e454947d4f72f2ae90e8c6dd988"
+  },
+  {
+   "dir": "untitled__164",
+   "title": "Untitled",
+   "pen_id": "pvjYyam",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjYyam",
+   "src_sha256": "2e2d811fa619d37c89f1f72b93fb787300afb1cd154a5669904e417d8e3efb74"
+  },
+  {
+   "dir": "untitled__165",
+   "title": "Untitled",
+   "pen_id": "ZYbPQjq",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbPQjq",
+   "src_sha256": "072366db99b283c174344b9361623d65a114cd5721e18b189f942c4a69060d3d"
+  },
+  {
+   "dir": "untitled__166",
+   "title": "Untitled",
+   "pen_id": "ogjVbdN",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjVbdN",
+   "src_sha256": "475ac13fbba703e3dea854c8a990332af073173f0276c6638587d4dcf4d58472"
+  },
+  {
+   "dir": "untitled__167",
+   "title": "Untitled",
+   "pen_id": "QwjoyQO",
+   "url": "https://codepen.io/dennismchristie222/pen/QwjoyQO",
+   "src_sha256": "e5cb1c62fff30c407a87912c87e008597d54cda31cdd554f6c34d58c02bfbce4"
+  },
+  {
+   "dir": "untitled__168",
+   "title": "Untitled",
+   "pen_id": "Byobjdp",
+   "url": "https://codepen.io/dennismchristie222/pen/Byobjdp",
+   "src_sha256": "d45fad6b56b032937ff0433d341d8340e75f71743b61eab9b157724f63d40aaa"
+  },
+  {
+   "dir": "untitled__169",
+   "title": "Untitled",
+   "pen_id": "yyYweXv",
+   "url": "https://codepen.io/dennismchristie222/pen/yyYweXv",
+   "src_sha256": "07d444e74ac61feeceb48bf1b3b456bf979c694fd59621c07ce24ebc2e875ce7"
+  },
+  {
+   "dir": "untitled__170",
+   "title": "Untitled",
+   "pen_id": "VYvReKo",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvReKo",
+   "src_sha256": "9ad550c908585031827155bfe0eb30331a071f261e8d2c0c75b3ce6b1c8e77de"
+  },
+  {
+   "dir": "untitled__171",
+   "title": "Untitled",
+   "pen_id": "gbaEPOb",
+   "url": "https://codepen.io/dennismchristie222/pen/gbaEPOb",
+   "src_sha256": "91a90718cc527d71bcb547ebffc1237e895d3fc9f17b3270960c7a5aa4343322"
+  },
+  {
+   "dir": "untitled__172",
+   "title": "Untitled",
+   "pen_id": "YPygyBg",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygyBg",
+   "src_sha256": "36d1a1e0c16baeceafc4b4bc65183f6d933a92bfca1e7d10faeecdfa338a773f"
+  },
+  {
+   "dir": "untitled__173",
+   "title": "Untitled",
+   "pen_id": "MYaxaga",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaxaga",
+   "src_sha256": "ba5e1bb3bb4c4f453ee9b65c31b54efc162f814e6c1687b2dafc38c012b296fc"
+  },
+  {
+   "dir": "untitled__174",
+   "title": "Untitled",
+   "pen_id": "EaVMjMN",
+   "url": "https://codepen.io/dennismchristie222/pen/EaVMjMN",
+   "src_sha256": "79b008d12b336229b3fd59561ad381d33df504c0909b2d45887c4b6ee1488c95"
+  },
+  {
+   "dir": "untitled__175",
+   "title": "Untitled",
+   "pen_id": "QwjobYR",
+   "url": "https://codepen.io/dennismchristie222/pen/QwjobYR",
+   "src_sha256": "fb9c85a4df65be331795bdbe559e7854996b97ed9b92dcfdfd776dfd5c898cca"
+  },
+  {
+   "dir": "untitled__176",
+   "title": "Untitled",
+   "pen_id": "ogjVXpZ",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjVXpZ",
+   "src_sha256": "4ab1bc086aa8abece499727d28bf402ebf650808868bdac785bba57e56215a34"
+  },
+  {
+   "dir": "untitled__177",
+   "title": "Untitled",
+   "pen_id": "vENPOgZ",
+   "url": "https://codepen.io/dennismchristie222/pen/vENPOgZ",
+   "src_sha256": "8f05fb3120b73e9cd4c95b17c8de991a16b5ef28cccb2ef1c18b6ea8a73e9a22"
+  },
+  {
+   "dir": "untitled__178",
+   "title": "Untitled",
+   "pen_id": "XJmGbJL",
+   "url": "https://codepen.io/dennismchristie222/pen/XJmGbJL",
+   "src_sha256": "9aa79585f53459f8fe384a9cc545f8af38393ffaae5afe59077bde7824d83d2a"
+  },
+  {
+   "dir": "untitled__179",
+   "title": "Untitled",
+   "pen_id": "jEbJPNp",
+   "url": "https://codepen.io/dennismchristie222/pen/jEbJPNp",
+   "src_sha256": "12df948227de787db931e9146c42d274fec4c7b71848d463a755adeccd039fa4"
+  },
+  {
+   "dir": "untitled__18",
+   "title": "Untitled",
+   "pen_id": "gbMeLxK",
+   "url": "https://codepen.io/dennismchristie222/pen/gbMeLxK",
+   "src_sha256": "22cf07111b628a4cf900e374f4899f636f5c142a126068091f32f01744cd9b2d"
+  },
+  {
+   "dir": "untitled__180",
+   "title": "Untitled",
+   "pen_id": "VYvRLZj",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvRLZj",
+   "src_sha256": "129eff121e71c8e0bd35f91ac02006e7c9c39eca9a1838680888581cf156ce2f"
+  },
+  {
+   "dir": "untitled__181",
+   "title": "Untitled",
+   "pen_id": "zxvbxVV",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbxVV",
+   "src_sha256": "debd3d279dc4819071b6def75024def220f792cdb070da34afd9cb77531e2d12"
+  },
+  {
+   "dir": "untitled__182",
+   "title": "Untitled",
+   "pen_id": "RNWdNmo",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWdNmo",
+   "src_sha256": "c31eec48d517258e176617aefd1574893639a8a4bf47db9bd10d8a27381562a5"
+  },
+  {
+   "dir": "untitled__183",
+   "title": "Untitled",
+   "pen_id": "XJmGJJq",
+   "url": "https://codepen.io/dennismchristie222/pen/XJmGJJq",
+   "src_sha256": "8efd33091667e409ec5745c07889b8efbb90e46457aa7c3b2fa2b242673b399f"
+  },
+  {
+   "dir": "untitled__184",
+   "title": "Untitled",
+   "pen_id": "zxvbOMB",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbOMB",
+   "src_sha256": "04ede95a99df5d9fa00326d578875edcbe0b187a2f8d07eea576ce43c6850f49"
+  },
+  {
+   "dir": "untitled__185",
+   "title": "Untitled",
+   "pen_id": "MYaxgzY",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaxgzY",
+   "src_sha256": "cdd0d6db0124e0fc7ea8e27edd4912931437979cd97db6cf93be2b7c476de63c"
+  },
+  {
+   "dir": "untitled__186",
+   "title": "Untitled",
+   "pen_id": "dPYrbqz",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYrbqz",
+   "src_sha256": "f33b5df708a1b81fb6a14d3c05df946a17824d438f91d6bc36f49e0326d1ea8b"
+  },
+  {
+   "dir": "untitled__187",
+   "title": "Untitled",
+   "pen_id": "ogjVvpZ",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjVvpZ",
+   "src_sha256": "22ea1c64283c15fa22ea4d42e328f2823a57bcb232785ee1d427152ad03deddb"
+  },
+  {
+   "dir": "untitled__188",
+   "title": "Untitled",
+   "pen_id": "JoYmOvP",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYmOvP",
+   "src_sha256": "918ac57cbc58f1652cd760f222e748aa14735b41bc0af8e460a2a35de972f96d"
+  },
+  {
+   "dir": "untitled__189",
+   "title": "Untitled",
+   "pen_id": "pvyYNrV",
+   "url": "https://codepen.io/dennismchristie222/pen/pvyYNrV/48dcecb5e6be9ac265185e47b4d4c64b",
+   "src_sha256": "6251f8029dedf243fd90e6150de428b52dd8ce8c18f36d53283045a5753433f1"
+  },
+  {
+   "dir": "untitled__19",
+   "title": "Untitled",
+   "pen_id": "qEOvwmg",
+   "url": "https://codepen.io/dennismchristie222/pen/qEOvwmg/4ae1056f937aa9dd914c47f762308cb2",
+   "src_sha256": "5b1873fcd5c5d1d67ef35baa99c03eacb40913bef0c185798417ee6cf0fa4327"
+  },
+  {
+   "dir": "untitled__190",
+   "title": "Untitled",
+   "pen_id": "wBGOogJ",
+   "url": "https://codepen.io/dennismchristie222/pen/wBGOogJ/24738340be90d5fcae6a72e6ef128d85",
+   "src_sha256": "fa151425eac876ace3151cb0f1aaf9b88e650c4bbaa53c812ecfec3e0341f612"
+  },
+  {
+   "dir": "untitled__191",
+   "title": "Untitled",
+   "pen_id": "zxBxMgp",
+   "url": "https://codepen.io/dennismchristie222/pen/zxBxMgp",
+   "src_sha256": "7e692aced1587eaa54f589cbf5dc9afff41fe48951e04b74bc409c99cbd173a8"
+  },
+  {
+   "dir": "untitled__192",
+   "title": "Untitled",
+   "pen_id": "bNpzKzM",
+   "url": "https://codepen.io/dennismchristie222/pen/bNpzKzM/77706e166f4835107538e5ba34a7d4c9",
+   "src_sha256": "9fccb17f07e6bf38d3fa5e64a099b495021a110a29ee417eabf4ccf9da9f5b7c"
+  },
+  {
+   "dir": "untitled__193",
+   "title": "Untitled",
+   "pen_id": "ZYOYaxB",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYOYaxB",
+   "src_sha256": "76b529ac247232f957016fdcecb3255ebf8842a34f1ed940b8dd02f5d36c0ac1"
+  },
+  {
+   "dir": "untitled__194",
+   "title": "Untitled",
+   "pen_id": "yyYmJdm",
+   "url": "https://codepen.io/dennismchristie222/pen/yyYmJdm/11c20f5599fd7c148473367ea965bd80",
+   "src_sha256": "2f1205608b8c9c859905c08e12a912310a913064de76ae6d36c77deb8fa9bac2"
+  },
+  {
+   "dir": "untitled__196",
+   "title": "Untitled",
+   "pen_id": "JoYgKzR",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYgKzR/7552509d80a44c00b6c2ce5f8f36ce84",
+   "src_sha256": "4dbb91681baf32a32d59d25285740dd110bcfd7586a9309f2b42ef7d8708ca67"
+  },
+  {
+   "dir": "untitled__197",
+   "title": "Untitled",
+   "pen_id": "emZexJa",
+   "url": "https://codepen.io/dennismchristie222/pen/emZexJa/abd95dc02935038f8e5920d5cd3d1049",
+   "src_sha256": "8526b46393f2a144f9d0460a8593b4fa71e51ff8ed7cb8f6afc5dfd72c4fcb72"
+  },
+  {
+   "dir": "untitled__198",
+   "title": "Untitled",
+   "pen_id": "YPWzKrE",
+   "url": "https://codepen.io/dennismchristie222/pen/YPWzKrE",
+   "src_sha256": "174e336df60e0164755ed46268b01cb420a0cd80a0e940980c9df5b2218fc8ac"
+  },
+  {
+   "dir": "untitled__199",
+   "title": "Untitled",
+   "pen_id": "QwjeEBJ",
+   "url": "https://codepen.io/dennismchristie222/pen/QwjeEBJ/07da1ce70b7dacee96ff812cacf0da0c",
+   "src_sha256": "5d0d4732ea8d7d3812cf359f209b2dd73991e77a16588c665fae40774fe07c6f"
+  },
+  {
+   "dir": "untitled__2",
+   "title": "Untitled",
+   "pen_id": "NPdYzRo",
+   "url": "https://codepen.io/dennismchristie222/pen/NPdYzRo",
+   "src_sha256": "25c8ad26d40f6eb1f427da74773e8b8ecb80f6c409454093eafec5895606c83f"
+  },
+  {
+   "dir": "untitled__20",
+   "title": "Untitled",
+   "pen_id": "azZqLYW",
+   "url": "https://codepen.io/dennismchristie222/pen/azZqLYW",
+   "src_sha256": "f07bdacb791efb5912673232923e3ba945785a5c766a934797972d250290f78c"
+  },
+  {
+   "dir": "untitled__201",
+   "title": "Untitled",
+   "pen_id": "azveZGO",
+   "url": "https://codepen.io/dennismchristie222/pen/azveZGO/eff5e73508ffe23f59e5c7eea470e562",
+   "src_sha256": "63e9881cd10aab9488721d4ce4fcb50aa2abeda22e8a81c8af606f125b28d9bc"
+  },
+  {
+   "dir": "untitled__203",
+   "title": "Untitled",
+   "pen_id": "RNazMBR",
+   "url": "https://codepen.io/dennismchristie222/pen/RNazMBR/d39cbec998e4d593cf51a87ef711ecf8",
+   "src_sha256": "fe2ceb6578a7a7b761a70974d63bd560a64613522cd8c43e17052aac3d0719e1"
+  },
+  {
+   "dir": "untitled__204",
+   "title": "Untitled",
+   "pen_id": "GgpVqqW",
+   "url": "https://codepen.io/dennismchristie222/pen/GgpVqqW/d11adbb33222c711b328e2b77d166940",
+   "src_sha256": "76a10828d36eeaa51f4991134771044308df9517f1681941a8167c06dbdfc06a"
+  },
+  {
+   "dir": "untitled__205",
+   "title": "Untitled",
+   "pen_id": "vEGqdXV",
+   "url": "https://codepen.io/dennismchristie222/pen/vEGqdXV",
+   "src_sha256": "4b62efdd402c356e9145bcbf23c90eaa1e6801c8d62f85dbe0e1b57ce28dbc3b"
+  },
+  {
+   "dir": "untitled__206",
+   "title": "Untitled",
+   "pen_id": "zxvgGNj",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvgGNj/be60731a3ef952c227148a35e1d1ac14",
+   "src_sha256": "072853a2ed23d3cf0fc2a6f0ddc784626fe2ebdeaf628509a9b3ce4ce063376f"
+  },
+  {
+   "dir": "untitled__209",
+   "title": "Untitled",
+   "pen_id": "VYeVWVr",
+   "url": "https://codepen.io/dennismchristie222/pen/VYeVWVr/00a7c984f55d715992ee04837650a6f5",
+   "src_sha256": "833cc4007c4a1e98349cdaa0b3df54954f6762af64843961ef0c9d8746681125"
+  },
+  {
+   "dir": "untitled__210",
+   "title": "Untitled",
+   "pen_id": "JoGmLbR",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGmLbR/7ca08040d64902a98ecce9d1f19ed2f8",
+   "src_sha256": "ecb9925f09c2a3ea7b35558ea75052017bbe99c12cd1bdd2a9729941c4093615"
+  },
+  {
+   "dir": "untitled__211",
+   "title": "Untitled",
+   "pen_id": "vENqVmB",
+   "url": "https://codepen.io/dennismchristie222/pen/vENqVmB/b63acbc085243e0dc9e2e7c4b708163f",
+   "src_sha256": "732d29a6ab7f79814e65565c92e3dd05a340913a4616ee5f2fa65a159daccc15"
+  },
+  {
+   "dir": "untitled__212",
+   "title": "Untitled",
+   "pen_id": "gbrNYay",
+   "url": "https://codepen.io/dennismchristie222/pen/gbrNYay",
+   "src_sha256": "c78186048a894addf7e5c32b6711aaf1fbe06a65814d6427b2e3d5b0efee46ec"
+  },
+  {
+   "dir": "untitled__213",
+   "title": "Untitled",
+   "pen_id": "azdjEza",
+   "url": "https://codepen.io/dennismchristie222/pen/azdjEza/769033c56fb29558725a54080e0fb528",
+   "src_sha256": "534fa80059d8711456cf897b6dede4c9267b178b0512e0837002138a1c91b438"
+  },
+  {
+   "dir": "untitled__214",
+   "title": "Untitled",
+   "pen_id": "YPyoOrj",
+   "url": "https://codepen.io/dennismchristie222/pen/YPyoOrj/f305791d5e371a2af68e74d1886ac9e7",
+   "src_sha256": "69c5a4632347a0f45fafbdc14d41dc9151034bd078b576a1a592eb77e3fdf1fb"
+  },
+  {
+   "dir": "untitled__215",
+   "title": "Untitled",
+   "pen_id": "PwZRwWR",
+   "url": "https://codepen.io/dennismchristie222/pen/PwZRwWR/fd4133303f047aa9661561861db5e515",
+   "src_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+   "dir": "untitled__216",
+   "title": "Untitled",
+   "pen_id": "xbZYYxP",
+   "url": "https://codepen.io/dennismchristie222/pen/xbZYYxP/8061b8d0cc613902527b4fffa125b3a3",
+   "src_sha256": "fa9c6617cdc1376644aae3410c1774cd250989e7dac12ea2d61f283da6af1312"
+  },
+  {
+   "dir": "untitled__217",
+   "title": "Untitled",
+   "pen_id": "pvgpByM",
+   "url": "https://codepen.io/dennismchristie222/pen/pvgpByM/d2ceb8dd82bdcbd58693105740c45aed",
+   "src_sha256": "f90b165670a8fb153ff2e2ac8c13f4d6a7e8a32926592c7c3801b93964271649"
+  },
+  {
+   "dir": "untitled__218",
+   "title": "Untitled",
+   "pen_id": "dPMEvzZ",
+   "url": "https://codepen.io/dennismchristie222/pen/dPMEvzZ/3755132b7afd6daceaca49968e44c75a",
+   "src_sha256": "1091430238e6b4e101362ea86c32b21cbc6293bd100a03b8144915e22366fb1b"
+  },
+  {
+   "dir": "untitled__219",
+   "title": "Untitled",
+   "pen_id": "GgpbXjY",
+   "url": "https://codepen.io/dennismchristie222/pen/GgpbXjY/e9f799fa68c7d4f7fa30fa2441dc229c",
+   "src_sha256": "cc59c075becfc4b575e603fab8b7d5187a66f6edeb552383f71aec0215d05288"
+  },
+  {
+   "dir": "untitled__22",
+   "title": "Untitled",
+   "pen_id": "yyJvzKY",
+   "url": "https://codepen.io/dennismchristie222/pen/yyJvzKY",
+   "src_sha256": "b706e2b1741a9cfd32e3f0d30274e900dd54132d89aa3dc8c0d99bccdb182aec"
+  },
+  {
+   "dir": "untitled__220",
+   "title": "Untitled",
+   "pen_id": "OPMzdML",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMzdML/2dc2c52fbf27635ccb6babb1419df66a",
+   "src_sha256": "e092f1a504d07b94917c95f6f462b8a6852683d0f179bb62cf0b8c9975afd7b0"
+  },
+  {
+   "dir": "untitled__221",
+   "title": "Untitled",
+   "pen_id": "pvjXOoz",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjXOoz/253658362ae5202f163ff82b754520c7",
+   "src_sha256": "cbad8fe4ecd2f110b3c9a14a799dbff734d74fb0108982ce56d9b0d022862e69"
+  },
+  {
+   "dir": "untitled__222",
+   "title": "Untitled",
+   "pen_id": "bNEazdd",
+   "url": "https://codepen.io/dennismchristie222/pen/bNEazdd/4b4266b632ccb76e0cef7729e3b14eaf",
+   "src_sha256": "30e3cbf97cd97dda8c5bab6ccde89875505c7709b3c62055ace740c5605062bf"
+  },
+  {
+   "dir": "untitled__223",
+   "title": "Untitled",
+   "pen_id": "OPNYpNo",
+   "url": "https://codepen.io/dennismchristie222/pen/OPNYpNo/bc746fa8a278c0c14d6a7e468cf51fad",
+   "src_sha256": "71ac3da03b4c9ac25f142b48730c390c24a1482c9979188313d59e952a6c7be9"
+  },
+  {
+   "dir": "untitled__224",
+   "title": "Untitled",
+   "pen_id": "JoYQaPW",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYQaPW/9997cd4cd3c7ede8a74457ba13f2777b",
+   "src_sha256": "fd173f3ec1a7ac6e44d72b15ad90612e7e26eae0aa536333d737f11423b8d9b3"
+  },
+  {
+   "dir": "untitled__225",
+   "title": "Untitled",
+   "pen_id": "gbPoZVJ",
+   "url": "https://codepen.io/dennismchristie222/pen/gbPoZVJ/794f88731f08021620e7bb95457cd177",
+   "src_sha256": "464a749a9113051de8bd638088f5a08d36629f45c5d6b5553ba534913260ac3f"
+  },
+  {
+   "dir": "untitled__226",
+   "title": "Untitled",
+   "pen_id": "ogbpMwb",
+   "url": "https://codepen.io/dennismchristie222/pen/ogbpMwb/771784fd6c6e57956b1e747095e27e87",
+   "src_sha256": "29a70163772d3822481a88c84cd9aadfda8a9c5b769323bde8b6e69d63f32478"
+  },
+  {
+   "dir": "untitled__227",
+   "title": "Untitled",
+   "pen_id": "dPYBjLz",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYBjLz/9e90e69a81df8eb72b2df4649d2f33aa",
+   "src_sha256": "aa8abee6498e9d549a4bc9db261c5968ffdc56b12cf51f40aea4beb1f2115db9"
+  },
+  {
+   "dir": "untitled__229",
+   "title": "Untitled",
+   "pen_id": "MYKrBmZ",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKrBmZ/76cd940cd9221a150d6c3b88e6fd75d4",
+   "src_sha256": "fbc7f202b98abaf255bc283af8d40b720e8e893f215334021376da6c4ac9e10f"
+  },
+  {
+   "dir": "untitled__231",
+   "title": "Untitled",
+   "pen_id": "OPMzwPp",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMzwPp/c1e0a660c522f5057e35ca8686739606",
+   "src_sha256": "09460f25eba0349439e742e82e577a766cd1cc7c73cb8895a87a132c75d3dfd6"
+  },
+  {
+   "dir": "untitled__232",
+   "title": "Untitled",
+   "pen_id": "ogxRZvZ",
+   "url": "https://codepen.io/dennismchristie222/pen/ogxRZvZ/8024cb0dbeb2ef625bfe1f87f36c74e5",
+   "src_sha256": "cd347db7e27f79efbbe6b9a8d595138767a332f2d070dd9d7f5acdc48e184e59"
+  },
+  {
+   "dir": "untitled__233",
+   "title": "Untitled",
+   "pen_id": "QwjXBBY",
+   "url": "https://codepen.io/dennismchristie222/pen/QwjXBBY/69f5731bbb5000568ccc420cee4170f0",
+   "src_sha256": "c850c1857648d6d610530488592392f3e9cf70b4f84e42e348e9baf1425cc892"
+  },
+  {
+   "dir": "untitled__234",
+   "title": "Untitled",
+   "pen_id": "WbrdyPO",
+   "url": "https://codepen.io/dennismchristie222/pen/WbrdyPO/40c47f6831d5439af70881af8ba7746e",
+   "src_sha256": "74c6ba01a253bfa57a4fb90bc0ad05d7a79c64f39d9148772138ea060a9dd549"
+  },
+  {
+   "dir": "untitled__235",
+   "title": "Untitled",
+   "pen_id": "RNWzBJL",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWzBJL/479cd6d1b558b544d5f951533e7b814d",
+   "src_sha256": "07299f16c557abac1ebf90795f5403659abde01b8f131ac106ec97f1b1e8270d"
+  },
+  {
+   "dir": "untitled__236",
+   "title": "Untitled",
+   "pen_id": "ZYWPBmw",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYWPBmw/5cf6ff75c5b47c0586b810ee2566de2f",
+   "src_sha256": "c4571f177ce6744d65d37ade222714f2d2d201de082c543d9437dd36cc44d93b"
+  },
+  {
+   "dir": "untitled__237",
+   "title": "Untitled",
+   "pen_id": "KwdjRgw",
+   "url": "https://codepen.io/dennismchristie222/pen/KwdjRgw/8c17940c1b92d94ff0c19106a293ecd8",
+   "src_sha256": "950ac7de10707bdead715c996c627cbc0eb32ea372bb7f53581318260be3a485"
+  },
+  {
+   "dir": "untitled__238",
+   "title": "Untitled",
+   "pen_id": "VYeydgZ",
+   "url": "https://codepen.io/dennismchristie222/pen/VYeydgZ/2f852dc6a4b5a75fc55cf958c46e30eb",
+   "src_sha256": "4febf65087c1db83aa49f552c4a0cc3c404b35fc3f5724a6389e586fab8f2de6"
+  },
+  {
+   "dir": "untitled__24",
+   "title": "Untitled",
+   "pen_id": "KwMQvQG",
+   "url": "https://codepen.io/dennismchristie222/pen/KwMQvQG",
+   "src_sha256": "4cb13359c38855b24a9bade10d942fd989d1d421e5b766c3d08f4372f7bd84b6"
+  },
+  {
+   "dir": "untitled__240",
+   "title": "Untitled",
+   "pen_id": "azdEKJK",
+   "url": "https://codepen.io/dennismchristie222/pen/azdEKJK/978503f14315aae9a7d8ac0cce8d58bd",
+   "src_sha256": "f86a13759780663f701ba570de7bfdbe2d1b18e4e9d0397311884261e35751fd"
+  },
+  {
+   "dir": "untitled__243",
+   "title": "Untitled",
+   "pen_id": "azdEKpK",
+   "url": "https://codepen.io/dennismchristie222/pen/azdEKpK/9b2e50427d37430b09270c059c6619a0",
+   "src_sha256": "813af371ee925af52eb5f7536d490ec452965394df3daeed3573ceab6d345e31"
+  },
+  {
+   "dir": "untitled__246",
+   "title": "Untitled",
+   "pen_id": "JoGMZba",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGMZba/39973b1d32df289fc0daf811f5adc926",
+   "src_sha256": "d1c7ee9c0ef32fb6232955c27b022a189fa7eb3737335fb5973f5c175c5f893f"
+  },
+  {
+   "dir": "untitled__248",
+   "title": "Untitled",
+   "pen_id": "ogbpyzQ",
+   "url": "https://codepen.io/dennismchristie222/pen/ogbpyzQ/6320410c364ab024d1c5200d0ca7b0d7",
+   "src_sha256": "3049c4108f7f0cc2201c9a5918eb487f79dc092b419776f35e63dda643205a63"
+  },
+  {
+   "dir": "untitled__249",
+   "title": "Untitled",
+   "pen_id": "RNWzQBr",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWzQBr/5bbfd210f6660e20fa7991a0a107bb67",
+   "src_sha256": "9f317be804b733417ee7949da1a1c58d3a46039e5baa55de71f78431423f4cfe"
+  },
+  {
+   "dir": "untitled__25",
+   "title": "Untitled",
+   "pen_id": "YPWeZJZ",
+   "url": "https://codepen.io/dennismchristie222/pen/YPWeZJZ",
+   "src_sha256": "c633f64c9ee1eab04deff896f957b2e074445e8d50c87ce2920ae636e1956ac4"
+  },
+  {
+   "dir": "untitled__250",
+   "title": "Untitled",
+   "pen_id": "QwyaxEK",
+   "url": "https://codepen.io/dennismchristie222/pen/QwyaxEK/c968862384c5081bccc865380490b251",
+   "src_sha256": "0e787647e958f5dc504484664fd4cd7e43a2b28090850bb40a75acc43a70cc07"
+  },
+  {
+   "dir": "untitled__252",
+   "title": "Untitled",
+   "pen_id": "vENqWyx",
+   "url": "https://codepen.io/dennismchristie222/pen/vENqWyx/f91b6658c0eeca623d9403ec1a44e918",
+   "src_sha256": "f480e29d5030028f92ab875d42b8d6e0b1d43d8445d95ab380a4994029112000"
+  },
+  {
+   "dir": "untitled__253",
+   "title": "Untitled",
+   "pen_id": "MYaMOyL",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaMOyL/60b44330013d13065ee25d662685bc25",
+   "src_sha256": "00a6ff72aa0a111f82dd3da78db423c90a39f3c818660af79f0c13bf000563d6"
+  },
+  {
+   "dir": "untitled__254",
+   "title": "Untitled",
+   "pen_id": "RNWzLER",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWzLER/cb5f2152cfd13c6b0b16f9936b566d8c",
+   "src_sha256": "b9d9ddb13670a9421a051a0f40382f45fbe640c781885698511f06b9114ecf13"
+  },
+  {
+   "dir": "untitled__255",
+   "title": "Untitled",
+   "pen_id": "MYKroEx",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKroEx/ad0a7d53fe6753b5dbc4a72e9de238a0",
+   "src_sha256": "504da58b6eb1a6d034ff42b723244425a177f131d95e8f0be6a7c92edd33ae4e"
+  },
+  {
+   "dir": "untitled__257",
+   "title": "Untitled",
+   "pen_id": "KwVZqvG",
+   "url": "https://codepen.io/dennismchristie222/pen/KwVZqvG/2365a010517053d1db911c5c6c6026f1",
+   "src_sha256": "af8c997b7f5cfa6e796244b1acd40d4afc5b4d37ca197dd8bb44c73fbd8634b0"
+  },
+  {
+   "dir": "untitled__258",
+   "title": "Untitled",
+   "pen_id": "azvgLKM",
+   "url": "https://codepen.io/dennismchristie222/pen/azvgLKM/44cb1bcbc34c85728dca98e0317eff88",
+   "src_sha256": "daba58b2cfebecf29ef15291e009334fe7e988c5fc5b25d3b42cd19c881813ac"
+  },
+  {
+   "dir": "untitled__259",
+   "title": "Untitled",
+   "pen_id": "qEbpjjO",
+   "url": "https://codepen.io/dennismchristie222/pen/qEbpjjO/61a10bce87a9cebc76193b056a65f021",
+   "src_sha256": "af68b3196b44a9ea7210ae6a6f93ebe1913f29af8c35a4b571d3c5cb917df406"
+  },
+  {
+   "dir": "untitled__260",
+   "title": "Untitled",
+   "pen_id": "EaVBvJE",
+   "url": "https://codepen.io/dennismchristie222/pen/EaVBvJE/f4ca93a5199aa552fc194d8615e0ebf3",
+   "src_sha256": "6542097ce9366c87e9e71ae83b24c4a63efaf3a4fb2cc8262e6f9d730e8af899"
+  },
+  {
+   "dir": "untitled__261",
+   "title": "Untitled",
+   "pen_id": "ogbpZyd",
+   "url": "https://codepen.io/dennismchristie222/pen/ogbpZyd/7bb7e7f238c568b4180938c4c28bbdd2",
+   "src_sha256": "22b6bc3fcb00c74e71f7df82b10b1c3dbd4d8020824b1003375298d3fd278448"
+  },
+  {
+   "dir": "untitled__262",
+   "title": "Untitled",
+   "pen_id": "QwNYBvP",
+   "url": "https://codepen.io/dennismchristie222/pen/QwNYBvP",
+   "src_sha256": "10dc7227526b1417dae2d76886c8889cbd4d03e181004950f28ff583723c456e"
+  },
+  {
+   "dir": "untitled__263",
+   "title": "Untitled",
+   "pen_id": "VYvJpax",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvJpax/0149cedf7b3079b421c823fcc9fef1bc",
+   "src_sha256": "9804e6a969ff5e3da9b931f662461abf29a975935c19f3a47e82892c0b386d60"
+  },
+  {
+   "dir": "untitled__264",
+   "title": "Untitled",
+   "pen_id": "QwyapOW",
+   "url": "https://codepen.io/dennismchristie222/pen/QwyapOW/0016063ec09c007dfcab34e4bb0fb6e3",
+   "src_sha256": "7b658bd41e8b7c130a2abf2fa31aac455373a4098a0a1aa721448e08c9434581"
+  },
+  {
+   "dir": "untitled__265",
+   "title": "Untitled",
+   "pen_id": "jEWYBrg",
+   "url": "https://codepen.io/dennismchristie222/pen/jEWYBrg/e6848ac59560aa3132f5b1730abd6d33",
+   "src_sha256": "3c5b66af1e201a2769bda8542dc61d3199b24baf18590640dd2a49d03715e58c"
+  },
+  {
+   "dir": "untitled__266",
+   "title": "Untitled",
+   "pen_id": "empoeov",
+   "url": "https://codepen.io/dennismchristie222/pen/empoeov/8569a7184cc7f55ec347aada5329f107",
+   "src_sha256": "3525eab2eb21ed3e4af968bd108c2b5bdaf6c8c65abd1eb5ab920d7f9319a4be"
+  },
+  {
+   "dir": "untitled__267",
+   "title": "Untitled",
+   "pen_id": "WbrdpQW",
+   "url": "https://codepen.io/dennismchristie222/pen/WbrdpQW/2f15fa74fdde128dffd5332f50dcac9b",
+   "src_sha256": "a065d3acf880945bf89cdab0c9a2baed59804dda59e21ec034d06e51a30aac11"
+  },
+  {
+   "dir": "untitled__269",
+   "title": "Untitled",
+   "pen_id": "raObYRm",
+   "url": "https://codepen.io/dennismchristie222/pen/raObYRm/0bc91b45f750eee47577ce2428480a57",
+   "src_sha256": "1173a0fb2b6cbda93fe8a3cda3051aa60954cee29bfce362e0154f84ba7f502b"
+  },
+  {
+   "dir": "untitled__27",
+   "title": "Untitled",
+   "pen_id": "jEraavK",
+   "url": "https://codepen.io/dennismchristie222/pen/jEraavK",
+   "src_sha256": "963c95b753a059fc2d5865e9e8e66c670bc6a600fc4f35e6a485dbd2daa4f4cd"
+  },
+  {
+   "dir": "untitled__270",
+   "title": "Untitled",
+   "pen_id": "xbZpRpm",
+   "url": "https://codepen.io/dennismchristie222/pen/xbZpRpm/9c2df3525b83bbd74e2368df61f099b2",
+   "src_sha256": "99432edd1c0ac92914ee39d4f150a35f431150ac80e4a4229ad3b651e82a5ec5"
+  },
+  {
+   "dir": "untitled__271",
+   "title": "Untitled",
+   "pen_id": "azNXKLe",
+   "url": "https://codepen.io/dennismchristie222/pen/azNXKLe",
+   "src_sha256": "6144293652019d6e3adbba2039b62cf21195674946665a006ea6bdd6e1d3b17d"
+  },
+  {
+   "dir": "untitled__272",
+   "title": "Untitled",
+   "pen_id": "LEpvOyj",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpvOyj/eed283e86d7894a8e16cc28fbcb3c392",
+   "src_sha256": "a61b2da94d46a4e13d05574459dda7c58b1616c53b02315f41843137567eea76"
+  },
+  {
+   "dir": "untitled__273",
+   "title": "Untitled",
+   "pen_id": "pvgpEKy",
+   "url": "https://codepen.io/dennismchristie222/pen/pvgpEKy/f6f0813c0a473ae24d7d984a8b840bc3",
+   "src_sha256": "363e76fcacc06c1ee5ba630f7a488c953b2b2b284a5236f6f85686e42ed7d188"
+  },
+  {
+   "dir": "untitled__274",
+   "title": "Untitled",
+   "pen_id": "jEWYMzP",
+   "url": "https://codepen.io/dennismchristie222/pen/jEWYMzP/659bc7f250a9e20c4aad99324eceb911",
+   "src_sha256": "0902c852b9da750504d9621f88ecd1e4b0ce8c1b3d7c3877692ce21d0e08dfc7"
+  },
+  {
+   "dir": "untitled__275",
+   "title": "Untitled",
+   "pen_id": "zxqejmL",
+   "url": "https://codepen.io/dennismchristie222/pen/zxqejmL",
+   "src_sha256": "b94aa45d90d9e74ed7b09baf039bbbf5f1d03b176b30ab66b2a302eb2211c279"
+  },
+  {
+   "dir": "untitled__276",
+   "title": "Untitled",
+   "pen_id": "WbrdGMN",
+   "url": "https://codepen.io/dennismchristie222/pen/WbrdGMN/4321944772f47910ed3ef7e4fa32dc86",
+   "src_sha256": "d64b567e3e6da30d423947c47c291c0f4b0556ca5e1cc4ec98b734777c898bdc"
+  },
+  {
+   "dir": "untitled__277",
+   "title": "Untitled",
+   "pen_id": "ByjJLJe",
+   "url": "https://codepen.io/dennismchristie222/pen/ByjJLJe/e1dfc58343ecbd46ac7cb8dbe3360941",
+   "src_sha256": "0daecfb80080b168885fc9cbbae96b3d765dffae71f0f983b1e43fb96dca2bfc"
+  },
+  {
+   "dir": "untitled__278",
+   "title": "Untitled",
+   "pen_id": "ZYbZaeb",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbZaeb/1777adfdcd9372fa0422e09c434209a1",
+   "src_sha256": "b9b2a444371338f7c2cb92ec160f08d1d737bccf56dcc0aad64c71bc5788b933"
+  },
+  {
+   "dir": "untitled__279",
+   "title": "Untitled",
+   "pen_id": "VYeyKMx",
+   "url": "https://codepen.io/dennismchristie222/pen/VYeyKMx/354c2942d5292295b2e37cc7183b4235",
+   "src_sha256": "a9e8f630341982b2ac3cf4c1f64efb91412920dfd1c876143c31e51dab2fc3d5"
+  },
+  {
+   "dir": "untitled__28",
+   "title": "Untitled",
+   "pen_id": "bNVZvBP",
+   "url": "https://codepen.io/dennismchristie222/pen/bNVZvBP/9f988d5666fe358bae14601855d20695",
+   "src_sha256": "6d15ccaa2947a049b34140d7cbc77eb87f3f99456358261e6eeabc1fd2646cf0"
+  },
+  {
+   "dir": "untitled__280",
+   "title": "Untitled",
+   "pen_id": "dPYLVvG",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYLVvG/c4925d54a9806639aa826eb7cb2fefe3",
+   "src_sha256": "75804eb9c6de8f2b16b633f11330513fa83fd3703dbfc54edaa70e649dcff59d"
+  },
+  {
+   "dir": "untitled__281",
+   "title": "Untitled",
+   "pen_id": "bNVJowY",
+   "url": "https://codepen.io/dennismchristie222/pen/bNVJowY/560e2c2cf6ab63f0b2ea4cc1b3555275",
+   "src_sha256": "9a3f70993ebbbb7ca1c0ffba978204ef1d14a2ab0344e00938b79b0c9765347c"
+  },
+  {
+   "dir": "untitled__282",
+   "title": "Untitled",
+   "pen_id": "OPMzRjq",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMzRjq/9defaea942eda606f0b7952d7155817e",
+   "src_sha256": "998c2a04b38d262916989133eb7ec35471cd612a85f5a15362c7472dcc7eb35b"
+  },
+  {
+   "dir": "untitled__283",
+   "title": "Untitled",
+   "pen_id": "YPyMNoR",
+   "url": "https://codepen.io/dennismchristie222/pen/YPyMNoR/95ac229707e9facc95c4bfd89d1d04ed",
+   "src_sha256": "bc18b77291a29f7a4e6b18f535cd957c7b003a2ed20c10899c5bf00d89d8d812"
+  },
+  {
+   "dir": "untitled__284",
+   "title": "Untitled",
+   "pen_id": "emJydEd",
+   "url": "https://codepen.io/dennismchristie222/pen/emJydEd/a918cfe719c5f6bd148b5924f58f8162",
+   "src_sha256": "016e0bfddb4119c38467f8334f771b1bfa0ce148e37fb89a7aa6eb2cab5255c3"
+  },
+  {
+   "dir": "untitled__285",
+   "title": "Untitled",
+   "pen_id": "WbQWGgO",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQWGgO/9a905ebf8d8135fcf16d97afb654e26b",
+   "src_sha256": "3cdd7cf0f641bea56c2f990b12e9caff51ea24a590fff513cfb7cf803d8e71ba"
+  },
+  {
+   "dir": "untitled__286",
+   "title": "Untitled",
+   "pen_id": "myegddx",
+   "url": "https://codepen.io/dennismchristie222/pen/myegddx/bdf6396a77cb19b7082ccc116ccc2e6d",
+   "src_sha256": "36a7e218e3091a94cfbe5e0633ea05b50e84fb77eae0b96a0aa3463d90f44246"
+  },
+  {
+   "dir": "untitled__287",
+   "title": "Untitled",
+   "pen_id": "RNrxGVB",
+   "url": "https://codepen.io/dennismchristie222/pen/RNrxGVB/bbff96403bcdade890c32b2cbf85ce54",
+   "src_sha256": "f3c467867bf4e527fa05c55a0319ff6041d035da8e666d56e3a5b952c3c86c6e"
+  },
+  {
+   "dir": "untitled__288",
+   "title": "Untitled",
+   "pen_id": "zxvbgZa",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbgZa/42e4bc955b56b36a2373d0847fafbac4",
+   "src_sha256": "789a7484df8739e1ce8ce903d0c80bffa264eb37719bd1075b9a6c44b4aa6a61"
+  },
+  {
+   "dir": "untitled__289",
+   "title": "Untitled",
+   "pen_id": "ogbpzWp",
+   "url": "https://codepen.io/dennismchristie222/pen/ogbpzWp/13ac400e09ea3a911a4997d9bf147060",
+   "src_sha256": "60ff9c091adf6a1aa20e21d8100e2f33702cb25b968a652b25b3d30c0789e5fd"
+  },
+  {
+   "dir": "untitled__29",
+   "title": "Untitled",
+   "pen_id": "wBWWXrv",
+   "url": "https://codepen.io/dennismchristie222/pen/wBWWXrv",
+   "src_sha256": "a0a71f6ecfa543b79680a06ead769b3dc837ca029a642955721d618625e4aae4"
+  },
+  {
+   "dir": "untitled__290",
+   "title": "Untitled",
+   "pen_id": "ogjVKYm",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjVKYm/a003f5306b518a8fed535a97f91dde7b",
+   "src_sha256": "371ed660e539696cd27aee9c055eea5012a5f0bc8fe6bcfb64f9598df6dd4fb7"
+  },
+  {
+   "dir": "untitled__291",
+   "title": "Untitled",
+   "pen_id": "ZYQvGKr",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYQvGKr/9ec560dedab28eedfb204e2ac1014780",
+   "src_sha256": "028ddac6f327ec78adf266b3fc25e5fa22a905530649216d8a15294350beda17"
+  },
+  {
+   "dir": "untitled__292",
+   "title": "Untitled",
+   "pen_id": "EaVMqyR",
+   "url": "https://codepen.io/dennismchristie222/pen/EaVMqyR/99f55a938574589f082495ddb41f3df3",
+   "src_sha256": "e9d02beba03cd77d8d98c93090992a2557ccf9afc95d53d3143a7db19c691dca"
+  },
+  {
+   "dir": "untitled__293",
+   "title": "Untitled",
+   "pen_id": "raxpVBY",
+   "url": "https://codepen.io/dennismchristie222/pen/raxpVBY/4e7393e9993b12e37293d833318ee1dc",
+   "src_sha256": "c5eaa50197d36f1a6ec2c52c9a395b86d7e098fc2af2763316d27ca35affb7b9"
+  },
+  {
+   "dir": "untitled__294",
+   "title": "Untitled",
+   "pen_id": "wBKOVWM",
+   "url": "https://codepen.io/dennismchristie222/pen/wBKOVWM/a2371589d8898affac8fa18cfb04f54f",
+   "src_sha256": "d8f1f535945660361b6d9dc90671dcb7c4d62ca9de94e02ed63026c9a1f6f63a"
+  },
+  {
+   "dir": "untitled__295",
+   "title": "Untitled",
+   "pen_id": "LEGOMbe",
+   "url": "https://codepen.io/dennismchristie222/pen/LEGOMbe/ddaa0cde6c5edc3a955cbd50d37b0c65",
+   "src_sha256": "37990b2fc28338cba8cb355703eb5ee02ec20de2a1c912cca7b14eedf960ccfa"
+  },
+  {
+   "dir": "untitled__296",
+   "title": "Untitled",
+   "pen_id": "LEpaKoB",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpaKoB/238685f59d98fa0095fae59ed1260646",
+   "src_sha256": "e647d03fa0d6beab71371d8149e9caf2468abfa71189a1f66ad1e68764d3f2be"
+  },
+  {
+   "dir": "untitled__297",
+   "title": "Untitled",
+   "pen_id": "JoYzQqv",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYzQqv/1c9506dcbcd535f002cf3ddc5fb06bbd",
+   "src_sha256": "7a331bc3db2f4238843b89f3de2c81f7cb3eb4d259edfb5c2528199e129f6369"
+  },
+  {
+   "dir": "untitled__298",
+   "title": "Untitled",
+   "pen_id": "RNWdzEv",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWdzEv/b14eee765bbbd79ab49de032c8d3da50",
+   "src_sha256": "3859adfb3b9a6e6fc1908ce283ddb51e7224cec670846a3a42b51a18fba38fef"
+  },
+  {
+   "dir": "untitled__299",
+   "title": "Untitled",
+   "pen_id": "gbaEJgx",
+   "url": "https://codepen.io/dennismchristie222/pen/gbaEJgx/b05494d3be2cfeba732d6a3528f55ea3",
+   "src_sha256": "e728b16ce42ec4dcecb5debb75d4030932fa862f7f550221218f704de1bbda37"
+  },
+  {
+   "dir": "untitled__3",
+   "title": "Untitled",
+   "pen_id": "01a0e42b",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/01a0e42b-7b56-7699-b039-d4865404320d",
+   "src_sha256": "3e20c587ff1cc382c24d5c6553c704eda7b691c2090fd32a6e7af1a622dd39d5"
+  },
+  {
+   "dir": "untitled__30",
+   "title": "Untitled",
+   "pen_id": "ByobYMq",
+   "url": "https://codepen.io/dennismchristie222/pen/ByobYMq/81cac85b1639b4e6c2df9c3b9c7d5821",
+   "src_sha256": "da28c4ef98f5c8bbeccf7a109b2440b2fd3680a07a31baa9de78bb35323dbd40"
+  },
+  {
+   "dir": "untitled__300",
+   "title": "Untitled",
+   "pen_id": "dPYrEOM",
+   "url": "https://codepen.io/dennismchristie222/pen/dPYrEOM/8419a74246094e76231ca1aefec17498",
+   "src_sha256": "c4b059f0dad8ddd79108e6df89ce24d65b615800a833b8ba6b8a76faafe71269"
+  },
+  {
+   "dir": "untitled__301",
+   "title": "Untitled",
+   "pen_id": "WbwyXod",
+   "url": "https://codepen.io/dennismchristie222/pen/WbwyXod",
+   "src_sha256": "cb32edd20ae9136ffb865409e850b0e54b5dcffa06457698c16f968bacffb2c7"
+  },
+  {
+   "dir": "untitled__302",
+   "title": "Untitled",
+   "pen_id": "raORgeb",
+   "url": "https://codepen.io/dennismchristie222/pen/raORgeb/91bdb665c4523105e1c25c9155dac68c",
+   "src_sha256": "b47b6e1d071569311c05cd219997aaf6585401c8bf370209c25cd6b8e1713d6c"
+  },
+  {
+   "dir": "untitled__303",
+   "title": "Untitled",
+   "pen_id": "NPNMvKJ",
+   "url": "https://codepen.io/dennismchristie222/pen/NPNMvKJ",
+   "src_sha256": "99c9c301da83006536f52416a8929fbca75166923e8419becd5ac2e05f8ba694"
+  },
+  {
+   "dir": "untitled__305",
+   "title": "Untitled",
+   "pen_id": "jEWaQOK",
+   "url": "https://codepen.io/dennismchristie222/pen/jEWaQOK/3724f9c298ce5c5fe9895bfc973fc0f6",
+   "src_sha256": "9a8fc75a26a19a427b2d228b7611311f3960a386bde8090a707efca0cd8d7a50"
+  },
+  {
+   "dir": "untitled__307",
+   "title": "Untitled",
+   "pen_id": "MYKOPpr",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKOPpr/3a6a0bbb6aaf4bf1c049e46c034eff7e",
+   "src_sha256": "f7ed9a75bbe8e21a712eeec532fe9de80c51eb3e7b353a6330bbb13fd5146cf2"
+  },
+  {
+   "dir": "untitled__308",
+   "title": "Untitled",
+   "pen_id": "pvgdZQX",
+   "url": "https://codepen.io/dennismchristie222/pen/pvgdZQX/8b9f65e5279fe2eec344f64fbc1a0a56",
+   "src_sha256": "b7cf36445210d90d98da604c2bd6b270a8f31e808b13139160bd1905c649dc39"
+  },
+  {
+   "dir": "untitled__310",
+   "title": "Untitled",
+   "pen_id": "vELWpdv",
+   "url": "https://codepen.io/dennismchristie222/pen/vELWpdv/4adf7a47f40d1395d065975a07853d5b",
+   "src_sha256": "37f1f87c113bdb5249fc76e58f54b7a70b91d6f1cd10c4dada89c646c8c3bdd3"
+  },
+  {
+   "dir": "untitled__312",
+   "title": "Untitled",
+   "pen_id": "zxrPpRE",
+   "url": "https://codepen.io/dennismchristie222/pen/zxrPpRE/046fd004f7e941743866d33d572fdadd",
+   "src_sha256": "af7df4066e7a187f1cfc33a8db4964ba465642c638359214aef56113449a1590"
+  },
+  {
+   "dir": "untitled__315",
+   "title": "Untitled",
+   "pen_id": "wBKOyWy",
+   "url": "https://codepen.io/dennismchristie222/pen/wBKOyWy/27b9a773fcad3192c46fc7745f1ef76e",
+   "src_sha256": "c1dc798401360d96c51348b29d38c4747f705ae7e240f309add36b2286f142e0"
+  },
+  {
+   "dir": "untitled__317",
+   "title": "Untitled",
+   "pen_id": "YPygYWo",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygYWo/f947219ff3aa6c097d9b9047d6eac981",
+   "src_sha256": "7c1b79a98c6df658b660d12938c52f916c7b48931d6f24b515633b82149d3fbe"
+  },
+  {
+   "dir": "untitled__319",
+   "title": "Untitled",
+   "pen_id": "WbQmXmw",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQmXmw/c2ceb2b06f09000ceb381c2e49e2f701",
+   "src_sha256": "1710deb56e30825aa926b6fbee263f3f420021865805e03a978f1fb751a0f597"
+  },
+  {
+   "dir": "untitled__32",
+   "title": "Untitled",
+   "pen_id": "01a0e481",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/01a0e481-bf7a-79ce-9be1-63861d83c951/7d352265daf2c0bbee63982ee412fa41",
+   "src_sha256": "a0dd2a24cecad03c562816e3ed8d53f545f6113464803db4ad8d80f68f0d70ed"
+  },
+  {
+   "dir": "untitled__321",
+   "title": "Untitled",
+   "pen_id": "QwyOaaj",
+   "url": "https://codepen.io/dennismchristie222/pen/QwyOaaj/039a4a6f1d5834e8fbf004e086c6f838",
+   "src_sha256": "aed72ef6c64a20443ebd649bf8ba7cd1704980c2ae7c05f5d8fb70a67d8cbf59"
+  },
+  {
+   "dir": "untitled__323",
+   "title": "Untitled",
+   "pen_id": "NPxwdwE",
+   "url": "https://codepen.io/dennismchristie222/pen/NPxwdwE/786fd89baf32cf11ff72b9c5da916004",
+   "src_sha256": "18e5bd94a1cd7ba533a1bf59746237957f9d909de5227812af95a346ed6e971a"
+  },
+  {
+   "dir": "untitled__324",
+   "title": "Untitled",
+   "pen_id": "YPygEBB",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygEBB/96dec1d1f8d570809ac7389760e67079",
+   "src_sha256": "95fbf517caa7aefb8b3f162e682470e3ed6a9321dc4b71e3a3a83aa3ab6646bf"
+  },
+  {
+   "dir": "untitled__325",
+   "title": "Untitled",
+   "pen_id": "JoGOEyK",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGOEyK/80f98781d63b858067c00ae6ce422ea5",
+   "src_sha256": "765cf82a1ab3b1a32da03251f724c77e4f7ee795d8f1f5bcc34febf705bd64c2"
+  },
+  {
+   "dir": "untitled__326",
+   "title": "Untitled",
+   "pen_id": "OPMOWgZ",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMOWgZ/44e87b7a286c6604c40b1daee998c580",
+   "src_sha256": "b334023ed390da7c42a2a7f58515077c45878a425812415f0b6265908ae71e05"
+  },
+  {
+   "dir": "untitled__328",
+   "title": "Untitled",
+   "pen_id": "empXRmZ",
+   "url": "https://codepen.io/dennismchristie222/pen/empXRmZ/d1610499b8783a637098c3dba0adc407",
+   "src_sha256": "f18ac313d1cd754d28f7d4c51b69575f6a5ed034e1f5b1206aa13ad2f56d48aa"
+  },
+  {
+   "dir": "untitled__329",
+   "title": "Untitled",
+   "pen_id": "YPwQLdw",
+   "url": "https://codepen.io/dennismchristie222/pen/YPwQLdw/9881dc3f9366c6ffbd4e78dd929b8607",
+   "src_sha256": "9c8f41f201125673c930991d28301fb244dc1c1c95707560020472ddb9f3f606"
+  },
+  {
+   "dir": "untitled__332",
+   "title": "Untitled",
+   "pen_id": "ByobLZQ",
+   "url": "https://codepen.io/dennismchristie222/pen/ByobLZQ/615b49112459c5814f363edcec2bcb39",
+   "src_sha256": "92d9de975ae868d3abd833391c5f6996254b97b4fb3c17d2db14617f3410536a"
+  },
+  {
+   "dir": "untitled__333",
+   "title": "Untitled",
+   "pen_id": "NPxjZYx",
+   "url": "https://codepen.io/dennismchristie222/pen/NPxjZYx/1ed8f11fab7c18a6432d00af9d9efcfe",
+   "src_sha256": "a8a5f57a8f0512663d11e6e34447935b7d8d0e64ca9141f1d8d94a5a55b8d2ef"
+  },
+  {
+   "dir": "untitled__334",
+   "title": "Untitled",
+   "pen_id": "yyegdjv",
+   "url": "https://codepen.io/dennismchristie222/pen/yyegdjv/f78bed52b30a614b82f62b8214a51c44",
+   "src_sha256": "315b5e8e2602f995efe4efdf49e52d6a5dc8995166e8c2429c5c873354394f28"
+  },
+  {
+   "dir": "untitled__336",
+   "title": "Untitled",
+   "pen_id": "OPMWrjQ",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMWrjQ/f5adf5014705205d5b67c78ba94bd35c",
+   "src_sha256": "0591219a6140289eeeebeb0485f1a3637b7bbead851b5558ca94d56415762d9f"
+  },
+  {
+   "dir": "untitled__337",
+   "title": "Untitled",
+   "pen_id": "azdpqgK",
+   "url": "https://codepen.io/dennismchristie222/pen/azdpqgK/38c53e38465fb0c80def94bd3a5035b6",
+   "src_sha256": "deb126a765b8bd4942efbecad314cf9d414b6a59f168327b3afb9a2a0169e6d0"
+  },
+  {
+   "dir": "untitled__338",
+   "title": "Untitled",
+   "pen_id": "empXdZM",
+   "url": "https://codepen.io/dennismchristie222/pen/empXdZM/5812b403f6c177c7b366213f620e76bc",
+   "src_sha256": "d0a01fb73b0f9a68b443d027190736a8d39564851bd6a1b9009c4181af55c2c1"
+  },
+  {
+   "dir": "untitled__339",
+   "title": "Untitled",
+   "pen_id": "raeGvRX",
+   "url": "https://codepen.io/dennismchristie222/pen/raeGvRX",
+   "src_sha256": "1dbc2b1531055752d3003497eb56f4db2cbd1d36a0ea90eada2ac10c19e0c918"
+  },
+  {
+   "dir": "untitled__340",
+   "title": "Untitled",
+   "pen_id": "NPxdRLo",
+   "url": "https://codepen.io/dennismchristie222/pen/NPxdRLo/e200d30ddef7e9c86bfa71eb334e82c2",
+   "src_sha256": "f8642416ffd1647d2ea7d881f788a593fc0f97b47fb69e170638dbd9d4db431a"
+  },
+  {
+   "dir": "untitled__342",
+   "title": "Untitled",
+   "pen_id": "gbrRXrP",
+   "url": "https://codepen.io/dennismchristie222/pen/gbrRXrP",
+   "src_sha256": "9ea4f7b421137444b9dc45015a0b503a141d5033cfe4ebdd9c488114ad3d4d38"
+  },
+  {
+   "dir": "untitled__343",
+   "title": "Untitled",
+   "pen_id": "qEbRNyW",
+   "url": "https://codepen.io/dennismchristie222/pen/qEbRNyW/c50db2aea3a72ef85d7007a80a87fb43",
+   "src_sha256": "NO-SRC"
+  },
+  {
+   "dir": "untitled__344",
+   "title": "Untitled",
+   "pen_id": "jEWyrKZ",
+   "url": "https://codepen.io/dennismchristie222/pen/jEWyrKZ/91c950e041f7c4fa3040872ae49fb29d",
+   "src_sha256": "2bf98514b9e8ceb395ddfbdeed38e4795c8a070a010fe88095adab613bbc6d08"
+  },
+  {
+   "dir": "untitled__346",
+   "title": "Untitled",
+   "pen_id": "zxvbBKw",
+   "url": "https://codepen.io/dennismchristie222/pen/zxvbBKw/370bc2173527d35f2f29691570c798b4",
+   "src_sha256": "8e9f241b759d744105fe13bf250d8d3026c0c8b74a868fc8601757b6332ee41d"
+  },
+  {
+   "dir": "untitled__348",
+   "title": "Untitled",
+   "pen_id": "JoYzGWz",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYzGWz/d96315dd4753f18899c2dfda0f756b55",
+   "src_sha256": "d36ec90cf4951cca5379d0a506ab91a33b129f4d9caca4b4e0b37daf209d4913"
+  },
+  {
+   "dir": "untitled__349",
+   "title": "Untitled",
+   "pen_id": "vELVRxW",
+   "url": "https://codepen.io/dennismchristie222/pen/vELVRxW",
+   "src_sha256": "861b095807537a658e774169b7a8228934e318eed5a1feb84c5673a32521fd6d"
+  },
+  {
+   "dir": "untitled__351",
+   "title": "Untitled",
+   "pen_id": "raxjLGq",
+   "url": "https://codepen.io/dennismchristie222/pen/raxjLGq/dd6f979e27d3c2d88dfa84a90acc2ac1",
+   "src_sha256": "fd3d51cc023f5747f45affc1bffba8b62eb55caf36fbd42bc7dae22dc21da793"
+  },
+  {
+   "dir": "untitled__352",
+   "title": "Untitled",
+   "pen_id": "MYKJevG",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKJevG/8ac99ffd3aa6aa6a50eaa1d298801535",
+   "src_sha256": "1fc37395b4ea4c4c4133b623ac75d29eac7d5eb95c88fba22e725c2502e3f4ac"
+  },
+  {
+   "dir": "untitled__353",
+   "title": "Untitled",
+   "pen_id": "ByoboXj",
+   "url": "https://codepen.io/dennismchristie222/pen/ByoboXj/85288dbc241d3f7c0cddfbf6a929a10a",
+   "src_sha256": "fb5316dbb33625257565dd4f6d19cfc31758db146d810b6aa0e2c3b825be5142"
+  },
+  {
+   "dir": "untitled__355",
+   "title": "Untitled",
+   "pen_id": "KwVaMvZ",
+   "url": "https://codepen.io/dennismchristie222/pen/KwVaMvZ/f4cb1687157c760bde718e7c15c87aee",
+   "src_sha256": "347e66bace43c1064652f5e5bc05af03bf651518e279ff20c2a637455c418193"
+  },
+  {
+   "dir": "untitled__356",
+   "title": "Untitled",
+   "pen_id": "dPGNXvx",
+   "url": "https://codepen.io/dennismchristie222/pen/dPGNXvx/e4441e6cb8dbf00d2347ff586081b9c3",
+   "src_sha256": "9b1c344d7838392b1e5f6f5fc814f272f3a888a8c78a27183605aab33f01d911"
+  },
+  {
+   "dir": "untitled__357",
+   "title": "Untitled",
+   "pen_id": "myeoeKg",
+   "url": "https://codepen.io/dennismchristie222/pen/myeoeKg/9699a0ee35ade0304c7ed231cc88cf02",
+   "src_sha256": "4b4e8aad2836dc177456ea621796a656b282d10638c70785c5fda0cba840c63a"
+  },
+  {
+   "dir": "untitled__359",
+   "title": "Untitled",
+   "pen_id": "myVRPgN",
+   "url": "https://codepen.io/dennismchristie222/pen/myVRPgN/3f9638cc466e68cd7acaaae2d2acae48",
+   "src_sha256": "6d13c8a7942bdc0cf32a750de39979a0839544709403b20e3309e0e2428c726f"
+  },
+  {
+   "dir": "untitled__360",
+   "title": "Untitled",
+   "pen_id": "LEpapyd",
+   "url": "https://codepen.io/dennismchristie222/pen/LEpapyd/6591b4b1b8394911784485faadd38a27",
+   "src_sha256": "89b972e76847c71b668445aec991e1f9f91bdb5358981517e447dcd525c2bdc9"
+  },
+  {
+   "dir": "untitled__361",
+   "title": "Untitled",
+   "pen_id": "xbZgVeJ",
+   "url": "https://codepen.io/dennismchristie222/pen/xbZgVeJ/1761bb91127e865973b132015f6f390f",
+   "src_sha256": "7ca6130739d1dfddc1a648af89019b6d626ec1a3e47bdadc44e475d4ff09019d"
+  },
+  {
+   "dir": "untitled__364",
+   "title": "Untitled",
+   "pen_id": "RNWdWaY",
+   "url": "https://codepen.io/dennismchristie222/pen/RNWdWaY/902477e604e5bf1708968af730be14e9",
+   "src_sha256": "3b6fc035adeafb64cd75d0509088f5119b95424d0ba55ee127f0f9da7840d3d0"
+  },
+  {
+   "dir": "untitled__365",
+   "title": "Untitled",
+   "pen_id": "raxWjZg",
+   "url": "https://codepen.io/dennismchristie222/pen/raxWjZg/1c8f1f1d0b8c8f0b7b9194491f6bb0c9",
+   "src_sha256": "c5258dd79f0ec4dc4e0c5fcceff632205c011945893e9e088312cf424278c11e"
+  },
+  {
+   "dir": "untitled__366",
+   "title": "Untitled",
+   "pen_id": "yyeRvWZ",
+   "url": "https://codepen.io/dennismchristie222/pen/yyeRvWZ",
+   "src_sha256": "251a679fac8d1f67a346ba96f1051a5e905831239bda0ee8316fc6977948a48f"
+  },
+  {
+   "dir": "untitled__367",
+   "title": "Untitled",
+   "pen_id": "LEGbNXa",
+   "url": "https://codepen.io/dennismchristie222/pen/LEGbNXa/92c4cc24205f97a262230544bd101cc3",
+   "src_sha256": "bef2d013ba0df39c337cc05d2cb589ac0828a1941f580083123a1b55504cc64f"
+  },
+  {
+   "dir": "untitled__369",
+   "title": "Untitled",
+   "pen_id": "JoGbXrB",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGbXrB/c10515a0245803f973ce1aa3f7d6441f",
+   "src_sha256": "3dd8ec3cbb5f48d0c81ffe53c2e7586fb6f74e82638958965a6dae191834c5c6"
+  },
+  {
+   "dir": "untitled__371",
+   "title": "Untitled",
+   "pen_id": "azdBNmq",
+   "url": "https://codepen.io/dennismchristie222/pen/azdBNmq/05743b81325b7cef421f8cabbe71aba7",
+   "src_sha256": "f562236f10c44ede35d12e403286297662919c70e4fc1b9c10ae4ae32352ace3"
+  },
+  {
+   "dir": "untitled__372",
+   "title": "Untitled",
+   "pen_id": "qEOvdeX",
+   "url": "https://codepen.io/dennismchristie222/pen/qEOvdeX/c1f7e236a640ad59fa8d262c7ba4e021",
+   "src_sha256": "b4173f9f17ef9d2faed3eb89ab9683c9ee43e444a4f9064bc41e17b2833c78ca"
+  },
+  {
+   "dir": "untitled__374",
+   "title": "Untitled",
+   "pen_id": "GgoNZqa",
+   "url": "https://codepen.io/dennismchristie222/pen/GgoNZqa/0d16125057c1926f04015df1afb721a5",
+   "src_sha256": "dad0900dd89de2f98720591cdfe9ee18cd36040faac8fbdad4528bdfd2f588de"
+  },
+  {
+   "dir": "untitled__375",
+   "title": "Untitled",
+   "pen_id": "MYaxWob",
+   "url": "https://codepen.io/dennismchristie222/pen/MYaxWob/41ad0b1b630982cc6beb569c199d9dc1",
+   "src_sha256": "af451e8edd1369160648b9fb518b7bd91998b296627a55c21fb9b67d766d85d7"
+  },
+  {
+   "dir": "untitled__376",
+   "title": "Untitled",
+   "pen_id": "ByjQKzB",
+   "url": "https://codepen.io/dennismchristie222/pen/ByjQKzB/ffdc706498e845aceb297779dc5dc006",
+   "src_sha256": "41737ffd87dfe2cd4ac5682172d0de3c9b904b71e82107add35f59e7d1726bc9"
+  },
+  {
+   "dir": "untitled__377",
+   "title": "Untitled",
+   "pen_id": "NPxBwex",
+   "url": "https://codepen.io/dennismchristie222/pen/NPxBwex",
+   "src_sha256": "3821e6226ac0346ebffd08aed09adefeb6b800edffff303ad00575b22568a9b5"
+  },
+  {
+   "dir": "untitled__378",
+   "title": "Untitled",
+   "pen_id": "JoGbXXL",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGbXXL/bddc96d01100033fb031a0877a49e43b",
+   "src_sha256": "15e0212921a551950de6fd0a01f226dd335f75ee037558438f60d981f277abf2"
+  },
+  {
+   "dir": "untitled__379",
+   "title": "Untitled",
+   "pen_id": "XJmGrxd",
+   "url": "https://codepen.io/dennismchristie222/pen/XJmGrxd/d36e10eefb87a8823e34383a6469d508",
+   "src_sha256": "ae161a114fcd19c6e01e3ad1f7a01c8741942c69dbf5f2ecf1200691b334ad8a"
+  },
+  {
+   "dir": "untitled__380",
+   "title": "Untitled",
+   "pen_id": "wBMoGGv",
+   "url": "https://codepen.io/dennismchristie222/pen/wBMoGGv/c59c46c0d818bacc50dc0703742bb6e4",
+   "src_sha256": "b69aaac5a62f903afd8665e0285753f4c2dc178d733ebfedb82f760da3390e8b"
+  },
+  {
+   "dir": "untitled__381",
+   "title": "Untitled",
+   "pen_id": "VYeBrxV",
+   "url": "https://codepen.io/dennismchristie222/pen/VYeBrxV",
+   "src_sha256": "5f4fce540aca7dcf395a754ef1ad7a9a71ac02c89ee1948f092453bdae01e496"
+  },
+  {
+   "dir": "untitled__382",
+   "title": "Untitled",
+   "pen_id": "VYemaYG",
+   "url": "https://codepen.io/dennismchristie222/pen/VYemaYG/41a70f5d2dfb9f17d7552e44411d0ee6",
+   "src_sha256": "bf1c8115109a0547ad1c7ea5434ec06bc6e08c794dc3fb780aa6bb15e92334f4"
+  },
+  {
+   "dir": "untitled__383",
+   "title": "Untitled",
+   "pen_id": "raORBrO",
+   "url": "https://codepen.io/dennismchristie222/pen/raORBrO/0b529858d865219e5ecacc63253dd7c0",
+   "src_sha256": "5a89c15f6d2db62872d3f7acc00ec4e5daf7fc08678588ddd1ad8d910472a9c7"
+  },
+  {
+   "dir": "untitled__384",
+   "title": "Untitled",
+   "pen_id": "PwZbNov",
+   "url": "https://codepen.io/dennismchristie222/pen/PwZbNov/35561ea729433c693663a9563fe96147",
+   "src_sha256": "76d0ca79b057f93d35e0c0a0aee576e57245133fe46d7f5c8b3eedd57b2ea5ea"
+  },
+  {
+   "dir": "untitled__387",
+   "title": "Untitled",
+   "pen_id": "empXOrm",
+   "url": "https://codepen.io/dennismchristie222/pen/empXOrm/841c58112226022aeef60da3d502c8ff",
+   "src_sha256": "391016c0d6d5490b53fe3ca014dadd8aca9ac81d539f3f702b67b5fdd0073dac"
+  },
+  {
+   "dir": "untitled__389",
+   "title": "Untitled",
+   "pen_id": "OPMbMvr",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMbMvr/1318b5c33400aafddcefde081e29ed21",
+   "src_sha256": "bc273854d13ac97d128c4fe0804ac05d7c1e4e77c771c00776d28f74ac4631de"
+  },
+  {
+   "dir": "untitled__390",
+   "title": "Untitled",
+   "pen_id": "vENPBpe",
+   "url": "https://codepen.io/dennismchristie222/pen/vENPBpe/47741a302e994b88ffb8c542d198faa6",
+   "src_sha256": "f6a88942293a96eadc006401ebf08e9896f6eec7bd67165302275761f97b2704"
+  },
+  {
+   "dir": "untitled__391",
+   "title": "Untitled",
+   "pen_id": "emJBNjV",
+   "url": "https://codepen.io/dennismchristie222/pen/emJBNjV/98b74a7c1837181ff8862aae749c7076",
+   "src_sha256": "57cfc532810638d195e018f27a2cd8cc583bdb25adacb3e8ab5921c3beb3754d"
+  },
+  {
+   "dir": "untitled__392",
+   "title": "Untitled",
+   "pen_id": "EaPQLyV",
+   "url": "https://codepen.io/dennismchristie222/pen/EaPQLyV",
+   "src_sha256": "51d84865e9b6c1d2bb40348849b681301eac3aea571de1b64857d5388f3f1d93"
+  },
+  {
+   "dir": "untitled__393",
+   "title": "Untitled",
+   "pen_id": "VYvqdyQ",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvqdyQ/17c400c742049999b57c21b1810c89cf",
+   "src_sha256": "9034ad124409fb38b07491e1c393fb62a93f1126cb4b55f8d2e62041a4029a5d"
+  },
+  {
+   "dir": "untitled__395",
+   "title": "Untitled",
+   "pen_id": "PwPyLRW",
+   "url": "https://codepen.io/dennismchristie222/pen/PwPyLRW/cd2ccdaa7e5331ee98f0afe5578e31fe",
+   "src_sha256": "4c870d3cfd1f5fa3e9656ed10e9b91ff631e43e701c29634debe4e34a14cd876"
+  },
+  {
+   "dir": "untitled__397",
+   "title": "Untitled",
+   "pen_id": "pvjxVGv",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjxVGv/30d9b3466dca59db8209b23b88c3f956",
+   "src_sha256": "de44a6686e2c6a05ff9df48fd0a9164b3787334c7f69fb5b6558152962b3b937"
+  },
+  {
+   "dir": "untitled__398",
+   "title": "Untitled",
+   "pen_id": "RNroPMX",
+   "url": "https://codepen.io/dennismchristie222/pen/RNroPMX/35a5d08a0daa76ff81ab90b9492e3109",
+   "src_sha256": "a7e0c94dd18f732b59e2c6cbb29f8221f11fa273f7290cf8fc3d2f654a815acb"
+  },
+  {
+   "dir": "untitled__4",
+   "title": "Untitled",
+   "pen_id": "YPwpwbj",
+   "url": "https://codepen.io/dennismchristie222/pen/YPwpwbj/2c6db3eb8d0c81765a1fc978968b64cf",
+   "src_sha256": "31b0ff104968048998c022e2edaa774cc933dec464267a9c2a9f537dd0fa3a77"
+  },
+  {
+   "dir": "untitled__400",
+   "title": "Untitled",
+   "pen_id": "wBMGwwJ",
+   "url": "https://codepen.io/dennismchristie222/pen/wBMGwwJ/497ae10d565fe8f57260dda4f56ee4c0",
+   "src_sha256": "4c1a523624659c824055cb94987f0d523ea4f25ba5068e420c06a3017313f33d"
+  },
+  {
+   "dir": "untitled__401",
+   "title": "Untitled",
+   "pen_id": "ByoqxvM",
+   "url": "https://codepen.io/dennismchristie222/pen/ByoqxvM/a0839bbf245fbd972f9e9aca10181b8d",
+   "src_sha256": "bf08439afc23f6fea7bc1ab533f9e24ddca0f5cca74b9a0abc8df3b7ae58b0c5"
+  },
+  {
+   "dir": "untitled__403",
+   "title": "Untitled",
+   "pen_id": "NPGOYxj",
+   "url": "https://codepen.io/dennismchristie222/pen/NPGOYxj/96b36ba66f7d0c82150be896d48eee34",
+   "src_sha256": "13e9a3388938422656e382c87e4c841381d1674ec3280051faa71f89cc53d589"
+  },
+  {
+   "dir": "untitled__404",
+   "title": "Untitled",
+   "pen_id": "LEGGvmq",
+   "url": "https://codepen.io/dennismchristie222/pen/LEGGvmq/5d1048ae0eaa85270ec24dd8f2accb53",
+   "src_sha256": "10db59e55cdd1108affaca6fd7335ae84e4d866a06c19fae3453bf6a5a5a3422"
+  },
+  {
+   "dir": "untitled__407",
+   "title": "Untitled",
+   "pen_id": "EaPorao",
+   "url": "https://codepen.io/dennismchristie222/pen/EaPorao",
+   "src_sha256": "e4b6571b5a1870fa694b9ac41ea0b8f76b5106c238cf5c4062210b5ecd49479d"
+  },
+  {
+   "dir": "untitled__408",
+   "title": "Untitled",
+   "pen_id": "KwVVGpo",
+   "url": "https://codepen.io/dennismchristie222/pen/KwVVGpo/a5e99ab7e83ee8832e5c744776993470",
+   "src_sha256": "0704b8f2f0e91c9020b1ed65aba0179ee1d43b9b6ee22f2ab4bae664064ddc3e"
+  },
+  {
+   "dir": "untitled__410",
+   "title": "Untitled",
+   "pen_id": "pvggWMm",
+   "url": "https://codepen.io/dennismchristie222/pen/pvggWMm/0e6d7a6e534df8a466d3041e944c28e7",
+   "src_sha256": "075ce9a393217d9506dde5c8dc791151a597b8c6117107ba736db3a2f610b294"
+  },
+  {
+   "dir": "untitled__411",
+   "title": "Untitled",
+   "pen_id": "XJXXeLb",
+   "url": "https://codepen.io/dennismchristie222/pen/XJXXeLb/3893f8088dc762bd1bae40157c19953e",
+   "src_sha256": "68281929bb916f27ce2112f717eaec9f6e5309fc9666e7d2d1b1635f59b0ee1d"
+  },
+  {
+   "dir": "untitled__413",
+   "title": "Untitled",
+   "pen_id": "wBMMeaQ",
+   "url": "https://codepen.io/dennismchristie222/pen/wBMMeaQ/dea2e404d129d03ac7b60974d9cba133",
+   "src_sha256": "ecabef23cf44b7e7ff94de5e7bf1ede49c5db2f097d51c0156be4f7c892ed0b5"
+  },
+  {
+   "dir": "untitled__415",
+   "title": "Untitled",
+   "pen_id": "NPxxjgY",
+   "url": "https://codepen.io/dennismchristie222/pen/NPxxjgY/7fb49d63210e1d80b7ee8c99404b1a94",
+   "src_sha256": "c12cf63497ea270facd735905f9d602bcd7dc42c49f8763749aea519e599a28d"
+  },
+  {
+   "dir": "untitled__416",
+   "title": "Untitled",
+   "pen_id": "VYeepVZ",
+   "url": "https://codepen.io/dennismchristie222/pen/VYeepVZ/6ec49ca0afcdf0df63e2b5f609175fe5",
+   "src_sha256": "7a595c0d6c6d03b170d5c30adf9b7fa6614fca5e22c151bced7ce4bd1bae7808"
+  },
+  {
+   "dir": "untitled__418",
+   "title": "Untitled",
+   "pen_id": "MYKKpvO",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKKpvO/69d0890dfb1635db3d12952efeab6e65",
+   "src_sha256": "f20f520ec0390d5c2591e24c2564dc00f273b3b73ca7af860bc59ecf73ce8f61"
+  },
+  {
+   "dir": "untitled__419",
+   "title": "Untitled",
+   "pen_id": "bNEEqBp",
+   "url": "https://codepen.io/dennismchristie222/pen/bNEEqBp/23c337f1ce5557a2da9d860d826bb814",
+   "src_sha256": "febb3dcbdc73e6a4d0719261639bae7664e1ed798bb67025f659e95fd69ccd2a"
+  },
+  {
+   "dir": "untitled__42",
+   "title": "Untitled",
+   "pen_id": "01a0aa8b",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/01a0aa8b-0513-7158-a3f0-405250b7c367/cf2983171a6d44daf634de31d00efad3",
+   "src_sha256": "4a0be16a3659e412f3e337d06bd3c6b3597b4c555a525be670aa8702a276fa7b"
+  },
+  {
+   "dir": "untitled__420",
+   "title": "Untitled",
+   "pen_id": "emJyjYP",
+   "url": "https://codepen.io/dennismchristie222/pen/emJyjYP",
+   "src_sha256": "1fc848ac3cafa9221eb9eb04710ae4c19d951d929cefdf1c44b8ffebb9d65a5d"
+  },
+  {
+   "dir": "untitled__421",
+   "title": "Untitled",
+   "pen_id": "QwyywBM",
+   "url": "https://codepen.io/dennismchristie222/pen/QwyywBM/6e7635e5988b80f147ab2d130ad43315",
+   "src_sha256": "fd957031ebc8236762ab9dda6e17564864c9df93123413cff791c4fee1295347"
+  },
+  {
+   "dir": "untitled__422",
+   "title": "Untitled",
+   "pen_id": "GgopbVb",
+   "url": "https://codepen.io/dennismchristie222/pen/GgopbVb/5bfa1868951afa3e115f984f52ff85e3",
+   "src_sha256": "3044977650746c3d045f2859f6c930bf0a7bcd12d25fd67d5725e51b23c626e2"
+  },
+  {
+   "dir": "untitled__423",
+   "title": "Untitled",
+   "pen_id": "XJXVYQx",
+   "url": "https://codepen.io/dennismchristie222/pen/XJXVYQx",
+   "src_sha256": "0d56c9646ade8ffd957645a9801a1bacb8e21063a8c62321bce6936191e260f1"
+  },
+  {
+   "dir": "untitled__424",
+   "title": "Untitled",
+   "pen_id": "JoGMZxV",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGMZxV",
+   "src_sha256": "5cb5202922732ae53cf4a7fd8e4bf63d1debe8d7d85acfd72846abf1a1ffc7db"
+  },
+  {
+   "dir": "untitled__427",
+   "title": "Untitled",
+   "pen_id": "QwyaxvG",
+   "url": "https://codepen.io/dennismchristie222/pen/QwyaxvG",
+   "src_sha256": "1a2c8ca124c84e37471eee5e0e32d4ca19e8c9b19c2fb307e51fdb87989c8dd8"
+  },
+  {
+   "dir": "untitled__429",
+   "title": "Untitled",
+   "pen_id": "GgoyGWK",
+   "url": "https://codepen.io/dennismchristie222/pen/GgoyGWK",
+   "src_sha256": "3bcd850ee39dcfcca87462439d0c281ea4725d12b063a03fd0d99e7ce68adbdd"
+  },
+  {
+   "dir": "untitled__434",
+   "title": "Untitled",
+   "pen_id": "ogbpqZj",
+   "url": "https://codepen.io/dennismchristie222/pen/ogbpqZj",
+   "src_sha256": "161617bac8a26421efca98635f199309b8b01723f23a1218679d0b9ac504fb75"
+  },
+  {
+   "dir": "untitled__435",
+   "title": "Untitled",
+   "pen_id": "KwVZqQr",
+   "url": "https://codepen.io/dennismchristie222/pen/KwVZqQr",
+   "src_sha256": "a1a119a50949105334f2906b6ae1c8453f047c47c94e18920758dd32a71c9944"
+  },
+  {
+   "dir": "untitled__436",
+   "title": "Untitled",
+   "pen_id": "bNEaRLM",
+   "url": "https://codepen.io/dennismchristie222/pen/bNEaRLM",
+   "src_sha256": "344e1cb9a78ec4937e7228a2ad442ec60eec4d076b42eaf8d5f48801d6b58303"
+  },
+  {
+   "dir": "untitled__439",
+   "title": "Untitled",
+   "pen_id": "ZYQvyyP",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYQvyyP",
+   "src_sha256": "4c6e1385f34476191df881dea8d413a56051dc10a552a55e70c693365fa7d290"
+  },
+  {
+   "dir": "untitled__441",
+   "title": "Untitled",
+   "pen_id": "Qwyagvx",
+   "url": "https://codepen.io/dennismchristie222/pen/Qwyagvx",
+   "src_sha256": "1564db108e59118c135c1ad746b34b7e7c61bd90eadae9184689ee3818e28d05"
+  },
+  {
+   "dir": "untitled__442",
+   "title": "Untitled",
+   "pen_id": "OPMzgmx",
+   "url": "https://codepen.io/dennismchristie222/pen/OPMzgmx",
+   "src_sha256": "733411ada8512ec54b24b8e6a90772a4862d52baab097ea9a822bae6d8f29947"
+  },
+  {
+   "dir": "untitled__443",
+   "title": "Untitled",
+   "pen_id": "xbZprdx",
+   "url": "https://codepen.io/dennismchristie222/pen/xbZprdx",
+   "src_sha256": "9825ba31492f4411a555098a6520d11ab987ca5b3e168b4da37301a8e4dc116a"
+  },
+  {
+   "dir": "untitled__447",
+   "title": "Untitled",
+   "pen_id": "vELpxLd",
+   "url": "https://codepen.io/dennismchristie222/pen/vELpxLd",
+   "src_sha256": "5b9932e87c49ed4e34d72391b6ac873527eb2a5ef971ed372df6897b8c2ecebf"
+  },
+  {
+   "dir": "untitled__449",
+   "title": "Untitled",
+   "pen_id": "GgoyNQp",
+   "url": "https://codepen.io/dennismchristie222/pen/GgoyNQp",
+   "src_sha256": "56bae83874b239d036131209b6c6ec21919e4827edbd666cda885e32fa11e061"
+  },
+  {
+   "dir": "untitled__45",
+   "title": "Untitled",
+   "pen_id": "01a086b8",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/01a086b8-67da-7a52-8eac-5f1bdba803fd",
+   "src_sha256": "985feddc415290c3e71d184e4fda3f38e66981ca2757920d5b507cd9bd9c4b3c"
+  },
+  {
+   "dir": "untitled__46",
+   "title": "Untitled",
+   "pen_id": "YPygQKe",
+   "url": "https://codepen.io/dennismchristie222/pen/YPygQKe/a65d801377feaaaab0535f14d83bd1c4",
+   "src_sha256": "a98a266b864d2912a64d1b65087dfa6afc143982f09e0cea1f4c6da3d210941b"
+  },
+  {
+   "dir": "untitled__48",
+   "title": "Untitled",
+   "pen_id": "019fd1e3",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/019fd1e3-8ff2-7795-9ad8-d2e6e7b81b3a",
+   "src_sha256": "a5ba379dcafe8979b8599a7f3ba53ce7b397f88c3f7b1f28969c0448c9d6d3c3"
+  },
+  {
+   "dir": "untitled__49",
+   "title": "Untitled",
+   "pen_id": "ogjVWjx",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjVWjx/4c46424a708833bb6380e14d1687769c",
+   "src_sha256": "78c1df7aaeef4a851e6d2af173d5d0b20e4e932e4c6c675c6ead36c6a5b3f69f"
+  },
+  {
+   "dir": "untitled__53",
+   "title": "Untitled",
+   "pen_id": "pvjYNox",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjYNox/ba12bb610970119b857ba8210c27e5a9",
+   "src_sha256": "34c6dda035804b668504175c06d918a3ee6bc6d24d31e7f6c7d48c746ff697fd"
+  },
+  {
+   "dir": "untitled__54",
+   "title": "Untitled",
+   "pen_id": "ZYbPpjM",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbPpjM/c404808869cb5c0b0480df39d955a419",
+   "src_sha256": "c6de9909d724e48332ed443a1afd35c6734acf2a00bfef6faf9b076c45607cde"
+  },
+  {
+   "dir": "untitled__55",
+   "title": "Untitled",
+   "pen_id": "019cca9a",
+   "url": "https://codepen.io/editor/dennismchristie222/pen/019cca9a-d9f7-7c41-96b8-5e5e332c6016/dd5dbea6d1911b99f39e382afa837297",
+   "src_sha256": "2aac799093a35b83ff008160379dcdfb07bbbd9b821fd0745a5b78497a201724"
+  },
+  {
+   "dir": "untitled__56",
+   "title": "Untitled",
+   "pen_id": "NPGJRwg",
+   "url": "https://codepen.io/dennismchristie222/pen/NPGJRwg/3c5377375a6fb5783f3121b525f90451",
+   "src_sha256": "129baf5f6a6efd57109409b5d0641b4eebd199cfc0e067b7f6473dd7f697f5f3"
+  },
+  {
+   "dir": "untitled__61",
+   "title": "Untitled",
+   "pen_id": "qERoqrj",
+   "url": "https://codepen.io/dennismchristie222/pen/qERoqrj/05cf471200d8880b8f5fa9db1bd6a6e0",
+   "src_sha256": "d68e525f228477476ae9065fd95269f0c1ff542f50b0bec1845c53c28e3591f6"
+  },
+  {
+   "dir": "untitled__67",
+   "title": "Untitled",
+   "pen_id": "YPwybwW",
+   "url": "https://codepen.io/dennismchristie222/pen/YPwybwW/a06f341c0183c24face1015e954231a5",
+   "src_sha256": "ae0341646a85f781e0ae304697ac986d4b629a730b7e8d21c4d4b1a96ca5c0b1"
+  },
+  {
+   "dir": "untitled__70",
+   "title": "Untitled",
+   "pen_id": "yyeYjZq",
+   "url": "https://codepen.io/dennismchristie222/pen/yyeYjZq/9f63cb0f7e91e9b4408dc13343a31da3",
+   "src_sha256": "24580070df24f3b24c35936eb54d9d01935f80cf00eeb174c4a32c782aeb7bb7"
+  },
+  {
+   "dir": "untitled__71",
+   "title": "Untitled",
+   "pen_id": "raOEpEY",
+   "url": "https://codepen.io/dennismchristie222/pen/raOEpEY",
+   "src_sha256": "63944d4c525b0d6bea96f1e367b43f81da103fca20ee85b8c526ed2ba73db5ce"
+  },
+  {
+   "dir": "untitled__73",
+   "title": "Untitled",
+   "pen_id": "xbZwjaN",
+   "url": "https://codepen.io/dennismchristie222/pen/xbZwjaN/7a81bb1b9bce3a230e90552f008464d6",
+   "src_sha256": "1563d70d502c0e63e277b25d369cc4e6d237c1764195609a62d8139352e51efd"
+  },
+  {
+   "dir": "untitled__75",
+   "title": "Untitled",
+   "pen_id": "emzVEVo",
+   "url": "https://codepen.io/dennismchristie222/pen/emzVEVo/0671bc188b0b020f1acbd9395f528ddd",
+   "src_sha256": "3084100af0d76bceb81ed4d44fe93688bd14dda39510abcfa8b3484e08f1d8d0"
+  },
+  {
+   "dir": "untitled__76",
+   "title": "Untitled",
+   "pen_id": "JoGYvrz",
+   "url": "https://codepen.io/dennismchristie222/pen/JoGYvrz/049691b695f182b75c8c3cd2c7bd1c19",
+   "src_sha256": "fb4c4dc840bf2a007e9443ae03f12c13d4f5931d35901067a22e5176f1a7f0df"
+  },
+  {
+   "dir": "untitled__77",
+   "title": "Untitled",
+   "pen_id": "JoYQOjj",
+   "url": "https://codepen.io/dennismchristie222/pen/JoYQOjj",
+   "src_sha256": "c66ee12d4733b15d7ccbb37770ddc1954be87bbcae2f538d4391190f9d56e5a1"
+  },
+  {
+   "dir": "untitled__80",
+   "title": "Untitled",
+   "pen_id": "MYKaGeO",
+   "url": "https://codepen.io/dennismchristie222/pen/MYKaGeO/346efc8695cf3073d0d6c0a608335d32",
+   "src_sha256": "327834b2a9ad249efb58a35e5d20c9c2a5dd67a6fee32eee7944c7cc50418f40"
+  },
+  {
+   "dir": "untitled__81",
+   "title": "Untitled",
+   "pen_id": "WbQqZWM",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQqZWM",
+   "src_sha256": "ce12924a2571865d036a1ce3a0cff328600fd6d18b91ee334ab124dcb56212d6"
+  },
+  {
+   "dir": "untitled__83",
+   "title": "Untitled",
+   "pen_id": "GgogKpB",
+   "url": "https://codepen.io/dennismchristie222/pen/GgogKpB/bfa3d2903658caced6cad6db4ec4c91b",
+   "src_sha256": "6284cb00420b277a11db53dd86ccbdaae8373d8e62d883ec2b1a1e4e86360f00"
+  },
+  {
+   "dir": "untitled__84",
+   "title": "Untitled",
+   "pen_id": "empwGbQ",
+   "url": "https://codepen.io/dennismchristie222/pen/empwGbQ",
+   "src_sha256": "b3502ed71553fac8053ff1e1f199565d0acfe2501913563c3c37416bfffc501e"
+  },
+  {
+   "dir": "untitled__87",
+   "title": "Untitled",
+   "pen_id": "dPGyXJy",
+   "url": "https://codepen.io/dennismchristie222/pen/dPGyXJy/f83f49a50f59bb790a2c3d934f191df8",
+   "src_sha256": "69f0b2a7ff1a1ffbeec3153b2f87b0ce260f2662ed05f4b6765422061a1f91b1"
+  },
+  {
+   "dir": "untitled__92",
+   "title": "Untitled",
+   "pen_id": "ZYQEOaj",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYQEOaj/53d338de44ce9d9f20c41485efd39834",
+   "src_sha256": "d3ff320d91724c385f8abb376a7049bdea9c102bf0828055e44e673fc5ece355"
+  },
+  {
+   "dir": "untitled__93",
+   "title": "Untitled",
+   "pen_id": "YPyoxoM",
+   "url": "https://codepen.io/dennismchristie222/pen/YPyoxoM",
+   "src_sha256": "39027fc1a42bd13010df893b6a0bc472a6d5ab72f45936d7f9507d4155aa3007"
+  },
+  {
+   "dir": "untitled__94",
+   "title": "Untitled",
+   "pen_id": "WbQqEar",
+   "url": "https://codepen.io/dennismchristie222/pen/WbQqEar",
+   "src_sha256": "8836bf5f1ceea3cdf8b99fb7a0d8a7698c7251db232011512acfbdf8d7570fbd"
+  },
+  {
+   "dir": "untitled__95",
+   "title": "Untitled",
+   "pen_id": "zxrYqMR",
+   "url": "https://codepen.io/dennismchristie222/pen/zxrYqMR/420bd4eca6e081a23528fa31f76c8143",
+   "src_sha256": "4ab921a24cb12196a0e153a8ffb680c1590d96c0068e0d67f7fd996423de388d"
+  },
+  {
+   "dir": "untitled__97",
+   "title": "Untitled",
+   "pen_id": "ogjreMP",
+   "url": "https://codepen.io/dennismchristie222/pen/ogjreMP",
+   "src_sha256": "e80ba0147da8978039d64b0ecf0d8dd397e6fdafedbfab9985b8eadd2be57645"
+  },
+  {
+   "dir": "untitled__98",
+   "title": "Untitled",
+   "pen_id": "ZYbdJXB",
+   "url": "https://codepen.io/dennismchristie222/pen/ZYbdJXB",
+   "src_sha256": "e570f07d018c288f13cdd5f25cc78ad0f133e41f91e00f33b8b354039afbb035"
+  },
+  {
+   "dir": "untitled__99",
+   "title": "Untitled",
+   "pen_id": "VYvoKjy",
+   "url": "https://codepen.io/dennismchristie222/pen/VYvoKjy/d6ab087e7e46df8bcd0db3f385860383",
+   "src_sha256": "009d6f23da04eb57172a59a5b7dc79b8e4d7a748c70b8d68ff6efcbfd7a0e9f3"
+  },
+  {
+   "dir": "vortx",
+   "title": "VORTX",
+   "pen_id": "pvjXpej",
+   "url": "https://codepen.io/dennismchristie222/pen/pvjXpej",
+   "src_sha256": "73c8b5470ae5638d39b4a3e5360a5e9cf0c1e3f48ec50dfe3c7c5eb7fa7a64cf"
+  }
+ ],
+ "content_identical_aliases": {},
+ "note": "Retry 2026-10-12: the 3 \"failed/uncertain\" pens (ByobYMq, YPwpwbj, YPWeZJZ) were re-downloaded; ByobYMq and YPWeZJZ turned out to be already archived (their original ambiguous downloads had in fact saved files). YPwpwbj was genuinely new and added. All 3 problem pens are now accounted for."
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Project One — Secure Harmonic Mode</title>
+<meta name="description" content="ASIN Project One — secure harmonic HTML workbench (no mic/cam/network)."/>
+<style>
+:root{ --bg:#071227; --panel:#0e1c39; --line:#1e2e56; --ink:#e9f7ff; --mut:#a6cbe0; --good:#86ffc8; --warn:#ffd66b; --bad:#ff9aa2; --accent:#7fe6c9;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14284e 0%, #0a1226 60%, #060b18 100%);color:var(--ink);font:500 14px/1.55 system-ui,Segoe UI,Roboto}
+.header{padding:16px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:18px;font-weight:800}
+.small{color:var(--mut);font-size:12px}
+.main{padding:14px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h3{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em}
+.pad{padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:inline-flex;gap:6px;align-items:center}
+input[type="number"],input[type="text"]{background:#0f2142;border:1px solid #29456c;border-radius:10px;color:#e8f7ff;padding:8px 10px;min-width:90px}
+button{background:#11273b;border:1px solid #2b4e6e;border-radius:10px;color:#e8f7ff;padding:8px 12px;cursor:pointer}
+button:hover{background:#16364f}
+textarea{width:100%;height:120px;background:#0f2142;border:1px solid #29456c;border-radius:10px;color:#e8f7ff;padding:8px;font-family:ui-monospace}
+.badge{border:1px solid #2a6;color:#bfffd9;background:#0e2e26;padding:3px 8px;border-radius:999px;font-size:11px}
+.kbd{font:600 11px ui-monospace,Consolas,Menlo,monospace;color:#bfeefc;border:1px solid #214a66;padding:2px 6px;border-radius:6px}
+hr{border:none;border-top:1px solid #1b2b4e;margin:10px 0}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid #2b4e6e;background:#0d2238}
+.toggle input{accent-color:#7fe6c9;transform:scale(1.2)}
+.ok{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:980px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+  <header class="header">
+    <h1>ASIN • Project One — Secure Harmonic Mode</h1>
+    <div class="small">No mic/camera/network. Gentle audio. Preset save/load. Truth Seal for integrity.</div>
+  </header>
+
+  <main class="main">
+    <!-- ASIN MODE -->
+    <section class="card">
+      <h3>ASIN Mode</h3>
+      <div class="pad">
+        <div class="row">
+          <label class="toggle">
+            <input id="asinMode" type="checkbox" checked disabled>
+            <span>ASIN Mode is <b>ON</b> (always)</span>
+          </label>
+          <span class="badge">Safe • Private • Local-Only</span>
+        </div>
+        <div class="small" style="margin-top:6px">
+          Rules: volume hard-capped, auto-stop timer, no microphone/camera, no external network calls.
+        </div>
+      </div>
+    </section>
+
+    <!-- HARMONIC PLAYER -->
+    <section class="card">
+      <h3>Harmonic Player (Just Intonation)</h3>
+      <div class="pad">
+        <div class="grid">
+          <div>
+            <div class="row">
+              <label>Base Hz <input id="baseHz" type="number" step="0.1" value="432"></label>
+              <label>BPM <input id="bpm" type="number" step="1" value="72"></label>
+              <label>Seconds <input id="seconds" type="number" step="1" value="45"></label>
+            </div>
+            <div class="row">
+              <label>Max Volume <input id="vol" type="number" step="0.01" value="0.15"></label>
+              <label>Breath LFO (φ Hz) <input id="breath" type="number" step="0.001" value="0.1618"></label>
+            </div>
+            <div class="row">
+              <button id="play">Play</button>
+              <button id="stop">Stop</button>
+              <span id="playStat" class="small">idle</span>
+            </div>
+            <hr/>
+            <div class="small">Ratios: 1/1, 4/3, 3/2, 5/3 (gentle triad + sixth). Phasing via breath LFO and BPM pulses.</div>
+          </div>
+          <div>
+            <div class="row">
+              <button id="makePreset">Make Preset JSON</button>
+              <button id="copyPreset">Copy</button>
+              <button id="savePreset">Save .json</button>
+              <input id="loadPreset" type="file" accept="application/json">
+            </div>
+            <textarea id="presetOut" placeholder="Preset JSON…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIDGE: TEXT/BIN → BASE HZ SEED -->
+    <section class="card">
+      <h3>Bridge — Seed Frequency</h3>
+      <div class="pad">
+        <div class="row">
+          <label>Clamp Min <input id="seedMin" type="number" step="0.1" value="396"></label>
+          <label>Clamp Max <input id="seedMax" type="number" step="0.1" value="528"></label>
+          <button id="seedBtn">Compute Seed</button>
+          <button id="seedToBase">Apply to Base Hz</button>
+        </div>
+        <textarea id="seedSrc" placeholder="Paste ASCII or binary from a decoded glyph/crop-circle…"></textarea>
+        <div id="seedOut" class="small">—</div>
+      </div>
+    </section>
+
+    <!-- TRUTH SEAL (SHA-256) -->
+    <section class="card">
+      <h3>Truth Seal — Integrity</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="sealFromPreset">Seal Current Preset</button>
+          <button id="sealCopy">Copy Hash</button>
+        </div>
+        <div class="small">Uses WebCrypto SHA-256 of the current preset JSON (same digest used by Truth Seal workflows).</div>
+        <textarea id="sealOut" placeholder="sha256 hex…"></textarea>
+      </div>
+    </section>
+
+    <!-- SESSION NOTES -->
+    <section class="card">
+      <h3>Session Notes</h3>
+      <div class="pad">
+        <div class="row">
+          <button id="saveNotes">Save Notes .txt</button>
+        </div>
+        <textarea id="notes" placeholder="Notes, impressions, timings, locations…"></textarea>
+      </div>
+    </section>
+  </main>
+
+<script>
+(()=>{
+// —— SAFETY LIMITS ——
+const HARD_MAX_SECONDS = 300;   // auto-stop safeguard
+const HARD_MAX_GAIN    = 0.25;  // absolute gain cap
+
+// —— UTILITIES ——
+const $ = s => document.querySelector(s);
+function clamp(x, a, b){ return Math.min(b, Math.max(a, x)); }
+function download(name, text, type='text/plain'){
+  const blob = new Blob([text], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+async function sha256Hex(str){
+  const data = new TextEncoder().encode(str);
+  const buf  = await crypto.subtle.digest('SHA-256', data);
+  const u8   = new Uint8Array(buf);
+  return Array.from(u8).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// —— HARMONIC ENGINE ——
+let AC=null, master=null, oscs=[], lfo=null, bpmOsc=null, stopTimer=null;
+
+function makePresetObj(base, bpm, breathHz){
+  return {
+    record_type: "ASIN::HomeClearingPreset",
+    base_hz: base,
+    bpm: bpm,
+    voices: [
+      {ratio:1.0, target_hz:+(base).toFixed(3), level:0.34},
+      {ratio:4/3, target_hz:+(base*4/3).toFixed(3), level:0.30},
+      {ratio:3/2, target_hz:+(base*3/2).toFixed(3), level:0.28},
+      {ratio:5/3, target_hz:+(base*5/3).toFixed(3), level:0.20}
+    ],
+    envelope:{breath_hz:breathHz, depth:0.28, master_gain:0.18},
+    render_seconds: 60,
+    notes: "ASIN Project One"
+  };
+}
+
+async function renderPreset(){
+  const base = +$('#baseHz').value || 432;
+  const bpm  = +$('#bpm').value   || 72;
+  const breath = +$('#breath').value || 0.1618;
+  const obj = makePresetObj(base, bpm, breath);
+  $('#presetOut').value = JSON.stringify(obj, null, 2);
+}
+
+function startAudio(){
+  if(!AC){
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    master = AC.createGain();
+    master.gain.value = 0.0; // fade in
+    master.connect(AC.destination);
+  }
+}
+
+function stopAudio(){
+  if(stopTimer){ clearTimeout(stopTimer); stopTimer=null; }
+  if(bpmOsc){ bpmOsc.stop(); bpmOsc.disconnect(); bpmOsc=null; }
+  if(lfo){ lfo.stop(); lfo.disconnect(); lfo=null; }
+  oscs.forEach(o=>{ try{o.stop(); o.disconnect();}catch{} });
+  oscs = [];
+  if(master){ master.gain.value = 0.0; }
+  $('#playStat').textContent = 'stopped';
+}
+
+async function play(){
+  startAudio();
+  stopAudio();
+
+  const base   = clamp( +$('#baseHz').value || 432, 20, 20000);
+  const bpm    = clamp( +$('#bpm').value || 72, 20, 240);
+  const secs   = clamp( +$('#seconds').value || 45, 1, HARD_MAX_SECONDS);
+  const maxVol = clamp( +$('#vol').value || 0.15, 0, HARD_MAX_GAIN);
+  const breath = clamp( +$('#breath').value || 0.1618, 0.01, 2);
+
+  const ratios = [1.0, 4/3, 3/2, 5/3];
+  const levels = [0.34, 0.30, 0.28, 0.20];
+  const now = AC.currentTime;
+
+  // LFO for “breath”
+  lfo = AC.createOscillator();
+  lfo.frequency.value = breath;
+  const lfoGain = AC.createGain();
+  lfoGain.gain.value = 0.35; // depth
+  lfo.connect(lfoGain);
+
+  // BPM pulser (soft tremolo)
+  bpmOsc = AC.createOscillator();
+  bpmOsc.frequency.value = bpm/60; // Hz
+  const bpmGain = AC.createGain();
+  bpmGain.gain.value = 0.2;
+  bpmOsc.connect(bpmGain);
+
+  // Master gain shape: DC + LFO + BPM
+  const dc = AC.createConstantSource(); dc.offset.value = maxVol*0.75;
+  const sum = AC.createGain(); // acts as adder by stacking inputs to master.gain
+  dc.connect(sum); lfoGain.connect(sum); bpmGain.connect(sum); sum.connect(master.gain);
+  dc.start(); lfo.start(); bpmOsc.start();
+
+  // Voices
+  ratios.forEach((r,i)=>{
+    const osc = AC.createOscillator();
+    const g   = AC.createGain();
+    osc.type = (i%2===0)?'sine':'triangle';
+    osc.frequency.value = base * r;
+    g.gain.value = levels[i] * maxVol;
+    osc.connect(g).connect(master);
+    osc.start(now + 0.05*i); // staggered start for phase bloom
+    oscs.push(osc);
+  });
+
+  // Fade in
+  master.gain.setValueAtTime(0, now);
+  master.gain.linearRampToValueAtTime(maxVol, now + 1.2);
+
+  $('#playStat').textContent = `playing ~${secs}s @ base ${base.toFixed(2)} Hz`;
+
+  stopTimer = setTimeout(()=>{
+    // Fade out and stop
+    const t = AC.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setTargetAtTime(0, t, 0.4);
+    setTimeout(stopAudio, 900);
+  }, secs*1000);
+}
+
+// —— BRIDGE (text/bin → base Hz seed) ——
+function simpleHash(str){
+  let h=2166136261>>>0;
+  for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=(h*16777619)>>>0; }
+  return h>>>0;
+}
+function mapToHz(h, min, max){
+  const t=(h%100000)/100000;
+  return +(min + (max-min)*t).toFixed(3);
+}
+function computeSeed(){
+  const s = $('#seedSrc').value || '';
+  const min = +$('#seedMin').value || 396;
+  const max = +$('#seedMax').value || 528;
+  const hz = mapToHz(simpleHash(s), min, max);
+  $('#seedOut').textContent = `Seed Base Hz: ${hz}`;
+  window.__ASIN_SEED_HZ__ = hz;
+}
+function applySeedToBase(){
+  const hz = window.__ASIN_SEED_HZ__;
+  if(hz) $('#baseHz').value = hz;
+}
+
+// —— TRUTH SEAL ——
+async function sealFromPreset(){
+  await renderPreset();
+  const json = $('#presetOut').value || '{}';
+  const hex = await sha256Hex(json);
+  $('#sealOut').value = hex;
+}
+
+// —— SAVE/LOAD ——
+function savePreset(){
+  const txt = $('#presetOut').value || '{}';
+  download('asin_preset.json', txt, 'application/json');
+}
+async function loadPreset(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const txt = await f.text();
+  $('#presetOut').value = txt;
+  try{
+    const obj = JSON.parse(txt);
+    if(obj.base_hz) $('#baseHz').value = obj.base_hz;
+    if(obj.bpm) $('#bpm').value = obj.bpm;
+    if(obj.envelope?.breath_hz) $('#breath').value = obj.envelope.breath_hz;
+  }catch{}
+}
+function copyPreset(){ navigator.clipboard.writeText($('#presetOut').value||''); }
+function saveNotes(){ download('asin_notes.txt', $('#notes').value||''); }
+
+// —— EVENTS ——
+$('#makePreset').onclick = renderPreset;
+$('#copyPreset').onclick = copyPreset;
+$('#savePreset').onclick = savePreset;
+$('#loadPreset').onchange = loadPreset;
+
+$('#play').onclick = play;
+$('#stop').onclick = stopAudio;
+
+$('#seedBtn').onclick = computeSeed;
+$('#seedToBase').onclick = applySeedToBase;
+
+$('#sealFromPreset').onclick = sealFromPreset;
+$('#sealCopy').onclick = ()=> navigator.clipboard.writeText($('#sealOut').value||'');
+
+$('#saveNotes').onclick = saveNotes;
+
+// init preset
+renderPreset();
+
+})();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>

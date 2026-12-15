@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIN – Harmony Machine (Devices 1–3)</title>
+  <meta name="theme-color" content="#0b0c10">
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">✴︎</div>
+        <div class="title">
+          <h1>ASIN – Harmony Machine</h1>
+          <p class="muted">Seed-of-Life • Base 432 Hz • Credits-first Wallet • Binary Archive</p>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="devices" class="active">Devices</button>
+        <button data-tab="codex">Codex</button>
+        <button data-tab="wallet">Wallet</button>
+        <button data-tab="archive">Archive</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="devices" class="tab active">
+        <h2>Devices</h2>
+
+        <!-- Device #1 — Frequency Emitter -->
+        <div class="card grid2">
+          <div>
+            <h3>Device #1 — Frequency Emitter</h3>
+            <p>Generate tones and light chimes. Base 432 Hz. Layer multiple partials.</p>
+            <div class="controls">
+              <label>Base (Hz) <input id="baseHz" type="number" step="1" min="20" max="20000" value="432"></label>
+              <label>Overtone ratio <input id="ratio" type="number" step="0.01" value="1.5"></label>
+              <label>Gain <input id="gain" type="range" min="0" max="1" step="0.01" value="0.15"></label>
+            </div>
+            <div class="buttons">
+              <button id="toneStart">Start</button>
+              <button id="toneStop">Stop</button>
+              <button id="chime">Light Chime</button>
+            </div>
+          </div>
+          <div>
+            <h3>Harmonic Memory Buttons</h3>
+            <p>Store &amp; replay harmonic presets to local memory.</p>
+            <div class="mem-grid" id="memGrid"></div>
+            <div class="buttons">
+              <button id="savePreset" class="accent">Save current → slot</button>
+              <button id="clearPresets">Clear all</button>
+            </div>
+            <small class="muted">Tip: long-press a slot to rename it.</small>
+          </div>
+        </div>
+
+        <!-- Device #2 — Love & Light Chord Mandala -->
+        <div class="card grid2">
+          <div>
+            <h3>Device #2 — Love &amp; Light Chord Mandala</h3>
+            <p>Layer sacred intervals as a chord; visualize as rotating rings.</p>
+            <div class="controls">
+              <label>Base (Hz) <input id="mandalaBase" type="number" step="1" min="20" max="20000" value="432"></label>
+              <label>Chord set
+                <select id="mandalaSet">
+                  <option value="sacred">Sacred 432 (1, 5/4, 3/2, 2)</option>
+                  <option value="major">Major (1, 5/4, 3/2, 15/8, 2)</option>
+                  <option value="minor">Minor (1, 6/5, 3/2, 9/5, 2)</option>
+                  <option value="pentatonic">Pentatonic (1, 9/8, 5/4, 3/2, 5/3)</option>
+                </select>
+              </label>
+              <label>Chord gain <input id="mandalaGain" type="range" min="0" max="1" step="0.01" value="0.12"></label>
+              <label>Pulse BPM <input id="mandalaBpm" type="number" min="20" max="240" step="1" value="60"></label>
+            </div>
+            <div class="buttons">
+              <button id="mandalaStart" class="accent">Start Mandala</button>
+              <button id="mandalaStop">Stop</button>
+              <button id="mandalaPulse">One Pulse</button>
+            </div>
+            <small class="muted">Change sets live; rings animate at each ratio’s speed.</small>
+          </div>
+          <div>
+            <canvas id="mandalaCanvas" width="440" height="300" class="viz"></canvas>
+          </div>
+        </div>
+
+        <!-- Device #3 — Disk Decoder (ASCII ↔︎ Binary + Sound) -->
+        <div class="card">
+          <h3>Device #3 — Disk Decoder (ASCII ↔︎ Binary + Sound)</h3>
+          <div class="grid2">
+            <div>
+              <label>ASCII text
+                <textarea id="ddText" placeholder="Type message or load sample…"></textarea>
+              </label>
+              <div class="buttons">
+                <button id="ddEncode" class="accent">Encode ASCII → Bits</button>
+                <button id="ddSample">Load Crabwood Sample</button>
+                <button id="ddClear">Clear</button>
+              </div>
+            </div>
+            <div>
+              <label>Binary (0/1, spaces/newlines ignored)
+                <textarea id="ddBits" placeholder="Paste 0/1 stream or spaced bytes like 01000001 01110011…"></textarea>
+              </label>
+              <div class="controls">
+                <label>Tempo (BPM) <input id="ddBpm" type="number" min="20" max="360" step="1" value="120"></label>
+                <label>Tone (Hz) <input id="ddHz" type="number" min="60" max="2000" step="1" value="432"></label>
+                <label>Gain <input id="ddGain" type="range" min="0" max="1" step="0.01" value="0.18"></label>
+              </div>
+              <div class="buttons">
+                <button id="ddDecode" class="accent">Decode Bits → ASCII</button>
+                <button id="ddPlay">Play Bits</button>
+                <button id="ddStop">Stop</button>
+              </div>
+              <small class="muted">Playback: “1” = tone on, “0” = rest. Each bit = one beat.</small>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="codex" class="tab">
+        <h2>Codex</h2>
+        <div class="card">
+          <textarea id="codexEditor" placeholder="Write laws, glyphs, frequency recipes…"></textarea>
+          <div class="buttons">
+            <button id="codexSave" class="accent">Save to Local Codex</button>
+            <button id="codexExport">Export .json</button>
+            <button id="codexImport">Import .json</button>
+          </div>
+          <p class="muted">All Codex entries live in your browser (localStorage). Export to share or archive.</p>
+        </div>
+      </section>
+
+      <section id="wallet" class="tab">
+        <h2>Wallet (Credits-First)</h2>
+        <div class="card grid2">
+          <div>
+            <div class="wallet-balance">
+              <div><strong>Credits</strong><span id="credits">0</span></div>
+              <div><strong>Earned</strong><span id="earned">0</span></div>
+              <div><strong>Redeemed</strong><span id="redeemed">0</span></div>
+            </div>
+            <div class="buttons">
+              <button id="buyCredits">Buy Credits</button>
+              <button id="earnCredits">Earn</button>
+              <button id="redeemCredits">Redeem</button>
+            </div>
+            <p class="muted">No cash-out. Simulated until chain integration.</p>
+          </div>
+          <div>
+            <h3>Donations (Bitcoin)</h3>
+            <canvas id="qr" width="180" height="180" class="qr"></canvas>
+            <code class="addr" id="btcAddr"></code>
+            <div class="buttons">
+              <button id="playAddr">Play Address</button>
+              <button id="copyAddr">Copy Address</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" class="tab">
+        <h2>Archive</h2>
+        <div class="card">
+          <div class="grid2">
+            <div>
+              <label>Gregorian Date <input id="gDate" type="date"></label>
+              <button id="encode">Encode → Binary Key</button>
+            </div>
+            <div>
+              <div class="mono small">Y11-M4-D5</div>
+              <output id="binOut" class="mono"></output>
+            </div>
+          </div>
+          <hr/>
+          <div class="grid2">
+            <div>
+              <label>Folder Name <input id="folderName" placeholder="Device-003_Disk-Decoder"></label>
+            </div>
+            <div class="buttons">
+              <button id="makeFolder" class="accent">Generate Folder Key</button>
+              <button id="downloadState">Download Bundle State</button>
+            </div>
+          </div>
+          <pre id="folderPreview" class="mono"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© ASIN • Harmony • Love & Light</span>
+    </footer>
+  </div>
+
+  <!-- Seed of Life watermark -->
+  <svg class="bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><style>.l{fill:none;stroke:#8ee3a1;stroke-opacity:.35;stroke-width:1}</style></defs>
+    <g transform="translate(100,100)">
+      <circle class="l" r="70"/>
+      <g>
+        <circle class="l" cx="0" cy="0" r="35"/>
+        <circle class="l" cx="35" cy="0" r="35"/>
+        <circle class="l" cx="-35" cy="0" r="35"/>
+        <circle class="l" cx="17.5" cy="30.31" r="35"/>
+        <circle class="l" cx="-17.5" cy="30.31" r="35"/>
+        <circle class="l" cx="17.5" cy="-30.31" r="35"/>
+        <circle class="l" cx="-17.5" cy="-30.31" r="35"/>
+      </g>
+    </g>
+  </svg>
+
+  <script>window.ASIN_BTC = "3QjY3DCNDjivBpAx8dQtG6nCvcaVN2g661";</script>
+</body>
+</html>

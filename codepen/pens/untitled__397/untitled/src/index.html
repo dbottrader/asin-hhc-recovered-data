@@ -1,0 +1,240 @@
+<!-- Happy Hippie Deliveries — Full App (HTML) -->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Hippie Deliveries</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://api.qrserver.com">
+</head>
+
+<body>
+
+  <!-- Header / Brand -->
+  <header class="site-header">
+    <div class="brand row gap">
+      <img id="brandMark" class="brand-logo" alt="Happy Hippie logo" />
+      <div>
+        <h1 id="appTitle" class="brand-title">Happy Hippie Deliveries</h1>
+        <div id="appTagline" class="brand-tagline">What you want, when you want it!</div>
+      </div>
+    </div>
+    <div class="row gap">
+      <button id="themeToggle" class="btn light">Theme</button>
+      <button class="btn" onclick="document.querySelector('.tab[data-view=customer]').click()">Shop</button>
+      <button class="btn" onclick="document.querySelector('.tab[data-view=shop]').click()">Owner</button>
+      <button class="btn" onclick="document.querySelector('.tab[data-view=driver]').click()">Driver</button>
+      <button class="btn" onclick="document.querySelector('.tab[data-view=admin]').click()">Admin</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h2 id="heroHeadline">Groovy goods, delivered.</h2>
+      <div class="row gap hero-badges">
+        <span class="chip">Same-day local delivery</span>
+        <span class="chip">21+ ID required</span>
+        <span class="chip">Cash App, Card, COD</span>
+      </div>
+    </div>
+    <img id="brandMascot" class="hero-mascot" alt="Mascot" />
+  </section>
+
+  <!-- Nav Tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-view="customer">Customer</button>
+    <button class="tab" data-view="shop">Shop Owner</button>
+    <button class="tab" data-view="driver">Driver</button>
+    <button class="tab" data-view="admin">Admin</button>
+  </nav>
+
+  <!-- Views -->
+  <main class="container">
+
+    <!-- Customer View -->
+    <section id="view-customer" class="view">
+      <div id="promoStrip" class="promo card" hidden></div>
+
+      <div class="row space wrap">
+        <div class="row gap">
+          <img id="activeShopLogo" class="shop-logo" alt="" />
+          <h3 id="activeShopName" class="m0">Shop</h3>
+          <span id="shopOpenBadge" class="badge">Open</span>
+        </div>
+        <div class="row gap">
+          <label for="customerShopSelect" class="hint">Switch location:</label>
+          <select id="customerShopSelect"></select>
+          <button class="btn primary" onclick="document.getElementById('cart').hidden=false">View Cart</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid products"></div>
+
+      <div id="recentOrdersCard" class="card" hidden>
+        <h3 class="m0">Your recent orders (this device)</h3>
+        <div id="recentOrdersList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- Shop Owner View -->
+    <section id="view-shop" class="view" hidden>
+      <div id="shopLogin" class="card">
+        <h3>Owner Login</h3>
+        <div class="row gap wrap">
+          <label class="input">
+            <span class="hint">Shop</span>
+            <select id="ownerShopSelect"></select>
+          </label>
+          <label class="input">
+            <span class="hint">Owner PIN</span>
+            <input id="ownerPin" type="password" placeholder="••••" />
+          </label>
+          <button id="ownerLoginBtn" class="btn primary">Login</button>
+        </div>
+      </div>
+
+      <div id="shopDashboard" hidden>
+        <div class="row space wrap">
+          <div class="row gap">
+            <img id="ownerShopLogo" class="shop-logo" alt="Owner Shop" />
+            <h3 id="shopDashTitle" class="m0"></h3>
+          </div>
+          <button id="btnOwnerLogout" class="btn light">Logout</button>
+        </div>
+
+        <div class="grid slim">
+          <div class="card">
+            <div class="row space wrap">
+              <h3 class="m0">Products</h3>
+              <button id="btnAddProduct" class="btn">+ Product</button>
+            </div>
+            <div id="ownerProducts" class="grid products"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="m0">Orders</h3>
+            <div id="ownerOrders" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Driver View -->
+    <section id="view-driver" class="view" hidden>
+      <div id="driverLogin" class="card">
+        <h3>Driver Login</h3>
+        <div class="row gap wrap">
+          <label class="input">
+            <span class="hint">Driver name</span>
+            <input id="driverName" placeholder="Your name" />
+          </label>
+          <label class="input">
+            <span class="hint">PIN</span>
+            <input id="driverPin" type="password" placeholder="••••" />
+          </label>
+          <button id="driverLoginBtn" class="btn primary">Login</button>
+        </div>
+      </div>
+
+      <div id="driverDash" hidden>
+        <div class="row space wrap">
+          <h3 id="driverDashTitle" class="m0">Driver</h3>
+          <button id="btnDriverLogout" class="btn light">Logout</button>
+        </div>
+        <div class="card">
+          <h3 class="m0">Available / Active Orders</h3>
+          <div id="driverOrders" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" class="view" hidden>
+      <div id="adminLogin" class="card">
+        <h3>Admin Login</h3>
+        <div class="row gap wrap">
+          <label class="input">
+            <span class="hint">Admin PIN</span>
+            <input id="adminPin" type="password" placeholder="HHD-ADMIN-420" />
+          </label>
+          <button id="adminLoginBtn" class="btn primary">Login</button>
+        </div>
+      </div>
+
+      <div id="adminDash" hidden>
+        <div class="row space wrap">
+          <h3 class="m0">Admin Dashboard</h3>
+          <button id="btnAdminLogout" class="btn light">Logout</button>
+        </div>
+
+        <div class="grid slim">
+          <div class="card">
+            <div class="row space wrap">
+              <h3 class="m0">Shops</h3>
+              <div class="row gap">
+                <button id="btnNewShop" class="btn">+ New Shop</button>
+              </div>
+            </div>
+            <div id="adminShops" class="list"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="m0">All Orders</h3>
+            <div id="adminOrders" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="row space wrap">
+              <h3 class="m0">Drivers</h3>
+            </div>
+            <div id="adminDrivers" class="list"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="m0">Backup / Restore</h3>
+            <div class="row gap wrap">
+              <button id="btnExport" class="btn light">Export</button>
+              <button id="btnImport" class="btn">Import</button>
+            </div>
+            <textarea id="backupArea" rows="8" placeholder="Paste exported JSON here…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cart" class="cart" hidden>
+    <div class="cart-head row space">
+      <h3 class="m0">Your Cart</h3>
+      <button id="cartClose" class="icon-btn" title="Close">✕</button>
+    </div>
+    <div id="cartItems" class="list"></div>
+    <div class="cart-foot row space">
+      <strong>Total:</strong>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button id="checkoutBtn" class="btn primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden>Saved</div>
+
+  <!-- Modal -->
+  <dialog id="modal" class="modal">
+    <div class="modal-head row space">
+      <h3 id="modalTitle" class="m0"></h3>
+      <button id="modalClose" class="icon-btn" title="Close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </dialog>
+
+</body>
+
+</html>

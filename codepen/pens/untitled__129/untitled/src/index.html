@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASIN • Kené Optimizer</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#121a28; --ink:#8ab4ff; --accent:#ff52a8;
+    --grid:#6ec1ff; --text:#d7e2ff; --muted:#7f8fb3;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:radial-gradient(1200px 800px at 20% -10%, #101a2e 0,#0b1120 50%, #070b14 100%);
+    color:var(--text); font:15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  }
+  header{padding:12px 16px; display:flex; gap:10px; align-items:center; border-bottom:1px solid #101826}
+  header h1{font-size:20px; margin:0; letter-spacing:.4px; font-weight:800}
+  header .tag{padding:2px 8px; border-radius:999px; background:#1b2538; color:#87f7c2; font-size:12px}
+  main{display:grid; grid-template-columns:360px 1fr; gap:16px; padding:16px; height:calc(100% - 58px)}
+  .panel{
+    background:var(--panel); border:1px solid #1a2436; border-radius:16px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .controls{overflow:auto}
+  .controls h2{margin:6px 0 10px; font-size:16px}
+  .row{margin:10px 0 14px}
+  .row label{display:block; color:var(--muted); font-size:12px; margin-bottom:6px}
+  input[type="range"]{width:100%}
+  input[type="number"], select, .pill{
+    width:100%; padding:10px 12px; border-radius:10px; border:1px solid #1f2b42; background:#0f1625; color:var(--text);
+  }
+  .btn{
+    display:inline-flex; gap:8px; align-items:center; padding:10px 12px;
+    border-radius:10px; border:1px solid #253047; background:#142038; color:var(--text);
+    cursor:pointer; user-select:none;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:linear-gradient(90deg,#2d3d6b,#20355f); border-color:#2b3a63}
+  .stack{display:flex; gap:8px; flex-wrap:wrap}
+  #stage{display:grid; grid-template-rows:auto 1fr; gap:10px}
+  #canvasWrap{position:relative; aspect-ratio:1/1; background:#0a0f1b; border-radius:16px; overflow:hidden;
+    border:1px solid #182239}
+  #canvas{width:100%; height:100%; display:block}
+  .meter{height:10px; background:#0c1526; border:1px solid #1b2a45; border-radius:999px; overflow:hidden}
+  .bar{height:100%; width:0%; background:linear-gradient(90deg,#78ffd6,#a8ff78,#fff07a,#ffa3e0);
+    box-shadow:0 0 12px #78ffd6; transition:width .25s ease}
+  small.tip{color:#92a3cc; display:block; margin-top:6px}
+  .footer{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .cohBadge{font-weight:700; color:#aaf5ff}
+  .ghost{opacity:.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASIN • Kené Optimizer</h1>
+  <span class="tag">Seed 432 Hz</span>
+</header>
+
+<main>
+  <!-- Controls -->
+  <section class="panel controls" id="controls">
+    <h2>Load Tattoo</h2>
+    <div class="row"><input id="file" type="file" accept="image/*" class="pill"></div>
+    <div class="row stack">
+      <button class="btn" id="fit">Fit to canvas</button>
+      <button class="btn" id="clear">Clear image</button>
+    </div>
+
+    <h2>Kené Grid</h2>
+    <div class="row">
+      <label for="gridType">Grid Type</label>
+      <select id="gridType">
+        <option value="square">Square (Kené)</option>
+        <option value="hex">Hex (Bee lattice)</option>
+        <option value="flower">Flower of Life</option>
+      </select>
+    </div>
+    <div class="row"><label>Grid Scale</label><input id="scale" type="range" min="4" max="200" value="60"></div>
+    <div class="row"><label>Rotation (°)</label><input id="rot" type="range" min="0" max="360" value="0"></div>
+    <div class="row"><label>Offset X</label><input id="offx" type="range" min="-300" max="300" value="0"></div>
+    <div class="row"><label>Offset Y</label><input id="offy" type="range" min="-300" max="300" value="0"></div>
+    <div class="row"><label>Grid Opacity</label><input id="alpha" type="range" min="0" max="100" value="65"></div>
+    <div class="row">
+      <label>Grid Color</label>
+      <input id="gridColor" type="color" value="#6ec1ff" style="width:100%;height:40px;border:none;outline:1px solid #22314e;border-radius:8px;background:#0f1625">
+    </div>
+
+    <h2>Frequency</h2>
+    <div class="row"><label>Seed Hz</label><input id="hz" type="range" min="396" max="528" value="432"></div>
+    <div class="row"><label>Love-bias</label><input id="love" type="range" min="0" max="100" value="88"></div>
+
+    <h2>Coherence</h2>
+    <div class="meter"><div id="bar" class="bar"></div></div>
+    <small class="tip">Coherence rises as Seed Hz → 432 and rotation → golden angle (137.507°) or its complements. It’s a simple guide, not a medical or scientific tool.</small>
+
+    <h2>Export</h2>
+    <div class="row stack">
+      <button class="btn primary" id="exportPNG">Export PNG</button>
+      <button class="btn" id="exportJSON">Export JSON</button>
+    </div>
+    <small class="tip ghost">JSON keeps your settings so you can re-load the same overlay later.</small>
+  </section>
+
+  <!-- Stage -->
+  <section id="stage">
+    <div class="panel footer">
+      <div><strong>State:</strong> <span id="state">idle</span></div>
+      <div class="cohBadge">coh: <span id="coh">0%</span></div>
+    </div>
+    <div class="panel" id="canvasWrap">
+      <canvas id="canvas" width="1200" height="1200"></canvas>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const S = {
+    gridType:'square', scale:60, rot:0, offx:0, offy:0,
+    alpha:0.65, gridColor:'#6ec1ff', hz:432, love:0.88,
+    img:null, imgW:0, imgH:0
+  };
+
+  // UI hookups
+  ['gridType','scale','rot','offx','offy','alpha','gridColor','hz','love']
+    .forEach(id => $(id).addEventListener('input', e => {
+      const v = e.target.type==='range' ? +e.target.value : e.target.value;
+      if(id==='alpha') S[id] = (+e.target.value)/100;
+      else if(id==='love') S[id] = (+e.target.value)/100;
+      else S[id] = v;
+      $('state').textContent='tuning';
+      render();
+    }));
+
+  $('file').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const img = new Image(); img.onload=()=>{
+      S.img = img; S.imgW = img.width; S.imgH = img.height;
+      fitToCanvas(); render();
+    }; img.src = URL.createObjectURL(f);
+  });
+
+  $('fit').onclick = () => { fitToCanvas(); render(); };
+  $('clear').onclick = () => { S.img=null; render(); };
+
+  $('exportPNG').onclick = () => {
+    const url = canvas.toDataURL('image/png');
+    const a = Object.assign(document.createElement('a'), {href:url, download:'kene-optimizer.png'});
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('exportJSON').onclick = () => {
+    const data = JSON.stringify({
+      gridType:S.gridType, scale:S.scale, rot:S.rot, offx:S.offx, offy:S.offy,
+      alpha:S.alpha, gridColor:S.gridColor, hz:S.hz, love:S.love
+    }, null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), {href:url, download:'kene-optimizer-settings.json'});
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  function fitToCanvas(){
+    if(!S.img) return;
+    // center with max size while keeping aspect
+    const cw = canvas.width, ch = canvas.height;
+    const scale = Math.min(cw/S.imgW, ch/S.imgH);
+    S.offx = 0; S.offy = 0;
+    $('offx').value = 0; $('offy').value = 0;
+    // store for draw
+    S.drawW = S.imgW * scale; S.drawH = S.imgH * scale;
+  }
+
+  function render(){
+    const t0 = performance.now();
+    ctx.save();
+    // Clear
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // BG ring
+    drawBacker();
+
+    // Image
+    if(S.img){
+      const x = (canvas.width - (S.drawW || S.imgW))/2 + S.offx;
+      const y = (canvas.height - (S.drawH || S.imgH))/2 + S.offy;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(S.img, x, y, (S.drawW||S.imgW), (S.drawH||S.imgH));
+    }
+
+    // Grid overlay
+    ctx.save();
+    ctx.translate(canvas.width/2 + S.offx, canvas.height/2 + S.offy);
+    ctx.rotate(S.rot * Math.PI/180);
+    ctx.globalAlpha = S.alpha;
+    ctx.strokeStyle = S.gridColor;
+    ctx.lineWidth = 1;
+
+    if(S.gridType==='square') drawSquareGrid(S.scale);
+    else if(S.gridType==='hex') drawHexGrid(S.scale);
+    else drawFlowerOfLife(S.scale);
+
+    ctx.restore();
+
+    // HUD
+    const coh = computeCoherence();
+    $('bar').style.width = Math.round(coh*100) + '%';
+    $('coh').textContent = Math.round(coh*100) + '%';
+    $('state').textContent = 'rendered';
+    ctx.restore();
+
+    // subtle frame time indicator (optional)
+    // console.log('frame', (performance.now()-t0).toFixed(2),'ms');
+  }
+
+  function drawBacker(){
+    const r = canvas.width*0.48;
+    const cx = canvas.width/2, cy = canvas.height/2;
+    // dark disc
+    const g = ctx.createRadialGradient(cx,cy, r*0.1, cx,cy, r);
+    g.addColorStop(0, '#0a1222'); g.addColorStop(1,'#050a14');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+    // concentric rings (frequency markers)
+    ctx.strokeStyle = 'rgba(174,210,255,0.08)';
+    for(let i=1;i<=20;i++){
+      ctx.beginPath(); ctx.arc(cx,cy, (r*i/20),0,Math.PI*2); ctx.stroke();
+    }
+    // heart dot + hz
+    ctx.fillStyle = '#a0c6ff';
+    ctx.beginPath(); ctx.arc(cx,cy,4,0,2*Math.PI); ctx.fill();
+    ctx.font='14px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle='#9cc3ff';
+    ctx.fillText(`${S.hz} Hz`, cx+10, cy+5);
+  }
+
+  function drawSquareGrid(step){
+    const w = canvas.width*1.5, h = canvas.height*1.5;
+    ctx.beginPath();
+    for(let x=-w; x<=w; x+=step){
+      ctx.moveTo(x,-h); ctx.lineTo(x,h);
+    }
+    for(let y=-h; y<=h; y+=step){
+      ctx.moveTo(-w,y); ctx.lineTo(w,y);
+    }
+    ctx.stroke();
+
+    // kené cross motifs
+    ctx.lineWidth = 1.4;
+    const s = step;
+    for(let i=-10;i<=10;i++){
+      for(let j=-10;j<=10;j++){
+        const cx = i*s, cy = j*s;
+        ctx.beginPath();
+        ctx.moveTo(cx-s*0.35, cy);
+        ctx.lineTo(cx+s*0.35, cy);
+        ctx.moveTo(cx, cy-s*0.35);
+        ctx.lineTo(cx, cy+s*0.35);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawHexGrid(step){
+    const r = step/1.15;
+    const h = Math.sqrt(3)*r;
+    ctx.beginPath();
+    for(let y=-800; y<=800; y+=h){
+      for(let x=-800; x<=800; x+=r*3){
+        drawHex(x + ((y/h)%2)*1.5*r, y, r);
+      }
+    }
+    ctx.stroke();
+    function drawHex(x,y,r){
+      for(let i=0;i<6;i++){
+        const a0 = (i*Math.PI/3), a1 = ((i+1)*Math.PI/3);
+        const x0 = x + r*Math.cos(a0), y0 = y + r*Math.sin(a0);
+        const x1 = x + r*Math.cos(a1), y1 = y + r*Math.sin(a1);
+        ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+      }
+    }
+  }
+
+  function drawFlowerOfLife(step){
+    const rings = 14, r = step/2;
+    ctx.beginPath();
+    for(let i=-rings;i<=rings;i++){
+      for(let j=-rings;j<=rings;j++){
+        const x = i*step*0.866 + (j%2)*step*0.433;
+        const y = j*step*0.75;
+        circle(x,y,r);
+      }
+    }
+    ctx.stroke();
+    function circle(x,y,r){ ctx.moveTo(x+r,y); ctx.arc(x,y,r,0,Math.PI*2); }
+  }
+
+  function computeCoherence(){
+    // closeness of Hz to 432
+    const dHz = Math.abs(S.hz - 432);
+    const hzScore = Math.max(0, 1 - dHz/40); // 40 Hz window
+
+    // closeness of rotation to golden angle families
+    const phi = 137.507764;
+    const rot = ((S.rot%360)+360)%360;
+    const dPhi = Math.min(
+      dist(rot, phi),
+      dist(rot, (360-phi)),
+      dist(rot, 0),
+      dist(rot, 180)
+    );
+    const phiScore = Math.max(0, 1 - dPhi/90); // 0..90° map
+
+    // love boosts final
+    const loveBoost = 0.15 * S.love; // up to +15%
+    const c = Math.min(1, (0.6*hzScore + 0.4*phiScore) + loveBoost);
+    return c;
+
+    function dist(a,b){
+      const d = Math.abs(a-b) % 360;
+      return d>180 ? 360-d : d;
+    }
+  }
+
+  // initial paint
+  render();
+})();
+</script>
+</body>
+</html>

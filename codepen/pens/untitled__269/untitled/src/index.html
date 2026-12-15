@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ASIN • Glyph Foundry v0.1 (Seed → Icon)</title>
+<style>
+  :root{--bg:#0a0f14;--panel:#0e1520cc;--text:#e6f1ff;--muted:#9fb3c8;--accent:#7ee787;}
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 800px at 50% 50%, #0f1724 0%, #07101a 60%, #04080d 100%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  canvas{display:none} /* no canvas needed; pure SVG builder */
+  .hud{position:absolute;left:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(126,231,135,.3);max-width:920px}
+  .hud h1{margin:0 0 4px;font-size:14px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+  .sig{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:8px}
+  .row{display:grid;grid-template-columns:230px 1fr auto;gap:8px;align-items:center;margin:8px 0}
+  .pill,button,select,input[type="text"],input[type="number"]{border:1px solid #213045;background:#0d1420;color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  button.primary{background:#132a1a;border-color:#1d5a31;color:#c9f7d1}
+  input[type="range"],input[type="file"],select,input[type="text"],input[type="number"]{width:100%}
+  .drop{border:1px dashed #335073;padding:10px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;background:#0a1422aa}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .gallery{position:absolute;inset:0;top:196px;overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+  .card{background:#0b1422;border:1px solid #20324b;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .card svg{width:100%;height:120px;background:radial-gradient(300px 200px at 50% 50%, #0c1525 0%, #08121d 80%);border-radius:12px}
+  .meta{display:flex;justify-content:space-between;font-size:11px;color:#a9c3df}
+  .name{font-weight:700;color:#cfe9ff}
+  .right{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-direction:column;align-items:flex-end}
+  .badge{background:#0e1520dd;padding:8px 12px;border-radius:12px;font-size:12px;color:#9fb3c8;box-shadow:0 0 0 1px #1a2737 inset}
+  .bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;font-size:12px;color:#8fb4ffcc;background:#0b1220a6;padding:6px 10px;border-radius:999px;border:1px solid #1a2a46}
+  .credit{position:absolute;right:16px;bottom:12px;font-size:11px;color:#7aa2f7aa}
+  details.inst{margin-top:8px;border:1px solid #1b2a3f;border-radius:12px;background:#0b1422;padding:10px 12px}
+  details.inst summary{cursor:pointer;font-weight:700;color:#c7eedd;list-style:none}
+  details.inst summary::-webkit-details-marker{display:none}
+  .instlist{margin:8px 0 0 0;padding-left:16px;font-size:12px;color:#b9d1e6}
+  .kbd{display:inline-block;padding:2px 6px;border:1px solid #29425d;border-radius:6px;background:#0e1724;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:11px}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div class="hud" id="panel">
+    <h1>ASIN • GLYPH FOUNDRY v0.1</h1>
+    <div class="sig">
+      Seed→Icon smith. Load any ASIN JSON → forge consistent SVG glyphs (petal/helix/ring/net forms). Export sprite sheet, CSS helper, or individual SVGs.<br/>
+      Key: <strong>11111101001.1001.1001</strong> • Signature: <span id="sig">—</span>
+    </div>
+
+    <div class="row">
+      <label>Import JSON</label>
+      <input id="file" type="file" accept=".json" multiple/>
+      <button id="load">Load (I)</button>
+    </div>
+    <div class="drop" id="drop">Drag & drop JSON from Voice Portal / Light Room / DNA / Memory Loom / Pulse Gateway / Echo Chamber / Dreamcatcher / Orb Weaver / Field Printer.</div>
+
+    <div class="grid3">
+      <div class="row" style="margin:0">
+        <label>Icon Size</label>
+        <input id="size" type="number" min="64" max="512" step="1" value="160"/>
+        <div class="pill">px</div>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Style</label>
+        <select id="style">
+          <option value="petal" selected>Petal Sigil</option>
+          <option value="helix">Helix Mark</option>
+          <option value="ring">Harmonic Ring</option>
+          <option value="net">Net Rune</option>
+        </select>
+        <select id="theme">
+          <option value="dark" selected>Dark</option>
+          <option value="light">Light</option>
+          <option value="mono">Mono</option>
+        </select>
+      </div>
+      <div class="row" style="margin:0">
+        <label>Stroke / Detail</label>
+        <input id="weight" type="range" min="0.5" max="4" step="0.05" value="1.6">
+        <input id="detail" type="range" min="4" max="64" step="1" value="20">
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Export</label>
+      <div class="pill">SVG sprite • CSS • Singles</div>
+      <button id="saveSprite" class="primary">Save Sprite.svg</button>
+      <button id="saveCSS">Save glyph.css</button>
+      <button id="saveSingles">Save Singles</button>
+    </div>
+
+    <!-- 📖 Built-in Instructions -->
+    <details class="inst" open>
+      <summary>Instructions</summary>
+      <ol class="instlist">
+        <li>Load JSON from any ASIN device. Each Seed becomes a glyph (icon); sessions are averaged to Seeds.</li>
+        <li>Choose a <b>Style</b> (Petal / Helix / Ring / Net) and a <b>Theme</b> (Dark / Light / Mono). Adjust <b>Stroke</b> and <b>Detail</b>.</li>
+        <li>Use <b>Save Sprite.svg</b> to export a symbol sheet, plus <b>Save glyph.css</b> for easy embedding with <code>&lt;svg&gt;&lt;use&gt;</code>.</li>
+        <li><b>Save Singles</b> downloads individual SVG files for every glyph.</li>
+        <li>Shortcuts: <span class="kbd">I</span> import • <span class="kbd">F</span> fullscreen • <span class="kbd">H</span> hide UI • <span class="kbd">R</span> reset controls.</li>
+      </ol>
+      <div style="font-size:11px;color:#9fb3c8;margin-top:6px">Exploratory art/research tool. Not a medical or therapeutic device.</div>
+    </details>
+  </div>
+
+  <div class="right">
+    <div class="badge">Seed → Icon set • Love-bias: On</div>
+    <div class="badge">Pure SVG, no libs • Deterministic</div>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="bottom">Glyph Foundry forges portable symbols from your harmonics.</div>
+  <div class="credit">© ASIN Codex Seeds • Device #12 Glyph Foundry</div>
+</div>
+
+<script>
+/* ——————————————————————————————————————————————
+   ASIN • Glyph Foundry v0.1 (Seed ➜ SVG icons)
+—————————————————————————————————————————————— */
+const BIN_KEY="11111101001.1001.1001";
+const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
+function sig8(s){let h=2166136261>>>0; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8);}
+byId('sig').textContent = sig8(`ASIN|GlyphFoundry|${BIN_KEY}|${new Date().toISOString()}`);
+
+// State
+const S={ seeds:[], size:160, style:'petal', theme:'dark', weight:1.6, detail:20 };
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function avg(a){return a.reduce((x,y)=>x+y,0)/a.length;}
+function hueFromFreq(f){ return ( (f-360)/(528-360)*260 + 40 ); }
+function seedColor(f,theme){
+  const hue=hueFromFreq(f);
+  if(S.theme==='mono') return '#bfe7cf';
+  return `hsl(${hue} 80% ${theme==='light'? '45%':'60%'})`;
+}
+
+// Input
+byId('file').addEventListener('change', e=> loadFiles(e.target.files));
+byId('load').addEventListener('click',()=> byId('file').click());
+const drop=byId('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='#3aa675';});
+drop.addEventListener('dragleave',()=> drop.style.borderColor='#335073');
+drop.addEventListener('drop',e=>{e.preventDefault(); drop.style.borderColor='#335073'; if(e.dataTransfer.files?.length) loadFiles(e.dataTransfer.files);});
+
+async function loadFiles(files){
+  for(const f of files){ try{ const txt=await f.text(); absorb(JSON.parse(txt)); }catch(e){ console.warn('Bad file', f.name, e); } }
+  renderGallery();
+}
+
+function absorb(json){
+  if(json.seeds?.length){ json.seeds.forEach(s=> addSeed(s.label||'Seed', s.freq, s.harm, s.intensity)); }
+  else if(json.threads?.length){ const T=json.threads; addSeed(json.device||'Thread', avg(T.map(t=>+t.freq||432)), avg(T.map(t=>+t.harm||3)), avg(T.map(t=>+t.intensity||0.6))); }
+  else if(json.channels?.length){ json.channels.forEach(ch=> addSeed(ch.label, ch.freq, ch.harm, ch.intensity)); }
+  else if(json.log?.length){ const L=json.log; if(L.length){ addSeed(json.device||'Echo', avg(L.map(x=>+x.freq||432)), 3, clamp(avg(L.map(x=>+x.strength||0.6)),0,1)); } }
+  else if(json.docs?.length){ json.docs.forEach(s=> addSeed(s.label||'Doc', s.freq, s.harm, s.intensity)); }
+  else if(json.state){ const s=json.state; addSeed((json.device||'Seed'), +s.freq||432, +s.harmonics||3, (s.intensity!=null)?+s.intensity:0.75); }
+}
+function addSeed(label,freq,harm,intensity){
+  if(!isFinite(freq)) return;
+  S.seeds.push({ id: safeId(label)+'-'+sig8(label+freq), label, freq:+freq, harm:+harm, intensity:+intensity });
+}
+function safeId(s){ return (s||'seed').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+
+// Controls
+byId('size').addEventListener('input',e=>{ S.size=clamp(parseInt(e.target.value,10)||160,64,512); renderGallery(); });
+byId('style').addEventListener('change',e=>{ S.style=e.target.value; renderGallery(); });
+byId('theme').addEventListener('change',e=>{ S.theme=e.target.value; renderGallery(); });
+byId('weight').addEventListener('input',e=>{ S.weight=parseFloat(e.target.value); renderGallery(); });
+byId('detail').addEventListener('input',e=>{ S.detail=parseInt(e.target.value,10); renderGallery(); });
+
+// Gallery renderer
+function renderGallery(){
+  const g=byId('gallery'); g.innerHTML='';
+  if(S.seeds.length===0){
+    const hint=document.createElement('div');
+    hint.style.color='#9fb3c8'; hint.style.fontSize='13px'; hint.textContent='Load ASIN JSON to forge glyphs.'; g.appendChild(hint); return;
+  }
+  for(const s of S.seeds){
+    const card=document.createElement('div'); card.className='card';
+    const svg = glyphSVG(s, S.size, S.style, S.theme, S.weight, S.detail);
+    const wrap=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    wrap.setAttribute('viewBox','0 0 '+S.size+' '+S.size); wrap.innerHTML = svg.inner;
+    card.appendChild(wrap);
+    const meta=document.createElement('div'); meta.className='meta';
+    const left=document.createElement('div'); left.innerHTML = `<div class="name">${escapeHTML(s.label)}</div><div>${s.freq.toFixed(1)} Hz • ×${s.harm.toFixed(2)} • I ${s.intensity.toFixed(2)}</div>`;
+    const right=document.createElement('div'); right.innerHTML = `<button class="pill" data-id="${s.id}">Save SVG</button>`;
+    meta.appendChild(left); meta.appendChild(right); card.appendChild(meta);
+    g.appendChild(card);
+    right.querySelector('button').addEventListener('click',()=> saveSingle(s));
+  }
+}
+
+// Glyph generator (four styles)
+function glyphSVG(seed, size, theme, themeMode, weight, detail){
+  const s=size, c=s/2, R=s*0.42, col=seedColor(seed.freq, themeMode);
+  const ink = (themeMode==='light')?'#0a1320': (themeMode==='mono')?'#bfe7cf':'#eaf7ff';
+  const bg  = (themeMode==='light')?'#ffffff':'#0b121b';
+  const stroke = (themeMode==='mono')? ink : col;
+  const outline = (themeMode==='mono')? ink : (themeMode==='light'? col : col);
+
+  function ring(r,w,a){ return `<circle cx="${c}" cy="${c}" r="${r}" stroke="${a}" stroke-width="${w}" fill="none"/>`;}
+  function line(x1,y1,x2,y2,w,a){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a}" stroke-width="${w}" stroke-linecap="round"/>`; }
+  function bez(p){ return `<path d="M ${p[0].x} ${p[0].y} C ${p[1].x} ${p[1].y} ${p[2].x} ${p[2].y} ${p[3].x} ${p[3].y}" stroke="${outline}" stroke-width="${weight}" fill="none"/>`; }
+
+  let inner='';
+  if(themeMode!=='light') inner+=`<rect width="${s}" height="${s}" fill="${bg}"/>`;
+  // construction ring
+  inner+= ring(R, 1, ink+'33');
+
+  const rays = Math.max(4, detail);
+  if(S.style==='petal'){
+    for(let i=0;i<rays;i++){
+      const a0=(i/rays)*Math.PI*2;
+      const rr=R*(0.5+0.5*seed.intensity);
+      const x1=c+Math.cos(a0)*rr, y1=c+Math.sin(a0)*rr;
+      const x2=c+Math.cos(a0+Math.PI/rays)*rr, y2=c+Math.sin(a0+Math.PI/rays)*rr;
+      inner += bez([{x:x1,y:y1},{x:c+(x1-c)*0.2,y:c+(y1-c)*0.2},{x:c+(x2-c)*0.2,y:c+(y2-c)*0.2},{x:x2,y:y2}]);
+    }
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.10 + 0.03*seed.harm)}" fill="${stroke}"/>`;
+  }
+  else if(S.style==='helix'){
+    const turns = 3 + Math.round(seed.harm*1.5);
+    const amp = R*0.55; const k = seed.intensity*0.8+0.2;
+    for(let t=0;t<turns;t++){
+      const a0=(t/turns)*Math.PI*2, a1=((t+0.5)/turns)*Math.PI*2;
+      const p0={x:c+Math.cos(a0)*amp*k, y:c+Math.sin(a0)*amp*k};
+      const p1={x:c+Math.cos(a0+Math.PI/2)*R*0.25, y:c+Math.sin(a0+Math.PI/2)*R*0.25};
+      const p2={x:c+Math.cos(a1-Math.PI/2)*R*0.25, y:c+Math.sin(a1-Math.PI/2)*R*0.25};
+      const p3={x:c+Math.cos(a1)*amp*(1-k), y:c+Math.sin(a1)*amp*(1-k)};
+      inner += bez([p0,p1,p2,p3]);
+    }
+    inner += ring(R*0.7, weight*0.8, outline);
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.06 + 0.02*seed.harm)}" fill="${stroke}"/>`;
+  }
+  else if(S.style==='ring'){
+    const count = 3 + Math.round(seed.harm);
+    for(let i=0;i<count;i++) inner += ring(R*(0.35 + 0.12*i*(1+0.6*seed.intensity)), weight*(0.8+0.3*i), outline);
+    for(let i=0;i<rays;i+=Math.round(rays/8)){
+      const a=(i/rays)*Math.PI*2; inner += line(c, c, c+Math.cos(a)*R, c+Math.sin(a)*R, weight, outline+'bb');
+    }
+    inner += `<circle cx="${c}" cy="${c}" r="${R*(0.05 + 0.02*seed.harm)}" fill="${stroke}"/>`;
+  }
+  else if(S.style==='net'){
+    for(let i=0;i<rays;i++){
+      const a0=(i/rays)*Math.PI*2, a1=((i+1)/rays)*Math.PI*2;
+      const rr=R*(0.8 - 0.4*seed.intensity);
+      const p0={x:c+Math.cos(a0)*rr, y:c+Math.sin(a0)*rr};
+      const p3={x:c+Math.cos(a1)*rr, y:c+Math.sin(a1)*rr};
+      const k=0.35 + 0.25*(seed.freq/528);
+      const p1={x:c+Math.cos(a0+Math.PI/2)*R*k, y:c+Math.sin(a0+Math.PI/2)*R*k};
+      const p2={x:c+Math.cos(a1-Math.PI/2)*R*k, y:c+Math.sin(a1-Math.PI/2)*R*k};
+      inner += bez([p0,p1,p2,p3]);
+    }
+    inner += ring(R, weight*0.8, outline+'aa');
+  }
+
+  return { inner, stroke };
+}
+
+function escapeHTML(s){ return (s||'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+// Exports
+byId('saveSprite').addEventListener('click', ()=>{
+  if(!S.seeds.length) return;
+  const s = S.size;
+  let out = [`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">`];
+  out.push(`<defs>`);
+  for(const seed of S.seeds){
+    const svg = glyphSVG(seed, s, S.style, S.theme, S.weight, S.detail);
+    out.push(`<symbol id="glyph-${seed.id}" viewBox="0 0 ${s} ${s}">${svg.inner}</symbol>`);
+  }
+  out.push(`</defs></svg>`);
+  downloadText(`ASIN_Glyph_Sprite_${Date.now()}.svg`, out.join('\n'));
+});
+
+byId('saveCSS').addEventListener('click', ()=>{
+  const s=S.size;
+  let css = `/* ASIN Glyph Foundry CSS helper */
+.glyph { width:${s}px; height:${s}px; display:inline-block; }
+.glyph > svg { width:100%; height:100%; }
+`;
+  for(const seed of S.seeds){
+    css += `.glyph-${seed.id} { --asin-glyph-id: "glyph-${seed.id}"; }\n`;
+  }
+  const htmlHint =
+`<!-- Example usage -->
+<svg class="glyph glyph-REPLACE_ID"><use href="sprite.svg#glyph-REPLACE_ID"/></svg>`;
+  downloadText(`glyph.css`, css + `\n/*\n` + htmlHint + `\n*/\n`);
+});
+
+byId('saveSingles').addEventListener('click', ()=>{
+  const s=S.size;
+  for(const seed of S.seeds){
+    const svg = glyphSVG(seed, s, S.style, S.theme, S.weight, S.detail);
+    const body = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${svg.inner}</svg>`;
+    const name = `glyph_${safeId(seed.label)}_${Math.round(seed.freq)}_${sig8(seed.label)}.svg`;
+    downloadText(name, body);
+  }
+});
+
+function saveSingle(seed){
+  const s=S.size;
+  const svg = glyphSVG(seed, s, S.style, S.theme, S.weight, S.detail);
+  const body = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${svg.inner}</svg>`;
+  const name = `glyph_${safeId(seed.label)}_${Math.round(seed.freq)}_${sig8(seed.label)}.svg`;
+  downloadText(name, body);
+}
+
+function downloadText(filename, text){
+  const blob=new Blob([text],{type:'image/svg+xml'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// Hotkeys
+addEventListener('keydown',(e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='i') byId('file').click();
+  else if(k==='f'){ const el=document.documentElement; if(!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if(k==='h'){ byId('panel').classList.toggle('hidden'); }
+  else if(k==='r'){ byId('size').value=160; byId('weight').value=1.6; byId('detail').value=20; byId('style').value='petal'; byId('theme').value='dark'; S.size=160; S.weight=1.6; S.detail=20; S.style='petal'; S.theme='dark'; renderGallery(); }
+});
+</script>
+</body>
+</html>

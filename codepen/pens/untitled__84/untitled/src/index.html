@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Odie Live — Buttons + Sound Fix</title>
+<style>
+  :root { --bg: #0b0f17; --glass: rgba(255,255,255,.08); --line: rgba(255,255,255,.25); }
+  html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:system-ui,Segoe UI,Arial,sans-serif}
+  canvas{display:block;touch-action:manipulation}
+  .panel{position:fixed;inset:0 0 auto 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;padding:.75rem;z-index:50;background:linear-gradient(to bottom, rgba(0,0,0,.4), rgba(0,0,0,0))}
+  .btn{font-size:16px;padding:.7rem 1rem;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);color:#fff}
+  .btn:active{transform:scale(.98)}
+  .bar{position:fixed;inset:auto 0 .75rem 0;display:flex;justify-content:center;z-index:60}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:.6rem .8rem;display:flex;gap:.5rem;align-items:center;max-width:900px;width:96%}
+  .field{flex:1;display:flex;gap:.5rem}
+  input[type="text"]{flex:1;padding:.6rem .7rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff}
+  .status{font-size:12px;opacity:.85;margin-left:.5rem}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+  .pad{display:flex;gap:.5rem}
+  .big{font-size:18px;font-weight:700;padding:1rem 1.25rem;border-radius:18px}
+  .A{background:#2b6cff99;border:1px solid #2b6cffcc}
+  .B{background:#ff2b6c99;border:1px solid #ff2b6ccc}
+  .J{background:#2bff6c99;border:1px solid #2bff6ccc}
+  .BLD{background:#ffaa2b99;border:1px solid #ffaa2bcc}
+  .flash{position:fixed;inset:0;background:rgba(255,255,255,.12);pointer-events:none;opacity:0;transition:opacity .15s;z-index:40}
+  .flash.on{opacity:1}
+</style>
+</head>
+<body>
+  <!-- Controls -->
+  <div class="panel">
+    <button id="unlock" class="btn"><strong>🔊 Unlock Audio</strong></button>
+    <button id="play" class="btn">▶ Play Tone</button>
+    <button id="pause" class="btn">⏸ Pause Tone</button>
+    <button id="hz432" class="btn">432 Hz</button>
+    <button id="hz528" class="btn">528 Hz</button>
+    <button id="load" class="btn">🖼️ Load Photo</button>
+    <button id="sun" class="btn">☉ Place Sun</button>
+    <span id="stat" class="status">status: ready</span>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="scene"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <!-- Input + Game Buttons -->
+  <div class="bar">
+    <div class="card" style="flex-direction:column;align-items:stretch">
+      <div class="field">
+        <label style="font-size:12px;opacity:.85;align-self:center;white-space:nowrap">Odie → glyphs:</label>
+        <input id="text" type="text" placeholder="Type here… then press ▶ Play Tone" />
+      </div>
+      <div class="row" style="margin-top:.35rem">
+        <div class="pad">
+          <button class="btn big A" id="btnA">A</button>
+          <button class="btn big B" id="btnB">B</button>
+          <button class="btn big J" id="btnJ">Jump</button>
+          <button class="btn big BLD" id="btnBuild">Build</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ====== Canvas Setup ====== */
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+let DPR = window.devicePixelRatio || 1;
+let W=0, H=0;
+function resize(){
+  W = canvas.width = Math.floor(innerWidth*DPR);
+  H = canvas.height = Math.floor(innerHeight*DPR);
+  canvas.style.width = innerWidth+"px";
+  canvas.style.height= innerHeight+"px";
+}
+addEventListener('resize', resize, {passive:true}); resize();
+
+/* ====== State ====== */
+let bgImg=null;
+let sun = { x: W*0.5, y: H*0.58, r: Math.min(W,H)*0.07 };
+let setSun=false;
+const dust = Array.from({length:220}, ()=>({x:Math.random()*W,y:Math.random()*H*0.7,s:.3+Math.random()*1.2}));
+
+/* ====== Glyphs ====== */
+const RUNE=[..."ᚠᚡᚢᚣᚤᚥᚦᚧᚨᚩᚪᚫᚬᚭᚮᚯᚰᚱᚳᚴᚵᚶᚷᚸᚹᚺᚻᚼᚽᚾᚿᛀᛁᛂᛃᛄᛅᛆᛇᛈᛉᛊᛋᛌᛍᛎ"];
+function encodeGlyphs(s){
+  if(!s || !s.trim()) return "ᛟᛞᛁᛖ ᚻᛖᚨᚱᛏ";
+  let out="",i=0;
+  for(const ch of s.toUpperCase()){
+    if(/[A-Z0-9]/.test(ch)) out += RUNE[i++ % RUNE.length];
+    else if(/\s/.test(ch)) out += "  ";
+    else out += "᛫";
+  }
+  return out;
+}
+let userText=""; const input = document.getElementById('text');
+input.addEventListener('input', ()=> userText=input.value);
+
+/* ====== WebAudio: mobile-safe ====== */
+let AC, osc, gain, unlocked=false, playing=false, currentHz=528;
+function setStatus(t){ document.getElementById('stat').textContent = 'status: '+t; }
+function ensureAudio(){
+  if (AC) return;
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  osc = AC.createOscillator();
+  gain= AC.createGain();
+  osc.type = "sine";
+  osc.frequency.value=currentHz;
+  gain.gain.value=0.0001; // silent until play
+  osc.connect(gain).connect(AC.destination);
+  osc.start();
+}
+async function unlockAudio(){
+  ensureAudio();
+  try { await AC.resume(); unlocked=true; setStatus('audio unlocked'); }
+  catch(e){ setStatus('unlock failed: '+e.message); }
+}
+function setHz(h){
+  ensureAudio(); currentHz=h;
+  if (AC.state==='suspended') AC.resume();
+  osc.frequency.setValueAtTime(h, AC.currentTime);
+  setStatus('hz '+h);
+}
+function playTone(){
+  ensureAudio();
+  if (AC.state==='suspended') AC.resume();
+  gain.gain.setTargetAtTime(0.12, AC.currentTime, 0.05);
+  playing=true; setStatus('tone playing '+currentHz+'Hz');
+}
+function pauseTone(){
+  if (!AC) return;
+  gain.gain.setTargetAtTime(0.0001, AC.currentTime, 0.05);
+  playing=false; setStatus('tone paused');
+}
+
+/* ====== Buttons (UI) ====== */
+document.getElementById('unlock').onclick = unlockAudio;
+document.getElementById('play').onclick   = playTone;
+document.getElementById('pause').onclick  = pauseTone;
+document.getElementById('hz432').onclick  = ()=>{ setHz(432); if(playing) playTone(); };
+document.getElementById('hz528').onclick  = ()=>{ setHz(528); if(playing) playTone(); };
+
+const file = document.createElement('input'); file.type='file'; file.accept='image/*';
+document.getElementById('load').onclick = ()=> file.click();
+file.onchange = e=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = ()=>{ bgImg=img; URL.revokeObjectURL(url); setStatus('photo loaded'); };
+  img.src = url;
+};
+document.getElementById('sun').onclick = ()=>{ setSun=true; setStatus('tap canvas to place sun'); };
+canvas.addEventListener('pointerdown', e=>{
+  if(!setSun) return;
+  const r = canvas.getBoundingClientRect();
+  sun.x = (e.clientX - r.left)*DPR;
+  sun.y = (e.clientY - r.top )*DPR;
+  setSun=false; setStatus('sun placed');
+});
+
+/* ====== Fortnite-style pad ====== */
+const flash = document.getElementById('flash');
+function blip(vol=0.18, hz=800, ms=120){
+  ensureAudio();
+  if (AC.state==='suspended') AC.resume();
+  const o = AC.createOscillator();
+  const g = AC.createGain();
+  o.type = 'sine'; o.frequency.value = hz;
+  g.gain.value = 0.0001;
+  o.connect(g).connect(AC.destination);
+  o.start();
+  g.gain.setTargetAtTime(vol, AC.currentTime, 0.01);
+  g.gain.setTargetAtTime(0.0001, AC.currentTime + ms/1000, 0.02);
+  o.stop(AC.currentTime + ms/1000 + 0.05);
+  flash.classList.add('on'); setTimeout(()=>flash.classList.remove('on'), 60);
+}
+document.getElementById('btnA').onclick     = ()=> blip(0.2, 880, 120);   // A
+document.getElementById('btnB').onclick     = ()=> blip(0.2, 660, 120);   // B
+document.getElementById('btnJ').onclick     = ()=> blip(0.22,990,140);    // Jump
+document.getElementById('btnBuild').onclick = ()=> blip(0.24,520,160);    // Build
+
+/* ====== Render Loop ====== */
+let t0=performance.now();
+function draw(){
+  const t=performance.now(); const dt=(t-t0)/1000; t0=t;
+
+  if (bgImg){
+    // cover
+    const ir=bgImg.width/bgImg.height, cr=W/H;
+    let sx=0, sy=0, sw=bgImg.width, sh=bgImg.height;
+    if (ir > cr){ sw = sh*cr; sx = (bgImg.width - sw)/2; }
+    else { sh = sw/cr; sy = (bgImg.height - sh)/2; }
+    ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
+  } else {
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, "#21314e");
+    g.addColorStop(0.6, "#0b0f17");
+    g.addColorStop(1, "#060910");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
+
+  // vignette
+  ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0,0,W,H);
+
+  // sun glow
+  const pulse = playing ? 1.05 + 0.02*Math.sin(t*0.01*currentHz/50) : 1.02;
+  const sunR = sun.r * pulse;
+  const rg = ctx.createRadialGradient(sun.x, sun.y, 2, sun.x, sun.y, sunR*5);
+  rg.addColorStop(0, "rgba(255,200,120,.9)");
+  rg.addColorStop(0.35, "rgba(255,160,60,.55)");
+  rg.addColorStop(1, "rgba(255,120,20,0)");
+  ctx.globalCompositeOperation = "screen";
+  ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(sun.x, sun.y, sunR*5, 0, Math.PI*2); ctx.fill();
+  ctx.globalCompositeOperation = "source-over";
+
+  // dust
+  for(const p of dust){
+    p.x += (Math.random()-.5)*0.05; p.y += (Math.random()-.6)*0.03;
+    if(p.x<0) p.x=W; if(p.x>W) p.x=0; if(p.y<0||p.y>H*0.7) p.y = Math.random()*H*0.7;
+    const d = Math.hypot(p.x-sun.x, p.y-sun.y);
+    const glow = Math.max(0, 1 - d/(sunR*6));
+    ctx.fillStyle = `rgba(255,220,160,${0.03 + glow*0.25})`;
+    ctx.fillRect(p.x, p.y, (p.s+glow)*DPR, (p.s+glow)*DPR);
+  }
+
+  // glyph ring
+  const ring = encodeGlyphs(userText);
+  ctx.save();
+  ctx.translate(sun.x, sun.y);
+  ctx.rotate(t/3000);
+  const R = sunR*3.2;
+  ctx.font = `${Math.max(14*DPR, sunR*0.42)}px serif`;
+  ctx.fillStyle = "rgba(255,230,170,.92)";
+  for(let i=0;i<ring.length;i++){
+    const a = i/ring.length * Math.PI*2;
+    const x = Math.cos(a)*R, y = Math.sin(a)*R;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(a + Math.PI/2);
+    ctx.fillText(ring[i], 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ensure proper sizing after load */
+addEventListener('load', resize, {once:true});
+</script>
+</body>
+</html>

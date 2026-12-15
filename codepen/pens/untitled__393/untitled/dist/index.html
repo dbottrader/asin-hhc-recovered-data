@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>Happy Hippie Deliveries Flyer (B/W)</title>
+
+<style>
+
+  :root { --w: 850px; --h: 1100px; }
+
+  body { margin: 0; background:#f2f2f2; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+  .wrap { max-width: 900px; margin: 20px auto; padding: 12px; }
+
+  #flyer { background:#fff; box-shadow: 0 4px 24px rgba(0,0,0,.15); display:block; margin: 0 auto; width: var(--w); height: var(--h); }
+
+  .toolbar { text-align:center; margin: 12px 0; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+
+  button { padding:10px 16px; font-size:16px; border:1px solid #111; background:#111; color:#fff; cursor:pointer; }
+
+  button:hover { background:#000; }
+
+  #qrHolder { position: absolute; left:-9999px; top:-9999px; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <canvas id="flyer" width="850" height="1100"></canvas>
+
+  <div class="toolbar">
+
+    <button id="download">Download PNG</button>
+
+    <button id="redraw">Redraw</button>
+
+  </div>
+
+</div>
+
+<!-- Inline QRCode.js (no external dependency) -->
+
+<script>
+
+/*! QRCode.js v1.0.0 (min) - https://github.com/davidshimjs/qrcodejs */
+
+!function(o){function h(a){this.mode=c.MODE_8BIT_BYTE,this.data=a}function u(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function v(a,b){if(void 0===a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function w(a,b){this.totalCount=a,this.dataCount=b}var p={PAD0:236,PAD1:17},q={L:1,M:0,Q:3,H:2},c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},x=function(){for(var a=[0],b=0;8>b;b++)a[b]=0;return a}();v.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=t.gexp(t.glog(this.get(c))+t.glog(a.get(d)));return new v(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=t.glog,thisLen=this.getLength(),c=a.getLength(),d=new Array(thisLen),e=0;e<thisLen;e++)d[e]=this.get(e);for(;thisLen>=c;){for(var f=d[0],g=t.glog(f),h=0;h<c;h++)d[h]^=t.gexp(t.glog(a.get(h))+g);for(d.shift();0===d[0];)d.shift(),thisLen--}return new v(d,0)}};
+
+var t={glog:function(a){if(1>a)throw new Error("glog("+a+")");return t.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return t.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var y=0;256>y;y++)t.EXP_TABLE[y]=y<8?1<<y:t.EXP_TABLE[y-4]^t.EXP_TABLE[y-5]^t.EXP_TABLE[y-6]^t.EXP_TABLE[y-8];for(var z=0;256>z;z++)t.LOG_TABLE[t.EXP_TABLE[z]]=z;
+
+var A=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[4,33,9,1,34,10],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15]];
+
+w.getRSBlocks=function(a,b){var c=A[a-1][b];if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=[],e=0;e<c.length/3;e++)for(var f=c[3*e+0],g=c[3*e+1],h=c[3*e+2],i=0;i<f;i++)d.push(new w(g,h));return d};
+
+u.prototype={addData:function(a){this.dataList.push(new h(a)),this.dataCache=null},isDark:function(a,b){if(null==this.modules)throw new Error("modules not inited");return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){if(this.typeNumber<1){for(var a=1;a<40;a++){for(var b=new u(a,this.errorCorrectLevel),c=0;c<this.dataList.length;c++)b.addData(this.dataList[c].data);if(b._makeImpl(),b.isFit()){this.typeNumber=a;break}}}this._makeImpl()},isFit:function(){for(var a=0,b=0;b<this.dataList.length;b++)a+=this.dataList[b].data.length;var c=(function(a,b){for(var c=w.getRSBlocks(a,b),d=0,e=0;e<c.length;e++)d+=c[e].dataCount;return d})(this.typeNumber,this.errorCorrectLevel);return a<=c},_makeImpl:function(){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var a=0;a<this.moduleCount;a++){this.modules[a]=new Array(this.moduleCount);for(var b=0;b<this.moduleCount;b++)this.modules[a][b]=null}this._setupPositionProbePattern(0,0),this._setupPositionProbePattern(this.moduleCount-7,0),this._setupPositionProbePattern(0,this.moduleCount-7),this._setupTimingPattern(),this._setupTypeInfo(!0),this._mapData(this.createData())},_setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(0>a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)0>b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=0<=c&&c<=6&&0<=d&&d<=6&&(0==c||6==c||0==d||6==d||2<=c&&c<=4&&2<=d&&d<=4))},_setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=a%2==0),null==this.modules[6][a]&&(this.modules[6][a]=a%2==0)},_setupTypeInfo:function(){for(var a=0;a<9;a++)null==this.modules[a][8]&&(this.modules[a][8]=!1),null==this.modules[8][a]&&(this.modules[8][a]=!1);for(var b=0;b<8;b++)null==this.modules[this.moduleCount-8+b][8]&&(this.modules[this.moduleCount-8+b][8]=!0),null==this.modules[8][this.moduleCount-8+b]&&(this.modules[8][this.moduleCount-8+b]=!0)},map:function(a,b,c){this.modules[a][b]=c},createData:function(){for(var a=[],b=0;b<this.dataList.length;b++)for(var c=this.dataList[b].data,d=0;d<c.length;d++)a.push(c.charCodeAt(d));return a},_mapData:function(a){for(var b=0,c=this.moduleCount-1,d=this.moduleCount-1,e=!0;c>0;c-=2){6==c&&c--;for(;;){for(var f=0;2>f;f++)null==this.modules[d][c-f]&&(this.modules[d][c-f]=b<a.length&&(a[b]>>f&1)==1);if(d+=e?-1:1,d<0||this.moduleCount<=d){d+=e?1:-1,e=!e;break}}}},_setupPositionAdjustPattern:function(){},_setupTypeNumber:function(){}};u.stringToBytes=function(a){for(var b=[],c=0;c<a.length;c++){var d=a.charCodeAt(c);b.push(d)}return b};
+
+h.prototype.getLength=function(){return this.data.length},h.prototype.write=function(a){for(var b=0;b<this.data.length;b++)a.put(this.data.charCodeAt(b),8)};
+
+function QRCode(a,b){this._el=a,this._android=-1,this._htOption=b}QRCode.prototype.makeCode=function(a){this._oQRCode=new u(-1,this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.innerHTML="";for(var b=this._oQRCode.getModuleCount(),c=document.createElement("canvas"),d=c.getContext("2d"),e=this._htOption.width/b,f=this._htOption.height/b,g=0;b>g;g++)for(var h=0;b>h;h++)d.fillStyle=this._oQRCode.isDark(g,h)?"#000":"#fff",d.fillRect(g*e,h*f,e,f);this._el.appendChild(c)};
+
+QRCode.CorrectLevel={L:1,M:0,Q:3,H:2};
+
+</script>
+
+<script>
+
+(function(){
+
+  const W = 850, H = 1100;
+
+  const c = document.getElementById('flyer');
+
+  const ctx = c.getContext('2d');
+
+  // Content (edit here if needed)
+
+  const TITLE = "HAPPY HIPPIE\nDELIVERIES";
+
+  const SUBTITLE = "What you want, when you want it.";
+
+  const PARTNER = [
+
+    ["Boost Sales:", "Reach more customers who can’t always make it in-store."],
+
+    ["Simple & Flexible:", "We handle logistics, you enjoy increased traffic and revenue."],
+
+    ["Reliable Driver Network:", "We already have access to a pool of drivers ready to make deliveries quickly and professionally."],
+
+    ["Low Risk, High Return:", "No heavy setup – just added accessibility for your products."]
+
+  ];
+
+  const DIFFERENT = [
+
+    'Not just another "delivery service."',
+
+    "We’ve already developed — and are still developing — new methods to keep customers engaged and spending.",
+
+    "Early partners get first access as we roll out new features.",
+
+    "A flexible driver network allows us to scale efficiently and meet demand as it grows."
+
+  ];
+
+  const CONTACT = [
+
+    "CONTACT US TODAY",
+
+    "Dennis Christie",
+
+    "Phone: [REDACTED-PHONE]",
+
+    "Email: [REDACTED-EMAIL]",
+
+    "Cash App: $dennisc23707"
+
+  ];
+
+  const QR_URL = "https://cash.app/$dennisc23707";
+
+  function wrapText(text, maxWidth, font){
+
+    ctx.font = font;
+
+    const words = text.split(" ");
+
+    const lines = [];
+
+    let line = "";
+
+    for (let i=0;i<words.length;i++){
+
+      const test = line ? line + " " + words[i] : words[i];
+
+      if (ctx.measureText(test).width <= maxWidth) {
+
+        line = test;
+
+      } else {
+
+        if (line) lines.push(line);
+
+        line = words[i];
+
+      }
+
+    }
+
+    if (line) lines.push(line);
+
+    return lines;
+
+  }
+
+  function drawTitleBlock() {
+
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle="#000";
+
+    // Title
+
+    ctx.font="700 36px Arial";
+
+    const titleLines = TITLE.split("\n");
+
+    let y=50;
+
+    titleLines.forEach(line=>{
+
+      const w=ctx.measureText(line).width;
+
+      ctx.fillText(line, W/2 - w/2, y);
+
+      y+=42;
+
+    });
+
+    // Subtitle
+
+    ctx.font="400 22px Arial";
+
+    const subW = ctx.measureText(SUBTITLE).width;
+
+    ctx.fillText(SUBTITLE, W/2 - subW/2, y+5);
+
+    return y+40;
+
+  }
+
+  function drawSectionHeader(text, x, y){
+
+    ctx.font="700 26px Arial";
+
+    ctx.fillText(text, x, y);
+
+    return y+18;
+
+  }
+
+  function drawBulletWithHead(x, y, head, rest, maxWidth){
+
+    // bullet
+
+    ctx.beginPath(); ctx.arc(x, y-6, 4, 0, Math.PI*2); ctx.fill();
+
+    const gap=18;
+
+    ctx.font="700 20px Arial"; const headTxt=head+" ";
+
+    ctx.fillText(headTxt, x+gap, y);
+
+    const headW = ctx.measureText(headTxt).width;
+
+    ctx.font="400 20px Arial";
+
+    const lines = wrapText(rest, maxWidth - headW, "400 20px Arial");
+
+    if (lines.length){
+
+      ctx.fillText(lines[0], x+gap+headW, y);
+
+      let cy = y;
+
+      for (let i=1;i<lines.length;i++){
+
+        cy+=28; ctx.fillText(lines[i], x+gap, cy);
+
+      }
+
+      return cy+10;
+
+    }
+
+    return y+10;
+
+  }
+
+  function drawPlainBullet(x, y, text, maxWidth){
+
+    ctx.beginPath(); ctx.arc(x, y-6, 4, 0, Math.PI*2); ctx.fill();
+
+    ctx.font="400 20px Arial";
+
+    const lines = wrapText(text, maxWidth, "400 20px Arial");
+
+    lines.forEach((ln,i)=>{ ctx.fillText(ln, x+18, y + i*28); });
+
+    return y + lines.length*28 + 10;
+
+  }
+
+  function drawQRandContact(startY){
+
+    // build QR offscreen
+
+    const holder = document.createElement('div');
+
+    document.body.appendChild(holder);
+
+    const q = new QRCode(holder, {width:220, height:220, correctLevel: QRCode.CorrectLevel.H});
+
+    q.makeCode(QR_URL);
+
+    // pull canvas out, draw onto main canvas
+
+    const qrCanvas = holder.querySelector('canvas');
+
+    const qrX = W - 40 - 220;
+
+    const qrY = startY + 10;
+
+    ctx.drawImage(qrCanvas, qrX, qrY);
+
+    // remove temp
+
+    document.body.removeChild(holder);
+
+    // Contact block
+
+    let cy = qrY + 220 + 16;
+
+    const center = qrX + 110;
+
+    CONTACT.forEach((line,i)=>{
+
+      ctx.font = (i<2 ? "700 20px Arial" : "400 20px Arial");
+
+      const w = ctx.measureText(line).width;
+
+      ctx.fillText(line, center - w/2, cy);
+
+      cy += 26;
+
+    });
+
+  }
+
+  function drawAll(){
+
+    let y = drawTitleBlock();
+
+    // WHY PARTNER WITH US?
+
+    y = drawSectionHeader("WHY PARTNER WITH US?", 40, y+20);
+
+    y += 16;
+
+    const rightMargin = 40;
+
+    const maxWidth = (W - rightMargin - 40); // full width
+
+    PARTNER.forEach(([head, rest])=>{
+
+      y = drawBulletWithHead(40, y, head, rest, maxWidth);
+
+      y += 8;
+
+    });
+
+    // WHAT MAKES US DIFFERENT?
+
+    y = drawSectionHeader("WHAT MAKES US DIFFERENT?", 40, y+10);
+
+    y += 16;
+
+    DIFFERENT.forEach(item=>{
+
+      y = drawPlainBullet(40, y, item, W - 80);
+
+    });
+
+    // QR + contact
+
+    drawQRandContact(y);
+
+  }
+
+  drawAll();
+
+  // Download button
+
+  document.getElementById('download').addEventListener('click', ()=>{
+
+    try {
+
+      const url = c.toDataURL("image/png");
+
+      const a = document.createElement('a');
+
+      a.href = url; a.download = "Happy_Hippie_Flyer_BW.png";
+
+      document.body.appendChild(a); a.click(); a.remove();
+
+    } catch(e){
+
+      alert("If download is blocked, take a screenshot or use desktop Chrome.");
+
+    }
+
+  });
+
+  // Redraw (in case fonts/rendering hiccup)
+
+  document.getElementById('redraw').addEventListener('click', drawAll);
+
+})();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>

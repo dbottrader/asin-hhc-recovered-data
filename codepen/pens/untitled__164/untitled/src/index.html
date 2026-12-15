@@ -1,0 +1,125 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Harmonic Gate — 432Hz Toolkit</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+<header class="top">
+
+  <h1>🔑 Harmonic Gate — 432Hz Toolkit</h1>
+
+  <p class="muted">Generate harmonic frequencies from integer multipliers, play tones, and export your set.</p>
+
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+
+    <h2>Inputs</h2>
+
+    <div class="row">
+
+      <label>Base (Hz): <input id="base" type="number" value="432" step="0.001" min="1" /></label>
+
+      <label>Duration (s): <input id="dur" type="number" value="1.0" step="0.05" min="0.05" /></label>
+
+      <label>Volume (0–1): <input id="vol" type="number" value="0.3" step="0.05" min="0" max="1" /></label>
+
+    </div>
+
+    <label class="block">Multipliers (comma/space separated integers):</label>
+
+    <textarea id="mults" rows="2">1,2,3,4,5,6,8,9,12</textarea>
+
+    <div class="row">
+
+      <button id="btnGen">Generate</button>
+
+      <button id="btnClear">Clear</button>
+
+      <button id="btnSeq">Play Sequence ▶</button>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Harmonics</h2>
+
+    <div id="stats" class="muted small"></div>
+
+    <table id="table">
+
+      <thead><tr><th>#</th><th>×</th><th>Freq (Hz)</th><th>Play</th></tr></thead>
+
+      <tbody id="tbody"></tbody>
+
+    </table>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Export</h2>
+
+    <div class="row">
+
+      <button id="btnCopy">Copy JSON</button>
+
+      <button id="btnJson">Download JSON</button>
+
+      <button id="btnCsv">Download CSV</button>
+
+    </div>
+
+    <pre id="out" class="code"></pre>
+
+  </section>
+
+  <section class="card">
+
+    <h2>Presets</h2>
+
+    <div class="row">
+
+      <input id="presetName" placeholder="Preset name" />
+
+      <button id="btnSavePreset">Save Preset</button>
+
+      <button id="btnLoadPreset">Load Preset</button>
+
+      <select id="presetList"></select>
+
+      <button id="btnDeletePreset">Delete</button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="foot muted">
+
+  <p>Built for Dennis • ASIN Harmonic Tools • v1.0</p>
+
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>

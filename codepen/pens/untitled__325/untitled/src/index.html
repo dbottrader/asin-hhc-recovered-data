@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HarmonyOS – ASIN-HHC Rooms</title>
+
+<style>
+
+  body {
+
+    font-family: system-ui, sans-serif;
+
+    background: linear-gradient(to bottom,#eef2ff,#ffffff);
+
+    color:#1e1e2f;
+
+    margin:0;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+  }
+
+  h1{margin-top:2rem;font-size:2rem;color:#4338ca;}
+
+  .subtitle{color:#4b5563;margin-bottom:1rem;}
+
+  .grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+
+    gap:1rem;
+
+    width:90%;
+
+    max-width:500px;
+
+  }
+
+  button{
+
+    border:none;
+
+    border-radius:1rem;
+
+    padding:0.8rem 1rem;
+
+    background:#fff;
+
+    color:#4338ca;
+
+    font-weight:600;
+
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+
+    transition:all .2s;
+
+  }
+
+  button.active{
+
+    background:#4338ca;
+
+    color:#fff;
+
+    transform:scale(1.03);
+
+  }
+
+  .info{
+
+    margin-top:2rem;
+
+    max-width:600px;
+
+    text-align:center;
+
+    border-top:1px solid #cbd5e1;
+
+    padding-top:1rem;
+
+  }
+
+  footer{
+
+    margin-top:auto;
+
+    font-size:0.75rem;
+
+    color:#94a3b8;
+
+    padding:1rem 0;
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<h1>HarmonyOS – ASIN-HHC</h1>
+
+<div class="subtitle">Anchor • Shape • Intention • Number</div>
+
+<div class="grid" id="rooms">
+
+  <button data-room="Vault" class="active">Vault</button>
+
+  <button data-room="Resonance">Resonance</button>
+
+  <button data-room="Workshop">Workshop</button>
+
+  <button data-room="Bridge">Bridge</button>
+
+  <button data-room="Expansion">Expansion</button>
+
+  <button data-room="Archive">Archive</button>
+
+</div>
+
+<div class="info" id="info">
+
+  <h2>Vault</h2>
+
+  <p>Raw data, notes, and images are stored here.</p>
+
+</div>
+
+<footer>
+
+  Binary Seal — 11111101001.1010.10000 (2025-10-16)
+
+</footer>
+
+<script>
+
+const descriptions = {
+
+  Vault: "Raw data, notes, and images are stored here.",
+
+  Resonance: "Patterns and harmonic relationships are examined.",
+
+  Workshop: "Prototypes and tests are built.",
+
+  Bridge: "Language and diagrams translate the work outward.",
+
+  Expansion: "Partnerships, funding, and pilots grow.",
+
+  Archive: "Finished nodes are sealed with binary stamps."
+
+};
+
+const buttons = document.querySelectorAll("#rooms button");
+
+const info = document.getElementById("info");
+
+buttons.forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    buttons.forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    const room = btn.dataset.room;
+
+    info.innerHTML = `<h2>${room}</h2><p>${descriptions[room]}</p>`;
+
+  });
+
+});
+
+</script>
+
+</body>
+
+</html>

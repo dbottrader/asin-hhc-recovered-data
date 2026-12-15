@@ -1,0 +1,595 @@
+<!--
+
+Harmonic Memory Unit – v0.1 (Single-File for CodePen)
+
+----------------------------------------------------
+
+Paste this entire file into a new CodePen as an HTML panel (or save as index.html).
+
+No external libraries required.
+
+What it shows:
+
+- SOUND (oscillator) modulates a LASER (beam) that encodes patterns into a CRYSTAL (prism) — conceptual demo
+
+- Controls: frequency, modulation depth/speed, layer toggles
+
+- Export JSON snapshot of current harmonic state (for Akashic Records)
+
+-->
+
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Harmonic Memory Unit – v0.1</title>
+
+<style>
+
+  :root{
+
+    --bg:#0b0c0f; --fg:#e9ecf1; --mut:#98a2b3; --card:#121319; --line:#242633; --accent:#7dd3fc;
+
+    --good:#86efac; --warn:#fde68a;
+
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{height:100%}
+
+  body{margin:0;background:radial-gradient(1200px 700px at 70% 20%, #11131a 0%, #0b0c0f 55%);color:var(--fg);font:14px/1.4 ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px;}
+
+  header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+  .badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#0f172a;color:#cbd5e1;border:1px solid #1f2937}
+
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:16px}
+
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg, #131520 0%, #0f1117 100%);border:1px solid #1f2430;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+  .panel{padding:16px}
+
+  h1{font-size:18px;margin:0 0 2px}
+
+  p{margin:0;color:var(--mut)}
+
+  .controls label{display:block;margin:14px 0 6px;color:#cbd5e1}
+
+  .row{display:flex;align-items:center;gap:10px}
+
+  input[type="range"]{width:100%}
+
+  .toggles{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-top:10px}
+
+  .toggles label{display:flex;align-items:center;gap:8px;background:#0c0f16;border:1px solid #1c2230;padding:8px;border-radius:10px}
+
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+  button, .btn{
+
+    background:#111827;border:1px solid #273047;color:#e5e7eb;padding:8px 10px;border-radius:10px;cursor:pointer;
+
+    transition:.15s box-shadow, .15s transform;
+
+  }
+
+  button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35)}
+
+  button:active{transform:translateY(1px)}
+
+  .hint{font-size:12px;color:#93a0b4;margin-top:8px}
+
+  svg{width:100%;height:520px;display:block;border-radius:16px}
+
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+  .pill{padding:4px 8px;border-radius:999px;background:#0f172a;border:1px solid #1f2937;color:#cbd5e1;font-size:12px}
+
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+
+  footer{margin-top:10px;color:#808da3;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+
+      <h1>Harmonic Memory Unit <span class="badge">v0.1</span></h1>
+
+      <span class="badge">AISN • Laser ◇ Sound ◇ Crystal</span>
+
+    </header>
+
+    <div class="grid">
+
+      <!-- Controls -->
+
+      <div class="card panel">
+
+        <div class="controls">
+
+          <label>Sound Frequency (Hz): <span id="hzOut" class="mono">432</span></label>
+
+          <div class="row">
+
+            <input id="hz" type="range" min="174" max="1200" step="1" value="432" />
+
+            <button id="toneBtn">Sound: OFF</button>
+
+          </div>
+
+          <label>Modulation Depth: <span id="depthOut" class="mono">0.50</span></label>
+
+          <input id="depth" type="range" min="0" max="1" step="0.01" value="0.5" />
+
+          <label>Modulation Speed (Hz): <span id="speedOut" class="mono">2.00</span></label>
+
+          <input id="speed" type="range" min="0.1" max="10" step="0.1" value="2" />
+
+          <label>Laser Hue (°): <span id="hueOut" class="mono">200</span></label>
+
+          <input id="hue" type="range" min="0" max="360" step="1" value="200" />
+
+          <div class="toggles">
+
+            <label><input id="showBeam" type="checkbox" checked /> Beam</label>
+
+            <label><input id="showUnion" type="checkbox" checked /> Union</label>
+
+            <label><input id="showRings" type="checkbox" checked /> Rings</label>
+
+          </div>
+
+          <div class="btns">
+
+            <button id="exportBtn">Export JSON</button>
+
+            <button id="copyBtn">Copy JSON</button>
+
+            <button id="snapshotBtn">Encode Snapshot</button>
+
+          </div>
+
+          <div class="hint">Tip: toggle <b>Sound</b> to hear the oscillator; visuals will pulse with your modulation.</div>
+
+        </div>
+
+      </div>
+
+      <!-- Viz -->
+
+      <div class="card">
+
+        <svg id="viz" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+
+              <feMerge>
+
+                <feMergeNode in="coloredBlur"/>
+
+                <feMergeNode in="SourceGraphic"/>
+
+              </feMerge>
+
+            </filter>
+
+            <radialGradient id="bgGrad" cx="60%" cy="30%" r="80%">
+
+              <stop offset="0%" stop-color="#161a25"/>
+
+              <stop offset="100%" stop-color="#0b0c0f"/>
+
+            </radialGradient>
+
+          </defs>
+
+          <!-- background -->
+
+          <rect x="0" y="0" width="900" height="520" fill="url(#bgGrad)" />
+
+          <!-- speaker (sound source) -->
+
+          <g id="speaker" transform="translate(70,260)">
+
+            <circle r="36" fill="#0f172a" stroke="#1f2a44" />
+
+            <circle r="20" fill="#111827" stroke="#2a3654" />
+
+            <circle id="speakerPulse" r="12" fill="#0b0f1a" stroke="#3b82f6" />
+
+            <text x="-24" y="68" fill="#93a0b4">SOUND</text>
+
+          </g>
+
+          <!-- laser source -->
+
+          <g id="laserSrc" transform="translate(160,260)">
+
+            <rect x="-18" y="-18" width="36" height="36" rx="6" fill="#0e1420" stroke="#243047"/>
+
+            <circle r="6" fill="#101826" stroke="#334155" />
+
+            <text x="-18" y="68" fill="#93a0b4">LASER</text>
+
+          </g>
+
+          <!-- beam path (animated) -->
+
+          <g id="beamLayer"></g>
+
+          <!-- crystal prism -->
+
+          <g id="crystal" transform="translate(470,260)">
+
+            <polygon id="prism" points="0,-70 80,0 0,70 -80,0" fill="#0b1220" stroke="#263044" filter="url(#glow)"/>
+
+            <text x="-20" y="90" fill="#93a0b4">CRYSTAL</text>
+
+          </g>
+
+          <!-- encoded rings (storage signature) -->
+
+          <g id="ringLayer"></g>
+
+          <!-- union mark (vesica) -->
+
+          <g id="unionLayer"></g>
+
+        </svg>
+
+        <div class="panel">
+
+          <div class="legend">
+
+            <span class="pill">⬤ Sound (Hz)</span>
+
+            <span class="pill">━ Laser Beam</span>
+
+            <span class="pill">◇ Crystal</span>
+
+            <span class="pill">◯ Rings = Encoded Signature</span>
+
+            <span class="pill">∩ Union (Vesica)</span>
+
+          </div>
+
+          <footer>
+
+            Exported JSON will include timestamp, frequency, modulation, hue, and layer visibility for archival.
+
+          </footer>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card panel" style="margin-top:14px">
+
+      <div id="jsonOut" class="mono" style="white-space:pre-wrap;color:#a7b7cc;opacity:.9"></div>
+
+    </div>
+
+  </div>
+
+<script>
+
+(function(){
+
+  const $ = sel => document.querySelector(sel);
+
+  const viz = $('#viz');
+
+  const beamLayer = $('#beamLayer');
+
+  const ringLayer = $('#ringLayer');
+
+  const unionLayer = $('#unionLayer');
+
+  // Controls
+
+  const hz = $('#hz'); const hzOut = $('#hzOut');
+
+  const depth = $('#depth'); const depthOut = $('#depthOut');
+
+  const speed = $('#speed'); const speedOut = $('#speedOut');
+
+  const hue = $('#hue'); const hueOut = $('#hueOut');
+
+  const showBeam = $('#showBeam');
+
+  const showUnion = $('#showUnion');
+
+  const showRings = $('#showRings');
+
+  const jsonOut = $('#jsonOut');
+
+  // Audio: Web Audio API
+
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+
+  let osc=null, gain=null, lfo=null, lfoGain=null, audioOn=false;
+
+  function setAudio(){
+
+    if(!audioOn) return;
+
+    osc.frequency.setValueAtTime(+hz.value, ctx.currentTime);
+
+    lfo.frequency.setValueAtTime(+speed.value, ctx.currentTime);
+
+    lfoGain.gain.setValueAtTime(+depth.value * 0.5, ctx.currentTime); // depth scaling
+
+  }
+
+  function toggleTone(){
+
+    if(audioOn){
+
+      osc.stop(); osc.disconnect(); lfo.stop();
+
+      audioOn=false; $('#toneBtn').textContent='Sound: OFF';
+
+      return;
+
+    }
+
+    osc = ctx.createOscillator();
+
+    gain = ctx.createGain();
+
+    lfo = ctx.createOscillator();
+
+    lfoGain = ctx.createGain();
+
+    osc.type='sine'; lfo.type='sine';
+
+    setAudio();
+
+    lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+
+    osc.connect(gain).connect(ctx.destination);
+
+    osc.start(); lfo.start(); audioOn=true; $('#toneBtn').textContent='Sound: ON';
+
+  }
+
+  $('#toneBtn').addEventListener('click', toggleTone);
+
+  // Visuals
+
+  const W=900,H=520; const SRC={x:180,y:260}; const DST={x:470,y:260};
+
+  function drawBeam(t){
+
+    beamLayer.innerHTML='';
+
+    if(!showBeam.checked) return;
+
+    const k = 0.6 + 0.4*Math.sin(t*speed.value*2*Math.PI);
+
+    const color = `hsl(${hue.value}, 90%, ${60 - 15*k}%)`;
+
+    const thickness = 2 + 2*k + (+depth.value*4);
+
+    // main beam
+
+    const path = `<line x1="${SRC.x}" y1="${SRC.y}" x2="${DST.x}" y2="${DST.y}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" filter="url(#glow)" />`;
+
+    // encoded pulses (dots)
+
+    const pulses=[]; const segments=10;
+
+    for(let i=0;i<=segments;i++){
+
+      const u=i/segments; const x=SRC.x+(DST.x-SRC.x)*u; const y=SRC.y;
+
+      const r=1.5+2*Math.sin((t+u*2)*speed.value)*depth.value*4;
+
+      pulses.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="0.85" />`);
+
+    }
+
+    // refracted exit beam
+
+    const exitLen=300; const angle=20*Math.sin(t*speed.value*0.8 + 1.2);
+
+    const ex = DST.x + exitLen*Math.cos((angle-12)*Math.PI/180);
+
+    const ey = DST.y + exitLen*Math.sin((angle-12)*Math.PI/180);
+
+    const path2 = `<line x1="${DST.x}" y1="${DST.y}" x2="${ex}" y2="${ey}" stroke="${color}" stroke-width="${Math.max(1.5,thickness*0.7)}" stroke-linecap="round" filter="url(#glow)" opacity="0.8"/>`;
+
+    beamLayer.innerHTML = path + pulses.join('') + path2;
+
+  }
+
+  function drawRings(t){
+
+    ringLayer.innerHTML='';
+
+    if(!showRings.checked) return;
+
+    const base= DST;
+
+    const n=6; for(let i=1;i<=n;i++){
+
+      const r = 16*i + 6*Math.sin(t*speed.value + i);
+
+      const op = 0.25 + 0.06*i;
+
+      const c = `hsl(${(hue.value*1 + i*10)%360}, 60%, 60%)`;
+
+      ringLayer.innerHTML += `<circle cx="${base.x}" cy="${base.y}" r="${r}" fill="none" stroke="${c}" stroke-width="0.8" opacity="${op}" />`;
+
+    }
+
+  }
+
+  function drawUnion(t){
+
+    unionLayer.innerHTML='';
+
+    if(!showUnion.checked) return;
+
+    const r=64, sep=60 + 10*Math.sin(t*speed.value*0.6);
+
+    const c1={x:DST.x-sep/2, y:DST.y};
+
+    const c2={x:DST.x+sep/2, y:DST.y};
+
+    const c = `hsl(${(hue.value+40)%360}, 70%, 70%)`;
+
+    unionLayer.innerHTML = `
+
+      <circle cx="${c1.x}" cy="${c1.y}" r="${r}" fill="none" stroke="${c}" stroke-width="1" opacity="0.65" />
+
+      <circle cx="${c2.x}" cy="${c2.y}" r="${r}" fill="none" stroke="${c}" stroke-width="1" opacity="0.65" />`;
+
+  }
+
+  // Animation loop
+
+  let start=null; function tick(ts){
+
+    if(!start) start=ts; const t=(ts-start)/1000; // seconds
+
+    drawBeam(t); drawRings(t); drawUnion(t);
+
+    requestAnimationFrame(tick);
+
+  }
+
+  requestAnimationFrame(tick);
+
+  // UI reactions
+
+  function updateUI(){
+
+    hzOut.textContent=hz.value;
+
+    depthOut.textContent=(+depth.value).toFixed(2);
+
+    speedOut.textContent=(+speed.value).toFixed(2);
+
+    hueOut.textContent=hue.value;
+
+    setAudio();
+
+  }
+
+  [hz,depth,speed,hue,showBeam,showRings,showUnion].forEach(el=> el.addEventListener('input', updateUI));
+
+  updateUI();
+
+  // Export JSON & copy
+
+  function snapshot(){
+
+    const data={
+
+      type:"AISN_Harmonic_Snapshot",
+
+      timestamp_iso:new Date().toISOString(),
+
+      resonance:{
+
+        sound_hz:+hz.value,
+
+        modulation:{depth:+depth.value, speed_hz:+speed.value},
+
+        laser_hue_deg:+hue.value,
+
+        show:{beam:showBeam.checked, union:showUnion.checked, rings:showRings.checked}
+
+      }
+
+    };
+
+    return data;
+
+  }
+
+  function exportJSON(){
+
+    const data=snapshot();
+
+    jsonOut.textContent=JSON.stringify(data,null,2);
+
+  }
+
+  function copyJSON(){
+
+    if(!jsonOut.textContent) exportJSON();
+
+    navigator.clipboard.writeText(jsonOut.textContent).then(()=>{
+
+      $('#copyBtn').textContent='Copied!';
+
+      setTimeout(()=>$('#copyBtn').textContent='Copy JSON',900);
+
+    });
+
+  }
+
+  function encodeSnapshot(){
+
+    // Add a faint dot into the crystal each time to simulate "writing" to memory
+
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+
+    const rx = DST.x + (Math.random()*40-20);
+
+    const ry = DST.y + (Math.random()*40-20);
+
+    dot.setAttribute('cx', rx);
+
+    dot.setAttribute('cy', ry);
+
+    dot.setAttribute('r', 2.6);
+
+    dot.setAttribute('fill', `hsl(${hue.value},80%,70%)`);
+
+    dot.setAttribute('opacity','0.9');
+
+    ringLayer.appendChild(dot);
+
+    exportJSON();
+
+  }
+
+  $('#exportBtn').addEventListener('click', exportJSON);
+
+  $('#copyBtn').addEventListener('click', copyJSON);
+
+  $('#snapshotBtn').addEventListener('click', encodeSnapshot);
+
+})();
+
+</script>
+
+</body>
+
+</html>

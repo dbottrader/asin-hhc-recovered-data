@@ -1,0 +1,259 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crop Glyph Decoder + Light Chimes (v2)</title>
+<style>
+  :root{--bg:#0b0c10;--fg:#e8eaf0;--mut:#9aa0a6;--card:#14161a;--line:#2a2f36;--acc:#6ee7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:var(--fg);background:radial-gradient(1200px 800px at 75% -10%, #15202b 0%, #0b0c10 40%, #0b0c10 100%)}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+  h1{font-size:24px;margin:0 0 12px}
+  p{color:var(--mut);margin:8px 0 18px}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  @media (max-width:960px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .panel h2{font-size:16px;margin:0 0 8px}
+  label{font-size:13px;color:var(--mut)}
+  input[type=range]{width:100%}
+  input[type=number],input[type=text],select{width:100%;background:#0f1115;border:1px solid var(--line);color:var(--fg);padding:8px;border-radius:10px}
+  .row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;margin:8px 0}
+  .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  button{background:#1b2130;border:1px solid #2a3344;color:var(--fg);padding:8px 12px;border-radius:10px;cursor:pointer}
+  button.primary{background:linear-gradient(160deg,#1f6feb,#58a6ff);border-color:#3b82f6}
+  button.ghost{background:transparent;border-color:var(--line)}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  .canvas-wrap{position:relative;background:#0b0c10;border:1px dashed var(--line);border-radius:12px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .canvas-wrap input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .hint{position:absolute;inset:auto auto 8px 8px;color:var(--mut);font-size:12px}
+  .preview{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0c0f13}
+  .pix{--cols:73;--gap:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)px}
+  .pix span{width:10px;height:10px;background:#0e1116;border-radius:2px;transition:filter .2s}
+  .pix span.on{background:#e7f2ff}
+  .legend{display:flex;gap:12px;align-items:center;color:var(--mut);font-size:12px;margin:8px 0}
+  textarea{width:100%;min-height:140px;background:#0f1115;border:1px solid var(--line);color:#d9e1f1;border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .small{font-size:12px;color:var(--mut)}
+  /* Light Chimes visuals */
+  .playbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .badge{font-size:11px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+  .glow .pix span.on{box-shadow:0 0 10px #cfe9ff}
+  .pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%{filter:brightness(1)}50%{filter:brightness(1.6)}100%{filter:brightness(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Crop Glyph Decoder + <span style="letter-spacing:.5px">Light Chimes</span> <span class="small">(Arecibo-style 73×23)</span></h1>
+  <p>Upload the crop-glyph image, choose a grid size (defaults 73×23), and generate the binary mosaic. Then press <strong>Play</strong> to hear the pattern sonified using a 432 Hz reference with simple harmonization rules (symmetry → perfect fifths, center-line → drone).</p>  <div class="grid">
+    <div class="panel">
+      <h2>1) Source image</h2>
+      <div class="canvas-wrap" id="drop">
+        <input id="file" type="file" accept="image/*" />
+        <canvas id="src" style="display:none"></canvas>
+        <div id="dropHint">Drop or tap to upload…</div>
+        <div class="hint">Accepted: PNG/JPG/WebP</div>
+      </div>
+      <div class="row-3">
+        <div>
+          <label>Columns</label>
+          <input id="cols" type="number" value="73" min="5" max="200" />
+        </div>
+        <div>
+          <label>Rows</label>
+          <input id="rows" type="number" value="23" min="5" max="200" />
+        </div>
+        <div>
+          <label>Cell sample (% of cell)</label>
+          <input id="sample" type="number" value="90" min="30" max="100" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Threshold</label>
+          <input id="th" type="range" min="0" max="255" value="140" />
+        </div>
+        <div style="text-align:right">
+          <span id="thv">140</span>
+        </div>
+      </div>
+      <div class="btns">
+        <button id="invert">Invert</button>
+        <button id="rotL">⟲ Rotate 90°</button>
+        <button id="rotR">⟳ Rotate −90°</button>
+        <button id="reset" class="ghost">Reset</button>
+        <button id="blank" class="ghost">Blank 73×23</button>
+        <button id="demo" class="ghost">Load demo (illustrative)</button>
+        <button id="run" class="primary">Generate Grid</button>
+      </div>
+    </div><div class="panel">
+  <h2>2) Preview grid</h2>
+  <div class="legend"><span style="display:inline-block;width:14px;height:14px;background:#e7f2ff;border-radius:3px"></span> = 1 (filled) <span style="display:inline-block;width:14px;height:14px;background:#0e1116;border-radius:3px;margin-left:10px"></span> = 0 (empty)</div>
+  <div id="out" class="preview">
+    <div id="grid" class="pix" style="--cols:73"></div>
+  </div>
+</div>
+
+  </div>  <div class="panel" style="margin-top:14px">
+    <h2>3) Copy & Harmonize</h2>
+    <div class="two">
+      <div>
+        <label>Binary matrix (rows of 0/1)</label>
+        <textarea id="matrix"></textarea>
+        <div class="btns"><button id="copyMatrix">Copy Matrix</button></div>
+      </div>
+      <div>
+        <label>Minimal HTML for the mosaic</label>
+        <textarea id="markup"></textarea>
+        <div class="btns"><button id="copyMarkup">Copy HTML</button></div>
+      </div>
+    </div>
+    <div class="playbar">
+      <span class="badge">Light Chimes · Harmonization</span>
+      <label style="min-width:120px">Base Hz <input id="baseHz" type="number" value="432" min="110" max="880"/></label>
+      <label style="min-width:160px">Scale
+        <select id="scaleSel">
+          <option value="pentatonic">Pentatonic</option>
+          <option value="major">Major</option>
+          <option value="minor">Minor</option>
+          <option value="just">Just (5‑limit)</option>
+        </select>
+      </label>
+      <label style="min-width:140px">Tempo (bpm) <input id="bpm" type="number" value="90" min="30" max="240"/></label>
+      <label style="min-width:140px">Wave
+        <select id="wave">
+          <option>sine</option>
+          <option>triangle</option>
+          <option>square</option>
+          <option>sawtooth</option>
+        </select>
+      </label>
+      <button id="play" class="primary">▶︎ Play</button>
+      <button id="stop" class="ghost">■ Stop</button>
+    </div>
+    <p class="small">Rules: columns → notes; left‑right symmetry adds a perfect fifth; dense columns raise octave; center‑line activates a soft drone. This creates a simple <em>harmonization</em> from the image pattern.</p>
+  </div>
+</div><script>
+(function(){
+  const file = document.getElementById('file');
+  const drop = document.getElementById('drop');
+  const src = document.getElementById('src');
+  const ctx = src.getContext('2d');
+  const th = document.getElementById('th');
+  const thv = document.getElementById('thv');
+  const colsEl = document.getElementById('cols');
+  const rowsEl = document.getElementById('rows');
+  const sampleEl = document.getElementById('sample');
+  const grid = document.getElementById('grid');
+  const matrixEl = document.getElementById('matrix');
+  const markupEl = document.getElementById('markup');
+  let invert = false;
+  let angle = 0; // 0, 90, 180, 270
+  let imgBitmap = null;
+
+  const setHint = (msg)=>{ document.getElementById('dropHint').textContent = msg; };
+
+  const loadDemo = async()=>{
+    const w=146, h=46; const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.fillStyle='#000';
+    for(let r=0;r<23;r++){ for(let c2=0;c2<73;c2++){ if(((r*c2)%11)===0 || (r%7===0 && c2%5===0)){ x.fillRect(Math.floor(c2*2),Math.floor(r*2),2,2); } } }
+    const blob = await new Promise(res=>c.toBlob(res,'image/png'));
+    const f = new File([blob], 'demo.png', {type:'image/png'});
+    readFile(f);
+  };
+
+  const readFile = async (f)=>{
+    setHint('Loading…');
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = async ()=>{
+      const w = img.width, h = img.height;
+      [src.width, src.height] = angle%180===0 ? [w,h] : [h,w];
+      ctx.save(); ctx.clearRect(0,0,src.width,src.height);
+      ctx.translate(src.width/2, src.height/2); ctx.rotate((angle*Math.PI)/180);
+      ctx.drawImage(img, -w/2, -h/2); ctx.restore();
+      setHint('Image ready ✓'); imgBitmap = await createImageBitmap(src);
+    };
+    img.onerror = ()=> setHint('Could not load image');
+    img.src = url;
+  };
+
+  const pick = (e)=>{ const f = e.target.files?.[0]; if (f) readFile(f); };
+
+  // Drag & drop
+  ;['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.style.outline='2px dashed var(--acc)';}));
+  ;['dragleave','drop'].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.style.outline='';}));
+  drop.addEventListener('drop', e=>{ const f = e.dataTransfer.files?.[0]; if (f) readFile(f); });
+  file.addEventListener('change', pick);
+
+  // UI controls
+  document.getElementById('invert').onclick = ()=>{ invert = !invert; run(); };
+  document.getElementById('rotL').onclick = ()=>{ angle=(angle+90)%360; if(imgBitmap){applyRotation();} };
+  document.getElementById('rotR').onclick = ()=>{ angle=(angle+270)%360; if(imgBitmap){applyRotation();} };
+  document.getElementById('reset').onclick = ()=>{ invert=false; angle=0; th.value=140; thv.textContent='140'; if(imgBitmap){applyRotation();} };
+  document.getElementById('blank').onclick = ()=>{ buildGrid(Array(parseInt(rowsEl.value)||23).fill(0).map(()=>Array(parseInt(colsEl.value)||73).fill(0))); };
+  document.getElementById('demo').onclick = loadDemo;
+  document.getElementById('run').onclick = ()=> run();
+  th.oninput = ()=> thv.textContent = th.value;
+
+  const applyRotation = async ()=>{
+    if(!imgBitmap) return; const w = imgBitmap.width, h = imgBitmap.height;
+    [src.width, src.height] = angle%180===0 ? [w,h] : [h,w];
+    ctx.save(); ctx.clearRect(0,0,src.width,src.height);
+    ctx.translate(src.width/2, src.height/2); ctx.rotate((angle*Math.PI)/180);
+    ctx.drawImage(imgBitmap, -w/2, -h/2); ctx.restore();
+    imgBitmap = await createImageBitmap(src);
+  }
+
+  const run = ()=>{
+    const C = Math.max(5, Math.min(200, parseInt(colsEl.value)||73));
+    const R = Math.max(5, Math.min(200, parseInt(rowsEl.value)||23));
+    const SAMPLE = Math.max(30, Math.min(100, parseInt(sampleEl.value)||90))/100;
+    if(!imgBitmap){ buildGrid(Array(R).fill(0).map(()=>Array(C).fill(0))); return; }
+
+    const cell = 16; const w = C*cell, h = R*cell; src.width=w; src.height=h; ctx.clearRect(0,0,w,h); ctx.drawImage(imgBitmap,0,0,w,h);
+    const {data} = ctx.getImageData(0,0,w,h);
+    const mat = []; const inset = Math.floor(cell*(1-SAMPLE)/2); const box = cell - inset*2;
+
+    for(let r=0;r<R;r++){
+      const row=[];
+      for(let c=0;c<C;c++){
+        let sum=0, count=0;
+        for(let y=0;y<box;y++){
+          for(let x=0;x<box;x++){
+            const px = ((r*cell+inset+y)*w + (c*cell+inset+x)) * 4;
+            const Y = 0.2126*data[px] + 0.7152*data[px+1] + 0.0722*data[px+2];
+            sum += Y; count++;
+          }
+        }
+        const avg = sum / count; // 0..255
+        const bit = invert ? (avg>th.value?1:0) : (avg<th.value?1:0);
+        row.push(bit);
+      }
+      mat.push(row);
+    }
+    buildGrid(mat);
+  };
+
+  const buildGrid = (mat)=>{
+    const R = mat.length, C = mat[0].length; grid.style.setProperty('--cols', C); grid.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for(let r=0;r<R;r++){ for(let c=0;c<C;c++){ const s=document.createElement('span'); if(mat[r][c]) s.className='on'; frag.appendChild(s); } }
+    grid.appendChild(frag);
+    matrixEl.value = mat.map(row=>row.join('')).join('\n');
+    markupEl.value = minimalHTML(mat);
+  };
+
+  const minimalHTML = (mat)=>{
+    const R = mat.length, C = mat[0].length; const bits = mat.flat().join('');
+    return `<!-- Mosaic ${C}×${R} (1=filled) -->\n<div class="mosaic" data-cols="${C}">\n  ${bits.split('').map(b=>`<i${b==='1'? ' class=on':''}></i>`).join('')}\n</div>\n<style>\n.mosaic{--c:${C};display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:1px;width:max-content;background:#0e1116;padding:1px;border-radius:6px}\n.mosaic i{width:10px;height:10px;background:#0e1116;display:block;border-radius:2px}\n.mosaic i.on{background:#e7f2ff}\n</style>`;};
+
+// ===== Light Chimes (WebAudio) ===== let AC=null, master=null, playing=false, timers=[]; const scaleTables={ pentatonic:[1, 9/8, 5/4, 3/2, 5/3, 2], major:[1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2], minor:[1, 9/8, 6/5, 4/3, 3/2, 8/5, 9/5, 2], just:  [1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8, 2] }; function makeEnv(dest){ const g=(AC||new(window.AudioContext||window.webkitAudioContext)()).createGain(); g.gain.value=0; g.connect(dest); return g; } function tone(freq, start, dur, type='sine', gain=0.2){ const o=AC.createOscillator(); const g=makeEnv(master); o.type=type; o.frequency.value=freq; o.connect(g); const a=g.gain; const atk=0.01, dec=0.15, rel=0.2; const s=gain; a.setValueAtTime(0,start); a.linearRampToValueAtTime(s,start+atk); a.linearRampToValueAtTime(s0.7,start+atk+dec); a.linearRampToValueAtTime(0,start+dur+rel); o.start(start); o.stop(start+dur+rel+0.01); } function drone(freq){ const o=AC.createOscillator(); const g=makeEnv(master); o.type='sine'; o.frequency.value=freq; o.connect(g); const a=g.gain; a.setValueAtTime(0,AC.currentTime); a.linearRampToValueAtTime(0.08, AC.currentTime+0.5); o.start(); return {o,g}; } function symmetryScore(mat){ const R=mat.length, C=mat[0].length; let same=0,total=0; for(let r=0;r<R;r++){ for(let c=0;c<Math.floor(C/2);c++){ total++; if(mat[r][c]===mat[r][C-1-c]) same++; } } return same/Math.max(1,total); } function columnDensity(mat){ const R=mat.length, C=mat[0].length; const arr=Array(C).fill(0); for(let c=0;c<C;c++){ let sum=0; for(let r=0;r<R;r++) sum+=mat[r][c]; arr[c]=sum/R; } return arr; } function sonify(mat){ if(playing) stopAudio(); AC = AC || new (window.AudioContext||window.webkitAudioContext)(); master = AC.createGain(); master.gain.value=0.9; master.connect(AC.destination); playing=true; document.getElementById('out').classList.add('glow'); grid.classList.add('pulse'); const base=parseFloat(document.getElementById('baseHz').value)||432; const scale=scaleTables[document.getElementById('scaleSel').value]||scaleTables.pentatonic; const bpm=parseInt(document.getElementById('bpm').value)||90; const beat=60/bpm; const wave=document.getElementById('wave').value||'sine'; const dens=columnDensity(mat); const sym=symmetryScore(mat); const C=mat[0].length, mid=Math.floor(C/2); const centerBits = mat.reduce((a,row)=>a+row[mid],0)/mat.length; let dr=null; if(centerBits>0.4){ dr=drone(base/2); } let t = AC.currentTime + 0.1; dens.forEach((d,i)=>{ const step=Math.floor((i/Math.max(1,C-1))(scale.length-1)); let f=basescale[step]; if(d>0.6) f=2; else if(d<0.2) f/=2; tone(f,t,beat0.9,wave,0.18); if(sym>0.6) tone(f1.5,t,beat*0.9,wave,0.12); t+=beat; }); const totalDur=(dens.length+1)beat+2; const tm=setTimeout(()=>{ stopAudio(); }, totalDur1000); timers.push(tm); return {sym,centerBits}; } function stopAudio(){ if(!AC) return; timers.forEach(clearTimeout); timers=[]; playing=false; document.getElementById('out').classList.remove('glow'); grid.classList.remove('pulse'); try{ master.disconnect(); }catch(_){} } document.getElementById('play').onclick = ()=>{ const mat = matrixEl.value.trim() ? matrixEl.value.split('\n').map(r=>[...r].map(ch=>ch==='1'?1:0)) : null; if(mat && mat[0]) sonify(mat); else alert('Generate grid first.'); }; document.getElementById('stop').onclick = stopAudio;
+
+// init blank grid buildGrid(Array(23).fill(0).map(()=>Array(73).fill(0))); })(); </script>
+
+</body>
+</html>

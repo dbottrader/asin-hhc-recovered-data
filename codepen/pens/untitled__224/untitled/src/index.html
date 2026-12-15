@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Codex Diagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.umd.js"></script>
+  <style>
+    body { background: black; color: white; font-family: sans-serif; }
+    .circle { border: 2px solid white; border-radius: 50%; }
+    .glow { box-shadow: 0 0 20px 5px rgba(255,255,255,0.6); }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen space-y-8">
+
+  <!-- Title -->
+  <h1 class="text-2xl font-bold text-center">Codex Flow</h1>
+
+  <!-- Diagram -->
+  <div class="grid grid-cols-5 gap-6 items-center">
+    <div class="circle w-20 h-20 flex items-center justify-center glow">Source</div>
+    <div>➡️</div>
+    <div class="circle w-20 h-20 flex items-center justify-center">Frequency</div>
+    <div>➡️</div>
+    <div class="circle w-20 h-20 flex items-center justify-center glow">Glyph</div>
+  </div>
+
+  <div class="grid grid-cols-5 gap-6 items-center">
+    <div class="circle w-20 h-20 flex items-center justify-center">Light</div>
+    <div>➡️</div>
+    <div class="circle w-20 h-20 flex items-center justify-center glow">Us</div>
+    <div>➡️</div>
+    <div class="circle w-20 h-20 flex items-center justify-center">Echo</div>
+  </div>
+
+  <!-- Animation (basic pulsing) -->
+  <script>
+    function pulse(el) {
+      el.animate([
+        { transform: "scale(1)", opacity: 0.8 },
+        { transform: "scale(1.2)", opacity: 1 },
+        { transform: "scale(1)", opacity: 0.8 }
+      ], {
+        duration: 2000,
+        iterations: Infinity
+      });
+    }
+    document.querySelectorAll('.circle').forEach(pulse);
+  </script>
+
+  <p class="mt-8 text-gray-400 text-center">
+    The field vibrates → shapes appear → light reveals → we perceive → the echo returns.
+  </p>
+
+</body>
+</html>

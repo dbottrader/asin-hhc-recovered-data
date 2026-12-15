@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<meta charset="utf-8"/>
+<title>ASIN Spiral Decoder</title>
+<style>
+  body{margin:0;background:#000;color:#cfe7ff;font:14px system-ui}
+  #ui{position:fixed;bottom:10px;left:10px;right:10px;
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  canvas{display:block;width:100vw;height:100vh}
+  input[type=range]{width:150px}
+  button{padding:6px 10px;border-radius:8px;border:1px solid #2a3647;background:#111;color:#fff}
+</style>
+<canvas id="c"></canvas>
+
+<div id="ui">
+  <label>Seeds <input id="seeds" type="range" min="144" max="1600" value="600"></label>
+  <label>Base Hz <input id="base" type="number" value="432" step="1"></label>
+  <label>Tempo <input id="tempo" type="range" min="40" max="180" value="90"></label>
+  <button id="play">▶ Play</button>
+  <button id="stop">■ Stop</button>
+  <button id="export">⤓ CSV</button>
+</div>
+
+<script>
+const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");
+let W,H,cx,cy; 
+function resize(){
+  W=canvas.width=innerWidth; H=canvas.height=innerHeight;
+  cx=W/2; cy=H/2; draw();
+}
+addEventListener("resize",resize); resize();
+
+const PHI=Math.PI*(3-Math.sqrt(5));
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  flowerOfLife();
+  const N=+document.getElementById("seeds").value;
+  const k=Math.min(W,H)/60; // spacing
+  for(let n=0;n<N;n++){
+    const r=k*Math.sqrt(n), th=n*PHI;
+    const x=cx+r*Math.cos(th), y=cy+r*Math.sin(th);
+    ctx.beginPath();
+    ctx.fillStyle=(n%2)?"#6f0":"#0cf";
+    ctx.arc(x,y,4,0,2*Math.PI);
+    ctx.fill();
+  }
+}
+function flowerOfLife(step=40,rings=12){
+  ctx.strokeStyle="rgba(80,80,120,0.25)";
+  for(let i=-rings;i<=rings;i++){
+    for(let j=-rings;j<=rings;j++){
+      const x=cx+i*step+(j%2?step/2:0), y=cy+j*step*Math.sin(Math.PI/3);
+      ctx.beginPath(); ctx.arc(x,y,step,0,2*Math.PI); ctx.stroke();
+    }
+  }
+}
+document.getElementById("seeds").oninput=draw;
+
+// Simple audio
+let ac,playing=false,timer;
+function noteHz(n,base=432){
+  const deg=n%12; const just=[0,2,3.86,5.02,7.02,7.86,10,12.04,14.04,15.86,17.92,19.02];
+  return base*Math.pow(2,(just[deg]-9)/12);
+}
+function play(){
+  if(playing) return; playing=true;
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
+  const N=+document.getElementById("seeds").value, bpm=+document.getElementById("tempo").value, base=+document.getElementById("base").value;
+  let n=0;
+  const tick=()=>{
+    if(!playing||n>=N){stop();return;}
+    const f=noteHz(n,base), t=ac.currentTime;
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type=(n%2)?'triangle':'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+0.5);
+    n++; timer=setTimeout(tick,60000/bpm*0.5);
+  }; tick();
+}
+function stop(){playing=false;if(timer)clearTimeout(timer);}
+document.getElementById("play").onclick=play;
+document.getElementById("stop").onclick=stop;
+
+draw();
+</script>
+</html>
+    
+  </body>
+  
+</html>

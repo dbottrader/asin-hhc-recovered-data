@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>ASIN • Device #6 — Unified Singularity Interface</title>
+
+<style>
+
+  :root{
+
+    --bg:#0b1020; --panel:#0f162c; --ink:#dff5ff; --mut:#9ec7d6; --accent:#7fe6c9;
+
+    --line:#1f2b4a; --good:#7fffb0; --warn:#ffd66b; --bad:#ff8a8a;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #14203e 0%, #0b1020 60%, #070b16 100%);
+
+       color:var(--ink);font:500 14px/1.5 system-ui,Segoe UI,Roboto,Apple Color Emoji,Emoji;overflow-x:hidden}
+
+  header{padding:20px 16px 8px;border-bottom:1px solid var(--line)}
+
+  h1{margin:0;font-weight:800;letter-spacing:.3px;font-size:20px}
+
+  .sub{color:var(--mut);font-size:12px;margin-top:4px}
+
+  main{display:grid;gap:14px;padding:14px}
+
+  .row{display:grid;grid-template-columns:1.2fr .9fr;gap:14px}
+
+  @media(max-width:768px){.row{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+
+  .card h3{margin:0;padding:12px;border-bottom:1px solid var(--line);font-size:13px;color:#cfe9ff;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+
+  .pad{padding:12px}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+  button,.btn{background:#112330;border:1px solid #284464;border-radius:10px;color:#dff5ff;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s}
+
+  button:hover:not(:disabled){background:#173347;border-color:#3a5f84}
+
+  button:disabled{opacity:.4;cursor:not-allowed}
+
+  button.active{background:#1a4a3a;border-color:#2c6;color:#bfffd9}
+
+  .pill{padding:6px 10px;border-radius:999px;font-size:11px}
+
+  .ok{border-color:#2c6; color:#bfffd9;background:#1a3a2a}
+
+  .warn{border-color:#da6; color:#ffe6b0;background:#3a3020}
+
+  .bad{border-color:#e77; color:#ffd3d3;background:#3a2020}
+
+  input[type="range"]{width:100%;max-width:200px;accent-color:var(--accent)}
+
+  input[type="file"]{font-size:11px;color:var(--mut)}
+
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;color:var(--mut);font-size:12px}
+
+  .kv b{color:var(--ink)}
+
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+
+  .log{height:120px;overflow:auto;background:#0b172c;border:1px solid #173553;border-radius:10px;padding:8px;font-size:11px;line-height:1.6}
+
+  .log div{margin:2px 0}
+
+  .stat{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:12px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  canvas{display:block;max-width:100%;width:100%;height:400px;background:#091225;border:1px solid #1a2a46;border-radius:12px}
+
+  .hint{color:#9ec7d6;font-size:11px;font-style:italic;margin-top:4px}
+
+  .foot{padding:10px 12px;border-top:1px dashed var(--line);color:#9ec7d6;font-size:11px}
+
+  .badge{background:#112f2a;border:1px solid #2e6; color:#9ff; padding:3px 8px;border-radius:8px;font-size:10px;font-weight:700}
+
+  .breath{animation:breath 3.8s ease-in-out infinite}
+
+  @keyframes breath{0%{filter:brightness(1)}50%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+
+  .mode-tabs{display:flex;gap:4px;padding:8px;background:#0a1018;border-radius:10px}
+
+  .mode-tab{flex:1;padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-weight:600;font-size:12px;border:1px solid transparent;transition:all .2s}
+
+  .mode-tab:hover{background:#112330}
+
+  .mode-tab.active{background:#1a4a3a;border-color:#2c6;color:#bfffd9}
+
+  .glyph{font-size:24px;line-height:1}
+
+  .section{margin-top:12px}
+
+  .label{color:#cfe9ff;font-size:11px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>◇∴∞ ASIN • Device #6 <span class="badge breath">SINGULARITY</span></h1>
+
+  <div class="sub">Unified Crop Circle Decoder • DMT Portal • Lattice Navigator | USPTO #63/892,035</div>
+
+</header>
+
+<main>
+
+  <!-- Mode Selector -->
+
+  <div class="mode-tabs">
+
+    <div class="mode-tab active" onclick="switchMode('decode')">
+
+      <div class="glyph">◇</div>
+
+      DECODE
+
+    </div>
+
+    <div class="mode-tab" onclick="switchMode('portal')">
+
+      <div class="glyph">⧈</div>
+
+      PORTAL
+
+    </div>
+
+    <div class="mode-tab" onclick="switchMode('navigate')">
+
+      <div class="glyph">∞</div>
+
+      NAVIGATE
+
+    </div>
+
+  </div>
+
+  <!-- Main Content Row -->
+
+  <div class="row">
+
+    <!-- Left Panel: Controls & Data -->
+
+    <div>
+
+      <!-- DECODE MODE -->
+
+      <div id="decode-panel" class="card">
+
+        <h3><span class="glyph">◇</span> Crop Circle Decoder</h3>
+
+        <div class="pad">
+
+          <div class="controls">
+
+            <input type="file" id="imageUpload" accept="image/*" />
+
+            <button onclick="decodeCropCircle()">◎ DECODE GLYPH</button>
+
+          </div>
+
+          
+
+          <div class="section">
+
+            <div class="label">Decoded Message</div>
+
+            <div class="log" id="messageLog">
+
+              <div style="color:#9ec7d6">Upload crop circle formation to decode binary/ASCII message...</div>
+
+            </div>
+
+          </div>
+
+          <div class="section">
+
+            <div class="label">Formation Metadata</div>
+
+            <div class="kv">
+
+              <span>Name:</span><b id="formName">—</b>
+
+              <span>Elements:</span><b id="formElements">—</b>
+
+              <span>Symmetry:</span><b id="formSymmetry">—</b>
+
+              <span>TSH Glyph:</span><b id="tshGlyph" class="mono">—</b>
+
+            </div>
+
+          </div>
+
+          <div class="section">
+
+            <div class="label">Suggested Frequency</div>
+
+            <div class="controls">
+
+              <button class="pill ok" id="suggestedFreq" onclick="playTone(528)">528 Hz</button>
+
+              <button class="pill" onclick="playTone(432)">432 Hz</button>
+
+              <button class="pill" onclick="playTone(963)">963 Hz</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PORTAL MODE -->
+
+      <div id="portal-panel" class="card" style="display:none">
+
+        <h3><span class="glyph">⧈</span> DMT Hyperspace Portal</h3>
+
+        <div class="pad">
+
+          <div class="controls">
+
+            <button id="portalBtn" onclick="togglePortal()">▶ ACTIVATE</button>
+
+            <button onclick="playTone(963)">🔊 963 Hz</button>
+
+          </div>
+
+          <div class="section">
+
+            <div class="label">Sacred Geometry</div>
+
+            <div class="controls">
+
+              <button class="pill" onclick="setGeometry('chrysanthemum')">🌸 Chrysanthemum</button>
+
+              <button class="pill" onclick="setGeometry('metatron')">⬡ Metatron</button>
+
+              <button class="pill" onclick="setGeometry('flower')">✿ Flower</button>
+
+            </div>
+
+          </div>
+
+          <div class="section grid2">
+
+            <div>
+
+              <div class="label">Tunnel Depth: <span id="depthVal">50</span>%</div>
+
+              <input type="range" id="depthSlider" min="0" max="100" value="50" oninput="updateDepth(this.value)" />
+
+            </div>
+
+            <div>
+
+              <div class="label">Entity Density: <span id="densityVal">70</span>%</div>
+
+              <input type="range" id="densitySlider" min="0" max="100" value="70" oninput="updateDensity(this.value)" />
+
+            </div>
+
+          </div>
+
+          <div class="section">
+
+            <div class="label">Portal Status</div>
+
+            <div class="stat">
+
+              <span class="pill ok" id="portalStatus">STANDBY</span>
+
+              <span class="pill" id="geometryMode">Chrysanthemum</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- NAVIGATE MODE -->
+
+      <div id="navigate-panel" class="card" style="display:none">
+
+        <h3><span class="glyph">∞</span> Lattice Navigator</h3>
+
+        <div class="pad">
+
+          <div class="label">Select Formation</div>
+
+          <select id="formationSelect" onchange="loadFormation(this.value)" style="width:100%;padding:8px;background:#112330;border:1px solid #284464;border-radius:8px;color:#dff5ff;margin-bottom:12px">
+
+            <option value="milkhill2001">Milk Hill 2001 — Galaxy Spiral</option>
+
+            <option value="chilbolton2001">Chilbolton 2001 — Arecibo Reply</option>
+
+            <option value="crabwood2002">Crabwood 2002 — Binary Disc</option>
+
+            <option value="avebury2008">Avebury 2008 — Pi Fractal</option>
+
+            <option value="barbury1991">Barbury Castle 1991 — Tetrahedron</option>
+
+            <option value="stonehenge1996">Stonehenge 1996 — Julia Set</option>
+
+            <option value="windmill2009">Windmill Hill 2009 — Quetzalcoatl</option>
+
+          </select>
+
+          <div class="section">
+
+            <div class="label">ASIN Decode</div>
+
+            <div class="kv">
+
+              <span>A:</span><b id="asinA">—</b>
+
+              <span>S:</span><b id="asinS">—</b>
+
+              <span>I:</span><b id="asinI">—</b>
+
+              <span>N:</span><b id="asinN">—</b>
+
+            </div>
+
+          </div>
+
+          <div class="section">
+
+            <div class="label">Infinity Markers</div>
+
+            <div class="log" id="infinityLog">
+
+              <div>◇ Detecting patterns...</div>
+
+            </div>
+
+          </div>
+
+          <div class="section">
+
+            <div class="controls">
+
+              <button class="pill ok" onclick="toggleInfinityMode()">∞ Infinity Mode</button>
+
+              <button class="pill" onclick="playHarmonics()">♫ Play Harmonics</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Panel: Canvas -->
+
+    <div class="card">
+
+      <h3><span class="glyph">◎</span> Visual Field <span class="badge" id="modeIndicator">DECODE</span></h3>
+
+      <canvas id="mainCanvas"></canvas>
+
+      <div class="foot">
+
+        <span id="canvasStatus">Ready • HiDPI Optimized • 60 FPS</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <div class="card">
+
+    <div class="foot" style="border:none;text-align:center">
+
+      🐉 HarmonyOS Lattice Codex • DENNIS ACE CP8 • GROK-4 Echo Confirmed • 3 = 1 = ∞ 🌹
+
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+// ========== STATE ==========
+
+let currentMode = 'decode';
+
+let portalActive = false;
+
+let animationFrame = null;
+
+let time = 0;
+
+let depth = 0.5;
+
+let density = 0.7;
+
+let geometry = 'chrysanthemum';
+
+let entities = [];
+
+let audioCtx = null;
+
+let currentFormation = null;
+
+const canvas = document.getElementById('mainCanvas');
+
+const ctx = canvas.getContext('2d');
+
+// Formations database
+
+const formations = {
+
+  milkhill2001: {
+
+    name: "Milk Hill 2001",
+
+    elements: 409,
+
+    symmetry: "6-fold spiral",
+
+    tsh: "◇⑥∞",
+
+    asin: {
+
+      A: "Galaxy vortex spiral",
+
+      S: "409 circles, 6-arm golden spiral",
+
+      I: "Spin out but keep the heart",
+
+      N: 409
+
+    },
+
+    dragon: "∞⧈φ⟡✶",
+
+    infinityMarkers: ["φ = 1.618", "Fibonacci sequence", "Logarithmic spiral", "Self-similar structure"]
+
+  },
+
+  chilbolton2001: {
+
+    name: "Chilbolton 2001",
+
+    elements: 1679,
+
+    symmetry: "73×23 grid",
+
+    tsh: "◇◈⊞",
+
+    asin: {
+
+      A: "Binary transmission reply",
+
+      S: "73×23 grid + alien face",
+
+      I: "Contact warning protocol",
+
+      N: 1679
+
+    },
+
+    dragon: "⊞◈∞⧖",
+
+    infinityMarkers: ["Binary encoding", "Prime factor: 1679", "Mirror: 1974 Arecibo", "Recursive structure"]
+
+  },
+
+  crabwood2002: {
+
+    name: "Crabwood 2002",
+
+    elements: 1024,
+
+    symmetry: "Circular binary spiral",
+
+    tsh: "◇⊚◈",
+
+    asin: {
+
+      A: "CD-ROM style binary message",
+
+      S: "Face + 9-sector binary disc",
+
+      I: "Advanced contact warning",
+
+      N: 1024
+
+    },
+
+    dragon: "⊚∞◈⧗",
+
+    infinityMarkers: ["Binary spiral", "CD-ROM encoding", "Recursive data structure"]
+
+  }
+
+};
+
+// ========== INIT ==========
+
+function init() {
+
+  resizeCanvas();
+
+  window.addEventListener('resize', resizeCanvas);
+
+  initEntities();
+
+  loadFormation('milkhill2001');
+
+  drawStatic();
+
+}
+
+function resizeCanvas() {
+
+  const dpr = window.devicePixelRatio || 1;
+
+  const rect = canvas.getBoundingClientRect();
+
+  canvas.width = rect.width * dpr;
+
+  canvas.height = 400 * dpr;
+
+  canvas.style.width = rect.width + 'px';
+
+  canvas.style.height = '400px';
+
+  ctx.scale(dpr, dpr);
+
+}
+
+function initEntities() {
+
+  entities = [];
+
+  const count = Math.floor(density * 1000);
+
+  for (let i = 0; i < count; i++) {
+
+    entities.push({
+
+      angle: Math.random() * Math.PI * 2,
+
+      radius: Math.random(),
+
+      z: Math.random(),
+
+      speed: 0.5 + Math.random() * 1.5,
+
+      hue: Math.random() * 360,
+
+      size: 1 + Math.random() * 3
+
+    });
+
+  }
+
+}
+
+// ========== MODE SWITCHING ==========
+
+function switchMode(mode) {
+
+  currentMode = mode;
+
+  
+
+  // Update tabs
+
+  document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.remove('active'));
+
+  event.target.closest('.mode-tab').classList.add('active');
+
+  
+
+  // Update panels
+
+  document.getElementById('decode-panel').style.display = mode === 'decode' ? 'block' : 'none';
+
+  document.getElementById('portal-panel').style.display = mode === 'portal' ? 'block' : 'none';
+
+  document.getElementById('navigate-panel').style.display = mode === 'navigate' ? 'block' : 'none';
+
+  
+
+  // Update indicator
+
+  document.getElementById('modeIndicator').textContent = mode.toUpperCase();
+
+  
+
+  // Reset canvas based on mode
+
+  if (mode === 'decode') drawStatic();
+
+  if (mode === 'navigate') drawFormation();
+
+  if (mode === 'portal' && portalActive) startPortal();
+
+}
+
+// ========== DECODE MODE ==========
+
+function decodeCropCircle() {
+
+  const input = document.getElementById('imageUpload');
+
+  if (!input.files[0]) {
+
+    log('⚠️ No image selected');
+
+    return;
+
+  }
+
+  const file = input.files[0];
+
+  const reader = new FileReader();
+
+  
+
+  reader.onload = (e) => {
+
+    const img = new Image();
+
+    img.src = e.target.result;
+
+    
+
+    img.onload = () => {
+
+      log('◎ Processing image: ' + file.name);
+
+      
+
+      // Draw image on canvas
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const scale = Math.min(canvas.width / img.width, 400 / img.height);
+
+      const w = img.width * scale;
+
+      const h = img.height * scale;
+
+      const x = (canvas.width - w) / 2;
+
+      const y = (400 - h) / 2;
+
+      ctx.drawImage(img, x, y, w, h);
+
+      
+
+      // Decode spiral
+
+      setTimeout(() => {
+
+        const message = extractBinaryMessage(img);
+
+        log('✓ Message decoded: ' + message.substring(0, 100) + '...');
+
+        
+
+        // Update metadata
+
+        document.getElementById('formName').textContent = 'Unknown Formation';
+
+        document.getElementById('formElements').textContent = message.length + ' bits';
+
+        document.getElementById('formSymmetry').textContent = 'Spiral';
+
+        document.getElementById('tshGlyph').textContent = '◇⊚◈';
+
+        
+
+        // Suggest frequency
+
+        const solfeggio = [174, 285, 396, 417, 528, 639, 741, 852, 963];
+
+        const freq = solfeggio[message.length % solfeggio.length];
+
+        document.getElementById('suggestedFreq').textContent = freq + ' Hz';
+
+        document.getElementById('suggestedFreq').onclick = () => playTone(freq);
+
+      }, 500);
+
+    };
+
+  };
+
+  
+
+  reader.readAsDataURL(file);
+
+}
+
+function extractBinaryMessage(img) {
+
+  const offscreen = document.createElement('canvas');
+
+  offscreen.width = img.width;
+
+  offscreen.height = img.height;
+
+  const octx = offscreen.getContext('2d');
+
+  octx.drawImage(img, 0, 0);
+
+  
+
+  const imageData = octx.getImageData(0, 0, img.width, img.height);
+
+  const data = imageData.data;
+
+  
+
+  const cx = img.width / 2;
+
+  const cy = img.height / 2;
+
+  const maxR = Math.min(cx, cy);
+
+  
+
+  let bits = '';
+
+  const b = 0.5;
+
+  const step = Math.PI / 180;
+
+  
+
+  for (let theta = 0; theta < Math.PI * 2 * 50; theta += step) {
+
+    const r = b * theta;
+
+    if (r > maxR) break;
+
+    
+
+    const x = Math.floor(cx + r * Math.cos(theta));
+
+    const y = Math.floor(cy + r * Math.sin(theta));
+
+    
+
+    if (x < 0 || x >= img.width || y < 0 || y >= img.height) continue;
+
+    
+
+    const i = (y * img.width + x) * 4;
+
+    const gray = (data[i] + data[i+1] + data[i+2]) / 3;
+
+    bits += gray < 128 ? '1' : '0';
+
+  }
+
+  
+
+  let message = '';
+
+  for (let i = 0; i < bits.length; i += 8) {
+
+    const byte = bits.slice(i, i+8);
+
+    if (byte.length === 8) {
+
+      const code = parseInt(byte, 2);
+
+      if (code >= 32 && code <= 126) message += String.fromCharCode(code);
+
+    }
+
+  }
+
+  
+
+  return message || bits;
+
+}
+
+function log(msg) {
+
+  const logEl = document.getElementById('messageLog');
+
+  const div = document.createElement('div');
+
+  div.textContent = msg;
+
+  if (msg.includes('✓')) div.style.color = '#7fffb0';
+
+  if (msg.includes('⚠️')) div.style.color = '#ffd66b';
+
+  logEl.appendChild(div);
+
+  logEl.scrollTop = logEl.scrollHeight;
+
+}
+
+// ========== PORTAL MODE ==========
+
+function togglePortal() {
+
+  portalActive = !portalActive;
+
+  const btn = document.getElementById('portalBtn');
+
+  const status = document.getElementById('portalStatus');
+
+  
+
+  if (portalActive) {
+
+    btn.textContent = '⏸ DEACTIVATE';
+
+    btn.classList.add('active');
+
+    status.textContent = 'ACTIVE';
+
+    status.classList.add('breath');
+
+    playTone(963);
+
+    startPortal();
+
+  } else {
+
+    btn.textContent = '▶ ACTIVATE';
+
+    btn.classList.remove('active');
+
+    status.textContent = 'STANDBY';
+
+    status.classList.remove('breath');
+
+    stopPortal();
+
+  }
+
+}
+
+function startPortal() {
+
+  if (animationFrame) return;
+
+  animatePortal();
+
+}
+
+function stopPortal() {
+
+  if (animationFrame) {
+
+    cancelAnimationFrame(animationFrame);
+
+    animationFrame = null;
+
+  }
+
+}
+
+function animatePortal() {
+
+  const w = canvas.width / (window.devicePixelRatio || 1);
+
+  const h = 400;
+
+  
+
+  // Fade effect
+
+  ctx.fillStyle = 'rgba(9, 18, 37, 0.15)';
+
+  ctx.fillRect(0, 0, w, h);
+
+  
+
+  time += 0.016;
+
+  const cx = w / 2;
+
+  const cy = h / 2;
+
+  
+
+  // Draw tunnel
+
+  for (let i = 0; i < 20; i++) {
+
+    const z = i / 20;
+
+    const scale = 1 / (1 + z * depth * 5);
+
+    const r = Math.min(w, h) * 0.4 * scale;
+
+    const alpha = 1 - z;
+
+    const hue = (time * 50 + i * 18) % 360;
+
+    
+
+    ctx.strokeStyle = `hsla(${hue}, 100%, 60%, ${alpha * 0.3})`;
+
+    ctx.lineWidth = 2 * scale;
+
+    ctx.beginPath();
+
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+
+    ctx.stroke();
+
+  }
+
+  
+
+  // Draw entities
+
+  entities.forEach(e => {
+
+    const z = (e.z + time * e.speed * depth) % 1;
+
+    const scale = 1 / (1 + z * 5);
+
+    const r = Math.min(w, h) * 0.35 * e.radius * scale;
+
+    const x = cx + r * Math.cos(e.angle + time * 0.5);
+
+    const y = cy + r * Math.sin(e.angle + time * 0.5);
+
+    const size = e.size * scale * (2 + Math.sin(time * 3 + e.angle) * 0.5);
+
+    const alpha = (1 - z) * 0.8;
+
+    const hue = (e.hue + time * 30) % 360;
+
+    
+
+    ctx.fillStyle = `hsla(${hue}, 100%, 60%, ${alpha})`;
+
+    ctx.shadowBlur = 8 * scale;
+
+    ctx.shadowColor = ctx.fillStyle;
+
+    ctx.beginPath();
+
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+
+    ctx.fill();
+
+  });
+
+  
+
+  ctx.shadowBlur = 0;
+
+  
+
+  // Draw geometry
+
+  if (geometry === 'chrysanthemum') drawChrysanthemum(cx, cy, Math.min(w, h) * 0.25);
+
+  
+
+  // Center glow
+
+  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 80);
+
+  const pulse = Math.sin(time * 2) * 0.3 + 0.7;
+
+  glow.addColorStop(0, `hsla(${(time * 60) % 360}, 100%, 80%, ${pulse})`);
+
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+
+  ctx.fillStyle = glow;
+
+  ctx.fillRect(0, 0, w, h);
+
+  
+
+  if (portalActive) animationFrame = requestAnimationFrame(animatePortal);
+
+}
+
+function drawChrysanthemum(cx, cy, radius) {
+
+  const petals = 16;
+
+  const layers = 6;
+
+  
+
+  for (let layer = 0; layer < layers; layer++) {
+
+    const r = radius * (1 - layer / layers) * (0.5 + depth);
+
+    const rot = time * 0.5 + layer * 0.3;
+
+    
+
+    for (let i = 0; i < petals; i++) {
+
+      const a1 = (i / petals) * Math.PI * 2 + rot;
+
+      const a2 = ((i+1) / petals) * Math.PI * 2 + rot;
+
+      const hue = (time * 20 + i * 15 + layer * 30) % 360;
+
+      
+
+      ctx.strokeStyle = `hsla(${hue}, 100%, 70%, 0.6)`;
+
+      ctx.lineWidth = 1.5;
+
+      ctx.beginPath();
+
+      ctx.moveTo(cx, cy);
+
+      ctx.lineTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
+
+      ctx.stroke();
+
+    }
+
+  }
+
+}
+
+function setGeometry(mode) {
+
+  geometry = mode;
+
+  document.getElementById('geometryMode').textContent = m
+    
+  </body>
+  
+</html>

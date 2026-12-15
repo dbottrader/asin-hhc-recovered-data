@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>ASIN Harmonic Glyph Lab</title>
+
+<style>
+
+  body {
+
+    margin:0; background:#0b0f14; color:#cfe9ff;
+
+    font-family: system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;
+
+  }
+
+  canvas { display:block; margin:0 auto; background:#000; }
+
+  .asin-io {
+
+    position:fixed; right:.75rem; bottom:.75rem; z-index:9;
+
+    font:600 12px/1.2 system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;
+
+    color:#cfe9ff; background:rgba(8,18,28,.8); backdrop-filter:blur(8px);
+
+    border:1px solid #204050; border-radius:12px; padding:.75rem;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+
+  }
+
+  .asin-io h4 {
+
+    margin:.2rem 0 .5rem 0; font-size:12px; letter-spacing:.08em;
+
+    color:#7fd6ff; text-transform:uppercase;
+
+  }
+
+  .asin-io button {
+
+    display:inline-flex; align-items:center; gap:.35rem; margin:.25rem;
+
+    padding:.45rem .6rem; border-radius:9px; border:1px solid #068;
+
+    background:#112330; color:#cfe9ff; cursor:pointer;
+
+  }
+
+  .asin-io button.active {
+
+    background:#1a3a4f; border-color:#55b7ff;
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="glyph"></canvas>
+
+<div class="asin-io">
+
+  <h4>Harmonic I/O</h4>
+
+  <button id="micBtn">🎤 Mic</button>
+
+  <button id="bleBtn">🔵 Mock BLE</button>
+
+  <button id="logBtn">📜 Logger</button>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("glyph");
+
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+
+canvas.height = window.innerHeight;
+
+let t = 0;
+
+window.harmonyMod = { breath:1, hue:0, binaryPhase:0 };
+
+// ==== Mic input ====
+
+let micActive = false;
+
+navigator.mediaDevices.getUserMedia?.({ audio:true }).then(stream=>{
+
+  const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+
+  const source = audioCtx.createMediaStreamSource(stream);
+
+  const analyser = audioCtx.createAnalyser();
+
+  source.connect(analyser);
+
+  const data = new Uint8Array(analyser.frequencyBinCount);
+
+  function loopMic(){
+
+    if(micActive){
+
+      analyser.getByteTimeDomainData(data);
+
+      let avg = data.reduce((a,b)=>a+b)/data.length;
+
+      window.harmonyMod.breath = 0.5 + (avg/256);
+
+      window.harmonyMod.hue = (avg/256)*360;
+
+    }
+
+    requestAnimationFrame(loopMic);
+
+  }
+
+  loopMic();
+
+});
+
+// ==== Mock BLE ====
+
+setInterval(()=>{
+
+  if(window.harmonyMod){
+
+    window.harmonyMod.binaryPhase += 0.005; // rotate slowly
+
+  }
+
+},30);
+
+// ==== Draw ====
+
+function draw(){
+
+  const mod = window.harmonyMod || { breath:1, hue:0, binaryPhase:0 };
+
+  const cx = canvas.width/2, cy = canvas.height/2;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  ctx.save();
+
+  // Flower of Life style petals
+
+  const radius = 120;
+
+  const rings = 2;
+
+  const petals = 6;
+
+  for(let r=1;r<=rings;r++){
+
+    for(let p=0;p<petals;p++){
+
+      let angle = (Math.PI*2/petals)*p + t*0.01;
+
+      let x = cx + Math.cos(angle)*radius*r;
+
+      let y = cy + Math.sin(angle)*radius*r;
+
+      ctx.beginPath();
+
+      ctx.lineWidth = 2 * mod.breath;
+
+      ctx.strokeStyle = `hsl(${(200+mod.hue)%360},80%,60%)`;
+
+      ctx.arc(x,y,radius,0,Math.PI*2);
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  // Binary ring (rotates with mod.binaryPhase)
+
+  ctx.save();
+
+  ctx.translate(cx,cy);
+
+  ctx.rotate(mod.binaryPhase*Math.PI*2);
+
+  ctx.translate(-cx,-cy);
+
+  const binSectors=64;
+
+  const binR= radius*3;
+
+  for(let i=0;i<binSectors;i++){
+
+    let ang = (Math.PI*2/binSectors)*i;
+
+    ctx.beginPath();
+
+    ctx.strokeStyle="#fff";
+
+    ctx.lineWidth=1;
+
+    ctx.moveTo(cx+Math.cos(ang)*binR,cy+Math.sin(ang)*binR);
+
+    ctx.lineTo(cx+Math.cos(ang)*(binR+10),cy+Math.sin(ang)*(binR+10));
+
+    ctx.stroke();
+
+  }
+
+  ctx.restore();
+
+  ctx.restore();
+
+  t++;
+
+  requestAnimationFrame(draw);
+
+}
+
+draw();
+
+// ==== Buttons ====
+
+document.getElementById("micBtn").onclick=()=>{
+
+  micActive=!micActive;
+
+  document.getElementById("micBtn").classList.toggle("active",micActive);
+
+};
+
+document.getElementById("bleBtn").onclick=()=>{
+
+  document.getElementById("bleBtn").classList.toggle("active");
+
+};
+
+document.getElementById("logBtn").onclick=()=>{
+
+  console.log("HarmonyMod snapshot:",window.harmonyMod);
+
+};
+
+</script>
+
+</body>
+
+</html> 
+
+ run

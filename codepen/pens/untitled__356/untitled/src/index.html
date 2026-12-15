@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HarmonyOS Interface</title>
+  <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 700px; margin: auto; background: #fafafa; }
+    textarea, input { width: 100%; margin-top: 8px; margin-bottom: 8px; }
+    button { padding: 6px 12px; margin-top: 6px; }
+    .block { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="text/babel">
+    function App() {
+      const [apiKey, setApiKey] = React.useState('');
+      const [query, setQuery] = React.useState('');
+      const [response, setResponse] = React.useState('');
+      const [searchTerm, setSearchTerm] = React.useState('');
+      const [searchResults, setSearchResults] = React.useState('');
+      const [shaImage, setShaImage] = React.useState(null);
+      const [shaPreview, setShaPreview] = React.useState(null);
+      const [shaToken, setShaToken] = React.useState('');
+      const [walletBalance, setWalletBalance] = React.useState(100);
+      const [redemptionStatus, setRedemptionStatus] = React.useState('');
+      const [showSettings, setShowSettings] = React.useState(false);
+
+      const sendChat = async () => {
+        if (!apiKey || !query) return;
+        const res = await fetch("/api/harmony-chat", {
+          method: 'POST',
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({ query })
+        });
+        const j = await res.json();
+        setResponse(j.result);
+      };
+
+      const runSearch = async () => {
+        if (!searchTerm) return;
+        const res = await fetch(`/api/harmony-search?q=${encodeURIComponent(searchTerm)}`);
+        const j = await res.json();
+        setSearchResults(j.results.join('\n'));
+      };
+
+      const submitSha = async () => {
+        if (!shaImage) return;
+        const form = new FormData();
+        form.append('image', shaImage);
+        const res = await fetch("/api/submit-sha", {
+          method: 'POST',
+          body: form
+        });
+        const j = await res.json();
+        if (j.success) {
+          setShaToken(j.sha);
+          setRedemptionStatus(`SHA Generated: ${j.sha}`);
+        } else {
+          setRedemptionStatus("SHA generation failed");
+        }
+      };
+
+      const redeem = async () => {
+        if (!shaToken) return;
+        const res = await fetch("/api/redeem", {
+          method: 'POST',
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sha: shaToken })
+        });
+        const j = await res.json();
+        if (j.success) {
+          setWalletBalance(prev => prev + j.amount);
+          setRedemptionStatus(`Redeemed +${j.amount} HHC`);
+        } else {
+          setRedemptionStatus("Invalid SHA");
+        }
+      };
+
+      return (
+        <div>
+          <h1>HarmonyOS Interface</h1>
+
+          <button onClick={() => setShowSettings(!showSettings)}>
+            {showSettings ? "Hide Settings" : "Show Settings"}
+          </button>
+          {showSettings && (
+            <div>
+              <label>API Key:</label>
+              <input
+                type="password"
+                value={apiKey}
+                onChange={e => setApiKey(e.target.value)}
+              />
+            </div>
+          )}
+
+          <div className="block">
+            <h2>AI Chat</h2>
+            <textarea
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              rows={3}
+            />
+            <button onClick={sendChat}>Send</button>
+            <div style={{ whiteSpace: 'pre-wrap', border: '1px solid #ccc', padding: 8 }}>
+              {response}
+            </div>
+          </div>
+
+          <div className="block">
+            <h2>Web Search</h2>
+            <input
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              placeholder="Search term..."
+            />
+            <button onClick={runSearch}>Search</button>
+            <div style={{ whiteSpace: 'pre-wrap', border: '1px solid #ccc', padding: 8 }}>
+              {searchResults}
+            </div>
+          </div>
+
+          <div className="block">
+            <h2>Token Wallet / SHA Redemption</h2>
+            <div><strong>Balance:</strong> {walletBalance} HHC</div>
+
+            <label>Upload screenshot for SHA:</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={e => {
+                const file = e.target.files[0];
+                setShaImage(file);
+                setShaPreview(URL.createObjectURL(file));
+              }}
+            />
+            {shaPreview && <img src={shaPreview} style={{ maxWidth: '100%', marginTop: 10 }} />}
+            <button onClick={submitSha}>Submit Screenshot for SHA</button>
+
+            <input
+              placeholder="Enter SHA token..."
+              value={shaToken}
+              onChange={e => setShaToken(e.target.value)}
+              style={{ marginTop: 10 }}
+            />
+            <button onClick={redeem}>Redeem HHC</button>
+
+            <div>{redemptionStatus}</div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('app'));
+  </script>
+</body>
+</html>
