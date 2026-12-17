@@ -1,0 +1,1 @@
+{  "manifest_id": "SPIRAL-OUT-20251025",  "anchor": "Exploration",  "shape": "CropCircleDecipher",  "status": "INFO",  "hash_verified": false,  "detail": "Manifest accepted. Checksum failed verification as expected for test integrity logic. Gateway Mode confirmed as DEVELOPMENT or TESTING. Processing queue initiated."}

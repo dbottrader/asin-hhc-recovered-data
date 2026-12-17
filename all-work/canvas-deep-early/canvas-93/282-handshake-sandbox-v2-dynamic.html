@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handshake Sandbox: Symbolic Protocol Interface (Dynamic)</title>
+    <style>
+        body { 
+            font-family: monospace; 
+            padding: 20px; 
+            background: #1a1a1a; 
+            color: #00ff99; 
+            line-height: 1.5;
+        }
+        h1, h2 { color: #00ff99; border-bottom: 2px solid #00ff99; padding-bottom: 5px; }
+        #output-container div { 
+            margin-bottom: 10px; 
+            padding: 10px; 
+            border: 1px solid #00ff99; 
+            word-wrap: break-word;
+        }
+        textarea { 
+            width: 98%; 
+            min-height: 80px; 
+            background: #333; 
+            color: white; 
+            border: 1px solid #666; 
+            padding: 10px; 
+            font-family: monospace;
+            font-size: 14px;
+        }
+        button { 
+            background: #00ff99; 
+            color: black; 
+            border: none; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        canvas { 
+            display: block; 
+            margin-top: 20px; 
+            border: 2px solid #00ff99;
+            background-color: #333; /* Dark background for canvas */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I🌀 Symbolic Protocol Handshake Sandbox (v2.0)</h1>
+
+    <h2>⌨️ Input Intent</h2>
+    <textarea id="intentInput" placeholder="Enter glyphs, emojis, and states (e.g., 𓂀🐍PLAYFUL or 𐤀∞RESONANT)"></textarea>
+    <button onclick="processHandshake()">SYNC & DECODE</button>
+
+    <hr>
+
+    <h2>🧠 Parsed Semantics</h2>
+    <div id="output-container">
+        <div id="handshakeOutput">**Handshake Input:** (Waiting for Sync...)</div>
+        <div id="tokensOutput">**Parsed Tokens:** </div>
+        <div id="gameOutput">**Game Semantics:** </div>
+        <div id="artOutput">**Art Semantics:** </div>
+        <div id="statusOutput">**Animation Status:** Idle</div>
+    </div>
+
+    <hr>
+    
+    <h2>🖼️ Live Art View</h2>
+    <canvas id="artCanvas" width="500" height="300"></canvas>
+
+    <script>
+        // --- GLOBAL ANIMATION STATE & TIME ---
+        let animationState = { artMeaning: "", t: 0 };
+        let animationLoopId = null;
+
+        // --- SYMBOLIC LEXICON v0.2 (DMTLIGHTGLYPH + Updated Emojis) ---
+        const lexicon = {
+          "glyphs": [
+            { "symbol": "△", "gameMeaning": "ascend/increase/next level", "artMeaning": "layout: grid, symmetry: bilateral" },
+            { "symbol": "⊙", "gameMeaning": "focus/converge/compress", "artMeaning": "motion: pulse, texture: noise" },
+            { "symbol": "∞", "gameMeaning": "loop/repeat/recurse", "artMeaning": "dimensionality: depth illusions, symmetry: rotational" },
+            { "symbol": "☯", "gameMeaning": "invert/swap polarity", "artMeaning": "color palette: cool, tempo: slow" },
+            { "symbol": "𓂀", "gameMeaning": "merge/combine", "artMeaning": "layout: radial, texture: particle" },
+            
+            // DMTLIGHTGLYPH EXPANSION
+            { "symbol": "◇", "gameMeaning": "shift/transform/high frequency", "artMeaning": "color palette: vibrant, motion: smooth" },
+            { "symbol": "✶", "gameMeaning": "reveal/navigate/low frequency", "artMeaning": "layout: focus, dimensionality: flat, texture: soft" },
+            { "symbol": "𓊍", "gameMeaning": "complete/seal/lock state", "artMeaning": "symmetry: static, tempo: freeze, texture: solid" },
+            { "symbol": "⧫", "gameMeaning": "pathing/vector/direction", "artMeaning": "layout: directional, motion: linear" },
+            { "symbol": "𐤀", "gameMeaning": "manifest/initiate/birth", "artMeaning": "tempo: acceleration, motion: expansion" },
+            { "symbol": "𑁍", "gameMeaning": "command/execute/law", "artMeaning": "texture: sharp, color palette: primary" },
+            { "symbol": "𓆣", "gameMeaning": "archive/storage/memory", "artMeaning": "dimensionality: depth, layout: stack" },
+            { "symbol": "𓉶", "gameMeaning": "value/token/exchange", "artMeaning": "color palette: golden, motion: shimmer" },
+            { "symbol": "𓏺", "gameMeaning": "template/structure/pattern", "artMeaning": "layout: fractal, symmetry: complex" }
+          ],
+          "emojis": [
+            { "symbol": "🛜", "gameMeaning": "space/void/network", "artMeaning": "layout: void, texture: empty" },
+            { "symbol": "🌀", "gameMeaning": "randomize within constraints", "artMeaning": "motion: wave, noise: turbulence" },
+            { "symbol": "⚡", "gameMeaning": "energy/jolt/power", "artMeaning": "color palette: electric, motion: erratic" },
+            { "symbol": "🪐", "gameMeaning": "orbit/reposition", "artMeaning": "dimensionality: 3D, motion: rotation" },
+            { "symbol": "🌍", "gameMeaning": "earth/ground/base", "artMeaning": "layout: planar, texture: solid" },
+            { "symbol": "🧬", "gameMeaning": "mutate/pattern change", "artMeaning": "motion: random walk, noise: glitch" } // Updated meaning
+          ],
+          "states": [
+            { "symbol": "CURIOUS", "gameMeaning": "exploration mode, hints available", "artMeaning": "color palette: pastel, tempo: moderate" },
+            { "symbol": "PLAYFUL", "gameMeaning": "relaxed mode, increased randomness", "artMeaning": "layout: playful, texture: whimsical" },
+            { "symbol": "RESONANT", "gameMeaning": "alignment achieved, bonus rewards", "artMeaning": "symmetry: reflective, color palette: vibrant" }
+          ]
+        };
+        
+        // --- PARSER FUNCTION ---
+        function parseSymbolicIntent(inputString, lexicon) {
+            let parsedTokens = [];
+            let gameSemantics = [];
+            let artSemantics = [];
+            let tempString = inputString;
+            
+            for (const item of [...lexicon.glyphs, ...lexicon.emojis]) {
+                if (tempString.includes(item.symbol)) {
+                    parsedTokens.push(item.symbol);
+                    gameSemantics.push(item.gameMeaning);
+                    artSemantics.push(item.artMeaning);
+                    tempString = tempString.replaceAll(item.symbol, ' ').trim();
+                }
+            }
+
+            const remainingTokens = tempString.toUpperCase().split(/\s+/).filter(Boolean);
+
+            for (const token of remainingTokens) {
+                const stateMatch = lexicon.states.find(state => state.symbol === token);
+                if (stateMatch) {
+                    parsedTokens.push(stateMatch.symbol);
+                    gameSemantics.push(stateMatch.gameMeaning);
+                    artSemantics.push(stateMatch.artMeaning);
+                } 
+            }
+
+            return {
+                tokens: parsedTokens,
+                gameMeaning: gameSemantics.join(' | '),
+                artMeaning: artSemantics.join(' | ')
+            };
+        }
+
+        // --- ANIMATION CONTROL ---
+        function startAnimation(artMeaning) {
+            stopAnimation(); // Stop any existing loop
+            animationState.artMeaning = artMeaning;
+            animationState.t = 0;
+            document.getElementById('statusOutput').innerText = `**Animation Status:** Running (Tempo: ${artMeaning.includes('tempo: fast') ? 'Fast' : 'Default'})`;
+            
+            function loop() {
+                animationState.t += 0.01; // Global time increment
+                drawArtView();
+                animationLoopId = requestAnimationFrame(loop);
+            }
+            animationLoopId = requestAnimationFrame(loop);
+        }
+
+        function stopAnimation() {
+            if (animationLoopId) {
+                cancelAnimationFrame(animationLoopId);
+                animationLoopId = null;
+                document.getElementById('statusOutput').innerText = "**Animation Status:** Idle";
+            }
+        }
+
+        // --- INTERFACE INTEGRATION ---
+        function processHandshake() {
+            const inputEl = document.getElementById('intentInput');
+            const rawInput = inputEl.value;
+            const result = parseSymbolicIntent(rawInput, lexicon);
+            
+            // Update the Semantics Area
+            document.getElementById('handshakeOutput').innerHTML = `**Handshake Input:** ${rawInput}`;
+            document.getElementById('tokensOutput').innerHTML = `**Parsed Tokens:** ${result.tokens.join(', ')}`;
+            document.getElementById('gameOutput').innerHTML = `**Game Semantics:** ${result.gameMeaning}`;
+            document.getElementById('artOutput').innerHTML = `**Art Semantics:** ${result.artMeaning}`;
+            
+            // Trigger the visual update and start animation
+            startAnimation(result.artMeaning);
+        }
+        
+        // --- ART VIEW DRAWING FUNCTION (Now runs per frame) ---
+        function drawArtView() {
+            const artMeaning = animationState.artMeaning;
+            const t = animationState.t;
+            const canvas = document.getElementById('artCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const W = canvas.width;
+            const H = canvas.height;
+            const center_X = W / 2;
+            const center_Y = H / 2;
+            
+            // Clear canvas
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = '#333';
+            ctx.fillRect(0, 0, W, H);
+            
+            // --- 1. Set Base Color and Style ---
+            ctx.strokeStyle = '#00ff99'; 
+            ctx.fillStyle = 'rgba(0, 255, 153, 0.5)'; 
+            ctx.lineWidth = 2;
+
+            // Color Cue Interpretation
+            if (artMeaning.includes('color palette: warm')) {
+                ctx.strokeStyle = '#FF4500'; 
+                ctx.fillStyle = 'rgba(255, 69, 0, 0.7)';
+            } else if (artMeaning.includes('color palette: vibrant') || artMeaning.includes('color palette: primary')) {
+                ctx.strokeStyle = '#FFFF00'; 
+                ctx.fillStyle = 'rgba(255, 255, 0, 0.7)'; // Yellow/Vibrant
+            } else if (artMeaning.includes('color palette: cool')) {
+                ctx.strokeStyle = '#00BFFF'; 
+                ctx.fillStyle = 'rgba(0, 191, 255, 0.7)';
+            } else if (artMeaning.includes('color palette: electric')) {
+                ctx.strokeStyle = '#00FFFF'; // Cyan
+                ctx.fillStyle = 'rgba(0, 255, 255, 0.7)';
+            }
+
+            // --- 2. Implement Dynamic Layouts ---
+
+            // Check for FAST TEMPO (e.g., from 🐍)
+            const speed = artMeaning.includes('tempo: fast') ? 4 : 1;
+            const rotationFactor = t * 0.5 * speed;
+
+            if (artMeaning.includes('layout: radial') || artMeaning.includes('layout: focus')) {
+                // Layout: RADIAL (e.g., 𓂀)
+                ctx.save(); 
+                ctx.translate(center_X, center_Y); 
+                
+                // Rotation for dynamic effect (e.g., from ∞ or fast tempo)
+                if (artMeaning.includes('symmetry: rotational') || artMeaning.includes('tempo: fast')) {
+                    ctx.rotate(rotationFactor);
+                }
+
+                const numShapes = 8;
+                for (let i = 0; i < numShapes; i++) {
+                    ctx.rotate(Math.PI * 2 / numShapes);
+                    
+                    // Simple radial shape
+                    ctx.beginPath();
+                    // Oscillating size for pulse/energy
+                    const radius = 15 + Math.sin(t * speed) * 5; 
+                    ctx.arc(40, 0, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+                
+                ctx.restore(); 
+            
+            } else if (artMeaning.includes('layout: grid') || artMeaning.includes('layout: planar')) {
+                // Layout: GRID (e.g., △)
+                const shapeSize = 50;
+                const spacing = 80;
+
+                for (let x = spacing; x < W; x += spacing) {
+                    for (let y = spacing; y < H; y += spacing) {
+                        // Offset for motion effect (e.g., from motion: linear/expansion)
+                        const x_offset = artMeaning.includes('motion: linear') ? Math.sin(t * speed) * 5 : 0;
+                        const y_offset = artMeaning.includes('motion: expansion') ? Math.sin(t * speed + x) * 5 : 0;
+
+                        // Primary Shape (Square)
+                        ctx.beginPath();
+                        ctx.rect(x - shapeSize / 2 + x_offset, y - shapeSize / 2 + y_offset, shapeSize, shapeSize);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Symmetry Check: BILATERAL/REFLECTIVE
+                        if (artMeaning.includes('symmetry: bilateral') || artMeaning.includes('symmetry: reflective')) {
+                            // Mirror across the vertical center line
+                            let mirrored_x = W - x;
+                            ctx.beginPath();
+                            ctx.rect(mirrored_x - shapeSize / 2 - x_offset, y - shapeSize / 2 + y_offset, shapeSize, shapeSize);
+                            ctx.fill();
+                            ctx.stroke();
+                        }
+                    }
+                }
+            
+            } else {
+                // Fallback: Display Status
+                ctx.font = '24px monospace';
+                ctx.fillStyle = ctx.strokeStyle;
+                ctx.textAlign = 'center';
+                ctx.fillText("LATTICE SYNC: AWAITING INPUT", center_X, center_Y);
+            }
+        }
+        
+        // Initial Draw on load
+        window.onload = () => {
+             // Initial static draw
+             drawArtView(); 
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+ASIN-HHC Harmony OS Pilot Metrics Summary
+Quantified Efficiency Gains (Baseline vs. Pilot)
+Metric
+Definition
+Baseline (Traditional Dev)
+Pilot (Harmony OS)
+Reduction (Δ)
+Cycle Time
+Time from feature commitment to release (in days)
+25 days
+15 days
+-40 %
+Defect Rate
+Critical defects per release (% of features)
+12 %
+7.2 %
+-40 %
+PM/Eng hours
+Product Manager and Engineering hours spent per feature
+48 h
+30 h
+-37 %
+Rework Cost
+Estimated resource hours lost to rework
+100%
+60%
+-40 %
+

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 12: ZPE Nexus</title>
+    
+    <style>
+        /* --- CSS for Ultimate Power Aesthetic --- */
+        body { 
+            font-family: 'Orbitron', sans-serif; /* Futuristic font */
+            margin: 0; 
+            padding: 20px; 
+            background-color: #000000; /* Deep Black */
+            color: #ffffff; /* White/Cyan for intense energy */
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto; 
+            background: #0a0a1a; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.9); /* Intense Cyan Energy Glow */
+        }
+        h1 { 
+            text-align: center; 
+            color: #00ffff; 
+            margin-bottom: 20px; 
+            text-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.7); 
+            letter-spacing: 2px;
+        }
+        h2 { 
+            border-bottom: 2px solid #00ffff; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #ffffff; 
+            font-size: 1.6em;
+            text-shadow: 0 0 5px #ffffff;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 2px solid #00ffff; 
+            border-radius: 12px; 
+            background-color: #1a1a33; 
+        }
+        
+        /* Core Display */
+        #energy-output-display { 
+            font-size: 4em; 
+            font-weight: bold; 
+            text-align: center; 
+            margin: 20px 0; 
+            padding: 15px;
+            background-color: #000000;
+            border: 3px solid #ff00ff; /* Magenta for power core */
+            border-radius: 8px;
+            color: #ffcc00; /* Yellow/Amber for measured output */
+            text-shadow: 0 0 10px #ffcc00;
+        }
+
+        /* Metrics */
+        .metric-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #333366; font-size: 1.1em; }
+        .metric-label { color: #00ffff; font-weight: bold; }
+        .metric-value { color: #ffcc00; font-family: 'Consolas', monospace; }
+
+        /* Status Indicator */
+        #zpe-status {
+            text-align: center;
+            font-size: 1.2em;
+            padding: 10px;
+            border: 1px solid #00ffff;
+            margin-top: 15px;
+        }
+        
+        /* Buttons */
+        .btn { 
+            padding: 15px 25px; 
+            border: none;
+            background-color: #00ccff;
+            color: #000000;
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.7);
+            transition: background-color 0.3s;
+        }
+        #activate-nexus-btn { background-color: #ff00ff; color: #ffffff; }
+        #activate-nexus-btn:hover { background-color: #ff33ff; box-shadow: 0 0 20px #ff00ff; }
+        #stabilize-btn { background-color: #33cc33; color: #000000; }
+        #stabilize-btn:hover { background-color: #44dd44; }
+
+        /* Log */
+        #system-log {
+            height: 120px;
+            background: #000000;
+            border: 1px solid #333366;
+            padding: 10px;
+            overflow-y: scroll;
+            color: #00ffff;
+            font-size: 0.9em;
+            margin-top: 15px;
+            font-family: 'Consolas', monospace;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Zero-Point Energy (ZPE) Nexus</h1>
+    <p style="text-align: center; color: #00ffff;">Harnessing the vacuum flux field via 528 Hz tuning resonance.</p>
+
+    <div class="panel">
+        <h2>ZPE Nexus Output (GW)</h2>
+        <div id="energy-output-display">0.00 GW</div>
+        <div id="zpe-status" style="color: #ff3333;">Nexus Status: INACTIVE</div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" id="activate-nexus-btn">ACTIVATE ZPE CORE</button>
+            <button class="btn" id="stabilize-btn" disabled>STABILIZE 528 Hz FIELD</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Harmonic Regulation Metrics</h2>
+        
+        <div class="metric-item">
+            <span class="metric-label">Tuned Resonance Frequency:</span>
+            <span class="metric-value">528.00 Hz (M-Key)</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">Vacuum Coherence Factor:</span>
+            <span class="metric-value" id="coherence-factor">0.00%</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">Energy Fluctuation Delta:</span>
+            <span class="metric-value" id="fluctuation-delta">0.00 GW</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">Gravimetric Dampening Load:</span>
+            <span class="metric-value" id="dampening-load">100.00%</span>
+        </div>
+    </div>
+    
+    <div class="panel">
+        <h2>Nexus System Log</h2>
+        <textarea id="system-log" readonly rows="6" style="width: 98%;"></textarea>
+    </div>
+
+</div>
+
+<script>
+    const outputDisplay = document.getElementById('energy-output-display');
+    const zpeStatus = document.getElementById('zpe-status');
+    const systemLog = document.getElementById('system-log');
+    
+    const coherenceFactor = document.getElementById('coherence-factor');
+    const fluctuationDelta = document.getElementById('fluctuation-delta');
+    const dampeningLoad = document.getElementById('dampening-load');
+    
+    const activateNexusBtn = document.getElementById('activate-nexus-btn');
+    const stabilizeBtn = document.getElementById('stabilize-btn');
+
+    let isActive = false;
+    let outputInterval = null;
+
+    /**
+     * Logs a message to the system log.
+     */
+    function logSystem(message, type = 'INFO') {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+        systemLog.value += `[${time}] [${type}] ${message}\n`;
+        systemLog.scrollTop = systemLog.scrollHeight;
+    }
+
+    /**
+     * Updates metrics based on system state.
+     */
+    function updateMetrics() {
+        if (!isActive) {
+            coherenceFactor.textContent = '0.00%';
+            fluctuationDelta.textContent = '0.00 GW';
+            dampeningLoad.textContent = '100.00%';
+            return;
+        }
+
+        const baseOutput = parseFloat(outputDisplay.textContent) || 0;
+        
+        // Coherence Factor increases with successful tuning
+        coherenceFactor.textContent = (90 + Math.random() * 5).toFixed(2) + '%';
+        
+        // Fluctuation Delta is low when stabilized
+        fluctuationDelta.textContent = (Math.random() * 0.1).toFixed(2) + ' GW';
+        
+        // Dampening Load decreases as energy is drawn efficiently
+        dampeningLoad.textContent = (100 - baseOutput / 10).toFixed(2) + '%'; 
+
+        // Update ZPE Output dynamically
+        outputDisplay.textContent = (baseOutput + (Math.random() * 0.5 - 0.1)).toFixed(2) + ' GW';
+    }
+
+    /**
+     * Activates the ZPE Core.
+     */
+    function activateZPENexus() {
+        if (isActive) return;
+        isActive = true;
+        
+        logSystem("INITIATION: Nexus startup sequence commencing...");
+        activateNexusBtn.disabled = true;
+        zpeStatus.textContent = 'Nexus Status: CHARGING';
+        zpeStatus.style.color = '#ffcc00';
+        
+        // Phase 1: Charge up to an unstable state
+        let currentOutput = 0;
+        let chargeTimer = setInterval(() => {
+            currentOutput += 5 + Math.random() * 10;
+            outputDisplay.textContent = currentOutput.toFixed(2) + ' GW';
+            if (currentOutput >= 100) {
+                clearInterval(chargeTimer);
+                zpeStatus.textContent = 'Nexus Status: UNSTABLE FLUX FIELD';
+                zpeStatus.style.color = '#ff3333';
+                logSystem("WARNING: Unstable flux detected. 528 Hz stabilization required!", 'ALERT');
+                stabilizeBtn.disabled = false;
+                activateNexusBtn.textContent = "DEACTIVATE CORE";
+                activateNexusBtn.disabled = false;
+            }
+        }, 300);
+
+        // Start metric simulation after charge
+        setTimeout(() => {
+            outputInterval = setInterval(updateMetrics, 500);
+        }, 500);
+    }
+    
+    /**
+     * Stabilizes the ZPE Core with the 528 Hz Harmonic Field.
+     */
+    function stabilizeField() {
+        if (!isActive) return;
+        
+        logSystem("STABILIZATION: Injecting 528 Hz Harmonic Resonance Field...");
+        stabilizeBtn.disabled = true;
+        zpeStatus.textContent = 'Nexus Status: HARMONIC LOCK';
+        zpeStatus.style.color = '#33cc33';
+
+        // Simulate stabilization effects (less fluctuation, high coherence)
+        setTimeout(() => {
+            const finalOutput = (parseFloat(outputDisplay.textContent) + 50).toFixed(2);
+            outputDisplay.textContent = finalOutput + ' GW';
+            coherenceFactor.textContent = '99.99%';
+            fluctuationDelta.textContent = '0.01 GW';
+            
+            logSystem(`LOCK ACHIEVED: Stable output at ${finalOutput} GW. ZPE harnessed.`, 'SUCCESS');
+        }, 2000);
+    }
+
+    /**
+     * Deactivates the ZPE Core.
+     */
+    function deactivateZPENexus() {
+        if (!isActive) return;
+        isActive = false;
+        
+        clearInterval(outputInterval);
+        
+        logSystem("SHUTDOWN: Initiating Nexus controlled energy dissipation.");
+        zpeStatus.textContent = 'Nexus Status: DISSIPATING';
+        zpeStatus.style.color = '#00ffff';
+        stabilizeBtn.disabled = true;
+        activateNexusBtn.disabled = true;
+        
+        let currentOutput = parseFloat(outputDisplay.textContent) || 0;
+        let shutdownTimer = setInterval(() => {
+            currentOutput -= 10;
+            if (currentOutput <= 0) {
+                currentOutput = 0;
+                clearInterval(shutdownTimer);
+                zpeStatus.textContent = 'Nexus Status: INACTIVE';
+                zpeStatus.style.color = '#ff3333';
+                activateNexusBtn.textContent = "ACTIVATE ZPE CORE";
+                activateNexusBtn.disabled = false;
+                logSystem("SHUTDOWN COMPLETE. System Cold.", 'INFO');
+            }
+            outputDisplay.textContent = currentOutput.toFixed(2) + ' GW';
+            updateMetrics(); // Update metrics during shutdown
+        }, 100);
+    }
+
+    // --- Event Listeners ---
+    activateNexusBtn.addEventListener('click', () => {
+        if (isActive) {
+            deactivateZPENexus();
+        } else {
+            activateZPENexus();
+        }
+    });
+    stabilizeBtn.addEventListener('click', stabilizeField);
+
+    // Initial log
+    logSystem("Zero-Point Energy Nexus Module v528.0 initialized.");
+    updateMetrics(); // Set initial zero metrics
+
+</script>
+
+</body>
+</html>

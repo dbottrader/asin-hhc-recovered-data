@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Snake</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+        /* Custom, dark cyberpunk styles */
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #0d1117; /* Darkest charcoal */
+            color: #00ffc8; /* Bright Cyan/Neon Green for text */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .game-container {
+            width: 90vw;
+            max-width: 400px;
+            padding: 1.5rem;
+            border: 4px solid #00ffc8;
+            box-shadow: 0 0 15px #00ffc8, 0 0 30px #00ffc8 inset;
+            background-color: #161b22; /* Slightly lighter inner background */
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .game-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .game-canvas {
+            border: 2px solid #00ffc8;
+            background-color: #0d1117; /* Game area background */
+            box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+        }
+
+        .control-panel {
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-areas:
+                ". up ."
+                "left down right"
+                ". start .";
+            gap: 0.5rem;
+            width: 200px;
+            color: #0d1117;
+        }
+        @media (min-width: 640px) {
+            .control-panel {
+                display: none; /* Hide mobile controls on desktop */
+            }
+        }
+
+        .control-panel button {
+            background-color: #00ffc8;
+            color: #0d1117;
+            padding: 0.75rem 0;
+            border-radius: 4px;
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 0 #000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            transition: all 0.1s ease;
+            user-select: none; /* Prevent text selection on tap */
+        }
+
+        .control-panel button:active {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            transform: translateY(2px);
+            background-color: #00e0b3;
+        }
+
+        .up { grid-area: up; }
+        .down { grid-area: down; }
+        .left { grid-area: left; }
+        .right { grid-area: right; }
+        .start-btn { grid-area: start; margin-top: 1rem; }
+
+        .message-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(22, 27, 34, 0.95);
+            padding: 2rem;
+            border: 3px solid #ff4d94; /* Magenta accent */
+            box-shadow: 0 0 20px #ff4d94;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #fff;
+            z-index: 100;
+            border-radius: 8px;
+            display: none;
+            max-width: 80%;
+        }
+
+        .message-box button {
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background-color: #ff4d94;
+            color: #161b22;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-family: 'VT323', monospace;
+            box-shadow: 0 0 8px #ff4d94;
+            transition: background-color 0.2s;
+        }
+
+        .message-box button:hover {
+            background-color: #e04482;
+        }
+
+        .score-box {
+            background-color: #00ffc8;
+            color: #0d1117;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 1.2rem;
+        }
+
+        .footer-hint {
+            margin-top: 1rem;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="text-3xl mb-4 text-center">CYBERPUNK SNAKE</h1>
+        <div class="game-header">
+            <div class="score-label">SCORE:</div>
+            <div id="score" class="score-box">0</div>
+        </div>
+        <canvas id="gameCanvas" class="game-canvas"></canvas>
+
+        <div class="control-panel">
+            <button class="up" id="btn-up"><i class="fas fa-arrow-up"></i></button>
+            <button class="left" id="btn-left"><i class="fas fa-arrow-left"></i></button>
+            <button class="down" id="btn-down"><i class="fas fa-arrow-down"></i></button>
+            <button class="right" id="btn-right"><i class="fas fa-arrow-right"></i></button>
+            <button class="start-btn" id="btn-start">START / RESTART</button>
+        </div>
+
+        <p class="footer-hint">Use Arrow Keys (or W, A, S, D) on Desktop.</p>
+    </div>
+
+    <!-- Message Box for Game Over -->
+    <div id="messageBox" class="message-box">
+        <p id="messageText">Game Over! Final Score: 0</p>
+        <button id="restartButton">RESTART GAME</button>
+    </div>
+
+    <script>
+        // --- GAME CONFIGURATION ---
+        const CANVAS_SIZE = 400; // 400x400 pixels
+        const GRID_SIZE = 20;    // 20x20 grid cells
+        const TILE_SIZE = CANVAS_SIZE / GRID_SIZE; // 20 pixels per tile
+
+        const SNAKE_COLOR = '#00ffc8'; // Neon Green
+        const FOOD_COLOR = '#ff4d94';  // Cyberpunk Magenta
+        const BORDER_COLOR = '#00ffc8';
+
+        // --- GAME STATE VARIABLES ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const messageBox = document.getElementById('messageBox');
+        const messageText = document.getElementById('messageText');
+        const restartButton = document.getElementById('restartButton');
+        const startButton = document.getElementById('btn-start');
+
+        let snake = [];
+        let food = {};
+        let dx = TILE_SIZE; // velocity x
+        let dy = 0;         // velocity y
+        let score = 0;
+        let gameLoopInterval = null;
+        let isPaused = true;
+        let isGameOver = false;
+
+        // Set canvas dimensions
+        canvas.width = CANVAS_SIZE;
+        canvas.height = CANVAS_SIZE;
+
+        // --- INITIALIZATION ---
+
+        function initGame() {
+            // Initial snake position (center-left)
+            snake = [
+                { x: Math.floor(GRID_SIZE / 4) * TILE_SIZE, y: Math.floor(GRID_SIZE / 2) * TILE_SIZE },
+                { x: (Math.floor(GRID_SIZE / 4) - 1) * TILE_SIZE, y: Math.floor(GRID_SIZE / 2) * TILE_SIZE },
+                { x: (Math.floor(GRID_SIZE / 4) - 2) * TILE_SIZE, y: Math.floor(GRID_SIZE / 2) * TILE_SIZE }
+            ];
+            dx = TILE_SIZE;
+            dy = 0;
+            score = 0;
+            isGameOver = false;
+            scoreDisplay.textContent = score;
+
+            // Hide message box
+            messageBox.style.display = 'none';
+            // Update button text to signal game is ready to start
+            startButton.textContent = 'START / RESTART';
+
+            // Generate first food
+            generateFood();
+
+            // Clear canvas and draw initial state
+            draw();
+        }
+
+        // --- DRAWING FUNCTIONS ---
+
+        function drawTile(x, y, color, isHead = false) {
+            ctx.fillStyle = color;
+            ctx.strokeStyle = color;
+            ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+
+            // Add a glow/glitch effect for the cyberpunk theme
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = color;
+            
+            if (isHead) {
+                // Add a small rectangle for the head's eyes/sensors
+                ctx.fillStyle = '#161b22'; // Dark color for contrast
+                ctx.fillRect(x + TILE_SIZE / 4, y + TILE_SIZE / 4, TILE_SIZE / 2, TILE_SIZE / 2);
+            }
+            
+            // Draw a thin inner border for a segmented look
+            ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+
+            // Reset shadow properties for other elements
+            ctx.shadowBlur = 0;
+        }
+
+        function draw() {
+            // 1. Clear the canvas (Game Area Background)
+            ctx.fillStyle = '#0d1117';
+            ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            // 2. Draw Food
+            drawTile(food.x, food.y, FOOD_COLOR);
+
+            // 3. Draw Snake
+            snake.forEach((segment, index) => {
+                const isHead = index === 0;
+                drawTile(segment.x, segment.y, SNAKE_COLOR, isHead);
+            });
+        }
+
+        // --- GAME LOGIC ---
+
+        function generateFood() {
+            let newFoodPos;
+            do {
+                // Random position within the grid
+                newFoodPos = {
+                    x: Math.floor(Math.random() * GRID_SIZE) * TILE_SIZE,
+                    y: Math.floor(Math.random() * GRID_SIZE) * TILE_SIZE
+                };
+            } while (isSnakeCollision(newFoodPos)); // Ensure food doesn't spawn on the snake
+
+            food = newFoodPos;
+        }
+
+        function isSnakeCollision(pos) {
+            return snake.some(segment => segment.x === pos.x && segment.y === pos.y);
+        }
+
+        function checkCollision() {
+            const head = snake[0];
+
+            // 1. Wall Collision
+            const hitWall = head.x < 0 || head.x >= CANVAS_SIZE || head.y < 0 || head.y >= CANVAS_SIZE;
+
+            // 2. Self Collision (Body starts at index 1)
+            const hitSelf = snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y);
+
+            if (hitWall || hitSelf) {
+                gameOver();
+                return true;
+            }
+            return false;
+        }
+
+        function updateGame() {
+            if (isPaused || isGameOver) return;
+
+            // 1. Create the new head position
+            const newHead = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+            // 2. Add the new head to the front of the snake
+            snake.unshift(newHead);
+
+            // 3. Check for Collision (Wall or Self)
+            if (checkCollision()) return;
+
+            // 4. Check for Food
+            if (newHead.x === food.x && newHead.y === food.y) {
+                // Food eaten: don't remove the tail (snake grows)
+                score += 10;
+                scoreDisplay.textContent = score;
+                generateFood();
+            } else {
+                // No food: remove the tail (snake moves)
+                snake.pop();
+            }
+
+            // 5. Redraw the game state
+            draw();
+        }
+
+        function gameOver() {
+            isGameOver = true;
+            clearInterval(gameLoopInterval);
+            messageText.textContent = `SYSTEM FAILURE: Game Over! Final Score: ${score}`;
+            messageBox.style.display = 'block';
+        }
+
+        function startGameLoop() {
+            if (isGameOver) {
+                initGame();
+            }
+
+            if (isPaused) {
+                isPaused = false;
+                startButton.textContent = 'PAUSE';
+
+                // Set initial speed (100ms interval = 10 tiles/sec)
+                // Use the score to dynamically increase speed slightly if desired
+                const speed = 100; // fixed speed for a classic feel
+                gameLoopInterval = setInterval(updateGame, speed);
+            } else {
+                // Pause game
+                isPaused = true;
+                clearInterval(gameLoopInterval);
+                startButton.textContent = 'RESUME';
+            }
+        }
+
+        // --- INPUT HANDLING ---
+
+        function changeDirection(event) {
+            // Prevent changing direction more than once per game tick
+            if (isPaused || isGameOver) return;
+
+            const keyPressed = event.key;
+            const head = snake[0];
+            const nextX = head.x + dx;
+            const nextY = head.y + dy;
+            
+            // Constants for direction
+            const T = TILE_SIZE;
+            const D_UP = {dx: 0, dy: -T};
+            const D_DOWN = {dx: 0, dy: T};
+            const D_LEFT = {dx: -T, dy: 0};
+            const D_RIGHT = {dx: T, dy: 0};
+
+            let newDirection = {dx: dx, dy: dy};
+
+            switch (keyPressed) {
+                case 'ArrowUp':
+                case 'w':
+                    // Cannot move up if currently moving down (or already moving up)
+                    if (dy === T) break;
+                    newDirection = D_UP;
+                    break;
+                case 'ArrowDown':
+                case 's':
+                    // Cannot move down if currently moving up
+                    if (dy === -T) break;
+                    newDirection = D_DOWN;
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                    // Cannot move left if currently moving right
+                    if (dx === T) break;
+                    newDirection = D_LEFT;
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                    // Cannot move right if currently moving left
+                    if (dx === -T) break;
+                    newDirection = D_RIGHT;
+                    break;
+                default:
+                    return;
+            }
+
+            // Check if the resulting movement is immediately reversing direction,
+            // which is only allowed if the snake is only 1 tile long (which it isn't initially)
+            if (newDirection.dx !== -dx || newDirection.dy !== -dy) {
+                dx = newDirection.dx;
+                dy = newDirection.dy;
+            }
+        }
+        
+        // Handle Mobile/Touch Controls
+        function setupMobileControls() {
+            document.getElementById('btn-up').addEventListener('click', () => {
+                if (dy === TILE_SIZE) return;
+                dx = 0; dy = -TILE_SIZE;
+                if(isPaused && !isGameOver) startGameLoop();
+            });
+            document.getElementById('btn-down').addEventListener('click', () => {
+                if (dy === -TILE_SIZE) return;
+                dx = 0; dy = TILE_SIZE;
+                if(isPaused && !isGameOver) startGameLoop();
+            });
+            document.getElementById('btn-left').addEventListener('click', () => {
+                if (dx === TILE_SIZE) return;
+                dx = -TILE_SIZE; dy = 0;
+                if(isPaused && !isGameOver) startGameLoop();
+            });
+            document.getElementById('btn-right').addEventListener('click', () => {
+                if (dx === -TILE_SIZE) return;
+                dx = TILE_SIZE; dy = 0;
+                if(isPaused && !isGameOver) startGameLoop();
+            });
+            
+            document.getElementById('btn-start').addEventListener('click', startGameLoop);
+            document.getElementById('restartButton').addEventListener('click', initGame);
+        }
+
+
+        // --- EVENT LISTENERS ---
+        document.addEventListener('keydown', changeDirection);
+        document.getElementById('btn-start').addEventListener('click', startGameLoop);
+        document.getElementById('restartButton').addEventListener('click', initGame);
+
+
+        // --- STARTUP ---
+        window.onload = function() {
+            initGame();
+            setupMobileControls();
+        };
+
+    </script>
+</body>
+</html>

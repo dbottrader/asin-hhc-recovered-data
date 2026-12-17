@@ -1,0 +1,33 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* Tailwind Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Base Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a; /* slate-900 */
+  color: #f8fafc; /* slate-50 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Component Styles */
+.card {
+  @apply bg-slate-800 border border-slate-700 rounded-xl shadow-lg;
+}
+
+.glow-button {
+  @apply transition-all duration-200 shadow-indigo-500/50;
+}
+
+.glow-button:hover {
+  @apply shadow-lg shadow-indigo-500/70 -translate-y-[1px];
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent;
+}

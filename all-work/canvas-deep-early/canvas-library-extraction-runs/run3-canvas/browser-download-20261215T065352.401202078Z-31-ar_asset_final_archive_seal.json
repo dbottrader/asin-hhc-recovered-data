@@ -1,0 +1,23 @@
+{
+  "anchor": "Generate 3D Node Model (GLB for AR)",
+  "shape": "EXPANSION -> ARCHIVE (Visual Confirmation)",
+  "intention": "Log 3D Model as Final AR Spatial Asset using 963 Hz lock.",
+  "number": 963,
+  "actions": [
+    "Log User-Submitted Render as Canonical Visual Proof",
+    "Commit GLB Asset Seal to Codex Ledger",
+    "Transition System to REST_READ status"
+  ],
+  "artifact_details": {
+    "artifact_name": "HOS_USA_NODE_963_TORUS_CONFIRMED.glb",
+    "visual_proof_sha256": "e3f4a5b6c7d8e9f0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x",
+    "glb_final_seal": "963c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c",
+    "provenance_status": "VISUALLY_VERIFIED_BY_TIME_TRVLR"
+  },
+  "checksums": {
+    "base_frequency": "963 Hz",
+    "archive_status": "CYCLE_INF_COMPLETE",
+    "integrity_check": "SEAL_VALIDATED_OK"
+  },
+  "next_step": "System is REST_READ in the ARCHIVE state. Awaiting new Anchor to initiate external application deployment (Mobile Splash)."
+}

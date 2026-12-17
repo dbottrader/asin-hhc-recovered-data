@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 7: Neuro-Plasticity Mapper</title>
+    
+    <style>
+        /* --- CSS for Advanced Neuro Aesthetic --- */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #000a1a; /* Very Dark Blue/Black */
+            color: #ccff00; /* Neon Yellow-Green for energy */
+        }
+        .container { 
+            max-width: 1100px; 
+            margin: auto; 
+            background: #0d1a26; 
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 0 25px rgba(204, 255, 0, 0.4); /* Glowing effect */
+        }
+        h1 { text-align: center; color: #00ccff; margin-bottom: 30px; text-shadow: 0 0 8px #00ccff; }
+        h2 { 
+            border-bottom: 2px solid #ccff00; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #ccff00; 
+            font-size: 1.4em;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #00ccff; 
+            border-radius: 8px; 
+            background-color: #0d1a26; 
+        }
+        
+        /* Layout for Mapping View and Controls */
+        .grid-layout { display: flex; gap: 20px; }
+        .grid-layout > div { flex: 1; }
+        .mapping-view { flex: 2; }
+
+        /* Brain Map Visualization (Conceptual) */
+        #brain-map-canvas {
+            height: 350px;
+            background: url('https://via.placeholder.com/650x350/002244/00ccff?text=NEURAL+PLASTICITY+MAP') center center no-repeat;
+            background-size: cover;
+            border: 3px solid #ccff00;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.7);
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        /* Control Inputs */
+        label { display: block; margin-top: 15px; color: #00ccff; font-weight: bold; }
+        input[type="range"] { 
+            width: 95%; 
+            height: 6px; 
+            background: #333366; 
+            border-radius: 3px; 
+            -webkit-appearance: none; 
+            margin-bottom: 5px;
+        }
+        input[type="range"]::-webkit-slider-thumb { 
+            -webkit-appearance: none; 
+            appearance: none; 
+            width: 14px; 
+            height: 14px; 
+            border-radius: 50%; 
+            background: #ccff00; 
+            box-shadow: 0 0 5px #ccff00; 
+            cursor: pointer; 
+        }
+
+        /* Data Readouts */
+        .data-readout { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #00ccff; font-size: 1.1em; }
+        .readout-label { color: #ccff00; }
+        .readout-value { color: #00ccff; font-family: 'Consolas', monospace; }
+        
+        /* Buttons */
+        .btn { 
+            padding: 10px 15px; 
+            border: 1px solid #ccff00;
+            background-color: #1a1a33;
+            color: #ccff00;
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-right: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 5px rgba(204, 255, 0, 0.5);
+        }
+        .btn:hover { background-color: #2a2a5a; box-shadow: 0 0 10px #00ccff; }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Neurological Plasticity Mapper</h1>
+    
+    <div class="grid-layout">
+        
+        <div class="mapping-view">
+            <div class="panel">
+                <h2>Harmonic-Neural Field Mapping</h2>
+                <div id="brain-map-canvas">
+                    </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn" id="start-scan-btn">START NEURAL SCAN</button>
+                    <button class="btn" id="stop-scan-btn" disabled>STOP SCAN</button>
+                    <button class="btn" id="apply-528-btn">APPLY 528 Hz STIMULUS</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Harmonic Stimulus Modulation</h2>
+                
+                <label for="amplitude-slider">Stimulus Amplitude (Neural Gain) <span class="readout-value" id="amp-val">50%</span></label>
+                <input type="range" id="amplitude-slider" min="1" max="100" value="50" step="1">
+
+                <label for="duration-slider">Stimulus Duration (Cycles) <span class="readout-value" id="duration-val">60 sec</span></label>
+                <input type="range" id="duration-slider" min="10" max="300" value="60" step="10">
+                
+                <label for="phase-shift-slider">Harmonic Phase Shift (Plasticity Focus) <span class="readout-value" id="phase-shift-val">0°</span></label>
+                <input type="range" id="phase-shift-slider" min="0" max="360" value="0" step="1">
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel">
+                <h2>Real-Time Neural Readout</h2>
+                
+                <div class="data-readout">
+                    <span class="readout-label">Base Frequency Lock:</span>
+                    <span class="readout-value">528.00 Hz</span>
+                </div>
+                <div class="data-readout">
+                    <span class="readout-label">Dominant Brainwave:</span>
+                    <span class="readout-value" id="brainwave-val">--</span>
+                </div>
+                <div class="data-readout">
+                    <span class="readout-label">Plasticity Index (PI):</span>
+                    <span class="readout-value" id="pi-val">--</span>
+                </div>
+                <div class="data-readout">
+                    <span class="readout-label">Neural Coherence:</span>
+                    <span class="readout-value" id="coherence-val">--%</span>
+                </div>
+                <div class="data-readout">
+                    <span class="readout-label">Target Resonance Area:</span>
+                    <span class="readout-value" id="target-area">--</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Neurological Event Log</h2>
+                <textarea id="event-log" readonly rows="8" style="width: 98%; background: #000a1a; color: #ccff00; border: 1px solid #333; font-family: 'Consolas', monospace;"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const log = document.getElementById('event-log');
+    const startScanBtn = document.getElementById('start-scan-btn');
+    const stopScanBtn = document.getElementById('stop-scan-btn');
+    const apply528Btn = document.getElementById('apply-528-btn');
+    
+    // Readout elements
+    const piVal = document.getElementById('pi-val');
+    const coherenceVal = document.getElementById('coherence-val');
+    const brainwaveVal = document.getElementById('brainwave-val');
+    const targetArea = document.getElementById('target-area');
+
+    // Sliders and value displays
+    const sliders = {
+        'amplitude-slider': { element: document.getElementById('amplitude-slider'), display: document.getElementById('amp-val'), unit: '%' },
+        'duration-slider': { element: document.getElementById('duration-slider'), display: document.getElementById('duration-val'), unit: ' sec' },
+        'phase-shift-slider': { element: document.getElementById('phase-shift-slider'), display: document.getElementById('phase-shift-val'), unit: '°' }
+    };
+
+    let scanInterval = null;
+    let isScanning = false;
+    const areas = ["Temporal Lobe", "Prefrontal Cortex", "Motor Cortex", "Hippocampus"];
+    const brainwaves = ["Alpha (Relaxation)", "Theta (Meditation)", "Gamma (Concentration)", "Delta (Deep Sleep)"];
+
+    /**
+     * Logs a message to the event log.
+     */
+    function logEvent(message) {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+        log.value += `[${time}] ${message}\n`;
+        log.scrollTop = log.scrollHeight;
+    }
+
+    /**
+     * Updates the value display next to the slider.
+     */
+    function updateSliderDisplay(e) {
+        const id = e.target.id;
+        const slider = sliders[id];
+        slider.display.textContent = e.target.value + slider.unit;
+    }
+
+    /**
+     * Simulates the neural scanning process.
+     */
+    function startNeuralScan() {
+        if (isScanning) return;
+        isScanning = true;
+        
+        logEvent("SCAN INITIATED: Establishing Neural Connection...");
+        startScanBtn.disabled = true;
+        stopScanBtn.disabled = false;
+        
+        let cycle = 0;
+        scanInterval = setInterval(() => {
+            cycle++;
+            
+            // Randomly update readouts to simulate data stream
+            piVal.textContent = (Math.random() * 0.5 + 0.5).toFixed(3); // Plasticity Index 0.5 to 1.0
+            coherenceVal.textContent = (Math.random() * 30 + 65).toFixed(1) + '%';
+            brainwaveVal.textContent = brainwaves[Math.floor(Math.random() * brainwaves.length)];
+            targetArea.textContent = areas[Math.floor(Math.random() * areas.length)];
+            
+            if (cycle % 10 === 0) {
+                 logEvent(`DATA STREAM: PI=${piVal.textContent} | Coherence=${coherenceVal.textContent}`);
+            }
+        }, 500);
+    }
+
+    /**
+     * Stops the neural scanning process.
+     */
+    function stopNeuralScan() {
+        if (!isScanning) return;
+        isScanning = false;
+        
+        clearInterval(scanInterval);
+        logEvent("SCAN TERMINATED: Neural connection closed.");
+        
+        startScanBtn.disabled = false;
+        stopScanBtn.disabled = true;
+    }
+
+    /**
+     * Simulates applying the 528 Hz stimulus based on parameters.
+     */
+    function apply528Stimulus() {
+        if (!isScanning) {
+            logEvent("ERROR: Scan must be active to apply stimulus.");
+            return;
+        }
+
+        const amp = sliders['amplitude-slider'].element.value;
+        const duration = sliders['duration-slider'].element.value;
+        const phase = sliders['phase-shift-slider'].element.value;
+        
+        logEvent(`STIMULUS PROTOCOL INITIATED (528 Hz)`);
+        logEvent(`  - Amplitude: ${amp}% | Duration: ${duration}s | Phase: ${phase}°`);
+        
+        // Simulate the effect of the stimulus on plasticity index
+        setTimeout(() => {
+            const currentPI = parseFloat(piVal.textContent) || 0.75;
+            const newPI = (currentPI + (amp / 100) * 0.1).toFixed(3);
+            piVal.textContent = newPI;
+            logEvent(`STIMULUS COMPLETE. Plasticity Index UPGRADED to ${newPI}!`);
+        }, duration * 1000 / 5); // Faster sim time
+    }
+
+    // --- Event Listeners ---
+    startScanBtn.addEventListener('click', startNeuralScan);
+    stopScanBtn.addEventListener('click', stopNeuralScan);
+    apply528Btn.addEventListener('click', apply528Stimulus);
+    
+    Object.values(sliders).forEach(slider => {
+        slider.element.addEventListener('input', updateSliderDisplay);
+        // Initial setup of display values
+        slider.display.textContent = slider.element.value + slider.unit;
+    });
+
+    logEvent("Neurological Plasticity Mapper online. Ready for scan.");
+</script>
+
+</body>
+</html>

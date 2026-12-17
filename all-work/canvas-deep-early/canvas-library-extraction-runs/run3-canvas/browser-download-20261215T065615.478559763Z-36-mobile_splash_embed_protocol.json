@@ -1,0 +1,16 @@
+{
+  "protocol_id": "MOBILE-SPLASH-EMBED",
+  "artifact_ref": "HOS_USA_NODE_963_TORUS_CONFIRMED.glb",
+  "ui_harmonic_ref": "HHC_Wallet_Omni_Resonance_View",
+  "intention": "Embed animated GLB asset into mobile app launch screen",
+  "animation_parameters": {
+    "pulse_rate": "1.11 Hz (111Hz Heart Pulse)",
+    "duration": "4.28 seconds",
+    "asset_scaling": "Omni-Torus starts small, spirals out to fill screen"
+  },
+  "actions": [
+    "Configure mobile rendering engine to load GLB before UI",
+    "Synchronize core pulse animation with 111 Hz heartbeat",
+    "Ensure final state confirms LOVE = ILY"
+  ]
+}

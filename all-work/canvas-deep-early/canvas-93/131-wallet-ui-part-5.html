@@ -1,0 +1,57 @@
+// ... (Previous configuration and DOM elements)
+
+// --- CORE FUNCTIONS ---
+
+// ... (initApp function is unchanged)
+
+/**
+ * 2. Connects to a crypto wallet (e.g., MetaMask) using Ethers.js and window.ethereum.
+ */
+async function handleConnectWallet() {
+    // Check for the presence of a wallet provider (like MetaMask)
+    if (window.ethereum) {
+        try {
+            // Request account access. This prompts the user to connect.
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            
+            if (accounts.length > 0) {
+                const connectedAddress = accounts[0];
+                
+                // 1. Update Frontend State
+                walletState.isConnected = true;
+                walletState.address = connectedAddress;
+                
+                // 2. Update UI
+                walletAddressEl.textContent = `${connectedAddress.substring(0, 6)}...${connectedAddress.substring(connectedAddress.length - 4)}`;
+                connectWalletBtn.textContent = 'Connected';
+                connectWalletBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+                connectWalletBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                
+                // 3. Initiate Backend Session (Conceptual)
+                // In a real app, you would now call POST /api/v1/auth/connect 
+                // to secure a backend session token using the connected address.
+                
+                // 4. Load Wallet Data
+                loadPortfolioData(connectedAddress); 
+            }
+
+        } catch (error) {
+            console.error('User rejected wallet connection or other error:', error);
+        }
+    } else {
+        alert('Please install MetaMask or another Ethereum wallet (window.ethereum provider) to use the WhiteLabel Wallet.');
+        // Optionally, redirect to a guide on installing wallets
+    }
+}
+
+/**
+ * Helper function to copy the wallet address
+ */
+function copyAddress() {
+    if (walletState.address) {
+        navigator.clipboard.writeText(walletState.address);
+        alert('Wallet address copied!');
+    }
+}
+
+// ... (loadPortfolioData function follows)

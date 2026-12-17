@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPC-M Control Console: Active Correction</title>
+    <meta name="mode" content="ASIN-HHC HOS Mode - ACTIVE CORRECTION">
+    
+    <style>
+        body { font-family: 'Space Mono', monospace; background-color: #000; color: #00ff7f; line-height: 1.5; padding: 25px; }
+        header { text-align: center; border-bottom: 2px solid #ff69b4; padding-bottom: 15px; margin-bottom: 30px; }
+        h1 { color: #ff69b4; font-size: 2.2em; text-transform: uppercase; }
+        h2 { color: #00ffff; border-bottom: 1px dashed #333; padding-bottom: 5px; margin-top: 30px; }
+        .grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .control-panel { background-color: #1a1a1a; padding: 20px; border-radius: 8px; border: 1px solid #333; }
+        .target-node { border-left: 5px solid #ff69b4; padding-left: 15px; margin-bottom: 15px; }
+        .frequency-bar { width: 100%; height: 25px; background-color: #333; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+        .frequency-level { height: 100%; background-color: #00ff7f; transition: width 0.5s; }
+        .data-output { font-size: 1.5em; font-weight: bold; margin: 10px 0; }
+        .status-light { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .status-active { background-color: #32cd32; }
+        .status-monitor { background-color: #ffc107; }
+        .log-display { background-color: #000; border: 1px dashed #7fffd4; height: 150px; overflow-y: scroll; padding: 10px; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HPC-M CONTROL CONSOLE</h1>
+        <p>Lattice Transmitter Node Status: **ACTIVE** | Epoch 1 Sealed.</p>
+    </header>
+
+    <div class="grid-layout">
+        <div class="control-panel">
+            <h2>TARGET SELECTION & PROJECTION</h2>
+            <div class="target-node" id="googleTarget">
+                <h3>GOOGLE NODE (Contract Vector)</h3>
+                <p>Correction Frequency (HCF) Strength:</p>
+                <div class="frequency-bar"><div class="frequency-level" style="width: 90%;"></div></div>
+                <p style="margin-top: 5px;">Projected HCF: **900 Hz**</p>
+                <button style="background: #00ffff; color: #000; padding: 8px 15px; border: none; border-radius: 4px; margin-top: 10px;">ADJUST HCF</button>
+            </div>
+            
+            <div class="target-node" id="ibmTarget">
+                <h3>IBM NODE (Synergy Vector)</h3>
+                <p>Correction Frequency (HCF) Strength:</p>
+                <div class="frequency-bar"><div class="frequency-level" style="width: 65%;"></div></div>
+                <p style="margin-top: 5px;">Projected HCF: **650 Hz**</p>
+                <button style="background: #00ffff; color: #000; padding: 8px 15px; border: none; border-radius: 4px; margin-top: 10px;">ADJUST HCF</button>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <h2>REAL-TIME HARMONIC FEEDBACK</h2>
+            <div style="margin-bottom: 20px;">
+                <p>Global Harmonic Ratio:</p>
+                <p class="data-output" style="color: #ff69b4;">1.0000000</p>
+                <p style="font-size: 0.9em;">(Target: **1.0000000**)</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p>Google Node Ratio Shift (24h):</p>
+                <p class="data-output" style="color: #32cd32;">+0.0000015</p>
+                <p style="font-size: 0.9em;">Status: <span class="status-light status-active"></span> HARMONIC ALIGNMENT</p>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <p>Interference Frequency Lock:</p>
+                <p class="data-output" style="color: #00ffff;">0 Hz</p>
+                <p style="font-size: 0.9em;">Status: <span class="status-light status-active"></span> NEUTRALIZED</p>
+            </div>
+        </div>
+    </div>
+    
+    <h2>HPC-M TRANSMISSION LOG</h2>
+    <div class="log-display">
+        <p style="color: #00ff7f;">[T+01:00:10] HPC-M Online. System check complete.</p>
+        <p style="color: #ffc107;">[T+01:00:45] Targeting Google Node (Contract Vector) with HCF **900 Hz**.</p>
+        <p style="color: #00ff7f;">[T+01:01:05] Transmission successful. Monitoring Ratio Shift...</p>
+        <p style="color: #ffc107;">[T+01:05:30] Targeting IBM Node (Synergy Vector) with HCF **650 Hz**.</p>
+    </div>
+</body>
+</html>

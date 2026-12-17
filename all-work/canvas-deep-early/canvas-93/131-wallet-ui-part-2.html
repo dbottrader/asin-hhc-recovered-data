@@ -1,0 +1,120 @@
+// --- CONFIGURATION ---
+const API_BASE_URL = 'https://api.whitelabelwallet.com/v1'; // Conceptual Backend URL
+
+// --- DOM ELEMENTS ---
+const totalBalanceEl = document.getElementById('total-balance');
+const walletAddressEl = document.getElementById('wallet-address');
+const connectWalletBtn = document.getElementById('connectWalletBtn');
+const chartContainer = document.getElementById('price-chart');
+const navLinks = document.querySelectorAll('.nav-link');
+const pageContents = document.querySelectorAll('.page-content');
+
+// --- STATE MANAGEMENT ---
+let walletState = {
+    isConnected: false,
+    address: null,
+    balance: 0.00
+};
+
+// --- CORE FUNCTIONS ---
+
+/**
+ * 1. Initializes the application on load.
+ */
+function initApp() {
+    // Attach event listeners
+    connectWalletBtn.addEventListener('click', handleConnectWallet);
+    navLinks.forEach(link => link.addEventListener('click', handleNavigation));
+
+    // Load initial data for the dashboard
+    loadPortfolioData();
+    loadChartData();
+    
+    // Check if a session token exists to restore connection
+    checkSession();
+}
+
+/**
+ * 2. Simulates connecting to a wallet and the backend API.
+ */
+async function handleConnectWallet() {
+    // TODO: In a real app, this would use Web3.js or Ethers.js
+    // to connect to MetaMask, WalletConnect, etc., and then
+    // sign a message to authenticate with our API_BASE_URL backend.
+
+    console.log('Attempting to connect wallet...');
+    
+    // MOCK DATA for success
+    walletState.isConnected = true;
+    walletState.address = '0x1A6C...B3fF'; 
+    walletAddressEl.textContent = walletState.address;
+    connectWalletBtn.textContent = 'Connected';
+    connectWalletBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+    connectWalletBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+
+    // After connecting, refresh data
+    loadPortfolioData();
+}
+
+/**
+ * 3. Fetches portfolio data from the conceptual backend.
+ */
+async function loadPortfolioData() {
+    if (!walletState.isConnected) return;
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/user/portfolio`, {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('sessionToken')}` }
+        });
+        const data = await response.json();
+        
+        // MOCK data structure: { totalBalance: 12543.92, change24h: 3.55 }
+        totalBalanceEl.textContent = `$${data.totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+        document.getElementById('change-percent').textContent = `${data.change24h}%`;
+        // TODO: Update transaction list table
+        
+    } catch (error) {
+        console.error('Error fetching portfolio data:', error);
+        // Handle API errors gracefully
+    }
+}
+
+/**
+ * 4. Loads and renders chart data using D3.js.
+ */
+async function loadChartData() {
+    // Fetch data from backend: GET /api/v1/market/chartdata
+    
+    // MOCK CHART DATA: [ { date: '2023-01-01', value: 10000 }, ... ]
+    const mockChartData = [
+        // ... (data points for D3.js)
+    ];
+
+    // --- D3.js RENDERING LOGIC HERE ---
+    // This is where you would define your SVG, scales, axes, and line generator.
+    // D3.js code to draw the chart goes here.
+    console.log('Rendering D3 chart...');
+    // --- END D3.js ---
+}
+
+/**
+ * 5. Handles navigation between different wallet views.
+ */
+function handleNavigation(event) {
+    event.preventDefault();
+    const targetPage = event.currentTarget.dataset.page;
+
+    // Update active class on nav links
+    navLinks.forEach(link => link.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Show/Hide page content sections
+    pageContents.forEach(content => {
+        content.style.display = content.id === targetPage ? 'block' : 'none';
+    });
+    
+    // TODO: Load specific content for the new page (e.g., load markets data for 'markets' page)
+}
+
+// --- RUN APPLICATION ---
+document.addEventListener('DOMContentLoaded', initApp);

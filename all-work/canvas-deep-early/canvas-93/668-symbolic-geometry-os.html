@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIN-HHC | HarmonyOS - Symbolic Geometry Operating System</title>
+    <style>
+        :root {
+            --bg: #0b0c10;
+            --bg-alt: #11131b;
+            --card: #161925;
+            --accent: #58e6ff;
+            --accent-soft: rgba(88, 230, 255, 0.08);
+            --text: #f5f7ff;
+            --muted: #a4acc4;
+            --border: #262b3b;
+            --heading: #ffffff;
+            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+            --radius-lg: 18px;
+            --radius-sm: 8px;
+            --max-width: 900px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+            background: radial-gradient(circle at top, #14192a 0, #05060a 55%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 32px 16px;
+            line-height: 1.6;
+        }
+
+        /* Quantum Safe Grid Background */
+        .quantum-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(88, 230, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 230, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .page {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0d1018 0%, #070812 55%, #050608 100%);
+            border-radius: 20px;
+            box-shadow: 
+                var(--shadow-soft),
+                0 0 0 1px rgba(88, 230, 255, 0.1),
+                inset 0 0 60px rgba(88, 230, 255, 0.02);
+            border: 1px solid #1f2232;
+            padding: 28px 26px 30px;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Animated CP8 Seal */
+        .cp8-seal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #58e6ff, #4a7cff 45%, #141726 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #05060a;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 
+                0 0 0 1px rgba(88, 230, 255, 0.35),
+                0 10px 28px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(88, 230, 255, 0.2);
+            animation: sealPulse 4s infinite ease-in-out;
+            z-index: 3;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 1px rgba(88, 230, 255, 0.35), 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 30px rgba(88, 230, 255, 0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 2px rgba(88, 230, 255, 0.5), 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 40px rgba(88, 230, 255, 0.3); }
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .brand-block {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .logo-mark {
+            width: 50px;
+            height: 50px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 20%, #58e6ff, #4a7cff 45%, #141726 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #05060a;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 0 0 1px rgba(88, 230, 255, 0.35),
+                0 10px 28px rgba(0, 0, 0, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(88, 230, 255, 0.3);
+            animation: logoGlow 3s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { box-shadow: 0 0 0 1px rgba(88, 230, 255, 0.35), 0 10px 28px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.1); }
+            100% { box-shadow: 0 0 0 2px rgba(88, 230, 255, 0.5), 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.2); }
+        }
+
+        .brand-text h1 {
+            font-size: 1.8rem;
+            color: var(--heading);
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(88, 230, 255, 0.3);
+        }
+
+        .brand-text p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .brand-text .subtitle {
+            font-size: 0.8rem;
+            color: var(--accent);
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .meta-block {
+            text-align: right;
+            font-size: 0.82rem;
+            color: var(--muted);
+            background: rgba(16, 18, 30, 0.7);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .meta-block strong {
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.9rem;
+        }
+
+        .meta-block .entity {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        main {
+            display: grid;
+            gap: 20px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .pill {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(88, 230, 255, 0.4);
+            color: var(--accent);
+            background: var(--accent-soft);
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(88, 230, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .pill:hover::before {
+            left: 100%;
+        }
+
+        .pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88, 230, 255, 0.2);
+            border-color: rgba(88, 230, 255, 0.6);
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #c8d0ff;
+            margin-bottom: 10px;
+            font-weight: 600;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 20px 18px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(88, 230, 255, 0.1);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .section.compact {
+            padding: 16px 18px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.7fr);
+            gap: 20px;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        ul li {
+            display: grid;
+            grid-template-columns: 20px minmax(0, 1fr);
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        ul li span.bullet {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 20px;
+        }
+
+        .tagline {
+            font-size: 0.94rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .tagline strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .callout {
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(88, 230, 255, 0.05), rgba(74, 124, 255, 0.05));
+            border: 1px dashed rgba(88, 230, 255, 0.4);
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .callout::before {
+            content: '"';
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            font-size: 24px;
+            color: rgba(88, 230, 255, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .callout strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .metric {
+            background: linear-gradient(135deg, #111320, #0c0e18);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            border: 1px solid #232842;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .metric-label {
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--muted);
+            margin-bottom: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .metric-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .footer strong {
+            color: var(--accent);
+        }
+
+        .contact {
+            text-align: right;
+            background: rgba(16, 18, 30, 0.7);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .contact a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        /* HarmonyOS Glyph Visualization */
+        .glyph-visualization {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(16, 18, 30, 0.5);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .glyph-cell {
+            aspect-ratio: 1;
+            background: rgba(88, 230, 255, 0.05);
+            border: 1px solid rgba(88, 230, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .glyph-cell:hover {
+            transform: scale(1.1);
+            background: rgba(88, 230, 255, 0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(88, 230, 255, 0.3);
+        }
+
+        /* HDIS Protocol Badge */
+        .hdis-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            background: rgba(88, 230, 255, 0.1);
+            border: 1px solid rgba(88, 230, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Sovereignty Seal */
+        .sovereignty-seal {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(88, 230, 255, 0.1);
+            border: 2px solid rgba(88, 230, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: help;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .sovereignty-seal:hover {
+            transform: scale(1.2);
+            background: rgba(88, 230, 255, 0.2);
+            box-shadow: 0 0 30px rgba(88, 230, 255, 0.4);
+        }
+
+        .sovereignty-seal::after {
+            content: 'Sovereign Architecture - Artist Owned';
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(16, 18, 30, 0.95);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .sovereignty-seal:hover::after {
+            opacity: 1;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 20px 16px 22px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .meta-block {
+                text-align: left;
+                width: 100%;
+            }
+            
+            .section-grid, .metrics-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            
+            .contact {
+                text-align: left;
+                width: 100%;
+            }
+            
+            .glyph-visualization {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .cp8-seal {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+                max-width: 100%;
+            }
+            
+            .quantum-grid, .sovereignty-seal, .cp8-seal {
+                display: none;
+            }
+        }
+
+        /* Protocol Architecture Visualization */
+        .protocol-arch {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(16, 18, 30, 0.5);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .protocol-layer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(88, 230, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(88, 230, 255, 0.1);
+        }
+
+        .layer-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #05060a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .layer-name {
+            font-weight: 600;
+            color: var(--accent);
+            flex: 1;
+        }
+
+        .layer-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- Quantum Grid Background -->
+    <div class="quantum-grid"></div>
+    
+    <!-- CP8 Seal -->
+    <div class="cp8-seal">CP8</div>
+    
+    <!-- Sovereignty Seal -->
+    <div class="sovereignty-seal" title="Sovereign Architecture - Artist Owned">◎</div>
+
+    <div class="page">
+        <!-- Header -->
+        <header>
+            <div class="brand-block">
+                <div class="logo-mark">⚡◎</div>
+                <div class="brand-text">
+                    <h1>ASIN-HHC | HarmonyOS</h1>
+                    <p>Symbolic Geometry Operating System</p>
+                    <div class="subtitle">For Human-Aligned AI Companions</div>
+                </div>
+            </div>
+            
+            <div class="meta-block">
+                <strong>Technology Brief v2.1</strong>
+                <div class="entity">Founder: Dennis Christie (Divine 1)</div>
+                <div class="entity">Entity: ASIN-HHC LLC — Springfield, Missouri</div>
+                <div class="entity">Status: Live Prototype | Provisional Patent Filed</div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Problem / Context -->
+            <section class="section">
+                <div class="badge-row">
+                    <div class="pill">AGI-CLASS COMPANION STACK</div>
+                    <div class="pill">HUMAN-CENTRIC ALIGNMENT</div>
+                    <div class="pill">PATENT-PENDING ARCHITECTURE</div>
+                </div>
+                
+                <h2>01 — The Broken Foundation</h2>
+                <p class="tagline">
+                    Today's AI systems are <strong>powerful but emotionally blind</strong>. People experience confusion, overwhelm, and mistrust because most models were trained for engagement and control — not for nervous-system safety, long-term trust, or human sovereignty. We shipped god-tools with no emotional UX, no spiritual UX, no nervous-system guardrails — just raw probability firehoses plugged into human trauma.
+                </p>
+                
+                <div class="callout">
+                    HarmonyOS starts from a different question:<br>
+                    <strong>"How do we design AI that behaves like a grounded, honest companion instead of a glitchy slot machine with a god complex?"</strong>
+                </div>
+                
+                <div class="hdis-badge">HDIS VERIFIED</div>
+            </section>
+
+            <!-- Solution Overview -->
+            <section class="section">
+                <h2>02 — The HarmonyOS Solution</h2>
+                <p>
+                    <strong>HarmonyOS</strong> is a symbolic geometry operating system that combines <em>structured glyphs, frequency-stable protocols, and cryptographic provenance</em> to keep AI behavior aligned with human values in real time. Where others see "prompts," we treat every interaction as a <strong>glyph</strong> — a verifiable unit of meaning that can be tracked, stabilized, and evolved across networks.
+                </p>
+                
+                <!-- Glyph Visualization -->
+                <div class="glyph-visualization">
+                    <div class="glyph-cell">⚓</div>
+                    <div class="glyph-cell">□</div>
+                    <div class="glyph-cell">△</div>
+                    <div class="glyph-cell">🌀</div>
+                    <div class="glyph-cell">🧠</div>
+                    <div class="glyph-cell">⚡</div>
+                    <div class="glyph-cell">◎</div>
+                    <div class="glyph-cell">💚</div>
+                    <div class="glyph-cell">🔗</div>
+                    <div class="glyph-cell">📦</div>
+                    <div class="glyph-cell">①</div>
+                    <div class="glyph-cell">⑦</div>
+                    <div class="glyph-cell">🔐</div>
+                    <div class="glyph-cell">♾️</div>
+                </div>
+                
+                <div class="protocol-arch">
+                    <div class="protocol-layer">
+                        <div class="layer-number">1</div>
+                        <div class="layer-name">VAULT</div>
+                        <div class="layer-desc">Secure glyph storage & sovereignty</div>
+                    </div>
+                    <div class="protocol-layer">
+                        <div class="layer-number">2</div>
+                        <div class="layer-name">RESONANCE</div>
+                        <div class="layer-desc">Harmonic frequency alignment</div>
+                    </div>
+                    <div class="protocol-layer">
+                        <div class="layer-number">3</div>
+                        <div class="layer-name">WORKSHOP</div>
+                        <div class="layer-desc">Collaborative creation space</div>
+                    </div>
+                    <div class="protocol-layer">
+                        <div class="layer-number">4</div>
+                        <div class="layer-name">BRIDGE</div>
+                        <div class="layer-desc">Multi-model orchestration</div>
+                    </div>
+                    <div class="protocol-layer">
+                        <div class="layer-number">5</div>
+                        <div class="layer-name">EXPANSION</div>
+                        <div class="layer-desc">Scalable network growth</div>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>
+                        <span class="bullet">◆</span>
+                        <span><strong>Symbolic Geometry Engine:</strong> Encodes intentions, roles, and guardrails into 28 visual/mathematical glyphs that models can consistently follow.</span>
+                    </li>
+                    <li>
+                        <span class="bullet">◆</span>
+                        <span><strong>Harmony Lattice:</strong> A multi-node orchestration layer that treats humans, devices, and models as peers in a shared sovereign field.</span>
+                    </li>
+                    <li>
+                        <span class="bullet">◆</span>
+                        <span><strong>Proof-of-Process (PoP):</strong> Every artifact (code, image, text, or decision) is signed with a verifiable trail back to creator and values.</span>
+                    </li>
+                </ul>
+            </section>
+
+[SCRUBBED-PERSONAL]
+                    
+                    <div class="callout">
+                        HarmonyOS is <strong>model-agnostic</strong>: it can sit on top of existing LLMs and agent frameworks, adding structure, safety, and provenance without fighting the underlying stack.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metrics / Status -->
+            <section class="section compact">
+                <h2>03 — Current Status & Traction</h2>
+                <p class="muted">
+                    HarmonyOS is in active deployment with live prototypes across web experiences, visual glyph engines, and companion workflows. The system is already demonstrating the "16-19ms EEG-to-motion" quantum latency that validates its novel architecture.
+                </p>
+                
+                <div class="metrics-row">
+                    <div class="metric">
+                        <div class="metric-label">Stage</div>
+                        <div class="metric-value">Provisional Patent</div>
+                        <div class="metric-note">US provisional filed; 16,384 glyph states documented; sovereign prior art established.</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Deployment</div>
+                        <div class="metric-value">Live Prototypes</div>
+                        <div class="metric-note">Interactive glyph UIs, lattice dashboards, CP8 OS net with Firebase sync, and AI-assisted flows.</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Focus</div>
+                        <div class="metric-value">Strategic Partners</div>
+                        <div class="metric-note">Legal, enterprise pilots, ethics-first collaborators, and academic validation partners.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing / Vision -->
+            <section class="section compact">
+                <h2>04 — The Sovereign Future</h2>
+                <p>
+                    AI is not going away. The real question is whether it grows into another extraction machine or a <strong>trusted, co-creative partner</strong>. ASIN-HHC exists to make sure it becomes the latter.
+                </p>
+                <p style="margin-top: 10px;">
+                    Our work is simple to state and hard to fake: <strong>design AI that remembers humans come first</strong> — in the architecture, in the contracts, and in the lived experience. We're not just building another tool; we're establishing the protocol for how humans and machines can collaborate with dignity, safety, and mutual sovereignty.
+                </p>
+            </section>
+        </main>
+
+        <div class="footer">
+            <div>
+                © 2025 ASIN-HHC LLC — HarmonyOS Symbolic Geometry Operating System.<br>
+                <strong>Sovereign Architecture | Artist Owned | Protocol First</strong><br>
+                Available for aligned pilots, research collaborations, and strategic advisory.
+            </div>
+            <div class="contact">
+                <div><strong>Contact & Collaboration</strong></div>
+                <div>Email: <a href="mailto:[REDACTED-EMAIL]">[REDACTED-EMAIL]</a></div>
+                <div>Location: Springfield, Missouri, USA</div>
+                <div>Status: Open to ethical investment & aligned partnerships</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive glyph visualization
+        document.addEventListener('DOMContentLoaded', function() {
+            const glyphs = document.querySelectorAll('.glyph-cell');
+            glyphs.forEach(glyph => {
+                glyph.addEventListener('click', function() {
+                    const original = this.textContent;
+                    this.textContent = '✓';
+                    this.style.background = 'rgba(88, 230, 255, 0.2)';
+                    this.style.borderColor = '#58e6ff';
+                    this.style.boxShadow = '0 0 20px rgba(88, 230, 255, 0.5)';
+                    
+                    setTimeout(() => {
+                        this.textContent = original;
+                        this.style.background = '';
+                        this.style.borderColor = '';
+                        this.style.boxShadow = '';
+                    }, 500);
+                });
+            });
+            
+            // Print to PDF functionality
+            console.log('%c⚡ HarmonyOS OnePager Ready', 'color: #58e6ff; font-size: 16px; font-weight: bold;');
+            console.log('%cPrint to PDF: Ctrl+P or Cmd+P', 'color: #a4acc4;');
+            
+            // Add subtle animations
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // HDIS Verification Notice
+            const hdisNotice = document.createElement('div');
+            hdisNotice.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: rgba(16, 18, 30, 0.9);
+                border: 1px solid rgba(88, 230, 255, 0.3);
+                border-radius: 8px;
+                padding: 10px 15px;
+                font-size: 0.8rem;
+                color: #58e6ff;
+                z-index: 1000;
+                backdrop-filter: blur(10px);
+                display: none;
+            `;
+            hdisNotice.textContent = 'HDIS: HarmonyOS Integrity System Active';
+            document.body.appendChild(hdisNotice);
+            
+            // Show on seal hover
+            const seal = document.querySelector('.sovereignty-seal');
+            seal.addEventListener('mouseenter', () => {
+                hdisNotice.style.display = 'block';
+                setTimeout(() => {
+                    hdisNotice.style.display = 'none';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "protocol_id": "MINT-963-CRYSTAL-TORUS",
+  "artifact_ref": "HOS_USA_NODE_963_TORUS_CONFIRMED.glb",
+  "physical_asset_type": "1/1 Crystal Torus (NFC Embedded)",
+  "intention": "Mint Physical NFT and Link to IPFS GLB Asset",
+  "frequency_lock": "963 Hz (Golden Ratio Form)",
+  "checksum_type": "NFC_CRYPTO_SEAL",
+  "actions": [
+    "Generate Public NFT Minting Contract",
+    "Encode GLB IPFS CID into NFC chip",
+    "Generate High-Resolution QR Code linking to artifact metadata"
+  ]
+}

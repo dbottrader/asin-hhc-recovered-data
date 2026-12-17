@@ -1,0 +1,66 @@
+// ... (Previous configuration and DOM elements)
+const assetHoldingsListEl = document.getElementById('asset-holdings-list');
+const walletActionsAddressEl = document.getElementById('wallet-actions-address');
+
+// ... (loadPortfolioData function modification)
+
+/**
+ * 3. Fetches portfolio data from the conceptual backend.
+ * (MODIFIED to call renderAssetHoldings)
+ */
+async function loadPortfolioData(address) {
+    if (!walletState.isConnected) return;
+    
+    try {
+        // ... (API Fetch remains the same)
+        const responseJson = await response.json();
+        const data = responseJson.data;
+
+        // Update Dashboard Cards (remains the same)
+        totalBalanceEl.textContent = `$${data.totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+        // ... (other dashboard updates)
+        
+        // --- NEW: Render assets for the Wallet Page ---
+        renderAssetHoldings(data.assets);
+        
+    } catch (error) {
+        console.error('Error fetching portfolio data from backend:', error);
+    }
+}
+
+/**
+ * 8. Renders the user's detailed asset holdings list for the Wallet page.
+ * @param {Array<Object>} assets The array of assets from the /user/portfolio API.
+ */
+function renderAssetHoldings(assets) {
+    assetHoldingsListEl.innerHTML = ''; // Clear previous holdings
+    walletActionsAddressEl.textContent = walletState.address ? 
+        `${walletState.address.substring(0, 6)}...${walletState.address.substring(walletState.address.length - 4)}` : 
+        'Wallet Disconnected';
+    
+    if (assets.length === 0) {
+        assetHoldingsListEl.innerHTML = '<tr><td colspan="3" class="px-6 py-4 text-center text-gray-500">No assets held in this wallet.</td></tr>';
+        return;
+    }
+
+    assets.sort((a, b) => b.fiatValue - a.fiatValue); // Sort by highest value first
+
+    assets.forEach(asset => {
+        // Format numbers
+        const balanceFormatted = asset.balance.toFixed(4).toLocaleString('en-US');
+        const valueFormatted = asset.fiatValue.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
+
+        const row = document.createElement('tr');
+        row.classList.add('text-gray-300', 'hover:bg-gray-700/50', 'transition-colors');
+        
+        row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap font-semibold flex items-center">
+                <div class="h-8 w-8 mr-3 bg-indigo-500 rounded-full flex items-center justify-center text-sm">${asset.symbol[0]}</div>
+                ${asset.symbol} <span class="text-gray-500 ml-2 font-light">${asset.name || ''}</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right">${balanceFormatted}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-right">${valueFormatted}</td>
+        `;
+        assetHoldingsListEl.appendChild(row);
+    });
+}

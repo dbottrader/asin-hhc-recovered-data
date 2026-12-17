@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 11: Coin Pop UI</title>
+    
+    <style>
+        /* --- CSS for Financial/Crypto Aesthetic --- */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #08101a; /* Dark Blue/Black */
+            color: #ccff00; /* Neon Green/Yellow for wealth/growth */
+        }
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            background: #1a2a3a; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 20px rgba(0, 255, 170, 0.4); /* Aqua/Green Glow */
+        }
+        h1 { 
+            text-align: center; 
+            color: #00ffaa; 
+            margin-bottom: 30px; 
+            text-shadow: 0 0 5px #00ffaa; 
+        }
+        h2 { 
+            border-bottom: 2px solid #ccff00; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #ccff00; 
+            font-size: 1.4em;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #00ffaa; 
+            border-radius: 8px; 
+            background-color: #08101a; 
+        }
+        
+        /* Coin Balance Display */
+        #coin-balance-display { 
+            font-size: 3em; 
+            font-weight: bold; 
+            text-align: center; 
+            margin: 15px 0; 
+            padding: 15px;
+            background-color: #000000;
+            border: 2px solid #ccff00;
+            border-radius: 5px;
+            color: #ccff00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .coin-icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+            color: #00ffaa;
+            text-shadow: 0 0 5px #00ffaa;
+        }
+
+        /* Mining Status */
+        #mining-status {
+            text-align: center;
+            font-size: 1.1em;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px dashed #00ffaa;
+        }
+        
+        /* Transaction Inputs */
+        label { display: block; margin-top: 15px; color: #00ffaa; font-weight: bold; }
+        input[type="number"], input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            background-color: #000000;
+            color: #ccff00;
+            border: 1px solid #444;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+
+        /* Buttons */
+        .btn { 
+            padding: 12px 20px; 
+            border: 1px solid #ccff00;
+            background-color: #334455;
+            color: #ccff00;
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-top: 15px;
+            margin-right: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 5px rgba(204, 255, 0, 0.4);
+        }
+        .btn:hover { background-color: #445566; box-shadow: 0 0 10px #00ffaa; }
+        
+        #mine-btn { background-color: #006644; }
+        #mine-btn:hover { background-color: #008866; }
+
+        /* Log */
+        #activity-log {
+            height: 100px;
+            background: #000000;
+            border: 1px solid #444;
+            padding: 10px;
+            overflow-y: scroll;
+            color: #00ffaa;
+            font-size: 0.85em;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Coin Pop Ledger</h1>
+    <p>Decentralized energy token management and harmonic generation interface.</p>
+
+    <div class="panel">
+        <h2>Current Harmonic Balance</h2>
+        <div id="coin-balance-display">
+            <span class="coin-icon">⏣</span> <span id="balance-value">1,000.00</span> HCP
+        </div>
+        <div style="text-align: center; font-size: 0.9em; color: #00ffaa;">
+            <span id="key-hash">Wallet Hash: 0X528F...D4A7</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Token Generation (Mining)</h2>
+        <div id="mining-status">Status: Idle</div>
+        <button class="btn" id="mine-btn">START HARMONIC MINE</button>
+        <button class="btn" id="stop-mine-btn" disabled>STOP MINE</button>
+        <p style="margin-top: 10px; font-size: 0.9em; color: #aaa;">Generation Rate: $\sim 0.05$ HCP/sec (Simulated)</p>
+    </div>
+    
+    <div class="panel">
+        <h2>HCP Transfer</h2>
+        <label for="recipient-address">Recipient Address (HCP-ID):</label>
+        <input type="text" id="recipient-address" value="HCP-NODE-TARGET-A9C8B" placeholder="Enter valid HCP-ID">
+
+        <label for="transfer-amount">Amount to Transfer (HCP):</label>
+        <input type="number" id="transfer-amount" min="0.01" step="0.01" value="10.00">
+
+        <button class="btn" id="send-btn" style="width: 100%;">INITIATE TRANSACTION</button>
+    </div>
+
+    <div class="panel">
+        <h2>Activity Log</h2>
+        <textarea id="activity-log" readonly rows="5" style="width: 98%;"></textarea>
+    </div>
+
+</div>
+
+<script>
+    const balanceValue = document.getElementById('balance-value');
+    const miningStatus = document.getElementById('mining-status');
+    const activityLog = document.getElementById('activity-log');
+    
+    const mineBtn = document.getElementById('mine-btn');
+    const stopMineBtn = document.getElementById('stop-mine-btn');
+    const sendBtn = document.getElementById('send-btn');
+    
+    const recipientAddress = document.getElementById('recipient-address');
+    const transferAmount = document.getElementById('transfer-amount');
+
+    let balance = 1000.00;
+    let miningInterval = null;
+    let isMining = false;
+    const generationRate = 0.05; // HCP per second
+
+    /**
+     * Updates the balance display.
+     */
+    function updateBalance() {
+        balanceValue.textContent = balance.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    /**
+     * Logs a message to the activity log.
+     */
+    function logActivity(message, type = 'INFO') {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+        activityLog.value += `[${time}] [${type}] ${message}\n`;
+        activityLog.scrollTop = activityLog.scrollHeight;
+    }
+
+    /**
+     * Simulates the harmonic mining process.
+     */
+    function startMining() {
+        if (isMining) return;
+        isMining = true;
+        
+        miningStatus.textContent = 'Status: Harmonic Generation Active (528 Hz Lock)';
+        miningStatus.style.color = '#00ffaa';
+        mineBtn.disabled = true;
+        stopMineBtn.disabled = false;
+        
+        logActivity("MINING STARTED: Core operating at optimal harmonic resonance.");
+
+        // Mine every 100ms (0.05 * 0.1 = 0.005 HCP per tick)
+        miningInterval = setInterval(() => {
+            balance += generationRate * 0.1;
+            updateBalance();
+            if (Math.floor(balance) % 5 === 0) { // Log every 5 coins generated
+                logActivity(`GENERATED: New block verified. +${(generationRate * 0.1 * (10)).toFixed(2)} HCP.`);
+            }
+        }, 100);
+    }
+
+    /**
+     * Stops the harmonic mining process.
+     */
+    function stopMining() {
+        if (!isMining) return;
+        isMining = false;
+        
+        clearInterval(miningInterval);
+        miningStatus.textContent = 'Status: Idle';
+        miningStatus.style.color = '#ccff00';
+        mineBtn.disabled = false;
+        stopMineBtn.disabled = true;
+        
+        logActivity("MINING STOPPED: Generation terminated.");
+    }
+    
+    /**
+     * Simulates an HCP transaction.
+     */
+    function initiateTransaction() {
+        const amount = parseFloat(transferAmount.value);
+        const recipient = recipientAddress.value.trim();
+
+        if (isNaN(amount) || amount <= 0) {
+            logActivity("ERROR: Invalid transfer amount.", 'CRITICAL');
+            return;
+        }
+        if (amount > balance) {
+            logActivity("ERROR: Insufficient Harmonic Balance.", 'CRITICAL');
+            return;
+        }
+        if (!recipient || recipient.length < 10) {
+             logActivity("ERROR: Invalid Recipient Address.", 'CRITICAL');
+            return;
+        }
+
+        logActivity(`TRANSACTION: Attempting to send ${amount.toFixed(2)} HCP to ${recipient}...`);
+        sendBtn.disabled = true;
+
+        setTimeout(() => {
+            // Simulate 90% success rate
+            if (Math.random() < 0.9) {
+                balance -= amount;
+                updateBalance();
+                logActivity(`SUCCESS: ${amount.toFixed(2)} HCP transferred. New Balance: ${balance.toFixed(2)} HCP.`, 'SUCCESS');
+            } else {
+                logActivity("FAILURE: Transaction timed out (Network Congestion). Funds not deducted.", 'WARNING');
+            }
+            sendBtn.disabled = false;
+        }, 2000);
+    }
+
+    // --- Event Listeners and Initial Setup ---
+    mineBtn.addEventListener('click', startMining);
+    stopMineBtn.addEventListener('click', stopMining);
+    sendBtn.addEventListener('click', initiateTransaction);
+
+    // Initial state setup
+    updateBalance();
+    logActivity("HCP Ledger Initialized. Wallet ready.");
+
+</script>
+
+</body>
+</html>

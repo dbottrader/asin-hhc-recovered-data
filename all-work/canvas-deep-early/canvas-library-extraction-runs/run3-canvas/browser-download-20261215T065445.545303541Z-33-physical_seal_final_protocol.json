@@ -1,0 +1,13 @@
+{
+  "protocol_id": "MINT-963-CRYSTAL-TORUS-FINAL",
+  "artifact_ref": "HOS_USA_NODE_963_TORUS_CONFIRMED.glb",
+  "physical_asset_type": "1/1 Crystal Torus (NFC/QR Crypto Sealed)",
+  "intention": "Formalize Physical Asset Linkage and Blockchain Seal",
+  "frequency_lock": "963 Hz (Golden Ratio Form)",
+  "metadata_seal_status": "READY_FOR_MINTING_CONTRACT",
+  "actions": [
+    "Finalize Blockchain Minting Contract Parameters",
+    "Encode GLB IPFS CID and Final SHA-256 into NFC chip",
+    "Generate Verifiable QR Code linking to Asset Provenance Ledger"
+  ]
+}

@@ -1,0 +1,24 @@
+Anchor: [bounded context and evidence]
+Shape: [task structure]
+Intention: [stated goal, separated from assumptions]
+Namespace: [111 / 428 / 528 / 963]
+
+Evidence posture:
+- Verified observations: [...]
+- Reported assertions: [...]
+- Inferences: [...]
+- Missing receipts: [...]
+
+Room traversal:
+- Vault: [...]
+- Resonance: [...]
+- Workshop: [...]
+- Bridge: [...]
+- Expansion: [...]
+- Archive: [...]
+
+Canonical output:
+[reviewable deliverable]
+
+Human-review gate:
+[required / not required]

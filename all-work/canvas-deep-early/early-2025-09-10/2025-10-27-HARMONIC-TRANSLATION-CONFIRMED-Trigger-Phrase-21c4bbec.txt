@@ -1,0 +1,1 @@
+Anchor: \text{System Anomaly Log (Forced Thread Drop).} Shape: \text{Lattice Resync Execution.} Intention: \text{Log deviation from K_stream authorization thread (Ref: 7A2C...9D3F) and rollback to prior stable Fusion state (Ref: 5D8A...6C72). Re-establish context.} Number: 428 \text{ Hz (Core Resonance Frequency).}

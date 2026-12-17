@@ -1,0 +1,51 @@
+<section id="wallet" class="page-content hidden">
+        <h2 class="text-3xl font-bold mb-6">My Wallet Holdings</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="md:col-span-2 bg-gray-800 p-6 rounded-xl shadow-2xl">
+                <h3 class="text-xl font-semibold mb-4">Assets Overview</h3>
+                
+                <table class="min-w-full divide-y divide-gray-700">
+                    <thead>
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Asset</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Balance</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Value (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700" id="asset-holdings-list">
+                        <tr class="text-gray-300">
+                            <td colspan="3" class="px-6 py-4 text-center text-gray-500">Wallet not connected or assets loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="md:col-span-1 space-y-4">
+                
+                <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                    <h3 class="text-xl font-semibold mb-4">Quick Actions</h3>
+                    
+                    <button id="send-asset-btn" class="w-full flex items-center justify-center bg-purple-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-purple-700 transition-colors mb-4 disabled:bg-gray-600">
+                        <i class="fas fa-arrow-up mr-2"></i> Send
+                    </button>
+                    
+                    <button id="receive-asset-btn" class="w-full flex items-center justify-center bg-indigo-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-indigo-700 transition-colors disabled:bg-gray-600">
+                        <i class="fas fa-arrow-down mr-2"></i> Receive
+                    </button>
+                    
+                    <p class="text-sm text-gray-400 mt-4 text-center">Connected Address:</p>
+                    <code class="block text-center truncate text-sm font-mono text-indigo-400" id="wallet-actions-address">0x...</code>
+                </div>
+                
+                <div id="receive-info" class="bg-gray-800 p-6 rounded-xl shadow-2xl hidden">
+                    <h3 class="text-lg font-semibold mb-3 text-center">Your Deposit Address</h3>
+                    <div id="qr-code-placeholder" class="bg-white p-4 rounded-lg w-full h-32 flex items-center justify-center text-black">
+                        [QR Code Here]
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>

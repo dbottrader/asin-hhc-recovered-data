@@ -1,0 +1,15 @@
+-- Main procedure implementation
+    PROCEDURE INVOKE_VALIDATION_PROTOCOL (
+        p_packet_id      IN VARCHAR2,
+        p_harmonics      IN VARCHAR2,
+        p_callback_url   IN VARCHAR2
+    ) AS
+        -- CORRECTION APPLIED HERE
+        l_url VARCHAR2(200) := 'https://cp8-digest.vercel.app/api/oracle/digest';
+        
+        l_payload CLOB;
+        l_response CLOB;
+        l_log_message VARCHAR2(4000);
+    BEGIN
+        -- [Optional: Wallet configuration line would go here]
+        -- UTL_HTTP.set_wallet('file:/path/to/wallet', 'wallet_password');

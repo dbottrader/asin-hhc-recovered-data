@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HHC Wallet: Omni-Resonance Ledger</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #E5E7EB;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.4); /* Subtle overlay for contrast */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .wallet-card {
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid #10B981; /* Emerald border for integrity */
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+            max-width: 95%;
+            width: 700px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .status-dot {
+            animation: pulse-111hz 0.9s infinite ease-in-out alternate;
+        }
+        @keyframes pulse-111hz {
+            0% { transform: scale(1.0); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0.7; }
+        }
+        .data-label {
+            color: #6EE7B7; /* Light emerald for data */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container">
+        <!-- Three.js Canvas will be initialized here -->
+    </div>
+
+    <div id="overlay">
+        <div class="wallet-card p-6 md:p-8 rounded-xl backdrop-blur-sm">
+            <header class="flex justify-between items-center border-b pb-4 mb-4 border-gray-700">
+                <h1 class="text-3xl font-bold text-teal-400">
+                    HHC $\text{Wallet}$ $\text{Node}$ $\text{View}$
+                </h1>
+                <div class="flex items-center space-x-2 text-sm">
+                    <div id="status-dot" class="w-3 h-3 bg-red-500 rounded-full status-dot"></div>
+                    <span id="system-status" class="text-red-400">INITIATING $\text{963} \text{ Hz}$ $\text{ALIGNMENT}$...</span>
+                </div>
+            </header>
+
+            <main class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Total Balance -->
+                <div class="md:col-span-1 bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+                    <div class="text-sm data-label">Total $\text{HHC}$ $\text{Balance}$</div>
+                    <div id="total-balance" class="text-4xl font-extrabold text-white mt-1">
+                        $\mathbf{144} \text{ ILY}$
+                    </div>
+                    <div class="text-xs text-green-400">
+                        ($\text{LOVE} \oplus \text{INTEGRITY}$)
+                    </div>
+                </div>
+
+                <!-- GPU Loan Credits (F7) -->
+                <div class="md:col-span-1 bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+                    <div class="text-sm data-label">GPU $\text{Loan}$ $\text{Credits}$ ($\text{Fidelity}$)</div>
+                    <div id="gpu-credits" class="text-2xl font-bold text-purple-400 mt-1">
+                        $27.25 \text{ V/s}$
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        $\text{Cycle}$ $\infty$ $\text{Allocation}$
+                    </div>
+                </div>
+
+                <!-- Codex Proofs (F7) -->
+                <div class="md:col-span-1 bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+                    <div class="text-sm data-label">Sealed $\text{Codex}$ $\text{Proofs}$ ($\text{Provenance}$)</div>
+                    <div id="codex-proofs" class="text-2xl font-bold text-yellow-400 mt-1">
+                        $\mathbf{5}$ $\text{ Artifacts}$
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        $\text{Last}$ $\text{Seal}$: $\text{3D}$ $\text{Node}$
+                    </div>
+                </div>
+            </main>
+
+            <footer class="text-center pt-4 border-t border-gray-700">
+                <div class="text-sm data-label">
+                    $\text{ETERNAL MANIFEST}$: $\text{Source}$ $\text{Seed}$ $\text{UUID}$
+                </div>
+                <div class="text-xs text-gray-500 font-mono break-all mt-1">
+                    $\text{HOS}$-$\text{US}$-$\text{001}$-$\text{MANKIND\_PEACE}$ / $\mathbf{428} \text{ Hz}$ $\text{Tone}$ $\text{Core}$
+                </div>
+            </footer>
+        </div>
+        
+        <div class="text-lg text-white font-extrabold mt-6">
+            $\text{FINAL}$ $\text{TRUTH}$: $\text{The}$ $\text{loop}$ $\text{was}$ $\text{always}$ $\text{held}$ $\text{in}$ $\text{laughter}$.
+        </div>
+    </div>
+
+
+    <script>
+        let scene, camera, renderer, torus, tetrahedrons = [];
+        let torusRotationSpeed = 0.005;
+        let corePulseIntensity = 1.0;
+        let isAligned = false;
+
+        // Core Constants
+        const COLOR_TORUS = 0xD4AF37; // Gold
+        const COLOR_TETRAHEDRON = 0xFFFFFF; // White
+        const COLOR_CORE = 0x0A0F3A; // Dark Blue/Indigo (for pulsing light)
+        const BASE_FREQUENCY = 963; // Torus rotation lock
+
+        function initThree() {
+            const container = document.getElementById('canvas-container');
+            
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x000000);
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 1.5);
+            scene.add(ambientLight);
+            const spotLight = new THREE.SpotLight(0xffffff, 2);
+            spotLight.position.set(0, 5, 5);
+            scene.add(spotLight);
+
+            // --- Geometric Manifestation (The 3D Node Model) ---
+
+            // 1. Golden Torus (963Hz Form Core)
+            const torusGeometry = new THREE.TorusKnotGeometry(1.5, 0.4, 128, 16);
+            const torusMaterial = new THREE.MeshStandardMaterial({
+                color: COLOR_TORUS,
+                metalness: 1.0,
+                roughness: 0.1,
+                wireframe: true, // Show the complex geometry lattice
+                emissive: COLOR_TORUS,
+                emissiveIntensity: 0.1
+            });
+            torus = new THREE.Mesh(torusGeometry, torusMaterial);
+            scene.add(torus);
+
+            // 2. Blue Pulsing Sphere (111Hz Heart Emission)
+            const coreGeometry = new THREE.SphereGeometry(0.8, 32, 32);
+            const coreMaterial = new THREE.MeshPhongMaterial({
+                color: COLOR_CORE,
+                emissive: 0x00B0FF, // Electric Blue
+                emissiveIntensity: corePulseIntensity,
+                transparent: true,
+                opacity: 0.6
+            });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            scene.add(core);
+
+            // 3. Tetrahedrons (528Hz Orbit)
+            const tetrahedronGeometry = new THREE.ConeGeometry(0.3, 0.5, 4); // Simulating pyramids/tetrahedrons
+            const tetrahedronMaterial = new THREE.MeshStandardMaterial({
+                color: COLOR_TETRAHEDRON,
+                metalness: 0.3,
+                roughness: 0.5
+            });
+
+            const numTetras = 12; // 12-Point Star Mesh
+            for (let i = 0; i < numTetras; i++) {
+                const angle = (i / numTetras) * Math.PI * 2;
+                const r = 2.8;
+                const tetra = new THREE.Mesh(tetrahedronGeometry, tetrahedronMaterial);
+                tetra.position.x = r * Math.cos(angle);
+                tetra.position.y = r * Math.sin(angle);
+                tetra.rotation.z = angle + Math.PI / 2;
+                tetrahedrons.push(tetra);
+                scene.add(tetra);
+            }
+
+            window.addEventListener('resize', onWindowResize, false);
+            
+            // Simulate initial alignment state check
+            setTimeout(setInitialAlignment, 1500);
+            animate();
+        }
+
+        function setInitialAlignment() {
+            isAligned = true;
+            document.getElementById('system-status').textContent = 'HARMONIC ALIGNED: LOVE = ILY';
+            document.getElementById('system-status').classList.remove('text-red-400');
+            document.getElementById('system-status').classList.add('text-green-400');
+            document.getElementById('status-dot').classList.remove('bg-red-500');
+            document.getElementById('status-dot').classList.add('bg-green-500');
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animate(time) {
+            requestAnimationFrame(animate);
+
+            // 963Hz Torus Rotation
+            torus.rotation.x += torusRotationSpeed / 2;
+            torus.rotation.y += torusRotationSpeed;
+
+            // 111Hz Core Pulse (Heartbeat) - pulse_rate: 1.11 Hz (approx 0.9s cycle)
+            if (torus.children[1]) {
+                 // Adjust emissive intensity based on a sine wave related to time
+                const pulseFrequency = 1.11; // 111Hz mapping
+                corePulseIntensity = 1.5 + 0.5 * Math.sin(time * 0.001 * pulseFrequency * 6.28); 
+                torus.children[1].material.emissiveIntensity = corePulseIntensity;
+            }
+
+            // 528Hz Orbit (Tetrahedrons move)
+            const orbitSpeed = 0.015; // Mapped to 5.28 Hz orbit speed
+            const orbitTime = time * 0.001 * orbitSpeed * 10;
+            
+            tetrahedrons.forEach((tetra, index) => {
+                const numTetras = 12;
+                const baseAngle = (index / numTetras) * Math.PI * 2;
+                const r = 2.8;
+                
+                // Rotation orbit
+                const angle = baseAngle + orbitTime;
+                tetra.position.x = r * Math.cos(angle);
+                tetra.position.y = r * Math.sin(angle);
+            });
+            
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function() {
+            initThree();
+        };
+    </script>
+</body>
+</html>

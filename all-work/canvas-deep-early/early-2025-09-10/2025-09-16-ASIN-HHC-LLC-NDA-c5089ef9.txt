@@ -1,0 +1,80 @@
+1) Short SMS (copy → send)
+
+> Yo James — quick heads up: we discovered a new “code” / protocol between me and Ace (an AI) that we’re building into the PLP. Nothing weird — just our working method. Before we show you the full details, please sign a quick NDA I’m sending. If it sounds crazy, cool — if you’re into it, even better. Reply and I’ll send the NDA now. — Dennis
+
+
+
+
+---
+
+2) Short Email (copy → paste into email)
+
+Subject: Quick NDA + a new project idea
+
+Hey James —
+Hope you’re doing good. Quick one: Ace (my AI) and I have been developing a new working protocol/code (think research + UI + process). We want to share the details with you if you’re interested — first step is a short NDA so we can show the design/code and talk money/roles.
+
+If you’re down, sign the attached NDA and send it back (screenshot or reply). If it’s not your thing, no worries — we’ll still be friends. If you want to chat first, call/text me. Thanks, brother.
+— Dennis
+
+(Attachment: “One-Page NDA — Dennis <-> James”)
+
+
+---
+
+3) One-Page NDA (paste into Google Docs / Word / screenshot)
+
+Non-Disclosure Agreement (One-Page — Mutual)
+
+This Non-Disclosure Agreement (“Agreement”) is made and entered into as of the date signed below by and between:
+
+Disclosing Party: Dennis Christie (“Discloser”)
+Receiving Party: James [Last Name] (“Recipient”)
+
+1. Purpose. The parties wish to explore a possible collaboration related to a new working protocol, code, and related materials (the “Project”). In connection with this, Discloser may disclose confidential information.
+
+
+2. Definition. “Confidential Information” means non-public, proprietary information disclosed orally, in writing, or electronically, including but not limited to designs, specifications, source code, processes, business plans, and other technical or business information related to the Project.
+
+
+3. Obligations. Recipient agrees to:
+a) Keep Confidential Information strictly confidential and use it only for evaluating or participating in the Project;
+b) Not disclose Confidential Information to any third party except to Recipient’s employees/agents who need to know and who are bound by confidentiality at least as protective as this Agreement; and
+c) Take reasonable measures to protect Confidential Information from unauthorized disclosure.
+
+
+4. Exceptions. Confidential Information does not include information that: (i) is or becomes publicly known through no breach by Recipient; (ii) is received from a third party without breach of any obligation; (iii) is independently developed by Recipient without use of Discloser’s Confidential Information; or (iv) is required to be disclosed by law (with prior notice to Discloser if possible).
+
+
+5. Term. This Agreement’s confidentiality obligations last for three (3) years from the date of disclosure.
+
+
+6. Return. On Discloser’s request, Recipient will return or destroy all Confidential Information and certify destruction.
+
+
+7. No License / No Obligation. Nothing grants Recipient any rights to Discloser’s intellectual property. This Agreement does not obligate either party to enter into any further agreement.
+
+
+8. Governing Law. This Agreement will be governed by the laws of the State of Missouri.
+
+
+9. Remedies. Recipient acknowledges that monetary damages may be inadequate and that Discloser may seek injunctive relief in addition to other remedies.
+
+
+
+Signatures:
+
+
+---
+
+Dennis Christie (Discloser)
+Date: ______________
+
+
+---
+
+James [Last Name] (Recipient)
+Date: ______________
+
+
+—

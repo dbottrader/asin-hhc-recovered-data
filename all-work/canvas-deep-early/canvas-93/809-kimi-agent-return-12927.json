@@ -1,0 +1,245 @@
+{
+  "schema": "CP8-AGENT-RETURN-v1",
+  "agent": "GROK",
+  "task_id": "CP8-INF8-CONNECTOR-AUDIT-GROK-20260817",
+  "source_snapshot": {
+    "vercel": [
+      {
+        "team_id": "team_lIwoyCmydRKktUQoI2COC0wT",
+        "team_slug": "dbottrader-7202s-projects",
+        "team_name": "dbottrader-7202's projects",
+        "projects_count": 0,
+        "projects": []
+      }
+    ],
+    "linear": [
+      {
+        "team": "Asin",
+        "team_id": "454f0a47-1568-4c2a-8bf4-2c7f2b8cbdca",
+        "project": "ASIN-HHC / CP8 Public Launch",
+        "project_id": "06089975-343e-4ce3-b0ea-7fdfa02c8442",
+        "status": "Backlog",
+        "lead": "Dennis",
+        "active_issues": ["ASI-14", "ASI-15", "ASI-16", "ASI-17", "ASI-18", "ASI-19", "ASI-20"]
+      }
+    ],
+    "notion": [
+      {
+        "workspace": "Dennis’s Workspace HQ",
+        "control_plane_db": "CP8 INF8 Control Plane",
+        "control_plane_id": "6c364d57-abff-45be-b250-f8e6188d7f40",
+        "data_source": "collection://7d9c3434-5f8f-46e6-810b-564c346d682c",
+        "skill": "CP8 Evidence Intake Skill",
+        "skill_id": "3c06bb89-817f-8105-a5d8-dd74a82e8898",
+        "builder_brief": "ASIN-HHC / CP8 — Public Launch & Builder Brief",
+        "builder_brief_id": "3bf6bb89-817f-81b4-9008-e3a5cc66c0a5"
+      }
+    ]
+  },
+  "observed": [
+    "Vercel team exists and is accessible; list_projects returns empty array (0 projects).",
+    "Live runtime URL https://asin-hhc-harmony-core-cp8-fzhm29.v2.appdeploy.ai/ responds 200, served from Amazon S3 + CloudFront (AppDeploy), not Vercel. Header x-amz-meta-appdeploy-has-backend: 1 present.",
+    "Linear team 'Asin' and project 'ASIN-HHC / CP8 Public Launch' exist. Project status Backlog. Lead Dennis.",
+    "Linear issues ASI-14 (In Review), ASI-17/18/19/20 (Backlog) are recent (2026-08-17/18) and map directly to GitHub PRs #14/#18/#19 and this connector audit.",
+    "Notion CP8 INF8 Control Plane database exists with exact schema: Name, Disposition (ADOPT/ADAPT/ARCHIVE/HOLD/PASS/FAIL), Lane (ACE/KIMI/GROK/HUMAN), Stage (ARTIFACT…SYNTHESIS), Source URL, SHA256, Receipt Required, Reality Veto, Notes, Captured date.",
+    "Notion CP8 Evidence Intake Skill exists and encodes OBSERVED/CONTEXT/INFERENCE/TEST/CONCLUSION plus Capability≠Authority, No Receipt=No Promotion, Reality Veto human, ADOPT/ADAPT before BUILD.",
+    "Notion Public Launch & Builder Brief already records AppDeploy as live runtime and GitHub as canonical source; it still lists Vercel as 'deployment/runtime mirror surface with existing ASIN/CP8 projects' — this is contradicted by live connector state.",
+    "No Notion Control Plane entries were returned by search against the data source for this audit; the plane is schema-ready but not yet populated with connector findings.",
+    "GitHub PRs #18 (E2 runtime governance bridge) and #19 (HF mirror hardening) are open drafts; Linear ASI-18/ASI-19 track them. No completed Linear work was found that silently supersedes these."
+  ],
+  "tests": [
+    {
+      "test": "Vercel list_projects returns zero projects under connected team",
+      "result": "PASS",
+      "evidence": "vercel___list_projects with teamId=team_lIwoyCmydRKktUQoI2COC0wT and with team slug both returned {\"projects\": []}"
+    },
+    {
+      "test": "Live runtime is not hosted on Vercel",
+      "result": "PASS",
+      "evidence": "curl headers show AmazonS3 + CloudFront, server AmazonS3, x-amz-meta-appdeploy-has-backend:1; domain is v2.appdeploy.ai"
+    },
+    {
+      "test": "Linear contains the expected active ASI-* issues for current work",
+      "result": "PASS",
+      "evidence": "ASI-14 In Review; ASI-17/18/19/20 Backlog; all assigned to Dennis under ASIN-HHC / CP8 Public Launch"
+    },
+    {
+      "test": "Notion Control Plane schema matches required INF8 fields",
+      "result": "PASS",
+      "evidence": "Fetched database schema contains Disposition, Lane, Stage, SHA256, Source URL, Receipt Required, Reality Veto exactly as specified"
+    },
+    {
+      "test": "Notion still claims existing Vercel ASIN/CP8 projects",
+      "result": "FAIL",
+      "evidence": "Builder Brief text: 'Vercel: deployment/runtime mirror surface with existing ASIN/CP8 projects to reconcile against canonical source.' Connector shows zero projects."
+    },
+    {
+      "test": "Control Plane already contains entries for this audit or prior connector findings",
+      "result": "BLOCKED",
+      "evidence": "Search against data source returned only related pages (PR notes, skill), not table rows; cannot confirm row count without a query tool that enumerates all pages"
+    }
+  ],
+  "connector_findings": {
+    "vercel": [
+      {
+        "finding": "Zero projects under the only connected team",
+        "disposition": "ARCHIVE",
+        "detail": "No projects, deployments, environments, domains, or logs exist in the connected Vercel account for ASIN-HHC/CP8. There is nothing to ADOPT or ADAPT for Harmony Core, CP8 runtime, provenance, status/index, Snake/Hypercube, or digest/validation surfaces."
+      },
+      {
+        "finding": "No overlap with PR #18 or proposed orchestrator",
+        "disposition": "HOLD",
+        "detail": "Because no Vercel assets exist, none of the planned E2 governance bridge or orchestrator work is already present on Vercel. No reuse path exists."
+      }
+    ],
+    "linear": [
+      {
+        "finding": "ASI-17 is the live ticket for this exact connector inventory",
+        "disposition": "ADOPT",
+        "detail": "Title and description match the reuse-first connector audit task. Status Backlog; created 2026-08-17."
+      },
+      {
+        "finding": "ASI-14 (HF) is the only issue In Review; remaining active issues are Backlog",
+        "disposition": "HOLD",
+        "detail": "No evidence of completed-but-untracked work that would replace planned implementation. Older HOS LAW / ZIP issues are Canceled."
+      },
+      {
+        "finding": "Dependency surface is thin and recent",
+        "disposition": "ADAPT",
+        "detail": "ASI-18 depends on PR #18 landing cleanly; ASI-19 depends on ASI-14 + PR #19; ASI-[REDACTED-ADDRESS] status labels observed."
+      }
+    ],
+    "notion": [
+      {
+        "finding": "Control Plane schema is correct and ready",
+        "disposition": "ADOPT",
+        "detail": "All required fields and disposition/lane/stage enumerations are present. Skill correctly enforces epistemic structure and governance rules."
+      },
+      {
+        "finding": "Builder Brief still lists Vercel as having existing projects",
+        "disposition": "ADAPT",
+        "detail": "Text is outdated relative to live connector state. Should be corrected to reflect AppDeploy as sole live runtime and Vercel as empty / historical-only."
+      },
+      {
+        "finding": "Control Plane is not yet the active evidence ledger for connector findings",
+        "disposition": "HOLD",
+        "detail": "No rows observed for this audit. Population remains a human/ACE write under Reality Veto."
+      }
+    ]
+  },
+  "cross_connector_contradictions": [
+    {
+      "contradiction": "Notion Builder Brief asserts existing Vercel ASIN/CP8 projects; Vercel connector returns zero projects",
+      "severity": "MEDIUM",
+      "resolution_path": "Update Builder Brief and any Control Plane entries that still claim Vercel assets; record Vercel as empty under this audit"
+    },
+    {
+      "contradiction": "Narrative treats Vercel as a deployment/runtime mirror surface; live executable runtime is AppDeploy only",
+      "severity": "LOW",
+      "resolution_path": "Treat AppDeploy as the sole current deployment_state source; Vercel remains a possible future mirror only after an explicit ADOPT decision with receipts"
+    }
+  ],
+  "duplicates_or_prior_art": [
+    {
+      "item": "Vercel as runtime/orchestration host",
+      "status": "NO PRIOR ART IN CONNECTED ACCOUNT",
+      "evidence": "Empty project list"
+    },
+    {
+      "item": "Linear ASI-17 vs this Grok task",
+      "status": "SAME WORK",
+      "evidence": "ASI-17 title and objective match the payload exactly"
+    }
+  ],
+  "reuse_candidates": [
+    {
+      "asset": "CP8 INF8 Control Plane database + Evidence Intake Skill",
+      "source": "NOTION",
+      "disposition": "ADOPT",
+      "replaces_or_reduces": "Any new ad-hoc tracking spreadsheet or manual evidence log for connector findings",
+      "evidence": "Schema and skill already encode the exact required fields and rules"
+    },
+    {
+      "asset": "Linear project ASIN-HHC / CP8 Public Launch + ASI-17/18/19/20",
+      "source": "LINEAR",
+      "disposition": "ADOPT",
+      "replaces_or_reduces": "New task-tracking surface for the current launch wave",
+      "evidence": "Issues already exist and map 1:1 to GitHub PRs and this audit"
+    },
+    {
+      "asset": "Any Vercel project / deployment / env / domain for CP8",
+      "source": "VERCEL",
+      "disposition": "ARCHIVE",
+      "replaces_or_reduces": "Nothing — none exist",
+      "evidence": "list_projects returned empty"
+    }
+  ],
+  "canonical_source_recommendations": {
+    "executable_source": "GitHub (dbottrader/Holbrook-CP8-HHC) — already treated as canonical in Linear and Notion",
+    "deployment_state": "AppDeploy runtime (asin-hhc-harmony-core-cp8-fzhm29.v2.appdeploy.ai) — only live executable surface observed",
+    "evidence_provenance": "Notion CP8 INF8 Control Plane (schema ready) + GitHub receipts/PRs; populate Control Plane from connector returns",
+    "task_state": "Linear (ASIN-HHC / CP8 Public Launch project)",
+    "research_synthesis": "Notion Builder Brief + Control Plane Notes; do not let Notion become promotion authority",
+    "promotion_authority": "Human Reality Veto only; Control Plane records the decision, does not grant it"
+  },
+  "dependency_graph": [
+    {
+      "issue": "ASI-17",
+      "blocked_by": [],
+      "evidence_required": "This connector audit return (and parallel Ace/Kimi lanes)",
+      "next_action": "Record GROK findings into Control Plane as HOLD; close or advance ASI-17 after reconciliation"
+    },
+    {
+      "issue": "ASI-18",
+      "blocked_by": ["PR #18 clean local + CI verification"],
+      "evidence_required": "Pinned Actions SHAs + test receipt for governance bridge",
+      "next_action": "Independent CI harness (already scoped)"
+    },
+    {
+      "issue": "ASI-19",
+      "blocked_by": ["ASI-14", "PR #19"],
+      "evidence_required": "Hardened workflow SHA + no-publish confirmation",
+      "next_action": "Land PR #19 on isolated branch; keep HF_TOKEN unset"
+    },
+    {
+      "issue": "ASI-14",
+      "blocked_by": ["HF_TOKEN secret + manual publish dispatch after review"],
+      "evidence_required": "Post-upload byte receipt",
+      "next_action": "Remain In Review; no automatic promotion"
+    },
+    {
+      "issue": "ASI-20",
+      "blocked_by": [],
+      "evidence_required": "SHA-[REDACTED-ADDRESS],
+      "next_action": "Deduplicate then bind; independent of Vercel"
+    }
+  ],
+  "unverified": [
+    "Exact row count and content of CP8 INF8 Control Plane (search did not enumerate table rows)",
+    "Whether any personal (non-team) Vercel projects exist outside the connected team scope",
+    "Full deployment history or logs on AppDeploy (outside Vercel/Linear/Notion connectors)",
+    "Whether older canceled Linear issues contain recoverable artifacts not yet reflected in GitHub"
+  ],
+  "proposals": [
+    {
+      "action": "Write this GROK return into CP8 INF8 Control Plane as a new row: Lane=GROK, Disposition=HOLD, Stage=MEASUREMENT, Receipt Required=true, Reality Veto=false, Source URL=this conversation / task_id, Notes=Vercel empty; AppDeploy is sole live runtime; Linear/Notion schemas ready",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "Notion page/row ID + SHA-256 of the canonical JSON payload of this return"
+    },
+    {
+      "action": "Correct Builder Brief Vercel sentence to state that the connected Vercel account currently contains zero ASIN/CP8 projects and that AppDeploy is the only observed live runtime",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "Updated page revision timestamp + optional SHA of the corrected paragraph"
+    },
+    {
+      "action": "Do not create any new Vercel project or environment for CP8 until an explicit ADOPT decision with receipt is recorded",
+      "risk": "LOW",
+      "reversible": true,
+      "expected_receipt": "Control Plane HOLD row for 'Vercel as runtime host'"
+    }
+  ],
+  "recommended_next_action": "Record this audit return as a HOLD row in the CP8 INF8 Control Plane (GROK lane). Treat Vercel as empty for the current wave. Continue ASI-17 reconciliation using Linear as task state and Notion as evidence intake only. No new Vercel or orchestration code is justified by connector state.",
+  "promotion": "HOLD"
+}

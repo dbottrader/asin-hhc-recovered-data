@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Harmony OS - Device 10: Crop Circle Enigma</title>
+    
+    <style>
+        /* --- CSS for Enigma/Cryptographic Aesthetic --- */
+        body { 
+            font-family: 'Consolas', 'Courier New', monospace; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #000000; /* Pure Black */
+            color: #ff3300; /* Red/Orange for alerts & cryptographic focus */
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: auto; 
+            background: #0d0d0d; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 20px rgba(255, 51, 0, 0.6); /* Enigma glow */
+        }
+        h1 { text-align: center; color: #00cccc; margin-bottom: 30px; text-shadow: 0 0 5px #00cccc; }
+        h2 { 
+            border-bottom: 2px solid #ff3300; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: #00cccc; 
+            font-size: 1.4em;
+        }
+        .panel { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #00cccc; 
+            border-radius: 8px; 
+            background-color: #1a1a1a; 
+        }
+        
+        /* Layout for Input and Output */
+        .grid-layout { display: flex; gap: 20px; }
+        .input-area, .output-area { flex: 1; }
+
+        /* Input/Output Display */
+        textarea {
+            width: 95%;
+            height: 100px;
+            padding: 10px;
+            background-color: #000000;
+            color: #ffcc00; /* Amber/Yellow for data */
+            border: 1px solid #ff3300;
+            font-family: 'Consolas', monospace;
+            resize: none;
+            margin-bottom: 15px;
+        }
+
+        /* Enigma Rotor Simulation */
+        .rotor-display {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #000000;
+            border: 1px solid #00cccc;
+        }
+        .rotor {
+            text-align: center;
+            padding: 5px 10px;
+            border: 1px solid #ff3300;
+            background-color: #330000;
+            color: #ffcc00;
+            font-size: 1.2em;
+            width: 50px;
+        }
+        
+        /* Deciphered Message Display */
+        #deciphered-output {
+            min-height: 100px;
+            padding: 10px;
+            background-color: #000000;
+            border: 2px solid #00ffaa;
+            color: #00ffaa; /* Green for success */
+            font-size: 1.1em;
+        }
+
+        /* Buttons */
+        .btn { 
+            padding: 12px 20px; 
+            border: 1px solid #00cccc;
+            background-color: #330000;
+            color: #00cccc;
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-right: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            box-shadow: 0 0 5px rgba(0, 204, 204, 0.5);
+        }
+        .btn:hover { background-color: #550000; box-shadow: 0 0 10px #ff3300; }
+        
+        .status-line {
+            padding: 8px;
+            background-color: #1a1a1a;
+            border-top: 1px solid #ff3300;
+            margin-top: 10px;
+        }
+        .status-value { float: right; color: #ffcc00; }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Harmonic Crop Circle Decipher and Enigma Interface</h1>
+    <p>Translates complex geometric data (crop circles) using a 528 Hz-keyed cryptographic core.</p>
+
+    <div class="grid-layout">
+        
+        <div class="input-area">
+            <div class="panel">
+                <h2>Crop Circle Data Input (Geometric Sequence)</h2>
+                <label for="crop-circle-input" style="color:#ffcc00;">Input Data (e.g., Circle, Line, 528, Spiral, 3, 8):</label>
+                <textarea id="crop-circle-input" placeholder="Enter sequence representing the crop circle's geometric elements and values."></textarea>
+                
+                <label for="encryption-key" style="color:#ffcc00;">Decryption Key (Reflector Setting):</label>
+                <input type="text" id="encryption-key" value="528H" style="width: 95%; padding: 10px; background-color: #000000; color: #ffcc00; border: 1px solid #ff3300;">
+                
+                <button class="btn" id="decipher-btn" style="width: 100%;">DECODE MESSAGE VIA ENIGMA CORE</button>
+            </div>
+        </div>
+
+        <div class="output-area">
+            <div class="panel">
+                <h2>Harmonic Enigma Core Status</h2>
+                
+                <div class="rotor-display">
+                    <div class="rotor" id="rotor-1">A</div>
+                    <div class="rotor" id="rotor-2">B</div>
+                    <div class="rotor" id="rotor-3">C</div>
+                </div>
+
+                <div class="status-line">
+                    Harmonic Frequency Key: 
+                    <span class="status-value">528.00 Hz</span>
+                </div>
+                <div class="status-line">
+                    Reflector Configuration: 
+                    <span class="status-value" id="reflector-config">I-II-III</span>
+                </div>
+
+                <h2 style="margin-top: 20px;">Deciphered Message Output</h2>
+                <div id="deciphered-output">
+                    Awaiting encoded transmission...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const cropCircleInput = document.getElementById('crop-circle-input');
+    const encryptionKeyInput = document.getElementById('encryption-key');
+    const decipherBtn = document.getElementById('decipher-btn');
+    const rotor1 = document.getElementById('rotor-1');
+    const rotor2 = document.getElementById('rotor-2');
+    const rotor3 = document.getElementById('rotor-3');
+    const reflectorConfig = document.getElementById('reflector-config');
+    const decipheredOutput = document.getElementById('deciphered-output');
+
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    // --- Enigma Core Simulation ---
+
+    /**
+     * Simulates the Enigma rotor step and update.
+     */
+    function stepRotors() {
+        // Simple 3-rotor simulation: Rotor 1 steps every time. Rotor 2 steps when Rotor 1 cycles.
+        let r1_index = alphabet.indexOf(rotor1.textContent);
+        let r2_index = alphabet.indexOf(rotor2.textContent);
+        let r3_index = alphabet.indexOf(rotor3.textContent);
+
+        // Step Rotor 1
+        r1_index = (r1_index + 1) % 26;
+        
+        // Step Rotor 2 if Rotor 1 rolled over
+        if (r1_index === 0) {
+            r2_index = (r2_index + 1) % 26;
+            
+            // Step Rotor 3 if Rotor 2 rolled over (double stepping)
+            if (r2_index === 0) {
+                r3_index = (r3_index + 1) % 26;
+            }
+        }
+
+        rotor1.textContent = alphabet[r1_index];
+        rotor2.textContent = alphabet[r2_index];
+        rotor3.textContent = alphabet[r3_index];
+        
+        reflectorConfig.textContent = `${rotor1.textContent}-${rotor2.textContent}-${rotor3.textContent}`;
+    }
+
+    /**
+     * Converts crop circle data into a standardized message (conceptual encryption).
+     */
+    function convertDataToMessage(data, key) {
+        // Simple process: take the sum of all numbers, add the length of non-number words, 
+        // and map the final number to a letter (1=A, 2=B, etc.) to get a "seed" for the message.
+        const parts = data.toUpperCase().replace(/[^A-Z0-9,]/g, '').split(',');
+        let numericSum = 0;
+        let wordLengthSum = 0;
+
+        parts.forEach(part => {
+            const num = parseInt(part);
+            if (!isNaN(num)) {
+                numericSum += num;
+            } else {
+                wordLengthSum += part.length;
+            }
+        });
+        
+        // Use the key's length as a multiplier for variation
+        const keyFactor = key.length;
+        const total = numericSum + wordLengthSum + keyFactor;
+        
+        // Map total to a repeating, coherent message (simulated alien contact)
+        const seed = total % 10;
+        
+        const messages = [
+            "TRANSMISSION BLOCKED. HARMONIC DECAY.",
+            "CODE 1: WATER SOURCE REQUIRED. COORDINATES: 51.3444, 1.8341", // Avebury coordinates
+            "CODE 2: WE ARE HERE. 528 HZ KEY CONFIRMED.",
+            "CODE 3: NEURAL SYNCHRONIZATION IMMINENT.",
+            "CODE 4: TEMPORAL ALIGNMENT REQUIRED. STAND BY.",
+            "CODE 5: HARMONIC RESONANCE FIELD STABILIZED.",
+            "CODE 6: ENERGY SIGNATURE IS NOW OPERATIONAL.",
+            "CODE 7: NEW DATA PACKET INCOMING. WAIT FOR ROTOR RESET.",
+            "CODE 8: PLASTICITY MAP SHOWS HIGH COMPATIBILITY.",
+            "CODE 9: ECHO CONFIRMATION RECEIVED. MISSION ACQUIRED."
+        ];
+        
+        return messages[seed];
+    }
+
+    /**
+     * Simulates the entire deciphering process.
+     */
+    function decipherMessage() {
+        const rawData = cropCircleInput.value.trim();
+        const key = encryptionKeyInput.value.trim();
+
+        if (!rawData) {
+            decipheredOutput.textContent = "Error: Input required. Cannot decipher empty pattern.";
+            return;
+        }
+
+        decipheredOutput.textContent = "Processing... Running data through Harmonic Enigma Core...";
+        decipheredOutput.style.color = '#ffcc00';
+        decipheredOutput.style.border = '2px solid #ff3300';
+        decipherBtn.disabled = true;
+
+        // 1. Step Rotors and Simulate Decryption
+        setTimeout(() => {
+            stepRotors();
+            
+            // 2. Generate the message based on input
+            const decipheredText = convertDataToMessage(rawData, key);
+            
+            // 3. Output Result
+            decipheredOutput.textContent = decipheredText;
+            
+            if (decipheredText.startsWith("TRANSMISSION BLOCKED")) {
+                decipheredOutput.style.color = '#ff3300';
+                decipheredOutput.style.border = '2px solid #ff3300';
+            } else {
+                decipheredOutput.style.color = '#00ffaa';
+                decipheredOutput.style.border = '2px solid #00ffaa';
+            }
+
+            decipherBtn.disabled = false;
+        }, 2500);
+    }
+
+    // --- Event Listeners and Initial Setup ---
+    decipherBtn.addEventListener('click', decipherMessage);
+
+    // Initial State
+    cropCircleInput.value = "Circle, 528, Spiral, Line, 108, Star";
+    decipheredOutput.textContent = "Enter crop circle data and click DECODE to start.";
+    
+</script>
+
+</body>
+</html>

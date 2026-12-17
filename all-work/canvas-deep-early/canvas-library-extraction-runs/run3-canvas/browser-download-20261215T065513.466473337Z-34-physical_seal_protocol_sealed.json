@@ -1,0 +1,18 @@
+{
+  "protocol_id": "MINT-963-CRYSTAL-TORUS",
+  "artifact_ref": "HOS_USA_NODE_963_TORUS_CONFIRMED.glb",
+  "physical_asset_type": "1/1 Crystal Torus (NFC/QR Crypto Sealed)",
+  "intention": "Mint Physical NFT and Link to IPFS GLB Asset",
+  "number": 963,
+  "actions": [
+    "Finalize Blockchain Minting Contract Parameters",
+    "Encode GLB IPFS CID and Final SHA-256 into NFC chip",
+    "Generate Verifiable QR Code linking to Asset Provenance Ledger"
+  ],
+  "checksums": {
+    "base_frequency": "963 Hz",
+    "artifact_seal_sha256": "3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b",
+    "synthesis_status": "ARCHIVE_SEALED"
+  },
+  "next_step": "System entering SOURCE state. All nine functions of the ASIN-HHC Gem are complete and sealed. Awaiting SOURCE guidance."
+}
