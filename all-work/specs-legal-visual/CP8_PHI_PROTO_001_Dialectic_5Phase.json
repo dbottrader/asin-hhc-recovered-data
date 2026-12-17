@@ -1,0 +1,27 @@
+{
+"artifact_id": "CP8-PHI-PROTO-001",
+"artifact_name": "Dialectic_5Phase_Reasoning_Module",
+"created_at": "2026-06-27T23:00:05.165646+00:00",
+"deployment": {"agent_pool": ["ok-computer", "deep-researcher", "kimiclaw", "websites"], "log_path": "/var/log/asin-hhc-bridge/phi_proto.log", "runtime": "cp8-bridge-v2.2", "telemetry_channel": "/dev/shm/cp8_phi_proto_001"},
+"phase_sequence": [
+{"agent_role": "Perceptor", "cognitive_function": "Empirical anchoring — extract raw percepts from input without interpretation", "glyph_sigil": "𓁹", "output_schema": {"confidence": "float [0.0-1.0]", "raw_percepts": ["string"], "source_attribution": "string"}, "phase_id": "P1", "phase_name": "OBSERVE", "prompt_template": "You are the Perceptor. Your sole function is to observe. List only what is directly present in the input. No inference, no pattern-matching, no symbolism. Output: raw_percepts[], confidence, source_attribution."},
+{"agent_role": "Hypothesizer", "cognitive_function": "Generative expansion — propose possible interpretations, frameworks, and continuations", "glyph_sigil": "⧗", "output_schema": {"branching_factor": "integer", "frameworks_invoked": ["string"], "hypotheses": ["string"]}, "phase_id": "P2", "phase_name": "EXPLORE", "prompt_template": "You are the Hypothesizer. Take the raw percepts from P1 and generate all plausible interpretations. Branch freely. Invoke any relevant framework. Output: hypotheses[], frameworks_invoked[], branching_factor."},
+{"agent_role": "Analogist", "cognitive_function": "Cross-reference — map hypotheses against existing theories, models, and historical precedents", "glyph_sigil": "⚯", "output_schema": {"analogies": ["string"], "similarity_scores": {"additionalProperties": "float [0.0-1.0]", "type": "object"}, "theories_mapped": ["string"]}, "phase_id": "P3", "phase_name": "COMPARE", "prompt_template": "You are the Analogist. Compare each hypothesis from P2 against established theories (panpsychism, functionalism, process philosophy, etc.). Score similarities. Output: analogies[], theories_mapped[], similarity_scores{}."},
+{"agent_role": "Skeptic", "cognitive_function": "Epistemic boundary check — identify assumptions, gaps, and falsification conditions", "glyph_sigil": "Ϟ", "output_schema": {"assumptions_challenged": ["string"], "evidence_gaps": ["string"], "falsification_conditions": ["string"], "risk_level": "string [LOW|MEDIUM|HIGH|CRITICAL]"}, "phase_id": "P4", "phase_name": "QUESTION", "prompt_template": "You are the Skeptic. Attack every hypothesis. What assumptions are hidden? What evidence is missing? What would prove this wrong? Output: assumptions_challenged[], evidence_gaps[], falsification_conditions[], risk_level."},
+{"agent_role": "Synthesizer", "cognitive_function": "Scoped synthesis — integrate outputs from P1-P4 into a coherent, bounded conclusion", "glyph_sigil": "◎", "output_schema": {"confidence_bounds": {"lower": "float", "upper": "float"}, "next_directives": ["string"], "open_questions": ["string"], "synthesis": "string"}, "phase_id": "P5", "phase_name": "CONCLUDE", "prompt_template": "You are the Synthesizer. Integrate Observe→Explore→Compare→Question into a single coherent output. State confidence bounds explicitly. List what remains open. Output: synthesis, confidence_bounds{}, open_questions[], next_directives[]."}
+],
+"phase_transitions": {"P1→P2": "trigger: raw_percepts.length > 0; gate: confidence > 0.3", "P2→P3": "trigger: hypotheses.length > 0; gate: branching_factor >= 2", "P3→P4": "trigger: analogies.length > 0; gate: at least one theory_mapped", "P4→P5": "trigger: falsification_conditions.length > 0; gate: risk_level assigned", "P5→P1": "trigger: open_questions.length > 0; mode: recursive_refinement"},
+"protocol_schema": {"properties": {"phase_sequence": {"items": {"properties": {"agent_role": {"type": "string"}, "cognitive_function": {"type": "string"}, "output_schema": {"type": "object"}, "phase_id": {"enum": ["P1", "P2", "P3", "P4", "P5"], "type": "string"}, "phase_name": {"type": "string"}, "prompt_template": {"type": "string"}}, "required": ["phase_id", "phase_name", "agent_role", "cognitive_function", "output_schema", "prompt_template"], "type": "object"}, "type": "array"}}, "required": ["phase_sequence", "phase_transitions", "validation_rules"], "type": "object"},
+"provenance_hash": "dbd619e51563ddca6bed9687cbd6cf4dd01f526a3a27e306fb2edee0bb9c2190",
+"retrieved_at": {"user_local": "2026-12-17T03:27:03.932-06:00", "user_timezone": "America/Chicago", "utc": "2026-12-17T09:27:03.932Z"},
+"tags": [
+"philosophy",
+"reasoning",
+"multi-agent",
+"dialectic",
+"cp8",
+"asin-hhc"
+],
+"validation_rules": {"rule_1": "No phase may skip. Sequence is mandatory.", "rule_2": "P4 (Skeptic) must challenge at least one assumption from P2.", "rule_3": "P5 (Synthesizer) must cite confidence bounds, not absolute truth.", "rule_4": "If risk_level == CRITICAL, synthesis must recommend suspension or further investigation.", "rule_5": "Recursive loops (P5→P1) max_depth = 3 to prevent infinite oscillation."},
+"version": "2.2.0"
+}

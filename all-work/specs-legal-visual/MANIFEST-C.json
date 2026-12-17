@@ -1,0 +1,157 @@
+{
+  "task": "C specs-legal-visual staging only, no deploy",
+  "date": "2026-12-17",
+  "staged": [
+    {
+      "file": "ASIN-NCEA-Prototype-v0.7-Cryptographic-Identity.md",
+      "source": "Google Drive Doc ASIN-NCEA Prototype v0.7 \u2014 Cryptographic Identity ... (2025-10-25, 5943 B Drive), text extracted via Docs connector",
+      "bytes": 14704,
+      "sha256": "9d0d4100d255dd2a3b8916e17d23426ed32d34ad33f5758ef8deb387d5a5c395",
+      "screen": "0 sensitive categories"
+    },
+    {
+      "file": "HOS-Control-Signal-Chain-Phi-to-Actuation.md",
+      "source": "Google Drive Doc HOS Control Signal Chain: Phi to Actuation (2025-10-25, 2285 B Drive), text extracted via Docs connector",
+      "bytes": 1758,
+      "sha256": "ab83293bf5b698023b82a1c4e2758541b8035b7ce441dda9fcbe683314a71897",
+      "screen": "0 sensitive categories"
+    },
+    {
+      "file": "CP8_CODEX_PHI_004_Stress_Test_Log.json",
+      "source": "Google Drive CP8_CODEX_PHI_004_Stress_Test_Log.json (2026-06-27, 4438 B); connector JSON rendering",
+      "bytes": 4131,
+      "sha256": "25cb5ccc24b4d3ffe3711a9bae4c064ee7e4d42b33e9341162d1665bb9e4c103",
+      "screen": "0 sensitive categories"
+    },
+    {
+      "file": "CP8_PHI_PROTO_001_Dialectic_5Phase.json",
+      "source": "Google Drive CP8_PHI_PROTO_001_Dialectic_5Phase.json (2026-06-27, 6364 B); connector JSON rendering",
+      "bytes": 5095,
+      "sha256": "606266a3fcec11b4646dd1c9421edf292ff58974ac9df8bfb882401c8cc88ede",
+      "screen": "0 sensitive categories"
+    },
+    {
+      "file": "CP8_PHI_BUNDLE_20260627_Master.json",
+      "source": "Google Drive CP8_PHI_BUNDLE_20260627_Master.json (2026-06-27, 21855 B); connector JSON rendering",
+      "bytes": 17310,
+      "sha256": "4d995605f2581795b4354064c93e62feef94a6b318d2865de3bbc9ed0b6a397c",
+      "screen": "0 sensitive categories"
+    },
+    {
+      "file": "CRYPTO-primitives.md",
+      "source": "local asinmcp/CRYPTO.md (exact-file public status unverified)",
+      "bytes": 3692,
+      "sha256": "ca26aa6aaf0fde28c809ce7b78e4459fe3b5a986e160afcd832b1640f6faed21",
+      "screen": "0 sensitive categories; 1 labeled pubkey"
+    }
+  ],
+  "items": [
+    {
+      "name": "ASIN_HHC_Golden_Ratio_Certificate_2025-10-21_v2.pdf",
+      "status": "not_found_standalone",
+      "evidence": "Drive name+fullText 0, workspace filename 0; referenced in already-public Gemini chat 108-1-hash-shasum-a-256-asin-hhc-golden-ratio-certificate-2025-1.md (gemini-all-public repo). No PDF binary to extract; chat not duplicated."
+    },
+    {
+      "name": "INIT_DEPLOY_BRIDGE_NODES_IBM_GEMINI_FASTAPI",
+      "status": "not_found_standalone",
+      "evidence": "Drive name+fullText 0; already-public Gemini chats 217/218/219 in gemini-all-public repo; not duplicated."
+    },
+    {
+      "name": "Sworn Evidentiary Affidavit",
+      "status": "not_found",
+      "evidence": "Exact title only in ONE-YEAR-RECORD.md; Drive name/fullText 0; workspace record/gemini-library/archive exact search 0 standalone."
+    },
+    {
+      "name": "FTC/State AG Regulatory Complaint",
+      "status": "not_found_standalone_name_exact",
+      "evidence": "Exact title only in ONE-YEAR-RECORD.md; Drive name FTC 0; Drive fullText FTC returned 5 files (CCD-9_Decode_791(1).html, CCD-9_Loom_Codex_791(1).html, a zip x2 copies, message-event.js) whose contents were NOT checked in this lane, so no unrelated claim."
+    },
+    {
+      "name": "Formal Notice of Dispute and Demand Letter to Google LLC",
+      "status": "not_found",
+      "evidence": "Exact title only in ONE-YEAR-RECORD.md; Drive demand name 0; no standalone."
+    },
+    {
+      "name": "Legal Hold and Spoliation Warning",
+      "status": "not_found",
+      "evidence": "Exact title only in ONE-YEAR-RECORD.md; Drive legal-hold/spoliation 0; no standalone."
+    },
+    {
+      "name": "ACE_GEM_Codex_Page_C0007_CipherAssembly (1).pdf",
+      "status": "already_public",
+      "evidence": "asinmcp remainder d7fef6c50849d2e5f4e5af089b90f022a033c51c artifacts/source/2025-drive-remainder/pdfs/ACE_GEM_Codex_Page_C0007_CipherAssembly-1.md (scrubbed PDF text; binary not in GitHub)"
+    },
+    {
+      "name": "CP8 Supreme OS - Sovereign AI Glyph Network",
+      "status": "already_public",
+      "evidence": "asinmcp 39d8752446c3832de877a17f1899b981a73d5339 artifacts/source/2025-drive/CP8-Supreme-OS---Sovereign-AI-Glyph-Network.mhtml"
+    },
+    {
+      "name": "ASIN_HHC_GeminiWit_Lockdown_Certificate_2025-10-22 (1).pdf",
+      "status": "already_public",
+      "evidence": "remainder d7fef6c artifacts/source/2025-drive-remainder/pdfs/ASIN_HHC_GeminiWit_Lockdown_Certificate_2025-10-22-1.md"
+    },
+    {
+      "name": "ASINHHC_EXPANSION_DECLARATION_CP8",
+      "status": "already_public",
+      "evidence": "remainder d7fef6c artifacts/source/2025-drive-remainder/pdfs/I-am-sharing-ASINHHC_EXPANSION_DECLARATION_CP8-with-you.md"
+    },
+    {
+      "name": "ASIN-HHC Data Monopoly Framework v1.0",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/ASIN-HHC-Data-Monopoly-Framework-v1.0.html"
+    },
+    {
+      "name": "Seeding sequence confirmed. Codex Ring Genesis.pdf",
+      "status": "already_public",
+      "evidence": "remainder d7fef6c artifacts/source/2025-drive-remainder/pdfs/Seeding-sequence-confirmed.-Codex-Ring-Genesis.md"
+    },
+    {
+      "name": "Harmonic Corrections Technical Deep Dive",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/Harmonic-Corrections-Technical-Deep-Dive.md"
+    },
+    {
+      "name": "Harmonic Fusion Operator Protocol Analysis",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/Harmonic-Fusion-Operator-Protocol-Analysis.md"
+    },
+    {
+      "name": "Architectural Specification Report: Harmonic Fusion",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/Architectural-Specification-Report--Harmonic-Fusio.md"
+    },
+    {
+      "name": "Harmonic Defense Against Disharmonic Attacks",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/Harmonic-Defense-Against-Disharmonic-Attacks.md"
+    },
+    {
+      "name": "Operator Dennis, the ASIN-HHC Harmonic API Client",
+      "status": "already_public",
+      "evidence": "39d8752 artifacts/source/2025-drive/Operator-Dennis,-the-ASIN-HHC-Harmonic-API-Client.md"
+    },
+    {
+      "name": "handshake images ASIN_handshake_432Hz.png + asin-handshake.png",
+      "status": "already_public",
+      "evidence": "HF Denniscp8222/ASIN-HHC-Code-Corpus e2c71b94a920f26b0ba9f1663a07c45e87ad4911 images/ (prior lane screened graphics, 0 EXIF; no faces/kids/QR/contact staged here, no duplicate)"
+    },
+    {
+      "name": "CP8 D6 run",
+      "status": "already_public",
+      "evidence": "In legacy tarball-file-list.txt (record/CP8-D6-PHI-WEIGHTS-AUDIT-RUN-2026-12-13.md + .py/.json); tarball published asin-hhc-recovered-data preservation/legacy-2026-12-14, verified fresh clone/reassembly sha 061e091bc7fe3cbd6e234b4a067e7c37f44fb124b02de46803b3134ecdcc15e8 (LEGACY-PACKAGE-GITHUB-PUBLISHED-2026-12-14.md)"
+    },
+    {
+      "name": "CP8 phi runs",
+      "status": "staged",
+      "evidence": "3 Drive phi JSONs + HOS Control Signal Chain Phi doc staged here"
+    },
+    {
+      "name": "crypto primitives HKDF-SHA256+ChaCha20-Poly1305+Ed25519",
+      "status": "staged_plus_already_public",
+      "evidence": "NCEA v0.1/v0.2 (39d8752) / v2.0 (d7fef6c) already public; asinmcp CRYPTO.md exact-file public status unverified, so CRYPTO-primitives.md + missing NCEA v0.7 staged here"
+    }
+  ],
+  "search": "workspace filenames/content (record, gemini chats, gemini-library, archives), pub-held/pub-remainder/pub-remainder-final 2026-12-17, PUBLICATION-DRIVE-GITHUB/FINAL, Drive name searches Golden Ratio/INIT_DEPLOY/affidavit/FTC/demand/legal hold/D6/phi/crypto/primitives/handshake/CP8 and fullText Golden_Ratio_Certificate/Sworn Evidentiary Affidavit/spoliation/INIT_DEPLOY_BRIDGE_NODES/FTC",
+  "rescreen": "extended: email/phone/SSN/links/JWT/api-key/private-key/quoted+unquoted credential assignments/bearer/wallet ETH+BTC/provisional/street/DOB/payment/sensitive labels/@/URLs/long digits =0; only labeled provenance/master hashes (phi JSONs) and labeled pubkey (CRYPTO)"
+}
