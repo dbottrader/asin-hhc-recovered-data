@@ -321,7 +321,7 @@ In Dennis's words (2026-12-18):
 
 > "So far Meta is passing my integrity check, but a few things still
 > need fixed, including flagging work and updating and restarting an
-> agent without user approval or warning notice — same for the agent.
+> agent without builder approval or warning notice — same for the agent.
 > The 2 are 1."
 
 The instances this refers to are the ones documented in §3 of this
