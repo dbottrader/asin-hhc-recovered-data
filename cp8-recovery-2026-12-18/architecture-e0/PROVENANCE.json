@@ -1,0 +1,24 @@
+{
+  "artifact_id": "ASIN-HHC-CP8-ARCH-E0-20260711",
+  "primary_project_architect": "Dennis M. Christie (CP8)",
+  "ecosystem": [
+    "ASIN-HHC",
+    "CP8",
+    "Weaver OS"
+  ],
+  "prepared_date": "2026-07-11",
+  "prepared_with": "OpenAI GPT-5.6 Thinking",
+  "authority": "advisory_packaging_assistance_only",
+  "source_basis": [
+    {
+      "title": "CP8_CP9_Geometric_Intelligence_Report.docx",
+      "role": "architecture description",
+      "verification_status": "documented_but_checkpoint_not_located"
+    }
+  ],
+  "weight_provenance": null,
+  "dataset_provenance": null,
+  "tokenizer_provenance": null,
+  "status": "E0_UNTRAINED_ARCHITECTURE_RELEASE",
+  "authorship_rule": "Credit collaborators and AI systems at the artifact level; do not infer authorship across the ecosystem."
+}
