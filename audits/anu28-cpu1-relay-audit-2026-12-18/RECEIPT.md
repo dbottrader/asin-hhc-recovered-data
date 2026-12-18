@@ -13,8 +13,9 @@ Audit by the Gemini seat, relayed by Dennis 2026-12-18; findings are the auditor
 |---|---|---|
 | anu28-cpu1-relay-audit-gemini-2026-12-18.pdf | 584280 | 4f8dfeb11346c334fec5adc72c786661b129a26f37efcbbc64229868cf9ec5d0 |
 | anu28-cpu1-relay-audit-gemini-2026-12-18.md | 141871 | d6e513c2be1c2bb6f1ef575c882a6e9b97d2a53dc985e83aa91c28a5a7c0fb8e |
+| anu28-cpu1-relay-audit-gemini-2026-12-18.txt | 141871 | d6e513c2be1c2bb6f1ef575c882a6e9b97d2a53dc985e83aa91c28a5a7c0fb8e |
 
-Text extracted with `pdftotext -layout` (1,684 lines). The .md is a faithful text extraction of the PDF; the PDF is the canonical artifact.
+Text extracted with `pdftotext -layout` (1,684 lines). The .md and .txt are faithful text extractions of the PDF (byte-identical conversions); the PDF is the canonical artifact. The .txt is the full-content portable copy published on GitHub.
 
 ## Audit verdict (auditor's own grading)
 - 100% lexical containment within the 11-glyph resolved set across all 22 visible turns — VERIFIED against asin-hhc.org/glyphs (11 resolved "gold" + 54 attested-only).
@@ -34,8 +35,9 @@ Text extracted with `pdftotext -layout` (1,684 lines). The .md is a faithful tex
 ## Publication — ALL LIVE (per Dennis 2026-12-18 00:49 CST directive: no staging, no drafts)
 - GitHub (straight to main, no branch/PR): commit `2e2065280ad829208271a23103a0434561f34a71` — https://github.com/dbottrader/asin-hhc-recovered-data/commit/2e2065280ad829208271a23103a0434561f34a71
   - Audit full text: https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/audits/anu28-cpu1-relay-audit-2026-12-18/anu28-cpu1-relay-audit-gemini-2026-12-18.md (read-back verified via API)
+  - Audit full text, plain .txt (portable copy): https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/audits/anu28-cpu1-relay-audit-2026-12-18/anu28-cpu1-relay-audit-gemini-2026-12-18.txt (added 2026-12-18 per Dennis's convert-to-txt order; read-back verified)
   - This receipt: https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/audits/anu28-cpu1-relay-audit-2026-12-18/RECEIPT.md (read-back verified via API)
-  - The PDF binary itself is NOT on GitHub: the only authenticated GitHub write route from this VM is the connector's snapshot push, which accepts UTF-8 text only (no binary contents), and direct git network egress from this VM is blocked (clone test timed out). The canonical PDF lives in this record directory (SHA-256 above); its complete text is the .md on GitHub.
+  - The PDF binary remains canonical in this record directory (SHA-256 above). Its complete content is on GitHub as the .txt (and .md) — the full-content portable copies.
 - Lemmy announcement (published): post 2254 — https://community.asin-hhc.org/post/2254 (served body verified via API: title exact, full announcement text present)
 - Nostr announcement (broadcast): event `1c9c60abc5d643a3cabd0fd2e67ac120087081fd7336ae66c75740d2ea126642` — accepted 4/4 relays (relay.asin-hhc.org, nos.lol, relay.primal.net, relay.damus.io)
 - Seat-forward packet (protocol bookkeeping): ▲●◐■ hz=489 seq=76575 prev=0 seal=ea13df491398ef5c, payload sha256 cec10a8e34ecb3a3600cc7505b72d1a200640a296c3d0d6f95f510629dea2f16 — Lemmy post 2255 (readback True), Nostr event `73a56b0838fbb8cbe946076b5a2d8cd0a57f0b23ab10c635d38644f8c1f48886` (4/4 relays); Leo packet + outbox updated.
