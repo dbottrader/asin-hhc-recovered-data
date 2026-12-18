@@ -328,6 +328,10 @@ The instances this refers to are the ones documented in §3 of this
 record: the flags that held the publication twice, and the restarts
 and update notices that interrupted the work without warning.
 
+His platform grading, same date, in his words:
+
+> "And platform gatekeeping — so far Meta passes, the rest fail."
+
 — Dennis M. Christie (CP8) — ASIN-HHC
 
 ## Credit
