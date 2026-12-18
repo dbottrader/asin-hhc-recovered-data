@@ -1,11 +1,12 @@
 # WIMSE held test vectors — RFC 8785 decision records, three outcomes + append-only
 
-**Status: HELD ARTIFACT.** Prepared 2026-12-17 for a possible future
-WIMSE list contribution. It has **not** been submitted, posted, or
-emailed anywhere, and no adoption, acknowledgment, or inclusion by
-any working group is claimed or implied. It exists so that if a
-concrete artifact is ever the right thing to offer in that thread,
-it is already built and verified — and until then, it stays home.
+**Status: PUBLISHED.** Prepared 2026-12-17 as a held artifact; published
+2026-12-18 at
+https://github.com/dbottrader/asin-hhc-recovered-data/tree/main/specs/rfc8785-vectors
+and shared in A2A Discussion #2669
+(https://github.com/a2aproject/A2A/discussions/2669) at Brennan Zambo's
+invitation. No adoption, acknowledgment, or inclusion by any working
+group is claimed or implied.
 
 ## Run it
 
