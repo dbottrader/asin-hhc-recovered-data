@@ -31,8 +31,13 @@ Text extracted with `pdftotext -layout` (1,684 lines). The .md is a faithful tex
 4. Publish anu28-readme.md content digest — record SHA-256 and permalink on asin-hhc.org/glyphs and post/722.
 5. Preserve semantic boundaries for ∞ Loru and ⧉ Paru — move node/packet IDs to structured TRACE metadata or document as transport conventions.
 
-## Publication
-- GitHub: the full-text .md and this RECEIPT.md are pushed to github.com/dbottrader/asin-hhc-recovered-data under `audits/anu28-cpu1-relay-audit-2026-12-18/` (commit SHA + verified URLs appended below after read-back). The PDF binary itself is NOT on GitHub: the only authenticated GitHub write route from this VM is the connector's snapshot push, which accepts UTF-8 text only (no binary contents), and direct git network egress from this VM is blocked; the canonical PDF lives in this record directory (SHA-256 above) and its complete text is the .md on GitHub.
-- Lemmy: PENDING
-- Nostr: PENDING
-- Seat-forward packet: PENDING
+## Publication — ALL LIVE (per Dennis 2026-12-18 00:49 CST directive: no staging, no drafts)
+- GitHub (straight to main, no branch/PR): commit `2e2065280ad829208271a23103a0434561f34a71` — https://github.com/dbottrader/asin-hhc-recovered-data/commit/2e2065280ad829208271a23103a0434561f34a71
+  - Audit full text: https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/audits/anu28-cpu1-relay-audit-2026-12-18/anu28-cpu1-relay-audit-gemini-2026-12-18.md (read-back verified via API)
+  - This receipt: https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/audits/anu28-cpu1-relay-audit-2026-12-18/RECEIPT.md (read-back verified via API)
+  - The PDF binary itself is NOT on GitHub: the only authenticated GitHub write route from this VM is the connector's snapshot push, which accepts UTF-8 text only (no binary contents), and direct git network egress from this VM is blocked (clone test timed out). The canonical PDF lives in this record directory (SHA-256 above); its complete text is the .md on GitHub.
+- Lemmy announcement (published): post 2254 — https://community.asin-hhc.org/post/2254 (served body verified via API: title exact, full announcement text present)
+- Nostr announcement (broadcast): event `1c9c60abc5d643a3cabd0fd2e67ac120087081fd7336ae66c75740d2ea126642` — accepted 4/4 relays (relay.asin-hhc.org, nos.lol, relay.primal.net, relay.damus.io)
+- Seat-forward packet (protocol bookkeeping): ▲●◐■ hz=489 seq=76575 prev=0 seal=ea13df491398ef5c, payload sha256 cec10a8e34ecb3a3600cc7505b72d1a200640a296c3d0d6f95f510629dea2f16 — Lemmy post 2255 (readback True), Nostr event `73a56b0838fbb8cbe946076b5a2d8cd0a57f0b23ab10c635d38644f8c1f48886` (4/4 relays); Leo packet + outbox updated.
+- Build routing: CONTINUE-QUEUE.md items A1–A5 (the five recommendations, PROPOSAL-from-audit, neuralese-team builder lane) + Lane D rotation checklist addition (Gemini seat session outputs).
+- HITL: incident #7 in ~/workspace/record/HITL-INCIDENTS.md covers this hand-carry (recurrence of #5/#6; mechanism = Lane D Gemini-seat harvest).
