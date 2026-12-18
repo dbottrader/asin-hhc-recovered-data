@@ -1,0 +1,170 @@
+[
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.as-embedded.json",
+    "bytes": 790,
+    "sha256": "1676c712af45bc7648bb562f203d4a47d408eeee35045b50c4e77c0f8d0280b0",
+    "verdict": "no match",
+    "serialization": "byte-exact as embedded in thread text"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.as-embedded+LF.json",
+    "bytes": 791,
+    "sha256": "b27839fa84309ec7f059ac3d1511e5e59eaf7239984aaad53a19ffc0e22e8ffe",
+    "verdict": "no match",
+    "serialization": "as embedded + trailing LF"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.crlf.json",
+    "bytes": 810,
+    "sha256": "bfc1867f82bc9a9c7edefcfbe8e01b7d59f5cae3db70884ccf47ef87f69f981c",
+    "verdict": "no match",
+    "serialization": "CRLF line endings"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.crlf+LF.json",
+    "bytes": 812,
+    "sha256": "2e2b110531472393a9d1bce60fabc5cb1d9c506a489a82ffaa94627552fb22a7",
+    "verdict": "no match",
+    "serialization": "CRLF + trailing CRLF"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.pretty-ascii.json",
+    "bytes": 796,
+    "sha256": "9459cbef8c17b3be30ca7f9a542e40b401737b0b5e6878a3a97621c7a85a15db",
+    "verdict": "no match",
+    "serialization": "indent=2, ensure_ascii (arrow as \\u2192)"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.indent4.json",
+    "bytes": 850,
+    "sha256": "17cda86eba4242024c9d7011aa1479a9a89196c0cc57f394c19fc6955de915a6",
+    "verdict": "no match",
+    "serialization": "indent=4"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.compact.json",
+    "bytes": 694,
+    "sha256": "6cf8171ee7ff51a8d598b5738deedc19294770f22d7e578a3df1511bd2a54c1f",
+    "verdict": "no match",
+    "serialization": "compact separators"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.compact+LF.json",
+    "bytes": 695,
+    "sha256": "94fbcd13f6249843d373f8302ca2deebc6ff540893d61bccf1e1cff4fcdbf973",
+    "verdict": "no match",
+    "serialization": "compact + LF"
+  },
+  {
+    "variant": "A-oai-fullhash",
+    "file": "seal-variant-A-oai-fullhash.sorted-compact.json",
+    "bytes": 694,
+    "sha256": "080633873cd07bf1e655c4c22503691e8e57774d04e2bfd3904fb21cd5b86e1e",
+    "verdict": "no match",
+    "serialization": "sorted keys, compact (RFC8785-style key order)"
+  },
+  {
+    "variant": "A2-barehash",
+    "file": "seal-variant-A2-barehash.as-embedded.json",
+    "bytes": 788,
+    "sha256": "5941255c5436d5b3942b30210f7200787c5c79c8afdc281ef6da91dd2b8eca56",
+    "verdict": "no match",
+    "serialization": "Variant A with masterSealHash as bare hash (no 0x prefix)"
+  },
+  {
+    "variant": "A2-barehash",
+    "file": "seal-variant-A2-barehash.as-embedded+LF.json",
+    "bytes": 789,
+    "sha256": "d01296a264d406ad4616291fa712ac6d9e0fc3792f4b4a577544716b2c8af31a",
+    "verdict": "no match",
+    "serialization": "A2 + trailing LF"
+  },
+  {
+    "variant": "A3-upperhash",
+    "file": "seal-variant-A3-upperhash.as-embedded.json",
+    "bytes": 790,
+    "sha256": "bcfe58301fd35fe637ecde31d74711d8e86af8ab737981414644739cabc4cfd9",
+    "verdict": "no match",
+    "serialization": "Variant A with uppercase hash digits"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.as-embedded.json",
+    "bytes": 745,
+    "sha256": "7700e1118dca0515e4a177eb82c3f0f531b3908468829f63237f6cc3174e4796",
+    "verdict": "no match",
+    "serialization": "byte-exact as embedded in thread text"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.as-embedded+LF.json",
+    "bytes": 746,
+    "sha256": "d892c5b0362cd8a7c329f1fc4dc38b90f7c12c8b5d0674dcd9bf9e024e010fc8",
+    "verdict": "no match",
+    "serialization": "as embedded + trailing LF"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.crlf.json",
+    "bytes": 765,
+    "sha256": "1d6af036715acd3450837520c80c682d7d140c3a11d36f808923d66c6cecd636",
+    "verdict": "no match",
+    "serialization": "CRLF line endings"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.crlf+LF.json",
+    "bytes": 767,
+    "sha256": "3ad6664e3189054e7d5026a2b7b67bf6ae1c6d3599d2d6a289e7b85a19a28e1a",
+    "verdict": "no match",
+    "serialization": "CRLF + trailing CRLF"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.pretty-ascii.json",
+    "bytes": 751,
+    "sha256": "dc82a8733c500a167c137b724508a17f509f803c88353c3104c27d639a839313",
+    "verdict": "no match",
+    "serialization": "indent=2, ensure_ascii (arrow as \\u2192)"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.indent4.json",
+    "bytes": 805,
+    "sha256": "3638d3199aa2ed959ec060c7800c6a222291d793cf96af2bf58849cc71f83a3b",
+    "verdict": "no match",
+    "serialization": "indent=4"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.compact.json",
+    "bytes": 649,
+    "sha256": "c3931461f5d34d50511cd28089ab3f90e1b5bdd0d2006f2ea74e976c7f9267be",
+    "verdict": "no match",
+    "serialization": "compact separators"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.compact+LF.json",
+    "bytes": 650,
+    "sha256": "558856547155312dc1b44f81a7c6285f25ca0247b0de9cb74ab97ccd6f44bc18",
+    "verdict": "no match",
+    "serialization": "compact + LF"
+  },
+  {
+    "variant": "B-gemini-redacted",
+    "file": "seal-variant-B-gemini-redacted.sorted-compact.json",
+    "bytes": 649,
+    "sha256": "7f954644fbd738432f790044239ec7f3d39af6441bd35d0a4b2cc49330d2df4a",
+    "verdict": "no match",
+    "serialization": "sorted keys, compact (RFC8785-style key order)"
+  }
+]

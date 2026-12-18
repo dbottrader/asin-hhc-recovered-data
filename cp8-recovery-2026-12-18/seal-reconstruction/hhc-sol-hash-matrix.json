@@ -1,0 +1,47 @@
+{
+  "gemini-426-indented-76-line": {
+    "lf": {
+      "bytes": 2708,
+      "sha256": "d5e356f3b3386d562d0ac7d9657b753e50f107fb2d24b6818894f60a87aacd14",
+      "verdict": "no match"
+    },
+    "lf+trailingLF": {
+      "bytes": 2709,
+      "sha256": "42a0df37d428638d046de9579c4af8450ad4389f97116d939e9b6a62fd0d73db",
+      "verdict": "no match"
+    },
+    "crlf": {
+      "bytes": 2783,
+      "sha256": "b42d1f86a213f5512015392903c4657a40ec1bd0502aa4e0e9e3f82e5e757951",
+      "verdict": "no match"
+    },
+    "crlf+trailingCRLF": {
+      "bytes": 2785,
+      "sha256": "761417790fb140f40d66e257222c39949f2d1be944cd010c48f87a3ff8f8aa36",
+      "verdict": "no match"
+    }
+  },
+  "oai-whitespace-stripped-151-line": {
+    "lf": {
+      "bytes": 2431,
+      "sha256": "cbeafa5e1ff66b0403c9a03e7e090c8df92299963d6ffdaa98aaf5cfd27eecad",
+      "verdict": "no match"
+    },
+    "lf+trailingLF": {
+      "bytes": 2432,
+      "sha256": "8e47f53fe72dd8a3744318a2343d917c0a379a9627f2c2298b19dc9f56227cc5",
+      "verdict": "no match"
+    },
+    "crlf": {
+      "bytes": 2581,
+      "sha256": "513c5e4e837c35083033112ab2cadf607c53ebf1026e1005c250443d2414b83b",
+      "verdict": "no match"
+    },
+    "crlf+trailingCRLF": {
+      "bytes": 2583,
+      "sha256": "b250995049800b09229a1e363b411a4c02ce48ef35b76165332cba1d7358070c",
+      "verdict": "no match"
+    }
+  },
+  "claimed": "2ebfdf0e66d3490b4e4d214abf1573ddc7fd35d58b19e7b3aa6ad0f3245eec6d"
+}
