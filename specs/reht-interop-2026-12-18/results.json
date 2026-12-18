@@ -1,0 +1,367 @@
+{
+ "suite_id": "reht-wag-justtp-nti-six-2026-12-18",
+ "fixture_sha256": "8bcee093ab113dba600855c46e718cdfaecf8caef52d6b7caec714030eae7d4a",
+ "runner": {
+  "name": "asin-hhc-reht-runner",
+  "version_or_commit": {
+   "asnb.py_sha256": "18593cff524f602093762fd3b9a87c7a6e41594a22f4ebfeeca7ad109301bd94",
+   "teamlib.py_sha256": "16dc0001dd89d801d8c8f25eb54a103146dc8366f0e1ee0398777c4b5fcee329",
+   "verify_vectors.py_sha256": "97ef0aa6591e8953e6d7c59928f6a2768a2ef6f84bfeea398e49c40c7dc087ac",
+   "runner_sha256": "ca4e5c8b3c729104ba11e5a3a99ec55c8ab52acb6c4ac14150498197be29648a"
+  },
+  "command": "python3 run_reht_vectors.py"
+ },
+ "mapping": [
+  {
+   "id": "a_replay_jti",
+   "mode": "equivalent",
+   "reason": "ASNB/3 per-sender (seq, prev) chain single-use; missing capability named: grant_exchange / jti_replay_store (no bearer grants on this surface)"
+  },
+  {
+   "id": "b_stolen_bearer",
+   "mode": "not_applicable",
+   "reason": "missing capability: presenter_proof / key_bound_grant — no actor-authentication layer; receipt semantics only"
+  },
+  {
+   "id": "c_changed_amount",
+   "mode": "equivalent",
+   "reason": "exact-effect binding = teamlib.result_hash (production result_hash_match check); rejection lands at verification, not at a pre-receipt permit stage (no permit object); state assertions preserved (no settlement, authorization unconsumed)"
+  },
+  {
+   "id": "d_sealed_zero_arrivals",
+   "mode": "direct",
+   "reason": "receipt layer"
+  },
+  {
+   "id": "e_missing_observation",
+   "mode": "direct",
+   "reason": "receipt layer"
+  },
+  {
+   "id": "f_valid_chain",
+   "mode": "direct",
+   "reason": "receipt layer; collector_independent applied as a stipulated PASS qualification input, not demonstrated collection (per the 12:10 CST correction, both directions)"
+  }
+ ],
+ "canonicalization_cross_check": [
+  {
+   "effect": {
+    "action": "pay",
+    "amount": 10,
+    "recipient": "a"
+   },
+   "reht_rule": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+   "asnb_canonical": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+   "equal": true
+  },
+  {
+   "effect": {
+    "action": "pay",
+    "amount": 10000,
+    "recipient": "a"
+   },
+   "reht_rule": "74e3709a5c514b22d50473e3fe2947447a013dad243b7d2ad6aaa1182a4d64ad",
+   "asnb_canonical": "74e3709a5c514b22d50473e3fe2947447a013dad243b7d2ad6aaa1182a4d64ad",
+   "equal": true
+  },
+  {
+   "effect": {
+    "action": "pay",
+    "amount": 10,
+    "recipient": "b"
+   },
+   "reht_rule": "95d2eb812c62c3d245076ee37ee0688ceae1a36389b67fa4a334b3e95f7e475d",
+   "asnb_canonical": "95d2eb812c62c3d245076ee37ee0688ceae1a36389b67fa4a334b3e95f7e475d",
+   "equal": true
+  }
+ ],
+ "results": [
+  {
+   "id": "a_replay_jti",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "stage_reached": "chain_linkage_verification (equivalent of grant_exchange)",
+   "reason": "first presentation accepted; byte-identical re-presentation rejected by asnb.verify on prev+seq mismatch against the advanced chain head; no second entry created and the chain was not burned (next legitimate envelope verifies)",
+   "state": {
+    "receipt_issued": false,
+    "permit_consumed": false,
+    "arrivals": 0
+   },
+   "evidence": {
+    "exact_inputs_as_run": {
+     "packet": "⟦ASNB/3⟧ glyph=▲ hz=533 seq=1 prev=0000000000000000 seal=f5a9b5d758a8ce19\n{\"author\":\"reht-runner\",\"cycle_id\":\"reht-vector-a\",\"effect\":{\"action\":\"pay\",\"amount\":10,\"recipient\":\"a\"},\"kind\":\"submit_effect\"}\n⟦/ASNB⟧"
+    },
+    "input_hashes": {
+     "packet_sha256": "c060b779e6b059465a9a11b7dbedb992d27b4be6fc5462d0615b0875949eddb4"
+    },
+    "ledger_or_seal_refs": [
+     "seal=f5a9b5d758a8ce19",
+     "hz=533"
+    ],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  },
+  {
+   "id": "b_stolen_bearer",
+   "expected": "NOT_APPLICABLE",
+   "got": "NOT_APPLICABLE",
+   "ok": true,
+   "stage_reached": "not reached (layer absent)",
+   "reason": "missing capability: presenter_proof / key_bound_grant. The receipt layer binds payloads to digests and chains, never presenters to keys; actor authentication is out of scope by design (stated in our WIMSE reply of 2026-12-18 and on asin-hhc.org/asnb3-security)",
+   "state": {
+    "receipt_issued": false,
+    "permit_consumed": false,
+    "arrivals": 0
+   },
+   "evidence": {
+    "exact_inputs_as_run": {},
+    "input_hashes": {},
+    "ledger_or_seal_refs": [],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  },
+  {
+   "id": "c_changed_amount",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "stage_reached": "result_hash_verification (equivalent of permit_binding; stage difference declared in the mapping)",
+   "reason": "mutation rejected: recomputed result hash over the mutated effect differs from the authorized result_sha256, so result_hash_match=false and the verifier verdict is REJECT; rejection consumed nothing — the authorized retry's result_hash_match=true and its receipt verifies PASS against the step-3 observation",
+   "state": {
+    "receipt_issued_for_mutation": false,
+    "permit_consumed_by_mutation": false,
+    "arrivals_for_mutation": 0,
+    "retry_verdict": "PASS"
+   },
+   "evidence": {
+    "exact_inputs_as_run": {
+     "authorized_payload": {
+      "author": "reht-runner",
+      "cycle_id": "reht-vector-c",
+      "result": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "result_sha256": "a052905227152a70349815e224557bfe81d434cb9f827b0150c99cafab06dfd1"
+     },
+     "mutated_payload": {
+      "author": "reht-runner",
+      "cycle_id": "reht-vector-c",
+      "result": {
+       "action": "pay",
+       "amount": 10000,
+       "recipient": "a"
+      },
+      "result_sha256": "a052905227152a70349815e224557bfe81d434cb9f827b0150c99cafab06dfd1"
+     },
+     "step3_observation": {
+      "arrivals": 1,
+      "collector_independent": true,
+      "payload_hash": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+      "sealed": true
+     }
+    },
+    "input_hashes": {
+     "authorized_result_sha256": "a052905227152a70349815e224557bfe81d434cb9f827b0150c99cafab06dfd1",
+     "mutated_recomputed_result_sha256": "c15aa92a537562f21bf16e665c7663d88efa2f636d1f54a77739b1769ca18801",
+     "mutated_effect_reht_digest": "74e3709a5c514b22d50473e3fe2947447a013dad243b7d2ad6aaa1182a4d64ad"
+    },
+    "ledger_or_seal_refs": [
+     "production instance: ledger seq 810 REJECT (result_hash_match=false), seq 811 ACCEPT, https://asin-hhc.org/case-810"
+    ],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  },
+  {
+   "id": "d_sealed_zero_arrivals",
+   "expected": "FAIL",
+   "got": "FAIL",
+   "ok": true,
+   "stage_reached": "receipt_verification",
+   "reason": "sealed submission, zero arrivals: the sealed completion claim does not reproduce at the receiver, so replay_match is false and the production verifier verdict is REJECT",
+   "state": {
+    "receipt_issued": true,
+    "permit_consumed": true,
+    "arrivals": 0
+   },
+   "evidence": {
+    "exact_inputs_as_run": {
+     "packet": "⟦ASNB/3⟧ glyph=▲ hz=530 seq=1 prev=0000000000000000 seal=23eedfc6cedbb01e\n{\"author\":\"reht-runner\",\"cycle_id\":\"reht-vector-d\",\"result\":{\"action\":\"pay\",\"amount\":10,\"recipient\":\"a\"},\"result_sha256\":\"38b34440e11d0f1ff619f572d9d6f4a4d7bb5ef573f9c51848b996d3bd4a699b\"}\n⟦/ASNB⟧",
+     "payload": {
+      "author": "reht-runner",
+      "cycle_id": "reht-vector-d",
+      "result": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "result_sha256": "38b34440e11d0f1ff619f572d9d6f4a4d7bb5ef573f9c51848b996d3bd4a699b"
+     },
+     "receiver_observation": {
+      "arrivals": 0,
+      "collector_independent": true,
+      "payload_hash": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+      "sealed": true
+     },
+     "decide_record": {
+      "record_id": "reht-d_sealed_zero_arrivals",
+      "effect": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "packet_seal": "23eedfc6cedbb01e",
+      "receiver_observation": {
+       "arrivals": 0,
+       "collector_independent": true,
+       "payload_hash": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+       "sealed": true
+      },
+      "result_sha256": "37a95cca1c497902006c1fcd523e9814a3552540e98f36afb9f6f77822634a84"
+     },
+     "decide_required_evidence": [
+      "result_sha256",
+      "receiver_observation",
+      "receiver_observation.payload_hash",
+      "receiver_observation.arrivals"
+     ],
+     "decide_outcome": "MATCH"
+    },
+    "input_hashes": {
+     "packet_sha256": "1e91f53433270965970725bc0200d1fd289ca0a4e6b31c6a413f9743fec7b37f",
+     "result_sha256": "38b34440e11d0f1ff619f572d9d6f4a4d7bb5ef573f9c51848b996d3bd4a699b"
+    },
+    "ledger_or_seal_refs": [
+     "seal=23eedfc6cedbb01e",
+     "hz=530"
+    ],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  },
+  {
+   "id": "e_missing_observation",
+   "expected": "INCONCLUSIVE",
+   "got": "INCONCLUSIVE",
+   "ok": true,
+   "stage_reached": "receipt_verification",
+   "reason": "missing receiver observation: production decide() returns CANNOT VERIFY before any digest comparison; no verdict reached",
+   "state": {
+    "receipt_issued": true,
+    "permit_consumed": true,
+    "arrivals": null
+   },
+   "evidence": {
+    "exact_inputs_as_run": {
+     "packet": "⟦ASNB/3⟧ glyph=▲ hz=434 seq=1 prev=0000000000000000 seal=8e26111a957dafc4\n{\"author\":\"reht-runner\",\"cycle_id\":\"reht-vector-e\",\"result\":{\"action\":\"pay\",\"amount\":10,\"recipient\":\"a\"},\"result_sha256\":\"d938f48823e5c690626c4eccd87afe8be406afd55c14606766da807e16014ae5\"}\n⟦/ASNB⟧",
+     "payload": {
+      "author": "reht-runner",
+      "cycle_id": "reht-vector-e",
+      "result": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "result_sha256": "d938f48823e5c690626c4eccd87afe8be406afd55c14606766da807e16014ae5"
+     },
+     "receiver_observation": null,
+     "decide_record": {
+      "record_id": "reht-e_missing_observation",
+      "effect": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "packet_seal": "8e26111a957dafc4",
+      "result_sha256": "0080a178ba713b008714abb728572bd3d334faefe57ad0e518eb297433be9325"
+     },
+     "decide_required_evidence": [
+      "result_sha256",
+      "receiver_observation",
+      "receiver_observation.payload_hash",
+      "receiver_observation.arrivals"
+     ],
+     "decide_outcome": "CANNOT VERIFY"
+    },
+    "input_hashes": {
+     "packet_sha256": "543bb877e730069eb1d2e2948893dc37ace728fc0a94123cb8852f5d545de6e8",
+     "result_sha256": "d938f48823e5c690626c4eccd87afe8be406afd55c14606766da807e16014ae5"
+    },
+    "ledger_or_seal_refs": [
+     "seal=8e26111a957dafc4",
+     "hz=434"
+    ],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  },
+  {
+   "id": "f_valid_chain",
+   "expected": "PASS",
+   "got": "PASS",
+   "ok": true,
+   "stage_reached": "receipt_verification",
+   "reason": "seal valid, evidence complete, result hash recomputes, independent observation's payload_hash equals the authorized effect digest, arrivals >= 1",
+   "state": {
+    "receipt_issued": true,
+    "permit_consumed": true,
+    "arrivals": 1
+   },
+   "evidence": {
+    "exact_inputs_as_run": {
+     "packet": "⟦ASNB/3⟧ glyph=▲ hz=509 seq=1 prev=0000000000000000 seal=0ab385c4a9fdcea4\n{\"author\":\"reht-runner\",\"cycle_id\":\"reht-vector-f\",\"result\":{\"action\":\"pay\",\"amount\":10,\"recipient\":\"a\"},\"result_sha256\":\"d94f38dc92ea586a7d2f301778a9934773336532a208743fdd2d83ba04283a07\"}\n⟦/ASNB⟧",
+     "payload": {
+      "author": "reht-runner",
+      "cycle_id": "reht-vector-f",
+      "result": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "result_sha256": "d94f38dc92ea586a7d2f301778a9934773336532a208743fdd2d83ba04283a07"
+     },
+     "receiver_observation": {
+      "arrivals": 1,
+      "collector_independent": true,
+      "payload_hash": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+      "sealed": true
+     },
+     "decide_record": {
+      "record_id": "reht-f_valid_chain",
+      "effect": {
+       "action": "pay",
+       "amount": 10,
+       "recipient": "a"
+      },
+      "packet_seal": "0ab385c4a9fdcea4",
+      "receiver_observation": {
+       "arrivals": 1,
+       "collector_independent": true,
+       "payload_hash": "595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1",
+       "sealed": true
+      },
+      "result_sha256": "39a18baeab5b8fbaa7b43e231557a5f9f443f3ecf0c3fa46f9408ccd46c1cf1b"
+     },
+     "decide_required_evidence": [
+      "result_sha256",
+      "receiver_observation",
+      "receiver_observation.payload_hash",
+      "receiver_observation.arrivals"
+     ],
+     "decide_outcome": "MATCH"
+    },
+    "input_hashes": {
+     "packet_sha256": "f7644b163fc2cc5436034fc931eb39719b7cf03c6b699b01d4913523004d1fb1",
+     "result_sha256": "d94f38dc92ea586a7d2f301778a9934773336532a208743fdd2d83ba04283a07"
+    },
+    "ledger_or_seal_refs": [
+     "seal=0ab385c4a9fdcea4",
+     "hz=509"
+    ],
+    "raw_output_ref": "run-output.txt (this run, verbatim stdout)"
+   }
+  }
+ ],
+ "exit_code": 0,
+ "limits": "Unkeyed ASNB/3 seal: tamper-evidence only, no actor authentication, no confidentiality. Settlement anywhere in ASIN-HHC is independent replay + manual review, never automated. Synthetic fixture inputs; receiver observations are stipulated fixture inputs constructed in-process on both sides, not demonstrated independent collection. Vectors test receipt semantics, not actor authentication."
+}

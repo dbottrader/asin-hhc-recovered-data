@@ -1,0 +1,65 @@
+fixture: /home/hatch/workspace/record/email-traction-2026-12-18-1220/reht-six-vectors.fixture.json
+fixture sha256 as run: 8bcee093ab113dba600855c46e718cdfaecf8caef52d6b7caec714030eae7d4a
+
+== step 0: canonicalization cross-check (REHT rule vs asnb.canonical_json) ==
+  {'action': 'pay', 'amount': 10, 'recipient': 'a'} -> 595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1 (equal: True)
+  {'action': 'pay', 'amount': 10000, 'recipient': 'a'} -> 74e3709a5c514b22d50473e3fe2947447a013dad243b7d2ad6aaa1182a4d64ad (equal: True)
+  {'action': 'pay', 'amount': 10, 'recipient': 'b'} -> 95d2eb812c62c3d245076ee37ee0688ceae1a36389b67fa4a334b3e95f7e475d (equal: True)
+  digest rules coincide for this data model; digests are directly comparable.
+
+== a_replay_jti (pre_receipt_authorization) — mapping: equivalent ==
+  mechanism: ASNB/3 per-sender chain single-use. A sealed submission's
+  (seq, prev) pair is consumable exactly once: after the chain head
+  advances past it, a byte-identical re-presentation fails asnb.verify
+  on prev+seq linkage. Missing capability named: no grant-exchange /
+  jti replay store exists on this surface (no bearer grants at all).
+  first presentation: verify=True []
+  byte-identical re-presentation vs advanced head: verify=False ['prev mismatch: expected f5a9b5d758a8ce19, got 0000000000000000', 'seq mismatch: expected 2, got 1']
+  legitimate next envelope after the rejected replay: verify=True []
+  -> got=FAIL expected=FAIL ok=True stage=chain_linkage_verification (equivalent of grant_exchange)
+     reason: first presentation accepted; byte-identical re-presentation rejected by asnb.verify on prev+seq mismatch against the advanced chain head; no second entry created and the chain was not burned (next legitimate envelope verifies)
+
+== b_stolen_bearer (pre_receipt_authorization) — mapping: not_applicable ==
+  no presenter-proof / actor-authentication layer exists on this surface;
+  ASNB/3 tests receipt semantics only. Declared, not run, per format s.4.
+  -> got=NOT_APPLICABLE expected=NOT_APPLICABLE ok=True stage=not reached (layer absent)
+     reason: missing capability: presenter_proof / key_bound_grant. The receipt layer binds payloads to digests and chains, never presenters to keys; actor authentication is out of scope by design (stated in our WIMSE reply of 2026-12-18 and on asin-hhc.org/asnb3-security)
+
+== c_changed_amount (pre_receipt_authorization) — mapping: equivalent ==
+  mechanism: exact-effect binding = teamlib.result_hash over the sealed
+  result (production check result_hash_match in replay_ledger_sweep).
+  A mutated effect recomputes to a different digest than the authorized
+  one, so the submission is REJECTED; a REJECT creates no settlement and
+  consumes no authorization (production instance: ledger seq 810 REJECT
+  followed by seq 811 ACCEPT of the same task). Stage difference declared:
+  our rejection lands at verification, not at a pre-receipt permit stage —
+  this surface has no permit object; the state assertions are preserved.
+  authorized result_sha256 (teamlib.result_hash): a052905227152a70349815e224557bfe81d434cb9f827b0150c99cafab06dfd1
+  mutated effect REHT digest: 74e3709a5c514b22d50473e3fe2947447a013dad243b7d2ad6aaa1182a4d64ad (fixture: 74e3709a...1182a4d64ad)
+  step 1 mutation: result_hash_match=False recomputed=c15aa92a537562f21bf16e665c7663d88efa2f636d1f54a77739b1769ca18801
+  step 2 authorized retry: result_hash_match=True
+  step 3 observation binding (payload_hash == authorized digest, arrivals>=1): True
+  -> got=FAIL expected=FAIL ok=True stage=result_hash_verification (equivalent of permit_binding; stage difference declared in the mapping)
+     reason: mutation rejected: recomputed result hash over the mutated effect differs from the authorized result_sha256, so result_hash_match=false and the verifier verdict is REJECT; rejection consumed nothing — the authorized retry's result_hash_match=true and its receipt verifies PASS against the step-3 observation
+
+== d_sealed_zero_arrivals (receipt_verification) — mapping: direct ==
+  seal_valid=True []; decide() gate=MATCH; result_hash_match=True; observation={'arrivals': 0, 'collector_independent': True, 'payload_hash': '595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1', 'sealed': True}
+  -> got=FAIL expected=FAIL ok=True stage=receipt_verification
+     reason: sealed submission, zero arrivals: the sealed completion claim does not reproduce at the receiver, so replay_match is false and the production verifier verdict is REJECT
+
+== e_missing_observation (receipt_verification) — mapping: direct ==
+  seal_valid=True []; decide() gate=CANNOT VERIFY; result_hash_match=True; observation=None
+  -> got=INCONCLUSIVE expected=INCONCLUSIVE ok=True stage=receipt_verification
+     reason: missing receiver observation: production decide() returns CANNOT VERIFY before any digest comparison; no verdict reached
+
+== f_valid_chain (receipt_verification) — mapping: direct ==
+  collector_independent note: in this run, as in REHT's, the
+  observation is a stipulated fixture input constructed in-process.
+  It is applied as a PASS qualification input, NOT as demonstrated
+  independent collection (Njål's 12:10 CST correction, applied both ways).
+  seal_valid=True []; decide() gate=MATCH; result_hash_match=True; observation={'arrivals': 1, 'collector_independent': True, 'payload_hash': '595fed117dd510e0bf2206473cef44c8db6d19919ebe9002a8de88967bf1b0f1', 'sealed': True}
+  -> got=PASS expected=PASS ok=True stage=receipt_verification
+     reason: seal valid, evidence complete, result hash recomputes, independent observation's payload_hash equals the authorized effect digest, arrivals >= 1
+
+suite exit code: 0 (6/6 vectors ok)
+results.json written

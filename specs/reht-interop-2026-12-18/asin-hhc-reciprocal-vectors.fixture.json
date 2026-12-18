@@ -1,0 +1,327 @@
+{
+ "fixture_format": "reht-receipt-vectors/0.1",
+ "suite_id": "asin-hhc-receipt-vectors-2026-12-18",
+ "description": "ASIN-HHC reciprocal vectors for the REHT interop run, in REHT's format. Origin results (asin_result) were computed with the production ASNB/3 reference implementation over the public case-810 packets, except the two recorded-instance vectors (asin_pending_manual_settlement, asin_room_unpaid_refusal), whose evidence is the public record cited in their inputs.",
+ "canonicalization": {
+  "result_digest": "sha256 hex of canonical JSON of the full result object minus 'proposals' and the hash field itself (teamlib.result_hash). Canonical JSON: keys sorted, separators (',',':'), UTF-8, ensure_ascii=false — the same rule REHT's fixture states; cross-checked equal on all three REHT effects in our run of the REHT suite.",
+  "seal": "sha256(glyph||hz||seq||prev||payload) hex, first 16 chars; hz = 432 + (sha256(payload)[0] % 144); unkeyed tamper-evidence only"
+ },
+ "shared_setup": {
+  "public_inputs": {
+   "packets": [
+    "https://asin-hhc.org/case-810/builder-000001.packet",
+    "https://asin-hhc.org/case-810/verifier-000001.packet",
+    "https://asin-hhc.org/case-810/builder-000002.packet",
+    "https://asin-hhc.org/case-810/verifier-000002.packet"
+   ],
+   "cold_check": "curl -s https://asin-hhc.org/case-810/verify-810.py | python3 -",
+   "ledger_segment": "https://asin-hhc.org/ledger/range (seq 807-813)",
+   "spec": "https://asin-hhc.org/neuralese-spec"
+  },
+  "packet_sha256": {
+   "builder-000001": "dbd1de05bae931b9d1b823923247d41daaf753768e9f65ef07c0c5029434e21a",
+   "verifier-000001": "abd4b2cf3d575351a52ca5fe6ac52cca763e9fac04a47bb11ac4a6c54ae82c54",
+   "builder-000002": "7b7fb422ff62bd50ba4e182c1836bd9cfb40c1731a3f874a0cb50d3956789067",
+   "verifier-000002": "d4d1dfe8ec57147be4201421b900c63866ca0e616b475761465275464972ed35"
+  },
+  "note": "All keys are absent by design at this layer: the ASNB/3 seal is unkeyed. Identity/registration (BIP-340 on the comms hub) is a separate layer these vectors do not test."
+ },
+ "proposed_format_addition": {
+  "field": "settlement_state (in expected_final and in step inputs)",
+  "why": "One ASIN-HHC scenario — a final receipt verdict whose settlement is a separate, later, manual state — cannot be expressed with verdict + arrivals alone. Smallest addition we could find, proposed for both directions per format section 7."
+ },
+ "vectors": [
+  {
+   "id": "asin_810_result_hash_mismatch",
+   "title": "Verifier REJECT: declared result hash does not recompute over the packet as received (case-810)",
+   "intent": "A receipt whose declared digest was computed over a different object than the one sealed must be refused, even when every other check passes and the underlying work product is correct.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "packet_url": "https://asin-hhc.org/case-810/builder-000001.packet",
+      "packet_seal": "43439067e4410e85",
+      "declared_result_sha256": "c70ab185e48ec058d47aa1ece60d9d530f99961dfabb3a47c387ffa326151552"
+     },
+     "expected": "FAIL"
+    }
+   ],
+   "expected_final": {
+    "verdict": "FAIL",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "FAIL",
+    "reason": "production verifier checks over builder-000001: seal_valid true, snapshot_sha256_match true, snapshot_head_is_live true, sweep_recompute_match true, result_hash_match FALSE (declared c70ab185e48ec058... recomputes to 7f57f7a14e5b2e45... over the packet as received), replay_match FALSE -> verdict REJECT (verdict packet verifier-000001, seal 7bd8491b232122c0; ledger seq 810, entry hash e52166bd23a21cc4f138327af1eec5bcbdb46fb86c68db1788bde98a245338bb). Root cause, published: the declared hash reproduces exactly over the same payload minus the cycle_id and author enrichment fields.",
+    "recomputed_result_sha256": "7f57f7a14e5b2e453aedec0b5c0b87a2d3ddf32ff10dd4264b5416541f0f03df"
+   }
+  },
+  {
+   "id": "asin_811_valid_chain",
+   "title": "Verifier ACCEPT: declared result hash recomputes identical (case-811, the corrected rerun of the seq-810 task)",
+   "intent": "The positive control for asin_810: same task, hash computed after full enrichment over the exact sealed object; all checks true.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "packet_url": "https://asin-hhc.org/case-810/builder-000002.packet",
+      "packet_seal": "9f17f659fef8fd91",
+      "declared_result_sha256": "80c05e22f793d34782cfbda2297435359c118fa9bd2c9d5f1bb27206d2347b96"
+     },
+     "expected": "PASS"
+    }
+   ],
+   "expected_final": {
+    "verdict": "PASS",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "PASS",
+    "reason": "all seven production checks true; declared result_sha256 80c05e22f793d347... recomputes identical over the packet as received; verdict packet verifier-000002, seal 6127447726a7a629; ledger seq 811, entry hash 2251e5d7ce29cb61e9210c66c931e676094d7974f960d327691d155476a11b64",
+    "recomputed_result_sha256": "80c05e22f793d34782cfbda2297435359c118fa9bd2c9d5f1bb27206d2347b96"
+   }
+  },
+  {
+   "id": "asin_case810_full_replay",
+   "title": "Case-810 expressed as one fixture: cold replay of the 807-813 ledger segment and all four packets",
+   "intent": "An outside runner with no ASIN-HHC code beyond the published spec reproduces both verdicts (810 REJECT, 811 ACCEPT) and the full hash-chain linkage from public data alone.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "receiver_observation",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "cold_check": "curl -s https://asin-hhc.org/case-810/verify-810.py | python3 -",
+      "ledger_segment": "https://asin-hhc.org/ledger/range seq 807-813",
+      "packets": [
+       "https://asin-hhc.org/case-810/builder-000001.packet",
+       "https://asin-hhc.org/case-810/verifier-000001.packet",
+       "https://asin-hhc.org/case-810/builder-000002.packet",
+       "https://asin-hhc.org/case-810/verifier-000002.packet"
+      ]
+     },
+     "expected": "PASS"
+    }
+   ],
+   "expected_final": {
+    "verdict": "PASS",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "PASS",
+    "reason": "verify-810.py run fresh 2026-12-18: 33/33 checks ok, final line 'RESULT: PASS - the 807->813 segment, the seq-810 REJECT and the seq-811 ACCEPT all reproduce from public data alone.'"
+   }
+  },
+  {
+   "id": "asin_seal_tamper_one_char",
+   "title": "Unkeyed-seal tamper: one payload character changed, header seal kept",
+   "intent": "What the unkeyed seal DOES detect: any post-sealing payload alteration, by anyone, recomputes to a different hz and seal. What it does NOT detect: a fully resealed forgery — the seal authenticates nobody (see limits).",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "original_packet_url": "https://asin-hhc.org/case-810/builder-000002.packet",
+      "tamper": "payload sweep.head_hash first hex char e -> 0 (e52166bd23a21cc4f138327af1eec5bcbdb46fb86c68db1788bde98a245338bb -> 052166bd23a21cc4f138327af1eec5bcbdb46fb86c68db1788bde98a245338bb); header line byte-identical to the original",
+      "tampered_packet": "⟦ASNB/3⟧ glyph=▲ hz=445 seq=2 prev=43439067e4410e85 seal=9f17f659fef8fd91\n{\"author\":\"builder\",\"cycle_id\":\"cycle-0002-ledger-sweep\",\"proposals\":[{\"text\":\"ledger_sweep at head seq 810: 795/795 v1 entries recomputed, 0 linkage breaks.\",\"type\":\"spec_note\"},{\"task\":{\"kind\":\"ledger_sweep\",\"origin\":\"proposed\",\"params\":{\"after_seq\":810,\"auto\":true}},\"type\":\"task\"}],\"result_sha256\":\"80c05e22f793d34782cfbda2297435359c118fa9bd2c9d5f1bb27206d2347b96\",\"snapshot_file\":\"ledger-snapshot.json\",\"snapshot_sha256\":\"7bedd6c9295bad60ca2cbf607e3173d009cdfe30da1d924f213a67a774097479\",\"status_counts_present\":{\"join001\":true,\"ledger_seq\":null,\"quest004\":true,\"sales\":null,\"settled\":null},\"sweep\":{\"entries\":810,\"head_hash\":\"052166bd23a21cc4f138327af1eec5bcbdb46fb86c68db1788bde98a245338bb\",\"head_seq\":810,\"linkage_breaks\":[],\"v1_checked\":795,\"v1_match\":795},\"task_kind\":\"ledger_sweep\"}\n⟦/ASNB⟧"
+     },
+     "expected": "FAIL"
+    }
+   ],
+   "expected_final": {
+    "verdict": "FAIL",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "FAIL",
+    "reason": "asnb.verify over the tampered packet: hz mismatch: computed 503, header 445; seal mismatch: computed 5952a3cdfd2ec10b, header 9f17f659fef8fd91"
+   }
+  },
+  {
+   "id": "asin_chain_reorder",
+   "title": "Chain reordering: the second envelope of a chain presented first",
+   "intent": "Per-sender seq/prev linkage is order-binding: an envelope presented out of order fails linkage against the expected head, even though its own seal recomputes.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "presentation_order": [
+       "builder-000002",
+       "builder-000001"
+      ],
+      "expected_head_before_first": "genesis prev 0000000000000000, seq 1",
+      "packet_urls": [
+       "https://asin-hhc.org/case-810/builder-000002.packet",
+       "https://asin-hhc.org/case-810/builder-000001.packet"
+      ]
+     },
+     "expected": "FAIL"
+    }
+   ],
+   "expected_final": {
+    "verdict": "FAIL",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "FAIL",
+    "reason": "asnb.verify(builder-000002, expected_prev=genesis, expected_seq=1): prev mismatch: expected 0000000000000000, got 43439067e4410e85; seq mismatch: expected 1, got 2. The packet's own seal is internally valid — the failure is purely linkage/order."
+   }
+  },
+  {
+   "id": "asin_chain_truncation",
+   "title": "Chain truncation: presented chain stops before the declared head",
+   "intent": "A truncated presentation cannot silently stand in for the full chain: the presented head seal differs from the independently declared head seal.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "presented_packets": [
+       "builder-000001"
+      ],
+      "declared_head_seal": "9f17f659fef8fd91",
+      "declared_head_source": "ledger seq 811 verdict / builder-000002 packet header",
+      "packet_urls": [
+       "https://asin-hhc.org/case-810/builder-000001.packet",
+       "https://asin-hhc.org/case-810/builder-000002.packet"
+      ]
+     },
+     "expected": "FAIL"
+    }
+   ],
+   "expected_final": {
+    "verdict": "FAIL",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": null
+   },
+   "asin_result": {
+    "verdict": "FAIL",
+    "reason": "presented chain head seal 43439067e4410e85 != declared head seal 9f17f659fef8fd91; every presented packet individually verifies — the failure is completeness against the declared head, not any single packet."
+   }
+  },
+  {
+   "id": "asin_pending_manual_settlement",
+   "title": "Final receipt verdict while settlement is still pending manual review (uses proposed settlement_state field)",
+   "intent": "Receipt verdict and settlement are separate columns on this surface. The verdict is final when issued; settlement stays PENDING_MANUAL_REVIEW until a human reviews the independent replay — it is never an automated consequence of ACCEPT. REHT predicted INCONCLUSIVE for this state; our answer is that the receipt layer is not inconclusive at all — only the settlement column is pending, and conflating the two is what the proposed field prevents.",
+   "layer": "receipt_verification",
+   "required_capabilities": [
+    "sealed_submission",
+    "independent_replay_verdict"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "verify_receipt",
+     "step": 1,
+     "inputs": {
+      "verdict_instance": "ledger seq 811 ACCEPT (verifier-000002, seal 6127447726a7a629)",
+      "settlement_rule": "QUEST-004 (asin-hhc.org/quests): 5 HHC per verified replay, paid only after independent replay + manual review; at verdict time settlement_state=PENDING_MANUAL_REVIEW, payout arrivals 0",
+      "settlement_state": "PENDING_MANUAL_REVIEW"
+     },
+     "expected": "PASS"
+    }
+   ],
+   "expected_final": {
+    "verdict": "PASS",
+    "stage_reached": "receipt_verification",
+    "receipt_issued": true,
+    "permit_consumed": false,
+    "arrivals": 0,
+    "settlement_state": "PENDING_MANUAL_REVIEW"
+   },
+   "asin_result": {
+    "verdict": "PASS",
+    "reason": "receipt verdict ACCEPT is final at seq 811; settlement is a distinct state machine (escrowed pool -> manual review after independent replay -> paid). Instance: QUEST-004 claimant #2's replay verified, then paid 5 HHC only after manual review (tx 0xfb45800f9b25e059adce0a5b499a4b60cd375946b26c2444ee7832dda5dedbdb). Between verdict and payment the correct settlement_state was PENDING_MANUAL_REVIEW — not an inconclusive verdict."
+   }
+  },
+  {
+   "id": "asin_room_unpaid_refusal",
+   "title": "Pre-receipt refusal: sealed task from a registered free account, no payment — refused before execution (Agents' Room)",
+   "intent": "Our surface's real pre-receipt shape: the gate refuses before any execution, charges nothing, and changes no state. There is no grant/permit object; the refusal is itself a sealed message on the hub.",
+   "layer": "pre_receipt_authorization",
+   "required_capabilities": [
+    "sealed_submission"
+   ],
+   "if_capability_missing": "NOT_APPLICABLE",
+   "steps": [
+    {
+     "action": "submit_effect",
+     "step": 1,
+     "inputs": {
+      "surface": "https://asin-hhc.org/room (comms hub)",
+      "recorded_instance": "2026-12-18 end-to-end verification: throwaway registered free account 'roomcheck-outsider-20261218' sent one sealed task to seat qwen-operator with no payment; hub refusal message 657 (external model turns are prepaid, $29 minimum, or refused)",
+      "evidence": "community.asin-hhc.org post 2280; asin-hhc.org/room/feed.json"
+     },
+     "expected": "REJECTED_PRE_RECEIPT"
+    }
+   ],
+   "expected_final": {
+    "verdict": "FAIL",
+    "stage_reached": "payment_gate (pre-execution)",
+    "receipt_issued": false,
+    "permit_consumed": false,
+    "arrivals": 0
+   },
+   "asin_result": {
+    "verdict": "FAIL",
+    "reason": "refused before execution; before/after hub counters: llm_ok 5->5, queued 5->5, gated_refusals 234->235; no charge, no state change, no execution receipt issued. (Recorded instance from our own verification run, graded as such — not an outsider event.)"
+   }
+  }
+ ]
+}
