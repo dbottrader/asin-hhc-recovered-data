@@ -41,6 +41,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAILURES = []
+CHECKS = 0
 
 
 # ---------------------------------------------------------------- JCS
@@ -137,6 +138,8 @@ def decide(record, required_evidence):
 # ------------------------------------------------------------ checks
 
 def check(label, ok, detail=""):
+    global CHECKS
+    CHECKS += 1
     print(("  ok   " if ok else "  FAIL ") + label + ((" - " + detail) if detail else ""))
     if not ok:
         FAILURES.append(label)
@@ -200,10 +203,12 @@ def main():
         print()
 
     if FAILURES:
-        print("RESULT: FAIL (%d check(s) failed)" % len(FAILURES))
+        print("RESULT: FAIL (%d of %d check(s) failed)" % (len(FAILURES), CHECKS))
         return 1
-    print("RESULT: PASS - all four vectors produce their expected outcomes "
-          "(MATCH / REFUSAL / CANNOT VERIFY / LATE-CONFIRMATION append-only).")
+    print("RESULT: PASS - %d/%d vectors, %d/%d checks - all vectors produce "
+          "their expected outcomes "
+          "(MATCH / REFUSAL / CANNOT VERIFY / LATE-CONFIRMATION append-only)."
+          % (len(vectors), len(vectors), CHECKS, CHECKS))
     return 0
 
 

@@ -17,7 +17,7 @@ python3 verify_vectors.py
 One command, Python 3 standard library only, no network. Exit 0 and
 a final `RESULT: PASS` line mean every vector produced its expected
 outcome. (Verified locally before this README was written: 4/4
-vectors, 14/14 checks PASS, including a re-run from a clean copy of
+vectors, 16/16 checks PASS, including a re-run from a clean copy of
 this directory.)
 
 ## The rule under test
