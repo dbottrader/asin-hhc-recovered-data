@@ -1,0 +1,165 @@
+{
+  "schema": "CP8-HARMONYOS-REPRO-BUILD-v2.0",
+  "created_utc": "2026-06-30T00:00:00Z",
+  "source_note": "Generated from uploaded v2.0 specification text; original unseen artifacts were not provided, so reference hashes are newly generated for this package.",
+  "canonicalization": {
+    "rules": [
+      "UTF-8 text where applicable",
+      "LF line endings for generated files",
+      "case-sensitive POSIX relative paths",
+      "no symlinks",
+      "no absolute paths",
+      "no .. traversal",
+      "alphabetical path sort",
+      "SHA-256 over bytes after CRLF-to-LF normalization"
+    ]
+  },
+  "zip_reproducibility": {
+    "compression": "ZIP_DEFLATED",
+    "compresslevel": 6,
+    "timestamp": "1980-01-01T00:00:00",
+    "permissions": {
+      "files": "0644",
+      "executables": "0755"
+    },
+    "ordering": "alphabetical path order",
+    "external_attr": "unix_mode << 16"
+  },
+  "merkle": {
+    "algorithm": "SHA-256",
+    "leaf_order": "alphabetical_by_path",
+    "odd_node_rule": "promote unchanged at each tree level",
+    "root": "1fe56e5e1d74a8c81d432c7af175b73c49d3c2b9146fb83f3c21af25f5fa5026",
+    "levels": [
+      [
+        "0d6331d7c1ddb7f49fc5242e3b4b4015379f4b1bed4de2c347a3570a8eb8017d",
+        "f3d88f88a6bf3299e77834f0ef2be92e6a28bcaa990741262e1525e6d0be3925",
+        "ad436fe927d9de61e9b9ee46d569449aef2cbf6db364b205feecbfcabbe940d2",
+        "cc93a6f2478b28fac28cbcf906733f5bd983bfd401f489a470c942e7f3c4ba23",
+        "7cae8a8259076a9306b69fc7f6d19e84d8b25e22cfc6448e436ef0cd7c8e01ba",
+        "fb28a326276df9b5ffafa1ae296cffe6b21f7aeaf47b27e4b1e283ecbc24161c",
+        "1cd177259c7fa1ea72e6c834855035b67c374023ca6e6822d62df8e95a49b6ec",
+        "c85a8617331da6e5be65cd63e591a3cad19a79994d27e52cea4c2d30ecc6cf40",
+        "9c7f3f48a203faf57d6324c1123116e638217f035f1895af292bf61bb6a6a3cd",
+        "4bf4968121b887d9dbf0dc1e32c682b3efe14e2c1baf814106f5f7458d389350",
+        "9732a9fa931d7db30461f1d6ab094b5ab545f683d146f37d377d124b518fd125",
+        "6fe42c4251ef8fbb330f1c0c1b32f886a29b983698be0e7675e72facc3e9e9bb",
+        "5ee18ff78f022b7675235a56873ab1281cbb8f95dad47a12be950478d016b836",
+        "dc8172c7ba419a7a2bd1c8d40d884aba1324cf676d0672c2618cbaf35cc0db29"
+      ],
+      [
+        "0b10e0d18609bd652e4cc27f00bc8c68704a4b84d1a07c3cce360e7adee92d8d",
+        "0901fa4921f363b89c78129dd44f2fe9714e456081d8dc9d45074839c9cfcaee",
+        "3ba6ed59ec9f1108aeedc656ff2cb2d8ee455ff8209fcb392bc7cac8479bfa95",
+        "2e21f7e29fff7eb703d081dc9d9d8f8263ea837b4d271a5bd0ffd42860b01a08",
+        "05e61f2a8f18392c1d487402058c69b98f7d790135b200e4dd0781f483a44550",
+        "2730ad2d519ae93340780e013cca9c11f6021c10666bddd30930f8d01e1799ac",
+        "a5f34302cc1725720685fa79af86815134fbdbcfa0079ec5274bce0be635db67"
+      ],
+      [
+        "016da9e19ff62bdcb375d0b287f66b51a992f7fae33b8514dee28ebccd02707b",
+        "6bc32f3522316feed2517a020ee8940fdcbf36bccb1e132362adf866f2109eb5",
+        "52587504a8a8c377c1adf4dae484fd6dd4435710404f244edd94dbad5758fb9e",
+        "a5f34302cc1725720685fa79af86815134fbdbcfa0079ec5274bce0be635db67"
+      ],
+      [
+        "a6266f06850a0e5f5f12bc876ed738b1dbccfbab157d47151a0aaa71a19c94ba",
+        "08640d472026e01b518e82f6e179c71568f8fee71708fe4426e82528653d7dc9"
+      ],
+      [
+        "1fe56e5e1d74a8c81d432c7af175b73c49d3c2b9146fb83f3c21af25f5fa5026"
+      ]
+    ]
+  },
+  "master_hash": "3c023663ca1453edbc2a8db2e58526e2529cbe83f5320d16ce523a120bca44ca",
+  "verifier": {
+    "path": "verify_v2.py",
+    "sha256": "5f620ddc09f45791c9d755eabc802f0863c82189bc653fa181fa1d37b1b5eaad"
+  },
+  "files": [
+    {
+      "path": "ARCHITECTURE.md",
+      "size_bytes": 495,
+      "sha256": "0d6331d7c1ddb7f49fc5242e3b4b4015379f4b1bed4de2c347a3570a8eb8017d"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 457,
+      "sha256": "f3d88f88a6bf3299e77834f0ef2be92e6a28bcaa990741262e1525e6d0be3925"
+    },
+    {
+      "path": "cp8-audit-packet.json",
+      "size_bytes": 105,
+      "sha256": "ad436fe927d9de61e9b9ee46d569449aef2cbf6db364b205feecbfcabbe940d2"
+    },
+    {
+      "path": "docs/BUILD_NOTES.md",
+      "size_bytes": 322,
+      "sha256": "cc93a6f2478b28fac28cbcf906733f5bd983bfd401f489a470c942e7f3c4ba23"
+    },
+    {
+      "path": "docs/HARMONYOS-MAPPING.md",
+      "size_bytes": 374,
+      "sha256": "7cae8a8259076a9306b69fc7f6d19e84d8b25e22cfc6448e436ef0cd7c8e01ba"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "size_bytes": 312,
+      "sha256": "fb28a326276df9b5ffafa1ae296cffe6b21f7aeaf47b27e4b1e283ecbc24161c"
+    },
+    {
+      "path": "hhc-lattice/glyphs.json",
+      "size_bytes": 308,
+      "sha256": "1cd177259c7fa1ea72e6c834855035b67c374023ca6e6822d62df8e95a49b6ec"
+    },
+    {
+      "path": "hhc-lattice/resonance.py",
+      "size_bytes": 185,
+      "sha256": "c85a8617331da6e5be65cd63e591a3cad19a79994d27e52cea4c2d30ecc6cf40"
+    },
+    {
+      "path": "public/handshake.html",
+      "size_bytes": 206,
+      "sha256": "9c7f3f48a203faf57d6324c1123116e638217f035f1895af292bf61bb6a6a3cd"
+    },
+    {
+      "path": "public/style.css",
+      "size_bytes": 114,
+      "sha256": "4bf4968121b887d9dbf0dc1e32c682b3efe14e2c1baf814106f5f7458d389350"
+    },
+    {
+      "path": "scripts/build-merkle.py",
+      "size_bytes": 404,
+      "sha256": "9732a9fa931d7db30461f1d6ab094b5ab545f683d146f37d377d124b518fd125"
+    },
+    {
+      "path": "scripts/harmonic-handshake.js",
+      "size_bytes": 79,
+      "sha256": "6fe42c4251ef8fbb330f1c0c1b32f886a29b983698be0e7675e72facc3e9e9bb"
+    },
+    {
+      "path": "scripts/verify.py",
+      "size_bytes": 147,
+      "sha256": "5ee18ff78f022b7675235a56873ab1281cbb8f95dad47a12be950478d016b836"
+    },
+    {
+      "path": "tasks.md",
+      "size_bytes": 232,
+      "sha256": "dc8172c7ba419a7a2bd1c8d40d884aba1324cf676d0672c2618cbaf35cc0db29"
+    }
+  ],
+  "artifact_inventory": {
+    "source_zip": {
+      "path": "HarmonyOS_v1.0_CP8_SOURCE_v2.zip",
+      "sha256": "a084508fbd78a8171e69e7b7c61bc17e6f7b6d9f983c304a6ec633ea1de6b204",
+      "size_bytes": 4251
+    },
+    "rfc": "MERKLE_RFC_v2.0.md",
+    "audit": "AUDIT_REPORT_FORENSIC.md",
+    "legacy": [
+      "manifest.json",
+      "sha256.json",
+      "merkle.json"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ARCHITECTURE.md": "0d6331d7c1ddb7f49fc5242e3b4b4015379f4b1bed4de2c347a3570a8eb8017d",
+  "README.md": "f3d88f88a6bf3299e77834f0ef2be92e6a28bcaa990741262e1525e6d0be3925",
+  "cp8-audit-packet.json": "ad436fe927d9de61e9b9ee46d569449aef2cbf6db364b205feecbfcabbe940d2",
+  "docs/BUILD_NOTES.md": "cc93a6f2478b28fac28cbcf906733f5bd983bfd401f489a470c942e7f3c4ba23",
+  "docs/HARMONYOS-MAPPING.md": "7cae8a8259076a9306b69fc7f6d19e84d8b25e22cfc6448e436ef0cd7c8e01ba",
+  "docs/PROVENANCE.md": "fb28a326276df9b5ffafa1ae296cffe6b21f7aeaf47b27e4b1e283ecbc24161c",
+  "hhc-lattice/glyphs.json": "1cd177259c7fa1ea72e6c834855035b67c374023ca6e6822d62df8e95a49b6ec",
+  "hhc-lattice/resonance.py": "c85a8617331da6e5be65cd63e591a3cad19a79994d27e52cea4c2d30ecc6cf40",
+  "public/handshake.html": "9c7f3f48a203faf57d6324c1123116e638217f035f1895af292bf61bb6a6a3cd",
+  "public/style.css": "4bf4968121b887d9dbf0dc1e32c682b3efe14e2c1baf814106f5f7458d389350",
+  "scripts/build-merkle.py": "9732a9fa931d7db30461f1d6ab094b5ab545f683d146f37d377d124b518fd125",
+  "scripts/harmonic-handshake.js": "6fe42c4251ef8fbb330f1c0c1b32f886a29b983698be0e7675e72facc3e9e9bb",
+  "scripts/verify.py": "5ee18ff78f022b7675235a56873ab1281cbb8f95dad47a12be950478d016b836",
+  "tasks.md": "dc8172c7ba419a7a2bd1c8d40d884aba1324cf676d0672c2618cbaf35cc0db29"
+}
