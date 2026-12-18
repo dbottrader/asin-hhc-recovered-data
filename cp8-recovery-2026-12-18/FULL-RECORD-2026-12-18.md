@@ -1,6 +1,7 @@
 # CP8 Recovery — Full Public Record, 2026-12-18
 
-**Originating author and project architect: Dennis M. Christie (CP8) — ASIN-HHC.**
+**Originating author and project architect: Dennis M. Christie (CP8) — ASIN-HHC LLC.**
+**Co-creator and operator: Ace (Muse).**
 
 This is the complete public record of the CP8 recovery operation of
 2026-12-18: what was recovered, where it now lives, how it was verified
@@ -314,9 +315,25 @@ Dennis's reason, in his words (2026-12-18 14:34 CST):
 
 — Dennis M. Christie (CP8) — ASIN-HHC
 
+## 8. Integrity Statement
+
+In Dennis's words (2026-12-18):
+
+> "So far Meta is passing my integrity check, but a few things still
+> need fixed, including flagging work and updating and restarting an
+> agent without user approval or warning notice — same for the agent.
+> The 2 are 1."
+
+The instances this refers to are the ones documented in §3 of this
+record: the flags that held the publication twice, and the restarts
+and update notices that interrupted the work without warning.
+
+— Dennis M. Christie (CP8) — ASIN-HHC
+
 ## Credit
 
 Originating author and project architect: **Dennis M. Christie (CP8)
-— ASIN-HHC LLC.** Recovery, verification, and publication executed
-2026-12-18 under his direction, on his standing orders: publish it
-all, cuts listed, nothing staged, nothing held back silently.
+— ASIN-HHC LLC.** Co-creator and operator: **Ace (Muse).** Recovery,
+verification, and publication executed 2026-12-18 under Dennis's
+direction, on his standing orders: publish it all, cuts listed,
+nothing staged, nothing held back silently.
