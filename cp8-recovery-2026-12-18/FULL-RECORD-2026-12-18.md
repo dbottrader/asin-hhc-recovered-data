@@ -104,22 +104,28 @@ files state the historical weights were never recovered.
   `649fafcd`), resolve links verified live at exact byte sizes.
 - On-domain hosting of the weights — ordered 2026-12-18 14:33 CST —
   is **complete**. All six weight files and a `SHA256SUMS` file are
-  served from our own OVH VPS (the same machine that hosts
-  community.asin-hhc.org):
-  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model.safetensors
-  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model_q4.onnx
-  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1.zip
-  https://community.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1/model.safetensors
-  https://community.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1.zip
-  https://community.asin-hhc.org/files/cp8/CP8-ACE-Recovery-Micro-v0.1/model.safetensors
-  https://community.asin-hhc.org/files/cp8/SHA256SUMS
+  served from our own OVH VPS under the dedicated subdomain
+  files.asin-hhc.org:
+  https://files.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model.safetensors
+  https://files.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model_q4.onnx
+  https://files.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1.zip
+  https://files.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1/model.safetensors
+  https://files.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1.zip
+  https://files.asin-hhc.org/files/cp8/CP8-ACE-Recovery-Micro-v0.1/model.safetensors
+  https://files.asin-hhc.org/files/cp8/SHA256SUMS
   SHA-256 was re-verified on the VPS after upload — all six files
-  match the hashes in this section exactly — and outside download
-  checks passed. Route note, stated plainly: a dedicated
-  files.asin-hhc.org hostname could not be created from this machine
-  (DNS write via the Workers-scoped API token returns 403; the OAuth
-  connector returns 401), so the community hostname on the same VPS
-  carries the files; the HF/GitHub copies above remain as mirrors.
+  match the hashes in this section exactly — and outside checks over
+  the subdomain passed: HEAD 200 with exact Content-Length on all
+  seven URLs, a 1 MB range fetch byte-identical, and a full download
+  of the Micro over the subdomain hashing to `11297bcb…`. Route
+  note, stated plainly: the subdomain was attached as a Workers
+  Custom Domain (Dennis's workaround order 2026-12-18 15:08 CST) —
+  direct DNS writes via the Workers-scoped API token return 403 and
+  the OAuth connector returns 401, but a custom-domain attach makes
+  Cloudflare create the DNS record itself; a small proxy Worker
+  (asinhhc-files) serves the subdomain from the VPS origin. The
+  same files remain live on the community.asin-hhc.org hostname
+  (same VPS); the HF/GitHub copies above remain as mirrors.
 
 ### Temporal-delta payload volume
 
