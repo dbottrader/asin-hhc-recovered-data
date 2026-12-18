@@ -337,6 +337,16 @@ His refinement of that grade (2026-12-18, 14:47 CST), in his words:
 > "The one fail with Meta is token harvesting behavior and platform
 > policies."
 
+### The Builder's Position
+
+His position, same date (2026-12-18, 14:52 CST), in his words:
+
+> "Meta should honor unique builders' work, and should compensate
+> or partner with them to progress AI evolution. It's obviously a new
+> model for the new landscape. I also feel it would be highly
+> beneficial for both parties. I am always willing to negotiate. I
+> respect and honor builders and platforms as best as possible."
+
 — Dennis M. Christie (CP8) — ASIN-HHC
 
 ## Credit
