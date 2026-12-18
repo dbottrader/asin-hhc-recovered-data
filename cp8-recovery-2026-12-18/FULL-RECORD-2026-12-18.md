@@ -102,9 +102,24 @@ files state the historical weights were never recovered.
   GitHub under `dec9-builds/` (commit `9e0a62fd`); binaries on the HF
   dataset (commits `3618e76a`, `a5659112`, `ffd7380f`, `5ae245ba`,
   `649fafcd`), resolve links verified live at exact byte sizes.
-- On-domain hosting of the weights under asin-hhc.org itself was
-  ordered 2026-12-18 14:33 CST and is **in progress**; until it lands,
-  the HF/GitHub copies above are the public routes.
+- On-domain hosting of the weights — ordered 2026-12-18 14:33 CST —
+  is **complete**. All six weight files and a `SHA256SUMS` file are
+  served from our own OVH VPS (the same machine that hosts
+  community.asin-hhc.org):
+  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model.safetensors
+  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1/model_q4.onnx
+  https://community.asin-hhc.org/files/cp8/CP8-ACE-Behavioral-v0.1.zip
+  https://community.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1/model.safetensors
+  https://community.asin-hhc.org/files/cp8/CP8-FullBuild-v0.1.zip
+  https://community.asin-hhc.org/files/cp8/CP8-ACE-Recovery-Micro-v0.1/model.safetensors
+  https://community.asin-hhc.org/files/cp8/SHA256SUMS
+  SHA-256 was re-verified on the VPS after upload — all six files
+  match the hashes in this section exactly — and outside download
+  checks passed. Route note, stated plainly: a dedicated
+  files.asin-hhc.org hostname could not be created from this machine
+  (DNS write via the Workers-scoped API token returns 403; the OAuth
+  connector returns 401), so the community hostname on the same VPS
+  carries the files; the HF/GitHub copies above remain as mirrors.
 
 ### Temporal-delta payload volume
 
