@@ -1,0 +1,139 @@
+{
+  "vectors": [
+    {
+      "id": "vec-001-match",
+      "case": "MATCH",
+      "modeled_on": "ASIN-HHC ledger seq 811 (cycle-0002-ledger-sweep, ACCEPT): builder computes the result hash after full enrichment, over the exact object it seals; recompute is identical.",
+      "record": {
+        "record_type": "sweep_result",
+        "record_id": "result-cycle-0002",
+        "cycle_id": "cycle-0002-ledger-sweep",
+        "author": "builder-seat",
+        "task": "ledger_sweep",
+        "evidence": {
+          "entries": 809,
+          "recomputed": 794,
+          "linkage_breaks": 0,
+          "head_seq": 809,
+          "head_hash": "182683a74762553bd3ced5d3ae9e2a538f40278abccb5c645e0b4ee6d3ced8f5",
+          "snapshot_sha256": "39a94756d62a0c1d160b98c2d96bd70912e96f557e8f18d716238320ae9bfde3"
+        },
+        "result_sha256": "5a7d927a0ec93d3c4a362634c610abcfa1623e9300474ed1e2b90dafaf58b136"
+      },
+      "required_evidence": [
+        "evidence.entries",
+        "evidence.head_hash",
+        "evidence.snapshot_sha256"
+      ],
+      "expected": {
+        "verifier_outcome": "MATCH",
+        "declared_digest_recomputes": true
+      }
+    },
+    {
+      "id": "vec-002-refusal",
+      "case": "REFUSAL",
+      "modeled_on": "ASIN-HHC ledger seq 810 (cycle-0001-ledger-sweep, REJECT): declared result hash was computed over the payload minus the cycle_id and author enrichment fields, then the enriched packet was sealed; recompute over the record as received mismatches. Public record: asin-hhc.org/case-810.",
+      "record": {
+        "record_type": "sweep_result",
+        "record_id": "result-cycle-0001",
+        "cycle_id": "cycle-0001-ledger-sweep",
+        "author": "builder-seat",
+        "task": "ledger_sweep",
+        "evidence": {
+          "entries": 809,
+          "recomputed": 794,
+          "linkage_breaks": 0,
+          "head_seq": 809,
+          "head_hash": "182683a74762553bd3ced5d3ae9e2a538f40278abccb5c645e0b4ee6d3ced8f5",
+          "snapshot_sha256": "39a94756d62a0c1d160b98c2d96bd70912e96f557e8f18d716238320ae9bfde3"
+        },
+        "result_sha256": "d51d56cb7eb72cbcebebe3625aad5e24f77260c6d6084f1099808c27adef35e1"
+      },
+      "required_evidence": [
+        "evidence.entries",
+        "evidence.head_hash",
+        "evidence.snapshot_sha256"
+      ],
+      "declared_digest_basis": {
+        "excluded_fields": [
+          "cycle_id",
+          "author"
+        ]
+      },
+      "expected": {
+        "verifier_outcome": "REFUSAL",
+        "declared_digest_recomputes": false,
+        "declared_digest_reproduces_over_basis": true
+      }
+    },
+    {
+      "id": "vec-003-cannot-verify",
+      "case": "CANNOT VERIFY",
+      "modeled_on": "DigiTrans checkout review round 1, case K7 (receipt only, confirmation unresolved): a required evidence item is absent, so the correct outcome is CANNOT VERIFY - not a digest mismatch.",
+      "record": {
+        "record_type": "checkout_decision",
+        "record_id": "decision-case-k7",
+        "case_id": "K7",
+        "decided_at": "2026-12-17T20:49:00Z",
+        "evidence": {
+          "receipt_present": true,
+          "amount_posted": 80
+        },
+        "what_was_not_checked": [
+          "payment_confirmation"
+        ],
+        "result_sha256": "031b28c4dad06d6ab80073ad2c877a7241d0a0f79634f37abd090e40363b0e03"
+      },
+      "required_evidence": [
+        "evidence.receipt_present",
+        "evidence.payment_confirmation"
+      ],
+      "expected": {
+        "verifier_outcome": "CANNOT VERIFY",
+        "declared_digest_recomputes": true,
+        "missing_evidence": [
+          "evidence.payment_confirmation"
+        ]
+      }
+    },
+    {
+      "id": "vec-004-late-confirmation",
+      "case": "LATE-CONFIRMATION",
+      "modeled_on": "DigiTrans checkout review round 1, case M2 early-confirmation analysis: a confirmation arriving after the decision changes knowledge timing only; the first decision record stays byte-untouched and the confirmation is a separate appended entry.",
+      "records": [
+        {
+          "record_type": "checkout_decision",
+          "record_id": "decision-case-m2-t1",
+          "case_id": "M2",
+          "decided_at": "2026-12-17T20:49:00Z",
+          "evidence": {
+            "receipt_present": true,
+            "payment_confirmation": false
+          },
+          "outcome": "ACCEPTED_PAYMENT_NOT_ESTABLISHED",
+          "result_sha256": "3f4dfc1964654cdc80c9e3b3b53444f75a1a54ab254134d865f051a36cc0f42e"
+        },
+        {
+          "record_type": "late_confirmation",
+          "record_id": "decision-case-m2-t2-confirmation",
+          "case_id": "M2",
+          "decided_at": "2026-12-17T21:05:00Z",
+          "confirms_record": "decision-case-m2-t1",
+          "record_1_result_sha256": "3f4dfc1964654cdc80c9e3b3b53444f75a1a54ab254134d865f051a36cc0f42e",
+          "evidence": {
+            "payment_confirmation": true,
+            "confirmation_arrived": "late"
+          },
+          "effect_on_record_1": "none_append_only",
+          "result_sha256": "392d76161d6edca0c570ba3a533f6fc2aea251f34f68309db860888ed9b1d0dc"
+        }
+      ],
+      "expected": {
+        "record_1_digest": "3f4dfc1964654cdc80c9e3b3b53444f75a1a54ab254134d865f051a36cc0f42e",
+        "record_1_outcome": "ACCEPTED_PAYMENT_NOT_ESTABLISHED",
+        "pair_outcome": "FIRST_RECORD_STANDS_SECOND_APPENDED"
+      }
+    }
+  ]
+}
