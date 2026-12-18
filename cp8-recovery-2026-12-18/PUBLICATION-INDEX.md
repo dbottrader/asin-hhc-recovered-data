@@ -104,6 +104,33 @@ and runlab folders:
   state and full training logs; raw attention tensors / activation
   traces from the claimed emergence run.
 
+## Also recovered: two reconstructions from thread-embedded copies
+
+- **Temporal delta rebuilt** (`temporal-delta-rebuilt/` in this
+  directory; launch zip hosted in the dataset as
+  `harmonyos_launch.zip`, 3,244 B, SHA-256
+  `a399a3c1d6a0977ea04e444aafc4cc93f7fa5d01d96be57065017c88037c72ad`):
+  the HarmonyOS launch package rebuilt from code extracted out of the
+  "Temporal delta calculation" ChatGPT thread, builder source included
+  for provenance. **Grading: reconstructed from chat-embedded code;
+  the rebuilt cycle006 manifest hash does NOT match the thread's
+  recorded `56b45c0d…` value — bit-for-bit reproduction not
+  established.** See its `RECONSTRUCTION.md` (builder SHA-256
+  `ae0785a7bad0b974974eae1537121bdb7b55b6bf9c404e2652300db5d6f434d4`;
+  rebuilt manifest SHA-256
+  `51344eb2b300fcbfee2e88c4aebf7934c0e803f2c7fd624b30548bb8ea9d528a`).
+- **Contract seal reconstruction** (`seal-reconstruction/` in this
+  directory): the `ASIN_HHC_Contract_Seal_2025-10-30` content recovered
+  from 75 thread-embedded copies (2 variants), plus the HHC.sol
+  reconstruction and hash matrices. **Grading: content attested, bytes
+  not reproduced — the claimed `2ebfdf0e…` value is, per the threads
+  themselves, the checksum of HHC.sol carried as a field inside the
+  seal; no tested byte-form of the seal or of either embedded HHC.sol
+  version reproduces it.** See `SEAL-RECONSTRUCTION.md` (SHA-256
+  `b75ced069f0c1b84516065613041a4cc0e55647fd3c2439651161940f835eac9`;
+  reconstructed HHC.sol SHA-256
+  `8e47f53fe72dd8a3744318a2343d917c0a379a9627f2c2298b19dc9f56227cc5`).
+
 ## Related builds located by the 124M hunt (2026-12-18)
 
 Two December 9, 2026 builds were located on our disk, hash-verified by

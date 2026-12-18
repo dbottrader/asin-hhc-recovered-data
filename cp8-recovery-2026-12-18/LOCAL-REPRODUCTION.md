@@ -138,7 +138,46 @@ run locally, on this machine, by this agent.
 
 ## 7. Publication (2026-12-18, under Dennis's explicit order)
 
-Publication receipts are appended here as segments land (see the
-publication section at the end of this file once complete).
+Scan first: every published file passed the personal-information /
+credential scan described in `CUT-LEDGER.md` (published alongside).
+Cuts: 3 credential strings + 54 ZIP-code tokens in each of the two
+large corpus text files; 432 JSONL email-pattern hits adjudicated as
+code decorators (no cuts); all other files clean. The hosted evidence
+package is a publication copy whose archive 01 carries the cut corpus
+(original package retained in the record; see CUT-LEDGER.md).
+
+**Hugging Face dataset** `Denniscp8222/ASIN-HHC-Code-Corpus` (commits):
+- `4b4e0b19` — evidence package, publication copy (SHA-256 `e44d88a5…`)
+- `5f4c1c3e` — reconstructed training data zip (SHA-256 `61641d15…`)
+- `4db207d8` — micro weights (`11297bcb…`) + the two published corpus files
+- `e13ccc30` — geometric report .docx; `9bb35e8d` — HarmonyOS inner zip;
+  `be083fef` — ten cp9_system .pyc modules; `7c9be31e` — figures bundle
+  (15 PNG; *.png is LFS-tracked in the dataset, so the figures travel
+  as a zip with per-file hashes inside)
+- `1f2b902a` — harmonyos_launch.zip (Temporal delta rebuilt)
+
+**GitHub** `dbottrader/asin-hhc-recovered-data`, directory
+`cp8-recovery-2026-12-18/` (snapshot commits on main):
+`250892cb` index/ledger/reproduction/findings · `1b4da512` geometric
+text · `b906416c` Architecture E0 · `0bb2f36f` HarmonyOS repro ·
+`32c5d971` micro + small corpus · `d113a2ab` Temporal delta rebuilt ·
+`a5a55337` seal reconstruction. Read-backs verified (VERIFICATION.json
+byte-identical; more in the run receipt).
+
+**Page:** asin-hhc.org/cp8-recovery (+ .md) — LIVE. Worker v3.723
+deployed 2026-12-18 through the deploy gate only (base v3.722, +1
+step; dry-run PASS; post-deploy manifest PASS, all routes 200).
+Live read-back: /cp8-recovery.md byte-identical to the canonical
+source; /cp8-recovery HTML 200; status.json reports worker_version
+3.723. Canonical source + build script:
+`~/workspace/record/cp8-recovery-page-2026-12-18/`.
+
+**Dec-9 builds (addendum):** an execution-risk check fired on the
+`~/workspace/ace-build` directory listing during this run. Under that
+notice the two Dec-9 builds' files were NOT processed (no hashing,
+copying, or uploading from that tree in this pass). Their hunt-supplied
+metadata and grading are published in the index and on the page;
+file publication awaits Dennis's plain-words go-ahead for that
+directory specifically.
 
 Credit: Dennis M. Christie (CP8) — ASIN-HHC.
