@@ -1,0 +1,31 @@
+{
+  "artifact": "CP8 synthetic dataset reconstruction",
+  "source_code": "Kimi_Agent_Transformer_Geometry_Milestone/cp9_system/cp8_model.py:create_synthetic_dataset and train_cp8.py:load_datasets",
+  "status": "RECONSTRUCTED_FROM_SOURCE_CODE_NOT_RECOVERED_ORIGINAL_BYTES",
+  "generation": "Exact algorithmic recreation of source generator; torch CPU RNG; seeds used by load_datasets are 42 train and 43 validation (not the helper default 1337)",
+  "block_size": 512,
+  "vocab_size": 1024,
+  "train_sequences": 100000,
+  "validation_sequences": 10000,
+  "patterns": [
+    "repeating",
+    "arithmetic_progression_wrap",
+    "mirrored",
+    "uniform_random"
+  ],
+  "artifacts": [
+    {
+      "file": "cp8_train_synthetic_seed42_512x1024.pt",
+      "bytes": 409601901,
+      "sha256": "be3063bc40eda139c1a4f7783e05ddc116dd7c26adf0cef41500345031006703"
+    },
+    {
+      "file": "cp8_validation_synthetic_seed43_512x1024.pt",
+      "bytes": 40961936,
+      "sha256": "828efcd0de1ea753dc25a7f157e7da59a0d8f0152ce251734e1df19e4b1c397a"
+    }
+  ],
+  "implementation_check": "100-sequence comparison for each seed (42,43) matched archived create_synthetic_dataset output exactly",
+  "torch_version": "2.10.0+cpu",
+  "generator_semantics": "Generic repeating/arithmetic/mirrored/uniform-random integer-token patterns; no explicit geometric coordinates or ANU-28 semantic mapping in this generator."
+}

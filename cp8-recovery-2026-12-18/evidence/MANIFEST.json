@@ -1,0 +1,31 @@
+{
+  "artifact": "CP8_RECOVERED_EVIDENCE_2026-12-18",
+  "status": "RECOVERED_ARCHIVES_AND_REPRODUCIBLE_MICRO_CHECKPOINT; HISTORICAL_124M_CHECKPOINT_NOT_FOUND",
+  "files": [
+    {
+      "name": "01_ACE_ASIN_HHC_CP8_RECOVERY_20260726.zip",
+      "bytes": 73302531,
+      "sha256": "89b62fd8e33c58de40a8e8c569e26b71b53b9f761b303915bb41822fe9b45b05"
+    },
+    {
+      "name": "02_Kimi_Agent_Transformer_Geometry_Milestone.zip",
+      "bytes": 7302862,
+      "sha256": "32062e1e4e1c46c63d9bb09285a42770731b2b1aa8976f98670b7ae248ddb1d8"
+    },
+    {
+      "name": "03_ASIN_HHC_CP8_Architecture_E0.zip",
+      "bytes": 10006,
+      "sha256": "2cfae9a9f1dae856a36b129c99e560b46b55c24b38162b91b1e8159602277f8f"
+    },
+    {
+      "name": "04_CP8_HARMONYOS_REPRO_BUILD_v2_0_HANDOFF.zip",
+      "bytes": 18900,
+      "sha256": "e3cfa789242757487f2143e963a089a9c52f75896398a7b605470068c456f99d"
+    },
+    {
+      "name": "RECOVERY_FINDINGS.md",
+      "bytes": 6778,
+      "sha256": "ef1360dec8d577ae4889affa7fd6f7348bd6bc12e4fb44ae65079f1fb67e2a73"
+    }
+  ]
+}
