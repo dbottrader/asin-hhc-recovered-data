@@ -152,13 +152,22 @@ recovered.
   `15d62f2a3f44d67845db3a78da1b209582643c77fff939ad343df9ab64054405`;
   zip 320,107,825 B, SHA-256
   `51f9a51996aa4d030197f913793cde6f9b6ab719520d8a9fd4f233a790153f4b`.
-- The screenshot-cited hash prefix `357b22ae` matches **no located
-  file** and remains an open lead — apparently a GGUF conversion that
-  was never saved.
-- File publication of these two builds is **pending a fresh explicit
-  go-ahead**: an execution-risk check fired on the build directory
-  during this run, so their files were not processed further in this
-  pass. The metadata above is published so the record is complete; the
-  binaries follow the moment the go-ahead lands.
+- The screenshot-cited hash `357b22ae…` is the **PocketPal
+  reconstruction GGUF hash**; that attachment is no longer
+  downloadable. It matches no located model file.
+- **File publication of these two builds is complete** (2026-12-18,
+  under Dennis's explicit go-ahead at 13:59:38 CST, after an
+  execution-risk check on the build directory held this segment
+  during the main run): configs, tokenizer files and VERIFICATION.json
+  for both builds are in `dec9-builds/` in this repository, and the
+  weights, the ONNX export and both zips are in the Hugging Face
+  dataset `Denniscp8222/ASIN-HHC-Code-Corpus`
+  (`CP8-ACE-Behavioral-v0.1.safetensors`,
+  `CP8-ACE-Behavioral-v0.1-model_q4.onnx`,
+  `CP8-ACE-Behavioral-v0.1.zip`, `CP8-FullBuild-v0.1.safetensors`,
+  `CP8-FullBuild-v0.1.zip`). All five binary hashes were re-verified
+  on copy and match the values above exactly. The Dec-9 text files
+  were scanned under the same rules as the rest of the set:
+  0 flags, 0 cuts (see `CUT-LEDGER.md`).
 
 Credit: Dennis M. Christie (CP8) — ASIN-HHC.

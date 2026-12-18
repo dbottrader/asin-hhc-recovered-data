@@ -1,0 +1,9 @@
+{
+ "version": "v2.0-bpe-constructed-2026-12-09",
+ "vocab_sha256": "3619d48af1cc51c324200b2cf0fa20d74d60591d94c595f972220216b3b6f2cc",
+ "vocab_size": 1024,
+ "merges": 764,
+ "roundtrip_all_pass": true,
+ "tokens_per_1000_chars_sample": 908.2,
+ "note": "sample = first 100k corpus chars -> 90,824 tokens (0.908 tokens/char)"
+}

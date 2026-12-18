@@ -72,3 +72,34 @@ copy built the same way. Archives 02, 03 and 04 are byte-identical
 everywhere they appear.
 
 Credit: Dennis M. Christie (CP8) — ASIN-HHC.
+
+## Dec-9 builds segment (added 2026-12-18, Dennis go-ahead 13:59:38 CST)
+
+The two Dec-9 builds (CP8-ACE-Behavioral-v0.1, CP8-FullBuild-v0.1) were
+held during the main run by an execution-risk check on the build
+directory and published after Dennis's explicit go-ahead naming
+`~/workspace/ace-build`. The same scan ran on every text file in this
+segment before publication: both builds' configs, generation configs,
+tokenizer configs, tokenizer files (`tokenizer.json`,
+`cp8_tokenizer.json`, `cp8_tokenizer.py`), `TOKENIZER_BUILD.json`,
+both `VERIFICATION.json` files and both `README.md` files — **0 flags,
+0 cuts**. The two `model.safetensors` headers (JSON metadata) also
+scanned clean.
+
+## Adjudicated, no cuts (Dec-9 binaries)
+
+- `CP8-ACE-Behavioral-v0.1` `model.safetensors` (SHA-256
+  `80306de5a8e1c660a9cea0cb012f9106940d233835df68bbf69a57dea857f737`),
+  `onnx/model_q4.onnx` (SHA-256
+  `50c7c82dd8aa32d9c3dc98828881354f27caea83ad1a4572b930ca7a39026d16`),
+  and `CP8-ACE-Behavioral-v0.1.zip` (SHA-256
+  `08f7c94b543e7077e53afb87e3e85dcd473921ea8b9056af264b56c05e98e437`);
+  `CP8-FullBuild-v0.1` `model.safetensors` (SHA-256
+  `15d62f2a3f44d67845db3a78da1b209582643c77fff939ad343df9ab64054405`)
+  and `CP8-FullBuild-v0.1.zip` (SHA-256
+  `51f9a51996aa4d030197f913793cde6f9b6ab719520d8a9fd4f233a790153f4b`)
+  are binary tensor/archive data, published byte-identical under their
+  verified SHA-256 hashes, under the same binary adjudication as the
+  micro weights above: any byte edit would falsify the verified
+  hashes, which stand as published. All five hashes were re-verified
+  on copy from the build directory on 2026-12-18 and match exactly.
