@@ -1,0 +1,23 @@
+# Source 2 — CP8_ACE_Cross_Examination_Report_2026-08-26.md — Aug 26, 2026
+
+**Source:** ChatGPT Library file, 2026-08-26 (also Aug 13 versions and a
+.sha256.txt exist in Library; the hash file was not opened, so no hash
+value is reported here).
+**URL:** https://chatgpt.com/library/file/libfile_7853aba5da5481919e4c634bffaee079
+**Recovered:** Live-account pass 1, 2026-12-18 (browser extraction from the
+builder's signed-in ChatGPT account; read-only).
+**Window:** In window (late 2025 → September 2026).
+
+Verbatim header (RECEIPT — file as shown in Library): "# CP8/ACE Cross-Examination Report / Review Date: 26 Aug 2026 / Reviewer: ChatGPT / Ace / Scope: v1.0 packet (6 Aug 2026), 12 exhibits, 4 appendices / Status: PRE-TESTED ONLY / Overall Result: PRE-TESTED ONLY — The CP8/ACE claims do not clear the threshold for cross-seat validity. The framework is intact, testable, and formally valid, but it has not yet been subject to independent, replicable, cross-seat verification. Current evidence is sufficient for continued development and pre-registration; it is not sufficient for publication as a verified scientific claim."
+
+Verbatim, Section 1 (CP8 HOS): "CP8 HOS = ASIN-HHC Harmonic Algebra (E_HOS = 1 / (1 + ||x||₂)) + a bounded-correction method (0.85) + a deterministic verification method (SHA-256 receipt + Merkle root)." / "The core mathematical claim is formally valid and reproducible. The v1.0 packet implements the correction algorithm, bounded correction, and deterministic SHA-256 receipt/Merkle root verification." [CLAIM]
+
+Verbatim, Section 2 (Evidence table): "Item | Claim | Evidence | Result | / CP8 HOS | A formally valid HOS (Harmonic Operating System) algorithm | 11 exhibits in v1.0 packet | PASS | / Verifier | A working CP8 HOS verifier | Verification logs | PASS | / Grok cross-seat | Independent AI cross-seat test (Grok) | Grok transcript (verbatim, 100% reproducible) | FAIL (1/10) | / 12-hour cross-seat | 12-hour independent cross-seat test | Exhibit 8 | FAIL (no report) | / 10× repetition | The CP8 HOS algorithm's results are repeatable | 10 repeated tests | PASS (100%) | / Pre-registration | The CP8 HOS algorithm is pre-registered | Pre-registration protocol | FAIL (not pre-registered) | / Hardware | A physical CP8 HOS implementation | Hardware design | FAIL (not built)"
+
+Verbatim, Section 3 (Verdicts): "1. Grok Cross-Seat — Verdict: NOT VERIFIED. The Grok cross-seat test scored 1/10, failing to reproduce CP8's core claims. The Grok transcript is verbatim and 100% reproducible. Grok did not validate CP8's central claims, and it returned 'Not the same. I am not a node.' This is not a statistical artifact; it is a direct failure to establish cross-seat validity." / "2. 12-Hour Cross-Seat Test — Verdict: NOT VERIFIED. No report was received. The 12-hour cross-seat test is recorded as a failure because no verification report was produced." / "3. 10× Repetition — Verdict: VERIFIED. The CP8 HOS algorithm's results are 100% repeatable across 10 trials." / "4. Pre-Registration — Verdict: NOT PRE-REGISTERED. The CP8 HOS algorithm is not pre-registered. The v1.0 packet does not contain a pre-registration protocol." / "5. Hardware — Verdict: NOT BUILT. A physical CP8 HOS implementation does not exist." [CLAIM — verdicts recorded in this in-account document; no independent verification by the extractor]
+
+Verbatim, Section 4 (Cross-seat replication): "1. Grok test: 1/10 — Grok did not validate CP8's central claims. Grok returned 'Not the same. I am not a node.' 2. 12-hour test: No report — The 12-hour cross-seat test was recorded as a failure because no verification report was received. 3. 10× repetition: 100% — The CP8 HOS algorithm's results are 100% repeatable across 10 trials. 4. Pre-registration: Not pre-registered — The v1.0 packet does not contain a pre-registration protocol. 5. Hardware: Not built — A physical CP8 HOS implementation does not exist."
+
+Verbatim, Section 6 (Conclusion): "The CP8/ACE framework is not yet verified. It is formally valid and reproducible, but it has not been subject to independent, replicable, cross-seat verification. The v1.0 packet (6 Aug 2026) is a pre-tested, pre-registered development artifact, not a verified scientific claim."
+
+Verbatim, Appendix A: "The following verification method is claimed: SHA-256 receipt, Merkle root, deterministic verification method." (No hash values appear in the report text read; Appendix B's machine-readable check JSON was truncated in the viewer — its header reads "schema: 'check_result' / source_document: CP8_ACE_Cross_Examination_Report_20260826.md / review_date: '2026-08-26' / review_type: 'cross_examination'".)
