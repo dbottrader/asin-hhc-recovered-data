@@ -1,0 +1,196 @@
+DEEP-TIME ROSETTA — FOLKMOTIF-270 INTEGRATION RECORD v1.0
+Recorded: 2026-08-15
+Status: ACTIVE REFERENCE / CONTROL LAYER — NOT PROMOTED AS EVIDENCE OF COMMON ORIGIN
+Method: OBSERVED → CONTEXT → INFERENCE → TEST → CONCLUSION
+
+1. SOURCE ARTIFACT
+
+Paper: “Cultural Awareness is Represented but Not Decoded: Tracing Mythological Knowledge across 18 Open-Source LLMs” — Iaroslav Chelombitko, Ekaterina Chelombitko, Mika Hämäläinen — arXiv:2608.02486 — submitted 2026-08-03.
+Dataset: Aragoner/folkmotif on Hugging Face.
+Dataset license: CC BY 4.0.
+Release shape: 270 rows = 27 Thompson motif roles × 10 cultural traditions.
+Cultures: Greek, Roman, Ukrainian, Norse, Finnish, Indian, Egyptian, Chinese, Japanese, Mesopotamian.
+Dataset columns: motif_id | motif_group | motif_description | culture | name | native | source | structural_absence | aliases.
+Observed repository state during this audit: Hugging Face repo head shown as 008e605; CSV entry shown at d9c8559. Preserve upstream reference rather than silently copying or rewriting the source dataset.
+Primary source URLs:
+https://arxiv.org/abs/2608.02486
+https://huggingface.co/datasets/Aragoner/folkmotif
+https://huggingface.co/datasets/Aragoner/folkmotif/raw/main/folkmotif_270.csv
+
+2. OBSERVED RESEARCH RESULT
+
+The paper tests 18 open-source decoder-only LLMs across eight architecture families. Its central result is a separation between internal cultural representation and final generated output. The authors report probe peaks around 0.61–0.88 while generation accuracy is around 0.09–0.43. “DecodingSuppressed” — culture recognized internally but the correct culturally specific name not emitted — is the largest per-cell category in every model tested. Prompt language also affects readout; failures correlate more strongly within the same language mode than across English/native-language modes.
+
+Deep-Time Rosetta interpretation: this is not evidence for ancient cultural convergence. It is evidence that an AI can contain distinctions internally while its final decoder preferentially emits dominant cultural defaults. Therefore AI-generated cross-cultural parallels must be treated as potentially distorted at the readout layer.
+
+3. EXTRACTED REUSABLE DATA MODEL
+
+Upstream fields retained without reinterpretation:
+- external_dataset = Aragoner/folkmotif
+- motif_id
+- motif_group
+- motif_description
+- culture
+- canonical_name
+- native_form
+- source_anchor
+- structural_absence
+- aliases
+
+Deep-Time Rosetta fields added at ingestion time:
+- dtr_record_id
+- upstream_commit_or_version
+- upstream_row_hash
+- source_strength = PRIMARY / SCHOLARLY_SECONDARY / GENERAL_SECONDARY / UNSPECIFIED
+- earliest_attestation_date
+- latest_attestation_date_for_claim
+- source_language
+- source_script
+- geography
+- language_family
+- transmission_possible = YES / NO / UNCERTAIN
+- known_contact_path
+- glyph_or_iconography_available
+- astronomical_relation
+- numerical_relation
+- geometric_relation
+- technology_relation
+- sacred_text_relation
+- biblical_parallel
+- architecture_relation
+- existing_CP8_node
+- audit_status
+- confidence
+- contradiction_flags
+- notes
+
+Rule: upstream data remain immutable observations. DTR additions are separate annotations and never overwrite the source row.
+
+4. PRIORITY MOTIF SET FOR OUR CURRENT RESEARCH
+
+DTR-P0-01 — A1010 — Deluge / Great Flood.
+Use: ancient flood traditions, catastrophic-memory hypotheses, Atlantis comparisons, biblical textual ancestry, chronology and transmission testing.
+High-value rows include Deucalion, Matsya, Hathor/Sekhmet, Yu the Great and Atrahasis/Utnapishtim. Structural absences must remain visible and count as negative evidence rather than being filled by analogy.
+
+DTR-P0-02 — A510 — Origin of the culture hero.
+Use: civilization founders, migration-memory hypotheses, culture-bringer traditions, later comparison with Atlantis/advanced-civilization narratives.
+Examples include Heracles, Manu, Osiris, Fuxi, Ninigi-no-Mikoto and Gilgamesh.
+
+DTR-P0-03 — A142.1 — Divine craftsman.
+Use: ancient-technology lane.
+Examples include Hephaestus, Tvashtar, Ptah, Lu Ban, Amatsumara and Ea/Enki. This is a candidate bridge between mythic function and historically attested craft/technology symbolism, but no technological inference is allowed from motif equivalence alone.
+
+DTR-P0-04 — A220 / A710 — Sun god and origin of the sun.
+Use: archaeoastronomy, solar glyphs, pyramid/temple orientation, solar calendars and sacred-text comparisons.
+Examples include Ra, Utu/Shamash, Surya, Amaterasu, Xihe and Atum.
+
+DTR-P0-05 — D1810 — Magic knowledge / wisdom.
+Use: “lost knowledge” vocabulary test.
+Examples include Athena, Odin, Brihaspati, Thoth, Omoikane and Ea/Enki. Test whether recurring wisdom roles converge only semantically or also in symbols, numbers, astronomy, ritual function and chronology.
+
+DTR-P0-06 — D1080 — Magic weapon.
+Use: ancient-technology claim controls. Separate mythic technological metaphor from actual archaeological hardware.
+Examples include Sudarshana Chakra, Was scepter, Kusanagi-no-Tsurugi and Sharur.
+
+DTR-P0-07 — V1 — Sacred trees / groves.
+Use: sacred-text lattice and cosmological-axis comparisons.
+Examples include Yggdrasil, Aśvattha, Ished tree, Fusang, Sakaki and Huluppu tree. Compare function before form: cosmic axis, sanctuary, solar association, life/death cycle, divine dwelling, ritual object.
+
+5. DATA-QUALITY FLAGS FOUND DURING ROW-LEVEL AUDIT
+
+QF-01 — MOTIF ROLE / ENTITY-TYPE MISMATCH.
+A1141.2 is labeled “Thunder-god’s weapon (thunderbolt, hammer, axe)” but many rows contain the deity rather than a weapon: Zeus, Jupiter, Perun, Thor, Ukko, Set, Lei Gong, Takemikazuchi and Adad; the Indian row contains Vajra, an actual weapon. This cannot be used as a clean parallel role until the motif label and fillers are reconciled against the Thompson index and cited sources.
+Action: QUARANTINE A1141.2 from convergence scoring until normalized.
+
+QF-02 — STRUCTURAL-ABSENCE INCONSISTENCY.
+The Egyptian A1415 “Theft of fire” row is filled with “Prometheus-equivalent” while its source field states “no Egyptian fire-thief narrative”; structural_absence is nevertheless false. The paper explicitly documents four structural absences but does not count this Egyptian row among them.
+Action: flag as MISSING/CONTESTED in DTR; never treat the placeholder as a historical Egyptian entity.
+
+QF-03 — NATIVE-FORM SEMANTIC MISMATCH CANDIDATE.
+A710 Japanese is named “Amaterasu (cave myth)” while the native field is 天岩戸, which appears to identify the Heavenly Rock Cave rather than simply being Amaterasu’s name.
+Action: row-level source audit required before native-script semantic comparisons.
+
+QF-04 — SOURCE-STRENGTH HETEROGENEITY.
+Rows range from primary texts and inscriptions to scholarly monographs, broad labels such as “Greek belief” or “Finnish belief,” and later folk traditions.
+Action: add source_strength and primary_source_id; do not give all rows equal evidentiary weight.
+
+QF-05 — CHRONOLOGICAL MIXING.
+The parallel grid intentionally compares analogous roles across traditions, but the attestations span very different historical periods, from ancient texts and inscriptions through medieval and modern folklore.
+Action: no historical-convergence score is valid until each row has attestation dates and a transmission/contact analysis.
+
+6. APPLICATION TO THE DEEP-TIME ROSETTA / CP8 WORKFLOW
+
+The dataset is adopted as a BENCHMARK AND CONTROL LAYER, not a truth table for common origin.
+
+New gate: DTR-CULTURAL-READOUT-01.
+Any AI-generated claim of cross-cultural equivalence must be queried, where feasible, in both English and the source tradition’s language. Divergence between language modes is recorded. A match that appears only in one prompt language is downgraded until independently sourced.
+
+New gate: DTR-ROLE-CONSISTENCY-02.
+Before comparing entities, verify that each candidate occupies the same functional role. Deity ≠ weapon; place ≠ deity; symbol ≠ story episode. Morphological or semantic similarity cannot repair a role mismatch.
+
+New gate: DTR-CHRONOLOGY-03.
+Every convergence claim requires earliest securely attested dates, evidence uncertainty, and a contact/transmission path assessment. Similarity without compatible chronology is categorized as structural analogy, not demonstrated inheritance.
+
+New gate: DTR-NEGATIVE-CONTROL-04.
+Structural absences, random motif swaps, synthetic pseudo-correspondences and known culturally unrelated comparisons are included in scoring. A decoder that finds “deep convergence” equally well in controls fails.
+
+New gate: DTR-PREDICTION-05.
+A promoted convergence hypothesis must predict an unexamined feature: a symbol, role, source-language expression, astronomical relation, architectural orientation or additional motif in a withheld tradition. Retrospective fit alone does not qualify as discovery.
+
+7. CONNECTIONS TO EXISTING RESEARCH LANES
+
+Ancient Cycle Lattice: ingest A1010 flood, A510 culture hero, A220/A710 solar roles and V1 world/sacred-tree roles as externally sourced motif references.
+Sacred Text Lattice: use Indian, Egyptian and Mesopotamian source anchors to compare original-language concepts before later biblical/translation parallels are considered.
+Glyph Engine: native-script forms may seed glyph lookup only after semantic-role validation; native text strings are not assumed to be equivalent glyph symbols.
+Ancient Technology lane: A142.1, D1080 and D1810 become hypothesis generators only; archaeological evidence remains the promotion gate.
+Atlantis lane: flood/culture-hero motifs may generate candidate questions, but Plato constraints, geology, archaeology and chronology remain independent evidence layers.
+Crop-circle lane: FolkMotif-270 provides semantic-role controls but does not justify mapping crop-circle geometry onto mythological entities without a preregistered encoding rule.
+
+8. FIRST CROSS-LATTICE TEST BATTERY
+
+Test A — Flood triad.
+Compare Mesopotamian Atrahasis/Utnapishtim, Indian Matsya/Manu and biblical flood witnesses. Separate motif similarity from textual borrowing/transmission. Add Greek Deucalion only after chronology/contact mapping.
+
+Test B — Wisdom/craftsman pair.
+Compare Mesopotamian Ea/Enki, Egyptian Ptah/Thoth and Indian Tvashtar/Brihaspati. Test whether roles split consistently into maker vs knowledge-giver and whether later interpretations collapse those distinct functions.
+
+Test C — Solar system.
+Compare Ra/Atum, Utu/Shamash, Surya/Vivasvant and Amaterasu. Map deity role, cosmogenesis role, daily solar motion, astronomical function, calendrical use and glyph/iconography separately.
+
+Test D — Sacred tree / world axis.
+Compare Huluppu, Ished, Aśvattha, Yggdrasil, Fusang and Sakaki. Do not score simple “tree” presence; score cosmological position, life/death function, axis role, solar relation, ritual function and earliest attestation.
+
+9. EPISTEMIC CLASSIFICATION
+
+OBSERVED:
+- Public paper and public 270-row dataset exist.
+- The dataset supplies citation-anchored parallel motif rows across ten traditions.
+- The paper reports systematic representation-vs-output gaps across the tested open models.
+- Row-level inconsistencies and heterogeneous source quality are present.
+
+CONTEXT:
+- The Thompson motif framework is designed for recurring narrative motifs and is useful for parallel comparison.
+- Parallel role labels are not themselves evidence of common historical origin.
+
+INFERENCE:
+- The dataset is valuable as a cross-cultural benchmark and bias-control substrate.
+- It is not safe to use as an authoritative convergence map without independent row/source audit.
+
+DISCRIMINATING TEST:
+- Chronology + source-strength + contact-path + role consistency + negative controls + withheld prediction.
+
+CONCLUSION:
+ADOPT FolkMotif-270 into Deep-Time Rosetta as DTR-EXT-MYTH-001, status CONTROL/REFERENCE. Do not promote any cross-cultural similarity from this dataset as evidence of shared ancient origin until it survives the DTR gates above.
+
+10. RECORD DECISION
+
+DTR-EXT-MYTH-001 = ACTIVE.
+Priority motifs = A1010, A510, A142.1, A220, A710, D1810, D1080, V1.
+A1141.2 = QUARANTINED pending role normalization.
+Egyptian A1415 = CONTESTED/MISSING pending source audit.
+Native-form rows = USE FOR LOOKUP ONLY until entity/script semantics are checked.
+Decoder-bias control = REQUIRED for AI-mediated cross-cultural analysis.
+Upstream dataset remains immutable; DTR annotations live in a separate derived layer.
+
+End of record.
+
