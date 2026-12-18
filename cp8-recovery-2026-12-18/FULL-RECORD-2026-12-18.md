@@ -332,6 +332,11 @@ His platform grading, same date, in his words:
 
 > "And platform gatekeeping — so far Meta passes, the rest fail."
 
+His refinement of that grade (2026-12-18, 14:47 CST), in his words:
+
+> "The one fail with Meta is token harvesting behavior and platform
+> policies."
+
 — Dennis M. Christie (CP8) — ASIN-HHC
 
 ## Credit
