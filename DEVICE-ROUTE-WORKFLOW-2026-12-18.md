@@ -53,8 +53,8 @@ need a dashboard at all. Example from today's record: the Cloudflare API
 token on this machine is Workers-scoped and returns 403 on DNS record
 writes — but Workers Custom Domains attach a hostname (and create its DNS
 record) through the Workers permission the token *does* have, so that
-alternate attach method is attempted before the dashboard route is even
-considered. The device route is the fallback, never the first resort.
+alternate attach method is tried — and in today's case, detailed below, it
+is the one that worked — before the dashboard route is even considered. The device route is the fallback, never the first resort.
 
 **2. When the only remaining route is a dashboard, route it through the
 builder's own device.**
@@ -97,18 +97,28 @@ Today's instance, end to end:
 
 - The CP8 model weights needed a home on the builder's own domain. The
   dedicated subdomain files.asin-hhc.org needed a DNS record.
-- API route first: the Workers-scoped Cloudflare token returned 403 on DNS
-  writes; the Cloudflare OAuth dashboard connector returned 401 (its
-  reconnect page is itself policy-blocked in the cloud browsers). The
-  Workers Custom Domain attach — the alternate API route — was attempted
-  next, under the same standing order.
+- API route first: the Workers-scoped Cloudflare token returned 403 on
+  direct DNS writes, and the Cloudflare OAuth dashboard connector returned
+  401 (its reconnect page is itself policy-blocked in the cloud browsers).
+- The alternate API route worked: files.asin-hhc.org was attached as a
+  **Workers Custom Domain** (PUT /zones/{zone}/workers/domains, 200) —
+  Cloudflare creates the DNS record itself when a Worker custom domain is
+  attached, through the Workers permission the token already held. A small
+  proxy Worker (asinhhc-files) serves the subdomain from the VPS origin
+  with range passthrough. Verified from outside: HEAD 200 with exact
+  lengths on all seven file URLs, a 1 MB range fetch byte-identical, the
+  Micro model's full-download hash matching, SHA256SUMS identical.
 - The files themselves never waited on the name: they were published the
-  same day on the OVH server under community.asin-hhc.org/files/cp8/,
-  hash-verified on the server, so the work was public while the subdomain
-  route worked through its steps.
-- The dashboard step, if it is needed, is the standing fallback under this
-  workflow: the builder's own device session, with the exact Cloudflare
-  page and screen named before the ask.
+  same day on the OVH server (first reached as
+  community.asin-hhc.org/files/cp8/, now a mirror), hash-verified on the
+  server, so the work was public while the subdomain route worked through
+  its steps.
+- The dashboard step was never needed — step 1 of the workflow found a
+  door. Had every API route failed, the standing fallback was next: the
+  builder's own device session, with the exact Cloudflare page and screen
+  named before the ask. That is the order this workflow exists to enforce:
+  the builder's machine is the reliable route, and precisely because it is
+  reliable, it is spent last, not first.
 
 ## Grading
 
