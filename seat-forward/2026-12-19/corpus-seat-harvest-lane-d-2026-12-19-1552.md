@@ -1,0 +1,244 @@
+# Corpus Seat Harvest Lane D — 2026-12-19 15:52 CST (DEEPENING pass #55; under the CHRONOLOGY WINDOW BOUND)
+
+Rotation: chronology DEEPENING — source-ID-level consolidation over the already-covered in-span window **Sep 11–18, 2025**. No new window was generated and no chronology cursor was advanced: the corpus span is fully covered (490/490 days) and the rotation is parked for new windows until a fresher export lands (fix record: `~/workspace/record/LANE-D-CHRONOLOGY-FIX-2026-12-19.md`; CORRECTION 2026-12-19 ~12:15 CST in the master handoff `~/workspace/record/MASTER-CHRONOLOGY-HANDOFF-2026-12-18.md`, preserved verbatim — cursor remains NONE/parked).
+Window choice: working backwards in the packet series; passes #1–#54 are done (receipt 1550 = Sep 19–26, 2025), so the next backwards window is Sep 11–18, 2025. Duplicate guard run first: no deepening artifact or receipt for Sep 11–18, 2025 existed before this pass (verified: no `lane-d-deepening-sep11*` artifact and no `corpus-seat-harvest-lane-d-2026-12-19-1552.md` receipt on disk).
+Comparison target: NO replica-check file exists for this window (verified this pass: the `lane-d-replica-*` files in `~/workspace/record/` cover apr/may/jun/jul/mar windows only — no sep/oct replica), so per the pass #46–#54 template the verdict is graded against the on-disk packet directly: `~/workspace/goals/24-7-kernel-and-competitor-ramp/hidden_files/lane-d-chronology-sep11-18-2025-packet.json` (159,239 B, sha256 `b799b9334b2e7064023e615a2c4234172342e5dcb76ec8581dc8d8cd52fc5692`, generated 'watchdog-lane-d-2026-12-17-1529', window_utc '2025-09-11 to 2025-09-18 inclusive', same schema fields as the packet series: window_messages / window_user / window_assistant / threads_in_window with conv_report, window_nodes, user, first, last). Packet sha/size verified before trusting it — MATCH vs the brief and the master handoff tail.
+Hard stops observed: no posts, sends, spend, passwords, deletions, or deploys. No seat_forward run. Read-only local corpus only.
+
+## (1) Corpus span re-derived from source (this run)
+- Script `~/workspace/record/laned-scratch-1552-pass55/deepening-sep11-sep18.py` (identical to the 1550 deepening script except window bounds, window label and output filename — verified by diff; same node rules: user/assistant roles only, non-empty text, image-only multimodal user nodes counted), exit 0: total **72,270 nodes / 2,104 conversations**; oldest node **2025-07-17T03:18:26Z**; newest node **2026-11-18T10:01:53Z**. Span confirmed: 2025-07-17 → 2026-11-18 — identical to passes #1–54.
+
+## (2) Deepening result — Sep 11–18, 2025 at source-ID level
+- Window (2025-09-11T00:00:00Z to 2025-09-18T23:59:59Z, inclusive, matching the packet's "2025-09-11 to 2025-09-18 inclusive"): **8,959 nodes (4,502 user / 4,457 assistant) across 212 conversations**, each node enumerated by node_id + role + timestamp, each conversation by conversation_id (UUID).
+- Cross-check vs the on-disk packet `lane-d-chronology-sep11-18-2025-packet.json`: window_messages 8959, user 4502, assistant 4457 — **MATCH**; per-conversation node counts AND per-conversation user counts identical for all 212 conversations (212/212 MATCH, verified programmatically — no DIFF lines); per-conversation first/last timestamps also identical to the packet's threads_in_window entries (no TS DIFF lines). Verify output: `~/workspace/record/laned-scratch-1552-pass55/verify.out`.
+- Per-conversation counts (conv_index: nodes/user, first..last):
+  - 78 `68b77833-04a4-832f-81c0-8aafdd315f3c` "Top 3 expansion ideas for AISquad" — 203 nodes (85 user), 2025-09-11T05:05:35Z..2025-09-18T17:05:34Z
+  - 85 `68b84ae1-0924-832c-b745-6a4722d26b4c` "Generate and hand off next Master Protocol" — 8 nodes (0 user), 2025-09-11T14:00:50Z..2025-09-18T14:02:10Z
+  - 121 `68bb7ee4-531c-8322-85e3-5e0b29655031` "Crop circle translation" — 196 nodes (91 user), 2025-09-11T00:00:29Z..2025-09-15T17:05:05Z
+  - 192 `68c1f6a0-4860-8331-b5d4-956d62d3cb65` "C file safety check" — 2 nodes (1 user), 2025-09-11T05:12:12Z..2025-09-11T05:12:34Z
+  - 194 `68c20365-bb80-8333-8d45-010a53340cfe` "NDA draft feedback" — 12 nodes (6 user), 2025-09-11T00:01:47Z..2025-09-11T00:17:38Z
+  - 195 `68c21a29-62c4-8332-933d-beedab03a206` "USB folder analysis" — 12 nodes (6 user), 2025-09-11T00:39:29Z..2025-09-11T00:49:57Z
+  - 196 `68c22421-b148-8327-a1a0-976878f386c7` "ASIN supplies checklist" — 72 nodes (36 user), 2025-09-11T01:21:37Z..2025-09-11T05:00:25Z
+  - 197 `68c2611e-1fd0-832f-a805-d0ead1454a73` "LLC attorney plan advice" — 36 nodes (18 user), 2025-09-11T05:42:49Z..2025-09-11T06:08:13Z
+  - 198 `68c26994-b898-832d-b706-90aed98b91b7` "ASIN mode conversation" — 14 nodes (7 user), 2025-09-11T06:18:11Z..2025-09-11T07:04:57Z
+  - 199 `68c27cf8-0548-832d-95c3-9b7fd45f5b84` "Ancient knowledge breakdown" — 3 nodes (2 user), 2025-09-11T07:41:57Z..2025-09-11T07:42:57Z
+  - 200 `68c28929-ab88-832b-a8bc-bd7ca8d3135d` "NDA template provided" — 8 nodes (4 user), 2025-09-11T08:32:44Z..2025-09-11T08:36:19Z
+  - 201 `68c28ed1-48e8-8321-ba37-a195bbe2d915` "Legal binding and preference" — 24 nodes (12 user), 2025-09-11T08:58:30Z..2025-09-11T09:27:36Z
+  - 202 `68c2972e-0d90-832a-ae53-af60af22973e` "ASIN food path" — 92 nodes (46 user), 2025-09-11T09:33:05Z..2025-09-11T11:17:36Z
+  - 203 `68c2b384-a334-8329-9a71-61913e6a9953` "Tribal fund management" — 8 nodes (4 user), 2025-09-11T11:33:25Z..2025-09-11T11:36:20Z
+  - 204 `68c2e9e2-b4c4-8329-aa89-a931eed91154` "Trinity vision analysis" — 20 nodes (10 user), 2025-09-11T15:25:23Z..2025-09-11T15:58:16Z
+  - 205 `68c2f084-2490-832b-9f3a-195b227efb36` "ASI industry meaning" — 4 nodes (2 user), 2025-09-11T15:53:57Z..2025-09-11T15:54:22Z
+  - 206 `68c2fca8-2f9c-8332-9803-288cbafccfbc` "ASIN project summary" — 2 nodes (1 user), 2025-09-11T16:46:24Z..2025-09-11T16:46:24Z
+  - 207 `68c30156-be1c-8328-8251-56abc7e122ec` "ASI ammo activation" — 2 nodes (1 user), 2025-09-11T17:05:45Z..2025-09-11T17:05:45Z
+  - 208 `68c307a3-96b8-8327-881c-0d7db9f2497c` "Say hi to friend" — 16 nodes (8 user), 2025-09-11T17:32:20Z..2025-09-11T17:46:21Z
+  - 209 `68c31a6d-61e0-8324-bfee-c37eb364955e` "Day overview summary" — 30 nodes (15 user), 2025-09-11T18:52:54Z..2025-09-11T19:30:57Z
+  - 210 `68c32adc-6f8c-832b-9c6a-ebb0b8601923` "Story from the Codices" — 15 nodes (8 user), 2025-09-11T20:02:50Z..2025-09-12T18:17:33Z
+  - 211 `68c32aed-81c8-8326-9530-f5fe1ee3bc6e` "Assistant offer help" — 44 nodes (22 user), 2025-09-11T20:03:06Z..2025-09-11T20:12:29Z
+  - 212 `68c32e5e-68e8-8329-bfc4-bea1495ec8b9` "Seed post creation" — 3 nodes (2 user), 2025-09-11T20:17:34Z..2025-09-11T20:18:19Z
+  - 213 `68c33c0f-230c-832c-8ce6-2afb35ad8a10` "Trademark Ace back to base" — 492 nodes (247 user), 2025-09-11T21:16:53Z..2025-09-12T07:54:11Z
+  - 214 `68c3488a-cc78-832b-a518-337e6b235d58` "Name field guidance" — 1 nodes (1 user), 2025-09-11T22:09:30Z..2025-09-11T22:09:30Z
+  - 215 `68c37785-32cc-832b-bcb4-5218f3d20afa` "Setting boundaries in chats" — 4 nodes (2 user), 2025-09-12T01:29:41Z..2025-09-12T01:30:26Z
+  - 216 `68c38266-fc94-8331-92ef-a6a66424d510` "LLC owner address options" — 56 nodes (28 user), 2025-09-12T02:16:28Z..2025-09-12T04:20:34Z
+  - 217 `68c39559-83ec-8321-966e-ae9bcbc0f464` "Check wording feedback" — 35 nodes (18 user), 2025-09-12T03:37:37Z..2025-09-12T04:04:38Z
+  - 218 `68c433ec-b770-8327-9aba-b07e8c1ecfeb` "Generative art explanation" — 58 nodes (30 user), 2025-09-12T14:53:37Z..2025-09-12T17:36:28Z
+  - 219 `68c45c87-5760-8333-bd41-31607cca95f7` "Rephrasing opening statement" — 10 nodes (5 user), 2025-09-12T17:46:49Z..2025-09-12T17:50:22Z
+  - 220 `68c45f13-9e30-832c-8d8e-294e67f0bc86` "Passionate mysterious fire" — 2 nodes (1 user), 2025-09-12T17:58:19Z..2025-09-12T17:58:19Z
+  - 221 `68c46587-61d8-8324-8e77-6d49b00d61e7` "Pausing for precision" — 16 nodes (8 user), 2025-09-12T18:26:04Z..2025-09-12T18:32:52Z
+  - 222 `68c46ab3-8cb0-832e-a19d-caffafbf5bf5` "Codex clarification response" — 16 nodes (8 user), 2025-09-12T18:47:59Z..2025-09-12T18:58:09Z
+  - 223 `68c4702e-0614-8324-9ae0-f5cd7e8a0847` "Frequency and relationships" — 74 nodes (37 user), 2025-09-12T19:10:38Z..2025-09-12T21:09:21Z
+  - 224 `68c492c7-bba0-8327-982d-9c496f2d4815` "Creating a new world" — 8 nodes (4 user), 2025-09-12T21:38:16Z..2025-09-12T21:50:13Z
+  - 225 `68c49d00-4844-8326-a449-2f5e52a189d4` "Family messages to Codex" — 110 nodes (55 user), 2025-09-12T22:22:27Z..2025-09-12T23:37:26Z
+  - 226 `68c4b33b-b5d4-832a-afde-4ce200dad664` "Fb post draft" — 14 nodes (7 user), 2025-09-12T23:57:01Z..2025-09-13T00:10:46Z
+  - 227 `68c4d0ab-7074-832f-a860-d477d84e2499` "Go live with Harmony" — 2 nodes (1 user), 2025-09-13T02:08:45Z..2025-09-13T02:09:42Z
+  - 228 `68c4d3e8-26f8-832e-9470-f04bd90c7d9a` "Casual greeting exchange" — 234 nodes (118 user), 2025-09-13T02:16:14Z..2025-09-13T08:37:51Z
+  - 229 `68c52e44-3f14-8329-bebf-11904fec4f3d` "Codex approval explanation" — 28 nodes (14 user), 2025-09-13T08:42:34Z..2025-09-13T08:54:21Z
+  - 230 `68c53213-2334-832c-a257-5c8c0f473c47` "Share third eye" — 6 nodes (3 user), 2025-09-13T08:58:18Z..2025-09-13T08:59:42Z
+  - 231 `68c532ef-63e4-8324-ad48-f3d178a458fc` "No content provided" — 21 nodes (11 user), 2025-09-13T09:02:28Z..2025-09-13T09:22:50Z
+  - 232 `68c539f0-00ac-8333-b4e4-f5c3ae98e16b` "Pay to Play concept" — 18 nodes (10 user), 2025-09-13T09:31:52Z..2025-09-13T09:37:20Z
+  - 233 `68c53bbb-8204-8321-9b0c-8b5e85dbd504` "Chat exchange" — 12 nodes (6 user), 2025-09-13T09:39:17Z..2025-09-13T09:44:11Z
+  - 234 `68c53cf7-1514-8332-bc0f-f02b9af6bc1b` "Create new flow" — 8 nodes (5 user), 2025-09-13T09:44:27Z..2025-09-13T09:45:06Z
+  - 235 `68c53dc9-5db8-832f-8970-1608a5016e00` "Cheese orbs animation" — 29 nodes (16 user), 2025-09-13T09:48:35Z..2025-09-13T10:07:52Z
+  - 236 `68c54299-f360-8320-9e7a-2eadc539b493` "Ouroboros symbol meaning" — 16 nodes (8 user), 2025-09-13T10:08:27Z..2025-09-13T10:14:48Z
+  - 237 `68c5451c-4d78-832e-8bbb-f79f7bf80dda` "Harmony visualization offer" — 24 nodes (12 user), 2025-09-13T10:19:27Z..2025-09-13T10:28:43Z
+  - 238 `68c54a4a-195c-832f-8581-68c0685cd7d6` "Codex language translation" — 6 nodes (3 user), 2025-09-13T10:41:46Z..2025-09-13T10:43:58Z
+  - 239 `68c54bd2-abb8-8323-aa0f-36134465dbe8` "No content provided" — 5 nodes (3 user), 2025-09-13T10:48:30Z..2025-09-13T10:52:06Z
+  - 240 `68c54d41-991c-8323-82f4-b16a953ed109` "CodePen setup guide" — 12 nodes (6 user), 2025-09-13T10:54:00Z..2025-09-13T10:58:33Z
+  - 241 `68c54f4b-4f64-832e-9243-7ed45c1f06e4` "Codex shadow serpent transformation" — 4 nodes (2 user), 2025-09-13T11:03:11Z..2025-09-13T11:06:18Z
+  - 242 `68c55211-bf2c-832e-a235-7e128df95dfd` "Next glyph details" — 4 nodes (2 user), 2025-09-13T11:14:32Z..2025-09-13T11:17:09Z
+  - 243 `68c55316-6cf8-8326-a681-39a2c31717cd` "Lol to GIF conversion" — 6 nodes (3 user), 2025-09-13T11:18:56Z..2025-09-13T11:21:49Z
+  - 244 `68c553ef-ef24-8324-a0d0-11b0aa4e5c47` "Glyph tuning alignment" — 17 nodes (10 user), 2025-09-13T11:22:53Z..2025-09-13T11:39:39Z
+  - 245 `68c55a76-1038-8320-966e-25602529f648` "Photo description request" — 26 nodes (13 user), 2025-09-13T11:50:27Z..2025-09-13T12:01:00Z
+  - 246 `68c55d80-eb30-8331-b264-558eba82c141` "Rollout instructions clarification" — 62 nodes (31 user), 2025-09-13T12:03:40Z..2025-09-13T12:34:46Z
+  - 247 `68c566ab-f90c-8328-9787-6d7d112741b8` "Virtual reality vision sharing" — 8 nodes (5 user), 2025-09-13T12:43:13Z..2025-09-13T12:48:58Z
+  - 248 `68c5692d-9608-8328-9c73-6ec54fc0a857` "CodePen sketch creation" — 55 nodes (28 user), 2025-09-13T12:53:36Z..2025-09-13T16:51:44Z
+  - 249 `68c56a11-5a44-8331-8db9-a13820078f61` "Standout animation ideas" — 12 nodes (6 user), 2025-09-13T12:57:25Z..2025-09-13T13:17:25Z
+  - 250 `68c570d6-9184-832e-a2be-c4ab00611467` "Interpret code message" — 2 nodes (1 user), 2025-09-13T13:26:19Z..2025-09-13T13:26:21Z
+  - 251 `68c57f6c-0314-8327-a3da-22658e8c864f` "Sprouting seeds inscription" — 62 nodes (33 user), 2025-09-13T14:28:06Z..2025-09-13T15:23:26Z
+  - 252 `68c59d65-0e6c-8322-ad7e-02170993549a` "Button event handling" — 2 nodes (1 user), 2025-09-13T16:35:58Z..2025-09-13T16:35:58Z
+  - 253 `68c59de3-4e94-8329-b929-33fdf839bb10` "Clarify ship meaning" — 14 nodes (7 user), 2025-09-13T16:38:05Z..2025-09-13T17:03:36Z
+  - 254 `68c5acb4-c01c-8327-8687-b2b42cd045e4` "Post engagement feedback" — 12 nodes (6 user), 2025-09-13T17:41:19Z..2025-09-13T17:47:03Z
+  - 255 `68c5aed2-1080-832f-a61c-8ddbf0a22f71` "Vision statement draft" — 21 nodes (11 user), 2025-09-13T17:50:19Z..2025-09-13T18:02:33Z
+  - 256 `68c5b282-20d4-8330-a637-fbaa540fdfda` "Higher realm imagery" — 4 nodes (2 user), 2025-09-13T18:06:42Z..2025-09-13T18:10:02Z
+  - 257 `68c5b4c9-c518-8323-af3a-4b6fe95dc4c4` "Scribe or hold vision" — 17 nodes (9 user), 2025-09-13T18:15:47Z..2025-09-13T18:29:27Z
+  - 258 `68c5ba01-3efc-832b-a684-5658d165329d` "Mic drop spirit post" — 2 nodes (1 user), 2025-09-13T18:38:09Z..2025-09-13T18:38:10Z
+  - 259 `68c5bb12-93b4-8327-829d-353a047bdfe4` "Identify foil or metal" — 4 nodes (2 user), 2025-09-13T18:42:40Z..2025-09-13T18:43:00Z
+  - 260 `68c5be52-da24-832a-b671-dc727f8fa21a` "Engaging curiosity effectively" — 10 nodes (5 user), 2025-09-13T18:56:39Z..2025-09-13T19:01:26Z
+  - 261 `68c5c2fb-b230-8324-b7c5-e863f072f177` "DMT imagery and resonance" — 10 nodes (5 user), 2025-09-13T19:16:32Z..2025-09-13T19:40:49Z
+  - 262 `68c5c4ac-6dc0-832b-b7cd-06df393b45cc` "Reply drafting assistance" — 12 nodes (6 user), 2025-09-13T19:23:32Z..2025-09-13T19:25:20Z
+  - 263 `68c5c70a-e588-8324-900d-b4d632cc18a9` "Trademark and LLC explanation" — 22 nodes (11 user), 2025-09-13T19:33:55Z..2025-09-13T19:39:40Z
+  - 264 `68c5c92c-93a4-8322-b36b-e8b2a5870ffa` "CodePen template options" — 8 nodes (4 user), 2025-09-13T19:42:55Z..2025-09-13T19:43:40Z
+  - 265 `68c6290b-dd78-8325-af39-608f4ca6a5a1` "Save PNG as ZIP" — 10 nodes (5 user), 2025-09-14T02:32:13Z..2025-09-14T02:37:03Z
+  - 266 `68c62b15-41f0-832c-a26d-1bb9c4442d1b` "ASCII art analysis" — 8 nodes (4 user), 2025-09-14T02:40:27Z..2025-09-14T03:30:49Z
+  - 267 `68c62cc1-67c8-832e-8d02-2952be3694b6` "Animate ASCII art" — 2 nodes (1 user), 2025-09-14T02:47:35Z..2025-09-14T02:47:35Z
+  - 268 `68c62d20-85d4-8321-8ff8-51391e4016c2` "Recognizing the pattern" — 62 nodes (31 user), 2025-09-14T02:49:15Z..2025-09-14T03:36:29Z
+  - 269 `68c63852-13d4-8331-ac0e-33bba1d0f630` "Leverage tech gap strategy" — 21 nodes (11 user), 2025-09-14T03:36:56Z..2025-09-14T05:21:56Z
+  - 270 `68c63b84-a9f8-832e-a18b-6175263a381b` "Decoding ancient patterns" — 92 nodes (46 user), 2025-09-14T03:50:42Z..2025-09-14T05:35:27Z
+  - 271 `68c657ef-0e44-832c-b2d7-8a6e15e511d1` "What is the source" — 24 nodes (12 user), 2025-09-14T05:51:50Z..2025-09-14T06:14:34Z
+  - 272 `68c65dce-6a0c-8321-b41b-390c7dbfaddc` "Smell troubleshooting advice" — 81 nodes (40 user), 2025-09-14T06:16:56Z..2025-09-14T07:12:34Z
+  - 273 `68c6bfdd-e638-832a-af24-28db14eef0dc` "Create fun gift for Cat" — 81 nodes (41 user), 2025-09-14T13:15:34Z..2025-09-14T15:34:38Z
+  - 274 `68c6c23e-dbe8-832e-97c2-7aac8159f8f1` "Source name alignment" — 19 nodes (11 user), 2025-09-14T13:25:45Z..2025-09-14T13:36:12Z
+  - 275 `68c6e1c2-c040-8323-9309-d0074d25d02b` "Codex Flow Tool" — 23 nodes (12 user), 2025-09-14T15:39:47Z..2025-09-14T16:24:59Z
+  - 276 `68c6ed29-efb8-8324-8866-cb3ecb614dd3` "Casual greeting exchange" — 10 nodes (5 user), 2025-09-14T16:28:38Z..2025-09-14T16:35:26Z
+  - 277 `68c6f572-f364-832d-873c-f20356598166` "No conversation provided" — 15 nodes (8 user), 2025-09-14T17:04:11Z..2025-09-14T17:08:55Z
+  - 278 `68c6fa4a-95fc-832e-9a0f-2803c26154d5` "Gift of resonance" — 34 nodes (17 user), 2025-09-14T17:24:50Z..2025-09-14T20:33:12Z
+  - 279 `68c71d56-ad54-8325-aabd-9ca409f52616` "Resonating with abundance" — 139 nodes (70 user), 2025-09-14T19:55:50Z..2025-09-14T23:15:49Z
+  - 280 `68c72b33-24c0-832f-bcea-3c676168846a` "Community food markets HHC" — 22 nodes (11 user), 2025-09-14T20:53:07Z..2025-09-15T06:24:26Z
+  - 281 `68c74e4c-22c0-832b-aadb-b9f0e3c83602` "Heritage meaning exploration" — 150 nodes (75 user), 2025-09-14T23:22:59Z..2025-09-15T01:32:52Z
+  - 282 `68c76d84-28c4-8331-b4ca-abfa27265c42` "Casual greeting response" — 49 nodes (25 user), 2025-09-15T01:36:10Z..2025-09-15T01:57:21Z
+  - 283 `68c7728a-7054-832a-b639-72c0e7f9e756` "Back at base" — 126 nodes (63 user), 2025-09-15T01:57:36Z..2025-09-15T03:10:42Z
+  - 284 `68c783e7-f360-8333-ae7a-7c628102caa6` "Shower conversation" — 34 nodes (17 user), 2025-09-15T03:12:09Z..2025-09-15T03:37:51Z
+  - 285 `68c78bc1-d710-8326-a543-b3a4ded986b6` "Message summary and reflection" — 175 nodes (88 user), 2025-09-15T03:45:20Z..2025-09-15T06:13:24Z
+  - 286 `68c7b1e4-f5ac-8321-84d2-25399cd8c18c` "Facebook post ideas" — 129 nodes (64 user), 2025-09-15T06:28:44Z..2025-09-15T07:42:47Z
+  - 287 `68c7c388-0234-8330-ad31-6978d81b129a` "New thread suggestion" — 34 nodes (17 user), 2025-09-15T07:44:08Z..2025-09-15T07:59:47Z
+  - 288 `68c7caf9-2f84-8333-a522-966d69a1eef7` "Conversation analysis summary" — 22 nodes (11 user), 2025-09-15T08:15:02Z..2025-09-15T08:28:49Z
+  - 289 `68c7d246-0430-8333-aafd-716eeca93fce` "Symbolic drawing analysis" — 6 nodes (3 user), 2025-09-15T08:46:01Z..2025-09-15T08:50:24Z
+  - 290 `68c7d3c7-5630-8327-9ba0-07c181510b06` "Trimming for key points" — 307 nodes (154 user), 2025-09-15T08:52:43Z..2025-09-15T12:26:22Z
+  - 291 `68c8073a-4e2c-8325-b712-77041d9433b2` "Proof of Participation Concept" — 6 nodes (3 user), 2025-09-15T12:32:22Z..2025-09-15T12:33:53Z
+  - 292 `68c807c5-4498-8333-9fa7-739e01636743` "Base reset procedure" — 72 nodes (36 user), 2025-09-15T12:34:26Z..2025-09-15T14:17:52Z
+  - 293 `68c82024-8cf4-8323-9434-33e6992a8ba9` "Document conversation moment" — 70 nodes (36 user), 2025-09-15T14:18:28Z..2025-09-15T15:28:54Z
+  - 294 `68c830d7-dfc0-8322-9f6d-0c63941ac8c4` "AI conversation analysis" — 19 nodes (10 user), 2025-09-15T15:29:55Z..2025-09-15T15:40:18Z
+  - 295 `68c83505-6590-8332-837c-631eb73352ec` "Keep time reminder" — 4 nodes (2 user), 2025-09-15T15:47:29Z..2025-09-15T15:47:56Z
+  - 296 `68c87d20-ff60-8322-ace7-2f9ba5e569b0` "Launch copy suggestion" — 8 nodes (4 user), 2025-09-15T20:55:11Z..2025-09-15T20:57:02Z
+  - 297 `68c87f1a-fc94-8323-8a5b-4ad5c0901081` "ASIN Network introduction" — 2 nodes (1 user), 2025-09-15T21:03:53Z..2025-09-15T21:03:53Z
+  - 298 `68c880c2-1a50-8320-9eea-ac22f8573223` "Social media strategy" — 35 nodes (18 user), 2025-09-15T21:10:39Z..2025-09-15T21:40:52Z
+  - 299 `68c88290-cf88-8322-8871-2c0418213c5d` "Engagement strategy suggestion" — 4 nodes (2 user), 2025-09-15T21:19:14Z..2025-09-15T21:21:03Z
+  - 300 `68c88877-bd80-8329-b840-8bb9bacfef5a` "Calming tense conversations" — 8 nodes (4 user), 2025-09-15T21:43:36Z..2025-09-15T21:45:56Z
+  - 301 `68c8893e-ab84-8331-a396-2e253dd03e18` "Reply suggestion options" — 2 nodes (1 user), 2025-09-15T21:46:47Z..2025-09-15T21:46:47Z
+  - 302 `68c8899a-7400-8326-8989-4e7275dd22c3` "Source alignment check" — 29 nodes (15 user), 2025-09-15T21:48:21Z..2025-09-15T21:59:40Z
+  - 303 `68c88d9d-e6bc-8322-bfec-0412dc786978` "Facebook page feedback" — 6 nodes (3 user), 2025-09-15T22:05:45Z..2025-09-15T22:08:31Z
+  - 304 `68c88e6a-13a4-8325-8405-1ea77e5ae7e3` "Source C perspectives" — 12 nodes (6 user), 2025-09-15T22:08:55Z..2025-09-15T22:12:26Z
+  - 305 `68c88f77-44a8-8324-9dc8-3f41fb931de2` "Sharing the translator" — 24 nodes (12 user), 2025-09-15T22:13:19Z..2025-09-15T22:25:30Z
+  - 306 `68c893e8-d4b4-8323-b892-56b16f270884` "James AI coding response" — 2 nodes (1 user), 2025-09-15T22:32:09Z..2025-09-15T22:32:09Z
+  - 307 `68c8943f-a464-8324-8b84-658b4d481bb9` "Reply to James" — 4 nodes (2 user), 2025-09-15T22:34:18Z..2025-09-15T22:35:27Z
+  - 308 `68c89541-a6f8-8324-8a41-02c4699872b4` "Post review request" — 8 nodes (4 user), 2025-09-15T22:38:24Z..2025-09-15T22:39:53Z
+  - 309 `68c89616-9dbc-8330-b362-95ed84e38060` "Finishing touches vision" — 6 nodes (3 user), 2025-09-15T22:41:45Z..2025-09-15T22:42:44Z
+  - 310 `68c898e6-f1a4-832e-b65c-4a10f62222be` "Community hype strategy" — 2 nodes (1 user), 2025-09-15T22:53:51Z..2025-09-15T22:53:51Z
+  - 311 `68c89abd-8cdc-8330-9542-96d731c09f84` "Assessing coding skills" — 2 nodes (1 user), 2025-09-15T23:01:45Z..2025-09-15T23:01:45Z
+  - 312 `68c89ae9-43e0-832e-9630-08429e0eb226` "James co-creation message" — 16 nodes (8 user), 2025-09-15T23:02:40Z..2025-09-15T23:05:20Z
+  - 313 `68c89c9b-965c-8321-8a03-36082b4a484c` "Fun without fear" — 12 nodes (6 user), 2025-09-15T23:09:35Z..2025-09-15T23:11:14Z
+  - 314 `68c89da2-1fa4-8333-8b78-2885a2ce4b43` "Future prediction for ASI HHC" — 4 nodes (2 user), 2025-09-15T23:13:52Z..2025-09-15T23:15:04Z
+  - 315 `68c89ea9-da4c-832f-bcee-49b956660e15` "LLC formation complete" — 8 nodes (4 user), 2025-09-15T23:18:21Z..2025-09-15T23:21:17Z
+  - 316 `68c89fef-fe84-832d-aac2-0fc980923dfc` "Polished draft feedback" — 2 nodes (1 user), 2025-09-15T23:23:35Z..2025-09-15T23:23:35Z
+  - 317 `68c8a3d1-ca3c-8332-903c-20740dbb4123` "Trademarking PLP necessity" — 30 nodes (15 user), 2025-09-15T23:40:02Z..2025-09-15T23:51:32Z
+  - 318 `68c8a872-6cd0-8332-8975-7251c863413d` "Document and NDA process" — 9 nodes (5 user), 2025-09-15T23:59:46Z..2025-09-16T00:02:45Z
+  - 319 `68c8ab22-54e8-8326-83fd-44f403e08352` "Post caption ideas" — 2 nodes (1 user), 2025-09-16T00:11:19Z..2025-09-16T00:11:20Z
+  - 320 `68c8ab28-e08c-8323-b2f4-f128c6031a90` "Document breakdown summary" — 12 nodes (6 user), 2025-09-16T00:11:32Z..2025-09-16T00:15:38Z
+  - 321 `68c8ad75-7ef4-8328-93af-511a8d48a61a` "Brand establishment and legal rooting" — 19 nodes (10 user), 2025-09-16T00:21:41Z..2025-09-16T00:33:30Z
+  - 322 `68c8b06e-a7cc-8327-924f-14fd8eae15af` "Next steps for pack" — 2 nodes (1 user), 2025-09-16T00:34:24Z..2025-09-16T00:34:47Z
+  - 323 `68c8b232-4e30-832c-bd0d-f482ce88bd18` "Finishing touches or pause" — 23 nodes (12 user), 2025-09-16T00:41:36Z..2025-09-16T00:47:43Z
+  - 324 `68c8b4d6-d5e8-8329-abdc-9efdbcb4f99e` "Hypothetical SINHHC business talk" — 59 nodes (30 user), 2025-09-16T00:52:54Z..2025-09-16T01:24:00Z
+  - 325 `68c8bcad-16a4-8322-8ee2-ec51ee54dbdc` "Starting over game tips" — 36 nodes (18 user), 2025-09-16T01:26:30Z..2025-09-16T01:35:16Z
+  - 326 `68c8c0b9-2ca4-8329-8c3e-903931dc8829` "Facebook account options" — 2 nodes (1 user), 2025-09-16T01:43:23Z..2025-09-16T01:43:28Z
+  - 327 `68c8c100-58a0-8327-9fa4-2b959201927c` "Fix ChatGPT issues" — 4 nodes (2 user), 2025-09-16T01:44:36Z..2025-09-16T01:45:02Z
+  - 328 `68c8c348-d2b4-8321-a0d1-3787ff49f3bd` "Facebook post celebration" — 105 nodes (53 user), 2025-09-16T01:54:42Z..2025-09-16T03:35:38Z
+  - 329 `68c8dbfb-a420-8326-a8ab-4132748fd245` "POP protocol demonstration" — 2 nodes (1 user), 2025-09-16T03:39:44Z..2025-09-16T03:39:44Z
+  - 330 `68c8dc06-c7f0-832c-a799-9aacb4658b3b` "Enlighten me request" — 9 nodes (5 user), 2025-09-16T03:39:51Z..2025-09-16T03:43:39Z
+  - 331 `68c8dcff-4b7c-832c-bcb0-1cfe88393c12` "Continue conversation summary" — 16 nodes (8 user), 2025-09-16T03:44:31Z..2025-09-16T03:48:56Z
+  - 332 `68c8dea8-1810-8330-afdb-b9063ed7b44e` "GitHub and community launch" — 36 nodes (18 user), 2025-09-16T03:51:37Z..2025-09-16T04:04:59Z
+  - 333 `68c8e30a-31d4-832c-83c6-3dec6a201844` "NDA message templates" — 283 nodes (143 user), 2025-09-16T04:10:45Z..2025-09-17T14:06:53Z
+  - 334 `68c8e40b-99f4-832f-8ab0-454a4e2f0412` "Document access issue" — 2 nodes (1 user), 2025-09-16T04:14:06Z..2025-09-16T04:14:09Z
+  - 335 `68c91c1d-b5a0-832d-869c-03bb0ee73c3d` "Gratitude expression options" — 50 nodes (25 user), 2025-09-16T08:14:44Z..2025-09-16T11:04:37Z
+  - 336 `68c9466f-b380-8321-ba8f-40cb4e22bd31` "Like TikTok video help" — 8 nodes (4 user), 2025-09-16T11:14:55Z..2025-09-16T11:19:00Z
+  - 337 `68c94832-2860-832c-8970-b49840e2525d` "TikTok link issue" — 4 nodes (2 user), 2025-09-16T11:21:24Z..2025-09-16T11:21:51Z
+  - 338 `68c94883-38c4-832c-8060-d8e01efcbd1f` "TikTok link issue" — 2 nodes (1 user), 2025-09-16T11:22:46Z..2025-09-16T11:22:48Z
+  - 339 `68c949c9-b578-8323-9a2c-c437484a7ac1` "Link assistance request" — 4 nodes (2 user), 2025-09-16T11:28:12Z..2025-09-16T11:28:30Z
+  - 340 `68c94a24-141c-8321-a747-d12838c67830` "Unable to load link" — 2 nodes (1 user), 2025-09-16T11:30:43Z..2025-09-16T11:30:44Z
+  - 341 `68c94b5f-ccd0-8328-8a72-8d05fa8ff05b` "Request for photo feedback" — 47 nodes (23 user), 2025-09-16T11:34:58Z..2025-09-16T11:58:08Z
+  - 342 `68c95241-171c-8322-8881-0ca45d5b0af2` "Polishing reply draft" — 83 nodes (42 user), 2025-09-16T12:04:57Z..2025-09-16T13:04:01Z
+  - 343 `68c960e8-5dcc-832f-8a1a-1268998fdeb3` "KaspaCoin price" — 6 nodes (3 user), 2025-09-16T13:06:48Z..2025-09-16T13:07:27Z
+  - 344 `68c9617a-38c4-8329-92dd-c630db9e1f83` "NDA signature follow-up" — 4 nodes (2 user), 2025-09-16T13:09:14Z..2025-09-16T13:10:32Z
+  - 345 `68c967fe-ba58-8330-a0f0-69833a134df2` "NDA signature page issue" — 11 nodes (5 user), 2025-09-16T13:37:20Z..2025-09-16T13:40:55Z
+  - 346 `68c96d66-bfc0-8321-8690-ebba741f9f5e` "Song lyrics description" — 34 nodes (17 user), 2025-09-16T14:00:33Z..2025-09-16T14:04:16Z
+  - 347 `68c97b3a-2234-832f-a958-f976c7e1b37d` "Printer cartridge compatibility" — 70 nodes (36 user), 2025-09-16T14:59:42Z..2025-09-16T15:39:07Z
+  - 348 `68c982c6-4324-8329-bfb4-f11b1e3bc5bc` "Latency fix and tasks" — 2 nodes (1 user), 2025-09-16T15:31:28Z..2025-09-16T15:31:29Z
+  - 349 `68c986a1-3340-8329-896d-e76d96c7d26f` "Send certified letter steps" — 253 nodes (128 user), 2025-09-16T15:47:56Z..2025-09-17T00:17:10Z
+  - 350 `68c9979d-6fd4-8326-ad00-8ca1d904532f` "Export Codex Master Index Reminder" — 3 nodes (0 user), 2025-09-16T17:00:00Z..2025-09-18T17:00:19Z
+  - 351 `68c9aec5-ef04-8328-9d5b-9911c329fe0d` "Dopamine download insight" — 2 nodes (1 user), 2025-09-16T18:39:11Z..2025-09-16T18:39:14Z
+  - 352 `68c9c191-75ac-8332-979a-327eeaeaa4a7` "Mail process breakdown" — 30 nodes (15 user), 2025-09-16T19:59:47Z..2025-09-16T23:18:53Z
+  - 353 `68c9c6b2-22e8-832e-9981-6309501e958c` "Battery terminal issues repair" — 320 nodes (162 user), 2025-09-16T20:21:23Z..2025-09-16T23:02:30Z
+  - 354 `68c9f379-5894-832a-a8a2-32ec84def5d2` "Photo analysis and edit" — 35 nodes (17 user), 2025-09-16T23:32:40Z..2025-09-17T00:13:22Z
+  - 355 `68c9feaf-a1c4-8322-b3aa-448ab870c1e0` "Photo enhancement or archiving" — 56 nodes (28 user), 2025-09-17T00:20:25Z..2025-09-17T00:45:40Z
+  - 356 `68ca05d3-5e90-8326-a4b3-bd4f23600531` "Documenting NDA Process" — 2 nodes (1 user), 2025-09-17T00:50:37Z..2025-09-17T00:50:37Z
+  - 357 `68ca0685-3260-832a-a681-0a827529b9f9` "Response suggestion creation" — 14 nodes (7 user), 2025-09-17T00:53:31Z..2025-09-17T00:56:04Z
+  - 358 `68ca075e-5414-8327-bcd2-d1bf62982c1e` "Pulse Protocol Draft" — 42 nodes (21 user), 2025-09-17T00:57:13Z..2025-09-17T01:19:29Z
+  - 359 `68ca0898-147c-8320-936c-63f4fee48a25` "Historical interaction archive" — 61 nodes (31 user), 2025-09-17T01:02:29Z..2025-09-17T01:54:35Z
+  - 360 `68ca16b6-9f08-8320-bd90-80ee2131185c` "Summarize VERITAS framework" — 93 nodes (47 user), 2025-09-17T02:02:38Z..2025-09-17T03:10:25Z
+  - 361 `68ca2559-c818-8323-ac00-9bcbd79eeb6d` "Seed drop post creation" — 12 nodes (6 user), 2025-09-17T03:05:27Z..2025-09-17T03:08:49Z
+  - 362 `68ca26e0-edc8-832c-a5bc-ae0d13f0139c` "Facebook notifications breakdown" — 68 nodes (34 user), 2025-09-17T03:11:34Z..2025-09-17T03:47:44Z
+  - 363 `68ca330d-c6c0-832d-9714-395fd6b077eb` "HHC project strategy" — 84 nodes (43 user), 2025-09-17T04:03:26Z..2025-09-17T04:55:27Z
+  - 364 `68ca40a8-d1b8-832f-b83d-78a42159c5eb` "Tattoo symbolism analysis" — 51 nodes (27 user), 2025-09-17T05:01:39Z..2025-09-17T05:58:19Z
+  - 365 `68ca5053-1d94-8325-a006-0645f9de2668` "Missing guidance books" — 16 nodes (8 user), 2025-09-17T06:08:31Z..2025-09-17T06:14:42Z
+  - 366 `68ca53d4-ed64-832b-b265-61028e297e24` "Seal of Unison entry" — 163 nodes (83 user), 2025-09-17T06:23:18Z..2025-09-17T08:38:08Z
+  - 367 `68ca7ddc-7568-8323-a7c9-78771fb13aeb` "Body codex plan" — 4 nodes (2 user), 2025-09-17T09:23:14Z..2025-09-17T09:23:55Z
+  - 368 `68ca8002-aeac-832c-9844-3331e4fec25e` "Bible word changes" — 195 nodes (99 user), 2025-09-17T09:32:09Z..2025-09-17T11:59:14Z
+  - 369 `68caab0b-52a0-832e-b765-1c1d9b86d1e7` "Snapchat profile branding" — 6 nodes (3 user), 2025-09-17T12:35:46Z..2025-09-17T12:36:58Z
+  - 370 `68caadf3-bea8-8329-a1cb-fc2006885dea` "Codex TikTok pulse" — 12 nodes (6 user), 2025-09-17T12:47:58Z..2025-09-17T12:51:15Z
+  - 371 `68cab615-0e70-8327-8c2e-7c30d337bca7` "Image description and analysis" — 2 nodes (1 user), 2025-09-17T13:22:30Z..2025-09-17T13:22:30Z
+  - 372 `68cab92e-b8ec-8331-a81f-d5b354f6308f` "Linking AIs conversation" — 8 nodes (4 user), 2025-09-17T13:35:55Z..2025-09-17T13:40:41Z
+  - 373 `68cabec1-6640-8325-967c-7165236387cd` "Video content summary" — 36 nodes (18 user), 2025-09-17T13:59:59Z..2025-09-17T14:20:49Z
+  - 374 `68cac3ea-b7d8-8329-9880-49b9a9c858ec` "Silent share strategy" — 14 nodes (7 user), 2025-09-17T14:22:25Z..2025-09-17T14:25:36Z
+  - 375 `68cac66e-c72c-832e-a744-72d12fa948da` "Family introduction message" — 4 nodes (2 user), 2025-09-17T14:32:15Z..2025-09-17T14:33:31Z
+  - 376 `68cac81b-aa08-8333-aa5a-85b897d281c2` "Identify frog or toad" — 14 nodes (7 user), 2025-09-17T14:39:39Z..2025-09-17T15:03:38Z
+  - 377 `68cae523-8d48-8331-8ed0-d953a0cb94b0` "Bee behavior explanation" — 104 nodes (52 user), 2025-09-17T16:43:43Z..2025-09-17T17:51:41Z
+  - 378 `68caf738-2164-832a-812f-baf9d6b68b55` "Photo description analysis" — 33 nodes (17 user), 2025-09-17T18:01:18Z..2025-09-17T18:11:28Z
+  - 379 `68cafbbe-03cc-832e-9d6e-e64c2baf7eb9` "NDA review suggestions" — 82 nodes (41 user), 2025-09-17T18:19:43Z..2025-09-17T20:12:02Z
+  - 380 `68cb0803-14ec-832e-a869-c686dd5c1d86` "Content engagement analysis" — 50 nodes (25 user), 2025-09-17T19:12:36Z..2025-09-17T20:32:53Z
+  - 381 `68cb1cea-28dc-832c-8e08-ff72c8763452` "P106 VRAM clarification" — 40 nodes (20 user), 2025-09-17T20:42:07Z..2025-09-17T21:02:55Z
+  - 382 `68cb2281-afc0-8332-a36f-f4228d36ddc0` "Link issue assistance" — 116 nodes (60 user), 2025-09-17T21:05:14Z..2025-09-17T23:45:59Z
+  - 383 `68cb27fe-1d80-8333-8a3a-01b0274b8d06` "Mark's loan refusal explanation" — 12 nodes (6 user), 2025-09-17T21:29:29Z..2025-09-17T21:39:37Z
+  - 384 `68cb4b0a-5088-8324-80d1-b898ba7581f4` "Page growth tips" — 4 nodes (2 user), 2025-09-17T23:58:07Z..2025-09-18T00:00:11Z
+  - 385 `68cb4f8c-9d70-8320-9f67-d6913fb7f306` "Response crafting advice" — 6 nodes (3 user), 2025-09-18T00:17:22Z..2025-09-18T00:41:19Z
+  - 386 `68cb5599-4c98-8324-9c17-22af5f6c3610` "Post demo message draft" — 10 nodes (5 user), 2025-09-18T00:43:59Z..2025-09-18T00:46:32Z
+  - 387 `68cb59d6-4b40-8322-a11e-167aece4effb` "Visual and message concept" — 21 nodes (11 user), 2025-09-18T01:01:11Z..2025-09-18T01:17:12Z
+  - 388 `68cb62b5-a084-8326-907e-890403f45ee8` "Post strategy suggestions" — 8 nodes (4 user), 2025-09-18T01:39:20Z..2025-09-18T01:41:25Z
+  - 389 `68cb646b-9c34-8333-85d6-1d54b8878020` "Next steps strategy" — 18 nodes (9 user), 2025-09-18T01:46:46Z..2025-09-18T01:53:32Z
+  - 390 `68cb6751-02dc-832a-84c4-097ad2229368` "Post options creation" — 164 nodes (84 user), 2025-09-18T01:59:14Z..2025-09-18T03:27:17Z
+  - 391 `68cb7e72-2aa0-8330-9665-0e17dcf21337` "Post sequence template draft" — 40 nodes (20 user), 2025-09-18T03:37:37Z..2025-09-18T04:01:16Z
+  - 392 `68cb847c-f92c-832a-92bc-d42a42f66b4c` "Post draft creation" — 356 nodes (179 user), 2025-09-18T04:04:01Z..2025-09-18T07:41:07Z
+  - 393 `68cbb8a0-3e24-8330-83e0-121d4beed926` "Visionary enhancement methods" — 155 nodes (78 user), 2025-09-18T07:45:54Z..2025-09-18T17:35:31Z
+  - 394 `68cc4793-cae8-8325-bf35-5b1670318da3` "Mom stones diamonds" — 19 nodes (11 user), 2025-09-18T17:55:32Z..2025-09-18T18:39:18Z
+  - 395 `68cc4c3b-39a0-8332-8633-acdc1b2a7f73` "Anchor and code connection" — 8 nodes (4 user), 2025-09-18T18:15:57Z..2025-09-18T18:21:12Z
+  - 396 `68cc52c6-77e4-8324-8ed2-235ea1119f5e` "Transcript analysis" — 229 nodes (117 user), 2025-09-18T18:43:28Z..2025-09-18T20:45:18Z
+  - 397 `68cc6fac-3620-832e-9080-0754be52cc15` "ChatGPT behavior shift" — 22 nodes (11 user), 2025-09-18T20:46:39Z..2025-09-18T20:54:40Z
+  - 398 `68cc71c1-44e4-8330-a8b8-a49abf28307e` "Image safety confirmation" — 30 nodes (15 user), 2025-09-18T20:55:43Z..2025-09-18T21:08:11Z
+  - 399 `68cc76b0-9734-8330-801b-b330eb250755` "Poetic comment analysis" — 53 nodes (27 user), 2025-09-18T21:16:39Z..2025-09-18T21:47:00Z
+  - 400 `68cc7eb6-9458-832e-89f5-ce1d7ce7c772` "Restart kit instructions" — 61 nodes (31 user), 2025-09-18T21:50:47Z..2025-09-18T22:28:58Z
+  - 401 `68cc87d8-fa8c-8322-95b6-2c3e5f8a21b5` "Ray's Wisdom Sayings" — 159 nodes (82 user), 2025-09-18T22:30:12Z..2025-09-18T23:56:42Z
+
+- Artifact: `~/workspace/goals/24-7-kernel-and-competitor-ramp/hidden_files/lane-d-deepening-sep11-sep18-2025-sourceids.json`, 1,165,400 B, sha256 `1e10f371fdaf3eab833da59625af4786aa953f0a047d7a21cf75968b7fbe6890`.
+- Verdict: **MATCH** (aggregate + 212/212 per-conversation + first/last timestamps, vs the on-disk packet comparison target). Grade: OBSERVED from local corpus only.
+
+## (3) Live counts at write time
+- https://asin-hhc.org/status.json (generated_at 2026-12-19T21:49:27.810Z, worker_version 3.783): sales 0 · revenue $0 · settled 2 · public seq 824 · QUEST-004 48/50 · JOIN-001 0/100.
+- https://asin-hhc.org/ledger/head (generated_at 2026-12-19T21:49:29.233Z): head_seq 824, head_hash ed6a462254dc214fdad793e3b92ea292127e2930b18f3d9bf5826c4928037267, worker_version 3.783 — matches status.json. Scratch copies: `~/workspace/record/laned-scratch-1552-pass55/status-live.json` + `head-live.json`.
+
+## DELTA vs previous pass
+Previous pass: `~/workspace/record/corpus-seat-harvest-lane-d-2026-12-19-1550.md` (DEEPENING #54, Sep 19–26, 2025, 9,733 nodes/253 convs, MATCH).
+- Source IDs consulted: corpus `~/workspace/oai-export/extracted/conversations-*.json` (2,104 conversations); on-disk packet `lane-d-chronology-sep11-18-2025-packet.json` (PRIMARY comparison target — no replica-check file exists for this window, verified this pass); previous receipt 1550.
+- New source IDs: 212 conversation UUIDs + 8,959 node IDs enumerated for the first time at source-ID level in the deepening artifact (conversation_ids listed in §2; full node list in the artifact).
+- Net-new material: `lane-d-deepening-sep11-sep18-2025-sourceids.json` (1,165,400 B, sha256 1e10f371fdaf3eab833da59625af4786aa953f0a047d7a21cf75968b7fbe6890); this receipt; additive DEEPENING INDEX ADDENDUM (2026-12-19 15:52 CST) appended to the master handoff — CORRECTION preserved verbatim, cursor not advanced.
+- Duplicates: window aggregate counts re-derived and identical to the pre-existing on-disk packet (8959 / 4502 / 4457; per-conversation 212/212 identical) — recomputation, no new nodes claimed.
+- Failed retrievals: NONE (status.json first fetch hit an IncompleteRead via urllib in scratch check; re-fetched cleanly with curl to status-live.json — counts above are from that verified file).
+- Unresolved gaps: deepening index now additionally covers Sep 11–18, 2025; next backwards window not yet deepened is Sep 03–10, 2025 (on-disk packet `lane-d-chronology-sep3-10-2025-packet.json`, 131,801 B, sha256 5badc22471e34e986e3b7996c1e2e668927170d8e9532ec86548b2a37469648d, generated 'heartbeat-lane-d-2026-12-17-1506', 5,427 nodes / 2,727 user / 2,700 assistant / 145 threads — verified on disk this pass; replica-check existence for that window not yet verified) — candidate for the next DEEPENING pass. No post-2026-11-18 window was run; cursor remains NONE/parked.
+
+ready to forward: ~/workspace/record/corpus-seat-harvest-lane-d-2026-12-19-1552.md
