@@ -1,0 +1,84 @@
+CP8 DEEP-TIME ROSETTA — CROSS-CONNECTOR SYNC RECEIPT
+
+STATUS
+Supabase: PASS — live canonical federation persisted and verified.
+GitHub: PASS — branch agent/dtr-ingestion-sync-20260819, draft PR #25.
+Google Drive: PASS — this receipt records the synchronization state.
+Replit / Harmony Core Continuity: BLOCKED — connector was disabled by the platform during the write attempt; no success is claimed.
+
+SUPABASE CANONICAL STATE
+Project: AISquad (ecenvlwyenpakrxfuqup)
+New federation tables: cp8_external_sources; cp8_external_records; cp8_crop_formations; cp8_crop_formation_sources; cp8_analysis_runs.
+RLS is enabled on all five tables. anon/authenticated mutations are revoked; the public research registry is read-only to those roles; server/service-role writes remain required.
+
+Verified seeded state:
+- 8 external sources
+- 4 immutable source records
+- 1 canonical crop formation
+- 1 formation/source match
+- 0 analysis runs
+
+Seeded formation: DTR-CC-20260804-WILTSHIRE-001 — SOURCE_REPORTED / ORIGIN_UNRESOLVED. Exact location and image authorship are not promoted beyond the source report.
+
+Seeded source families include the Thalesian cuneiformBase-400m model, FolkMotif-270, Crop Circle Research Archive, Crop Circle Center, CropDecoder, ICCRA USA, Crop Circle Connector public reporting, and Zenodo record 20979174.
+
+GITHUB REPRODUCIBILITY RECORD
+Repository: dbottrader/Holbrook-CP8-HHC
+Draft PR: https://github.com/dbottrader/Holbrook-CP8-HHC/pull/25
+Head commit: 38a186a109883b82d5b8ee1c54eeca4907cbbfe3
+Files added:
+- docs/deep-time-rosetta/EXTERNAL_INGESTION_REGISTRY_v1.md
+- data/deep-time-rosetta/external_source_registry.v1.json
+- infra/supabase/cp8_external_ingestion_schema.sql
+
+SECURITY / ADVISOR RESULT
+Supabase security and performance advisors were run after the write. Two missing foreign-key indexes introduced by the federation layer were fixed immediately. Existing unrelated advisor warnings remain open, including older CP8 SECURITY DEFINER RPC exposure and Moltbook tables that have RLS enabled but no policies. Those were not silently modified in this ingestion sync.
+
+AUTHORITY BOUNDARY
+Registry inclusion means available for investigation, not proven true. Source observation, canonical entity, derived measurement, analysis, replication, and conclusion remain separate. No external archive, AI model, crop-circle decoding, paper, or source label bypasses CP8 identity, evidence, challenge, receipt, replication, and human-governance gates.
+
+NEXT SYNC EDGE
+When the Replit connector becomes available again, Harmony Core Continuity must read this Supabase federation as the source of truth and expose it through the External Sources / Deep-Time Rosetta / Crop Circle research surfaces rather than carrying a separate hardcoded registry.
+
+CP8 RECEIPT BINDING
+Receipt type: CROSS_CONNECTOR_SYNC_V1
+Receipt ID: 9310fec2-3882-4340-a15b-2462ac365342
+Payload hash: 3655dd6fb608b26d98be852b22f40697d87dfbeae3cd8db876849c05ec7d23a9
+Receipt hash: 387e49623adfc52e55cf8ddf9000347dbf81a5487aea3fc402660be5ccd57bd3
+Bound GitHub registry/schema commit: 38a186a109883b82d5b8ee1c54eeca4907cbbfe3
+Linear tracker: ASI-25
+
+The receipt binds persistence state only; it does not promote any external research claim.
+
+
+CROP-CIRCLE CONTROL BATCH — 2026-08-19
+
+Canonical state after assimilation:
+- 12 external sources
+- 12 immutable source records
+- 7 canonical crop formations
+- 8 formation/source matches
+- 5 analysis runs
+
+Known-human controls added: Winton 1998 (NBC), HTV Beckhampton 2001, BBC Milk Hill 1998.
+Unresolved comparisons added: Windmill Hill 1996, Milk Hill 2001, Crabwood 2002.
+
+Geometry pilot: DTR-CC-BLIND-GEOMETRY-PILOT-V1
+Group hash: a2ec1914c7b2a2a6eaf47f204f933c7c5d06e28632a036c0fe6d23680d9ac13a
+Result: INCONCLUSIVE — no reliable geometry-only origin separation. The closest pair in both feature specifications was the documented human-made Winton 1998 formation and unresolved Windmill Hill 1996. Complexity/symmetry/fractal appearance is therefore not promoted as origin evidence.
+
+Crabwood audit: DTR-AN-CC-CRABWOOD-ASCII-V1
+Result hash: f599d9a958ff012758352c46864911aef4291f5314c0c5c3da3e05c84d451f8e
+Outcome: PASS_INTERNAL_TRANSCRIPTION_WITH_ANOMALY. The archived standard 8-bit chunks decode consistently, while one quoted 11-bit segment (10101010110 = decimal 1366) breaks ordinary 8-bit ASCII framing. This does not independently validate crop-to-bit extraction, authorship, authenticity, or origin.
+
+FINAL BATCH RECEIPT
+Receipt ID: 69fee9fb-c492-4f7e-862b-7b50a18585f7
+Payload hash: f2d6520795ace859fe7f6f3a364e31e5a5c6eed0e62c9e5dfbb8f9dbfa859ce8
+Receipt hash: 99673724a669ffd7020ddbf1b2632786a33d175098e8405da79c620a85c08126
+Bound material GitHub commit: d639f58ce7d57330bbf307c1b7234de5b34a11b3
+GitHub PR: #25
+Bound analysis runs: 5
+Replit sync state remains BLOCKED_CONNECTOR_DISABLED.
+
+The later repository documentation commit that records this receipt is annotation-only and is intentionally not recursively receipt-bound.
+
