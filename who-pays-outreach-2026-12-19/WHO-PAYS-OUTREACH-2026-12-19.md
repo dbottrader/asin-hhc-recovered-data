@@ -42,7 +42,7 @@ Requests are cheap. Verified payment is the product.
 
 ## GitHub mirror
 
-- This record mirrored additively to dbottrader/asin-hhc-recovered-data, folder `who-pays-outreach-2026-12-19/` (see read-back hash in the run log appended below at push time).
+- This record mirrored additively to dbottrader/asin-hhc-recovered-data, folder `who-pays-outreach-2026-12-19/`, commit `71140e0b9d58ab3f5f4147bf5b4a90106419e592` (main). Read-back from raw.githubusercontent.com: sha256 `8f7a1e0e4265ce28b69ae9dfbb8607dc05147f4b4aa10243171553772b48e863` — byte-identical to the local file as pushed (this receipt block was appended locally after the push).
 
 ## Not done here (by design)
 
