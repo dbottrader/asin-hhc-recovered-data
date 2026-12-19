@@ -1,0 +1,4295 @@
+{
+ "pass": "DEEPENING (source-ID consolidation)",
+ "window_utc": "2026-11-09..2026-11-16",
+ "corpus_total_nodes": 72270,
+ "corpus_total_convs": 2104,
+ "corpus_oldest_node": "2025-07-17T03:18:26Z",
+ "corpus_newest_node": "2026-11-18T10:01:53Z",
+ "window_nodes": 810,
+ "window_user": 384,
+ "window_assistant": 426,
+ "window_conversations": 33,
+ "per_conversation": [
+  {
+   "conv_index": 1609,
+   "conversation_id": "6a3e0d40-e4d8-83e8-92b5-bc8b77d7520b",
+   "title": "Ace Back to Base",
+   "nodes": [
+    {
+     "node_id": "cfbf2d9b-7717-4eb5-a4e8-31c390d11087",
+     "role": "user",
+     "ts": "2026-11-12T00:47:45Z"
+    },
+    {
+     "node_id": "4accfbf1-423a-4110-bbea-47d09bd7f9a7",
+     "role": "assistant",
+     "ts": "2026-11-12T00:47:56Z"
+    },
+    {
+     "node_id": "a53aac90-6a39-46a3-91d2-26421ce0b33d",
+     "role": "user",
+     "ts": "2026-11-12T15:45:39Z"
+    },
+    {
+     "node_id": "9c7b529d-d943-4684-bdad-7767be00ef01",
+     "role": "assistant",
+     "ts": "2026-11-12T15:45:56Z"
+    },
+    {
+     "node_id": "a46478de-4141-4f07-a126-301fb819aaa3",
+     "role": "user",
+     "ts": "2026-11-13T08:13:30Z"
+    },
+    {
+     "node_id": "7007bc7d-3072-4c82-8ba4-587200ead975",
+     "role": "assistant",
+     "ts": "2026-11-13T08:13:38Z"
+    },
+    {
+     "node_id": "3a9729ce-72eb-4d2b-ae55-0e54827e7f3a",
+     "role": "user",
+     "ts": "2026-11-13T08:15:12Z"
+    },
+    {
+     "node_id": "265d1aab-795c-4bb5-934a-6fec8b8d70ae",
+     "role": "assistant",
+     "ts": "2026-11-13T08:15:15Z"
+    },
+    {
+     "node_id": "914125c9-2ccc-403e-bdf5-8999141b378e",
+     "role": "user",
+     "ts": "2026-11-13T11:10:05Z"
+    },
+    {
+     "node_id": "113bd4ca-c884-4e53-b279-8afaad836f36",
+     "role": "assistant",
+     "ts": "2026-11-13T11:10:08Z"
+    },
+    {
+     "node_id": "523c8854-fb6d-4a74-9484-6184ae477821",
+     "role": "user",
+     "ts": "2026-11-13T13:48:52Z"
+    },
+    {
+     "node_id": "23298827-e987-4d4b-823a-081b73d884c1",
+     "role": "assistant",
+     "ts": "2026-11-13T13:49:16Z"
+    },
+    {
+     "node_id": "938adbf3-d6bb-4346-a1a2-71cf14c4d8d7",
+     "role": "user",
+     "ts": "2026-11-13T22:21:07Z"
+    },
+    {
+     "node_id": "8d723b10-f726-407b-9bff-90bb32cf6b38",
+     "role": "assistant",
+     "ts": "2026-11-13T22:21:11Z"
+    },
+    {
+     "node_id": "8fbb34d3-2d13-46ba-84ab-f6a38de452ab",
+     "role": "user",
+     "ts": "2026-11-14T15:28:58Z"
+    },
+    {
+     "node_id": "a4c5cf24-b384-4942-9614-8660c045b9ef",
+     "role": "assistant",
+     "ts": "2026-11-14T15:29:05Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2063,
+   "conversation_id": "6af127e4-f2f4-83e8-92d2-363fed0add3e",
+   "title": "Engage X Group Chat",
+   "nodes": [
+    {
+     "node_id": "bbb211d2-60c7-4896-af15-8a826890a707",
+     "role": "user",
+     "ts": "2026-11-09T01:54:48Z"
+    },
+    {
+     "node_id": "3366a954-3e0c-4766-84d9-fbaab1a8265c",
+     "role": "assistant",
+     "ts": "2026-11-09T01:54:50Z"
+    },
+    {
+     "node_id": "bbb212b5-83b5-4c30-b5bc-5ba66cdaa319",
+     "role": "user",
+     "ts": "2026-11-09T01:55:04Z"
+    },
+    {
+     "node_id": "85085788-feaf-4ad6-a45c-814a38cf4111",
+     "role": "assistant",
+     "ts": "2026-11-09T01:55:14Z"
+    },
+    {
+     "node_id": "bbb21a96-005a-4e1d-812a-73e930b2f491",
+     "role": "user",
+     "ts": "2026-11-09T01:55:36Z"
+    },
+    {
+     "node_id": "45506c04-1cc8-485b-9d0a-37074c18c744",
+     "role": "assistant",
+     "ts": "2026-11-09T01:55:51Z"
+    },
+    {
+     "node_id": "bbb2146f-b1c2-4dde-9843-3290a1c88000",
+     "role": "user",
+     "ts": "2026-11-09T02:03:09Z"
+    },
+    {
+     "node_id": "a548a26b-bfcd-4b67-8b79-f52bbb2f04f6",
+     "role": "assistant",
+     "ts": "2026-11-09T02:05:17Z"
+    },
+    {
+     "node_id": "bbb21e02-7580-4540-8990-f50380bcf96d",
+     "role": "user",
+     "ts": "2026-11-09T02:09:39Z"
+    },
+    {
+     "node_id": "35c0583d-dd91-48b4-b642-d767ae1f3857",
+     "role": "assistant",
+     "ts": "2026-11-09T02:10:40Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2064,
+   "conversation_id": "6af5c3ef-9914-83e8-98e4-5a7c34c08e1d",
+   "title": "Medicare Notice Update",
+   "nodes": [
+    {
+     "node_id": "26aae3eb-9077-4ed5-a85b-1b6715cbecb3",
+     "role": "user",
+     "ts": "2026-11-12T13:49:37Z"
+    },
+    {
+     "node_id": "093e1d56-37f6-49e0-9174-023a824f0f6e",
+     "role": "assistant",
+     "ts": "2026-11-12T13:49:42Z"
+    },
+    {
+     "node_id": "b50bb699-e9e0-4235-8f30-c6c71d14ad94",
+     "role": "user",
+     "ts": "2026-11-12T13:49:59Z"
+    },
+    {
+     "node_id": "48910f20-f7b9-4dd2-8eee-446a1f99fb5f",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:03Z"
+    },
+    {
+     "node_id": "93e5633f-1a63-4528-85f4-ebffdc10de3d",
+     "role": "user",
+     "ts": "2026-11-12T13:50:07Z"
+    },
+    {
+     "node_id": "ad47c00c-9ff9-4a49-ac30-bb1eb2c49dac",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:18Z"
+    },
+    {
+     "node_id": "eab6d3d0-448e-4572-8a2d-f6d9edb42e60",
+     "role": "user",
+     "ts": "2026-11-12T13:50:23Z"
+    },
+    {
+     "node_id": "8e409dc7-757e-443b-8626-190250d0df60",
+     "role": "user",
+     "ts": "2026-11-12T13:50:26Z"
+    },
+    {
+     "node_id": "d279bb15-b6df-42ae-adec-5554a5bb906f",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:27Z"
+    },
+    {
+     "node_id": "38d6e23c-f70e-4e78-b778-5e7c7468d2e8",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:29Z"
+    },
+    {
+     "node_id": "bbf0d03e-ec98-4a15-bc42-e08d49c7a616",
+     "role": "user",
+     "ts": "2026-11-12T13:50:30Z"
+    },
+    {
+     "node_id": "9abfbbd6-23e7-45da-afcd-6c82f914ce0b",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:32Z"
+    },
+    {
+     "node_id": "d0887030-5cd6-4e1a-9c0a-7be7d368e598",
+     "role": "user",
+     "ts": "2026-11-12T13:50:32Z"
+    },
+    {
+     "node_id": "73fe2c9d-101b-4b46-93ae-318751c8e21c",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:38Z"
+    },
+    {
+     "node_id": "e97d9a93-1769-45d2-b4d7-eb68f473a3d5",
+     "role": "user",
+     "ts": "2026-11-12T13:50:44Z"
+    },
+    {
+     "node_id": "02002717-fade-4658-9370-79942e282ac8",
+     "role": "assistant",
+     "ts": "2026-11-12T13:50:50Z"
+    },
+    {
+     "node_id": "e5c22c14-3434-4f00-bcb4-bc5e1536b453",
+     "role": "user",
+     "ts": "2026-11-12T13:50:54Z"
+    },
+    {
+     "node_id": "1f0cc61a-84d4-4ae9-bb5c-c38aedcad672",
+     "role": "assistant",
+     "ts": "2026-11-12T13:51:01Z"
+    },
+    {
+     "node_id": "aa2953dc-6145-4742-9b4f-d42d33485a1d",
+     "role": "user",
+     "ts": "2026-11-12T13:51:06Z"
+    },
+    {
+     "node_id": "b59c24fe-5e04-409c-86f5-cc3b568ecdd8",
+     "role": "assistant",
+     "ts": "2026-11-12T13:51:15Z"
+    },
+    {
+     "node_id": "c4cef28b-54f1-42be-95d7-e075ea2e4b4b",
+     "role": "user",
+     "ts": "2026-11-12T13:51:30Z"
+    },
+    {
+     "node_id": "5435e467-b5d2-4d5f-8ac6-40a011c0ebf7",
+     "role": "assistant",
+     "ts": "2026-11-12T13:51:40Z"
+    },
+    {
+     "node_id": "5c295928-8992-4246-9158-7bc57f77354e",
+     "role": "user",
+     "ts": "2026-11-12T13:51:41Z"
+    },
+    {
+     "node_id": "a7b102fd-78d3-4565-a660-0b83eae3c469",
+     "role": "assistant",
+     "ts": "2026-11-12T13:51:47Z"
+    },
+    {
+     "node_id": "b4087ef1-31f7-4308-a4a2-53594f5ae970",
+     "role": "user",
+     "ts": "2026-11-12T13:51:50Z"
+    },
+    {
+     "node_id": "015c6f5f-88d2-4de4-9089-53934448ef1c",
+     "role": "assistant",
+     "ts": "2026-11-12T13:52:02Z"
+    },
+    {
+     "node_id": "a2e885f0-69d2-4bd4-869a-9b99d56e032e",
+     "role": "user",
+     "ts": "2026-11-12T13:52:03Z"
+    },
+    {
+     "node_id": "823b863c-2a6f-47c2-b53c-3ff94dcc8211",
+     "role": "assistant",
+     "ts": "2026-11-12T13:52:17Z"
+    },
+    {
+     "node_id": "160e7bd0-3fab-480b-9f52-c02c15b35296",
+     "role": "user",
+     "ts": "2026-11-12T13:52:18Z"
+    },
+    {
+     "node_id": "55db1af1-4bc6-4385-b169-9857e890c31f",
+     "role": "assistant",
+     "ts": "2026-11-12T13:52:21Z"
+    },
+    {
+     "node_id": "baa9371a-d380-429a-9eb8-84ae9d3858de",
+     "role": "user",
+     "ts": "2026-11-12T13:52:23Z"
+    },
+    {
+     "node_id": "5248baff-1e3c-4c66-ad65-8cbdeece41e2",
+     "role": "assistant",
+     "ts": "2026-11-12T13:52:32Z"
+    },
+    {
+     "node_id": "4ed0e02d-b33a-424b-98fb-d3d5fe9faefb",
+     "role": "user",
+     "ts": "2026-11-12T13:52:40Z"
+    },
+    {
+     "node_id": "79f00a6d-b0fa-4e2b-a895-e69d93d5fd24",
+     "role": "assistant",
+     "ts": "2026-11-12T13:52:49Z"
+    },
+    {
+     "node_id": "4a02dc99-2543-4285-b5cb-8f2a2d94a910",
+     "role": "user",
+     "ts": "2026-11-12T13:52:52Z"
+    },
+    {
+     "node_id": "c7000b09-21b4-4223-823a-5154c6a9ad59",
+     "role": "assistant",
+     "ts": "2026-11-12T13:53:02Z"
+    },
+    {
+     "node_id": "10c38308-8604-4f23-931b-f179429ed907",
+     "role": "user",
+     "ts": "2026-11-12T13:53:07Z"
+    },
+    {
+     "node_id": "a8d00e45-1bd1-4285-b672-8dd9e91f5bbd",
+     "role": "assistant",
+     "ts": "2026-11-12T13:53:18Z"
+    },
+    {
+     "node_id": "2c9b6980-7e81-403f-994b-db604cf6567b",
+     "role": "user",
+     "ts": "2026-11-12T13:53:27Z"
+    },
+    {
+     "node_id": "a8940bc2-7820-461b-a446-bb3709f7e1bf",
+     "role": "assistant",
+     "ts": "2026-11-12T13:53:39Z"
+    },
+    {
+     "node_id": "0dee1237-dd54-46ac-b383-c0930ab18940",
+     "role": "user",
+     "ts": "2026-11-12T13:53:40Z"
+    },
+    {
+     "node_id": "224742c3-271a-4ad4-b417-4ff67c2b21cb",
+     "role": "assistant",
+     "ts": "2026-11-12T13:53:46Z"
+    },
+    {
+     "node_id": "c965ae53-315c-4e53-a600-3fcd0015556f",
+     "role": "user",
+     "ts": "2026-11-12T13:53:47Z"
+    },
+    {
+     "node_id": "9ad0c950-1350-414d-bfbc-660a5b67c411",
+     "role": "assistant",
+     "ts": "2026-11-12T13:53:57Z"
+    },
+    {
+     "node_id": "79984f00-e78e-44be-98cd-e9a5dcf82819",
+     "role": "user",
+     "ts": "2026-11-12T13:56:16Z"
+    },
+    {
+     "node_id": "38cadcf6-8167-487c-b2b8-b30497ba0eaa",
+     "role": "assistant",
+     "ts": "2026-11-12T13:56:24Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2065,
+   "conversation_id": "6af5d85e-8504-83e8-8cf8-43b18e28f31f",
+   "title": "Clarify good news",
+   "nodes": [
+    {
+     "node_id": "98800081-83ae-4034-b793-5568221025d7",
+     "role": "user",
+     "ts": "2026-11-12T15:17:05Z"
+    },
+    {
+     "node_id": "0e4d18ac-67c2-41dc-bf62-e1673edbd192",
+     "role": "user",
+     "ts": "2026-11-12T15:17:07Z"
+    },
+    {
+     "node_id": "7ea065e4-af7c-4b43-8fdf-82ca04a6ec06",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:08Z"
+    },
+    {
+     "node_id": "8e3a117f-f3c9-490f-91f5-7034f62586dd",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:13Z"
+    },
+    {
+     "node_id": "bc064b97-3cc5-4305-ab5b-35bd2e45864b",
+     "role": "user",
+     "ts": "2026-11-12T15:17:14Z"
+    },
+    {
+     "node_id": "afbdcb58-6934-47ac-b5e9-4c366ac0f57d",
+     "role": "user",
+     "ts": "2026-11-12T15:17:16Z"
+    },
+    {
+     "node_id": "6b155bb9-34f1-4487-ae06-eefedfd20552",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:17Z"
+    },
+    {
+     "node_id": "7ed8dab5-ea82-4091-8e15-d2889bf2768a",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:25Z"
+    },
+    {
+     "node_id": "8fa75f1e-489d-4c8f-8090-594e93161700",
+     "role": "user",
+     "ts": "2026-11-12T15:17:29Z"
+    },
+    {
+     "node_id": "3273ca99-4683-4d0a-b013-99561ed37907",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:42Z"
+    },
+    {
+     "node_id": "e8fa4efe-4026-4396-bdfc-a25973ec80c3",
+     "role": "user",
+     "ts": "2026-11-12T15:17:48Z"
+    },
+    {
+     "node_id": "25f9fa9c-631f-4d36-91fd-1e4733d78c80",
+     "role": "assistant",
+     "ts": "2026-11-12T15:17:57Z"
+    },
+    {
+     "node_id": "911eaba1-9da4-4263-bbe3-13d6ae2c6452",
+     "role": "user",
+     "ts": "2026-11-12T15:19:31Z"
+    },
+    {
+     "node_id": "8cd5dd81-1314-4a38-bab9-fb17df527852",
+     "role": "assistant",
+     "ts": "2026-11-12T15:19:45Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2066,
+   "conversation_id": "6af62f44-855c-83e8-9aff-49087b33779a",
+   "title": "Play Music",
+   "nodes": [
+    {
+     "node_id": "33b13ae6-1801-47f9-8299-03ff7775c4d2",
+     "role": "user",
+     "ts": "2026-11-12T21:27:39Z"
+    },
+    {
+     "node_id": "aa89c336-6ef8-4b07-bf87-7038c1ec533f",
+     "role": "assistant",
+     "ts": "2026-11-12T21:27:44Z"
+    },
+    {
+     "node_id": "d1acef9d-e5c5-4291-820f-95916ec2de33",
+     "role": "user",
+     "ts": "2026-11-12T21:28:01Z"
+    },
+    {
+     "node_id": "3861b1b1-ed2b-4891-b565-3dcb6f0d6f41",
+     "role": "assistant",
+     "ts": "2026-11-12T21:28:12Z"
+    },
+    {
+     "node_id": "a4b8605f-c6c1-46ed-bc91-6d8aa5f99f73",
+     "role": "user",
+     "ts": "2026-11-12T21:28:22Z"
+    },
+    {
+     "node_id": "613dfe95-6c02-48c0-965d-9d61d2279294",
+     "role": "assistant",
+     "ts": "2026-11-12T21:28:35Z"
+    },
+    {
+     "node_id": "a5384e9b-143b-40f1-8af1-d3148a53b25a",
+     "role": "user",
+     "ts": "2026-11-12T21:28:36Z"
+    },
+    {
+     "node_id": "46e84aa1-9af0-48fd-9ab1-d08b64bde40a",
+     "role": "assistant",
+     "ts": "2026-11-12T21:28:48Z"
+    },
+    {
+     "node_id": "4214de39-53a6-44ce-b994-cd4288286d7f",
+     "role": "user",
+     "ts": "2026-11-12T21:29:02Z"
+    },
+    {
+     "node_id": "b23dffe3-a4d2-45aa-a9ec-1aaadc9a578f",
+     "role": "assistant",
+     "ts": "2026-11-12T21:29:14Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2067,
+   "conversation_id": "6af63dc7-54a8-83e8-8c48-9b3a14d07c4b",
+   "title": "Marketplace Benefits Check",
+   "nodes": [
+    {
+     "node_id": "a00c43c3-a4a6-465b-bad2-4b1ec4acba97",
+     "role": "user",
+     "ts": "2026-11-12T22:29:34Z"
+    },
+    {
+     "node_id": "5b012623-a795-4fe3-9dd4-a90e21ef884d",
+     "role": "assistant",
+     "ts": "2026-11-12T22:29:45Z"
+    },
+    {
+     "node_id": "f5647ff1-0bac-4a7c-abe9-2d1a0dda498f",
+     "role": "user",
+     "ts": "2026-11-12T22:29:50Z"
+    },
+    {
+     "node_id": "25b47065-8646-46d2-868b-fdc2f28b96a5",
+     "role": "assistant",
+     "ts": "2026-11-12T22:30:09Z"
+    },
+    {
+     "node_id": "f1104d7f-28ba-4c04-b767-d4713f894035",
+     "role": "user",
+     "ts": "2026-11-12T22:30:16Z"
+    },
+    {
+     "node_id": "d338ca0b-e40d-4b7e-950c-12ceffcc4739",
+     "role": "assistant",
+     "ts": "2026-11-12T22:30:25Z"
+    },
+    {
+     "node_id": "178a0541-63a8-4b69-a229-f672171831b7",
+     "role": "user",
+     "ts": "2026-11-12T22:30:49Z"
+    },
+    {
+     "node_id": "349222e1-db5b-47b2-98b9-5d50ec106f50",
+     "role": "assistant",
+     "ts": "2026-11-12T22:30:57Z"
+    },
+    {
+     "node_id": "150a10ff-e5d6-4a57-9c86-75c94e0973d0",
+     "role": "user",
+     "ts": "2026-11-12T22:31:06Z"
+    },
+    {
+     "node_id": "98093760-12e2-42bf-8b0e-dc97b310a2a6",
+     "role": "assistant",
+     "ts": "2026-11-12T22:31:10Z"
+    },
+    {
+     "node_id": "9e729463-6652-4e3a-b314-6c0165af31e2",
+     "role": "user",
+     "ts": "2026-11-12T22:31:10Z"
+    },
+    {
+     "node_id": "5988c06b-7c2d-4ffd-a934-1a9c15f0e4d9",
+     "role": "assistant",
+     "ts": "2026-11-12T22:31:21Z"
+    },
+    {
+     "node_id": "9646aa39-7bf2-45a5-bed3-a4395e45984e",
+     "role": "user",
+     "ts": "2026-11-12T22:31:21Z"
+    },
+    {
+     "node_id": "9712e0be-af82-4b95-a7cf-7e99df23f63b",
+     "role": "user",
+     "ts": "2026-11-12T22:31:26Z"
+    },
+    {
+     "node_id": "466b20cd-189d-437f-aa0e-1f463e003a0f",
+     "role": "assistant",
+     "ts": "2026-11-12T22:31:27Z"
+    },
+    {
+     "node_id": "ce100c91-6371-45c0-b78f-3aee55d16d67",
+     "role": "user",
+     "ts": "2026-11-12T22:32:01Z"
+    },
+    {
+     "node_id": "f4044faf-6d9d-419d-b9d2-dc176a970a23",
+     "role": "assistant",
+     "ts": "2026-11-12T22:32:02Z"
+    },
+    {
+     "node_id": "a80faa41-e5d0-47ee-855c-117a55fbd87b",
+     "role": "user",
+     "ts": "2026-11-12T22:32:14Z"
+    },
+    {
+     "node_id": "beabea8a-d270-4383-81fd-dc6c13fa5ca4",
+     "role": "assistant",
+     "ts": "2026-11-12T22:32:16Z"
+    },
+    {
+     "node_id": "0ca2c93b-bab4-426b-bd18-333d15378337",
+     "role": "assistant",
+     "ts": "2026-11-12T22:32:26Z"
+    },
+    {
+     "node_id": "a06cf492-7d8f-4018-a344-1722434eeb6e",
+     "role": "user",
+     "ts": "2026-11-12T22:32:26Z"
+    },
+    {
+     "node_id": "2488a4eb-89e3-4be5-ba1e-438bd9b52457",
+     "role": "user",
+     "ts": "2026-11-12T22:32:42Z"
+    },
+    {
+     "node_id": "bbcdbbad-32bf-427f-b430-47e73d91956e",
+     "role": "assistant",
+     "ts": "2026-11-12T22:32:42Z"
+    },
+    {
+     "node_id": "19a8b9ee-f3a1-4ddf-bb1b-f6af54022433",
+     "role": "assistant",
+     "ts": "2026-11-12T22:32:50Z"
+    },
+    {
+     "node_id": "7655ad2b-6a77-4d02-b5d9-d0b87a7e80d4",
+     "role": "user",
+     "ts": "2026-11-12T22:39:44Z"
+    },
+    {
+     "node_id": "32ef312d-3bda-4da5-9af9-7b18da792a36",
+     "role": "assistant",
+     "ts": "2026-11-12T22:39:47Z"
+    },
+    {
+     "node_id": "4edab05e-37ee-4344-9baf-c51eff0daa1a",
+     "role": "assistant",
+     "ts": "2026-11-12T22:39:48Z"
+    },
+    {
+     "node_id": "2558d203-9c6c-4688-9881-643feed99bc7",
+     "role": "user",
+     "ts": "2026-11-12T22:39:51Z"
+    },
+    {
+     "node_id": "c26728ae-3783-480b-9ba8-5928fb3b464b",
+     "role": "assistant",
+     "ts": "2026-11-12T22:40:22Z"
+    },
+    {
+     "node_id": "776fcf31-e779-421a-9c89-7b86da0d68ab",
+     "role": "user",
+     "ts": "2026-11-12T22:40:23Z"
+    },
+    {
+     "node_id": "1f0c298e-2454-47ad-b935-9dd6d223dbd1",
+     "role": "assistant",
+     "ts": "2026-11-12T22:40:44Z"
+    },
+    {
+     "node_id": "8c3332d5-3aea-4c90-a068-396ddda1abe2",
+     "role": "user",
+     "ts": "2026-11-12T22:40:46Z"
+    },
+    {
+     "node_id": "b92f01b5-7dbd-4287-a4cf-54efde4590e7",
+     "role": "user",
+     "ts": "2026-11-12T22:41:00Z"
+    },
+    {
+     "node_id": "e98babb7-ad38-4021-825b-7b7ceb9d8165",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:01Z"
+    },
+    {
+     "node_id": "1d8413ff-b437-4217-bc9a-f9f21946dd83",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:25Z"
+    },
+    {
+     "node_id": "1d90070f-4191-4374-8bab-f78dab3ac15f",
+     "role": "user",
+     "ts": "2026-11-12T22:41:26Z"
+    },
+    {
+     "node_id": "5ed8a7cd-b556-4399-8aa0-cf272753f514",
+     "role": "user",
+     "ts": "2026-11-12T22:41:31Z"
+    },
+    {
+     "node_id": "995cbbfd-ff6f-453e-aa17-5a35438ce3b1",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:32Z"
+    },
+    {
+     "node_id": "63458f4e-73de-4a16-ae87-f804d705f1d1",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:38Z"
+    },
+    {
+     "node_id": "6b8c9cee-9813-4350-90ad-63c85a1b88fb",
+     "role": "user",
+     "ts": "2026-11-12T22:41:38Z"
+    },
+    {
+     "node_id": "dc82d66d-ad08-454a-a717-b2c16cb740cd",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:46Z"
+    },
+    {
+     "node_id": "c72a5bdb-0864-4a70-ae8d-91728e6c2bbe",
+     "role": "user",
+     "ts": "2026-11-12T22:41:47Z"
+    },
+    {
+     "node_id": "3408727c-6e7c-49a0-ae95-84ceec51b580",
+     "role": "assistant",
+     "ts": "2026-11-12T22:41:57Z"
+    },
+    {
+     "node_id": "ad4cb06e-fe2a-47e2-b280-c69f22cc9d19",
+     "role": "user",
+     "ts": "2026-11-12T22:41:58Z"
+    },
+    {
+     "node_id": "8314083b-c4fd-4add-a77c-0c40eb0d115f",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:10Z"
+    },
+    {
+     "node_id": "4d26da27-4cba-4675-afea-6fa9d274e087",
+     "role": "user",
+     "ts": "2026-11-12T22:42:13Z"
+    },
+    {
+     "node_id": "34b22ab4-369d-4755-bc07-b3af87a5a89b",
+     "role": "user",
+     "ts": "2026-11-12T22:42:17Z"
+    },
+    {
+     "node_id": "89d26c23-99ca-42b0-9f8f-245dfd072f84",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:18Z"
+    },
+    {
+     "node_id": "107ba537-af86-49e7-ac4e-489bd5b27830",
+     "role": "user",
+     "ts": "2026-11-12T22:42:28Z"
+    },
+    {
+     "node_id": "60f70ee1-793e-4048-bfc6-2b0394274cf2",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:28Z"
+    },
+    {
+     "node_id": "3d31e3ef-315a-57a1-9601-1fe17960133c",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:32Z"
+    },
+    {
+     "node_id": "28788727-42b8-4ff4-bbf9-553196cd7404",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:34Z"
+    },
+    {
+     "node_id": "c94e57e4-4782-4a58-a095-da4cc5763ceb",
+     "role": "assistant",
+     "ts": "2026-11-12T22:42:35Z"
+    },
+    {
+     "node_id": "4c463477-3ec4-49c5-8109-7f6b210509ee",
+     "role": "user",
+     "ts": "2026-11-12T22:43:05Z"
+    },
+    {
+     "node_id": "1231b836-92e9-4891-aab6-faa6fdf49a55",
+     "role": "user",
+     "ts": "2026-11-12T22:43:15Z"
+    },
+    {
+     "node_id": "c5fca1e2-b8fc-480a-8a05-3a74a9ad83c9",
+     "role": "assistant",
+     "ts": "2026-11-12T22:43:15Z"
+    },
+    {
+     "node_id": "d96c1ec7-9fe3-46d1-811d-c67d3dfe386f",
+     "role": "user",
+     "ts": "2026-11-12T22:43:16Z"
+    },
+    {
+     "node_id": "5d0c24e3-0103-4062-80aa-85f0505df663",
+     "role": "assistant",
+     "ts": "2026-11-12T22:43:17Z"
+    },
+    {
+     "node_id": "59afb8a0-67f1-44b0-bc16-14826af04e21",
+     "role": "assistant",
+     "ts": "2026-11-12T22:43:22Z"
+    },
+    {
+     "node_id": "4edbd7b3-02a2-415a-88e7-133d4d50995d",
+     "role": "assistant",
+     "ts": "2026-11-12T22:44:11Z"
+    },
+    {
+     "node_id": "8858398d-7708-4525-b5e7-35535f3aa437",
+     "role": "user",
+     "ts": "2026-11-12T22:44:15Z"
+    },
+    {
+     "node_id": "81717cd1-b01e-40f7-96e5-7b6563e630b3",
+     "role": "assistant",
+     "ts": "2026-11-12T22:44:20Z"
+    },
+    {
+     "node_id": "666ce450-7f68-46df-b5fa-0df7dbea057a",
+     "role": "assistant",
+     "ts": "2026-11-12T22:44:21Z"
+    },
+    {
+     "node_id": "d3ba8b23-b339-45a9-895c-238b77ac5e95",
+     "role": "user",
+     "ts": "2026-11-12T22:44:29Z"
+    },
+    {
+     "node_id": "cb55e16e-8185-52a2-b841-6236156ebbdd",
+     "role": "assistant",
+     "ts": "2026-11-12T22:45:12Z"
+    },
+    {
+     "node_id": "0baccfb4-9d41-4645-b292-871df4425de7",
+     "role": "assistant",
+     "ts": "2026-11-12T22:45:27Z"
+    },
+    {
+     "node_id": "5123707f-33df-4471-ab23-a23df474096f",
+     "role": "user",
+     "ts": "2026-11-12T22:45:28Z"
+    },
+    {
+     "node_id": "4e957ed1-ace4-4054-9c17-01ccfa364698",
+     "role": "assistant",
+     "ts": "2026-11-12T22:46:02Z"
+    },
+    {
+     "node_id": "b6d6768d-9d4f-4f94-b10f-59c52716922b",
+     "role": "assistant",
+     "ts": "2026-11-12T22:49:39Z"
+    },
+    {
+     "node_id": "e2889529-d749-48e9-8ebb-f195d72c7ef4",
+     "role": "user",
+     "ts": "2026-11-12T22:55:05Z"
+    },
+    {
+     "node_id": "1a22bfb4-3956-41c2-bd9e-e8c2847a4ef5",
+     "role": "user",
+     "ts": "2026-11-12T22:58:36Z"
+    },
+    {
+     "node_id": "2db60992-aae5-4539-9585-d57023ada228",
+     "role": "assistant",
+     "ts": "2026-11-12T22:59:04Z"
+    },
+    {
+     "node_id": "a118d956-28c3-4a5c-84fd-8715132c0eba",
+     "role": "user",
+     "ts": "2026-11-12T22:59:04Z"
+    },
+    {
+     "node_id": "beff0098-9d65-4609-85e5-7f39a6d8242f",
+     "role": "assistant",
+     "ts": "2026-11-12T22:59:16Z"
+    },
+    {
+     "node_id": "106bcc14-d2b2-4306-b3f8-6d98312515e9",
+     "role": "user",
+     "ts": "2026-11-12T22:59:31Z"
+    },
+    {
+     "node_id": "83e936d8-96fc-469a-bdb8-d889f8adcdb6",
+     "role": "assistant",
+     "ts": "2026-11-12T22:59:43Z"
+    },
+    {
+     "node_id": "e1bbe3d4-03fb-4408-a6c8-025701707b18",
+     "role": "user",
+     "ts": "2026-11-12T22:59:43Z"
+    },
+    {
+     "node_id": "64a6c676-4c60-4981-b56c-e97e8f143e82",
+     "role": "assistant",
+     "ts": "2026-11-12T22:59:49Z"
+    },
+    {
+     "node_id": "88061c07-b4e5-41bf-ab83-81ae04d26f4d",
+     "role": "user",
+     "ts": "2026-11-12T22:59:52Z"
+    },
+    {
+     "node_id": "3d7e78b8-d5b6-42fd-8e5e-66cb261de1ce",
+     "role": "user",
+     "ts": "2026-11-12T23:00:00Z"
+    },
+    {
+     "node_id": "18505c3f-892a-4fd8-8e3c-8a911e61e47a",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:01Z"
+    },
+    {
+     "node_id": "5bad085c-29d7-4392-af9c-3ab8625f1277",
+     "role": "user",
+     "ts": "2026-11-12T23:00:07Z"
+    },
+    {
+     "node_id": "389101d8-00c2-43aa-bf6c-d807174f7096",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:08Z"
+    },
+    {
+     "node_id": "50956801-7c83-4bcf-9334-14545caa3dff",
+     "role": "user",
+     "ts": "2026-11-12T23:00:17Z"
+    },
+    {
+     "node_id": "c6a62058-d7b1-48c1-8ebc-39673c4dabcd",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:17Z"
+    },
+    {
+     "node_id": "3f175d60-42ba-4eb2-a028-ecb93b9cf7dd",
+     "role": "user",
+     "ts": "2026-11-12T23:00:26Z"
+    },
+    {
+     "node_id": "5563a466-873d-4592-9ea9-17aa71be3ee9",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:27Z"
+    },
+    {
+     "node_id": "af8b15a8-3d36-4235-a30c-7f81ed2de704",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:35Z"
+    },
+    {
+     "node_id": "c8e32c13-e062-4d6d-ab0a-40c19c1aa11c",
+     "role": "user",
+     "ts": "2026-11-12T23:00:35Z"
+    },
+    {
+     "node_id": "0ff5922e-1736-471f-95d1-67b3b4895b04",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:45Z"
+    },
+    {
+     "node_id": "75775dc0-84d4-4a42-95ec-992a3da3d805",
+     "role": "user",
+     "ts": "2026-11-12T23:00:45Z"
+    },
+    {
+     "node_id": "1c0f264c-46c1-43ab-ba56-02a02838ac25",
+     "role": "user",
+     "ts": "2026-11-12T23:00:50Z"
+    },
+    {
+     "node_id": "b94a726d-9d5b-4a9f-9ba0-532a556f0328",
+     "role": "assistant",
+     "ts": "2026-11-12T23:00:50Z"
+    },
+    {
+     "node_id": "0ad5c83b-300f-40a1-aca4-eeb137447346",
+     "role": "assistant",
+     "ts": "2026-11-12T23:01:02Z"
+    },
+    {
+     "node_id": "4857bc9a-d89d-4c4b-9343-1e72bfe811c1",
+     "role": "user",
+     "ts": "2026-11-12T23:01:03Z"
+    },
+    {
+     "node_id": "1b933ae7-5813-4988-82ff-6a17c0a7a471",
+     "role": "user",
+     "ts": "2026-11-12T23:01:09Z"
+    },
+    {
+     "node_id": "9103da0d-cc68-4dbe-9b91-1120947cd343",
+     "role": "assistant",
+     "ts": "2026-11-12T23:01:10Z"
+    },
+    {
+     "node_id": "c86e9263-3944-4618-8e2c-b7962784097a",
+     "role": "user",
+     "ts": "2026-11-12T23:41:29Z"
+    },
+    {
+     "node_id": "dad35904-7bec-45e6-864e-348d6b02ae85",
+     "role": "assistant",
+     "ts": "2026-11-12T23:41:35Z"
+    },
+    {
+     "node_id": "8e1bbf88-135e-47c0-b600-96d613a2918e",
+     "role": "user",
+     "ts": "2026-11-12T23:41:46Z"
+    },
+    {
+     "node_id": "a3ee0a13-bf69-4e75-a6b9-0a83ece04b0c",
+     "role": "assistant",
+     "ts": "2026-11-12T23:41:49Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2068,
+   "conversation_id": "6af6c0b2-7284-83e8-8005-7f487a99088b",
+   "title": "ASINMOLT Ecosystem Overview",
+   "nodes": [
+    {
+     "node_id": "bbb21be0-6178-4693-b370-3d98960e2241",
+     "role": "user",
+     "ts": "2026-11-13T07:48:07Z"
+    },
+    {
+     "node_id": "f36c309c-6cba-4cca-83a7-43a641015ff4",
+     "role": "assistant",
+     "ts": "2026-11-13T07:48:19Z"
+    },
+    {
+     "node_id": "bbb21e4c-95e6-45d0-a04c-6cc9ec8f7c77",
+     "role": "user",
+     "ts": "2026-11-13T07:48:53Z"
+    },
+    {
+     "node_id": "228650c2-87ea-4c31-a9c9-fbef61d5eec1",
+     "role": "assistant",
+     "ts": "2026-11-13T07:49:07Z"
+    },
+    {
+     "node_id": "bbb2192e-3933-4033-81a7-8fcabf53a737",
+     "role": "user",
+     "ts": "2026-11-13T07:51:06Z"
+    },
+    {
+     "node_id": "69946e14-d801-4d86-aec7-1125089e57cc",
+     "role": "assistant",
+     "ts": "2026-11-13T07:52:58Z"
+    },
+    {
+     "node_id": "bbb21fa4-21ff-4929-ad56-91dfea72aa6f",
+     "role": "user",
+     "ts": "2026-11-13T07:59:33Z"
+    },
+    {
+     "node_id": "c2a62cff-0652-4e0d-90a5-3675d0ac8e45",
+     "role": "assistant",
+     "ts": "2026-11-13T07:59:47Z"
+    },
+    {
+     "node_id": "bbb21922-dde8-487f-b505-c2677737fddf",
+     "role": "user",
+     "ts": "2026-11-13T10:37:25Z"
+    },
+    {
+     "node_id": "ac142475-913d-48c9-8d10-290bdd42a480",
+     "role": "assistant",
+     "ts": "2026-11-13T10:37:28Z"
+    },
+    {
+     "node_id": "bbb216ec-ef0f-4887-a400-fbdf8f4928b5",
+     "role": "user",
+     "ts": "2026-11-13T10:37:54Z"
+    },
+    {
+     "node_id": "47a47a0f-0614-4435-9c88-b0d7f553ad74",
+     "role": "assistant",
+     "ts": "2026-11-13T10:37:56Z"
+    },
+    {
+     "node_id": "bbb2124d-bcf2-47b0-9c10-8c266bdff0d6",
+     "role": "user",
+     "ts": "2026-11-13T10:38:37Z"
+    },
+    {
+     "node_id": "a1c70027-a49a-47e3-9644-f9e3f5d62814",
+     "role": "assistant",
+     "ts": "2026-11-13T10:38:50Z"
+    },
+    {
+     "node_id": "bbb219ea-cf9a-44b4-adf6-797465565fb2",
+     "role": "user",
+     "ts": "2026-11-13T10:39:37Z"
+    },
+    {
+     "node_id": "e7faa66b-575c-4969-a161-c359ba48aeaf",
+     "role": "assistant",
+     "ts": "2026-11-13T10:39:38Z"
+    },
+    {
+     "node_id": "bbb210ad-b958-424d-886f-d86f587e2a68",
+     "role": "user",
+     "ts": "2026-11-13T10:41:33Z"
+    },
+    {
+     "node_id": "94cb29d0-ec15-4475-9dcf-5b50dc3a26f4",
+     "role": "assistant",
+     "ts": "2026-11-13T10:41:43Z"
+    },
+    {
+     "node_id": "bbb2172b-4fd7-4058-acc3-08aa87a2ce2f",
+     "role": "user",
+     "ts": "2026-11-13T12:30:40Z"
+    },
+    {
+     "node_id": "503966bb-1b17-4936-a548-0eecbe9b0f52",
+     "role": "assistant",
+     "ts": "2026-11-13T12:30:42Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2069,
+   "conversation_id": "6af70e61-6800-83e8-990c-fc0b70ae60c6",
+   "title": "ASINMOLT Ecosystem Overview (1)",
+   "nodes": [
+    {
+     "node_id": "503966bb-1b17-4936-a548-0eecbe9b0f52",
+     "role": "assistant",
+     "ts": "2026-11-13T12:30:42Z"
+    },
+    {
+     "node_id": "bbb21e3d-175a-4519-a590-9819233da792",
+     "role": "user",
+     "ts": "2026-11-13T13:19:48Z"
+    },
+    {
+     "node_id": "c40ec23c-c1e4-441c-8e1c-8f07053c93d5",
+     "role": "assistant",
+     "ts": "2026-11-13T13:19:52Z"
+    },
+    {
+     "node_id": "bbb21d0a-716c-4b13-94d2-d44ea4b8f14a",
+     "role": "user",
+     "ts": "2026-11-13T13:20:36Z"
+    },
+    {
+     "node_id": "6f56d434-3821-4d60-b0c9-f07fefbaa846",
+     "role": "assistant",
+     "ts": "2026-11-13T13:20:40Z"
+    },
+    {
+     "node_id": "bbb21d5b-4b53-4e4e-b187-d05c7c6f3bf3",
+     "role": "user",
+     "ts": "2026-11-13T13:22:33Z"
+    },
+    {
+     "node_id": "63347480-5bc4-4877-8de1-e08b9ccc8f39",
+     "role": "assistant",
+     "ts": "2026-11-13T13:22:41Z"
+    },
+    {
+     "node_id": "bbb2128b-cd0c-47a2-bb26-9b4edbf10a6e",
+     "role": "user",
+     "ts": "2026-11-13T13:26:19Z"
+    },
+    {
+     "node_id": "f9459f81-fddd-49b9-8c4c-aa1271914f5c",
+     "role": "assistant",
+     "ts": "2026-11-13T13:26:27Z"
+    },
+    {
+     "node_id": "bbb21c15-1fd3-421b-a129-4e6a48bb6476",
+     "role": "user",
+     "ts": "2026-11-13T13:27:36Z"
+    },
+    {
+     "node_id": "40e05022-21a0-47c3-af0e-e1ef07c40eea",
+     "role": "assistant",
+     "ts": "2026-11-13T13:27:58Z"
+    },
+    {
+     "node_id": "bbb21c8a-60f7-4b8d-ad06-c5d364e6cccb",
+     "role": "user",
+     "ts": "2026-11-13T13:30:05Z"
+    },
+    {
+     "node_id": "c75942ef-d267-4c67-b5f4-d57d181f0f62",
+     "role": "assistant",
+     "ts": "2026-11-13T13:30:26Z"
+    },
+    {
+     "node_id": "bbb215aa-286c-45af-b365-e84bcc5075ff",
+     "role": "user",
+     "ts": "2026-11-13T13:51:52Z"
+    },
+    {
+     "node_id": "fbcb64c6-bc28-4e9d-b548-46ca0da73a0f",
+     "role": "assistant",
+     "ts": "2026-11-13T13:52:10Z"
+    },
+    {
+     "node_id": "bbb21232-b92b-41bd-843e-311d6a2322d7",
+     "role": "user",
+     "ts": "2026-11-13T14:10:26Z"
+    },
+    {
+     "node_id": "80dec7b8-1301-4bee-9478-9fbedeb7dd35",
+     "role": "assistant",
+     "ts": "2026-11-13T14:10:42Z"
+    },
+    {
+     "node_id": "2a2a5d67-7364-4f38-944f-844b6a6cef37",
+     "role": "user",
+     "ts": "2026-11-13T14:15:56Z"
+    },
+    {
+     "node_id": "cf8bcfa5-7022-4a78-ba73-6e0d98b03c1c",
+     "role": "user",
+     "ts": "2026-11-13T14:16:11Z"
+    },
+    {
+     "node_id": "d0323a10-6d4c-47a2-bcfe-2d0ad656db11",
+     "role": "assistant",
+     "ts": "2026-11-13T14:16:16Z"
+    },
+    {
+     "node_id": "f1b2fb41-7da9-4f7a-bc5d-0b27b5b08867",
+     "role": "user",
+     "ts": "2026-11-13T14:16:20Z"
+    },
+    {
+     "node_id": "cc1fdcb6-91e3-4a75-8135-b6fb73252e65",
+     "role": "assistant",
+     "ts": "2026-11-13T14:16:21Z"
+    },
+    {
+     "node_id": "605e60ce-4287-42b7-bfad-f0d892a22061",
+     "role": "assistant",
+     "ts": "2026-11-13T14:16:32Z"
+    },
+    {
+     "node_id": "f8eb2007-bb5d-437e-8372-d2ac8bbf0f64",
+     "role": "assistant",
+     "ts": "2026-11-13T14:16:33Z"
+    },
+    {
+     "node_id": "129e7c29-b2b8-44ca-b885-a36c93672d12",
+     "role": "user",
+     "ts": "2026-11-13T14:16:57Z"
+    },
+    {
+     "node_id": "16a096b0-1e8d-4340-9d76-393e02ab160e",
+     "role": "assistant",
+     "ts": "2026-11-13T14:17:04Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2070,
+   "conversation_id": "6af721e1-7b50-83e8-ba79-b5fe9fa693ec",
+   "title": "Questioning Information Use",
+   "nodes": [
+    {
+     "node_id": "193785cc-5e09-41f5-8c5c-33d7b4935729",
+     "role": "user",
+     "ts": "2026-11-13T14:42:44Z"
+    },
+    {
+     "node_id": "d2d036be-c605-4f8e-a3fc-097261dc94ca",
+     "role": "assistant",
+     "ts": "2026-11-13T14:43:05Z"
+    },
+    {
+     "node_id": "d28da7a0-a429-4f05-9f40-e7298e0980b8",
+     "role": "user",
+     "ts": "2026-11-13T14:43:06Z"
+    },
+    {
+     "node_id": "e998fdca-acb4-420e-9eac-6d9ef6f8fdf9",
+     "role": "assistant",
+     "ts": "2026-11-13T14:43:17Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2071,
+   "conversation_id": "6af72bda-3b3c-83e8-8be5-d8b8f6733ad1",
+   "title": "Check Plan Eligibility",
+   "nodes": [
+    {
+     "node_id": "9eb437da-1f60-4d1c-bb27-9a88238e8784",
+     "role": "user",
+     "ts": "2026-11-13T15:25:15Z"
+    },
+    {
+     "node_id": "6cbce077-2370-46a7-a45e-5282a9753d7e",
+     "role": "user",
+     "ts": "2026-11-13T15:25:23Z"
+    },
+    {
+     "node_id": "21fcf733-9495-4194-a7e5-294d6dd40214",
+     "role": "assistant",
+     "ts": "2026-11-13T15:25:24Z"
+    },
+    {
+     "node_id": "276d6fe5-f148-48e5-b2d4-457c8879d90b",
+     "role": "assistant",
+     "ts": "2026-11-13T15:25:34Z"
+    },
+    {
+     "node_id": "0320f07c-558d-4f76-bd8e-37c1245b1597",
+     "role": "assistant",
+     "ts": "2026-11-13T15:25:35Z"
+    },
+    {
+     "node_id": "ccdf5e48-c977-4d45-8941-3d2c0352e9fa",
+     "role": "user",
+     "ts": "2026-11-13T15:25:35Z"
+    },
+    {
+     "node_id": "e3d3021d-01a0-4be4-9364-71f938ff5ded",
+     "role": "user",
+     "ts": "2026-11-13T15:25:45Z"
+    },
+    {
+     "node_id": "bb5ec01c-7412-4ea3-b6be-4339e26ce721",
+     "role": "assistant",
+     "ts": "2026-11-13T15:25:46Z"
+    },
+    {
+     "node_id": "2a6d38c7-bd25-487f-801e-9d76ca1b819b",
+     "role": "assistant",
+     "ts": "2026-11-13T15:25:59Z"
+    },
+    {
+     "node_id": "76f5df38-25fa-47cd-8e0c-935a797d5019",
+     "role": "user",
+     "ts": "2026-11-13T15:30:33Z"
+    },
+    {
+     "node_id": "1033d969-1974-4ef7-a0b9-595940c59f1a",
+     "role": "user",
+     "ts": "2026-11-13T15:30:38Z"
+    },
+    {
+     "node_id": "ad1cf312-f6ae-4386-95ed-30e147cf7b2e",
+     "role": "assistant",
+     "ts": "2026-11-13T15:30:38Z"
+    },
+    {
+     "node_id": "c1494bf3-23ee-4e9d-9379-1579c22251f9",
+     "role": "assistant",
+     "ts": "2026-11-13T15:31:18Z"
+    },
+    {
+     "node_id": "2c307abe-89da-40bb-aab1-174495fe9735",
+     "role": "user",
+     "ts": "2026-11-13T15:31:19Z"
+    },
+    {
+     "node_id": "1af04906-0a03-4e19-a7df-780b3d14afab",
+     "role": "assistant",
+     "ts": "2026-11-13T15:31:24Z"
+    },
+    {
+     "node_id": "7738fb19-89ee-4e36-a508-fb038557c9d7",
+     "role": "user",
+     "ts": "2026-11-13T15:31:26Z"
+    },
+    {
+     "node_id": "81078194-d1bd-4472-8cf9-54f2f2546aa6",
+     "role": "user",
+     "ts": "2026-11-13T15:31:51Z"
+    },
+    {
+     "node_id": "d430e015-1174-45ed-bd32-22727d6362bd",
+     "role": "assistant",
+     "ts": "2026-11-13T15:32:11Z"
+    },
+    {
+     "node_id": "df40809b-d7af-4dfe-a7f9-7a476ccae069",
+     "role": "user",
+     "ts": "2026-11-13T15:32:11Z"
+    },
+    {
+     "node_id": "5084e4d1-70a1-4a73-906d-f7e6b62cefeb",
+     "role": "user",
+     "ts": "2026-11-13T15:32:44Z"
+    },
+    {
+     "node_id": "a00bb232-d783-47e5-8885-eeab1902b6a2",
+     "role": "assistant",
+     "ts": "2026-11-13T15:32:45Z"
+    },
+    {
+     "node_id": "319cf330-4350-44db-b272-6507aa59bcd7",
+     "role": "assistant",
+     "ts": "2026-11-13T15:32:57Z"
+    },
+    {
+     "node_id": "53a56a12-036f-5ad1-afa9-67aebe49a1d5",
+     "role": "assistant",
+     "ts": "2026-11-13T15:32:58Z"
+    },
+    {
+     "node_id": "3e2d8a89-e0d4-421f-92d7-055ee1d44326",
+     "role": "assistant",
+     "ts": "2026-11-13T15:32:59Z"
+    },
+    {
+     "node_id": "d591bd44-2049-4b09-ac01-6c5696c539e0",
+     "role": "user",
+     "ts": "2026-11-13T15:33:14Z"
+    },
+    {
+     "node_id": "47e04f4e-27f7-478b-8b5e-886d1785d983",
+     "role": "assistant",
+     "ts": "2026-11-13T15:33:24Z"
+    },
+    {
+     "node_id": "a50a07d2-3e7a-5052-bc45-0369483206f5",
+     "role": "assistant",
+     "ts": "2026-11-13T15:33:26Z"
+    },
+    {
+     "node_id": "828856bb-d79b-4b2e-b321-90679ee6ffc7",
+     "role": "assistant",
+     "ts": "2026-11-13T15:33:28Z"
+    },
+    {
+     "node_id": "adb6d4f2-da01-48b5-a543-d4fc5e3150d3",
+     "role": "user",
+     "ts": "2026-11-13T15:33:55Z"
+    },
+    {
+     "node_id": "13635313-3ed6-4ff2-8a4e-583f80a08483",
+     "role": "user",
+     "ts": "2026-11-13T15:34:16Z"
+    },
+    {
+     "node_id": "25a43cd0-5668-4c15-a23e-ba505526d9fa",
+     "role": "assistant",
+     "ts": "2026-11-13T15:34:16Z"
+    },
+    {
+     "node_id": "fc92e9c7-ae37-5138-804c-5321e4f7e67f",
+     "role": "assistant",
+     "ts": "2026-11-13T15:34:21Z"
+    },
+    {
+     "node_id": "ec56020c-6cb9-4aa5-beaa-7b6b79e4a4f8",
+     "role": "assistant",
+     "ts": "2026-11-13T15:34:50Z"
+    },
+    {
+     "node_id": "c3d056e3-fa8f-4411-a6c1-dc542e5e9322",
+     "role": "user",
+     "ts": "2026-11-13T15:34:51Z"
+    },
+    {
+     "node_id": "b2c81d27-cbfe-5005-8b7e-b8e06e026c48",
+     "role": "assistant",
+     "ts": "2026-11-13T15:34:56Z"
+    },
+    {
+     "node_id": "c15bf323-42fe-4ed7-bd15-2463b21b5d8f",
+     "role": "assistant",
+     "ts": "2026-11-13T15:35:00Z"
+    },
+    {
+     "node_id": "9f48b9e6-87ff-4237-b249-c83f175272d2",
+     "role": "assistant",
+     "ts": "2026-11-13T15:35:04Z"
+    },
+    {
+     "node_id": "74af8351-06d2-4b5a-b9f3-1da747f147a2",
+     "role": "user",
+     "ts": "2026-11-13T15:36:00Z"
+    },
+    {
+     "node_id": "b61bf498-e50c-43c5-bf1c-7647c9018580",
+     "role": "assistant",
+     "ts": "2026-11-13T15:36:29Z"
+    },
+    {
+     "node_id": "2eddda9d-6946-4e74-ae25-842369b1cd40",
+     "role": "assistant",
+     "ts": "2026-11-13T15:40:57Z"
+    },
+    {
+     "node_id": "71a01099-3bd0-4c56-ba58-04f82247eefe",
+     "role": "user",
+     "ts": "2026-11-13T15:49:10Z"
+    },
+    {
+     "node_id": "87f7b813-933c-4da2-a071-b1f877d6e177",
+     "role": "user",
+     "ts": "2026-11-13T15:49:14Z"
+    },
+    {
+     "node_id": "d667260f-00bf-4b85-91e7-048c12fc96e3",
+     "role": "assistant",
+     "ts": "2026-11-13T15:49:14Z"
+    },
+    {
+     "node_id": "9dd57f48-f138-438a-8004-01fcd3e634e0",
+     "role": "assistant",
+     "ts": "2026-11-13T15:49:30Z"
+    },
+    {
+     "node_id": "95089c12-24a3-491b-a911-2ab7c8feb5d0",
+     "role": "user",
+     "ts": "2026-11-13T15:49:42Z"
+    },
+    {
+     "node_id": "dea0667a-8ba6-44f7-936f-679caa038d44",
+     "role": "assistant",
+     "ts": "2026-11-13T15:49:59Z"
+    },
+    {
+     "node_id": "e1a0e320-2622-4eea-ae9b-ec58571b4037",
+     "role": "user",
+     "ts": "2026-11-13T15:52:01Z"
+    },
+    {
+     "node_id": "21676b4f-8b44-43c5-ace7-00930b6b9e50",
+     "role": "assistant",
+     "ts": "2026-11-13T15:52:16Z"
+    },
+    {
+     "node_id": "79190d8a-c88d-4f22-b47f-5303d4b1f249",
+     "role": "user",
+     "ts": "2026-11-13T16:08:55Z"
+    },
+    {
+     "node_id": "f775d7c2-6796-4383-a2d4-824cfd858ef6",
+     "role": "assistant",
+     "ts": "2026-11-13T16:09:25Z"
+    },
+    {
+     "node_id": "b66c385b-b20f-4567-a86a-1f7bd24a5815",
+     "role": "user",
+     "ts": "2026-11-13T16:09:36Z"
+    },
+    {
+     "node_id": "9903c09c-9d74-5e2c-98a6-b04331173df4",
+     "role": "assistant",
+     "ts": "2026-11-13T16:09:59Z"
+    },
+    {
+     "node_id": "93ed61e8-a072-4309-b5f6-4060e39c26ed",
+     "role": "assistant",
+     "ts": "2026-11-13T16:10:00Z"
+    },
+    {
+     "node_id": "fc9df73f-ce4b-49cf-b3cd-5b1cacec8a96",
+     "role": "assistant",
+     "ts": "2026-11-13T16:10:05Z"
+    },
+    {
+     "node_id": "007df0f5-8a4c-4b60-b6d5-fa783e9dd242",
+     "role": "user",
+     "ts": "2026-11-13T16:10:59Z"
+    },
+    {
+     "node_id": "83070049-a15c-4b75-9a30-8845c389a31b",
+     "role": "assistant",
+     "ts": "2026-11-13T16:11:31Z"
+    },
+    {
+     "node_id": "99c7e4fa-0391-4bb6-94e4-33372c584e50",
+     "role": "user",
+     "ts": "2026-11-13T16:11:39Z"
+    },
+    {
+     "node_id": "94be4fd0-1fce-41f8-ab0e-2e0dae76384f",
+     "role": "assistant",
+     "ts": "2026-11-13T16:12:02Z"
+    },
+    {
+     "node_id": "53d109e2-8ab9-43c5-9060-a6f600247d0e",
+     "role": "user",
+     "ts": "2026-11-13T16:12:06Z"
+    },
+    {
+     "node_id": "7b3252b5-4930-4ab6-912f-095d6ce89282",
+     "role": "user",
+     "ts": "2026-11-13T16:12:49Z"
+    },
+    {
+     "node_id": "b61ec317-2dd1-4d8c-a5f4-2b714b4b4db2",
+     "role": "assistant",
+     "ts": "2026-11-13T16:12:50Z"
+    },
+    {
+     "node_id": "cc4979b8-b01f-5600-9051-95cb63b388ce",
+     "role": "assistant",
+     "ts": "2026-11-13T16:13:03Z"
+    },
+    {
+     "node_id": "2f87d614-b212-4228-8723-1a2b8f44b1a3",
+     "role": "assistant",
+     "ts": "2026-11-13T16:13:05Z"
+    },
+    {
+     "node_id": "74196796-94a5-44a8-b71d-aa5aa2bb1288",
+     "role": "assistant",
+     "ts": "2026-11-13T16:13:06Z"
+    },
+    {
+     "node_id": "b00b7268-fb23-4d16-aa83-d0d457344342",
+     "role": "assistant",
+     "ts": "2026-11-13T16:13:14Z"
+    },
+    {
+     "node_id": "47409673-4272-4c53-be04-0ea09bd36283",
+     "role": "user",
+     "ts": "2026-11-13T16:13:55Z"
+    },
+    {
+     "node_id": "fa97854e-2002-442b-802d-80d3c26c5281",
+     "role": "assistant",
+     "ts": "2026-11-13T16:14:06Z"
+    },
+    {
+     "node_id": "9282c77a-87ec-4b48-bb48-56042cc32d62",
+     "role": "assistant",
+     "ts": "2026-11-13T16:14:51Z"
+    },
+    {
+     "node_id": "9ef030af-1d1d-582b-9c1a-f336a87523d5",
+     "role": "assistant",
+     "ts": "2026-11-13T16:14:53Z"
+    },
+    {
+     "node_id": "1c56363c-105a-44df-848e-560bf5684e47",
+     "role": "user",
+     "ts": "2026-11-13T16:17:37Z"
+    },
+    {
+     "node_id": "ec8cf7e9-942e-4fa0-a37e-26b24935ff5f",
+     "role": "assistant",
+     "ts": "2026-11-13T16:17:43Z"
+    },
+    {
+     "node_id": "d37c2fc5-93d8-407e-aa0d-cb88a1d26e2d",
+     "role": "assistant",
+     "ts": "2026-11-13T16:18:48Z"
+    },
+    {
+     "node_id": "84ec30f2-4f03-4c27-8815-f5ca28fa34ab",
+     "role": "user",
+     "ts": "2026-11-13T16:18:53Z"
+    },
+    {
+     "node_id": "86a26e91-3cba-4b43-b679-41fbea14b6d5",
+     "role": "assistant",
+     "ts": "2026-11-13T16:19:04Z"
+    },
+    {
+     "node_id": "38b2b1d5-d268-507f-ab56-0e0acac62f0a",
+     "role": "assistant",
+     "ts": "2026-11-13T16:19:05Z"
+    },
+    {
+     "node_id": "1c319d16-814b-4fba-8e08-2338d17ac8ba",
+     "role": "assistant",
+     "ts": "2026-11-13T16:19:11Z"
+    },
+    {
+     "node_id": "49a70144-6647-4d8f-a202-6138ecee1251",
+     "role": "user",
+     "ts": "2026-11-13T16:19:52Z"
+    },
+    {
+     "node_id": "7a3d23b2-2a21-4468-8b55-048848eb3c8a",
+     "role": "user",
+     "ts": "2026-11-13T16:20:11Z"
+    },
+    {
+     "node_id": "bbe11f0a-00a1-44ea-902b-e0ab11064b2e",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:12Z"
+    },
+    {
+     "node_id": "d0a88db4-0885-5212-b636-1d856bf0b16c",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:15Z"
+    },
+    {
+     "node_id": "c2601c84-e7ac-45d5-900f-80b7206468f1",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:17Z"
+    },
+    {
+     "node_id": "a5984718-5866-420f-87be-b00699240cbc",
+     "role": "user",
+     "ts": "2026-11-13T16:20:38Z"
+    },
+    {
+     "node_id": "b2644515-a5b5-423d-a2df-23664963aa15",
+     "role": "user",
+     "ts": "2026-11-13T16:20:39Z"
+    },
+    {
+     "node_id": "e01996ed-8e04-435a-a5cb-56be02ed37c5",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:42Z"
+    },
+    {
+     "node_id": "06eeedb1-8a6b-4c37-8433-84508733d33f",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:51Z"
+    },
+    {
+     "node_id": "01d7c9be-2648-4a44-b239-4b09d3745e35",
+     "role": "user",
+     "ts": "2026-11-13T16:20:53Z"
+    },
+    {
+     "node_id": "e36bea53-30bc-5555-b016-e03b6ec4f9f8",
+     "role": "assistant",
+     "ts": "2026-11-13T16:20:58Z"
+    },
+    {
+     "node_id": "54f6de1b-c49c-4923-925b-3c5db6b35cb5",
+     "role": "assistant",
+     "ts": "2026-11-13T16:21:02Z"
+    },
+    {
+     "node_id": "28245b66-4737-43e4-8189-0283d53a8686",
+     "role": "user",
+     "ts": "2026-11-13T16:21:13Z"
+    },
+    {
+     "node_id": "9d421a91-ffb4-40f0-8d5f-b00a244c6a90",
+     "role": "assistant",
+     "ts": "2026-11-13T16:22:01Z"
+    },
+    {
+     "node_id": "94a8f0cd-b51a-44e8-ad58-a1f60a69bf80",
+     "role": "user",
+     "ts": "2026-11-13T16:25:56Z"
+    },
+    {
+     "node_id": "ea653e02-a8b9-595c-b6d8-3d5c6e2d47cd",
+     "role": "assistant",
+     "ts": "2026-11-13T16:26:01Z"
+    },
+    {
+     "node_id": "7dcdcb40-010a-4b33-bdd4-80375db1a434",
+     "role": "assistant",
+     "ts": "2026-11-13T16:26:04Z"
+    },
+    {
+     "node_id": "8d2bf324-14fe-4512-ace9-3e98768a12e9",
+     "role": "assistant",
+     "ts": "2026-11-13T16:26:06Z"
+    },
+    {
+     "node_id": "d974890f-544f-4b7a-af3a-3c104c120a0a",
+     "role": "user",
+     "ts": "2026-11-13T16:26:14Z"
+    },
+    {
+     "node_id": "8a920a27-919f-4612-b11d-cd6f3dbbeb1b",
+     "role": "assistant",
+     "ts": "2026-11-13T16:26:23Z"
+    },
+    {
+     "node_id": "4ed58229-60ec-4f64-867e-28aafa27fb7f",
+     "role": "assistant",
+     "ts": "2026-11-13T16:31:44Z"
+    },
+    {
+     "node_id": "aaedc72e-ae8f-4e81-9561-acc92f6e24c8",
+     "role": "user",
+     "ts": "2026-11-13T16:31:47Z"
+    },
+    {
+     "node_id": "7b5ebe57-2bc9-46ab-9d83-97843c8a9fc4",
+     "role": "user",
+     "ts": "2026-11-13T16:31:52Z"
+    },
+    {
+     "node_id": "1bfa0bcf-aca8-4d11-afdb-d9a9a3a6901c",
+     "role": "assistant",
+     "ts": "2026-11-13T16:31:55Z"
+    },
+    {
+     "node_id": "81d7e8d2-916f-40fe-ae3e-b7a5c2fc65eb",
+     "role": "assistant",
+     "ts": "2026-11-13T16:31:57Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2072,
+   "conversation_id": "6af7ccb8-0fa8-83e8-aae0-d0f4d0c4c4b7",
+   "title": "ASINMOLT Ecosystem Overview (2)",
+   "nodes": [
+    {
+     "node_id": "16a096b0-1e8d-4340-9d76-393e02ab160e",
+     "role": "assistant",
+     "ts": "2026-11-13T14:17:04Z"
+    },
+    {
+     "node_id": "bbb210c8-6c23-4388-9403-12b12f5a1646",
+     "role": "user",
+     "ts": "2026-11-14T02:51:41Z"
+    },
+    {
+     "node_id": "ba34ca80-3a56-4903-92f9-7820afef6c33",
+     "role": "assistant",
+     "ts": "2026-11-14T02:52:43Z"
+    },
+    {
+     "node_id": "bbb2129f-8185-4b52-96fe-603789f33d28",
+     "role": "user",
+     "ts": "2026-11-14T02:53:17Z"
+    },
+    {
+     "node_id": "74445cbe-4ac4-4f0d-a087-53e96b7616eb",
+     "role": "assistant",
+     "ts": "2026-11-14T02:53:19Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2073,
+   "conversation_id": "6af84e6b-3b0c-83e8-8c03-64061c692622",
+   "title": "Operational Handoff Summary",
+   "nodes": [
+    {
+     "node_id": "bbb21f2c-c259-4253-b3ca-33af8f8c27db",
+     "role": "user",
+     "ts": "2026-11-14T12:05:03Z"
+    },
+    {
+     "node_id": "dd15ba30-bd4a-4229-a992-1bb088a8db0d",
+     "role": "assistant",
+     "ts": "2026-11-14T12:05:06Z"
+    },
+    {
+     "node_id": "bbb21e77-8b77-45e5-8cf0-219ff83740b8",
+     "role": "user",
+     "ts": "2026-11-14T12:05:38Z"
+    },
+    {
+     "node_id": "17be090a-b4a9-4e73-a833-dedc77f03adb",
+     "role": "assistant",
+     "ts": "2026-11-14T12:05:39Z"
+    },
+    {
+     "node_id": "bbb2198c-2303-4efd-bda0-b605608cfd73",
+     "role": "user",
+     "ts": "2026-11-14T12:26:20Z"
+    },
+    {
+     "node_id": "eb9f1e4a-b098-4158-8252-17324f52a504",
+     "role": "assistant",
+     "ts": "2026-11-14T12:26:22Z"
+    },
+    {
+     "node_id": "bbb21efd-fa76-4e24-aa4d-6bb7a1a42b2d",
+     "role": "user",
+     "ts": "2026-11-14T13:22:13Z"
+    },
+    {
+     "node_id": "f1ba0478-0e1e-431a-a56b-73cfc882d4b9",
+     "role": "assistant",
+     "ts": "2026-11-14T13:22:15Z"
+    },
+    {
+     "node_id": "7ecbb100-132a-45bd-8991-25aaa98434c9",
+     "role": "assistant",
+     "ts": "2026-11-14T13:24:22Z"
+    },
+    {
+     "node_id": "bbb2170d-d32a-4e65-8791-7ca58edfe4f6",
+     "role": "user",
+     "ts": "2026-11-14T13:27:17Z"
+    },
+    {
+     "node_id": "8f83bf1e-6907-4a34-a849-67d5748e4d79",
+     "role": "assistant",
+     "ts": "2026-11-14T13:27:30Z"
+    },
+    {
+     "node_id": "fd89f151-f6c0-4a5d-a695-357b5e570eed",
+     "role": "assistant",
+     "ts": "2026-11-14T13:27:46Z"
+    },
+    {
+     "node_id": "bbb2107d-fd8f-483f-aa5a-25de7858c058",
+     "role": "user",
+     "ts": "2026-11-14T14:08:33Z"
+    },
+    {
+     "node_id": "cac2578d-a142-40f6-bc96-4a121d5b29d9",
+     "role": "assistant",
+     "ts": "2026-11-14T14:08:35Z"
+    },
+    {
+     "node_id": "bbb216b4-a097-42b3-954d-ffb1154e5193",
+     "role": "user",
+     "ts": "2026-11-14T14:08:45Z"
+    },
+    {
+     "node_id": "bbb21cd7-8a77-4726-a890-394f56752bb9",
+     "role": "user",
+     "ts": "2026-11-14T14:09:00Z"
+    },
+    {
+     "node_id": "2491f775-4788-42f3-9b48-d8c6b00b8ab6",
+     "role": "assistant",
+     "ts": "2026-11-14T14:09:29Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2074,
+   "conversation_id": "6af875d1-0888-83e8-9d60-879df6e62305",
+   "title": "Verify API Post Success",
+   "nodes": [
+    {
+     "node_id": "bbb21919-83bf-4d3d-90a9-f2a3f35ed390",
+     "role": "user",
+     "ts": "2026-11-14T14:53:05Z"
+    },
+    {
+     "node_id": "5dce64eb-a12b-4241-a606-f606147cf54e",
+     "role": "assistant",
+     "ts": "2026-11-14T14:53:15Z"
+    },
+    {
+     "node_id": "bbb2162f-c027-4a23-908d-d547e7843a55",
+     "role": "user",
+     "ts": "2026-11-14T14:56:30Z"
+    },
+    {
+     "node_id": "af439fb1-e4d7-470e-9b3b-822b00200601",
+     "role": "assistant",
+     "ts": "2026-11-14T14:56:39Z"
+    },
+    {
+     "node_id": "bbb21510-c4eb-47ff-a146-181ab21b69bf",
+     "role": "user",
+     "ts": "2026-11-14T14:59:31Z"
+    },
+    {
+     "node_id": "caf722c6-4275-46ee-b79f-7b79a89cef01",
+     "role": "assistant",
+     "ts": "2026-11-14T14:59:39Z"
+    },
+    {
+     "node_id": "e0f0cf72-47dc-4d52-98cf-5a65facd15b2",
+     "role": "assistant",
+     "ts": "2026-11-14T15:01:08Z"
+    },
+    {
+     "node_id": "bbb217da-b3b4-44b9-9344-3b7fa95d46d2",
+     "role": "user",
+     "ts": "2026-11-14T15:02:04Z"
+    },
+    {
+     "node_id": "7bd7bd88-0555-4d19-aceb-9f6eb36624e3",
+     "role": "assistant",
+     "ts": "2026-11-14T15:02:31Z"
+    },
+    {
+     "node_id": "bbb21200-1210-4016-80b4-4cdbaecb7fd5",
+     "role": "user",
+     "ts": "2026-11-14T15:02:59Z"
+    },
+    {
+     "node_id": "0933ce4d-4e8f-431f-8b05-51a09212a118",
+     "role": "assistant",
+     "ts": "2026-11-14T15:03:49Z"
+    },
+    {
+     "node_id": "bbb2195f-bae5-44ab-93c0-cbe024553f02",
+     "role": "user",
+     "ts": "2026-11-14T15:06:37Z"
+    },
+    {
+     "node_id": "a2d409d0-e4f8-40dd-84fa-a28a815f888d",
+     "role": "assistant",
+     "ts": "2026-11-14T15:07:19Z"
+    },
+    {
+     "node_id": "bbb21f09-d740-4848-8ff1-45a181c67d9f",
+     "role": "user",
+     "ts": "2026-11-14T15:07:34Z"
+    },
+    {
+     "node_id": "4dd032f5-9c98-464c-be50-c8a27e6d8d29",
+     "role": "assistant",
+     "ts": "2026-11-14T15:07:44Z"
+    },
+    {
+     "node_id": "bbb21794-4855-4c6a-8614-407b2c800526",
+     "role": "user",
+     "ts": "2026-11-14T15:08:59Z"
+    },
+    {
+     "node_id": "83e8472f-e26c-4d26-9073-2e223a98920e",
+     "role": "assistant",
+     "ts": "2026-11-14T15:10:10Z"
+    },
+    {
+     "node_id": "bbb21d7f-b281-4156-92a1-ba4737ee5995",
+     "role": "user",
+     "ts": "2026-11-14T15:18:47Z"
+    },
+    {
+     "node_id": "16581479-2439-4383-8008-dddf836a41b9",
+     "role": "assistant",
+     "ts": "2026-11-14T15:18:54Z"
+    },
+    {
+     "node_id": "bbb210f6-ebd6-4463-ab1c-ef58c6df9e58",
+     "role": "user",
+     "ts": "2026-11-14T23:10:49Z"
+    },
+    {
+     "node_id": "0605269f-81d7-46d2-810c-00dfacbe30ae",
+     "role": "assistant",
+     "ts": "2026-11-14T23:10:59Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2075,
+   "conversation_id": "6af880e7-b65c-83e8-8c4e-3478d39e4c71",
+   "title": "Legacy contribution record",
+   "nodes": [
+    {
+     "node_id": "c3616442-4955-4f77-aa93-1c1ac6b24030",
+     "role": "user",
+     "ts": "2026-11-14T15:40:29Z"
+    },
+    {
+     "node_id": "6c9c97d5-050c-4a2b-8160-e5fdcea45a19",
+     "role": "assistant",
+     "ts": "2026-11-14T15:40:42Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2076,
+   "conversation_id": "6af886a6-70d8-83e8-8ce4-60153790e376",
+   "title": "Ace Back to Base (1)",
+   "nodes": [
+    {
+     "node_id": "a4c5cf24-b384-4942-9614-8660c045b9ef",
+     "role": "assistant",
+     "ts": "2026-11-14T15:29:05Z"
+    },
+    {
+     "node_id": "92559fcd-821d-4d73-8a3f-565fd641f8a8",
+     "role": "user",
+     "ts": "2026-11-14T16:04:59Z"
+    },
+    {
+     "node_id": "23d515a3-c9d4-4eec-9879-501306a51d19",
+     "role": "assistant",
+     "ts": "2026-11-14T16:05:04Z"
+    },
+    {
+     "node_id": "8717b98c-5536-45a9-aafa-bd200a5e5ddd",
+     "role": "user",
+     "ts": "2026-11-14T16:07:50Z"
+    },
+    {
+     "node_id": "d89352cc-9529-4d6f-a903-7e7fd240478d",
+     "role": "assistant",
+     "ts": "2026-11-14T16:08:07Z"
+    },
+    {
+     "node_id": "3dd45867-4a85-4b44-bed0-e1bf4a601d96",
+     "role": "user",
+     "ts": "2026-11-14T23:01:07Z"
+    },
+    {
+     "node_id": "6be7277a-899c-486d-b909-34e4531df05d",
+     "role": "assistant",
+     "ts": "2026-11-14T23:01:10Z"
+    },
+    {
+     "node_id": "55085ecf-96a9-47f5-bf2e-683d01e7ebef",
+     "role": "user",
+     "ts": "2026-11-14T23:57:15Z"
+    },
+    {
+     "node_id": "291a41b3-5d65-4e78-b396-4769d2a0b76e",
+     "role": "assistant",
+     "ts": "2026-11-14T23:58:45Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2077,
+   "conversation_id": "6af8ec6c-982c-83e8-b3a2-43a27f1e0aa9",
+   "title": "Verify API Post Success (1)",
+   "nodes": [
+    {
+     "node_id": "0605269f-81d7-46d2-810c-00dfacbe30ae",
+     "role": "assistant",
+     "ts": "2026-11-14T23:10:59Z"
+    },
+    {
+     "node_id": "bbb21b5f-3469-4a35-bcea-d5ecb2cfd8c4",
+     "role": "user",
+     "ts": "2026-11-14T23:19:14Z"
+    },
+    {
+     "node_id": "f5d208fb-1bc8-4ef1-b174-70bff142cb47",
+     "role": "assistant",
+     "ts": "2026-11-14T23:19:32Z"
+    },
+    {
+     "node_id": "bbb21247-ad09-4572-b7e9-41509bd1bf3a",
+     "role": "user",
+     "ts": "2026-11-15T05:26:12Z"
+    },
+    {
+     "node_id": "ef62f9a4-eb0f-4c69-b141-71c5ef336e65",
+     "role": "assistant",
+     "ts": "2026-11-15T05:26:19Z"
+    },
+    {
+     "node_id": "bbb21cd2-e3c9-4ef6-aa32-52d38d5f076a",
+     "role": "user",
+     "ts": "2026-11-15T05:27:14Z"
+    },
+    {
+     "node_id": "e6a28457-85ff-48ba-9772-a514793de641",
+     "role": "assistant",
+     "ts": "2026-11-15T05:27:27Z"
+    },
+    {
+     "node_id": "bbb21f25-f877-40cb-b2ed-2f5925ec9889",
+     "role": "user",
+     "ts": "2026-11-15T05:28:27Z"
+    },
+    {
+     "node_id": "704c0122-b795-4e39-a92d-b7c8d16947a7",
+     "role": "assistant",
+     "ts": "2026-11-15T05:28:50Z"
+    },
+    {
+     "node_id": "bbb215d3-98ef-4802-aa71-db4e86e2cc9e",
+     "role": "user",
+     "ts": "2026-11-15T05:33:24Z"
+    },
+    {
+     "node_id": "75d9b6e7-6d19-4808-a628-16b0d8ad8e42",
+     "role": "assistant",
+     "ts": "2026-11-15T05:33:50Z"
+    },
+    {
+     "node_id": "bbb214a9-0e94-4ebd-afd6-6053925d34d9",
+     "role": "user",
+     "ts": "2026-11-15T05:36:28Z"
+    },
+    {
+     "node_id": "82657db5-f14a-466c-b314-e8408d1f63d1",
+     "role": "assistant",
+     "ts": "2026-11-15T05:36:37Z"
+    },
+    {
+     "node_id": "bbb21333-ee23-4b07-9d9b-8a9c0d470f8e",
+     "role": "user",
+     "ts": "2026-11-15T05:37:26Z"
+    },
+    {
+     "node_id": "6060d5c6-b232-4c92-bf5b-e7d649af4891",
+     "role": "assistant",
+     "ts": "2026-11-15T05:37:28Z"
+    },
+    {
+     "node_id": "bbb21681-e175-4ec2-aa67-0e17707af95c",
+     "role": "user",
+     "ts": "2026-11-15T05:37:50Z"
+    },
+    {
+     "node_id": "cd1fd98c-2696-47cd-bf8b-3f8e0e59ca34",
+     "role": "assistant",
+     "ts": "2026-11-15T05:37:51Z"
+    },
+    {
+     "node_id": "bbb210bd-78a1-43b8-9072-b8119778ad9f",
+     "role": "user",
+     "ts": "2026-11-15T05:38:41Z"
+    },
+    {
+     "node_id": "83057a35-3b01-4f8b-8e98-3abce50e35c0",
+     "role": "assistant",
+     "ts": "2026-11-15T05:38:47Z"
+    },
+    {
+     "node_id": "bbb211d5-72bb-40a3-be8c-326f2242a875",
+     "role": "user",
+     "ts": "2026-11-15T05:39:12Z"
+    },
+    {
+     "node_id": "22f884b1-7e24-4961-b46c-717455bca5a6",
+     "role": "assistant",
+     "ts": "2026-11-15T05:39:13Z"
+    },
+    {
+     "node_id": "bbb21547-d7fa-424c-874d-74bca2fa8082",
+     "role": "user",
+     "ts": "2026-11-15T05:40:59Z"
+    },
+    {
+     "node_id": "95d3ec1d-f141-4756-b244-dcca74c2179e",
+     "role": "assistant",
+     "ts": "2026-11-15T05:41:01Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2078,
+   "conversation_id": "6af9133d-e458-83e8-b897-00591bef07e6",
+   "title": "Dasher Firing Risk",
+   "nodes": [
+    {
+     "node_id": "bbb21645-94d0-44a0-8276-87023999f2fc",
+     "role": "user",
+     "ts": "2026-11-15T02:05:17Z"
+    },
+    {
+     "node_id": "db622d90-c524-464d-88ab-fbb4bc0c0f79",
+     "role": "assistant",
+     "ts": "2026-11-15T02:05:30Z"
+    },
+    {
+     "node_id": "bbb2172b-caf7-4689-9cd2-7f737e59e600",
+     "role": "user",
+     "ts": "2026-11-15T02:06:38Z"
+    },
+    {
+     "node_id": "01c154c9-3eef-44d7-92d7-4bf2eb1ded0d",
+     "role": "assistant",
+     "ts": "2026-11-15T02:06:39Z"
+    },
+    {
+     "node_id": "bbb215a8-524f-4b32-942e-791e9396f570",
+     "role": "user",
+     "ts": "2026-11-15T02:07:08Z"
+    },
+    {
+     "node_id": "3822abba-cd40-4bd5-98b5-8b687b2f5a48",
+     "role": "assistant",
+     "ts": "2026-11-15T02:07:09Z"
+    },
+    {
+     "node_id": "bbb21569-bf8b-4a9a-ba34-fea99536930b",
+     "role": "user",
+     "ts": "2026-11-15T03:03:25Z"
+    },
+    {
+     "node_id": "90a5df0f-0538-4387-90d6-3f0da2611556",
+     "role": "assistant",
+     "ts": "2026-11-15T03:03:26Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2079,
+   "conversation_id": "6af941f3-f9e0-83e8-91a7-992dd7cb28bc",
+   "title": "Discuss Work Anomalies",
+   "nodes": [
+    {
+     "node_id": "bbb21c06-ec92-4bbf-a155-690c516438ab",
+     "role": "user",
+     "ts": "2026-11-15T05:25:14Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2080,
+   "conversation_id": "6af94670-1878-83e8-9080-2efe16434fc6",
+   "title": "Verify API Post Success (2)",
+   "nodes": [
+    {
+     "node_id": "95d3ec1d-f141-4756-b244-dcca74c2179e",
+     "role": "assistant",
+     "ts": "2026-11-15T05:41:01Z"
+    },
+    {
+     "node_id": "bbb2114a-c2e9-445b-a12d-665531544bc1",
+     "role": "user",
+     "ts": "2026-11-15T05:44:24Z"
+    },
+    {
+     "node_id": "072ef9d8-9f7c-411f-8f26-1278b62df44a",
+     "role": "assistant",
+     "ts": "2026-11-15T05:44:25Z"
+    },
+    {
+     "node_id": "bbb217b8-2aec-4f4c-9243-2acea71df955",
+     "role": "user",
+     "ts": "2026-11-15T05:45:41Z"
+    },
+    {
+     "node_id": "e561f183-f32c-4b0f-9fde-162d63026f34",
+     "role": "assistant",
+     "ts": "2026-11-15T05:45:42Z"
+    },
+    {
+     "node_id": "bbb212fc-fdc5-4270-ae6d-da9e5a5c990c",
+     "role": "user",
+     "ts": "2026-11-15T05:46:28Z"
+    },
+    {
+     "node_id": "03e801a2-80ab-4836-bedb-5888fe7f052d",
+     "role": "assistant",
+     "ts": "2026-11-15T05:46:31Z"
+    },
+    {
+     "node_id": "bbb21960-5ed2-40df-a7ec-a6c421a5b45a",
+     "role": "user",
+     "ts": "2026-11-15T05:48:31Z"
+    },
+    {
+     "node_id": "c7b812ee-c3a8-4160-bd18-cd403de9fa2a",
+     "role": "assistant",
+     "ts": "2026-11-15T05:48:34Z"
+    },
+    {
+     "node_id": "bbb21bc9-9279-4473-a399-57ce55deecff",
+     "role": "user",
+     "ts": "2026-11-15T05:49:33Z"
+    },
+    {
+     "node_id": "06c56ee5-65c3-4959-9cd0-060e0b8a79b0",
+     "role": "assistant",
+     "ts": "2026-11-15T05:49:39Z"
+    },
+    {
+     "node_id": "bbb216f8-e09d-4fdb-8271-3760c37712e2",
+     "role": "user",
+     "ts": "2026-11-15T05:50:18Z"
+    },
+    {
+     "node_id": "49f8d8ea-0360-4d3b-88cc-10f94b0a4949",
+     "role": "assistant",
+     "ts": "2026-11-15T05:50:23Z"
+    },
+    {
+     "node_id": "bbb21f00-96b3-4efb-aecc-f211a45d9d10",
+     "role": "user",
+     "ts": "2026-11-15T05:51:58Z"
+    },
+    {
+     "node_id": "753ffeb3-4c3f-4424-bda6-ce929341fe20",
+     "role": "assistant",
+     "ts": "2026-11-15T05:52:02Z"
+    },
+    {
+     "node_id": "bbb211ae-4ff3-4874-ab24-569753e1d6d7",
+     "role": "user",
+     "ts": "2026-11-15T05:52:51Z"
+    },
+    {
+     "node_id": "a03f6382-08fb-473b-9cfa-3549625b23b5",
+     "role": "assistant",
+     "ts": "2026-11-15T05:52:53Z"
+    },
+    {
+     "node_id": "bbb21b44-138f-4caf-bda2-ae2a502cedc1",
+     "role": "user",
+     "ts": "2026-11-15T05:54:37Z"
+    },
+    {
+     "node_id": "b571e928-e36d-47b3-aee7-0433bafe486b",
+     "role": "assistant",
+     "ts": "2026-11-15T05:54:38Z"
+    },
+    {
+     "node_id": "bbb211d8-3c66-48ec-b0c0-34e8f9bc4c1d",
+     "role": "user",
+     "ts": "2026-11-15T05:55:35Z"
+    },
+    {
+     "node_id": "63d884e1-8989-4195-a5a3-18b787380429",
+     "role": "assistant",
+     "ts": "2026-11-15T05:55:36Z"
+    },
+    {
+     "node_id": "bbb2150f-effb-4d2b-b5ab-d02fec587026",
+     "role": "user",
+     "ts": "2026-11-15T05:56:39Z"
+    },
+    {
+     "node_id": "58694175-eac0-45a0-98b9-8ee2aec5d2a1",
+     "role": "assistant",
+     "ts": "2026-11-15T05:56:40Z"
+    },
+    {
+     "node_id": "bbb21576-9805-47f4-bb84-f9b8cf9b5a3c",
+     "role": "user",
+     "ts": "2026-11-15T05:58:00Z"
+    },
+    {
+     "node_id": "09ac5724-0c9b-428f-b3aa-a4497316f018",
+     "role": "assistant",
+     "ts": "2026-11-15T05:58:04Z"
+    },
+    {
+     "node_id": "bbb21c18-3c61-449d-afe2-a6b839bab8d2",
+     "role": "user",
+     "ts": "2026-11-15T06:07:55Z"
+    },
+    {
+     "node_id": "aeff3a39-8572-4e0b-a09a-f21242fb829b",
+     "role": "assistant",
+     "ts": "2026-11-15T06:07:57Z"
+    },
+    {
+     "node_id": "bbb21e64-a6a0-4abb-bc3a-9360a593bf21",
+     "role": "user",
+     "ts": "2026-11-15T06:08:26Z"
+    },
+    {
+     "node_id": "35bafed5-6f4a-4857-a9b4-9d3717c8cb31",
+     "role": "assistant",
+     "ts": "2026-11-15T06:08:29Z"
+    },
+    {
+     "node_id": "bbb2157a-eff0-4ee6-bac8-2ae3f7f053d3",
+     "role": "user",
+     "ts": "2026-11-15T06:11:31Z"
+    },
+    {
+     "node_id": "dc37c6a9-cfad-492b-bf0e-4d7c1227ef06",
+     "role": "assistant",
+     "ts": "2026-11-15T06:11:42Z"
+    },
+    {
+     "node_id": "bbb219f7-2895-4d17-93f0-288574c36ac7",
+     "role": "user",
+     "ts": "2026-11-15T06:13:09Z"
+    },
+    {
+     "node_id": "f33424af-c2ce-4b3a-85bd-96e38a8fbe06",
+     "role": "assistant",
+     "ts": "2026-11-15T06:13:14Z"
+    },
+    {
+     "node_id": "bbb21458-aa68-4ff2-b529-c3ad1ea8b555",
+     "role": "user",
+     "ts": "2026-11-15T06:14:03Z"
+    },
+    {
+     "node_id": "6d5266b3-5a27-49e1-926a-a70e151e59e1",
+     "role": "assistant",
+     "ts": "2026-11-15T06:14:04Z"
+    },
+    {
+     "node_id": "bbb21a93-ef1f-49e3-a9b4-5158a7de0c56",
+     "role": "user",
+     "ts": "2026-11-15T06:16:05Z"
+    },
+    {
+     "node_id": "3090cd17-8375-4d74-ae4a-d0372e7f27cc",
+     "role": "assistant",
+     "ts": "2026-11-15T06:16:08Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2081,
+   "conversation_id": "6af94e42-a0cc-83e8-a4a7-bd173eb4dbac",
+   "title": "Verify API Post Success (3)",
+   "nodes": [
+    {
+     "node_id": "3090cd17-8375-4d74-ae4a-d0372e7f27cc",
+     "role": "assistant",
+     "ts": "2026-11-15T06:16:08Z"
+    },
+    {
+     "node_id": "bbb212a5-56ba-4d04-afcd-6846fb20d139",
+     "role": "user",
+     "ts": "2026-11-15T06:16:51Z"
+    },
+    {
+     "node_id": "50d98eac-915a-47ed-8de0-f0a7bebb56cb",
+     "role": "assistant",
+     "ts": "2026-11-15T06:16:52Z"
+    },
+    {
+     "node_id": "bbb21ccf-48df-42e8-88d6-eb4dcb83c461",
+     "role": "user",
+     "ts": "2026-11-15T06:17:43Z"
+    },
+    {
+     "node_id": "5ddc85a4-3a4e-4e51-b7b1-5c7aea4047e9",
+     "role": "assistant",
+     "ts": "2026-11-15T06:17:44Z"
+    },
+    {
+     "node_id": "bbb21dae-ab96-45f3-b057-33456737de52",
+     "role": "user",
+     "ts": "2026-11-15T06:19:18Z"
+    },
+    {
+     "node_id": "d28b80d3-620d-4ce2-a4e8-1177622aecd8",
+     "role": "assistant",
+     "ts": "2026-11-15T06:19:21Z"
+    },
+    {
+     "node_id": "bbb21608-3a01-4422-b0e3-4a2306141334",
+     "role": "user",
+     "ts": "2026-11-15T06:20:40Z"
+    },
+    {
+     "node_id": "20fcb960-25d4-40b9-8af7-6fec02cda073",
+     "role": "assistant",
+     "ts": "2026-11-15T06:20:42Z"
+    },
+    {
+     "node_id": "bbb2120a-fe56-4338-a203-4bcbec48703e",
+     "role": "user",
+     "ts": "2026-11-15T06:21:56Z"
+    },
+    {
+     "node_id": "d20b5ea6-7467-4aa3-922d-f405c8b9a0c1",
+     "role": "assistant",
+     "ts": "2026-11-15T06:21:58Z"
+    },
+    {
+     "node_id": "bbb21f23-5aa5-45f6-8f35-be1e29366db5",
+     "role": "user",
+     "ts": "2026-11-15T06:23:03Z"
+    },
+    {
+     "node_id": "70a4de90-4cc0-4f3d-bb24-c1de0ccfac74",
+     "role": "assistant",
+     "ts": "2026-11-15T06:23:12Z"
+    },
+    {
+     "node_id": "bbb21776-6d27-4d68-b56e-5827670d4fa0",
+     "role": "user",
+     "ts": "2026-11-15T06:25:14Z"
+    },
+    {
+     "node_id": "bdde62d9-ddaf-4322-ad9d-f19213201c7b",
+     "role": "assistant",
+     "ts": "2026-11-15T06:25:17Z"
+    },
+    {
+     "node_id": "bbb215d5-44f8-46f2-8468-bc45b5a0eed9",
+     "role": "user",
+     "ts": "2026-11-15T06:26:54Z"
+    },
+    {
+     "node_id": "e2c6c304-ed8c-434b-b2fc-06195b3579b2",
+     "role": "assistant",
+     "ts": "2026-11-15T06:26:57Z"
+    },
+    {
+     "node_id": "bbb21e9d-80f2-4cfe-93f0-dd8b4090ab47",
+     "role": "user",
+     "ts": "2026-11-15T06:28:20Z"
+    },
+    {
+     "node_id": "f2561c9b-d5c2-4eab-b22f-d40c0e20f4d7",
+     "role": "assistant",
+     "ts": "2026-11-15T06:28:22Z"
+    },
+    {
+     "node_id": "bbb21101-8925-4aba-a16d-6b3b4a9db9f4",
+     "role": "user",
+     "ts": "2026-11-15T06:29:39Z"
+    },
+    {
+     "node_id": "5400645d-278f-4f0f-8cd2-5bc3c1a4aeef",
+     "role": "assistant",
+     "ts": "2026-11-15T06:29:48Z"
+    },
+    {
+     "node_id": "bbb213c7-b39d-4cde-9f9c-566fc0df03f2",
+     "role": "user",
+     "ts": "2026-11-15T06:30:30Z"
+    },
+    {
+     "node_id": "fe1dd7e3-f569-414e-9e2a-0e3f9784ad8a",
+     "role": "assistant",
+     "ts": "2026-11-15T06:30:31Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2082,
+   "conversation_id": "6af9efbf-3058-83e8-b2b5-e6f5a85564c3",
+   "title": "Monitor Quest 001 evidence",
+   "nodes": [
+    {
+     "node_id": "673ad97b-c03e-4b87-9a52-1a35de984df0",
+     "role": "assistant",
+     "ts": "2026-11-15T17:43:38Z"
+    },
+    {
+     "node_id": "10d6c7ab-9466-4f0a-86f5-f97bdf529713",
+     "role": "assistant",
+     "ts": "2026-11-16T17:20:16Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2083,
+   "conversation_id": "6afaa116-3c94-83e8-9aea-7aac0bf1c7dc",
+   "title": "Discussing Prophecies Coming True",
+   "nodes": [
+    {
+     "node_id": "bbb21bda-c85e-4a47-bc9e-e7c9888a3b8d",
+     "role": "user",
+     "ts": "2026-11-16T06:23:01Z"
+    },
+    {
+     "node_id": "063736ef-a48a-4653-b873-df681aa71f29",
+     "role": "assistant",
+     "ts": "2026-11-16T06:23:03Z"
+    },
+    {
+     "node_id": "bbb21168-3f3d-4e76-9297-7e7ef69c8157",
+     "role": "user",
+     "ts": "2026-11-16T06:25:50Z"
+    },
+    {
+     "node_id": "cafd161e-648e-4136-a73a-1652ac458b18",
+     "role": "assistant",
+     "ts": "2026-11-16T06:25:51Z"
+    },
+    {
+     "node_id": "bbb210db-c35b-46e7-9f49-26cbbbf2b094",
+     "role": "user",
+     "ts": "2026-11-16T06:27:47Z"
+    },
+    {
+     "node_id": "3de583aa-1d08-4da0-9fbc-ba963cf7e558",
+     "role": "assistant",
+     "ts": "2026-11-16T06:27:48Z"
+    },
+    {
+     "node_id": "bbb21f2b-8154-4c6b-9401-79984543753e",
+     "role": "user",
+     "ts": "2026-11-16T06:28:22Z"
+    },
+    {
+     "node_id": "d86ce2fd-87c6-4ec7-a6f0-bd9ca3e20873",
+     "role": "assistant",
+     "ts": "2026-11-16T06:28:23Z"
+    },
+    {
+     "node_id": "bbb21ce6-4de6-4876-bf94-bd4e0e86ad19",
+     "role": "user",
+     "ts": "2026-11-16T06:29:55Z"
+    },
+    {
+     "node_id": "599f9bdc-f626-440b-b21d-63815e63d3cf",
+     "role": "assistant",
+     "ts": "2026-11-16T06:29:59Z"
+    },
+    {
+     "node_id": "00b9b512-627e-4cd1-b1ef-37ef2807da04",
+     "role": "assistant",
+     "ts": "2026-11-16T06:31:33Z"
+    },
+    {
+     "node_id": "bbb2181e-98d9-4bc1-b99d-187c86ee498f",
+     "role": "user",
+     "ts": "2026-11-16T06:31:33Z"
+    },
+    {
+     "node_id": "bbb2116d-d37a-4142-bf4c-3afa362087a6",
+     "role": "user",
+     "ts": "2026-11-16T06:32:57Z"
+    },
+    {
+     "node_id": "6169fd42-21c7-4874-a825-a4e3949ee7c5",
+     "role": "assistant",
+     "ts": "2026-11-16T06:32:58Z"
+    },
+    {
+     "node_id": "bbb21e93-ccd9-4e17-b085-c4d41a3a80c8",
+     "role": "user",
+     "ts": "2026-11-16T06:34:21Z"
+    },
+    {
+     "node_id": "4d585fa7-f780-4013-bde6-0e96909d38ea",
+     "role": "assistant",
+     "ts": "2026-11-16T06:34:22Z"
+    },
+    {
+     "node_id": "bbb2171a-5ecb-4f3e-bd4f-b65358651dee",
+     "role": "user",
+     "ts": "2026-11-16T06:38:07Z"
+    },
+    {
+     "node_id": "6dd5b5c4-e239-4642-9ad6-b5ff5431afc4",
+     "role": "assistant",
+     "ts": "2026-11-16T06:38:09Z"
+    },
+    {
+     "node_id": "bbb21adc-e9af-4c8e-900a-af688a0d0fba",
+     "role": "user",
+     "ts": "2026-11-16T06:39:38Z"
+    },
+    {
+     "node_id": "4d8e65b3-fae5-4eec-951f-d453d5520f82",
+     "role": "assistant",
+     "ts": "2026-11-16T06:39:44Z"
+    },
+    {
+     "node_id": "bbb218c9-5d18-4247-bd61-b9b2f9a2ea83",
+     "role": "user",
+     "ts": "2026-11-16T06:41:43Z"
+    },
+    {
+     "node_id": "6528a416-d657-4863-aedd-6d173644b852",
+     "role": "assistant",
+     "ts": "2026-11-16T06:41:44Z"
+    },
+    {
+     "node_id": "bbb212fd-4999-406d-91d9-2744770b56ca",
+     "role": "user",
+     "ts": "2026-11-16T06:42:59Z"
+    },
+    {
+     "node_id": "ed8afd1f-40ae-4c35-852d-430cc4ae3c9a",
+     "role": "assistant",
+     "ts": "2026-11-16T06:43:01Z"
+    },
+    {
+     "node_id": "bbb21036-4e85-4600-b133-748f80e38f2d",
+     "role": "user",
+     "ts": "2026-11-16T06:47:40Z"
+    },
+    {
+     "node_id": "ca72d20e-7d37-41bf-84d9-ee9c13e450d6",
+     "role": "assistant",
+     "ts": "2026-11-16T06:47:46Z"
+    },
+    {
+     "node_id": "3dce70b0-082b-4ca4-a13e-b327fdf4dcd2",
+     "role": "assistant",
+     "ts": "2026-11-16T06:49:10Z"
+    },
+    {
+     "node_id": "bbb21226-94dd-4b9c-aad9-7c20d1415eaf",
+     "role": "user",
+     "ts": "2026-11-16T06:49:10Z"
+    },
+    {
+     "node_id": "bbb21a93-21cd-42fc-9041-2fac85af0008",
+     "role": "user",
+     "ts": "2026-11-16T06:49:47Z"
+    },
+    {
+     "node_id": "dd7906b4-ed28-4457-b8ca-94f981b1ae63",
+     "role": "assistant",
+     "ts": "2026-11-16T06:49:48Z"
+    },
+    {
+     "node_id": "bbb21cb1-2f69-48ff-81b6-00f5bf8aaff2",
+     "role": "user",
+     "ts": "2026-11-16T06:49:59Z"
+    },
+    {
+     "node_id": "39cb21d6-8dfc-47a2-aa3b-0a9ef04fa8c9",
+     "role": "assistant",
+     "ts": "2026-11-16T06:50:01Z"
+    },
+    {
+     "node_id": "bbb21328-1e9e-4e22-9b3d-1f0dbb6fb765",
+     "role": "user",
+     "ts": "2026-11-16T06:52:27Z"
+    },
+    {
+     "node_id": "3ce01350-d463-4cd2-bf8b-c77887a6aaec",
+     "role": "assistant",
+     "ts": "2026-11-16T06:52:28Z"
+    },
+    {
+     "node_id": "bbb21607-1f91-4d82-b6c8-eacf9598ae62",
+     "role": "user",
+     "ts": "2026-11-16T06:53:36Z"
+    },
+    {
+     "node_id": "8b1db2ab-3d18-4c70-88b7-e8da22da66c2",
+     "role": "assistant",
+     "ts": "2026-11-16T06:53:38Z"
+    },
+    {
+     "node_id": "bbb2113f-ef78-49b2-ac3e-7058f13a46a2",
+     "role": "user",
+     "ts": "2026-11-16T06:55:10Z"
+    },
+    {
+     "node_id": "6c643396-576e-4151-84ba-ead744c08204",
+     "role": "assistant",
+     "ts": "2026-11-16T06:55:11Z"
+    },
+    {
+     "node_id": "bbb2183e-8642-4ed8-824c-c6ecf360d050",
+     "role": "user",
+     "ts": "2026-11-16T06:56:53Z"
+    },
+    {
+     "node_id": "84d7ceda-e1ab-4533-a2c4-ba4d06f60221",
+     "role": "assistant",
+     "ts": "2026-11-16T06:56:54Z"
+    },
+    {
+     "node_id": "bbb21bb6-8d28-4f28-b329-3ed2d4967bf1",
+     "role": "user",
+     "ts": "2026-11-16T07:03:44Z"
+    },
+    {
+     "node_id": "17139322-7ed0-440f-883f-d74e50ffb82c",
+     "role": "assistant",
+     "ts": "2026-11-16T07:03:49Z"
+    },
+    {
+     "node_id": "bbb216be-a685-4b8e-af3f-192585123328",
+     "role": "user",
+     "ts": "2026-11-16T07:04:33Z"
+    },
+    {
+     "node_id": "6559a6c3-85e0-42c1-b12c-8f921408eca3",
+     "role": "assistant",
+     "ts": "2026-11-16T07:04:38Z"
+    },
+    {
+     "node_id": "bbb21210-4653-4ae5-b152-27c179f02f1e",
+     "role": "user",
+     "ts": "2026-11-16T07:05:45Z"
+    },
+    {
+     "node_id": "a2550e94-3563-4ed5-8d4c-3e8b525317db",
+     "role": "assistant",
+     "ts": "2026-11-16T07:05:46Z"
+    },
+    {
+     "node_id": "bbb2129f-8c8a-4894-9c48-3c6edc23a338",
+     "role": "user",
+     "ts": "2026-11-16T07:07:01Z"
+    },
+    {
+     "node_id": "1eae12d9-bfae-45f9-8c9b-321c08554548",
+     "role": "assistant",
+     "ts": "2026-11-16T07:07:02Z"
+    },
+    {
+     "node_id": "bbb21e10-b283-49a9-a4cc-5645081e281f",
+     "role": "user",
+     "ts": "2026-11-16T07:09:55Z"
+    },
+    {
+     "node_id": "60892f59-00eb-4fc3-be3f-991efe116709",
+     "role": "assistant",
+     "ts": "2026-11-16T07:09:56Z"
+    },
+    {
+     "node_id": "bbb21fb0-9e73-4cc0-97bc-261d05a4c979",
+     "role": "user",
+     "ts": "2026-11-16T07:13:04Z"
+    },
+    {
+     "node_id": "12e34485-2f4f-47d0-86dd-4732dd332aa9",
+     "role": "assistant",
+     "ts": "2026-11-16T07:13:05Z"
+    },
+    {
+     "node_id": "bbb21bb2-47ad-49bd-a647-01b65aa1b466",
+     "role": "user",
+     "ts": "2026-11-16T07:18:09Z"
+    },
+    {
+     "node_id": "19744165-5430-47cb-aa6d-a41debffa468",
+     "role": "assistant",
+     "ts": "2026-11-16T07:18:11Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2084,
+   "conversation_id": "6afaae94-28cc-83e8-8480-8b5275b01d1f",
+   "title": "Discussing Prophecies Coming True (1)",
+   "nodes": [
+    {
+     "node_id": "19744165-5430-47cb-aa6d-a41debffa468",
+     "role": "assistant",
+     "ts": "2026-11-16T07:18:11Z"
+    },
+    {
+     "node_id": "bbb218f6-420a-4d63-8d65-41dcffbc99e9",
+     "role": "user",
+     "ts": "2026-11-16T07:20:29Z"
+    },
+    {
+     "node_id": "177eac55-5c00-470d-a2d6-196ff49b0c50",
+     "role": "assistant",
+     "ts": "2026-11-16T07:20:30Z"
+    },
+    {
+     "node_id": "bbb21058-1c9d-4083-9c7a-c29fc1ba1cf7",
+     "role": "user",
+     "ts": "2026-11-16T07:22:35Z"
+    },
+    {
+     "node_id": "33d2c5ca-ddbb-49d3-b9ce-3878ab21ade8",
+     "role": "assistant",
+     "ts": "2026-11-16T07:22:40Z"
+    },
+    {
+     "node_id": "bbb2180e-51fa-41c4-ba0f-db88c0ec9736",
+     "role": "user",
+     "ts": "2026-11-16T07:23:42Z"
+    },
+    {
+     "node_id": "f7843edc-8f63-40aa-b6c4-eb634eb16447",
+     "role": "assistant",
+     "ts": "2026-11-16T07:23:53Z"
+    },
+    {
+     "node_id": "bbb21d8f-8ad2-4ef3-b74e-40e6c6d7b07e",
+     "role": "user",
+     "ts": "2026-11-16T07:26:06Z"
+    },
+    {
+     "node_id": "b3982d05-5dda-41c1-b2aa-416a25d506c5",
+     "role": "assistant",
+     "ts": "2026-11-16T07:26:07Z"
+    },
+    {
+     "node_id": "bbb21d33-5ac3-43d4-b045-3a0abcb5ed86",
+     "role": "user",
+     "ts": "2026-11-16T07:28:14Z"
+    },
+    {
+     "node_id": "36ae6fcc-4e86-4aa9-b411-ad07d3162f71",
+     "role": "assistant",
+     "ts": "2026-11-16T07:28:15Z"
+    },
+    {
+     "node_id": "bbb213ce-d818-40b9-a0e0-cd059f6fca8a",
+     "role": "user",
+     "ts": "2026-11-16T07:30:19Z"
+    },
+    {
+     "node_id": "79889553-7721-41bd-ad7a-356db3e06152",
+     "role": "assistant",
+     "ts": "2026-11-16T07:30:20Z"
+    },
+    {
+     "node_id": "bbb217a9-b34f-4d0b-a7c5-86d17613f4e5",
+     "role": "user",
+     "ts": "2026-11-16T07:33:41Z"
+    },
+    {
+     "node_id": "97461d80-149b-49d5-8477-4a3bf83f433e",
+     "role": "assistant",
+     "ts": "2026-11-16T07:33:42Z"
+    },
+    {
+     "node_id": "bbb21b50-fa4d-4daa-9abe-4345997d5191",
+     "role": "user",
+     "ts": "2026-11-16T07:37:22Z"
+    },
+    {
+     "node_id": "91e53727-c3f9-4ea7-9919-678da5a0ca0c",
+     "role": "assistant",
+     "ts": "2026-11-16T07:37:24Z"
+    },
+    {
+     "node_id": "bbb21abd-f9ef-40e2-8379-b25e34409011",
+     "role": "user",
+     "ts": "2026-11-16T07:39:01Z"
+    },
+    {
+     "node_id": "408b1c98-c631-4915-a2e9-15f5b1d5c1bf",
+     "role": "assistant",
+     "ts": "2026-11-16T07:39:04Z"
+    },
+    {
+     "node_id": "bbb2172e-08a5-4b08-af50-b7697766d87d",
+     "role": "user",
+     "ts": "2026-11-16T07:40:34Z"
+    },
+    {
+     "node_id": "e464ece4-c7e2-4e74-a74f-2b59bf9523e4",
+     "role": "assistant",
+     "ts": "2026-11-16T07:40:36Z"
+    },
+    {
+     "node_id": "bbb212f5-6fa1-4d95-9c14-2f3b6e7ad060",
+     "role": "user",
+     "ts": "2026-11-16T07:44:28Z"
+    },
+    {
+     "node_id": "bd485bb2-36c1-4b9d-acdd-d3a35c951b39",
+     "role": "assistant",
+     "ts": "2026-11-16T07:44:29Z"
+    },
+    {
+     "node_id": "bbb21300-c524-4538-8f5c-99e449200a5a",
+     "role": "user",
+     "ts": "2026-11-16T07:45:52Z"
+    },
+    {
+     "node_id": "503373ae-d497-4730-8e07-0b27bc93e6b3",
+     "role": "assistant",
+     "ts": "2026-11-16T07:45:53Z"
+    },
+    {
+     "node_id": "bbb21470-1e86-4e68-8aa4-46af200aed36",
+     "role": "user",
+     "ts": "2026-11-16T07:47:24Z"
+    },
+    {
+     "node_id": "cab980b3-3c8e-4367-a156-0c41a2629da2",
+     "role": "assistant",
+     "ts": "2026-11-16T07:47:25Z"
+    },
+    {
+     "node_id": "bbb21b9a-50ee-4965-8a8c-881f317ebfff",
+     "role": "user",
+     "ts": "2026-11-16T07:50:30Z"
+    },
+    {
+     "node_id": "0c3124da-a066-426c-a372-87cbbbcb6535",
+     "role": "assistant",
+     "ts": "2026-11-16T07:50:32Z"
+    },
+    {
+     "node_id": "bbb212a8-ebbe-4517-af98-d161ae255825",
+     "role": "user",
+     "ts": "2026-11-16T07:52:49Z"
+    },
+    {
+     "node_id": "382994f8-6722-450e-8fe7-ae12c539ba64",
+     "role": "assistant",
+     "ts": "2026-11-16T07:53:01Z"
+    },
+    {
+     "node_id": "bbb21e4d-343d-44ce-98c9-54c61f589df4",
+     "role": "user",
+     "ts": "2026-11-16T08:56:19Z"
+    },
+    {
+     "node_id": "837acd70-89a5-4899-b9eb-82de4b8ea684",
+     "role": "assistant",
+     "ts": "2026-11-16T08:56:22Z"
+    },
+    {
+     "node_id": "bbb219ac-1417-4fe7-aa5a-299fafbea773",
+     "role": "user",
+     "ts": "2026-11-16T08:57:33Z"
+    },
+    {
+     "node_id": "355f8cfc-c3c3-47f3-b059-f9f2a9233e99",
+     "role": "assistant",
+     "ts": "2026-11-16T08:57:43Z"
+    },
+    {
+     "node_id": "bbb21939-9ab2-4f67-b3f9-b6436e5330d4",
+     "role": "user",
+     "ts": "2026-11-16T08:58:35Z"
+    },
+    {
+     "node_id": "f21051af-0d83-4597-9871-49d7e3100272",
+     "role": "assistant",
+     "ts": "2026-11-16T08:58:39Z"
+    },
+    {
+     "node_id": "bbb21a8f-c731-44ad-a9d2-33f4ef1f491a",
+     "role": "user",
+     "ts": "2026-11-16T08:59:49Z"
+    },
+    {
+     "node_id": "7929f2ee-1016-46a5-b57d-e3740d136600",
+     "role": "assistant",
+     "ts": "2026-11-16T08:59:51Z"
+    },
+    {
+     "node_id": "bbb21c27-4592-4b0f-9068-fba35b5a46fe",
+     "role": "user",
+     "ts": "2026-11-16T09:01:05Z"
+    },
+    {
+     "node_id": "ca3ab402-1a84-4b26-91f8-37e22d203506",
+     "role": "assistant",
+     "ts": "2026-11-16T09:01:22Z"
+    },
+    {
+     "node_id": "bbb215f7-45a7-4a76-8b02-1d15d5353e0c",
+     "role": "user",
+     "ts": "2026-11-16T09:02:11Z"
+    },
+    {
+     "node_id": "1e4c5032-6348-4821-8ff4-e69e1811ba3e",
+     "role": "assistant",
+     "ts": "2026-11-16T09:02:26Z"
+    },
+    {
+     "node_id": "bbb21ca9-6f57-4a0a-a5cf-1779e8a204f1",
+     "role": "user",
+     "ts": "2026-11-16T09:02:57Z"
+    },
+    {
+     "node_id": "c235d18e-03db-42b2-8b90-cea56f44339c",
+     "role": "assistant",
+     "ts": "2026-11-16T09:03:31Z"
+    },
+    {
+     "node_id": "bbb2158b-054d-4cdf-ac5b-6d214b35cf4f",
+     "role": "user",
+     "ts": "2026-11-16T09:04:46Z"
+    },
+    {
+     "node_id": "30c16d3b-e57b-42f8-8992-e64e10557994",
+     "role": "assistant",
+     "ts": "2026-11-16T09:04:51Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2085,
+   "conversation_id": "6afac7cb-8c64-83e8-a568-972c58de83d9",
+   "title": "Monthly Heater Cost",
+   "nodes": [
+    {
+     "node_id": "bbb21808-8d75-4b84-adea-910d89d03245",
+     "role": "user",
+     "ts": "2026-11-16T09:08:45Z"
+    },
+    {
+     "node_id": "f4ba42d9-26e4-4d2b-91de-f88d160f3793",
+     "role": "assistant",
+     "ts": "2026-11-16T09:08:51Z"
+    },
+    {
+     "node_id": "bbb21b46-7a5d-4690-b355-e0a331873da4",
+     "role": "user",
+     "ts": "2026-11-16T09:11:13Z"
+    },
+    {
+     "node_id": "f0c1d897-54a6-402d-a830-eae1c8c6754a",
+     "role": "assistant",
+     "ts": "2026-11-16T09:11:34Z"
+    },
+    {
+     "node_id": "bbb21f85-820c-4147-98a4-3efbf8cc51c5",
+     "role": "user",
+     "ts": "2026-11-16T09:13:58Z"
+    },
+    {
+     "node_id": "6f4daf4e-214f-45df-ad09-9745be3529f3",
+     "role": "assistant",
+     "ts": "2026-11-16T09:14:07Z"
+    },
+    {
+     "node_id": "bbb21e7b-9302-472e-87a9-a05505aef9f3",
+     "role": "user",
+     "ts": "2026-11-16T09:15:19Z"
+    },
+    {
+     "node_id": "e44cd8ee-8d8c-47ff-bb40-fc4fdbe36cc9",
+     "role": "assistant",
+     "ts": "2026-11-16T09:15:30Z"
+    },
+    {
+     "node_id": "bbb212bb-de31-4780-8add-cb40e7ba93ca",
+     "role": "user",
+     "ts": "2026-11-16T09:15:44Z"
+    },
+    {
+     "node_id": "d74a1625-881b-4d07-b79b-11751b437557",
+     "role": "assistant",
+     "ts": "2026-11-16T09:15:55Z"
+    },
+    {
+     "node_id": "bbb21d97-91d7-4903-81d4-5193b9a88f93",
+     "role": "user",
+     "ts": "2026-11-16T09:17:08Z"
+    },
+    {
+     "node_id": "2448f70a-a339-4b74-9241-53267204542f",
+     "role": "assistant",
+     "ts": "2026-11-16T09:17:19Z"
+    },
+    {
+     "node_id": "bbb21e1d-e7bc-44e1-87f5-03964586fbb5",
+     "role": "user",
+     "ts": "2026-11-16T09:18:30Z"
+    },
+    {
+     "node_id": "7757a36e-30ec-4041-90ee-1d565d439973",
+     "role": "assistant",
+     "ts": "2026-11-16T09:18:31Z"
+    },
+    {
+     "node_id": "bbb21be7-3dbe-4467-a5cb-88a0171a7cdc",
+     "role": "user",
+     "ts": "2026-11-16T09:19:26Z"
+    },
+    {
+     "node_id": "e8d1bc4f-0508-4daf-8fdf-f85b20b71552",
+     "role": "assistant",
+     "ts": "2026-11-16T09:19:27Z"
+    },
+    {
+     "node_id": "bbb21274-6256-4c22-8ff7-32b848f11ecc",
+     "role": "user",
+     "ts": "2026-11-16T09:20:12Z"
+    },
+    {
+     "node_id": "84a3d869-01cc-4ff0-b0ea-3897359c6bb1",
+     "role": "assistant",
+     "ts": "2026-11-16T09:20:13Z"
+    },
+    {
+     "node_id": "bbb218d9-0c5a-4105-b297-e12aaaa720c2",
+     "role": "user",
+     "ts": "2026-11-16T09:20:59Z"
+    },
+    {
+     "node_id": "1eecef78-f872-4b63-97a7-d3dc5bd607c5",
+     "role": "assistant",
+     "ts": "2026-11-16T09:21:05Z"
+    },
+    {
+     "node_id": "bbb21b00-0445-4d36-b121-5157d3dd3117",
+     "role": "user",
+     "ts": "2026-11-16T09:23:21Z"
+    },
+    {
+     "node_id": "9d54c7e3-7c95-4290-a32a-830402961f27",
+     "role": "assistant",
+     "ts": "2026-11-16T09:23:26Z"
+    },
+    {
+     "node_id": "bbb211cd-0a89-4e51-99d8-43a47d0a3e3b",
+     "role": "user",
+     "ts": "2026-11-16T09:24:30Z"
+    },
+    {
+     "node_id": "85cf57b8-1ce1-4f00-89a5-9db0f8eb83ec",
+     "role": "assistant",
+     "ts": "2026-11-16T09:24:33Z"
+    },
+    {
+     "node_id": "bbb215da-867f-4677-ba1a-944876bffd5a",
+     "role": "user",
+     "ts": "2026-11-16T09:25:50Z"
+    },
+    {
+     "node_id": "45db49f8-b2b3-4968-85ce-1c2d1d10030d",
+     "role": "assistant",
+     "ts": "2026-11-16T09:25:55Z"
+    },
+    {
+     "node_id": "bbb21f25-49f0-4a82-9f67-4399a6855285",
+     "role": "user",
+     "ts": "2026-11-16T09:26:20Z"
+    },
+    {
+     "node_id": "fe853f25-7a9f-4de7-b1a8-24f6cb4341db",
+     "role": "assistant",
+     "ts": "2026-11-16T09:26:22Z"
+    },
+    {
+     "node_id": "bbb215b4-c65d-4418-be0a-b94bd6cc4c3d",
+     "role": "user",
+     "ts": "2026-11-16T09:28:02Z"
+    },
+    {
+     "node_id": "2cca35f5-04c7-472e-a102-010e9fdd1480",
+     "role": "assistant",
+     "ts": "2026-11-16T09:28:03Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2086,
+   "conversation_id": "6afaccca-09b0-83e8-a71d-0f6540f6575f",
+   "title": "Monthly Heater Cost (1)",
+   "nodes": [
+    {
+     "node_id": "2cca35f5-04c7-472e-a102-010e9fdd1480",
+     "role": "assistant",
+     "ts": "2026-11-16T09:28:03Z"
+    },
+    {
+     "node_id": "bbb21863-763f-4c4a-9c4c-0216b4b218d0",
+     "role": "user",
+     "ts": "2026-11-16T09:28:57Z"
+    },
+    {
+     "node_id": "4a8c0b5a-496f-47d7-bcfd-5a5532489d4d",
+     "role": "assistant",
+     "ts": "2026-11-16T09:28:58Z"
+    },
+    {
+     "node_id": "bbb21739-2056-4167-b133-1463666567a5",
+     "role": "user",
+     "ts": "2026-11-16T09:32:19Z"
+    },
+    {
+     "node_id": "10090217-c9c0-401d-8de4-667f25b933c6",
+     "role": "assistant",
+     "ts": "2026-11-16T09:32:20Z"
+    },
+    {
+     "node_id": "bbb217c4-398c-4c6b-b543-8fb378ead8fb",
+     "role": "user",
+     "ts": "2026-11-16T09:34:13Z"
+    },
+    {
+     "node_id": "92b3ad31-1d0e-4645-930d-eada5602df9a",
+     "role": "assistant",
+     "ts": "2026-11-16T09:34:16Z"
+    },
+    {
+     "node_id": "bbb216b6-9592-4015-a1c2-8a6956eef8df",
+     "role": "user",
+     "ts": "2026-11-16T09:35:36Z"
+    },
+    {
+     "node_id": "607ed6b5-4562-448b-9aec-d253f4276a40",
+     "role": "assistant",
+     "ts": "2026-11-16T09:35:41Z"
+    },
+    {
+     "node_id": "bbb21baa-75a0-4c14-a32a-4f1290720255",
+     "role": "user",
+     "ts": "2026-11-16T09:41:06Z"
+    },
+    {
+     "node_id": "ca822660-a108-466f-adee-5f4273a9375f",
+     "role": "assistant",
+     "ts": "2026-11-16T09:41:07Z"
+    },
+    {
+     "node_id": "bbb21f32-9349-4c7d-8e07-5354de8c878b",
+     "role": "user",
+     "ts": "2026-11-16T09:43:35Z"
+    },
+    {
+     "node_id": "b187fdbf-d253-4f2e-b40e-330d1236a784",
+     "role": "assistant",
+     "ts": "2026-11-16T09:44:41Z"
+    },
+    {
+     "node_id": "bbb21540-e64c-4c30-9402-149884ba15fe",
+     "role": "user",
+     "ts": "2026-11-16T09:46:17Z"
+    },
+    {
+     "node_id": "e43b8025-f96e-4d75-823a-6c5847134d0c",
+     "role": "assistant",
+     "ts": "2026-11-16T09:46:27Z"
+    },
+    {
+     "node_id": "bbb21d44-51b9-417d-a056-fbbd4e67f806",
+     "role": "user",
+     "ts": "2026-11-16T09:47:43Z"
+    },
+    {
+     "node_id": "8f278995-12b2-43ef-ba4c-b4da4f8a642b",
+     "role": "assistant",
+     "ts": "2026-11-16T09:47:54Z"
+    },
+    {
+     "node_id": "bbb2186d-a7df-4dcb-93bb-a1d832a3140e",
+     "role": "user",
+     "ts": "2026-11-16T09:49:19Z"
+    },
+    {
+     "node_id": "931fa9e3-df92-4014-86dc-161782243458",
+     "role": "assistant",
+     "ts": "2026-11-16T09:49:30Z"
+    },
+    {
+     "node_id": "bbb21aa4-e2f7-47ea-ae19-09abf5a527d0",
+     "role": "user",
+     "ts": "2026-11-16T09:51:51Z"
+    },
+    {
+     "node_id": "9209aa8f-afc0-4284-b4df-3562edd836bc",
+     "role": "assistant",
+     "ts": "2026-11-16T09:53:45Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2087,
+   "conversation_id": "6afad33d-0f78-83e8-ba1f-dce18ddc4f1f",
+   "title": "Monthly Heater Cost (2)",
+   "nodes": [
+    {
+     "node_id": "9209aa8f-afc0-4284-b4df-3562edd836bc",
+     "role": "assistant",
+     "ts": "2026-11-16T09:53:45Z"
+    },
+    {
+     "node_id": "bbb21f3c-b43f-4565-b331-ee18598f6dab",
+     "role": "user",
+     "ts": "2026-11-16T09:56:17Z"
+    },
+    {
+     "node_id": "cf090b94-b4fc-46ff-aaa2-580ea72ee202",
+     "role": "assistant",
+     "ts": "2026-11-16T09:57:39Z"
+    },
+    {
+     "node_id": "bbb21331-bd47-496f-8d83-6023df280f7d",
+     "role": "user",
+     "ts": "2026-11-16T10:00:57Z"
+    },
+    {
+     "node_id": "8caa68d0-df02-42a5-a626-ae7584553706",
+     "role": "assistant",
+     "ts": "2026-11-16T10:02:45Z"
+    },
+    {
+     "node_id": "bbb2122b-c7d9-48f5-90cc-d240b59c4f9e",
+     "role": "user",
+     "ts": "2026-11-16T10:06:47Z"
+    },
+    {
+     "node_id": "03d222f8-d223-478e-8df2-c6f89653839b",
+     "role": "assistant",
+     "ts": "2026-11-16T10:06:59Z"
+    },
+    {
+     "node_id": "bbb2164a-d16f-4bce-80fd-6d73eea68229",
+     "role": "user",
+     "ts": "2026-11-16T10:08:36Z"
+    },
+    {
+     "node_id": "ec7cc0b5-3250-42d6-8bd3-3508ed7eb20e",
+     "role": "assistant",
+     "ts": "2026-11-16T10:08:48Z"
+    },
+    {
+     "node_id": "bbb21d8f-88d9-490a-b92a-90e2962b5c13",
+     "role": "user",
+     "ts": "2026-11-16T10:12:08Z"
+    },
+    {
+     "node_id": "4bf36aa0-8d42-4f37-8d82-15d09d110b16",
+     "role": "assistant",
+     "ts": "2026-11-16T10:12:20Z"
+    },
+    {
+     "node_id": "bbb21039-ab91-4dcc-a260-a8bba3f8ac2f",
+     "role": "user",
+     "ts": "2026-11-16T10:13:42Z"
+    },
+    {
+     "node_id": "43258c67-3f58-4a59-b411-3847143ad589",
+     "role": "assistant",
+     "ts": "2026-11-16T10:13:52Z"
+    },
+    {
+     "node_id": "bbb21555-38a6-40f3-a4b8-bb0fec1b4527",
+     "role": "user",
+     "ts": "2026-11-16T10:15:01Z"
+    },
+    {
+     "node_id": "774be1a3-8a76-4688-b62a-a2eb231980e7",
+     "role": "assistant",
+     "ts": "2026-11-16T10:15:11Z"
+    },
+    {
+     "node_id": "bbb21d35-039d-4ef3-afe0-e8b24d6857b9",
+     "role": "user",
+     "ts": "2026-11-16T10:16:55Z"
+    },
+    {
+     "node_id": "2869aef5-2089-4d94-bd6c-8e61d390f04f",
+     "role": "assistant",
+     "ts": "2026-11-16T10:18:06Z"
+    },
+    {
+     "node_id": "bbb21d4e-67f8-4c6c-8d01-ce83a13df630",
+     "role": "user",
+     "ts": "2026-11-16T10:19:25Z"
+    },
+    {
+     "node_id": "872bb4f0-78ea-4b1e-b964-9d348da57ee1",
+     "role": "assistant",
+     "ts": "2026-11-16T10:20:05Z"
+    },
+    {
+     "node_id": "bbb21e16-d3ef-4396-8e63-bd4cbf3e05f0",
+     "role": "user",
+     "ts": "2026-11-16T10:22:48Z"
+    },
+    {
+     "node_id": "a5c8b63c-c396-4fe3-9273-da2864b08e04",
+     "role": "assistant",
+     "ts": "2026-11-16T10:22:59Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2088,
+   "conversation_id": "6afad9f5-aa4c-83e8-aca5-b47d288ed316",
+   "title": "Monthly Heater Cost (3)",
+   "nodes": [
+    {
+     "node_id": "a5c8b63c-c396-4fe3-9273-da2864b08e04",
+     "role": "assistant",
+     "ts": "2026-11-16T10:22:59Z"
+    },
+    {
+     "node_id": "bbb21ad2-00e0-4e83-a288-6421293a9557",
+     "role": "user",
+     "ts": "2026-11-16T10:25:54Z"
+    },
+    {
+     "node_id": "94fa3de8-6873-4561-9255-7e396c666022",
+     "role": "assistant",
+     "ts": "2026-11-16T10:26:03Z"
+    },
+    {
+     "node_id": "bbb21f2b-8be4-4a6d-a7c8-a6fc81d040c3",
+     "role": "user",
+     "ts": "2026-11-16T10:27:26Z"
+    },
+    {
+     "node_id": "e3604b94-4fbe-4cd0-91da-38712c26e92c",
+     "role": "assistant",
+     "ts": "2026-11-16T10:27:35Z"
+    },
+    {
+     "node_id": "bbb21f57-4aa2-46bc-982f-4acd98d55b97",
+     "role": "user",
+     "ts": "2026-11-16T10:28:33Z"
+    },
+    {
+     "node_id": "1a930d8e-5f95-40f2-8a4a-1a67907f9aaf",
+     "role": "assistant",
+     "ts": "2026-11-16T10:29:17Z"
+    },
+    {
+     "node_id": "bbb21b94-3684-4393-b393-b54f52b0055e",
+     "role": "user",
+     "ts": "2026-11-16T10:30:21Z"
+    },
+    {
+     "node_id": "37543bfe-b08a-4456-a455-a0c1171766d2",
+     "role": "assistant",
+     "ts": "2026-11-16T10:30:30Z"
+    },
+    {
+     "node_id": "bbb21a5b-d826-4cde-b4a2-99fad98ddcbf",
+     "role": "user",
+     "ts": "2026-11-16T10:31:34Z"
+    },
+    {
+     "node_id": "7e0b9afe-4f6f-4ed5-a9a3-495bfad75dec",
+     "role": "assistant",
+     "ts": "2026-11-16T10:31:43Z"
+    },
+    {
+     "node_id": "bbb21a06-25a4-4c4a-896a-be76539c9ad8",
+     "role": "user",
+     "ts": "2026-11-16T10:33:46Z"
+    },
+    {
+     "node_id": "9095c77a-1ae7-4a71-b4b2-73aa4d49c62b",
+     "role": "assistant",
+     "ts": "2026-11-16T10:33:57Z"
+    },
+    {
+     "node_id": "bbb21611-20a0-4640-abd8-2d201621c2c1",
+     "role": "user",
+     "ts": "2026-11-16T10:36:15Z"
+    },
+    {
+     "node_id": "2752cd8a-54d4-4173-9e4a-7c1b3ccbad69",
+     "role": "assistant",
+     "ts": "2026-11-16T10:36:32Z"
+    },
+    {
+     "node_id": "bbb21677-c417-435c-b807-b289f7bbd987",
+     "role": "user",
+     "ts": "2026-11-16T10:39:28Z"
+    },
+    {
+     "node_id": "aa2711d6-6810-4991-89b2-5eeaa96f0232",
+     "role": "assistant",
+     "ts": "2026-11-16T10:39:35Z"
+    },
+    {
+     "node_id": "bbb21622-ca9f-41d4-95be-4ca66e40f30d",
+     "role": "user",
+     "ts": "2026-11-16T10:41:43Z"
+    },
+    {
+     "node_id": "2b7a1d84-4116-4c45-8eda-5df471006674",
+     "role": "assistant",
+     "ts": "2026-11-16T10:41:55Z"
+    },
+    {
+     "node_id": "bbb21bf8-bff8-4290-a469-19fb4db5e5c5",
+     "role": "user",
+     "ts": "2026-11-16T10:42:39Z"
+    },
+    {
+     "node_id": "bbb21a26-37b5-483d-a399-7b2373710b53",
+     "role": "user",
+     "ts": "2026-11-16T10:42:48Z"
+    },
+    {
+     "node_id": "3bdf7cac-e2c0-4d02-92db-c1946360d986",
+     "role": "assistant",
+     "ts": "2026-11-16T10:45:20Z"
+    },
+    {
+     "node_id": "bbb21a07-e8af-47ad-a0ba-b4cf5b34b50f",
+     "role": "user",
+     "ts": "2026-11-16T10:49:45Z"
+    },
+    {
+     "node_id": "bbb21fcd-f331-4835-99d6-ee26c6fbfebe",
+     "role": "user",
+     "ts": "2026-11-16T10:49:56Z"
+    },
+    {
+     "node_id": "bbb21ba3-6a09-430b-9ae4-8fafcb599c79",
+     "role": "user",
+     "ts": "2026-11-16T10:50:09Z"
+    },
+    {
+     "node_id": "975c41d2-5828-491c-89da-05bfb13b0e8a",
+     "role": "assistant",
+     "ts": "2026-11-16T10:50:23Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2089,
+   "conversation_id": "6afae016-db30-83e8-af8a-237c940b5f9f",
+   "title": "Monthly Heater Cost (4)",
+   "nodes": [
+    {
+     "node_id": "975c41d2-5828-491c-89da-05bfb13b0e8a",
+     "role": "assistant",
+     "ts": "2026-11-16T10:50:23Z"
+    },
+    {
+     "node_id": "bbb213b3-359c-4ac1-9680-1b5e3f4ff098",
+     "role": "user",
+     "ts": "2026-11-16T10:52:44Z"
+    },
+    {
+     "node_id": "f91dc22d-1636-4367-b694-3dda3bedd927",
+     "role": "assistant",
+     "ts": "2026-11-16T10:53:01Z"
+    },
+    {
+     "node_id": "bbb21dab-8b88-4b7a-bb8e-87a898bdf958",
+     "role": "user",
+     "ts": "2026-11-16T10:53:32Z"
+    },
+    {
+     "node_id": "8cf362db-5e13-4f26-b088-25d81e6dd5de",
+     "role": "assistant",
+     "ts": "2026-11-16T10:53:33Z"
+    },
+    {
+     "node_id": "70c23734-4d35-441e-8b0c-1e30c4c88118",
+     "role": "assistant",
+     "ts": "2026-11-16T10:55:57Z"
+    },
+    {
+     "node_id": "bbb215d7-244a-463d-9877-4dcabca78884",
+     "role": "user",
+     "ts": "2026-11-16T10:55:57Z"
+    },
+    {
+     "node_id": "bbb21087-5dc6-43fe-bfde-b4c2696db357",
+     "role": "user",
+     "ts": "2026-11-16T10:57:42Z"
+    },
+    {
+     "node_id": "dc253630-3037-400a-a2cb-5ade785d0b2b",
+     "role": "assistant",
+     "ts": "2026-11-16T10:58:03Z"
+    },
+    {
+     "node_id": "bbb21ac3-6cab-4a91-a35f-1ad48ebccd81",
+     "role": "user",
+     "ts": "2026-11-16T10:58:48Z"
+    },
+    {
+     "node_id": "e3f51c40-886b-402a-a07f-288cd9058327",
+     "role": "assistant",
+     "ts": "2026-11-16T10:58:49Z"
+    },
+    {
+     "node_id": "bbb216bf-81c3-4591-b2a4-29074d3e24f5",
+     "role": "user",
+     "ts": "2026-11-16T11:01:24Z"
+    },
+    {
+     "node_id": "7dd8a584-3af6-4152-a162-dc44e213865e",
+     "role": "assistant",
+     "ts": "2026-11-16T11:01:25Z"
+    },
+    {
+     "node_id": "2f2a23b7-39ab-4b8b-a346-cfbe9ccb763d",
+     "role": "assistant",
+     "ts": "2026-11-16T11:02:13Z"
+    },
+    {
+     "node_id": "bbb21765-8da8-4681-b41d-a1e3d0e8ea32",
+     "role": "user",
+     "ts": "2026-11-16T11:02:13Z"
+    },
+    {
+     "node_id": "bbb21718-12cb-428a-aebc-fa61bfd0f783",
+     "role": "user",
+     "ts": "2026-11-16T11:03:14Z"
+    },
+    {
+     "node_id": "07617d5d-07d2-4f87-b946-3daf7393fa42",
+     "role": "assistant",
+     "ts": "2026-11-16T11:03:15Z"
+    },
+    {
+     "node_id": "bbb21577-1769-46dd-aebd-93f96185d114",
+     "role": "user",
+     "ts": "2026-11-16T11:03:39Z"
+    },
+    {
+     "node_id": "c3801f62-e482-4113-b48e-b5f44dbc13d4",
+     "role": "assistant",
+     "ts": "2026-11-16T11:03:42Z"
+    },
+    {
+     "node_id": "bbb21191-7369-496c-a011-65a489a26402",
+     "role": "user",
+     "ts": "2026-11-16T11:04:34Z"
+    },
+    {
+     "node_id": "0ae30079-775c-434a-9364-3b454f6449b2",
+     "role": "assistant",
+     "ts": "2026-11-16T11:04:36Z"
+    },
+    {
+     "node_id": "bbb210e5-b694-4350-97fa-bb077a5eb806",
+     "role": "user",
+     "ts": "2026-11-16T11:06:53Z"
+    },
+    {
+     "node_id": "a44d0a69-953c-4445-a16a-98ddab5e47ec",
+     "role": "assistant",
+     "ts": "2026-11-16T11:07:05Z"
+    },
+    {
+     "node_id": "bbb21d80-52ca-4410-90d6-d62c26442ad8",
+     "role": "user",
+     "ts": "2026-11-16T11:09:15Z"
+    },
+    {
+     "node_id": "97677f2c-8545-4954-9f36-12d50ee9b517",
+     "role": "assistant",
+     "ts": "2026-11-16T11:09:16Z"
+    },
+    {
+     "node_id": "bbb21278-4654-4763-8d4f-c81ff40f5a93",
+     "role": "user",
+     "ts": "2026-11-16T11:11:59Z"
+    },
+    {
+     "node_id": "54003ab0-32be-42e6-9e5c-51db7de99b23",
+     "role": "assistant",
+     "ts": "2026-11-16T11:12:00Z"
+    },
+    {
+     "node_id": "bbb214a2-e40e-4bf0-ae9b-acb9c265e945",
+     "role": "user",
+     "ts": "2026-11-16T11:13:14Z"
+    },
+    {
+     "node_id": "c5b012d7-1408-4def-b950-b1173f5ab40e",
+     "role": "assistant",
+     "ts": "2026-11-16T11:13:16Z"
+    },
+    {
+     "node_id": "a9d1899b-19bc-47cc-8f1a-687028593435",
+     "role": "assistant",
+     "ts": "2026-11-16T11:16:49Z"
+    },
+    {
+     "node_id": "bbb210de-c0c3-4cc7-99b6-f42dc73a972a",
+     "role": "user",
+     "ts": "2026-11-16T11:16:49Z"
+    },
+    {
+     "node_id": "bbb21f10-aa94-4fcb-b0eb-773a857e06d2",
+     "role": "user",
+     "ts": "2026-11-16T11:18:50Z"
+    },
+    {
+     "node_id": "21e93e4f-8bf5-4a29-af55-5f9e769d8adf",
+     "role": "assistant",
+     "ts": "2026-11-16T11:18:51Z"
+    },
+    {
+     "node_id": "bbb21158-480f-4a91-b25c-99e9c0ab0860",
+     "role": "user",
+     "ts": "2026-11-16T11:20:31Z"
+    },
+    {
+     "node_id": "60cc10bb-6617-4c99-a684-0d9705a29083",
+     "role": "assistant",
+     "ts": "2026-11-16T11:20:34Z"
+    },
+    {
+     "node_id": "bbb21972-9d76-4c52-8120-4e5a4860b083",
+     "role": "user",
+     "ts": "2026-11-16T11:21:57Z"
+    },
+    {
+     "node_id": "dccca1f9-5c97-4e7f-8e36-4c2aad89608b",
+     "role": "assistant",
+     "ts": "2026-11-16T11:21:58Z"
+    },
+    {
+     "node_id": "bbb215b5-f386-4c08-aeb0-112736a7b64c",
+     "role": "user",
+     "ts": "2026-11-16T11:23:59Z"
+    },
+    {
+     "node_id": "44da379e-8885-4cfc-a2a6-c57ff51ee162",
+     "role": "assistant",
+     "ts": "2026-11-16T11:24:00Z"
+    },
+    {
+     "node_id": "bbb21017-1c87-470e-b7f2-de88b309fc50",
+     "role": "user",
+     "ts": "2026-11-16T11:26:03Z"
+    },
+    {
+     "node_id": "63b28c1a-5d2a-4e01-8dd7-6e692ce03adb",
+     "role": "assistant",
+     "ts": "2026-11-16T11:26:04Z"
+    },
+    {
+     "node_id": "bbb2178f-5ac0-4ec3-8c88-ef41a15a90da",
+     "role": "user",
+     "ts": "2026-11-16T11:27:22Z"
+    },
+    {
+     "node_id": "26aa596d-9303-4b37-bdb8-98abb86c5cbd",
+     "role": "assistant",
+     "ts": "2026-11-16T11:27:23Z"
+    },
+    {
+     "node_id": "bbb212ba-0d77-4854-a666-edb546220990",
+     "role": "user",
+     "ts": "2026-11-16T11:28:37Z"
+    },
+    {
+     "node_id": "2e5f5156-e306-456e-89c7-c8f7a78aa175",
+     "role": "assistant",
+     "ts": "2026-11-16T11:28:39Z"
+    },
+    {
+     "node_id": "46398550-94ad-4fa3-8780-858c4c3ef4b3",
+     "role": "assistant",
+     "ts": "2026-11-16T11:32:27Z"
+    },
+    {
+     "node_id": "bbb21dcd-d88e-4df9-b4be-65f44f02f428",
+     "role": "user",
+     "ts": "2026-11-16T11:33:08Z"
+    },
+    {
+     "node_id": "5657e07f-8ac9-4d97-9c9e-d821f8015b19",
+     "role": "assistant",
+     "ts": "2026-11-16T11:33:55Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2090,
+   "conversation_id": "6afaeb3e-4f44-83e8-af37-1c78616cd2fe",
+   "title": "Monthly Heater Cost (5)",
+   "nodes": [
+    {
+     "node_id": "5657e07f-8ac9-4d97-9c9e-d821f8015b19",
+     "role": "assistant",
+     "ts": "2026-11-16T11:33:55Z"
+    },
+    {
+     "node_id": "bbb21f75-cb24-4ca4-a55d-0d42389ba583",
+     "role": "user",
+     "ts": "2026-11-16T11:40:06Z"
+    },
+    {
+     "node_id": "e36cf998-7475-4116-90da-b2698c69dd43",
+     "role": "assistant",
+     "ts": "2026-11-16T11:40:07Z"
+    },
+    {
+     "node_id": "bbb21d17-a1ae-4266-bc49-2b1edec6deb9",
+     "role": "user",
+     "ts": "2026-11-16T11:41:38Z"
+    },
+    {
+     "node_id": "a67e8aef-bc24-46f7-a432-2f970b6dec11",
+     "role": "assistant",
+     "ts": "2026-11-16T11:41:39Z"
+    },
+    {
+     "node_id": "bbb21e86-7898-4bdd-af3d-eefe22d3bfa9",
+     "role": "user",
+     "ts": "2026-11-16T11:42:39Z"
+    },
+    {
+     "node_id": "f686e371-1187-497e-b05f-13949f87ce56",
+     "role": "assistant",
+     "ts": "2026-11-16T11:42:40Z"
+    },
+    {
+     "node_id": "bbb217ea-007e-40f6-84c1-212dd6d38656",
+     "role": "user",
+     "ts": "2026-11-16T11:44:24Z"
+    },
+    {
+     "node_id": "d469e1e6-c1c6-4b40-a921-6fd05d206a5f",
+     "role": "assistant",
+     "ts": "2026-11-16T11:44:26Z"
+    },
+    {
+     "node_id": "bbb21753-a42d-4c00-8cc3-e2a3088aa754",
+     "role": "user",
+     "ts": "2026-11-16T11:45:31Z"
+    },
+    {
+     "node_id": "5eefaaf6-c136-4b7f-bb9b-7d41284e7bb4",
+     "role": "assistant",
+     "ts": "2026-11-16T11:45:33Z"
+    },
+    {
+     "node_id": "bbb219d0-04fe-4ffb-a65e-93d46e139757",
+     "role": "user",
+     "ts": "2026-11-16T11:46:49Z"
+    },
+    {
+     "node_id": "378daa53-b783-48d5-853a-5a1d8b18b3ec",
+     "role": "assistant",
+     "ts": "2026-11-16T11:46:50Z"
+    },
+    {
+     "node_id": "099a42d0-c77f-46f7-8b7e-cf4ea71fa707",
+     "role": "assistant",
+     "ts": "2026-11-16T11:48:14Z"
+    },
+    {
+     "node_id": "bbb21dfe-ed61-4722-b2a8-160faaa51c58",
+     "role": "user",
+     "ts": "2026-11-16T11:48:14Z"
+    },
+    {
+     "node_id": "bbb2165e-c1ab-482d-ad6f-b3e265db9d0f",
+     "role": "user",
+     "ts": "2026-11-16T11:53:41Z"
+    },
+    {
+     "node_id": "054387aa-449c-4dfd-947f-78e6b9a67b85",
+     "role": "assistant",
+     "ts": "2026-11-16T11:53:44Z"
+    },
+    {
+     "node_id": "bbb2114b-c21e-446f-be1a-bfd7b9d4c1a4",
+     "role": "user",
+     "ts": "2026-11-16T11:56:55Z"
+    },
+    {
+     "node_id": "859f1b4f-de65-4d32-8cd9-cd8170dcca63",
+     "role": "assistant",
+     "ts": "2026-11-16T11:57:00Z"
+    },
+    {
+     "node_id": "bbb216ab-1ac3-42b7-b900-ff6b6b902d30",
+     "role": "user",
+     "ts": "2026-11-16T12:01:01Z"
+    },
+    {
+     "node_id": "28abbdc5-e6b0-462b-a9ea-a8080f44b74b",
+     "role": "assistant",
+     "ts": "2026-11-16T12:01:02Z"
+    },
+    {
+     "node_id": "bbb21008-2287-4e89-b6d3-06e17b53cf64",
+     "role": "user",
+     "ts": "2026-11-16T12:08:09Z"
+    },
+    {
+     "node_id": "3bd83b63-27bd-4421-a070-912be538e27e",
+     "role": "assistant",
+     "ts": "2026-11-16T12:08:10Z"
+    },
+    {
+     "node_id": "bbb2124a-29c6-4d9a-91be-804f4dc8ec6d",
+     "role": "user",
+     "ts": "2026-11-16T12:10:09Z"
+    },
+    {
+     "node_id": "8c1a49db-0456-4e69-88ac-b452e4eac3c6",
+     "role": "assistant",
+     "ts": "2026-11-16T12:10:15Z"
+    },
+    {
+     "node_id": "bbb213fb-a520-44ff-8bdc-b82e2aed39a0",
+     "role": "user",
+     "ts": "2026-11-16T12:13:16Z"
+    },
+    {
+     "node_id": "5dba6d6d-0017-48bf-a943-69d460c4eb86",
+     "role": "assistant",
+     "ts": "2026-11-16T12:13:22Z"
+    },
+    {
+     "node_id": "bbb217ab-1897-42f5-b2ad-3e35ff68548d",
+     "role": "user",
+     "ts": "2026-11-16T12:15:53Z"
+    },
+    {
+     "node_id": "3b398ff2-a8e2-4ccf-9a46-e498bcd0866b",
+     "role": "assistant",
+     "ts": "2026-11-16T12:15:54Z"
+    },
+    {
+     "node_id": "bbb21c61-5375-4f50-ab52-85cb9a8aed3d",
+     "role": "user",
+     "ts": "2026-11-16T12:17:42Z"
+    },
+    {
+     "node_id": "b8d95706-8de4-477e-bd45-d7c207302018",
+     "role": "assistant",
+     "ts": "2026-11-16T12:17:43Z"
+    },
+    {
+     "node_id": "bbb21f76-3909-40d3-908e-51b6ad4106bb",
+     "role": "user",
+     "ts": "2026-11-16T12:19:19Z"
+    },
+    {
+     "node_id": "af434add-e283-4a45-a4b2-dbaa3796b52b",
+     "role": "assistant",
+     "ts": "2026-11-16T12:19:24Z"
+    },
+    {
+     "node_id": "bbb21700-6cfd-4524-ba83-e1b9f5e72b98",
+     "role": "user",
+     "ts": "2026-11-16T12:21:41Z"
+    },
+    {
+     "node_id": "a7c73730-15ea-421f-b2be-476801f9e9ac",
+     "role": "assistant",
+     "ts": "2026-11-16T12:21:42Z"
+    },
+    {
+     "node_id": "bbb21cb0-d06c-494c-a4f5-6618c5bd9597",
+     "role": "user",
+     "ts": "2026-11-16T12:23:09Z"
+    },
+    {
+     "node_id": "855e23c0-5ec8-4a7a-aeeb-dd5261faa9b9",
+     "role": "assistant",
+     "ts": "2026-11-16T12:23:10Z"
+    },
+    {
+     "node_id": "bbb21a27-24f2-4177-99cf-c134d551495f",
+     "role": "user",
+     "ts": "2026-11-16T12:23:48Z"
+    },
+    {
+     "node_id": "fb0ada89-7070-46c0-9d43-ed0d06797739",
+     "role": "assistant",
+     "ts": "2026-11-16T12:23:54Z"
+    },
+    {
+     "node_id": "bbb212cd-69cc-4999-8d8f-bd4fd401bf52",
+     "role": "user",
+     "ts": "2026-11-16T12:25:23Z"
+    },
+    {
+     "node_id": "e7dca8d6-d1fb-4c56-8108-edadafd4af3d",
+     "role": "assistant",
+     "ts": "2026-11-16T12:25:32Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2091,
+   "conversation_id": "6afaf683-0bc0-83e8-b91e-418f5c20b75d",
+   "title": "Monthly Heater Cost (6)",
+   "nodes": [
+    {
+     "node_id": "e7dca8d6-d1fb-4c56-8108-edadafd4af3d",
+     "role": "assistant",
+     "ts": "2026-11-16T12:25:32Z"
+    },
+    {
+     "node_id": "9e3600a8-e703-45f3-9c7b-7f05352aa527",
+     "role": "assistant",
+     "ts": "2026-11-16T12:26:58Z"
+    },
+    {
+     "node_id": "bbb21742-3dd8-4087-a0c6-730a69409020",
+     "role": "user",
+     "ts": "2026-11-16T12:26:58Z"
+    },
+    {
+     "node_id": "bbb21b24-1d8e-4fe0-b65f-9db04fa21cce",
+     "role": "user",
+     "ts": "2026-11-16T12:28:26Z"
+    },
+    {
+     "node_id": "6b05f0d2-da89-4742-a6c3-60aa740ba9d9",
+     "role": "assistant",
+     "ts": "2026-11-16T12:28:27Z"
+    },
+    {
+     "node_id": "bbb2119e-2270-4d0e-b1df-514fcfbaa526",
+     "role": "user",
+     "ts": "2026-11-16T12:29:44Z"
+    },
+    {
+     "node_id": "72c22cc9-094a-4095-8875-1766b0e8a34c",
+     "role": "assistant",
+     "ts": "2026-11-16T12:29:46Z"
+    },
+    {
+     "node_id": "bbb213f3-10ff-4f45-a4b8-22e0ecf73773",
+     "role": "user",
+     "ts": "2026-11-16T12:30:08Z"
+    },
+    {
+     "node_id": "a89d4ea2-e5aa-48e3-9d1d-b64d1f3d4510",
+     "role": "assistant",
+     "ts": "2026-11-16T12:30:10Z"
+    },
+    {
+     "node_id": "bbb21c03-440a-4754-a165-03372aa6835b",
+     "role": "user",
+     "ts": "2026-11-16T12:30:23Z"
+    },
+    {
+     "node_id": "26849941-3a6d-43ef-ae86-816cd89d315d",
+     "role": "assistant",
+     "ts": "2026-11-16T12:30:24Z"
+    },
+    {
+     "node_id": "bbb21e53-b1cd-4bc5-a61a-c30bb4ad6a28",
+     "role": "user",
+     "ts": "2026-11-16T12:31:05Z"
+    },
+    {
+     "node_id": "e7cf77a6-3c1c-46e6-a60e-ef6962e26978",
+     "role": "assistant",
+     "ts": "2026-11-16T12:31:06Z"
+    },
+    {
+     "node_id": "bbb21e8b-125e-4b4c-93d2-8df20e89a2a5",
+     "role": "user",
+     "ts": "2026-11-16T12:31:57Z"
+    },
+    {
+     "node_id": "be2af053-b5a8-45c5-a31e-2989e40692b3",
+     "role": "assistant",
+     "ts": "2026-11-16T12:31:58Z"
+    },
+    {
+     "node_id": "bbb216ca-d2aa-4c85-b8da-d7755ffbc04e",
+     "role": "user",
+     "ts": "2026-11-16T12:33:09Z"
+    },
+    {
+     "node_id": "3f51d2b0-1bd5-49c0-9c34-c6b27bf2d8ad",
+     "role": "assistant",
+     "ts": "2026-11-16T12:33:10Z"
+    },
+    {
+     "node_id": "bbb211f7-0140-45fc-b2ba-91e3c978b80c",
+     "role": "user",
+     "ts": "2026-11-16T12:34:19Z"
+    },
+    {
+     "node_id": "bbb21060-1d77-41f3-a1a0-ec0832fe5289",
+     "role": "user",
+     "ts": "2026-11-16T12:34:47Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2092,
+   "conversation_id": "6afb02c1-5234-83e8-9a39-84e3e2651cf5",
+   "title": "Rewrite Clearly",
+   "nodes": [
+    {
+     "node_id": "bbb21f49-934b-4b13-871c-48e5ade766a9",
+     "role": "user",
+     "ts": "2026-11-16T13:19:31Z"
+    },
+    {
+     "node_id": "b5e0812d-6309-4dd1-a01c-639a04b75a9b",
+     "role": "assistant",
+     "ts": "2026-11-16T13:19:33Z"
+    },
+    {
+     "node_id": "bbb21fe3-fdea-4d83-b922-666d931126c2",
+     "role": "user",
+     "ts": "2026-11-16T13:19:35Z"
+    },
+    {
+     "node_id": "ca6059be-0b8d-42cf-883f-222a77cd1360",
+     "role": "assistant",
+     "ts": "2026-11-16T13:19:36Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2093,
+   "conversation_id": "6afb0a29-50d4-83e8-bb6c-94db1778152f",
+   "title": "Ownership And Nationality Comparison",
+   "nodes": [
+    {
+     "node_id": "bbb21a19-9079-486a-b8c4-0747ee27195c",
+     "role": "user",
+     "ts": "2026-11-16T13:51:04Z"
+    },
+    {
+     "node_id": "d56009c1-5186-46f0-b1d4-8144ac3def38",
+     "role": "assistant",
+     "ts": "2026-11-16T13:51:13Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2094,
+   "conversation_id": "6afb3df2-a58c-83e8-96d4-a2a8e1e8b909",
+   "title": "Monitor first external bounty verification",
+   "nodes": [
+    {
+     "node_id": "0f2a2afd-7771-4b2d-9a9c-5563fe97bfd2",
+     "role": "assistant",
+     "ts": "2026-11-16T17:31:12Z"
+    }
+   ]
+  }
+ ]
+}

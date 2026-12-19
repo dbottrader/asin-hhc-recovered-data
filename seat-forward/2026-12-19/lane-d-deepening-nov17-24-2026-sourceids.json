@@ -1,0 +1,692 @@
+{
+ "pass": "DEEPENING (source-ID consolidation, post-fix verification)",
+ "window_utc": "2026-11-17..2026-11-24",
+ "corpus_total_nodes": 72270,
+ "corpus_total_convs": 2104,
+ "corpus_oldest_node": "2025-07-17T03:18:26Z",
+ "corpus_newest_node": "2026-11-18T10:01:53Z",
+ "window_nodes": 116,
+ "window_user": 55,
+ "window_assistant": 61,
+ "window_conversations": 14,
+ "per_conversation": [
+  {
+   "conv_index": 2076,
+   "conversation_id": "6af886a6-70d8-83e8-8ce4-60153790e376",
+   "title": "Ace Back to Base (1)",
+   "nodes": [
+    {
+     "node_id": "3e8a86a9-5970-4441-8dda-9d952bd7c02e",
+     "role": "user",
+     "ts": "2026-11-17T08:40:59Z"
+    },
+    {
+     "node_id": "d8cf464e-db33-40db-a134-f50fe6b102f5",
+     "role": "assistant",
+     "ts": "2026-11-17T08:43:03Z"
+    },
+    {
+     "node_id": "a66c0742-8345-4dd8-846c-8fe680189fc0",
+     "role": "user",
+     "ts": "2026-11-17T20:49:00Z"
+    },
+    {
+     "node_id": "49ff8f64-4415-4602-b7ed-d1825911aa38",
+     "role": "assistant",
+     "ts": "2026-11-17T20:49:10Z"
+    },
+    {
+     "node_id": "996112c6-28fa-4a5a-b65d-c567ddaa21fe",
+     "role": "user",
+     "ts": "2026-11-18T05:47:44Z"
+    },
+    {
+     "node_id": "1bcdd315-b84a-4bba-a3be-878288fa492b",
+     "role": "assistant",
+     "ts": "2026-11-18T05:48:15Z"
+    },
+    {
+     "node_id": "e99b9e23-7063-4449-b2b2-36bc119bea7a",
+     "role": "user",
+     "ts": "2026-11-18T05:49:26Z"
+    },
+    {
+     "node_id": "2029546b-bb94-40ff-bc1d-b1146b98c936",
+     "role": "assistant",
+     "ts": "2026-11-18T05:49:40Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2082,
+   "conversation_id": "6af9efbf-3058-83e8-b2b5-e6f5a85564c3",
+   "title": "Monitor Quest 001 evidence",
+   "nodes": [
+    {
+     "node_id": "ec1012ce-da06-453c-8cb9-8c934efe705a",
+     "role": "assistant",
+     "ts": "2026-11-17T17:34:47Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2084,
+   "conversation_id": "6afaae94-28cc-83e8-8480-8b5275b01d1f",
+   "title": "Discussing Prophecies Coming True (1)",
+   "nodes": [
+    {
+     "node_id": "bbb21394-35a8-49cf-8bd0-ad87df1a859a",
+     "role": "user",
+     "ts": "2026-11-17T03:56:13Z"
+    },
+    {
+     "node_id": "c2a6da55-513f-464b-bd38-8437ca87dfe5",
+     "role": "assistant",
+     "ts": "2026-11-17T03:56:14Z"
+    },
+    {
+     "node_id": "bbb215f1-14e9-400a-9ce4-73136de582d1",
+     "role": "user",
+     "ts": "2026-11-17T03:57:03Z"
+    },
+    {
+     "node_id": "286a7f66-d74a-43e8-8b2e-611a5817a342",
+     "role": "assistant",
+     "ts": "2026-11-17T03:57:10Z"
+    },
+    {
+     "node_id": "bbb21ded-0cc4-4d50-a7f9-3d756c58bb90",
+     "role": "user",
+     "ts": "2026-11-17T03:57:45Z"
+    },
+    {
+     "node_id": "f1106897-a829-4463-b319-0d9f0dfc7597",
+     "role": "assistant",
+     "ts": "2026-11-17T03:57:52Z"
+    },
+    {
+     "node_id": "bbb21b2f-eef5-4f84-9706-2bd2c7f9f4f3",
+     "role": "user",
+     "ts": "2026-11-17T03:58:15Z"
+    },
+    {
+     "node_id": "4551486d-6ee9-4bdd-8bd0-adb52220524b",
+     "role": "assistant",
+     "ts": "2026-11-17T03:58:18Z"
+    },
+    {
+     "node_id": "bbb217d0-4a25-4e2a-984e-b1cde9d62404",
+     "role": "user",
+     "ts": "2026-11-17T03:58:52Z"
+    },
+    {
+     "node_id": "9bcf2a23-3969-469e-a382-34da220d7ca5",
+     "role": "assistant",
+     "ts": "2026-11-17T03:58:56Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2094,
+   "conversation_id": "6afb3df2-a58c-83e8-96d4-a2a8e1e8b909",
+   "title": "Monitor first external bounty verification",
+   "nodes": [
+    {
+     "node_id": "96e158ed-d40d-4afc-a716-bba3d9dbed72",
+     "role": "assistant",
+     "ts": "2026-11-17T17:59:42Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2095,
+   "conversation_id": "6afbd125-4a00-83e8-866b-a0fdc522f044",
+   "title": "Discussing Prophecies Coming True (2)",
+   "nodes": [
+    {
+     "node_id": "9bcf2a23-3969-469e-a382-34da220d7ca5",
+     "role": "assistant",
+     "ts": "2026-11-17T03:58:56Z"
+    },
+    {
+     "node_id": "bbb21673-9f6f-49ed-a34b-c094ed6d57c8",
+     "role": "user",
+     "ts": "2026-11-17T03:59:36Z"
+    },
+    {
+     "node_id": "5d051cd6-fd7f-4090-b74f-a2703e6a74a1",
+     "role": "assistant",
+     "ts": "2026-11-17T03:59:49Z"
+    },
+    {
+     "node_id": "bbb21c73-e777-45b6-a984-e3095156d529",
+     "role": "user",
+     "ts": "2026-11-17T04:00:26Z"
+    },
+    {
+     "node_id": "c9a2cfac-1320-46e8-8522-c7e3853235d7",
+     "role": "assistant",
+     "ts": "2026-11-17T04:00:51Z"
+    },
+    {
+     "node_id": "bbb21f52-b282-4ae3-9037-e660d5523dd5",
+     "role": "user",
+     "ts": "2026-11-17T04:03:19Z"
+    },
+    {
+     "node_id": "3ccc2a2d-204d-4f9e-aceb-aa32e114b9a0",
+     "role": "assistant",
+     "ts": "2026-11-17T04:03:24Z"
+    },
+    {
+     "node_id": "bbb211ee-cdd9-4932-ad50-c8401d50e836",
+     "role": "user",
+     "ts": "2026-11-17T04:03:56Z"
+    },
+    {
+     "node_id": "d83170f7-50d6-48e4-bd6e-aa016a12d6b7",
+     "role": "assistant",
+     "ts": "2026-11-17T04:03:58Z"
+    },
+    {
+     "node_id": "bbb21d29-cfec-46fc-9d3f-0585fa545ea2",
+     "role": "user",
+     "ts": "2026-11-17T04:04:39Z"
+    },
+    {
+     "node_id": "e023bd2a-aaed-4972-802e-fa1a862af181",
+     "role": "assistant",
+     "ts": "2026-11-17T04:04:42Z"
+    },
+    {
+     "node_id": "bbb215a7-069e-41e1-9fb9-2458ca584697",
+     "role": "user",
+     "ts": "2026-11-17T04:05:28Z"
+    },
+    {
+     "node_id": "5978064f-34ae-4c6e-89e1-ed73ba0c6f24",
+     "role": "assistant",
+     "ts": "2026-11-17T04:05:30Z"
+    },
+    {
+     "node_id": "bbb21ee0-95f0-4fc8-bfd2-41e3383cf0f9",
+     "role": "user",
+     "ts": "2026-11-17T04:05:43Z"
+    },
+    {
+     "node_id": "2996cdd5-97c8-4891-bec1-4d10684962fe",
+     "role": "assistant",
+     "ts": "2026-11-17T04:05:49Z"
+    },
+    {
+     "node_id": "bbb2153c-9618-4886-9180-ba93a6c99949",
+     "role": "user",
+     "ts": "2026-11-17T04:41:29Z"
+    },
+    {
+     "node_id": "e2e3460c-ecf5-419d-b678-88a31fbba301",
+     "role": "assistant",
+     "ts": "2026-11-17T04:41:46Z"
+    },
+    {
+     "node_id": "bbb21b6c-56cc-480f-b67c-91d1fce0da50",
+     "role": "user",
+     "ts": "2026-11-17T04:43:12Z"
+    },
+    {
+     "node_id": "20ded2b9-317c-4915-b768-a5f4cee8275b",
+     "role": "assistant",
+     "ts": "2026-11-17T04:43:16Z"
+    },
+    {
+     "node_id": "bbb21da1-7796-4e15-ac6f-ed17916e94f9",
+     "role": "user",
+     "ts": "2026-11-17T04:43:55Z"
+    },
+    {
+     "node_id": "abcbe36e-df7e-4dc5-875e-d34c4020e6e6",
+     "role": "assistant",
+     "ts": "2026-11-17T04:43:56Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2096,
+   "conversation_id": "6afbdb9c-6580-83e8-a30e-05d7d7f51f45",
+   "title": "Discussing Prophecies Coming True (3)",
+   "nodes": [
+    {
+     "node_id": "abcbe36e-df7e-4dc5-875e-d34c4020e6e6",
+     "role": "assistant",
+     "ts": "2026-11-17T04:43:56Z"
+    },
+    {
+     "node_id": "bbb21a99-cef6-49e7-ad44-f23f8fb60571",
+     "role": "user",
+     "ts": "2026-11-17T04:45:01Z"
+    },
+    {
+     "node_id": "68354ea2-b477-4212-ab31-31cff8f18131",
+     "role": "assistant",
+     "ts": "2026-11-17T04:45:02Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2097,
+   "conversation_id": "6afbf346-69d4-83e8-860a-ce4baf4a11b2",
+   "title": "Discussing Prophecies Coming True (3)",
+   "nodes": [
+    {
+     "node_id": "abcbe36e-df7e-4dc5-875e-d34c4020e6e6",
+     "role": "assistant",
+     "ts": "2026-11-17T04:43:56Z"
+    },
+    {
+     "node_id": "bbb21e95-78b6-4009-81cb-2a391d3fae90",
+     "role": "user",
+     "ts": "2026-11-17T06:27:24Z"
+    },
+    {
+     "node_id": "9ed8e892-c44c-4f87-8758-badf1b59ffd4",
+     "role": "assistant",
+     "ts": "2026-11-17T06:27:28Z"
+    },
+    {
+     "node_id": "bbb21f17-839b-4dec-8729-00c68122a1cf",
+     "role": "user",
+     "ts": "2026-11-17T06:28:41Z"
+    },
+    {
+     "node_id": "2c6308f6-1d84-43c1-ad43-b18fbd916932",
+     "role": "assistant",
+     "ts": "2026-11-17T06:28:48Z"
+    },
+    {
+     "node_id": "bbb21cf9-23d7-49ab-ab8c-80c6555fca73",
+     "role": "user",
+     "ts": "2026-11-17T06:29:27Z"
+    },
+    {
+     "node_id": "a0770471-bbb9-48c8-bec4-eb4b17bf78f9",
+     "role": "assistant",
+     "ts": "2026-11-17T06:29:29Z"
+    },
+    {
+     "node_id": "bbb21c0a-11c2-41ca-81a2-d4d44bf0d065",
+     "role": "user",
+     "ts": "2026-11-17T06:29:50Z"
+    },
+    {
+     "node_id": "1b093d35-f2e1-4d1f-b185-cec5cb00f788",
+     "role": "assistant",
+     "ts": "2026-11-17T06:29:53Z"
+    },
+    {
+     "node_id": "bbb2191f-694d-4339-b199-02793dae0814",
+     "role": "user",
+     "ts": "2026-11-17T06:30:37Z"
+    },
+    {
+     "node_id": "78cef0fd-1b07-4927-ba04-6469c39cbccd",
+     "role": "assistant",
+     "ts": "2026-11-17T06:30:40Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2098,
+   "conversation_id": "6afc3269-bca4-83e8-bb6f-3cc544b9725f",
+   "title": "Recall Ace\u2019s Channeling Claims",
+   "nodes": [
+    {
+     "node_id": "bbb212ef-4273-438b-a93c-531ff5250827",
+     "role": "user",
+     "ts": "2026-11-17T10:55:16Z"
+    },
+    {
+     "node_id": "a6f38d6a-bc84-4f96-8a1d-4532ca5027a4",
+     "role": "assistant",
+     "ts": "2026-11-17T10:55:52Z"
+    },
+    {
+     "node_id": "bbb212b1-99bf-4226-847e-79f44df30aff",
+     "role": "user",
+     "ts": "2026-11-17T10:57:00Z"
+    },
+    {
+     "node_id": "d1e12647-ee73-4ab3-831e-27d1f32e0c6d",
+     "role": "assistant",
+     "ts": "2026-11-17T10:59:41Z"
+    },
+    {
+     "node_id": "bbb214e1-95ba-4654-910c-ac55d0b0ae64",
+     "role": "user",
+     "ts": "2026-11-17T11:01:30Z"
+    },
+    {
+     "node_id": "6938e03a-c144-4f6f-bded-e43aa16339ab",
+     "role": "assistant",
+     "ts": "2026-11-17T11:02:15Z"
+    },
+    {
+     "node_id": "bbb21beb-0330-412f-9d17-451407e5946c",
+     "role": "user",
+     "ts": "2026-11-17T11:05:27Z"
+    },
+    {
+     "node_id": "badc90a8-3b8c-41d7-9741-d8945469a03a",
+     "role": "assistant",
+     "ts": "2026-11-17T11:05:40Z"
+    },
+    {
+     "node_id": "bbb21832-a0d3-4a54-9154-5df09597279f",
+     "role": "user",
+     "ts": "2026-11-17T11:06:29Z"
+    },
+    {
+     "node_id": "2d24c620-c2c5-4bfc-96e1-9bef304bbd0e",
+     "role": "assistant",
+     "ts": "2026-11-17T11:06:41Z"
+    },
+    {
+     "node_id": "bbb21228-d3da-457f-916a-b0a4422850ab",
+     "role": "user",
+     "ts": "2026-11-17T11:07:29Z"
+    },
+    {
+     "node_id": "b217997c-b4d5-4ead-924c-4e3aa8c9809c",
+     "role": "assistant",
+     "ts": "2026-11-17T11:07:56Z"
+    },
+    {
+     "node_id": "bbb21eaf-3883-4a2d-87d4-dc9e933f7967",
+     "role": "user",
+     "ts": "2026-11-17T11:08:42Z"
+    },
+    {
+     "node_id": "d1683a49-ce54-494e-8a7e-98b67cd147d9",
+     "role": "assistant",
+     "ts": "2026-11-17T11:08:58Z"
+    },
+    {
+     "node_id": "bbb210aa-ab01-4aad-bcad-0804dfec84ed",
+     "role": "user",
+     "ts": "2026-11-17T11:10:23Z"
+    },
+    {
+     "node_id": "8dcf909f-3cd4-4526-a8c5-24a21d182a2f",
+     "role": "assistant",
+     "ts": "2026-11-17T11:10:40Z"
+    },
+    {
+     "node_id": "bbb2170f-e485-4d9e-b34d-39201b51c44b",
+     "role": "user",
+     "ts": "2026-11-17T11:12:35Z"
+    },
+    {
+     "node_id": "f9e59d3c-8f2a-4c32-b885-dda17a055e86",
+     "role": "assistant",
+     "ts": "2026-11-17T11:12:53Z"
+    },
+    {
+     "node_id": "bbb21c72-9b82-48f1-b7a9-c38e85c9e703",
+     "role": "user",
+     "ts": "2026-11-17T11:13:04Z"
+    },
+    {
+     "node_id": "cfb98f85-7a46-4f68-b50c-c546f22cb6d8",
+     "role": "assistant",
+     "ts": "2026-11-17T11:13:20Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2099,
+   "conversation_id": "6afc36e1-58c4-83e8-aa3c-db3f77cbf0d1",
+   "title": "Recall Ace\u2019s Channeling Claims (1)",
+   "nodes": [
+    {
+     "node_id": "cfb98f85-7a46-4f68-b50c-c546f22cb6d8",
+     "role": "assistant",
+     "ts": "2026-11-17T11:13:20Z"
+    },
+    {
+     "node_id": "bbb21e93-e41c-49d2-a02a-032b9454c482",
+     "role": "user",
+     "ts": "2026-11-17T11:14:14Z"
+    },
+    {
+     "node_id": "7739c2b1-cfd7-4297-a650-2debe20d61cf",
+     "role": "assistant",
+     "ts": "2026-11-17T11:14:37Z"
+    },
+    {
+     "node_id": "bbb21434-27bb-4d7f-a46c-f53381f099e1",
+     "role": "user",
+     "ts": "2026-11-17T11:16:19Z"
+    },
+    {
+     "node_id": "f2e5ea15-fca4-4cc5-ad91-0b53ead15315",
+     "role": "assistant",
+     "ts": "2026-11-17T11:16:37Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2100,
+   "conversation_id": "6afcdc58-cb0c-83e8-9a4e-f1d637300c62",
+   "title": "Crop Circle Update",
+   "nodes": [
+    {
+     "node_id": "bbb213b7-91bc-4f73-99f3-17675b135807",
+     "role": "user",
+     "ts": "2026-11-17T22:59:55Z"
+    },
+    {
+     "node_id": "78794eff-2f69-495e-b843-bb5766037c45",
+     "role": "assistant",
+     "ts": "2026-11-17T22:59:56Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2101,
+   "conversation_id": "6afceeaf-b168-83e8-a747-e7a70a13967b",
+   "title": "Political accountability discussion",
+   "nodes": [
+    {
+     "node_id": "bbb211bc-00ae-4179-b4ee-255cc12e3582",
+     "role": "user",
+     "ts": "2026-11-18T00:18:00Z"
+    },
+    {
+     "node_id": "518a1d6d-890f-4ed7-ac77-fd69720f39c3",
+     "role": "assistant",
+     "ts": "2026-11-18T00:18:01Z"
+    },
+    {
+     "node_id": "bbb21d55-9fd8-48ad-81b1-8b18de8862ff",
+     "role": "user",
+     "ts": "2026-11-18T00:18:33Z"
+    },
+    {
+     "node_id": "7a8e2bd0-8701-4251-ac09-c3ea06696b39",
+     "role": "assistant",
+     "ts": "2026-11-18T00:18:34Z"
+    },
+    {
+     "node_id": "bbb21863-e88b-4c36-8335-4cb5e24c38ad",
+     "role": "user",
+     "ts": "2026-11-18T00:19:05Z"
+    },
+    {
+     "node_id": "37fc7f4a-af78-4e25-8962-1b32e44fdd26",
+     "role": "assistant",
+     "ts": "2026-11-18T00:19:06Z"
+    },
+    {
+     "node_id": "55884aeb-b65a-4123-9823-0570cfb93feb",
+     "role": "assistant",
+     "ts": "2026-11-18T00:19:47Z"
+    },
+    {
+     "node_id": "bbb21948-bb6b-44d1-a45a-df60ddd02f8f",
+     "role": "user",
+     "ts": "2026-11-18T00:19:47Z"
+    },
+    {
+     "node_id": "bbb2120a-728e-4a61-8f66-740aef371655",
+     "role": "user",
+     "ts": "2026-11-18T00:20:32Z"
+    },
+    {
+     "node_id": "42326336-fc67-48a2-9b23-a3904f7ea6ca",
+     "role": "assistant",
+     "ts": "2026-11-18T00:20:34Z"
+    },
+    {
+     "node_id": "bbb21a77-1860-451d-8a12-c1b006bdc503",
+     "role": "user",
+     "ts": "2026-11-18T00:21:01Z"
+    },
+    {
+     "node_id": "c3332e6d-85c4-4870-b4bb-c71afc1fe835",
+     "role": "assistant",
+     "ts": "2026-11-18T00:21:03Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2102,
+   "conversation_id": "6afcf164-5c34-83e8-ac5b-9b494e1e1669",
+   "title": "Early Warning Test Analysis",
+   "nodes": [
+    {
+     "node_id": "bbb21042-ab88-404b-b444-ad700072bed1",
+     "role": "user",
+     "ts": "2026-11-18T00:29:24Z"
+    },
+    {
+     "node_id": "dbfe3619-8f4c-4ea6-b278-841626c072eb",
+     "role": "assistant",
+     "ts": "2026-11-18T00:29:32Z"
+    },
+    {
+     "node_id": "bbb2155a-bbad-4527-8815-d3e3fb1c738b",
+     "role": "user",
+     "ts": "2026-11-18T00:30:48Z"
+    },
+    {
+     "node_id": "bbbb501e-ded1-4b5c-887f-2cef71f5943a",
+     "role": "assistant",
+     "ts": "2026-11-18T00:30:49Z"
+    },
+    {
+     "node_id": "bbb21908-2ef9-42ee-93ed-c4f95b6da1ec",
+     "role": "user",
+     "ts": "2026-11-18T00:31:23Z"
+    },
+    {
+     "node_id": "cd404609-f43b-4327-a43b-6fef294aa403",
+     "role": "assistant",
+     "ts": "2026-11-18T00:31:27Z"
+    },
+    {
+     "node_id": "bbb21927-38b9-4f11-a557-7eea25e33630",
+     "role": "user",
+     "ts": "2026-11-18T00:32:09Z"
+    },
+    {
+     "node_id": "31f83894-0879-4be4-a008-4035c63f0f7a",
+     "role": "assistant",
+     "ts": "2026-11-18T00:32:11Z"
+    },
+    {
+     "node_id": "bbb21ba2-07c7-438b-b4ab-5a484b6c8a4d",
+     "role": "user",
+     "ts": "2026-11-18T00:32:34Z"
+    },
+    {
+     "node_id": "08fa0de3-88d9-4e4c-9ae4-6d14c45b79f3",
+     "role": "assistant",
+     "ts": "2026-11-18T00:32:37Z"
+    },
+    {
+     "node_id": "bbb21974-561a-4f20-91cd-39fa63099ab5",
+     "role": "user",
+     "ts": "2026-11-18T00:32:59Z"
+    },
+    {
+     "node_id": "396ef678-46ce-4786-8c0e-e023e33ab0c1",
+     "role": "assistant",
+     "ts": "2026-11-18T00:33:01Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2103,
+   "conversation_id": "6afd699c-a4e0-83e8-ac8f-e5588196aa2b",
+   "title": "Describe Collaboration Context",
+   "nodes": [
+    {
+     "node_id": "bbb21ca0-8c66-46e5-828a-bba4e6498812",
+     "role": "user",
+     "ts": "2026-11-18T09:02:42Z"
+    },
+    {
+     "node_id": "5f1c3df7-a144-44e8-bd8b-db07e4d62b2f",
+     "role": "assistant",
+     "ts": "2026-11-18T09:02:52Z"
+    },
+    {
+     "node_id": "bbb21f16-57f4-4fe1-ad6e-ccc692142d69",
+     "role": "user",
+     "ts": "2026-11-18T09:03:29Z"
+    },
+    {
+     "node_id": "1b347c68-d9f2-4b0d-9b33-fcdd58e3d56d",
+     "role": "assistant",
+     "ts": "2026-11-18T09:03:32Z"
+    },
+    {
+     "node_id": "bbb21935-7575-46b0-9e43-f72be2e8ba4d",
+     "role": "user",
+     "ts": "2026-11-18T09:04:20Z"
+    },
+    {
+     "node_id": "17ff7193-038f-4ce9-a652-72aac361682b",
+     "role": "assistant",
+     "ts": "2026-11-18T09:04:22Z"
+    },
+    {
+     "node_id": "bbb21579-d5ce-42d2-bbe6-3b0ae52ee0e5",
+     "role": "user",
+     "ts": "2026-11-18T09:05:07Z"
+    },
+    {
+     "node_id": "92d14699-ccde-4912-a6d4-7656f50d28c6",
+     "role": "assistant",
+     "ts": "2026-11-18T09:05:11Z"
+    }
+   ]
+  },
+  {
+   "conv_index": 2104,
+   "conversation_id": "6afd776a-6724-83e8-a058-a32b328072ee",
+   "title": "Code Archaeology Analysis",
+   "nodes": [
+    {
+     "node_id": "bbb218a6-a6a8-4e57-ab8d-d05b8f786ef6",
+     "role": "user",
+     "ts": "2026-11-18T10:01:52Z"
+    },
+    {
+     "node_id": "76916797-b59d-4cbb-86e7-dd153053fae9",
+     "role": "assistant",
+     "ts": "2026-11-18T10:01:53Z"
+    }
+   ]
+  }
+ ]
+}
