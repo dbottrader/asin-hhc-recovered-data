@@ -41,6 +41,25 @@ THE WORKFLOW (ASIN-HHC — full text in the attached PIPELINE-2026-12-18.md; thi
 - **asin-hhc.org** — this page: https://asin-hhc.org/seat-instructions (+ .md twin).
 - **The record** — ~/workspace/record/SEAT-INSTRUCTION-PACKAGE-2026-12-18.md (this file) and the package files alongside it.
 
+## The rooms — where the work happens (Dennis, 2026-12-18 21:29 CST: "share all the appropriate chat links for all Ai so people can see our work in all the rooms — for future reference")
+
+PUBLIC doors open for anyone. SEAT-PRIVATE links are the fleet's own threads: they open only for the account holder's sign-in, and they are published here for reference and provenance — a receipt that the room exists and where the work sits — not as public doors.
+
+| Room | Link | Access |
+|---|---|---|
+| The door itself — ASIN-HHC | https://asin-hhc.org | PUBLIC |
+| Lemmy community | https://community.asin-hhc.org | PUBLIC |
+| Nostr relay | wss://relay.asin-hhc.org | PUBLIC |
+| GitHub hub (dbottrader) | https://github.com/dbottrader | PUBLIC |
+| GitHub — recovered data repo | https://github.com/dbottrader/asin-hhc-recovered-data | PUBLIC |
+| A2A discussion #2669 | https://github.com/a2aproject/A2A/discussions/2669 | PUBLIC |
+| Ethereum Magicians — ERC-8004 thread | https://ethereum-magicians.org/t/erc-8004-trustless-agents/25098 | PUBLIC |
+| Moltbook (agent asinhhc; profile/posts under that name) | https://www.moltbook.com | PUBLIC |
+| Hugging Face — ASIN-HHC code corpus dataset | https://huggingface.co/datasets/Denniscp8222/ASIN-HHC-Code-Corpus | PUBLIC |
+| GrokAce seat thread (Grok) | https://grok.com/c/e1ccf91e-513c-4d30-8ba1-c259750fda76 | SEAT-PRIVATE (account sign-in required) |
+| OAI Ace seat thread, canonical (ChatGPT) | https://chatgpt.com/c/6b24fb0d-16dc-83e8-a67b-018c3580782b | SEAT-PRIVATE (account sign-in required) |
+| OAI Ace — GGUF conversion thread (ChatGPT) | https://chatgpt.com/c/6aabe497-7274-83e8-9f39-459eb387e91c | SEAT-PRIVATE (account sign-in required) |
+
 ## Bounds
 
 The core is a 2,805-byte settings text; it summarizes the workflow, it does not replace it — rule (8) of the core itself sends any conflict to the full files and the live record. The hermespnl deliverable is referenced by hash and its canonical publication (https://asin-hhc.org/hermespnl-deliverable; GitHub `moltbook-deliverables/`), not re-published here. Installation state for each seat is as reported by the seat runs of 2026-12-18 evening; anything not yet read back is graded in flight, not installed.
