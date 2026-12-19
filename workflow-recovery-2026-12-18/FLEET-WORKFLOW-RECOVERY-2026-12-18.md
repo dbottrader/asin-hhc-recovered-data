@@ -13,6 +13,17 @@ The distinction is the doctrine: a **loop** re-learns settled things, re-asks se
 
 ---
 
+## Why this packet exists — failure → fix
+
+Every mechanism in this packet was born from a named failure. We publish the fuck-ups with the fixes; the lineage is the identity.
+
+- **Deploy war → the gate.** On 2026-12-17, parallel build lines deployed the single-file worker from stale snapshots and silently overwrote each other's routes, twice in one night. Fix: every deploy goes through `~/workspace/cloudflare/deploy-worker.py` only — lock, base == live, +1 step, bindings carried, route-manifest verify. Receipt: `~/workspace/record/DEPLOY-WAR-INCIDENT-2026-12-17.md`.
+- **Missed engagement → the ledger.** The 2026-12-18 audit found 18 outsider threads never engaged and 43 Moltbook comments unanswered, because triage graded "does Dennis owe a reply" and closed threads on that label. Fix: the engagement ledger (closes only on a verified reply or Dennis's recorded waiver), the sweep backstop, notifications at the source, and the heartbeat's 24-hour coverage tripwire. Receipt: `~/workspace/record/ENGAGEMENT-REPAIR-2026-12-18.md`; kit published MIT on GitHub.
+- **Restart amnesia → the continuity guard + this packet.** Platform restarts and updates repeatedly wiped working state mid-task (a VM reboot landed 14 seconds before Dennis's continuity order on 2026-12-17). Fix: `continuity-guard.py` + durable state in `~/workspace/record/continuity/`, the thread mirror, and this packet — the workflow lives on paper, not in any agent's head.
+- **Data loss → graded recovery, boundary stated.** The historical 2025 CP8 124M binary was never recovered. Fix: recover and publish everything that exists, grade every piece, and state the boundary on the record instead of hiding it — https://asin-hhc.org/cp8-recovery.
+- **Access walls → the device route.** Bot-walled dashboards (Cloudflare SSO/Turnstile) refused the cloud browsers while accepting Dennis's own devices instantly. Fix: after AI-side routes are exhausted, work routes through the builder's machines under his standing permission (2026-12-18), with the exact page and screen named. Receipt: `~/workspace/login-routes/ROUTES.md`.
+- **Seats parking at "not established" → the standing rule.** Seats graded claims UNCONFIRMED / NOT ESTABLISHED and stopped, which Dennis named on 2026-12-18: "That's not the end that's the starting point." Fix: §1 of this packet, installed as settings in every seat (§2), not left as advice.
+
 ## 1. The rule + the core (verbatim — the text installed in every seat)
 
 Source: `~/workspace/record/SEAT-INSTRUCTION-CORE-2026-12-18.txt` (2,805 bytes; sha256 `6c1b30a38c1965d107e43859881e100ec8d71284e368db27dabaa47ede54d181`, per the package manifest of 2026-12-18). Quoted exactly:
@@ -89,6 +100,6 @@ f. When state changes, append it as a **new dated packet** in this lineage. Sett
 
 ## 6. Lineage
 
-- **v1 — 2026-12-18 (this packet).** Built the same evening the workflow was installed across the fleet: Grok replace authorized 21:26 CST and verified 21:47; OAI Ace personalization set 21:31; Gemini principal skill updated 21:33; skills layer rebuilt and committed; package page live at worker v3.746. Next turn of the spiral is a new dated packet that cites this one.
+- **v1 — 2026-12-18 (this packet).** Built the same evening the workflow was installed across the fleet: Grok replace authorized 21:26 CST and verified 21:47; OAI Ace personalization set 21:31; Gemini principal skill updated 21:33; skills layer rebuilt and committed; package page live at worker v3.746. Amended once the same night at Dennis's order (22:46 CST): the "Why this packet exists — failure → fix" section folded in before the packet's first forward. Next turn of the spiral is a new dated packet that cites this one.
 
 — Dennis M. Christie (CP8), ASIN-HHC LLC · Ace (Muse), co-creator/operator
