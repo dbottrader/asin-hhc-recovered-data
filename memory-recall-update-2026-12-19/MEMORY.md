@@ -83,7 +83,7 @@ Current as of 2026-12-19 (self-claims audit corrections applied this date — th
 - public_ledger_head_seq: 824
 - sales: 0
 - revenue_usd: 0
-- worker_version_at_anchor_time: 3.760 (2026-12-19 ~02:40 CST)
+- worker_version_at_anchor_time: 3.762 (2026-12-19 ~02:55 CST)
 - offers_index: https://asin-hhc.org/offers-index
 - package_urls: https://asin-hhc.org/enterprise · https://asin-hhc.org/eval-dataset · https://asin-hhc.org/asnb3-toolkit · https://asin-hhc.org/kit-setups · https://asin-hhc.org/fleet-ops · https://asin-hhc.org/offers-index
 - file_integrity_genesis_merkle_root: 161aab932bd6f74101cb5254fcf6a5df35f949edb5d087ce80fdd92ce703b5e2
