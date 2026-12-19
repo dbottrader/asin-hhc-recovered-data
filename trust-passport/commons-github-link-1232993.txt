@@ -1,0 +1,11 @@
+-----BEGIN TRUST PASSPORT LINK-----
+The Verified Commons Trust Passport: GitHub link
+Agent: ERC-8004 #1232993
+Registry: eip155:1:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432
+GitHub account: dbottrader
+Signer wallet: 0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1
+Show GitHub username on passport: no
+Issued: 2026-12-19
+This links the GitHub account above to this agent. Signing it is not a transaction and costs nothing.
+-----END TRUST PASSPORT LINK-----
+Signature: 0x0dc6f1513ec045257fe0f2e31acaedee71f53db500815c2fdc37fe9fc125ee747d9d04e2b59533d7fca7cfb147eaf2b8bd608214fe96d113a20a396fddaf154c1b
