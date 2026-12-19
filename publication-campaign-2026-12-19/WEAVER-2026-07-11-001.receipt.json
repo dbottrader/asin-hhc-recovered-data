@@ -1,0 +1,26 @@
+{
+"action_id": "a95191d0-105c-4b90-b377-cea57744e42c",
+"agent_identity": "agent:ed25519:kid:655a6571238cd65f",
+"authority_decision": "allow",
+"candidate_action": {"intent_description": "Record artifact WEAVER-2026-07-11-001 in canonical registry", "risk_classification": "low", "tool_name": "registry.record"},
+"context_manifest_digest": "sha256:6939ba98ac2cb2901e487966440e3945362819917670c6c9ab455a5bde54265c",
+"decision_reason_codes": [
+"policy.allow_registry_record",
+"tier.in_scope"
+],
+"execution_environment": {"hardware_tag": "x86_64", "os_version": "Ubuntu 24.04", "runtime": "python-3.12", "sandbox_id": "weaver-registry-sandbox"},
+"human_principal": "human:ryan@weaver-nexus.io",
+"input_digest": "sha256:531a45e62b3c363e910f711c0578d5f9f416c386fac05b454dc72a96927c28ae",
+"model_identifier": "v1.0.0",
+"model_provider": "garp-registry",
+"policy_bundle_digest": "sha256:717d8bf1588ec5ddca96807e3b0df67e97633b441efe9aee620e7795222f88f4",
+"previous_receipt_digest": null,
+"receipt_version": "1.0.0",
+"replay_requirements": {"deterministic": true, "required_inputs": ["input_digest", "tool_arguments_digest", "context_manifest_digest", "policy_bundle_digest"], "schema_url": "https://cathedralforge.io/schemas/garp-replay/1.0.0"},
+"result_digest": "sha256:4b003c821aa48f1bd65426269321959b5578d90d148bfadae2ff3a3c26404dfd",
+"retrieved_at": {"user_local": "2026-12-18T16:38:42.560-06:00", "user_timezone": "America/Chicago", "utc": "2026-12-18T22:38:42.560Z"},
+"signature": {"alg": "Ed25519", "key_id": "kid:655a6571238cd65f", "value": "giIbiRqmyuVS8DZxzEWQbguv/W8w2GyCLUz84jr0uznpZ+vpqQVhebhsmjGoFzpSS58H/0vZETynsJz4yfLnCw=="},
+"timestamps": {"decided_at": "2026-07-12T01:00:14.556373+00:00", "executed_at": "2026-07-12T01:00:14.556373+00:00", "proposed_at": "2026-07-12T01:00:14.556373+00:00"},
+"tool_arguments_digest": "sha256:68b0d691fe278a9fe981e148895d1c78f043125f8c9d0dcd675f125e4501cc1e",
+"tool_identity": "tool:registry.append"
+}
