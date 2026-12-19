@@ -1,0 +1,10 @@
+Archive:  GeoSymmetry-AI-source.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     5569  2026-09-07 18:50   geosymmetry-src/index.html
+      678  2026-09-07 18:50   geosymmetry-src/manifest.json
+    70630  2026-09-07 18:50   geosymmetry-src/assets/index-CKo2yTyy.css
+   548642  2026-09-07 18:50   geosymmetry-src/assets/index-DQ9VxhtP.js
+   219348  2026-09-07 18:50   geosymmetry-src/static/js/badge.js
+---------                     -------
+   844867                     5 files

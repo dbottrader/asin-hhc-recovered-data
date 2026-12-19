@@ -1,0 +1,17 @@
+Archive:  ASINHHC_CP8_Lattice.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     4704  2026-05-12 10:32   README.md
+      237  2026-05-12 10:32   .gitignore
+       89  2026-05-12 10:29   core/requirements.txt
+     7512  2026-05-12 10:29   core/cp8_engine.py
+     6772  2026-05-12 10:30   sandbox/safety_oracle.yml
+     1922  2026-05-12 10:30   sandbox/test_mutation.py
+     3893  2026-05-12 10:31   adapters/kimi_claw_adapter.py
+     3023  2026-05-12 10:31   adapters/huggingface_adapter.py
+     2652  2026-05-12 10:31   adapters/replit_webhook.py
+     1338  2026-05-12 10:32   memory/README.md
+     3178  2026-05-12 10:28   genome/meme_schema.json
+     3905  2026-05-12 10:28   genome/seed_memes.json
+---------                     -------
+    39225                     12 files

@@ -1,0 +1,25 @@
+Archive:  ASIN_Handshake_Image_Engine_2026-05-25.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-05-24 21:03   asin-handshake-engine/
+        0  2026-05-24 21:01   asin-handshake-engine/{src/
+        0  2026-05-24 21:01   asin-handshake-engine/{src/{components,utils,types},public,dist}/
+      351  2026-05-24 21:01   asin-handshake-engine/package.json
+      484  2026-05-24 21:01   asin-handshake-engine/tsconfig.json
+      234  2026-05-24 21:01   asin-handshake-engine/vite.config.ts
+      569  2026-05-24 21:01   asin-handshake-engine/index.html
+        0  2026-05-24 21:03   asin-handshake-engine/src/
+        0  2026-05-24 21:01   asin-handshake-engine/src/types/
+      628  2026-05-24 21:01   asin-handshake-engine/src/types/index.ts
+        0  2026-05-24 21:02   asin-handshake-engine/src/utils/
+     1230  2026-05-24 21:01   asin-handshake-engine/src/utils/phyllotaxis.ts
+     1513  2026-05-24 21:01   asin-handshake-engine/src/utils/colors.ts
+     2981  2026-05-24 21:02   asin-handshake-engine/src/utils/renderer.ts
+     1003  2026-05-24 21:02   asin-handshake-engine/src/utils/presets.ts
+        0  2026-05-24 21:02   asin-handshake-engine/src/components/
+     2475  2026-05-24 21:02   asin-handshake-engine/src/components/HandshakeEngine.ts
+     8904  2026-05-24 21:02   asin-handshake-engine/src/components/UIController.ts
+     1644  2026-05-24 21:03   asin-handshake-engine/src/main.ts
+     2192  2026-05-24 21:03   asin-handshake-engine/README.md
+---------                     -------
+    24208                     20 files

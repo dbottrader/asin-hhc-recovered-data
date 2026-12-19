@@ -1,0 +1,11 @@
+Archive:  HOS_Codex_Patent_Pack_2025_10_12.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      663  2025-10-12 17:37   00_README.jsonj
+     2172  2025-10-12 17:37   01_Patent_Summary.pdf
+     2272  2025-10-12 17:37   02_Technical_Notes.pdf
+     1941  2025-10-12 17:37   03_Conversation_Log_Cleaned.pdf
+       67  2025-10-12 17:37   04_Placeholders/PLACEHOLDER_Add_Mark_Package.txt
+       54  2025-10-12 17:37   04_Placeholders/PLACEHOLDER_Add_HarmonyOS_Patent_Summary.txt
+---------                     -------
+     7169                     6 files

@@ -1,0 +1,35 @@
+Archive:  cathedral-os-v2.3.0-starter.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     3463  2026-06-30 09:22   README.md
+       63  2026-06-30 09:36   requirements.txt
+      631  2026-06-30 09:36   setup.py
+        0  2026-06-30 09:36   api/__init__.py
+     3457  2026-06-30 09:36   api/server.py
+      144  2026-06-30 09:34   asin_hhc/__init__.py
+     2888  2026-06-30 09:34   asin_hhc/runtime.py
+     2141  2026-06-30 09:34   asin_hhc/telemetry.py
+      175  2026-06-30 09:24   cathedral/__init__.py
+     5945  2026-06-30 09:24   cathedral/constitution.py
+     2248  2026-06-30 09:24   cathedral/promotion.py
+      238  2026-06-30 09:30   chronicle/__init__.py
+     5049  2026-06-30 09:30   chronicle/ledger.py
+     5042  2026-06-30 09:30   chronicle/merkle.py
+     4569  2026-06-30 09:30   chronicle/receipts.py
+     4443  2026-06-30 09:30   chronicle/replay.py
+      242  2026-06-30 09:32   governance/__init__.py
+     4335  2026-06-30 09:32   governance/evidence.py
+     4209  2026-06-30 09:32   governance/freeze_watch.py
+     5037  2026-06-30 09:32   governance/policy.py
+      125  2026-06-30 09:34   identity/__init__.py
+     2457  2026-06-30 09:34   identity/keys.py
+     3218  2026-06-30 09:34   identity/signatures.py
+        0  2026-06-30 09:36   tests/__init__.py
+     4214  2026-06-30 09:36   tests/test_triad.py
+      258  2026-06-30 09:26   triad/__init__.py
+     2219  2026-06-30 09:26   triad/handoff.py
+     3206  2026-06-30 09:26   triad/mythos.py
+     3622  2026-06-30 09:26   triad/praxis.py
+     4737  2026-06-30 09:26   triad/sentinel.py
+---------                     -------
+    78375                     30 files

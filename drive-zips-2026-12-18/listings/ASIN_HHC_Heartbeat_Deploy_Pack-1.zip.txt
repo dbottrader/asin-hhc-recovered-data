@@ -1,0 +1,8 @@
+Archive:  ASIN_HHC_Heartbeat_Deploy_Pack-1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      151  2025-10-30 17:09   main.py
+      183  2025-10-30 17:09   render.yaml
+       15  2025-10-30 17:09   requirements.txt
+---------                     -------
+      349                     3 files

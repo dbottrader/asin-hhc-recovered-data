@@ -1,0 +1,19 @@
+Archive:  cp8-morphology-v1.0.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      401  2026-08-08 20:05   cp8_morphology/.gitignore
+      655  2026-08-08 20:05   cp8_morphology/LICENSE
+     8607  2026-08-08 20:05   cp8_morphology/README.md
+       83  2026-08-08 20:05   cp8_morphology/requirements.txt
+     1319  2026-08-08 20:05   cp8_morphology/setup.py
+     1081  2026-08-08 20:02   cp8_morphology/cp8_morphology/__init__.py
+     8176  2026-08-08 20:02   cp8_morphology/cp8_morphology/binary.py
+     3025  2026-08-08 20:02   cp8_morphology/cp8_morphology/cli.py
+    10926  2026-08-08 20:02   cp8_morphology/cp8_morphology/fingerprint.py
+    19777  2026-08-08 20:02   cp8_morphology/cp8_morphology/geometry.py
+     7221  2026-08-08 20:02   cp8_morphology/cp8_morphology/graph.py
+     5521  2026-08-08 20:02   cp8_morphology/cp8_morphology/pipeline.py
+     9137  2026-08-08 20:02   cp8_morphology/cp8_morphology/synthetic.py
+   134881  2026-08-08 20:05   cp8_morphology/examples/crabwood_face_genome.json
+---------                     -------
+   210810                     14 files

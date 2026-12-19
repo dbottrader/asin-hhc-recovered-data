@@ -1,0 +1,6 @@
+Archive:  cp8-hhc-ui-deploy.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      842  2025-10-31 18:14   public/index.html
+---------                     -------
+      842                     1 file

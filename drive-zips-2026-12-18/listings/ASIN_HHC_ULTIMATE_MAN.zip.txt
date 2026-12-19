@@ -1,0 +1,12 @@
+Archive:  ASIN_HHC_ULTIMATE_MAN.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     1015  2025-12-12 03:42   index.html
+     1001  2025-12-12 03:42   kaleidoscope.html
+      748  2025-12-12 03:42   agents.html
+      384  2025-12-12 03:42   glyphs.json
+      237  2025-12-12 03:42   engine.js
+      182  2025-12-12 03:42   manifest.json
+       57  2025-12-12 03:42   README.txt
+---------                     -------
+     3624                     7 files

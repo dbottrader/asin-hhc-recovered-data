@@ -1,0 +1,18 @@
+Archive:  harmony-assistant-v1.1.0-all-options.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     1467  2026-05-24 10:48   harmony-assistant/README.md
+     4714  2026-08-06 00:40   harmony-assistant/api_server.py
+     6271  2026-08-06 00:38   harmony-assistant/glyph_engine.py
+     1367  2026-08-06 00:41   harmony-assistant/archive/SHA256SUMS.txt
+     1248  2026-08-06 00:41   harmony-assistant/archive/build-notes.md
+     3044  2026-08-06 00:41   harmony-assistant/archive/provenance-manifest.json
+     7875  2026-05-24 10:48   harmony-assistant/deployable-payload/asin-hhc-handshake/index.html
+     7551  2026-08-06 00:39   harmony-assistant/deployable-payload/asin-hhc-handshake/renderer.html
+    13625  2026-05-24 10:47   harmony-assistant/runtime/glyph-state/examples/asin-528-spiral-flower-glyph-state.json
+    22202  2026-08-06 00:39   harmony-assistant/runtime/glyph-state/examples/determinism-proof-100.json
+     1161  2026-05-24 10:47   harmony-assistant/runtime/glyph-state/schema/deterministic-verification.json
+     3295  2026-05-24 10:46   harmony-assistant/runtime/glyph-state/schema/glyph-state-schema.json
+     1107  2026-05-24 10:47   harmony-assistant/runtime/glyph-state/transitions/transition-rules.json
+---------                     -------
+    74927                     13 files

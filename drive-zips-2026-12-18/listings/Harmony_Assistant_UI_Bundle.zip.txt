@@ -1,0 +1,9 @@
+Archive:  Harmony_Assistant_UI_Bundle.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     5866  2025-09-23 07:53   harmony_assistant_ui/index.html
+     2963  2025-09-23 07:53   harmony_assistant_ui/server.js
+      205  2025-09-23 07:53   harmony_assistant_ui/package.json
+     2047  2025-09-23 07:53   harmony_assistant_ui/README.md
+---------                     -------
+    11081                     4 files

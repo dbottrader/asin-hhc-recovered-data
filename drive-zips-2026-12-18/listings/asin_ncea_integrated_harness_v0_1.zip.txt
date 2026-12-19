@@ -1,0 +1,32 @@
+Archive:  asin_ncea_integrated_harness_v0_1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/
+       17  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/requirements.txt
+        0  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/source_snapshots/
+    17790  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v1_1_asin_ncea_prototype_v1.1_multi_node_key_chaining_federated_resonance_prep.py
+    22502  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v1_5_asin_ncea_prototype_v1.5_merkle_tree_compaction_and_ledger_audit_immutable_history.py
+    11917  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_6_asin_ncea_prototype_v0.6_entropy_integrity_lock_integrity_checked_persistence.py
+      800  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/README.md
+     9753  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_3_asin_ncea_prototype_v0.3_adaptive_harmonic_crypto_engine.py
+    15002  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_9_asin_ncea_prototype_v0.9_gpu_tensor_core_fusion_high_throughput_mode.py
+    23182  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v2_0_asin_ncea_prototype_v2.0_hhc_wallet_powp_integration_finalization_tokenized_value.py
+     7108  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_2_asin_ncea_prototype_v0.2_harmonic_cryptography_engine_performance_alignment.py
+     6242  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_1_asin_ncea_prototype_v0.1_harmonic_cryptography_engine.py
+    19761  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v1_4_asin_ncea_prototype_v1.4_federated_attestation_gossip_and_backend_id_decentralized_sync.py
+    17961  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_8_asin_ncea_prototype_v0.8_daemon_integrity_polling_continuous_self_reference.py
+    10503  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/MANIFEST.json
+     8572  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_4_asin_ncea_prototype_v0.4_deterministic_asynchronous_harmonic_engine_final_stabilization.py
+    15960  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v1_0_asin_ncea_prototype_v1.0_rt_cuda_stream_synchronization_tensor_core_stability.py
+    14082  2026-07-06 14:30   asin_ncea_integrated_harness_v0_1/source_snapshots/v0_7_asin_ncea_prototype_v0.7_cryptographic_identity_anchor_ed25519_signed_persistence.py
+     1654  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/README.md
+    16877  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/run_integration.py
+        0  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/
+      370  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/ENVIRONMENT_CAPTURE.json
+      656  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/RAW_RUNTIME_PROBE.json
+      670  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/LEDGER.json
+     9287  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/INTEGRATION_RECEIPT.json
+     5931  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/reproduction_output/SOURCE_MANIFEST_VERIFICATION.json
+     1637  2026-07-23 04:15   asin_ncea_integrated_harness_v0_1/ARCHITECTURE_INTEGRATION_REPORT.md
+---------                     -------
+   238234                     27 files

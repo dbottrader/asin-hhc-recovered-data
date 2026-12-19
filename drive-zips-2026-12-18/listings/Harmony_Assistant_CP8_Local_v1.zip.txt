@@ -1,0 +1,10 @@
+Archive:  Harmony_Assistant_CP8_Local_v1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     1564  2025-09-23 08:24   index.html
+     2877  2025-09-23 08:24   app.js
+     1708  2025-09-23 08:24   style.css
+      156  2025-09-23 08:24   config.json
+     1003  2025-09-23 08:24   README.txt
+---------                     -------
+     7308                     5 files

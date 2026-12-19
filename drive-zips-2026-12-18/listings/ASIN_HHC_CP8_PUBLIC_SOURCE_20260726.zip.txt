@@ -1,0 +1,19 @@
+Archive:  ASIN_HHC_CP8_PUBLIC_SOURCE_20260726.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/
+        0  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/manifests/
+     1130  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/manifests/PUBLIC_CORPUS_MANIFEST.json
+     1731  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/manifests/PACKAGE_MANIFEST.json
+        0  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/corpus/
+  2444215  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/corpus/ace_cp8_public_training_text.txt
+    16347  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/corpus/kimi_session_metadata.json
+  3922235  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/corpus/openai_asin_hhc_cp8_project_messages_public.jsonl
+    63914  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/corpus/gemini_gems_project_config.txt
+      887  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/README.md
+        0  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/scripts/
+     5867  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/scripts/train_public_micro.py
+     1239  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/scripts/verify_public_micro.py
+     9501  2026-07-26 13:44   ASIN_HHC_CP8_PUBLIC_SOURCE_20260726/scripts/sanitize_openai_project_corpus.py
+---------                     -------
+  6467066                     14 files

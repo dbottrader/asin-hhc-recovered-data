@@ -1,0 +1,18 @@
+Archive:  ASIN-HHC-CP8-Architecture-E0-1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      838  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/ANDROID_HF_UPLOAD.md
+      805  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/CLAIM_BOUNDARY.md
+     1242  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/LICENSE
+     1001  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/MANIFEST.sha256
+     1006  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/MODEL_STATUS.json
+      787  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/PROVENANCE.json
+     5158  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/README.md
+     1109  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/TOKENIZER_SPEC.md
+     1194  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/build_untrained_reference.py
+      646  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/config.json
+      196  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/generation_config.json
+       36  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/requirements.txt
+     1086  2026-07-12 00:40   ASIN-HHC-CP8-Architecture-E0/verify_manifest.py
+---------                     -------
+    15104                     13 files

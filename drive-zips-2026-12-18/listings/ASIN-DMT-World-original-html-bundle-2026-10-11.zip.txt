@@ -1,0 +1,12 @@
+Archive:  ASIN-DMT-World-original-html-bundle-2026-10-11.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    17002  2026-10-11 06:45   ASIN_DMT_World_CODEX_RESONANCE_ENGINE.html
+    15372  2026-10-11 06:45   ASIN_DMT_World_SPATIAL_CODEX_FIXED.html
+    12334  2026-10-11 06:45   ASIN_DMT_World_Lab_FIXED.html
+     7756  2026-10-11 06:45   ASIN_DMT_World_Phenomenology_Lab.html
+  1055184  2026-10-11 06:45   CCD-9_Decode_791(1).html
+     1679  2026-10-11 06:45   MANIFEST.md
+      506  2026-10-11 06:45   SHA256SUMS.txt
+---------                     -------
+  1109833                     7 files

@@ -1,0 +1,13 @@
+Archive:  harmony_temple (2).zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      534  2025-09-20 08:38   package.json
+      133  2025-09-20 08:38   vite.config.js
+      138  2025-09-20 08:38   tailwind.config.js
+       80  2025-09-20 08:38   postcss.config.js
+      329  2025-09-20 08:38   index.html
+       59  2025-09-20 08:38   src/index.css
+      265  2025-09-20 08:38   src/main.jsx
+      221  2025-09-20 08:38   src/HarmonyTemple.jsx
+---------                     -------
+     1759                     8 files

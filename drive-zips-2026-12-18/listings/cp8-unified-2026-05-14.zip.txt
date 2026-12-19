@@ -1,0 +1,35 @@
+Archive:  cp8-unified-2026-05-14.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      896  2026-05-14 15:54   cp8-unified/package.json
+      240  2026-05-14 15:54   cp8-unified/vite.config.ts
+      629  2026-05-14 15:54   cp8-unified/tsconfig.json
+      213  2026-05-14 15:54   cp8-unified/tsconfig.node.json
+      529  2026-05-14 15:54   cp8-unified/tailwind.config.js
+       80  2026-05-14 15:54   cp8-unified/postcss.config.js
+      426  2026-05-14 15:54   cp8-unified/index.html
+     2787  2026-05-14 15:59   cp8-unified/README.md
+   125593  2026-05-14 16:00   cp8-unified/package-lock.json
+      231  2026-05-14 15:54   cp8-unified/src/main.tsx
+      567  2026-05-14 15:55   cp8-unified/src/index.css
+     2795  2026-05-14 15:56   cp8-unified/src/App.tsx
+     7330  2026-05-14 15:55   cp8-unified/src/lib/ResonantState.ts
+     6843  2026-05-14 16:01   cp8-unified/src/lib/ResonantCapabilities.ts
+    11936  2026-05-14 15:55   cp8-unified/src/lib/DistributedSync.ts
+     3139  2026-05-14 15:55   cp8-unified/src/lib/manifest.ts
+     5093  2026-05-14 15:56   cp8-unified/src/lib/ollama.ts
+      166  2026-05-14 15:56   cp8-unified/src/lib/utils.ts
+     4017  2026-05-14 15:56   cp8-unified/src/lib/glyphs.ts
+     1405  2026-05-14 15:58   cp8-unified/src/components/GlyphGrid.tsx
+     2685  2026-05-14 15:58   cp8-unified/src/components/HarmonicConsole.tsx
+      984  2026-05-14 15:58   cp8-unified/src/components/ChatBubble.tsx
+     3616  2026-05-14 15:57   cp8-unified/src/rooms/Vault.tsx
+     3514  2026-05-14 15:57   cp8-unified/src/rooms/Resonance.tsx
+     3203  2026-05-14 15:57   cp8-unified/src/rooms/Workshop.tsx
+     5023  2026-05-14 16:00   cp8-unified/src/rooms/Bridge.tsx
+     4621  2026-05-14 16:00   cp8-unified/src/rooms/Expansion.tsx
+     5236  2026-05-14 15:58   cp8-unified/src/rooms/Archive.tsx
+     2279  2026-05-14 15:59   cp8-unified/supabase/functions/cp8-chat/index.ts
+     2088  2026-05-14 15:59   cp8-unified/supabase/functions/cp8-code-gen/index.ts
+---------                     -------
+   208164                     30 files

@@ -1,0 +1,10 @@
+Archive:  HarmonyOS_CP8_Max_Packet.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     2165  2025-09-22 22:46   HarmonyOS_Living_Business_Plan.md
+      944  2025-09-22 22:46   Questions_for_Max.md
+      610  2025-09-22 22:46   Email_to_Max.txt
+      676  2025-09-22 22:46   README_Max_Packet.md
+      524  2025-09-22 22:46   ASIN_Max_Packet_0001.template.json
+---------                     -------
+     4919                     5 files

@@ -1,0 +1,11 @@
+Archive:  Refinement_Teaching_Kit_CP8_2025-09-21.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    42142  2025-09-21 10:02   01_Loop_vs_Refinement_OS.pdf
+    46051  2025-09-21 10:02   02_Codex_Explainer_and_Binary_Keys.pdf
+    41149  2025-09-21 10:02   03_Bridge_Phrases_and_Scripts.pdf
+    35098  2025-09-21 10:02   04_One_Page_Experiment_Template.pdf
+    42975  2025-09-21 10:02   05_Practice_Drills_14_Day_Repetition.pdf
+    44526  2025-09-21 10:02   06_Printable_Symbols_and_Keys.pdf
+---------                     -------
+   251941                     6 files

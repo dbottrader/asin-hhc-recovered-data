@@ -1,0 +1,8 @@
+Archive:  untitled (4).zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      224  2025-11-27 18:36   untitled/README.md
+    20663  2025-11-27 18:36   untitled/src/index.html
+    20820  2025-11-27 18:36   untitled/dist/index.html
+---------                     -------
+    41707                     3 files
