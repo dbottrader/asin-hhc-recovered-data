@@ -1,0 +1,18 @@
+{
+  "package": "ANU28_preservation",
+  "recovery_pass": 1,
+  "created_from": [
+    "CP8 Glyph Engine — Full Technical Detail (ANU-28 Edition).txt",
+    "harmonyos-singularity-prophet.html"
+  ],
+  "raw_original_bytes_included": false,
+  "raw_original_sha256_available": false,
+  "inventory_counts": {
+    "anu28_tokenizer_glyphs": 28,
+    "geometry_bridge_symbols": 10,
+    "harmonyos_html_glyphs": 28,
+    "activation_sequence_positions": 12
+  },
+  "status": "SOURCE_DERIVED_TRANSCRIPTION_NOT_BYTE_PRESERVATION",
+  "meaning_policy": "No ancient Egyptian meanings assigned without original mapping evidence or cited Egyptological source."
+}
