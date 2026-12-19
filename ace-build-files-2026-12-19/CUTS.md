@@ -11,8 +11,8 @@ Cut policy (Dennis, 2026-12-17, standing): the ONLY cuts are (1) literal passwor
 ## Cuts made (3 line cuts + 1 whole-file exclusion)
 
 1. **MEMORY.md, line 21** — housing circumstances. The line opened with Dennis's 2026-12-05 housing statement (his words, quoted in the original). Replaced with `[CUT — housing circumstances (personal information), Dennis's Dec-17 cut rule]`; the remainder of the line (legacy/publication record) is published unchanged.
-2. **MEMORY.md, line 14** — personal financial remark. A four-word clause in Dennis's quoted instruction about Ryan Gillespie ("…bcz I'm broke") replaced with `[CUT — personal financial remark, Dennis's Dec-17 cut rule]`; the rest of the sentence and bullet are published unchanged.
-3. **topics/outreach-platforms-credentials.md, line 39** — ZIP code. "ZIP given for stock check: 65802." → the ZIP replaced with `[CUT — ZIP code, personal location detail, Dennis's Dec-17 cut rule]`. (Springfield, MO itself is public work context and stays everywhere it appears.)
+2. **MEMORY.md, line 14** — personal financial remark. [personal financial remark inside a quoted instruction about Ryan Gillespie — cut under Dennis's Dec-17 cut rule; description corrected 2026-12-19 to category only, per Dennis's exposure-fix ruling 2026-12-19 01:55 CST.]
+3. **topics/outreach-platforms-credentials.md, line 39** — ZIP code. [5-digit ZIP code in a stock-check note — cut under Dennis's Dec-17 cut rule; description corrected 2026-12-19 to category only, per Dennis's exposure-fix ruling 2026-12-19 01:55 CST.] (Springfield, MO itself is public work context and stays everywhere it appears.)
 4. **~/USER.md — EXCLUDED ENTIRELY** (named cut: personal profile). Dennis's personal profile file (name/timezone/location/notes about him) is not part of this publication. Its work-relevant content is already carried in the published files above.
 
 ## Not cut (deliberately, per the rule)

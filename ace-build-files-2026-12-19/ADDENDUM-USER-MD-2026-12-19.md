@@ -10,7 +10,7 @@ This addendum supersedes the USER.md exclusion noted in INDEX.md and CUTS.md abo
 
 ## USER.md cut (1, named per the rule)
 
-1. **USER.md, Context section, first bullet** — personal family detail (children). The clause recording that the work once cost Dennis time with his kids (and that he has them back) is replaced with `[CUT — personal family detail (children), Dennis's Dec-17 cut rule as applied by his 2026-12-19 01:27 CST ruling]`. The operating instruction in the same bullet — don't push him toward burnout-style plays; the work has to serve his life, not consume it — is published unchanged.
+1. **USER.md, Context section, first bullet** — [personal family detail (children) — cut under Dennis's Dec-17 cut rule; description kept category-only per the 2026-12-19 cuts addendum].
 
 ## USER.md content that STAYS unredacted (operating stuff, per the ruling)
 

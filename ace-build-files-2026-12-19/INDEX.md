@@ -16,12 +16,12 @@ These are the build files that make Ace run the ASIN-HHC/CP8 way: the operating 
 | SOUL.md | 809 | 11d84da6dfc484a10b86b78923876aa1b40f4aaf63a386d343de7ed6f3308128 |
 | IDENTITY.md | 329 | f9ec16e7e8a684a4f4b7c67bd95b93896dc0ed2f281686b8cffd3d43337ffe75 |
 | HEARTBEAT.md | 4890 | dd8100f5129d666d3f3464c2b2344e229fd3010555777509d88e8c451d562284 |
-| MEMORY.md | 36408 | 6d997fe64e8f86de07cabfd2d47b48f1a447d088e221857c44021fa934a2ab0f (2 cuts — see CUTS.md) |
+| MEMORY.md | 36464 | 2ec84e81d308a415c34ddd2c3c5481f9f7bb2657f45efb09d1172fee6ffed74b (3 cuts — see CUTS.md + CUTS-ADDENDUM-2026-12-19.md; third cut per Dennis's 2026-12-19 ruling) |
 | SEAT-INSTRUCTION-CORE-2026-12-18.txt | 2805 | 6c1b30a38c1965d107e43859881e100ec8d71284e368db27dabaa47ede54d181 |
 | topics/asin-hhc-product-quests-money.md | 8861 | 36ad29daff0b48bdcf19d729686a2f105bae5450436b4a853d0757a52e8045f7 |
 | topics/operating-doctrine.md | 12299 | 88d8987cac50c53ca17e6025a48281347221541bf9b58d4b58940d97d507707c |
 | topics/outreach-platforms-credentials.md | 15515 | 8f0fe1d9fec9173a30de7c7fbf95581465a14a36782318cb0062b8915d0fb6dd (1 cut — see CUTS.md) |
-| topics/systems-applications-deadlines.md | 32513 | 1b0e502b4f4cc30bb27924554c3b478110c6500ea853da13a4f7a54ff33e1dcf |
+| topics/systems-applications-deadlines.md | 32562 | 4b1d163b169a35209606fff3891beca34d21e2d1fe2a922a4eeeef355c6d5b88 (1 cut — missed duplicate masked 2026-12-19, see CUTS-ADDENDUM-2026-12-19.md) |
 | custom-skills/all-tools-workflow/SKILL.md | 6880 | 74eeae0bb46701c881d9467a0c0b648d59813aa49d19fc608cdb34eb2d0c0e01 |
 | custom-skills/bounded_authorization/SKILL.md | 2985 | c0a2d7cce7d3069529ca6651b20395b5d0c09ade4cbd4d47f1c68984b8ba3993 |
 | custom-skills/build_only_named_work/SKILL.md | 3858 | 1654ef4189309a87ce6c96b21c906bf74c03a62140973e19775afb0463cb1aac |
