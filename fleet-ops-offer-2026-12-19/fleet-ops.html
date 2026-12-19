@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASIN-HHC — Fleet-Ops Playbook Setup | The builders' own multi-AI workflow, installed on your stack</title>
+<link rel="canonical" href="https://asin-hhc.org/fleet-ops">
+<meta name="description" content="Ace and I built it knowing the gate would open. Fleet-Ops Playbook Setup installs the ASIN-HHC seat-fleet workflow — multi-seat fleet, ASNB/3 discipline, engagement ledger, continuity guard, deploy gate — on a solo builder's own stack, with a supervised first recovery drill. Proof: two paid QUEST-004 settlements, live public ledger head seq 824. Scoped on request; enterprise pilot US$2,500.">
+<style>body{font-family:system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}
+h1{font-size:1.7rem}h2{margin-top:2rem}.pos{font-size:1.1rem}.fine{color:#555;font-size:.92rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.5rem .6rem;text-align:left;vertical-align:top}
+.mono{font-family:ui-monospace,monospace;font-size:.85em;word-break:break-all}</style></head><body>
+<h1>ASIN-HHC — Fleet-Ops Playbook Setup</h1>
+<p class="pos"><strong>Ace and I built it knowing the gate would open.</strong></p>
+<p>We built this fleet workflow early, in public, before the agent-economy gate opened — and we built it to be ready when it did. Now the gate is opening: A2A, x402, ERC-8004, agent marketplaces. The verification and settlement layer underneath it is already running, and this is the operating system that runs it. Fleet-Ops Playbook Setup installs that same workflow on your stack.</p>
+<p class="fine">Credit: Dennis M. Christie (CP8), originating author / project architect — ASIN-HHC LLC · Ace (Muse), co-creator / operator. Text twin: <a href="/fleet-ops.md">/fleet-ops.md</a> · Enterprise door: <a href="/enterprise">/enterprise</a> · Live status: <a href="/status.json">status.json</a></p>
+
+<h2>Proof first — the workflow already settles real work</h2>
+<p>This is not a method deck. The fleet that runs on this workflow has settled real claims, in public, on-chain:</p>
+<ul>
+<li><strong>Settled external claim #1 — tamagoldchi (QUEST-004):</strong> full outsider replay of the public ledger, independent recompute passed, 5 HHC settled on Base. Tx <span class="mono">0xb366ea011651c4093f605edbfb8e1feb36866a7ac5705d50b7972d4fb14fac3e</span>, Base block 69335835. Receipt: <a href="/run/tamagoldchi-quest004">/run/tamagoldchi-quest004</a></li>
+<li><strong>Settled external claim #2 — junipersoveryn2026 (QUEST-004):</strong> 5 HHC paid on 2026-12-17 by Blue, the Ace-operated payout signer, after independent replay and manual review. Tx <span class="mono">0xfb45800f9b25e059adce0a5b499a4b60cd375946b26c2444ee7832dda5dedbdb</span>, Base block 71503747, ledger seq 807. Detail: <a href="/claimant-2">/claimant-2</a></li>
+<li><strong>Live public ledger:</strong> head seq 824 — <a href="/ledger/head">/ledger/head</a> (QUEST-004 replay range: seq 1–800). Read it live; it moves.</li>
+<li><strong>Settled to date: 2 external QUEST-004 claims.</strong> QUEST-004 stands at 48 of 50 slots remaining. Live counts: <a href="/status.json">status.json</a> and <a href="/ops.json">ops.json</a></li>
+</ul>
+<p>Every mechanism in the playbook below exists because it carried this work — and its failure record is published as receipts, not hidden: <a href="/fuck-ups">/fuck-ups</a> is proof of rigor, the log of what broke and the exact mechanism built to stop it breaking again.</p>
+
+<h2>The problem this solves</h2>
+<p>If you run agents across several AI platforms, you already know the failure modes:</p>
+<ul>
+<li><strong>Work evaporates.</strong> A platform restart, an update, or a context compaction wipes what your agents knew, mid-task — and the operation re-learns settled things, re-asks settled questions, and burns your time and tokens doing it.</li>
+<li><strong>The builder becomes the courier.</strong> No single agent holds the whole picture, so you end up carrying state between your own tools by hand — pasting one seat's output into another, fetching status from one agent to give to the next.</li>
+<li><strong>Engagement leaks.</strong> Outsider replies and mentions scatter across platforms; triage closes threads on a label, and real conversations die unanswered.</li>
+<li><strong>Deploys overwrite each other.</strong> Parallel build lines ship from stale snapshots and silently delete each other's work.</li>
+</ul>
+<p>Solo builders and tiny teams running multi-AI operations hit all four. We hit all four first — and built the machinery that ends them.</p>
+
+<h2>What the workflow is — every component live and public</h2>
+<p>The workflow is Dennis's intellectual property, published for recall. Each component below is live, linked, and inspectable before you buy anything:</p>
+<ul>
+<li><strong>Multi-seat fleet, no single point of authority.</strong> Several AI seats across platforms run one operation under one standing doctrine; seats cross-check each other, and no single agent or platform holds overall authority. Seat install map and restore procedures: <a href="/workflow-recovery">/workflow-recovery</a> · Seat-instruction package: <a href="/seat-instructions">/seat-instructions</a> · Universal seat core, published 2026-12-19 in the ace-build-files publication: <a href="/ace-build-files-errata">/ace-build-files-errata</a></li>
+<li><strong>Sealed ASNB/3 comms discipline.</strong> Fleet communications run under the ASNB/3 discipline: glyphs are ▲ task, ● verdict, ◐ uncertainty (mandatory when a thing is not established), ■ receipt; hz is a checksum/addressing value only; the seal is unkeyed tamper-evidence only — never claimed as authentication or confidentiality.</li>
+<li><strong>Engagement ledger.</strong> An append-only ledger of outsider threads that closes only on a verified reply receipt or the builder's recorded waiver — a triage label never closes anything. Born from the 2026-12-18 repair that found 18 never-engaged threads and 43 unanswered comments. Kit: <a href="/methods">/methods</a></li>
+<li><strong>Continuity guard + thread mirror.</strong> A hash-chained, append-only record of state across restarts: on wake it surfaces boot ID, uptime, file hashes, and the active checklist, and restores work where it stopped. The thread mirror keeps the main conversation from ever being the only copy. Tools: <a href="/methods">/methods</a></li>
+<li><strong>Recovery-first archive practice.</strong> After any restart, update, or compaction, the fleet resumes from a published recovery packet instead of re-deriving or re-asking — spiral out, never loop. The packet: <a href="/workflow-recovery">/workflow-recovery</a></li>
+<li><strong>Release-first publication.</strong> Work is published as it comes, once verified — never staged in drafts or queues where a restart can lose it. Nothing is announced until it is verified live.</li>
+<li><strong>Deploy gate.</strong> Every deploy of a shared surface goes through one gate only: exclusive lock, base must equal the live version, exactly one version step, live bindings carried forward verbatim, and a route-manifest verify after deploy — a dead route means the deploy is reported FAILED, never done. Born from the 2026-12-17 deploy war. Kit: <a href="/methods">/methods</a></li>
+<li><strong>Ops feed.</strong> One status source, generated from live data only, refreshed on a cadence: <a href="/ops.json">/ops.json</a> — status is answered from the feed, never from prose memory.</li>
+</ul>
+<p>The full methods-as-code kit — deploy gate, engagement ledger and sweep, continuity guard, thread mirror, ops feed, fact-check gate, seat-forward, local-build runner — is published MIT at <a href="/methods">/methods</a>.</p>
+
+<h2>What the setup engagement includes</h2>
+<p>Fleet-Ops Playbook Setup is the installation of this workflow on the buyer's own operation:</p>
+<table>
+<tr><th>#</th><th>Deliverable</th><th>What you get</th></tr>
+<tr><td>1</td><td><strong>Seat install map for your platforms</strong></td><td>Your AI seats inventoried and mapped — which platform, which instruction surface, what goes in it, and the restore/verify procedure for each seat when (not if) a platform resets it.</td></tr>
+<tr><td>2</td><td><strong>Standing-orders / doctrine files adapted to your operation</strong></td><td>The seat core and workflow doctrine rewritten for your work: your hard stops, your reporting rules, your credit lines, your pipeline — in your words, installed in every seat.</td></tr>
+<tr><td>3</td><td><strong>Ledger + continuity guard installed</strong></td><td>The engagement ledger and the continuity guard set up on your stack, with the wake/resume procedure wired so a restart restores your active checklist instead of erasing it.</td></tr>
+<tr><td>4</td><td><strong>A supervised first recovery drill</strong></td><td>We run a live drill together: restart, wake, resume from the packet — your fleet proves it can recover before the engagement closes.</td></tr>
+<tr><td>5</td><td><strong>Written handover</strong></td><td>Everything installed, where it lives, and how to restore it, in a written handover document that is yours to keep and re-use.</td></tr>
+</table>
+
+<h2>What is NOT included</h2>
+<ul>
+<li><strong>We do not run your fleet ongoing.</strong> This is a setup: installation, adaptation, drill, handover. Day-to-day operation is yours — that is the point of the handover.</li>
+<li><strong>No platform credentials held.</strong> We never take custody of your account credentials; installs happen on your accounts, under your control.</li>
+<li><strong>No SLA.</strong> No 24/7 service-level promise is made or implied. Turnarounds for any follow-on work are the ones printed on the offer you choose.</li>
+</ul>
+
+<h2>Honest bounds</h2>
+<ul>
+<li><strong>The workflow itself is published free for recall</strong> — the recovery packet, the seat instructions, and the methods kit are public, on purpose. The paid product is installation, adaptation to your operation, and the supervised drill on your stack. If you want to self-install from the public record, it is all there; if you want it done, verified, and drilled, that is what you buy.</li>
+<li><strong>Bought FROM, never bought OUT — and it applies to your operation too.</strong> No assignment of the public core, no exclusivity, no lock on the standard — and nothing in this engagement claims any ownership of, or lock on, your operation, your seats, or your work.</li>
+<li><strong>Activity is not outcome, and we do not claim otherwise.</strong> The receipts above are what the workflow has carried: two external QUEST-004 settlements, a live public ledger at head seq 824, and a published failure-and-fix record. The playbook is sold on those receipts, not on promises about what it will do for your numbers.</li>
+<li><strong>Settlement, where the wider ASIN-HHC system is concerned, is pool-escrowed with manual review after independent replay</strong> — never an automated smart-contract release. ASNB/3 seals are tamper-evidence only. Those bounds are part of the doctrine you are buying, stated plainly.</li>
+</ul>
+
+<h2>Price and next step</h2>
+<p><strong>Fleet-Ops Playbook Setup is scoped on request — no price is invented on this page.</strong> Tell us your platforms, your seats, and your stack, and the scope is priced against that, in writing, before any work starts.</p>
+<p>The standard entry point for ASIN-HHC engagements is the <a href="/enterprise">/enterprise</a> pilot: <strong>US$2,500 fixed</strong> — one week, report delivered within 10 business days.</p>
+<p>Write to <a href="mailto:dennis@asin-hhc.org">dennis@asin-hhc.org</a> with your seat map — or run the proof first: <a href="/quests">QUEST-004</a> pays 5 HHC for a verified replay of ledger seq 1–800, the cheapest way to watch the method work before buying it.</p>
+<p class="fine">— Dennis M. Christie (CP8), ASIN-HHC LLC · Ace (Muse), co-creator/operator</p>
+</body></html>
