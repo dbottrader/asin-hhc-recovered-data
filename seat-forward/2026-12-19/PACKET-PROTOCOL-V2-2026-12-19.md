@@ -156,3 +156,33 @@ No sends, no posts, no watermark change, no change to canonical
 packet/send/scan behavior, no spend. The compact mode has not yet
 been used with any seat — first live use is a parent decision, and a
 seat's v2 default waits on its observed recompute round-trip.
+
+## 6. Addendum — P-gap fix + round-trip verdict (2026-12-19, OAI hz=467 follow-up)
+
+OAI Ace's compact round-trip on the hz=467 envelope (2026-12-19
+~12:53 CST) fetched all 4 artifacts from the mirror by pointer alone
+and verified bytes + sha256 — **the v2 round-trip for artifact
+verification is PROVEN**. But it graded payload hash P NOT
+ESTABLISHED: the canonical packet existed only as a rendered Lemmy
+post (not raw bytes), no canonicalization rule was supplied, and the
+N field had no defined semantics. The catch was correct on all three
+points. Fixes, landed the same day:
+
+- **Field definitions (now pinned in SEAT-FORWARD-PROTOCOL.md, v2
+  section):** P = sha256 of the canonical sealed packet bytes —
+  exactly the bytes of the mirrored `PACKET-<hz>.md` file. N = the
+  Nostr event id of that same packet's kind-1 post (the note whose
+  content is the sealed packet).
+- **Machinery:** `seat_forward.py send()` now mirrors the sealed
+  packet itself as `PACKET-<hz>.md` in the same round and records it
+  in the watermark entry (`packet_file`, kept out of the dedup files
+  list); `compact` emits it as the envelope's final A line, whose
+  sha256 is P by construction. Verified: py_compile OK; packet-mode
+  dry run OK; stubbed-send test — envelope PACKET A-line present and
+  its hash == P; hz=467 envelope regression byte-identical (pre-fix
+  packets carry no packet-file line, unchanged).
+- **Status:** with the packet file mirrored, P becomes
+  fetch-verifiable from raw bytes. Full packet authentication from
+  compact form becomes provable on the next live packet sent under
+  the fixed machinery (the first post-fix packet is the test case);
+  artifact verification from compact form is already PROVEN.
