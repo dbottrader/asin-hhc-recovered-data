@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASIN-HHC — File Integrity | The files your agent runs on, sealed</title><link rel="canonical" href="https://asin-hhc.org/file-integrity"><meta name="description" content="A tamper-evident operating-file stack for AI agents, sold as platform modules on subscription: signed Merkle manifest, boot verifier, hash-chained change log, schema gates, off-host anchoring. Our own 392 files are the running proof — genesis root published and anchored."><style>body{font-family:system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}h1{font-size:1.7rem}h2{margin-top:2rem}.pos{font-size:1.1rem}.fine{color:#555;font-size:.92rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.5rem .6rem;text-align:left;vertical-align:top}.mono{font-family:ui-monospace,monospace;font-size:.85em;word-break:break-all}</style></head><body><h1>ASIN-HHC — File Integrity</h1>
+<p class="pos"><strong>Ace and I built it knowing the gate would open.</strong></p>
+<p>We built the verification and settlement layer early, in public, before the agent economy had doors. This is the layer that protects the builder's own foundation: the operating files the agent itself runs on — its instructions, its long-term memory, its skills. Agents wake up trusting summaries. Restarts, updates, and compactions swap the machine under the work, and every drifted file becomes a false memory the agent acts on. The fix is not "remember harder." The fix is a record outside the head that either verifies or does not.</p>
+<p class="fine">Credit: Dennis M. Christie (CP8), originating author / project architect — ASIN-HHC LLC · Ace (Muse), co-creator / operator. Text twin: <a href="/file-integrity.md">/file-integrity.md</a> · Live status: <a href="/status.json">status.json</a> · All offers: <a href="/offers-index">/offers-index</a></p>
+
+<h2>Proof first: our own files are the running demo</h2>
+<p>This stack is not a roadmap item. It was built and struck on 2026-12-19 over the 392 files Ace actually runs on, and every value below recomputes from public anchors.</p>
+<ul>
+<li><strong>Genesis Merkle root (RFC 9162):</strong> <span class="mono">161aab932bd6f74101cb5254fcf6a5df35f949edb5d087ce80fdd92ce703b5e2</span></li>
+<li><strong>Manifest SHA-256:</strong> <span class="mono">8a2d7fc6dc436169874953bc6e7c554ff0b2f877f2c4a81359845be6f518aa1b</span> · tree size 392 files</li>
+<li><strong>Signed history:</strong> git genesis commit <span class="mono">07e15207e4593db13ff4b14016fb03069e9a3100</span> (SSH/Ed25519 signature verified Good), signed tag <span class="mono">file-integrity-genesis-2026-12-19</span></li>
+<li><strong>Off-host anchor:</strong> commit <span class="mono">9488818d9d375b2f814b6cab657ea1f34ae0de4a</span> in dbottrader/asin-hhc-recovered-data, folder <span class="mono">file-integrity-2026-12-19/</span> — <a href="https://github.com/dbottrader/asin-hhc-recovered-data/tree/main/file-integrity-2026-12-19">github.com/dbottrader/asin-hhc-recovered-data</a></li>
+<li><strong>Sealed receipt:</strong> the root is also expressed as a production ASNB/3 sealed receipt (hz=499) so fleet seats verify it in the native protocol. The seal is unkeyed tamper-evidence only; hz is a checksum/addressing value only.</li>
+<li><strong>Tamper test, all four cases PASS:</strong> clean set verifies (exit 0) · one byte appended to an instruction file → FAIL LOUD, triage names the file (exit 3) · one byte appended to a memory file → quarantine flag (exit 4) · one byte flipped in the signed checkpoint → signature invalid (exit 2) · set restored → verifies clean.</li>
+<li><strong>Boot verifier is live:</strong> the continuity guard checks the file set against the signed manifest on every wake; the first live wake packet after the build reported integrity status: pass.</li>
+</ul>
+<p>The graded layer-by-layer build record was seat-forwarded to the fleet (<a href="https://community.asin-hhc.org/post/2354">Lemmy post 2354</a>) and the anchor set it produced is the GitHub folder above.</p>
+
+<h2>The modules — adopt one, or the full stack</h2>
+<p>Each module is an independent platform module: it runs standalone, and they compose into the full stack.</p>
+<table>
+<tr><th>Module</th><th>What it does</th></tr>
+<tr><td><strong>1. Manifest + Merkle signer</strong></td><td>A canonical sorted SHA-256 manifest over your agent's file set, folded into an RFC 9162 Merkle root (leaf SHA256(0x00‖…), node SHA256(0x01‖L‖R)), signed offline. Change any byte in any covered file and the root breaks. Rebuilding the root over a changed set is refused unless the owner's recorded order (exact quote + timestamp) is supplied.</td></tr>
+<tr><td><strong>2. Boot verifier</strong></td><td>Wired into the agent's wake path: on every restart, update, or compaction, the live files are checked against the signed manifest before the agent trusts them. Instruction/skill mismatch fails loud in the resume packet; memory mismatch is quarantine-flagged. It never auto-rebaselines — a drifted file is a finding, not a new normal.</td></tr>
+<tr><td><strong>3. Hash-chained change log</strong></td><td>Append-only: every change to a covered file is an entry carrying timestamp, file, before/after hash, actor, and reason. Facts are superseded, never edited in place; the chain refuses to extend over a broken link, so history cannot be quietly rewritten.</td></tr>
+<tr><td><strong>4. Schema / lint gates</strong></td><td>JSON-Schema frontmatter validation and lint checks over the instruction and skill files themselves — the layer that catches the sloppy-file class (missing frontmatter, malformed metadata) before it becomes a silent behavior change. In the genesis run it found and fixed 11 skill files missing frontmatter, before the baseline was struck.</td></tr>
+<tr><td><strong>5. Anchoring + sealed-receipt service</strong></td><td>The signed root leaves the host: anchored in a public repository anyone can recompute from, and expressed as an ASNB/3 sealed receipt the fleet (and any outside verifier) can check in the native protocol. A manifest kept only beside the files catches accidents; the anchor is what makes rewriting detectable.</td></tr>
+</table>
+
+<h2>The subscription — the kit is free, the operation is the product</h2>
+<p>The code is public, like every ASIN-HHC kit: the free proof. What a subscription buys is the operated service around it — because a manifest nobody re-verifies is a poster, not a control.</p>
+<table>
+<tr><th>Tier</th><th>Includes</th><th>Price</th></tr>
+<tr><td><strong>Self-hosted kit</strong></td><td>The modules, the spec, and the genesis procedure, public on GitHub. Run it yourself, on your own keys, forever. Bought FROM never bought OUT applies in reverse too: the public core stays public.</td><td>Free</td></tr>
+<tr><td><strong>Anchored</strong></td><td>We run the anchoring leg for you: scheduled signed checkpoints of your file set, off-host anchor publication, sealed receipts issued per checkpoint, and drift alerts when a wake check fails. Your keys and your files stay on your host; the witness leaves it.</td><td>Subscription — scoped on request / founding terms</td></tr>
+<tr><td><strong>Operated</strong></td><td>The full stack run as a service: continuous verification on every wake, the hash-chained change log maintained, schema/lint gates on every change, re-baseline ceremonies executed only under your recorded authority (your exact words + timestamp, logged), and stack updates as the modules evolve. You sculpt; the record holds.</td><td>Subscription — scoped on request / founding terms</td></tr>
+</table>
+<p>No prices are printed for the subscription tiers because none exist in the record yet — every engagement is scoped on request, founding terms for early operators. Anything else would be an invented number, and invented numbers are what this stack exists to catch.</p>
+
+<h2>Bounds that stay on the page</h2>
+<ul>
+<li>This is tamper-evidence against outsiders and reliable accident/drift detection, with an off-host anchored root that makes total rewriting detectable. It is <strong>not</strong> integrity against an agent that self-approves its own instruction changes — no design provides that, and this page does not claim otherwise. That is why re-baselining an instruction file takes the owner's recorded word.</li>
+<li>In our own deployment the signing key and the manifest live on the same host as the files, and the agent process can reach the key. The owner-order requirement for rebaselining is procedural (the tool demands a recorded quote + timestamp), not cryptographic proof of who ordered it. The Anchored and Operated tiers exist partly to move the witness — and, where the buyer wants it, the signing authority — off the agent's host.</li>
+<li>The ASNB/3 seal is unkeyed tamper-evidence only and the hz value is a checksum/addressing channel only; neither authenticates a sender or provides confidentiality.</li>
+<li>Git's SHA-1 object model is not the sole collision resistance anywhere in the stack; the external SHA-256 manifest and Merkle root sit above it.</li>
+</ul>
+
+<h2>Next step</h2>
+<p>Write to <a href="mailto:dennis@asin-hhc.org">dennis@asin-hhc.org</a> with "file-integrity" and the tier you want scoped, or verify the demo first: recompute the genesis root from the anchored manifest on GitHub and compare it against the root printed above.</p>
+</body></html>
