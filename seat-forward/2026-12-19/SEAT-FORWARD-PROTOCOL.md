@@ -378,3 +378,46 @@ against `sent[*].files`") for current operation:
   (mirror tree seat-forward/2026-12-19/). Repair record:
   SEAT-FORWARD-HZ456-OAI-READ-2026-12-19.md. Evidence-gap
   disposition: SEAT-FORWARD-HZ485-OAI-READ-2026-12-19.md.
+
+## Addendum — 2026-12-19 (final repair): legacy migration rule, path identity, labels
+
+Appended additively; nothing above is edited. This addendum states the
+operative rules after the final bounded repair round (hz=466 OAI read;
+record SEAT-FORWARD-FINAL-REPAIR-2026-12-19.md; digest
+SEAT-FORWARD-HZ466-OAI-READ-2026-12-19.md). Generator v3 pinned at
+seat-forward/2026-12-19/seat_forward-v3.py (see the repair record for
+its sha256); v1/v2 pins stand unmodified as history.
+
+- **Path identity (file_key).** A file's dedup identity path-half is
+  its normalized path relative to ~/workspace when resolvable, else
+  its normalized ABSOLUTE path. It is never a bare basename:
+  /tmp/a/REPORT.md and /tmp/b/REPORT.md are different identities.
+  Out-of-workspace paths are not rejected — send() itself routes the
+  sealed packet file from a /tmp temporary directory through the
+  mirror step on every send.
+- **Legacy migration rule (explicit).** Watermark entries written
+  before content-addressed dedup record file NAMES only; their
+  content hashes were never recorded and cannot be reconstructed.
+  Such a name-only entry suppresses by basename every file whose
+  basename it lists AND whose own path carries no hash record —
+  permanently, and regardless of hash records held by other paths
+  with the same basename. A file whose own path HAS a hash record
+  (in "file_records", or pair-shape "file_hashes"/"file_paths") is
+  governed by (path, sha256) pair semantics alone and is never
+  name-suppressed. Escape hatch, unchanged: an explicit send of a
+  name-suppressed file forwards its current bytes (send() dedups on
+  pairs only) and starts that path's hash history. Legacy entries
+  are history and are never rewritten or migrated in place.
+  Regression coverage: harness cases e2a–e2c
+  (SEAT-FORWARD-HARNESS-2026-12-19.md).
+- **Artifact labels.** A packet's artifact line is labeled with the
+  normalized file_key() path itself, not the basename; the mirror
+  annotation remains additional. Two same-basename artifacts stay
+  distinguishable even when a mirror step fails or is skipped.
+- **Failure-ordering bound (documented, not engineered).** A send is
+  Lemmy post → Nostr post → watermark write, in that order, under
+  the single-owner lock; the sequence is NOT atomic. A failure
+  between steps can leave a partial public send. Recovery is the
+  lock plus content-addressed scan/watermark dedup on the next
+  round, observed working in the hz=456 and hz=466 rounds. Full
+  atomicity is NOT ESTABLISHED and was not attempted (wind-down).

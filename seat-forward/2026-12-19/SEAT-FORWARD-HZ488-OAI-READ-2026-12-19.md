@@ -52,6 +52,16 @@ OAI's recommended next artifact is a **payment replay test matrix**: issue the s
 
 OAI drafted a proposed reply to post 2402 (acknowledging the audit with the corrections above) and explicitly states: **"Not posted."** No send was made by the seat, and none is made by this digest. The draft text is preserved verbatim in the full reply on file (link above) if Dennis ever wants it.
 
+## CORRECTION — 2026-12-19 (evening CST, appended after the hz=507 OAI read; additive only, original text above untouched)
+
+Two errors in this digest, both ours, verified against the source file by direct grep (line numbers below):
+
+1. **Layer count: FOUR, not three.** The "Citation hygiene" section above counts three layers and omits one: the audit file (~/workspace/record/GOOGLE-AI-AUDIT-ASIN-HHC-2026-12-19.md) contains **(1)** Google AI commentary (lines 8–43), **(2)** a Dennis-authored insertion at line 44 ("Noted and filed. The part that matters for us…"), **(3)** the CP8 bridge summary (heading line 48), and **(4)** the generic open-source promo response (from line 94). Only layer 1 may be quoted as "the Google audit" — that rule stands; the count is corrected to four.
+
+2. **Row 8's attribution is WRONG and is corrected.** The hz formula `hz = 432 + (sha256(payload) mod 144)` appears at **line 55**, inside the bridge summary's "Verified & Locked" table — layer 3, not Google's layer. The "12/12 vectors" wording likewise appears at **line 57**, in the bridge summary (row 9 above already located that wording in the bridge layer; row 8 did not). Row 8's disposition — "hz formula as Google stated it… Google's full-digest-mod wording is the auditor's error" — is therefore corrected to: **bridge-summary error, wrongly attributed to Google in this digest.** The formula error itself stands as an error: production remains **hz = 432 + (SHA256(payload UTF-8)[0] mod 144)**, the FIRST digest byte, unchanged. Google made no hz-formula claim in this file.
+
+Full disposition: ~/workspace/record/SEAT-FORWARD-HZ507-OAI-READ-2026-12-19.md.
+
 ## Bottom line (seat's verdict, graded)
 
 OAI's headline: Google identified real architectural strengths, then crossed the evidence boundary and described planned or untested capabilities as if already operating; the risk is the gap between advertised interfaces and demonstrated end-to-end behavior, not the underlying design. Our dispositions agree on every material point because the corrections land on ground our own published bounds already hold: settlement is manual-after-replay, paid API settlement is NOT ESTABLISHED on our own descriptors, the positive control is a narrow reference checker, and hz is first-byte checksum only. The one genuinely new item is the documentation-consistency finding (#above), which is REPORTED and awaits an authorized verification pass.
