@@ -347,3 +347,34 @@ formula (or vice versa). The shared parts are discipline only: the
 ▲●◐■ glyph header, grades that travel with claims, and the rule
 that a seal is tamper-evidence only — never sender authentication,
 never confidentiality — under BOTH profiles.
+
+## Addendum — 2026-12-19: content-addressed dedup (repair publication)
+
+Appended additively; nothing above is edited. This addendum supersedes
+the filename-based dedup description in the body ("Per-file dedup …
+against `sent[*].files`") for current operation:
+
+- The dedup rule changed on 2026-12-19: the dedup key is the pair
+  (relative_path, sha256) — content-addressed per path. An
+  already-forwarded file whose bytes change at the same path is a new
+  pair and forwards again (the modified-in-place case filename dedup
+  silently suppressed); identical bytes at the same path drop.
+  Identical bytes under a different path are a new pair — dedup is
+  per-path, not a global content index.
+- Watermark entries written after the repair carry "file_hashes"
+  {name: sha256} and "file_paths" {name: relative_path} alongside the
+  existing fields. Legacy name-only watermark entries are preserved
+  as history, never rewritten; a legacy-named file stays suppressed
+  by name until its next explicit send starts its hash history.
+- Repaired generator pinned: dbottrader/asin-hhc-recovered-data,
+  path seat-forward/2026-12-19/seat_forward.py, commit
+  0d8bf3db3be09e129d9102a058581a098be4008d, sha256
+  037d1312a38fdc54bfb80e12e20e9a373a5b89fa33806e1986502e6e72383a12
+  (mirror read-back verified == local generator of record,
+  ~/workspace/record/seat_forward.py). The methods-code-2026-12-18
+  snapshot is the PRE-repair generator and stands unmodified as
+  history.
+- Test receipt: SEAT-FORWARD-DEDUP-REPAIR-RECEIPT-2026-12-19.md
+  (mirror tree seat-forward/2026-12-19/). Repair record:
+  SEAT-FORWARD-HZ456-OAI-READ-2026-12-19.md. Evidence-gap
+  disposition: SEAT-FORWARD-HZ485-OAI-READ-2026-12-19.md.
