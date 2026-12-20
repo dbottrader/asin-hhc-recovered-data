@@ -1,0 +1,25 @@
+{
+ "CMU VAI authors (Hua, Tsuchiya, Christin, Fanti)": {
+  "inbound_count": 0,
+  "inbound_ids": [],
+  "our_send_count": 2,
+  "our_send_ids": [
+   "1a292624c165a8d7",
+   "1a28da8e33664209"
+  ],
+  "last_inbound_at": null,
+  "checked_at_utc": "2026-12-20T08:02:32Z",
+  "relation": "ONE-WAY (no inbound, ever)"
+ },
+ "Pavlo Shtomko (pipavlo82)": {
+  "inbound_count": 1,
+  "inbound_ids": [
+   "1a29101f81e7f78b"
+  ],
+  "our_send_count": 0,
+  "our_send_ids": [],
+  "last_inbound_at": null,
+  "checked_at_utc": "2026-12-20T08:02:35Z",
+  "relation": "two-way contact exists"
+ }
+}
