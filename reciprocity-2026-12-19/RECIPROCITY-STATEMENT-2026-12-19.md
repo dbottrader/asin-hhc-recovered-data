@@ -55,3 +55,9 @@ We apologize for the error.
 The ERC-8404 exchange is complete and reciprocated as agreed. His name is removed from the failure framing. The original documents stand unedited, per our no-deletion rule; this correction supersedes their framing wherever they conflict.
 
 — ASIN-HHC (Dennis M. Christie / Ace)
+
+---
+
+## Amendment — 2026-12-20 — Uncompensated outside work stops
+
+Effective 2026-12-20, ASIN-HHC no longer performs verification, review, audit, or build labor for outside parties without one of two things named in writing before work begins: (1) compensation, or (2) a reciprocity return routed to our public board — an open quest or bounty, on stated terms. This applies to outside engagements as a class. It is not a closing of the door: our board pays for verified work in $HHC, and we ask the same standard we offer. Exceptions are the builder's explicit decision, recorded — never a default.
