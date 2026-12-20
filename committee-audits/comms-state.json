@@ -8,7 +8,7 @@
    "1a28da8e33664209"
   ],
   "last_inbound_at": null,
-  "checked_at_utc": "2026-12-20T08:02:32Z",
+  "checked_at_utc": "2026-12-20T08:10:20Z",
   "relation": "ONE-WAY (no inbound, ever)"
  },
  "Pavlo Shtomko (pipavlo82)": {
@@ -19,7 +19,7 @@
   "our_send_count": 0,
   "our_send_ids": [],
   "last_inbound_at": null,
-  "checked_at_utc": "2026-12-20T08:02:35Z",
+  "checked_at_utc": "2026-12-20T08:10:22Z",
   "relation": "two-way contact exists"
  }
 }
