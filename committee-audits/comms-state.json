@@ -1,15 +1,33 @@
 {
  "CMU VAI authors (Hua, Tsuchiya, Christin, Fanti)": {
-  "inbound_count": 0,
-  "inbound_ids": [],
-  "our_send_count": 2,
+  "inbound_count": 1,
+  "inbound_ids": [
+   "1a2939b94d8636b2"
+  ],
+  "our_send_count": 4,
   "our_send_ids": [
+   "1a293a2d3df23b48",
+   "1a2939b94d8636b2",
    "1a292624c165a8d7",
    "1a28da8e33664209"
   ],
-  "last_inbound_at": null,
-  "checked_at_utc": "2026-12-20T08:10:20Z",
-  "relation": "ONE-WAY (no inbound, ever)"
+  "last_inbound_at": "2026-12-20T13:19:23Z",
+  "last_outbound_at": "2026-12-20T13:27:31Z",
+  "contact_exists": true,
+  "evidence": {
+   "from_q": "from:andrew.cmu.edu",
+   "to_q": "to:andrew.cmu.edu",
+   "last_inbound_id": "1a2939b94d8636b2",
+   "last_inbound_at": "2026-12-20T13:19:23Z",
+   "last_outbound_id": "1a293a2d3df23b48",
+   "last_outbound_at": "2026-12-20T13:27:31Z",
+   "gmail_result_size_estimate_inbound": 1,
+   "gmail_result_size_estimate_outbound": 4,
+   "truncated_at_cap": false,
+   "note": "contact (an inbound message exists) is not collaboration, endorsement, or agreement; those claims need their own evidence."
+  },
+  "checked_at_utc": "2026-12-20T17:49:28Z",
+  "relation": "two-way contact exists"
  },
  "Pavlo Shtomko (pipavlo82)": {
   "inbound_count": 1,
@@ -18,8 +36,22 @@
   ],
   "our_send_count": 0,
   "our_send_ids": [],
-  "last_inbound_at": null,
-  "checked_at_utc": "2026-12-20T08:10:22Z",
+  "last_inbound_at": "2026-12-20T01:12:31Z",
+  "last_outbound_at": null,
+  "contact_exists": true,
+  "evidence": {
+   "from_q": "from:[redacted]@gmail.com",
+   "to_q": "to:[redacted]@gmail.com",
+   "last_inbound_id": "1a29101f81e7f78b",
+   "last_inbound_at": "2026-12-20T01:12:31Z",
+   "last_outbound_id": null,
+   "last_outbound_at": null,
+   "gmail_result_size_estimate_inbound": 1,
+   "gmail_result_size_estimate_outbound": 0,
+   "truncated_at_cap": false,
+   "note": "contact (an inbound message exists) is not collaboration, endorsement, or agreement; those claims need their own evidence."
+  },
+  "checked_at_utc": "2026-12-20T17:49:31Z",
   "relation": "two-way contact exists"
  }
 }
