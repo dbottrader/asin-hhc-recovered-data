@@ -1,0 +1,18 @@
+PROBE — duplicate (range, digest) receipt filing, Stage-3 envD pattern in isolation
+Suite sections D and E share one env per section and file the same honest
+(ledger range, recomputed digest) pair under several jobs. This probe files
+the pair under two jobs and prints both receipt-POST responses.
+
+===== worker v3.813 (pre-dedupe) =====
+worker under probe: /home/hatch/workspace/cloudflare/asinmolt-worker.v3.813.js
+shared (range, digest): 300..400, sha256:ef29c20e3cc48eea5da871572e1609c8bf554bfaed3d5693db3c5c8b037f6bb8
+receipt POST #1 (job_probe_first):  HTTP 201 (accepted)
+receipt POST #2 (job_probe_second): HTTP 201 {"receipt":{"schema":"avn.receipt/0.1","receipt_id":"rcpt_pi5bkyd4","job_id":"job_probe_second","node_id":"avn:83a486a4fab96d26","claimed_verdict":"MATCH","target_snapshot_seq":400,"target_snapshot_hash":"sha256:ef29c20e3cc48eea5da871572e1609c8bf554bfaed3d5693db3c5c8b037f6bb8","recomputed_digest":"sha256:ef29c20e3cc48eea5da871572e1609c8bf554bfaed3d5693db3c5c8b037f6bb8","first_mismatch_seq":null,"e
+job_probe_second status after receipt POST #2: SUBMITTED
+
+===== worker v3.814 (global dedupe added) =====
+worker under probe: /home/hatch/workspace/cloudflare/asinmolt-worker.v3.814.js
+shared (range, digest): 300..400, sha256:ef29c20e3cc48eea5da871572e1609c8bf554bfaed3d5693db3c5c8b037f6bb8
+receipt POST #1 (job_probe_first):  HTTP 201 (accepted)
+receipt POST #2 (job_probe_second): HTTP 409 {"error":"duplicate_work_evidence","detail":"the same work (ledger range 300-400, digest sha256:ef29c20e3cc48eea5da871572e1609c8bf554bfaed3d5693db3c5c8b037f6bb8) was already filed under job_probe_first (rcpt_qfndgi7e); identical work is never paid twice"}
+job_probe_second status after receipt POST #2: CLAIMED

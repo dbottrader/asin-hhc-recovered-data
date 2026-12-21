@@ -26,7 +26,7 @@ PASS C1 MATCH receipt + agreeing MATCH check -> SETTLEMENT_QUEUED
 PASS C2 pre-check canon-refusal recorded as evidence, NOT a veto
 PASS D1 disagreeing check -> DISPUTED, payout frozen
 FAIL D2 UNCERTAIN hold -> evidence -> committee PASS -> SETTLEMENT_QUEUED — unc 404 ev 404 hold CLAIMED pass 409 final CLAIMED
-FAIL D3 anchor failure -> 500 needs_reconcile + job NEEDS_RECONCILE — HTTP 404 {"error":"no_such_receipt","detail":"rcpt_rw5ep0vm"} job CLAIMED
+FAIL D3 anchor failure -> 500 needs_reconcile + job NEEDS_RECONCILE — HTTP 404 {"error":"no_such_receipt","detail":"rcpt_q8gfkip9"} job CLAIMED
 PASS D4 expired lease -> job reads OPEN, second node claims
 PASS D5 receipt with wrong-key signature rejected 422
 PASS D6 payout address != binding rejected 400
@@ -52,7 +52,7 @@ PASS F12 registry without AVN_D1 fails closed 503 (not a crash)
 STAGE-3 LOCAL TESTS: 45 passed, 5 failed
 FAILURES:
 - D2 UNCERTAIN hold -> evidence -> committee PASS -> SETTLEMENT_QUEUED — unc 404 ev 404 hold CLAIMED pass 409 final CLAIMED
-- D3 anchor failure -> 500 needs_reconcile + job NEEDS_RECONCILE — HTTP 404 {"error":"no_such_receipt","detail":"rcpt_rw5ep0vm"} job CLAIMED
+- D3 anchor failure -> 500 needs_reconcile + job NEEDS_RECONCILE — HTTP 404 {"error":"no_such_receipt","detail":"rcpt_q8gfkip9"} job CLAIMED
 - D8 wrong-amount tx -> settlement FAILED, job not SETTLED — job CLAIMED settlement null
 - E3 checker endorsing the plant -> DISPUTED, nobody paid — job CLAIMED
 - F6 agent payload: note first, versioned, integrity sha matches build — HTTP 200 sha 5d18e175cb7acfc33db32569ab467bdc683d186f191ceefaa20f3a9fa4da94b1

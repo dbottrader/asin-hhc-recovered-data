@@ -1,0 +1,52 @@
+PASS A1 reference verifier: replay digest 1..800
+PASS A2 reference verifier: canon refusal at 205
+PASS A3 reference verifier: canon reproduces entries 500 + 828
+PASS A4 reference verifier: tampered linkage refused at 401
+PASS A5 reference verifier: precheck 1..800 = canon refusal at 205
+PASS A6 reference verifier: range 300..400 is clean (MATCH)
+PASS B1 seeded test bounty listed OPEN
+PASS B2 seeded snapshot hash pinned to head
+PASS B3 register executor + checker (EIP-191 binding)
+PASS B4 duplicate registration rejected 409
+PASS B5 claim succeeds
+PASS B6 double-claim rejected 409
+PASS B7 receipt from non-claimant rejected 403
+PASS B8 valid REFUSAL receipt accepted, job SUBMITTED
+PASS B9 identical resubmission is idempotent 200
+PASS B10 same idempotency key + different body rejected 409
+PASS B11 self-check rejected 403 in code
+PASS B12 independent REFUSAL check -> SETTLEMENT_QUEUED
+PASS B13 queue entry READY with anchored policy_record_seq
+PASS B14 policy record carries pre-check evidence (agrees)
+PASS B15 submit-tx without ops token rejected 401
+PASS B16 settlement confirmed by watcher -> SETTLED
+PASS B17 merged ledger head advanced to 834 with label
+PASS B18 avn_settlement anchored with tx + amount + payee
+PASS C1 MATCH receipt + agreeing MATCH check -> SETTLEMENT_QUEUED
+PASS C2 pre-check canon-refusal recorded as evidence, NOT a veto
+PASS D1 disagreeing check -> DISPUTED, payout frozen
+PASS D2 UNCERTAIN hold -> evidence -> committee PASS -> SETTLEMENT_QUEUED
+PASS D3 anchor failure -> 500 needs_reconcile + job NEEDS_RECONCILE
+PASS D4 expired lease -> job reads OPEN, second node claims
+PASS D5 receipt with wrong-key signature rejected 422
+PASS D6 payout address != binding rejected 400
+PASS D7 bad binding sig 422 / node_id mismatch 400
+PASS D8 wrong-amount tx -> settlement FAILED, job not SETTLED
+PASS E1 verified catch -> queue pays the CHECKER
+PASS E2 trap settles to checker + avn_trap_demo pairing anchored
+PASS E3 checker endorsing the plant -> DISPUTED, nobody paid
+PASS F1 home page 200 with HOW IT WORKS first after <body>, blocks in order
+PASS F2 home page carries START HERE + live counts + try-it strip
+PASS F3 home page SETTLEMENTS (LEDGER) strip from ledger entries
+PASS F4 paid-refusal sentence on home page
+PASS F5 /how-it-works + .md twin serve the human text
+PASS F6 agent payload: note first, versioned, integrity sha matches build
+PASS F7 /status.json labeled, live_state intact
+PASS F8 /avn/openapi.json labeled + payload path present
+PASS F9 /live-state.json labeled
+PASS F10 /ops HTML view carries the banner
+PASS F11 reference verifier served
+PASS F13 /live-state.json ETag/304 contract survives labeling
+PASS F12 registry without AVN_D1 fails closed 503 (not a crash)
+
+STAGE-3 LOCAL TESTS: 50 passed, 0 failed

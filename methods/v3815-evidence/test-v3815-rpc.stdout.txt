@@ -18,5 +18,10 @@ PASS R6 outage: checker entry exposes rpc_unavailable {attempts>=1}, still SUBMI
 PASS R6 outage: job still SETTLEMENT_QUEUED, settlement still SUBMITTED (no false state)
 PASS R6 recovery: settlement confirms on read -> job SETTLED
 PASS R6 recovery: both rows CONFIRMED and rpc_unavailable markers cleared
+PASS R7 setup: settlement SUBMITTED (receipt not yet on chain)
+PASS R7 baseline: healthy DB -> rpc_unavailable null (plain awaiting confirmation)
+PASS R7 marker write fails -> ops read shows marker_write_failed (persisted: false), NOT plain awaiting confirmation
+PASS R7 marker write failure changes no state: settlement still SUBMITTED, job still SETTLEMENT_QUEUED
+PASS R7 retryable: healed write path -> normal persisted marker {at, attempts>=1}, failure flag gone
 
-20 passed, 0 failed
+25 passed, 0 failed
