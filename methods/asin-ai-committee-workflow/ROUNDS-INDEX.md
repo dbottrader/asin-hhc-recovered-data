@@ -14,6 +14,7 @@ This is the public, dated index of the ASIN AI Committee rounds summarized in th
 - A round's outcome is the synthesis after independent returns, not a claim that every seat agreed with every line.
 - Splits and dissents remain in the full project record.
 - A committee outcome directs work; it does not replace live verification, a primary source, or a recompute.
+- Errors made inside this workflow, and what they changed, are recorded in [ERRORS-AND-LESSONS.md](ERRORS-AND-LESSONS.md) — Entry 001: the stale-cache verdict, 2026-12-21.
 - Later rounds append here with their date, question, and outcome.
 
 ---
