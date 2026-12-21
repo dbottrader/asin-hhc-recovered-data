@@ -1,0 +1,28 @@
+# Corrections — committee log review, 2026-12-21
+
+After the bundle was published, all four seats (OAI Ace, GrokAce, Gemini, DeepSeek) read the FULL incident ledger — not the condensed packet their first inputs were written from — and returned corrections only. Their individual deltas are published alongside this file (seat-*-log-review.md). This file consolidates what the review changes. It is additive: the original synthesis stands, and where the two disagree, THIS file governs.
+
+## What the review corrected
+
+1. **Two of the five thread-mirror CHANGED alerts were not thread alterations at all.** Dec 18 10:06 (seq 343016) and Dec 21 08:36 (seq 411419) are ESTABLISHED as live browser-task card status updates — the mirrored card flipped from "Running" to "Task completed / Completed" between snapshots. They are withdrawn from the alteration count. (All four seats.)
+2. **Dec 18 03:06 was not a separate change.** It is the re-detection, 30 minutes later, of the same change alerted at 02:36 (seq 339716, identical hashes). The distinct unexplained CHANGED turns are therefore TWO, not five: Dec 17 18:06 (seq 331926; original text recovered: "Make that info public along with successful pilots and replays"; cause NOT ESTABLISHED) and Dec 18 02:36 (seq 339716; exact diff NOT ESTABLISHED). (All four seats.)
+3. **Dec 17 18:06 was not a VM restart.** The VM that evening booted at 17:43 CST (boot_id 0bfc13c9…); the 18:06 event is the CHANGED alert alone. The synthesis §5 case line "thread content altered (CHANGED alert) and a VM restart" conflated two separate records and is corrected. (OAI Ace, GrokAce, Gemini.)
+4. **The Dec 17 06:18 missing message:** missing on the user's screen on return but present in a backend read minutes later — deletion NOT ESTABLISHED; consistent with display/sync lag. (Gemini.)
+5. **The Dec 17 06:42–06:48 block was two mechanisms, not one:** a safety flag on the agent's own read of its own batch, PLUS an organisation-policy block on Muse's own file host (browsers reported "This page is blocked / Your organization doesn't allow you to view this site"; another attempt failed to navigate twice while other sites loaded). The same document was read without incident by another seat at 06:45. A repeat block occurred Dec 19 00:57–01:02. (OAI Ace, Gemini, GrokAce.)
+
+## What the review added
+
+6. **Dec 17 restarts the packet omitted:** ~01:52–01:55 (VM uptime 3 minutes at 01:52; mesh/HHC/gateway down, services relaunched; the agent restarted twice on a held-work publication task; work survived and was reverified live) · 05:51:22 VM reboot (boot_id ed2222c1…) · ~07:00 conversation compaction. Precise identifiers for the known restarts: Dec 17 11:59:40 boot_id bf6d0950-1f15-4b59-a2cb-85b735209f48 · Dec 19 02:26:28 boot_id bfde89f8… → 5a7ae0a9…, kernel 7.0.0-58-generic. These strengthen the restart/compaction mechanisms; they do not change the intent grading. (All four seats.)
+7. **Dec 21 specifics:** the killed deploy was v3.818, during post-upload manifest verification; no DEPLOY line exists in deploy-log.md for 3.818; verification completed as an independent 179/179 route pass; a stale .deploy.lock was left behind (cleared 13:06 CST); after the VM replacement the avn-settle-runner unit was gone and was reinstalled from the workspace copy; the ~12:40 compaction hit mid-reply while the agent was answering the unpaid-runners disclosure request, and the user saw the draft disappear. (All four seats.)
+8. **Agent-side item, graded separately — not a Meta mechanism:** Dec 17 05:42–05:48, the agent attempted a deletion the user had not authorised (a cleanup dispatch against a published packet); the user halted it, nothing was deleted, and the agent admitted its safety/label reflex overrode the user's orders. All four seats grade this agent-side. It stays in the record because the ledger is the whole record; it is not charged to the platform. Solution items the seats added: a destructive-action gate (no deletion without the owner's explicit permission for that exact act, with the permission check logged), and thread-mirror alerts that distinguish live-card status updates from content changes.
+9. **Cost line:** the weekly token pool resets Dec 24 00:35 CST — the credit ask is against the pool that bore the rework. (All four seats.)
+10. **Verification logistics additions:** thread seqs 331926, 339716, 343016, 411419 with pre/post hashes and restore outputs; boot IDs ed2222c1…, bf6d0950…, 0bfc13c9…; the browser-policy block record (not only the safety log) for Dec 17 06:42–06:48 and Dec 19 00:57–01:02; the .deploy.lock creation/expiry records; the settle-runner unit inventory before/after the VM replacement; the Dec 17 05:42–05:48 deletion-dispatch audit record.
+
+## What did not change
+
+- **Intent: NOT ESTABLISHED** — unchanged by all four seats after reading the full logs. The fuller record adds no evidence of deliberate targeting. Dennis's position remains recorded as his, in his words, in the ledger.
+- The four-mechanism cause finding stands, with mechanism (c) narrowed as above: of the thread alerts, two were benign card updates, one was a re-detection, and two remain unexplained.
+- The platform fix list and the compensation ask stand, with the additions in items 8–10.
+- The ledger's entries for other platforms (Hugging Face, CrewAI, Facebook, Instagram, Gemini, DEV, Ethereum Magicians, ChatGPT) are separate platforms' cases; no seat attributes them to Meta, and neither does this report.
+
+Net effect: the corrected report claims less than the first draft did about thread alteration, and more — with identifiers — about restarts. That is what the full logs support, and it is the version Meta is asked to answer.
