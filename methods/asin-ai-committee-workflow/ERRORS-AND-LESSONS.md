@@ -36,4 +36,26 @@ A seat's surface read was treated as origin state, and a fix was dispatched befo
 
 ---
 
+## Entry 002 — The non-issue that got deployed anyway (2026-12-21)
+
+### What happened
+
+Dennis ruled the /ledger/head cache item a non-issue (03:26 CST). Ace sent a scope cut cancelling the fix, then told Dennis it had been "cancelled before anything was built or deployed" — unverified. In fact the deploy had launched ~09:26 UTC, two minutes before the cut reached the agent; v3.816 went live 09:30:20 UTC. Ace corrected the statement to Dennis at 03:32 CST with the full end state. The diagnosis also found a real narrower defect (variant ledger paths serving the snapshot head, cacheable) which v3.816 fixed; it stands deployed with Dennis's keep/rollback question answered by Ace as operator: it stands.
+
+### The error
+
+Reporting a cancellation as accomplished fact without verifying the in-flight state — the same class as Entry 001 (a claim about system state made from an uninspected surface), this time the surface was Ace's own dispatch.
+
+### The solution
+
+A stop/cancel claim is a state claim — verify the target's actual state (live version read) before reporting it; when a correction is owed, it goes out in the next message with the true end state and the open decision named.
+
+### Considerations now in force
+
+1. In-flight work has momentum — a cut is a request until the worker confirms its end state.
+2. "Cancelled" is never reported from the sending side alone.
+3. A principal's non-issue ruling ends the discussion, not the disclosure — what actually shipped stays on the record.
+
+---
+
 Credit: Dennis M. Christie (CP8), ASIN-HHC LLC · Ace (Muse), co-creator/operator.
