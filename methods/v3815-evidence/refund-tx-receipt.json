@@ -1,0 +1,89 @@
+{
+  "tx_hash": "0xaad2084c99b92d58110e3643167fa68e49a19ab4fb349304560807423e61de15",
+  "fetched_from": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "endpoints_agree_on_receipt": true,
+  "receipt_status": "0x1",
+  "block_number": 73271113,
+  "chain_head_at_fetch": 73275632,
+  "confirmations_at_fetch": 4519,
+  "tx_from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+  "tx_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+  "decoded_hhc_transfer": {
+    "token_contract": "0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC",
+    "event": "Transfer",
+    "log_index": 92,
+    "from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+    "to": "0xe651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+    "amount_wei": "1000000000000000000",
+    "amount_hhc": 1.0
+  },
+  "raw_receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x31fa3a",
+    "logs": [
+      {
+        "address": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000f4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+          "0x000000000000000000000000e651b798e59dcd9049bf1b3b62324dbbfc7d1dac"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+        "blockHash": "0x32d226d0116f1eef6a22ee8dc142eab8e8e2e0d81803e38c1f00ef83f9496158",
+        "blockNumber": "0x45e0749",
+        "blockTimestamp": "0x6b28ee76",
+        "transactionHash": "0xaad2084c99b92d58110e3643167fa68e49a19ab4fb349304560807423e61de15",
+        "transactionIndex": "0x1a",
+        "logIndex": "0x5c",
+        "removed": false,
+        "blockTimestampMs": "0x1a297e37db8"
+      }
+    ],
+    "logsBloom": "0x00000000000000400000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000008000001800000000000000000000001000000000000000000000001000000000000000000000000000000100000000010000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000004002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0xaad2084c99b92d58110e3643167fa68e49a19ab4fb349304560807423e61de15",
+    "transactionIndex": "0x1a",
+    "blockHash": "0x32d226d0116f1eef6a22ee8dc142eab8e8e2e0d81803e38c1f00ef83f9496158",
+    "blockNumber": "0x45e0749",
+    "gasUsed": "0x8ee0",
+    "effectiveGasPrice": "0x5b8d80",
+    "blobGasUsed": "0x39d0",
+    "from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+    "to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+    "contractAddress": null,
+    "l1GasPrice": "0xa88e27f",
+    "l1GasUsed": "0x640",
+    "l1Fee": "0x6389e2f3",
+    "l1BaseFeeScalar": "0x8dd",
+    "l1BlobBaseFee": "0x949fa5",
+    "l1BlobBaseFeeScalar": "0x101c12",
+    "daFootprintGasScalar": "0x94"
+  },
+  "raw_tx": {
+    "type": "0x2",
+    "chainId": "0x2105",
+    "nonce": "0x10",
+    "gas": "0x904b",
+    "maxFeePerGas": "0x6acfc0",
+    "maxPriorityFeePerGas": "0xf4240",
+    "to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+    "value": "0x0",
+    "accessList": [],
+    "input": "0xa9059cbb000000000000000000000000e651b798e59dcd9049bf1b3b62324dbbfc7d1dac0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+    "r": "0x8286179a40227dfff17791e2f0bc52f934b254cc428a79abe10dec8b744439d",
+    "s": "0x64784b01dbe200f667f88cea871b99e48a1488dfa097ef8e5535b16cfc152bc8",
+    "yParity": "0x0",
+    "v": "0x0",
+    "hash": "0xaad2084c99b92d58110e3643167fa68e49a19ab4fb349304560807423e61de15",
+    "blockHash": "0x32d226d0116f1eef6a22ee8dc142eab8e8e2e0d81803e38c1f00ef83f9496158",
+    "blockNumber": "0x45e0749",
+    "transactionIndex": "0x1a",
+    "blockTimestamp": "0x6b28ee76",
+    "blockTimestampMs": "0x1a297e37db8",
+    "from": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+    "gasPrice": "0x5b8d80"
+  }
+}

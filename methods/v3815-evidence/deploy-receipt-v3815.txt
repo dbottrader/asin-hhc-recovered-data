@@ -1,0 +1,20 @@
+DEPLOY RECEIPT — asinmolt-proxy v3.815 (the RPC fallback fix)
+
+Deploy command (the only authorized route — the gate):
+  cd ~/workspace/cloudflare && python3 deploy-worker.py asinmolt-worker.v3.815.js --builder avn-wiring
+
+Deploy log line (cloudflare/deploy-log.md):
+  | 2026-12-21T09:13:38Z | avn-wiring@htch-runtime | DEPLOY | 3.815 | 3.814 | manifest PASS 179/179 |
+
+Result: DEPLOY DONE — v3.815 live, manifest 179/179 PASS.
+Deployed worker: asinmolt-worker.v3.815.js (round-3 build)
+  sha256 bf0445bb86f9109061c83e53c0821ca3ea12a8d15f3e1a311f47770df032b3c3
+Base: v3.814 (byte-untouched). Manifest additions: NONE.
+Agent payload: UNCHANGED at 1.1.0 (sha256 5d18e175cb7acfc33db32569ab467bdc683d186f191ceefaa20f3a9fa4da94b1) — no anchor at release.
+Ledger snapshot: byte-untouched (828 entries, head 07e9c47689301ded174ffe3e68a17f896c2e98f45debffe05c3addf8c639f864).
+
+Immediately after this deploy, the live test resumed and passed 8/8:
+the funding resubmission for job_20261221_9f098a (tx 0xc8e3c11d...)
+returned HTTP 200, the job went AWAITING_FUNDING -> OPEN with the
+avn_job_funded anchor at ledger seq 841, and the full escrow cycle
+settled (see CLOSURE.md and ledger-entries-840-849.json).
