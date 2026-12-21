@@ -1,0 +1,47 @@
+PASS P1: GET /run-the-test -> 200
+PASS P1: content-type text/html
+PASS P1: NO machine-data banner + NO audience header (human surface)
+PASS P1: HTML carries no banner text
+PASS P1: all eight steps present
+PASS P1: every exact API call present
+PASS P1: claim 409 + self-check 403 stated
+PASS P1: refusal discovery stated (seq 205, pays the same 5 HHC)
+PASS P1: what-you-need covers Base wallet + Ed25519 keypair + node_id derivation
+PASS P1: links the machine surfaces + record + how-it-works
+PASS P1: Basescan verification mentioned
+PASS P1md: GET /run-the-test.md -> 200
+PASS P1md: content-type text/markdown
+PASS P1md: twin served byte-for-byte from source
+PASS P1md: payload-style structure (schema line + step map actions)
+PASS P1md: same exact calls as the human page
+PASS P1md: refusal rule + standing rules present
+PASS P1md: NO audience header (human surface)
+PASS P2: GET /autonomous-loop-live -> 200
+PASS P2: content-type text/html
+PASS P2: NO machine-data banner + NO audience header (human surface)
+PASS P2: HTML carries no banner text
+PASS P2: headline claim verbatim-grade
+PASS P2: graded record 11 of 11 + record link
+PASS P2: full transaction data block present
+PASS P2: honesty paragraph present (test keypairs, own harness, not a third-party claim)
+PASS P2: stranger-test invitation + /run-the-test link
+PASS P2: standing pattern stated (pays automatically, notified, on the public ledger)
+PASS P2: credit line present
+PASS P2md: GET /autonomous-loop-live.md -> 200
+PASS P2md: content-type text/markdown
+PASS P2md: twin served byte-for-byte from source
+PASS P2md: tx hash + honesty paragraph in twin
+PASS P2md: NO audience header (human surface)
+PASS R: GET /how-it-works -> 200 (v3.811 surface intact)
+PASS R: /how-it-works still carries the paid-refusal sentence
+PASS R: GET /avn/live-test-2026-12-21.json -> 200
+PASS R: live-test record still byte-for-byte
+PASS R: GET /live-state.json -> 200
+PASS R: live-state snapshot-only totals intact (4/4, head 828)
+FAIL R: live-state worker pin = 3.813 — 3.815
+PASS R: GET /status.json -> 200
+PASS R: POST /run-the-test is NOT served by the pages layer (falls through, not the page HTML)
+----
+TOTAL: 42 passed, 1 failed
+FAILURES:
+  - R: live-state worker pin = 3.813 — 3.815

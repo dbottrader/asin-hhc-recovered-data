@@ -1,0 +1,89 @@
+{
+  "tx_hash": "0xc8e3c11dad2a6e59c46b01e9b0b011676fddc75fdeb0bdb02a16a73237af2d6e",
+  "fetched_from": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "endpoints_agree_on_receipt": true,
+  "receipt_status": "0x1",
+  "block_number": 73245436,
+  "chain_head_at_fetch": 73253395,
+  "confirmations_at_fetch": 7960,
+  "tx_from": "0xe651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+  "tx_to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+  "decoded_hhc_transfer": {
+    "token_contract": "0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC",
+    "event": "Transfer",
+    "log_index": 45,
+    "from": "0xe651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+    "to": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+    "amount_wei": "5000000000000000000",
+    "amount_hhc": 5.0
+  },
+  "raw_receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x247dfd",
+    "logs": [
+      {
+        "address": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000e651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+          "0x000000000000000000000000f4a8e0815cbb0a385455b7b0ae67809839fa1ae1"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000004563918244f40000",
+        "blockHash": "0x68c1206433af6aab8a7b2b0aa402b92e838b7bd6547ae0786fb01d13ba149e81",
+        "blockNumber": "0x45da2fc",
+        "blockTimestamp": "0x6b28da66",
+        "transactionHash": "0xc8e3c11dad2a6e59c46b01e9b0b011676fddc75fdeb0bdb02a16a73237af2d6e",
+        "transactionIndex": "0xb",
+        "logIndex": "0x2d",
+        "removed": false,
+        "blockTimestampMs": "0x1a297952190"
+      }
+    ],
+    "logsBloom": "0x00000000000000400000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000008000001800000000000000000000001000000000000000000000001000000000000000000000000000000100000000010000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000004002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0xc8e3c11dad2a6e59c46b01e9b0b011676fddc75fdeb0bdb02a16a73237af2d6e",
+    "transactionIndex": "0xb",
+    "blockHash": "0x68c1206433af6aab8a7b2b0aa402b92e838b7bd6547ae0786fb01d13ba149e81",
+    "blockNumber": "0x45da2fc",
+    "gasUsed": "0x8ee0",
+    "effectiveGasPrice": "0x5b8d80",
+    "blobGasUsed": "0x39d0",
+    "from": "0xe651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+    "to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+    "contractAddress": null,
+    "l1GasPrice": "0x412d817",
+    "l1GasUsed": "0x640",
+    "l1Fee": "0x28574ab6",
+    "l1BaseFeeScalar": "0x8dd",
+    "l1BlobBaseFee": "0x3df565",
+    "l1BlobBaseFeeScalar": "0x101c12",
+    "daFootprintGasScalar": "0x94"
+  },
+  "raw_tx": {
+    "type": "0x2",
+    "chainId": "0x2105",
+    "nonce": "0x0",
+    "gas": "0x904b",
+    "maxFeePerGas": "0x6acfc0",
+    "maxPriorityFeePerGas": "0xf4240",
+    "to": "0xa858098fc91af7bfdd9549973f2209dad4bfcccc",
+    "value": "0x0",
+    "accessList": [],
+    "input": "0xa9059cbb000000000000000000000000f4a8e0815cbb0a385455b7b0ae67809839fa1ae10000000000000000000000000000000000000000000000004563918244f40000",
+    "r": "0x9fb1b2bd4d16dec8c6f03f1bead705626ad9645631bd70c3faf1e77120a2f6da",
+    "s": "0x6905865dc2dc77726ae20d07ae9e043886635e4da99e07685462dd81c145e8de",
+    "yParity": "0x0",
+    "v": "0x0",
+    "hash": "0xc8e3c11dad2a6e59c46b01e9b0b011676fddc75fdeb0bdb02a16a73237af2d6e",
+    "blockHash": "0x68c1206433af6aab8a7b2b0aa402b92e838b7bd6547ae0786fb01d13ba149e81",
+    "blockNumber": "0x45da2fc",
+    "transactionIndex": "0xb",
+    "blockTimestamp": "0x6b28da66",
+    "blockTimestampMs": "0x1a297952190",
+    "from": "0xe651b798e59dcd9049bf1b3b62324dbbfc7d1dac",
+    "gasPrice": "0x5b8d80"
+  }
+}

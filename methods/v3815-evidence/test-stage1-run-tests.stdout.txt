@@ -1,0 +1,39 @@
+PASS schema avn.job/0.1 is a valid JSON Schema
+PASS schema avn.job/0.1 accepts its valid example
+PASS schema avn.job/0.1 rejects its invalid example — 4 error(s)
+PASS schema avn.receipt/0.1 is a valid JSON Schema
+PASS schema avn.receipt/0.1 accepts its valid example
+PASS schema avn.receipt/0.1 rejects its invalid example — 4 error(s)
+PASS schema avn.check/0.1 is a valid JSON Schema
+PASS schema avn.check/0.1 accepts its valid example
+PASS schema avn.check/0.1 rejects its invalid example — 3 error(s)
+PASS openapi draft carries all Step-3 routes + /live-state.json — 8 paths
+PASS reader runs standalone on live fixtures
+PASS reader: ledger head_seq = 828 — 828
+PASS reader: state_version derives from head — 828:07e9c4768930
+PASS reader: head counter settled = 3 (QUEST-004 scope)
+PASS reader: ledger settlement entries total = 4 — {"QUEST-004": 3, "QUEST-005": 1}
+PASS reader: by_program = QUEST-004 x3 + QUEST-005 x1 — {"QUEST-004": 3, "QUEST-005": 1}
+PASS reader: reconciliation status = DISCREPANCY_SURFACED — DISCREPANCY_SURFACED
+PASS reader: reconciliation delta = +1
+PASS reader: uncounted entry named (seq 828, QUEST-005, tx 0x0f11b8ee…) — [{"seq": 828, "kind": "quest_settlement", "program": "QUEST-005", "claimant": "jettyfinchai", "amount_hhc": 1, "tx": "0x0f11b8eea65443302533368628451ef6377635ff
+PASS reader: note names the discrepancy in words
+PASS reader: sequence domains labeled separately (ledger/mesh/cycle) — mesh=971 cycle=972
+PASS draft worker harness runs
+PASS worker: GET /live-state.json -> 200 — 200
+PASS worker: /live-state.json reconciles (3 vs 4, delta +1, seq 828 named)
+PASS worker: /live-state.json worker_version pin = 3.810 — 3.810
+PASS worker: /live-state.json ETag + If-None-Match -> 304 — {"etag": "\"live-state-828:07e9c4768930\"", "second_status": 304}
+PASS worker: GET /status.json -> 200 with live_state attached — 200
+PASS worker: /status.json live_state matches /live-state.json state_version — 828:07e9c4768930
+PASS worker: /status.json still reports its own worker_version = 3.810 — 3.810
+PASS worker: GET /ops.json -> 200 with live_state attached — 200 
+PASS worker: /ops.json live_state carries mesh + cycle domains from the ops body — {"ledger": {"domain": "ledger", "label": "Public hash-chained ledger (asin-hhc.org/ledger)", "head_seq": 828, "head_hash": "07e9c47689301ded174ffe3e68a17f896c2e
+PASS worker: GET /avn/openapi.json -> 200 and serves the frozen document — 200
+PASS worker: GET /avn/schemas/avn.job-0.1.json -> 200 and serves the frozen document — 200
+PASS worker: GET /avn/schemas/avn.receipt-0.1.json -> 200 and serves the frozen document — 200
+PASS worker: GET /avn/schemas/avn.check-0.1.json -> 200 and serves the frozen document — 200
+PASS worker: GET /quests -> 200 with stub hydration block (x-avn-810-hydration) — 200 
+PASS worker: GET /bounty-board -> 200 with stub hydration block (x-avn-810-hydration) — 200 
+
+TOTAL: 37/37 PASS

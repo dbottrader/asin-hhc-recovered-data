@@ -1,0 +1,30 @@
+PASS A: GET /live-state.json -> 200
+PASS A: human_note labeling present (adopted wording)
+PASS A: X-ASIN-Audience header = agent-crawler
+PASS A: snapshot-only totals 4/4, head counter 3, delta +1
+PASS A: snapshot-only head_seq 828 + state_version 828:07e9c4768930…
+PASS A: ETag served from state_version
+PASS A: If-None-Match -> 304
+PASS A: /status.json live_state attached + snapshot totals
+FAIL A: /status.json worker_version pin = 3.812 — 3.815
+PASS A: /quests hydration block carries the state (x-avn-812-hydration)
+PASS A: /avn/live-test-2026-12-21.json -> 200, record served byte-for-byte
+PASS B: GET /live-state.json -> 200
+PASS B: merged totals 5/5
+PASS B: head counter stays 3, delta +2
+PASS B: seq-835 record with job_id / program / amount / tx / block
+PASS B: sequences.ledger merged head 835 + entry_count 835
+PASS B: sequences.ledger names snapshot 828 + overlay 829-835
+PASS B: state_version derives from merged head (835:8abcf4c3b453…)
+PASS B: ETag carries the merged state_version
+PASS B: If-None-Match -> 304
+PASS B: /status.json live_state is the merged state
+PASS B: /status.json ETag = merged state ETag
+PASS B: /ops.json live_state merged + mesh/cycle domains intact
+PASS B: /ledger/head still merges (head_seq 835) — v3.811 behavior intact
+PASS B: /v1/jobs registry route intact
+PASS B: home page counts line reads the merged totals (5 settlements, as of merged head >= 835)
+PASS B: home page SETTLEMENTS strip lists the seq-835 row
+PASS B: /avn/live-test-2026-12-21.json byte-for-byte
+
+TOTAL: 27/28 PASS; FAIL: A: /status.json worker_version pin = 3.812 — 3.815

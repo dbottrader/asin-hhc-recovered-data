@@ -1,0 +1,37 @@
+PASS A: snapshot-only ledger_entries_total = 4
+PASS A: snapshot-only reconciled_settled_total = 4
+PASS A: snapshot-only head_counter.settled = 3
+PASS A: snapshot-only delta = +1
+PASS A: snapshot-only state_version = 828:07e9c4768930…
+PASS A: snapshot-only sequences.ledger.head_seq = 828, entry_count = 828
+PASS A: snapshot-only sequences.ledger carries no overlay fields
+PASS A: snapshot-only settlements carries no as_of_seq
+PASS A: snapshot-only by_program = QUEST-004 x3 + QUEST-005 x1
+SKIP A: byte-identity vs v3.811 reference (no reference path given)
+PASS A: empty overlay array == no overlay
+PASS B: merged ledger_entries_total = 5
+PASS B: merged reconciled_settled_total = 5
+PASS B: merged head_counter.settled stays 3 (never overwritten)
+PASS B: merged delta = +2
+PASS B: merged by_program adds AVN-TEST-BOUNTY x1 (registry's own label)
+PASS B: seq-835 settlement record present
+PASS B: record carries job_id
+PASS B: record carries program label AVN-TEST-BOUNTY
+PASS B: record carries amount 5 HHC
+PASS B: record carries the settlement tx
+PASS B: record carries Base block 73215920
+PASS B: record via = avn_settlement
+PASS B: uncounted names seq 828 AND seq 835
+PASS B: reconciliation note names the AVN-TEST-BOUNTY settlement
+PASS B: sequences.ledger.head_seq = 835 (merged)
+PASS B: sequences.ledger.head_hash = merged tail hash
+PASS B: sequences.ledger.entry_count = 835
+PASS B: sequences.ledger names the snapshot segment (snapshot_head_seq = 828)
+PASS B: sequences.ledger names the overlay segment (829-835, 7 entries)
+PASS B: sequences.ledger.span spells out snapshot + overlay
+PASS B: state_version derives from the MERGED head (835:8abcf4c3b453…)
+PASS B: settlements.as_of_seq = 835
+PASS B: mesh/cycle domains untouched by the merge
+PASS B: scanSettlements alone counts 5 over merged entries
+
+TOTAL: 34/34 PASS

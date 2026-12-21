@@ -1,0 +1,22 @@
+PASS R1 primary error-envelope, fallback answers -> fund 200, job OPEN
+PASS R1 both endpoints were consulted (primary failed, fallback used)
+PASS R2 all endpoints down -> 503 funding_check_unavailable (not 400 not_found)
+PASS R2 no state recorded: job still AWAITING_FUNDING after the 503
+PASS R2 same tx resubmitted once RPC is back -> 200, job OPEN
+PASS R3 healthy primary, unknown hash -> 400 funding_tx_not_found (unchanged)
+PASS R3 fallback not consulted on a genuine answer
+PASS R4 primary HTTP 500, fallback answers -> fund 200, job OPEN
+PASS R5 GET job + GET list return 200 with every RPC endpoint down
+PASS R6 setup: escrow job funded -> OPEN
+PASS R6 setup: loop reaches SETTLEMENT_QUEUED
+PASS R6 submit-tx accepted; settlement SUBMITTED (receipt not yet on chain)
+PASS R6 checker entry submit-tx accepted; entry SUBMITTED
+PASS R6 baseline: 'not mined yet' carries NO rpc_unavailable marker
+PASS R6 outage: settlement row exposes rpc_unavailable {at, attempts>=2}, distinct from not-mined
+PASS R6 outage: the outage itself confirms/fails NOTHING — settlement still SUBMITTED
+PASS R6 outage: checker entry exposes rpc_unavailable {attempts>=1}, still SUBMITTED
+PASS R6 outage: job still SETTLEMENT_QUEUED, settlement still SUBMITTED (no false state)
+PASS R6 recovery: settlement confirms on read -> job SETTLED
+PASS R6 recovery: both rows CONFIRMED and rpc_unavailable markers cleared
+
+20 passed, 0 failed

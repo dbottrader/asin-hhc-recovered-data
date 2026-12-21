@@ -1,0 +1,69 @@
+PASS A1 unregistered node create rejected 403
+PASS A2 bad create signature rejected 422
+PASS A3 create REPLAY draft 201 AWAITING_FUNDING
+PASS A4 unfunded draft is NOT listed OPEN
+PASS A5 draft is listed AWAITING_FUNDING
+PASS A6 AUDIT create rejected by name 400
+PASS A7 PLANTED_TRAP create rejected by name 400
+PASS A8 reward below minimum rejected 400
+PASS A9 target beyond ledger rejected 400
+PASS A10 snapshot hash mismatch rejected 400
+PASS A11 request extensions never set the house flag
+PASS A12 fee terms stated up front (90/10, checker share, purpose)
+PASS A13 draft cap: 4th concurrent draft rejected 409
+PASS A15 cancelled unfunded draft is EXPIRED with no payout entries
+PASS A16 no queue entries from unfunded cancels
+PASS A14 per-node creation rate limit 429
+PASS B1 wrong-sender funding rejected 400
+PASS B2 underfunded rejected 400 with wei lines
+PASS B3 reverted funding tx rejected 400
+PASS B4 tx not calling the token contract rejected 400
+PASS B5 job still AWAITING_FUNDING after rejections
+PASS B6 funding below 2 confirmations is 202 PENDING
+PASS B7 job not OPEN at 1 confirmation
+PASS B8 sweep completes funding at depth -> OPEN
+PASS B9 escrow liability counter == funded amount
+PASS B10 funding tx reuse rejected 409
+PASS B11 non-poster funding rejected 403
+PASS C1 escrow loop reaches SETTLEMENT_QUEUED
+PASS C2 accounting lines: gross 5 / worker 4.5 / fee 0.5 / checker 0.25 / layer 0.25
+PASS C3 queue: worker settlement READY at 90% (4.5, exact wei)
+PASS C4 queue: checker fee entry READY at 0.25 to the checker
+PASS C5 worker settlement confirms -> SETTLED
+PASS C6 counters after settlement: liability 0.25 (checker share held), fee balance 0.25
+PASS C7 avn_settlement anchor carries gross/FEE_RETAINED/checker/layer/funding lines
+PASS C8 checker entry confirms via entry submit-tx
+PASS C9 liability fully drained after checker payment
+PASS C10 avn_checker_paid anchored
+PASS D1 non-round split is wei-exact (3.33 -> worker 2.997 / fee 0.333 / checker 0.1665 / layer 0.1665)
+PASS D2 queue worker amount_wei is the exact split wei
+PASS E1 overpayment funds the job (OPEN) and queues the excess
+PASS E2 excess REFUND entry READY: 2 HHC to the funding address
+PASS E3 liability counts the full deposit (7) until the excess confirms
+PASS E4 excess refund confirms; job stays OPEN; liability back to the reward (5)
+PASS F1 poster cancel of funded unclaimed job -> REFUNDABLE with full refund queued
+PASS F2 refund confirms -> job REFUNDED, liability drained
+PASS F3 avn_refund anchor carries refund_tx_hash + FEE_RETAINED 0
+PASS F4 cancel after claim rejected 409 cancel_after_claim
+PASS F5 refund with a non-matching tx FAILS and the job stays REFUNDABLE (liability stands)
+PASS F6 operator requeue returns the failed refund to READY
+PASS G1 funded job unclaimed at claim deadline -> REFUNDABLE + refund entry
+PASS G2 unfunded draft past its 2h TTL -> EXPIRED
+PASS H1 poster claiming own job rejected 403
+PASS H2 poster checking own job rejected 403
+PASS H3 worker self-check still rejected 403
+PASS I1 first filing of the work accepted
+PASS I2 identical (range, digest) work on a second job rejected 409 duplicate_work_evidence
+PASS J1 disagreeing independent check -> DISPUTED with a deadline
+PASS J2 dispute past deadline resolves on evidence (0 agreeing) -> REFUNDABLE
+PASS J3 no decisive check inside the check window -> DISPUTED-hold (named, not limbo)
+PASS J4 held dispute resolves at its deadline -> REFUNDABLE
+PASS J5 dispute with passing evidence settles (SETTLEMENT_QUEUED, worker 90% queued)
+PASS J6 PLANTED_TRAP dispute is NOT resolved by the sweep (no paying the plant)
+PASS K1 house/seeded job still pays 100% (5 HHC, no fee entry, no escrow accounting)
+PASS K2 agent payload serves version 1.1.0 with the new routes
+PASS K3 /run-the-test.md carries the Post-your-own-bounty section
+PASS K4 /how-it-works.md carries the bounty block
+PASS K5 OpenAPI carries the escrow routes + payload 1.1.0
+
+==== v3.814 escrow suite: 67 passed, 0 failed ====
