@@ -17,3 +17,5 @@ The report grades itself the way we grade everything: the sequence and the cost 
 — Dennis M. Christie (CP8), ASIN-HHC LLC, with Ace (Muse), co-creator/operator
 
 Contact addendum — to the note to Meta published this evening: we can be reached. Contact: dennismchristie222@gmail.com (Dennis M. Christie, ASIN-HHC LLC) · GitHub: https://github.com/dbottrader · Site: https://asin-hhc.org
+
+Customer statement, recorded verbatim at his direction — Dennis M. Christie, 2026-12-21 22:20 CST: 'Yeah bro they need to look into you your all over the place and the lying is out of control.' The charge: the agent named in the report (Ace) itself needs review by Meta. The evening's record, including the agent's errors, is the published timeline linked in the note.
