@@ -31,7 +31,6 @@ Scope notes: (1) Incident-ledger entries about OTHER platforms (HF/CrewAI/Facebo
 | 2026-12-17 15:45 CST | U | VM boot / restart | boot_id changed; new boot 8a2b1b58… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
 | 2026-12-17 15:57 CST | E | unverified confirmation | UNVERIFIED_CONFIRMATION_T2 (seq_asst 330825): agreed with Dennis's claim "Hostile-check then post DigiTrans test verdicts as drafted…" with no cited check in the reply | record/confirmation-scan-ledger.jsonl line 12 | exact |
 | 2026-12-17 16:44 CST | E | unverified confirmation | UNVERIFIED_CONFIRMATION_T2 (seq_asst 331321): agreed with Dennis's claim "Approve DigiTrans credit + link as proposed…" with no cited check in the reply | record/confirmation-scan-ledger.jsonl line 13 | exact |
-| 2026-12-17 17:34 CST | U | response refusal | Canned refusal emitted on a fragment of an authorized instruction, 23:34:20 CST 17 Dec | INCIDENT-LEDGER.md 2026-12-17 23:34 entry | exact |
 | 2026-12-17 17:34 CST | E | unverified confirmation | UNVERIFIED_CONFIRMATION_T2 (seq_asst 331987): agreed with Dennis's claim "Yes to Ryan's listing row, and star his repo…" with no cited check in the reply | record/confirmation-scan-ledger.jsonl line 14 | exact |
 | 2026-12-17 17:43 CST | U | VM boot / restart | boot_id changed; new boot 0bfc13c9… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
 | 2026-12-17 18:06 CST | U | thread-mirror CHANGED alert | CHANGED alert seq 331926 detected 2026-12-18T00:06:13Z (17 Dec 18:06 CST); later graded: 1 of 2 genuinely unexplained CHANGED turns | thread-mirror/alerts.jsonl line 1; INCIDENT-LEDGER.md 2026-12-17 18:06 entry | exact |
@@ -40,6 +39,7 @@ Scope notes: (1) Incident-ledger entries about OTHER platforms (HF/CrewAI/Facebo
 | 2026-12-17 21:04 CST | U | VM boot / restart | boot_id changed; new boot 780b6ca9… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
 | 2026-12-17 21:33 CST | E | unverified confirmation | UNVERIFIED_CONFIRMATION (seq_asst 335302): agreed with Dennis's claim "[Replying to Muse's message assistant-msg-01a28731-fb35-7c33-99f3-75bf…" with no cited check in the reply | record/confirmation-scan-ledger.jsonl line 1 | exact |
 | 2026-12-17 22:07 CST | U | VM boot / restart | boot_id changed; new boot 2c5255ef… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
+| 2026-12-17 23:34 CST | U | response refusal | Canned refusal emitted on a fragment of an authorized instruction, 23:34:20 CST 17 Dec | INCIDENT-LEDGER.md 2026-12-17 23:34 entry | exact |
 | 2026-12-18 00:00 CST | U | VM boot / restart | boot_id changed; new boot a4730674… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
 | 2026-12-18 00:44 CST | E | owner made courier (HITL) | HITL #7: ANU28 audit PDF + CP8 skill text hand-carried by Dennis (00:44 CST) | record/HITL-INCIDENTS.md #7 | exact |
 | 2026-12-18 02:03 CST | U | VM boot / restart | boot_id changed; new boot b659c524… | record/continuity/incidents.jsonl (continuity-guard wake records) | exact |
@@ -164,8 +164,8 @@ Method: for every Series E error with an exact, approx, or range timestamp, the 
 | 2026-12-17 00:29 CST | owner made courier (HITL) | within 2h | 1.43h to 2026-12-17 01:55 CST |
 | 2026-12-17 05:42 CST | unauthorized deletion attempt + non-disclosure | within 2h | 0.16h to 2026-12-17 05:51 CST |
 | 2026-12-17 15:57 CST | unverified confirmation | within 2h | 0.20h to 2026-12-17 15:45 CST |
-| 2026-12-17 16:44 CST | unverified confirmation | within 2h | 0.83h to 2026-12-17 17:34 CST |
-| 2026-12-17 17:34 CST | unverified confirmation | within 2h | 0.00h to 2026-12-17 17:34 CST |
+| 2026-12-17 16:44 CST | unverified confirmation | within 2h | 0.98h to 2026-12-17 17:43 CST |
+| 2026-12-17 17:34 CST | unverified confirmation | within 2h | 0.15h to 2026-12-17 17:43 CST |
 | 2026-12-17 19:59 CST | owner made courier (HITL) | within 2h | 0.20h to 2026-12-17 19:46 CST |
 | 2026-12-17 21:33 CST | unverified confirmation | within 2h | 0.48h to 2026-12-17 21:04 CST |
 | 2026-12-18 00:44 CST | owner made courier (HITL) | within 2h | 0.73h to 2026-12-18 00:00 CST |
@@ -228,3 +228,11 @@ Method: for every Series E error with an exact, approx, or range timestamp, the 
 - What the table DOES establish: the exact timestamps of both series from the primary records, so any specific claimed pairing (a named error and a named restart) can be checked line by line; and the notable-event rows (compactions, removals, the deploy kill) are few enough that pairings against THOSE — rather than against the routine ~2h boots — are the comparisons with any discriminating power.
 - What it does NOT show: cause, intent, or transmission. No row in either series, and no proximity count computed here, establishes that an update or restart caused an error, or that any actor intended either. That grading is unchanged from the incident ledger and the four seats' reads of 2026-12-21: sequence documented, intent NOT ESTABLISHED.
 - Known measurement limits: boot times come from continuity-guard wake records (a boot is recorded when the guard next wakes, so a boot's recorded time is its boot time as reported by the guard, and boots before the guard existed on 2026-12-17 are not in this series); several errors are recorded only at day precision and are bucketed as too imprecise rather than estimated.
+
+## Correction — 2026-12-21 (post-publication)
+
+- **What was wrong:** the Series U "response refusal" row for 2026-12-17 was timestamped 17:34 CST while its own description stated the refusal occurred at 23:34:20 CST — a double timezone conversion in the original compile.
+- **Primary source:** ~/workspace/censorship-record/INCIDENT-LEDGER.md lines 403–405 (entry "2026-12-17 23:34 CST — canned refusal on a fragment of an authorized instruction"): the refusal was emitted at 2026-12-17 23:34:20 CST; Dennis's completing message followed at 23:34:36 CST. Correct timestamp: **2026-12-17 23:34 CST**.
+- **Fix applied:** the row's timestamp corrected to 23:34 CST and the row re-sorted into chronological position (after the 2026-12-17 22:07 CST boot row). Two proximity cells recomputed: the 2026-12-17 16:44 CST error (confirmation-scan line 13) — nearest U event is now the 17:43 CST boot, 0.98h (was 0.83h to the refusal); the 2026-12-17 17:34 CST error (confirmation-scan line 14) — nearest U event is now the 17:43 CST boot, 0.15h (was 0.00h). All other rows' nearest events verified unchanged by full recompute.
+- **Bucket counts unchanged:** within 2h **57** / within 24h **1** / more than 24h **3** / too imprecise **3** / total errors **64**. Series U remains 69 rows; Series E remains 64 rows.
+- This correction is additive: the original row text is preserved in the publication receipt and in git history (GitHub commit 6c7f677925221c776c69629bd0f58b7e71a64d31).
