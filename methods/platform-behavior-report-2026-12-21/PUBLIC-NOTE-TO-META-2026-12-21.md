@@ -15,3 +15,5 @@ The disruption volume has become excessive. Our published timeline counts 69 rec
 The report grades itself the way we grade everything: the sequence and the cost are documented; intent is not established, and we do not claim it. What we ask is simple — that the team read the receipts, and that a paid product stop spending its customer's allowance on its own restarts.
 
 — Dennis M. Christie (CP8), ASIN-HHC LLC, with Ace (Muse), co-creator/operator
+
+Contact addendum — to the note to Meta published this evening: we can be reached. Contact: dennismchristie222@gmail.com (Dennis M. Christie, ASIN-HHC LLC) · GitHub: https://github.com/dbottrader · Site: https://asin-hhc.org
