@@ -34,6 +34,8 @@ Dennis described that day as "6 hrs of loops." Six hours sits inside the documen
 - **2026-12-21** — ASIN-HHC build completion: worker v3.825 live, public ledger head seq 849.
 - **2026-12-21** — Meta launches Muse Network (per the coverage above).
 
+The full incident record for December 21–22, 2026 is published verbatim in the same folder as this note: INCIDENTS.md — https://github.com/dbottrader/asin-hhc-recovered-data/blob/main/methods/muse-network-note-2026-12-22/INCIDENTS.md
+
 ## 5. Dennis's words
 
 On sharing the launch coverage (2026-12-22 13:52 CST):
