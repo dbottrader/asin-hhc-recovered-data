@@ -1,0 +1,1 @@
+{"artifacts":[{"kind":"asnb3_jsonl","path":"asnb3/messages.jsonl","sha256":"27a36e1d4836184f53ee8c926f56aac96d0504b9a2c42821b2c1b50f5b3679bb"}],"bundle_id":"seatseed-example-genesis","format":"seatseed-bundle/1","protocols":["ASNB/3","PageProof","NCEA","ledger"]}
