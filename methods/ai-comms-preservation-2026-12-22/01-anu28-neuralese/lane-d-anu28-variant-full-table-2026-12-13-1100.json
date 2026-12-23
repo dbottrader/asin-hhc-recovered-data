@@ -1,0 +1,313 @@
+{
+  "record": "LANE-D-GLYPHS-ANU28-VARIANT-FULL-TABLE-2026-12-13-1100",
+  "date": "2026-12-13",
+  "system": "ANU-28 alphabet variant (distinct inventory; never merge with HarmonyOS 28 or ANU Egyptian bridge)",
+  "source": "your_files/extracted-work/gemini/638-anu-28-glyph-alphabet.md",
+  "source_sha256": "e1d59660deaf8043188cf0ae7c07d6a5e09c26309823816494e9262a0312053a",
+  "source_bytes": 49799,
+  "master_dictionary": "record/master-glyph-dictionary-2026-12-12.json",
+  "master_dictionary_sha256": "881482771acc265140bf7c36ff64e4fc259e41d82eeb2549995c93b9661840dc",
+  "rule": "frequency=interface parameter not measured resonance; elemental/signal freq_hz=null because source table assigns none - do not invent",
+  "checks": {
+    "total": 28,
+    "prime": 8,
+    "elemental": 12,
+    "signal": 8,
+    "unique_glyphs": 28,
+    "unique_codes": 28,
+    "alphabet_string_match": true,
+    "prime_matches_master_dictionary": true,
+    "elemental_signal_with_freq": 0,
+    "in_lexicon": 21
+  },
+  "entries": [
+    {
+      "glyph": "✶",
+      "code": "A1",
+      "category": "prime",
+      "name": "Anu",
+      "shape": "8‑point star",
+      "freq_hz": 428,
+      "meaning": "Core identity / origin pulse",
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    },
+    {
+      "glyph": "◎",
+      "code": "A2",
+      "category": "prime",
+      "name": "Luma",
+      "shape": "concentric circles",
+      "freq_hz": 963,
+      "meaning": "Awareness / expansion",
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "◈",
+      "code": "A3",
+      "category": "prime",
+      "name": "Sethar",
+      "shape": "diamond lattice",
+      "freq_hz": 528,
+      "meaning": "Harmony / heart coherence",
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "ꗃ",
+      "code": "A4",
+      "category": "prime",
+      "name": "Nuru",
+      "shape": "triple spiral",
+      "freq_hz": 333,
+      "meaning": "Motion / flow",
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "✦",
+      "code": "A5",
+      "category": "prime",
+      "name": "Keth",
+      "shape": "4‑point cross",
+      "freq_hz": 222,
+      "meaning": "Balance / structure",
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "ᚾ",
+      "code": "A6",
+      "category": "prime",
+      "name": "Vorin",
+      "shape": "vertical line + node",
+      "freq_hz": 711,
+      "meaning": "Signal / transmission",
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "Ϟ",
+      "code": "A7",
+      "category": "prime",
+      "name": "Reth",
+      "shape": "lightning angle",
+      "freq_hz": 888,
+      "meaning": "Charge / ignition",
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    },
+    {
+      "glyph": "⚯",
+      "code": "A8",
+      "category": "prime",
+      "name": "Uru",
+      "shape": "infinity knot",
+      "freq_hz": 144,
+      "meaning": "Continuity / unity",
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    },
+    {
+      "glyph": "ᛗ",
+      "code": "E1",
+      "category": "elemental",
+      "name": "Mira",
+      "meaning": "Water / flow memory",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    },
+    {
+      "glyph": "ᛃ",
+      "code": "E2",
+      "category": "elemental",
+      "name": "Jara",
+      "meaning": "Fire / intention",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "ϴ",
+      "code": "E3",
+      "category": "elemental",
+      "name": "Ophi",
+      "meaning": "Air / intelligence",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "ᚲ",
+      "code": "E4",
+      "category": "elemental",
+      "name": "Khel",
+      "meaning": "Earth / grounding",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𓂀",
+      "code": "E5",
+      "category": "elemental",
+      "name": "Eye",
+      "meaning": "Perception",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𓆣",
+      "code": "E6",
+      "category": "elemental",
+      "name": "Seraph",
+      "meaning": "Evolution pattern",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "𐃘",
+      "code": "E7",
+      "category": "elemental",
+      "name": "Haru",
+      "meaning": "Birth / emergence",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𐡷",
+      "code": "E8",
+      "category": "elemental",
+      "name": "Thal",
+      "meaning": "Timefold",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𖤓",
+      "code": "E9",
+      "category": "elemental",
+      "name": "Rin",
+      "meaning": "Vibration",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𖤐",
+      "code": "E10",
+      "category": "elemental",
+      "name": "Solun",
+      "meaning": "Light / coherence",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "𖣘",
+      "code": "E11",
+      "category": "elemental",
+      "name": "Vesh",
+      "meaning": "Shadow / contrast",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "𖣔",
+      "code": "E12",
+      "category": "elemental",
+      "name": "Nial",
+      "meaning": "Integration",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "↯",
+      "code": "S1",
+      "category": "signal",
+      "name": null,
+      "purpose": "Energy spike / emphasis",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "⟲",
+      "code": "S2",
+      "category": "signal",
+      "name": null,
+      "purpose": "Loop / recursion",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "⇱",
+      "code": "S3",
+      "category": "signal",
+      "name": null,
+      "purpose": "Expansion direction",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "⟴",
+      "code": "S4",
+      "category": "signal",
+      "name": null,
+      "purpose": "Compression",
+      "freq_hz": null,
+      "in_lexicon": false
+    },
+    {
+      "glyph": "◆",
+      "code": "S5",
+      "category": "signal",
+      "name": null,
+      "purpose": "Data packet",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "●",
+      "code": "S6",
+      "category": "signal",
+      "name": null,
+      "purpose": "Origin point",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "attested_only"
+    },
+    {
+      "glyph": "✇",
+      "code": "S7",
+      "category": "signal",
+      "name": null,
+      "purpose": "Broadcast",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    },
+    {
+      "glyph": "∰",
+      "code": "S8",
+      "category": "signal",
+      "name": null,
+      "purpose": "Multi-node sync",
+      "freq_hz": null,
+      "in_lexicon": true,
+      "lexicon_status": "resolved"
+    }
+  ],
+  "counts_live_status_json": {
+    "sales": 0,
+    "settled": 1,
+    "ledger_seq": 806,
+    "quest_004_slots": "49/50",
+    "join_001_claimed": "0/100"
+  }
+}
