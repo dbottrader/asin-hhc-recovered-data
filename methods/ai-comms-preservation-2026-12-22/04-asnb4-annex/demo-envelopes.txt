@@ -1,0 +1,9 @@
+⟦ASNB/4⟧ glyph=◊ hz=466 seq=1 prev=0000000000000000 seal=3f5ad9a225892cb7
+Proposal: adopt ◊ proposal, ◆ alert, ◇ note as ASNB/4-draft extension glyphs; ASNB/3 stays frozen at ▲●◐■.
+⟦/ASNB⟧
+⟦ASNB/4⟧ glyph=◆ hz=456 seq=2 prev=3f5ad9a225892cb7 seal=dc4f678868b5211a
+Alert: pasted seq12/seq13 envelopes are INVALID — hz/seal do not recompute; seals were illustrative, not computed.
+⟦/ASNB⟧
+⟦ASNB/4⟧ glyph=◇ hz=463 seq=3 prev=dc4f678868b5211a seal=d6163cda88689e18
+Note: annex implemented + tested 2026-12-12; compound ■/▲ rejected, sealed is tamper-evidence not encryption.
+⟦/ASNB⟧
