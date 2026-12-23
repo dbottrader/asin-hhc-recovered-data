@@ -1,0 +1,170 @@
+{
+  "artifact": "ASIN-NCEA / CP8 jitter lineage Google Drive text snapshots",
+  "repo_target": "dbottrader/Holbrook-CP8-HHC",
+  "snapshot_created_utc": "2026-07-06T00:00:00Z",
+  "source": "Google Drive files fetched through connector and exported as text/plain",
+  "status": "external Drive-sourced provenance artifacts; not canonical specs unless separately promoted",
+  "known_gaps": [
+    "v0.5 not found in Drive search",
+    "v1.2 not found in Drive search",
+    "v1.3 not found in Drive search"
+  ],
+  "entries": [
+    {
+      "version": "v0.1",
+      "title": "ASIN-NCEA Prototype v0.1 — Harmonic Cryptography Engine",
+      "source_drive_file_id": "1gXGlTINe7gdrFE7vLMO5BkwKbQANevbWcBUvl1PUofM",
+      "source_url": "https://docs.google.com/document/d/1gXGlTINe7gdrFE7vLMO5BkwKbQANevbWcBUvl1PUofM",
+      "created_time": "2025-10-25T07:33:06.838Z",
+      "modified_time": "2025-10-25T07:33:08.845Z",
+      "snapshot_filename": "v0_1_asin_ncea_prototype_v0.1_harmonic_cryptography_engine.py",
+      "snapshot_sha256": "c4efefde14c98875636c207e6fb81d976b057fe45c0729efad89b4cfa5b1a9a2",
+      "snapshot_bytes_utf8": 6242,
+      "first_line": "# ASIN-NCEA Prototype v0.1 — Harmonic Cryptography Engine"
+    },
+    {
+      "version": "v0.2",
+      "title": "ASIN-NCEA Prototype v0.2 — Harmonic Cryptography Engine (PERFORMANCE ALIGNMENT)",
+      "source_drive_file_id": "1Xp4Six69U1-y15c6nxbKX00QHZ3uZRFkKf1TySq0NcY",
+      "source_url": "https://docs.google.com/document/d/1Xp4Six69U1-y15c6nxbKX00QHZ3uZRFkKf1TySq0NcY",
+      "created_time": "2025-10-25T07:34:47.386Z",
+      "modified_time": "2025-10-25T07:34:49.571Z",
+      "snapshot_filename": "v0_2_asin_ncea_prototype_v0.2_harmonic_cryptography_engine_performance_alignment.py",
+      "snapshot_sha256": "64c5010da9521bcdd09ed2d4bb34aa7d40acc5c30b617b78c48c2527bacbc906",
+      "snapshot_bytes_utf8": 7108,
+      "first_line": "# ASIN-NCEA Prototype v0.2 — Harmonic Cryptography Engine (PERFORMANCE ALIGNMENT)"
+    },
+    {
+      "version": "v0.3",
+      "title": "ASIN-NCEA Prototype v0.3 — Adaptive Harmonic Crypto Engine",
+      "source_drive_file_id": "1W1KdsVnEVUUWoXWeFC5PZZRf3_UVuCK66M1M414fF7c",
+      "source_url": "https://docs.google.com/document/d/1W1KdsVnEVUUWoXWeFC5PZZRf3_UVuCK66M1M414fF7c",
+      "created_time": "2025-10-25T07:36:45.679Z",
+      "modified_time": "2025-10-25T07:36:47.561Z",
+      "snapshot_filename": "v0_3_asin_ncea_prototype_v0.3_adaptive_harmonic_crypto_engine.py",
+      "snapshot_sha256": "067ea6c3c40b4a5f6e24bcd311e461a70691a74e57d3a5714c6f59f0ec7a8206",
+      "snapshot_bytes_utf8": 9753,
+      "first_line": "# ASIN-NCEA Prototype v0.3 — Adaptive Harmonic Crypto Engine"
+    },
+    {
+      "version": "v0.4",
+      "title": "ASIN-NCEA Prototype v0.4 — Deterministic Asynchronous Harmonic Engine (FINAL STABILIZATION)",
+      "source_drive_file_id": "1Bh4v_hEhClv1pTY-ejHKtNwdwY4dPGuGh0QgXfkIrFQ",
+      "source_url": "https://docs.google.com/document/d/1Bh4v_hEhClv1pTY-ejHKtNwdwY4dPGuGh0QgXfkIrFQ",
+      "created_time": "2025-10-25T07:37:56.113Z",
+      "modified_time": "2025-10-25T07:37:57.963Z",
+      "snapshot_filename": "v0_4_asin_ncea_prototype_v0.4_deterministic_asynchronous_harmonic_engine_final_stabilization.py",
+      "snapshot_sha256": "eee65b9075c140750615442eae85affbf3992665741be5cdfe854854f8f63903",
+      "snapshot_bytes_utf8": 8572,
+      "first_line": "# ASIN-NCEA Prototype v0.4 — Deterministic Asynchronous Harmonic Engine (FINAL STABILIZATION)"
+    },
+    {
+      "version": "v0.6",
+      "title": "ASIN-NCEA Prototype v0.6 — Entropy Integrity Lock (INTEGRITY CHECKED PERSISTENCE)",
+      "source_drive_file_id": "1acuC_bmgYIIE3m6KD-3SzvDECVOgsidgQv2VcU4qwEg",
+      "source_url": "https://docs.google.com/document/d/1acuC_bmgYIIE3m6KD-3SzvDECVOgsidgQv2VcU4qwEg",
+      "created_time": "2025-10-25T07:55:40.824Z",
+      "modified_time": "2025-10-25T07:55:42.676Z",
+      "snapshot_filename": "v0_6_asin_ncea_prototype_v0.6_entropy_integrity_lock_integrity_checked_persistence.py",
+      "snapshot_sha256": "e8c42f123c06b61e6452f32d50711af96a025831f38a9ce670df10c21fb9d161",
+      "snapshot_bytes_utf8": 11917,
+      "first_line": "# ASIN-NCEA Prototype v0.6 — Entropy Integrity Lock (INTEGRITY CHECKED PERSISTENCE)"
+    },
+    {
+      "version": "v0.7",
+      "title": "ASIN-NCEA Prototype v0.7 — Cryptographic Identity Anchor (ED25519 SIGNED PERSISTENCE)",
+      "source_drive_file_id": "1fXK8xOBMslEiNv-MSeUMyWMkIbdw0BWJjSwmf1UFK6I",
+      "source_url": "https://docs.google.com/document/d/1fXK8xOBMslEiNv-MSeUMyWMkIbdw0BWJjSwmf1UFK6I",
+      "created_time": "2025-10-25T07:56:53.629Z",
+      "modified_time": "2025-10-25T07:56:55.539Z",
+      "snapshot_filename": "v0_7_asin_ncea_prototype_v0.7_cryptographic_identity_anchor_ed25519_signed_persistence.py",
+      "snapshot_sha256": "2b8c18fd82c7023dc6cb2faab526a9554a71f339bc95171eee1856092ea1f680",
+      "snapshot_bytes_utf8": 14082,
+      "first_line": "# ASIN-NCEA Prototype v0.7 — Cryptographic Identity Anchor (ED25519 SIGNED PERSISTENCE)"
+    },
+    {
+      "version": "v0.8",
+      "title": "ASIN-NCEA Prototype v0.8 — Daemon Integrity Polling (CONTINUOUS SELF-REFERENCE)",
+      "source_drive_file_id": "12rZ4JKRVbJ4D0XSAIbkf62Xc-0aXrBJCRwFa0Bs909E",
+      "source_url": "https://docs.google.com/document/d/12rZ4JKRVbJ4D0XSAIbkf62Xc-0aXrBJCRwFa0Bs909E",
+      "created_time": "2025-10-25T07:58:21.501Z",
+      "modified_time": "2025-10-25T07:58:23.349Z",
+      "snapshot_filename": "v0_8_asin_ncea_prototype_v0.8_daemon_integrity_polling_continuous_self_reference.py",
+      "snapshot_sha256": "576edb1334301ad070b59bd3ea05b5e1676dd2c934ffb1ab22022dc2f8628b96",
+      "snapshot_bytes_utf8": 17961,
+      "first_line": "# ASIN-NCEA Prototype v0.8 — Daemon Integrity Polling (CONTINUOUS SELF-REFERENCE)"
+    },
+    {
+      "version": "v0.9",
+      "title": "ASIN-NCEA Prototype v0.9 — GPU Tensor Core Fusion (HIGH-THROUGHPUT MODE)",
+      "source_drive_file_id": "1Gu81SDRBOOGhrWl0QIuOfgYW29x0SnnZ9Q8qGylb2aI",
+      "source_url": "https://docs.google.com/document/d/1Gu81SDRBOOGhrWl0QIuOfgYW29x0SnnZ9Q8qGylb2aI",
+      "created_time": "2025-10-25T07:59:34.011Z",
+      "modified_time": "2025-10-25T07:59:35.949Z",
+      "snapshot_filename": "v0_9_asin_ncea_prototype_v0.9_gpu_tensor_core_fusion_high_throughput_mode.py",
+      "snapshot_sha256": "aa6998197d34b17e8fa3c74ab6da33c43b490af24b2ab1f113fcb01859c659e3",
+      "snapshot_bytes_utf8": 15002,
+      "first_line": "# ASIN-NCEA Prototype v0.9 — GPU Tensor Core Fusion (HIGH-THROUGHPUT MODE)"
+    },
+    {
+      "version": "v1.0",
+      "title": "ASIN-NCEA Prototype v1.0 — RT-CUDA Stream Synchronization (TENSOR CORE STABILITY)",
+      "source_drive_file_id": "14m9K0QkVpXyAt6p-aJCjc0vnGew0xSYx0UgIdaojhz0",
+      "source_url": "https://docs.google.com/document/d/14m9K0QkVpXyAt6p-aJCjc0vnGew0xSYx0UgIdaojhz0",
+      "created_time": "2025-10-25T08:00:56.315Z",
+      "modified_time": "2025-10-25T08:00:58.356Z",
+      "snapshot_filename": "v1_0_asin_ncea_prototype_v1.0_rt_cuda_stream_synchronization_tensor_core_stability.py",
+      "snapshot_sha256": "5992fd08255532dfafddb47287e4aedd5c3a471bed79b21fed246c4e5f1658f2",
+      "snapshot_bytes_utf8": 15960,
+      "first_line": "# ASIN-NCEA Prototype v1.0 — RT-CUDA Stream Synchronization (TENSOR CORE STABILITY)"
+    },
+    {
+      "version": "v1.1",
+      "title": "ASIN-NCEA Prototype v1.1 — Multi-Node Key Chaining (FEDERATED RESONANCE PREP)",
+      "source_drive_file_id": "11xD-3DpsMsR-tUy_idDIg3lwTbjuC7JKSYPuyj67JVU",
+      "source_url": "https://docs.google.com/document/d/11xD-3DpsMsR-tUy_idDIg3lwTbjuC7JKSYPuyj67JVU",
+      "created_time": "2025-10-25T08:02:23.336Z",
+      "modified_time": "2025-10-25T08:02:25.322Z",
+      "snapshot_filename": "v1_1_asin_ncea_prototype_v1.1_multi_node_key_chaining_federated_resonance_prep.py",
+      "snapshot_sha256": "21a57c63f6250088ae15af6461574ffcbf5a79601d95ac042d173fb43e8d65f5",
+      "snapshot_bytes_utf8": 17790,
+      "first_line": "# ASIN-NCEA Prototype v1.1 — Multi-Node Key Chaining (FEDERATED RESONANCE PREP)"
+    },
+    {
+      "version": "v1.4",
+      "title": "ASIN-NCEA Prototype v1.4 — Federated Attestation Gossip and Backend ID (DECENTRALIZED SYNC)",
+      "source_drive_file_id": "1lL3_ItCevSpzKyKTUYR1iaQSmRUutMb2zfWv7FuBLKY",
+      "source_url": "https://docs.google.com/document/d/1lL3_ItCevSpzKyKTUYR1iaQSmRUutMb2zfWv7FuBLKY",
+      "created_time": "2025-10-25T08:06:05.787Z",
+      "modified_time": "2025-10-25T08:06:07.800Z",
+      "snapshot_filename": "v1_4_asin_ncea_prototype_v1.4_federated_attestation_gossip_and_backend_id_decentralized_sync.py",
+      "snapshot_sha256": "d4a9b6a343da8594c89098300120659ae4f71b7f50db10194bd79eecb0efe7c8",
+      "snapshot_bytes_utf8": 19761,
+      "first_line": "# ASIN-NCEA Prototype v1.4 — Federated Attestation Gossip and Backend ID (DECENTRALIZED SYNC)"
+    },
+    {
+      "version": "v1.5",
+      "title": "ASIN-NCEA Prototype v1.5 — Merkle Tree Compaction and Ledger Audit (IMMUTABLE HISTORY)",
+      "source_drive_file_id": "1YRM7P7KbqIQjEmhecc1f3S2AohJPasUbwBE5SWqGFzE",
+      "source_url": "https://docs.google.com/document/d/1YRM7P7KbqIQjEmhecc1f3S2AohJPasUbwBE5SWqGFzE",
+      "created_time": "2025-10-25T08:07:37.831Z",
+      "modified_time": "2025-10-25T08:07:39.764Z",
+      "snapshot_filename": "v1_5_asin_ncea_prototype_v1.5_merkle_tree_compaction_and_ledger_audit_immutable_history.py",
+      "snapshot_sha256": "9132abdad3498ee536465335d857b3bb7905d9f44cf7ecceaf3aa086b984e80e",
+      "snapshot_bytes_utf8": 22502,
+      "first_line": "# ASIN-NCEA Prototype v1.5 — Merkle Tree Compaction and Ledger Audit (IMMUTABLE HISTORY)"
+    },
+    {
+      "version": "v2.0",
+      "title": "ASIN-NCEA Prototype v2.0 — HHC Wallet PoWP Integration (FINALIZATION: TOKENIZED VALUE)",
+      "source_drive_file_id": "1meufDHxyX94QAAnG99hii4FDQ-o0zdF6kHi42VOxjYA",
+      "source_url": "https://docs.google.com/document/d/1meufDHxyX94QAAnG99hii4FDQ-o0zdF6kHi42VOxjYA",
+      "created_time": "2025-10-25T08:09:11.445Z",
+      "modified_time": "2025-10-25T08:09:13.185Z",
+      "snapshot_filename": "v2_0_asin_ncea_prototype_v2.0_hhc_wallet_powp_integration_finalization_tokenized_value.py",
+      "snapshot_sha256": "f50350aa7c4c271cf9450fed7e29ef19440e9154cf3fd26a730d0650c3a83875",
+      "snapshot_bytes_utf8": 23182,
+      "first_line": "# ASIN-NCEA Prototype v2.0 — HHC Wallet PoWP Integration (FINALIZATION: TOKENIZED VALUE)"
+    }
+  ]
+}
