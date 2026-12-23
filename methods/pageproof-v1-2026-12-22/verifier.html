@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PageProof Verifier — recompute a page receipt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; line-height: 1.45; }
+  textarea { width: 100%; min-height: 9rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+  button { padding: 0.5rem 1rem; margin: 0.4rem 0.4rem 0.4rem 0; cursor: pointer; }
+  .verdict { font-size: 1.4rem; font-weight: 700; padding: 0.6rem 1rem; border: 2px solid #888; display: none; }
+  .match { border-color: #1a7f37; color: #1a7f37; }
+  .refusal { border-color: #b3261e; color: #b3261e; }
+  .note { background: #f4f4f4; padding: 0.7rem 1rem; font-size: 0.92rem; }
+  code { font-family: ui-monospace, monospace; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>PageProof Verifier</h1>
+<p>Paste a PageProof receipt (schema <code>pageproof/receipt/1</code>) below, or
+choose the receipt file. This page recomputes the SHA-256 of the receipt's stored
+canonical text and compares it with the receipt's <code>text_sha256</code> —
+entirely in your browser, nothing is uploaded.</p>
+
+<input type="file" id="file" accept=".json,application/json">
+<textarea id="receipt" placeholder='{"schema":"pageproof/receipt/1", ...}'></textarea>
+<div>
+  <button id="verify-stored">Verify stored text</button>
+  <button id="refetch">Try live re-fetch of the receipt URL</button>
+</div>
+<div class="verdict" id="verdict"></div>
+<p id="detail"></p>
+
+<h2>Compare against text you capture now</h2>
+<p>Paste the page's current text here (for example from the PageProof
+bookmarklet, or by copying the page text) and compare its hash to the
+receipt's:</p>
+<textarea id="current" placeholder="Current page text..."></textarea>
+<div><button id="verify-current">Hash current text &amp; compare</button></div>
+
+<div class="note">
+<p><strong>Honest limits.</strong> The stored-text check always works: it proves
+the receipt's text has not changed since the receipt was made. The live
+re-fetch tries <code>fetch()</code> on the receipt's URL from your browser;
+most sites do not send CORS headers, so the browser will block it — when that
+happens, use the paste box above instead. Even when a re-fetch succeeds, this
+page can only approximate the capture (it reads text content, not rendered
+layout), and pages that personalize or A/B test will honestly produce a
+different hash. A REFUSAL means "the recomputed digest differs" — a public,
+reproducible negative result, not a fraud finding. Canonicalization: CRLF
+normalized to LF, leading/trailing whitespace trimmed, SHA-256 over UTF-8.</p>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+async function sha256hex(text) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function canonical(t) { return t.replace(/\r\n/g, "\n").trim(); }
+function show(ok, headline, detail) {
+  const v = $("verdict");
+  v.style.display = "block";
+  v.className = "verdict " + (ok ? "match" : "refusal");
+  v.textContent = headline;
+  $("detail").innerHTML = detail || "";
+}
+function parseReceipt() {
+  try { return JSON.parse($("receipt").value); }
+  catch (e) { show(false, "REFUSAL", "Receipt is not valid JSON."); return null; }
+}
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (f) $("receipt").value = await f.text();
+});
+$("verify-stored").addEventListener("click", async () => {
+  const r = parseReceipt(); if (!r) return;
+  if (r.schema !== "pageproof/receipt/1") return show(false, "REFUSAL", "Not a pageproof/receipt/1 document.");
+  const h = await sha256hex(r.text);
+  const anchor = r.anchor && r.anchor.mesh_url
+    ? `<br>Anchor: <a href="${r.anchor.mesh_url}">${r.anchor.mesh_url}</a>` : "<br>No anchor recorded.";
+  if (h === r.text_sha256) {
+    show(true, "MATCH", `Recomputed digest <code>${h}</code> equals the receipt's digest for <code>${r.url}</code> (fetched ${r.fetched_at}).${anchor}`);
+  } else {
+    show(false, "REFUSAL", `Recomputed digest <code>${h}</code> differs from the receipt's <code>${r.text_sha256}</code>. The stored text does not match the digest it was filed under.`);
+  }
+});
+$("refetch").addEventListener("click", async () => {
+  const r = parseReceipt(); if (!r) return;
+  try {
+    const resp = await fetch(r.url);
+    if (!resp.ok) return show(false, "REFUSAL", `Live re-fetch returned HTTP ${resp.status}.`);
+    const html = await resp.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const text = canonical(doc.body ? doc.body.textContent || "" : "");
+    const h = await sha256hex(text);
+    if (h === r.text_sha256) {
+      show(true, "MATCH", `Live re-fetch of <code>${r.url}</code> recomputes to the receipt's digest <code>${h}</code>.`);
+    } else {
+      show(false, "REFUSAL", `Live re-fetch recomputed to <code>${h}</code>, which differs from the receipt's <code>${r.text_sha256}</code>. The page may have changed, or the text extraction differs from the original capture.`);
+    }
+  } catch (e) {
+    show(false, "REFUSAL — re-fetch blocked", `The browser blocked the live re-fetch of <code>${r.url}</code> (${e.message}). This is the normal CORS case: paste the page's current text in the box below and compare that instead.`);
+  }
+});
+$("verify-current").addEventListener("click", async () => {
+  const r = parseReceipt(); if (!r) return;
+  const h = await sha256hex(canonical($("current").value));
+  if (h === r.text_sha256) {
+    show(true, "MATCH", `The text you pasted recomputes to the receipt's digest <code>${h}</code>.`);
+  } else {
+    show(false, "REFUSAL", `The text you pasted recomputes to <code>${h}</code>, which differs from the receipt's <code>${r.text_sha256}</code>.`);
+  }
+});
+</script>
+</body>
+</html>
