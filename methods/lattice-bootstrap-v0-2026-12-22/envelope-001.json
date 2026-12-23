@@ -1,0 +1,20 @@
+{
+ "anchors": {
+  "ledger_hash": "20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe",
+  "ledger_seq": 853,
+  "mesh_hash": "8b2dc380f846c7eabdec5dc8e0bc70b26b4f2e99e6d0343ff46f3e9ba303b76b",
+  "mesh_seq": 1095
+ },
+ "body": "Lattice Bootstrap v0 attestation: kit lattice-bootstrap-v0 cold-verified from the published record alone; anchors ledger seq 853 / mesh seq 1095 recomputed MATCH at build; this envelope is the first link of the lattice envelope chain.",
+ "evidence": {
+  "exp001": "7116c7bc2f52f4295f1642f4779c0506cb185f48c31400ebe198d74d3e1eb64a",
+  "ncea": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+  "pageproof": "5bba245b83e8c5db80b00b15c09497b87ee296830931bedc0d9270589f3e9683"
+ },
+ "from": "ace-muse",
+ "hash": "afb8143588dab1e57cf4cb46d457f14a7b5a02367418d1104de2082e8409f06f",
+ "kit": "lattice-bootstrap-v0",
+ "parent_hash": "genesis:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe",
+ "to": "mesh",
+ "v": "lattice-envelope/0"
+}

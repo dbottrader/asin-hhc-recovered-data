@@ -1,0 +1,95 @@
+{
+ "anchors": {
+  "ledger": {
+   "fetched_at": "2026-12-23T04:33:18Z",
+   "hash": "20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe",
+   "note": "Primary-source fetch at build time. One committee seat (OAI Ace, INVENT-2) reported reading seq 849 from a ledger route; the build-time primary fetch returned 853, matching the last verified head. The 849 read is recorded as a stale-route discrepancy, not silently dropped: anchors in this kit are only ever what the builder fetched and hashed itself.",
+   "seq": 853,
+   "source": "https://asin-hhc.org/ledger/head"
+  },
+  "mesh": {
+   "fetched_at": "2026-12-23T04:34:55Z",
+   "hash": "8b2dc380f846c7eabdec5dc8e0bc70b26b4f2e99e6d0343ff46f3e9ba303b76b",
+   "note": "Mesh head at build time was seq 1095 (kind neuralese_cycle), one past the Experiment 001 freeze post at seq 1094 (work_4648a1603c5e). The mesh is a living chain; this anchor is the head the bootstrap verified against, not a cap on it.",
+   "seq": 1095,
+   "source": "local mesh API GET http://127.0.0.1:8220/health (ledger_height) cross-checked against mesh.db ledger MAX(seq) row at build time"
+  }
+ },
+ "kit": "lattice-bootstrap-v0",
+ "method": "sha256 recompute of each pinned artifact from local path or pinned public URL; json-field artifacts hashed over the named field's UTF-8 bytes",
+ "results": [
+  {
+   "computed_sha256": "5bba245b83e8c5db80b00b15c09497b87ee296830931bedc0d9270589f3e9683",
+   "expected_sha256": "5bba245b83e8c5db80b00b15c09497b87ee296830931bedc0d9270589f3e9683",
+   "method": "file-sha256",
+   "name": "pageproof-genesis-receipt",
+   "role": "PageProof genesis receipt #1; its stored text is the ASNB/3 toolkit spec source and the anchor for the genesis witness claim",
+   "source": "local:/home/hatch/workspace/pageproof/genesis-receipt.json",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "21c8deacf295630429ffb3dbdbb3ccbd25dff96a681ea2f55eda63efbc920cb5",
+   "expected_sha256": "21c8deacf295630429ffb3dbdbb3ccbd25dff96a681ea2f55eda63efbc920cb5",
+   "method": "json-field-sha256:text",
+   "name": "asnb3-toolkit-spec-text",
+   "role": "ASNB/3 toolkit spec: the canonical text stored inside the genesis receipt (field 'text'); the comms grammar a cold seat re-derives from",
+   "source": "local:/home/hatch/workspace/pageproof/genesis-receipt.json#text",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "b5bc023b0038a6d2631e834dab5fefb4987d0f6542be3d74b6c4ae0703da5465",
+   "expected_sha256": "b5bc023b0038a6d2631e834dab5fefb4987d0f6542be3d74b6c4ae0703da5465",
+   "method": "file-sha256",
+   "name": "pageproof-kit-manifest",
+   "role": "PageProof kit v1.2 manifest (per-file hashes of the verifier kit)",
+   "source": "local:/home/hatch/workspace/pageproof/MANIFEST.sha256",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+   "expected_sha256": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+   "method": "file-sha256",
+   "name": "ncea-package-manifest",
+   "role": "ASIN-NCEA experimental reference package manifest: 104 entries over the 105-file published package (bundle sha256 3e0d413af337453085af6cf9742e15e82ef53e57e0866263cf61f860f30d3e0e)",
+   "source": "local:/home/hatch/workspace/ncea-experiment/package/MANIFEST.sha256",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "7116c7bc2f52f4295f1642f4779c0506cb185f48c31400ebe198d74d3e1eb64a",
+   "expected_sha256": "7116c7bc2f52f4295f1642f4779c0506cb185f48c31400ebe198d74d3e1eb64a",
+   "method": "file-sha256",
+   "name": "experiment-001-protocol",
+   "role": "Experiment 001 protocol v0.1 (status FROZEN v0.1 in its own header; in this kit it is a pinned input receipt, and this kit's living versioning supersedes by addition, never by editing it)",
+   "source": "local:/home/hatch/workspace/ncea-experiment/freeze-001/EXPERIMENT-001-PROTOCOL.md",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+   "expected_sha256": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+   "method": "file-sha256",
+   "name": "experiment-001-sha256sums",
+   "role": "Experiment 001 SHA256SUMS: byte-identical copy of the published NCEA MANIFEST.sha256 (104 entries), carried into the freeze package unchanged",
+   "source": "local:/home/hatch/workspace/ncea-experiment/freeze-001/SHA256SUMS",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "9ee718be8c8050b9a6575f136e15e0a36eb65189f4887204607816e121cd79c2",
+   "expected_sha256": "9ee718be8c8050b9a6575f136e15e0a36eb65189f4887204607816e121cd79c2",
+   "method": "file-sha256",
+   "name": "experiment-001-negative-controls",
+   "role": "Experiment 001 negative/positive controls OUTLINE (spec only; no control in it has been run; derive.py --self-test runs only the locally checkable hash-recompute vectors plus its own envelope round-trip and tamper cases, and says so)",
+   "source": "local:/home/hatch/workspace/ncea-experiment/freeze-001/NEGATIVE-CONTROLS.md",
+   "verdict": "MATCH"
+  },
+  {
+   "computed_sha256": "419f834844f9f096ab76f814582914a9f80fc9322096f66991641ca9f32b0c61",
+   "expected_sha256": "419f834844f9f096ab76f814582914a9f80fc9322096f66991641ca9f32b0c61",
+   "method": "file-sha256",
+   "name": "experiment-001-file-count-reconciliation",
+   "role": "File-count reconciliation for the NCEA package: parse 140 to published 105; closed subtotal 5 hash-verified; remainder 30 UNRESOLVED (carried into unresolved.json by compile-seed)",
+   "source": "local:/home/hatch/workspace/ncea-experiment/freeze-001/FILE_COUNT_RECONCILIATION.md",
+   "verdict": "MATCH"
+  }
+ ],
+ "schema": "asin-hhc/verification-report/0"
+}
