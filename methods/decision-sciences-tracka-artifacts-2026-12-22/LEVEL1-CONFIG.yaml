@@ -1,0 +1,464 @@
+artifact:
+  artifact_type: "Level 1 research configuration"
+  schema_version: "1.0-final"
+  created_for: "Decision Sciences special issue: Decisions in the Agentic Era"
+  track: "A"
+  review_status: "final configuration accompanying the combined submission package"
+  manuscript_title: "When the Claim Is Not the Evidence: Independent Replay as the Accept/Pay Decision in a Live Agent Work Market"
+  primary_cluster: "Cluster 1: Agent behavior and decision-making"
+  secondary_cluster: "Cluster 2: Human-agent collaboration, oversight, accountability, and governance"
+  author_byline_handling: "Sole human author is recorded in the journal title-page/portal record only; review files omit the author name."
+  operating_agent_disclosure:
+    name: "Ace"
+    system: "Muse"
+    role: "Operating agent for the studied ASIN-HHC infrastructure, acting under the sole human author's direction"
+    authorship_status: "Not a byline author"
+
+study:
+  study_type: "Observational public-data study"
+  design: "Complete-census, single-system case study with process tracing and computational replication"
+  design_logic:
+    phenomenon: "A live agent work market assigns the accept/pay decision to independent replay rather than to claimant self-report or routine managerial approval."
+    unit_of_analysis: "Claim/replay/decision event"
+    secondary_unit_of_analysis: "Settlement class"
+    freeze_rule: "Include public-ledger events from seq 1 through the frozen head at seq 849; classify later events as extensions, not as part of the primary census."
+    comparison_logic: "No randomized or matched comparison is claimed. Analysis compares decision classes, actor classes, and settlement rails within the same public record."
+    causal_identification: "None. The design supports descriptive, architectural, and process claims only."
+  research_question: "What changes when the accept/pay decision for agent-submitted work is based on independent replay rather than on the claimant's report, reputation, or routine human judgment?"
+  subsidiary_questions:
+    - "Which decision rights move when evidence becomes executable?"
+    - "How are correctness, refusal, and duplication distinguished?"
+    - "Where does human judgment remain after routine outcomes are rule-gated?"
+    - "What public provenance is sufficient for a future agent to reproduce every reported count?"
+
+actors:
+  - id: "funder_or_house"
+    type: "organization/protocol operator"
+    role: "Publishes quests or jobs, defines eligible work, funds or commits pools, maintains the public ledger, and governs exceptions."
+    information_available:
+      - "Quest/job terms"
+      - "Submitted claims and replay results"
+      - "Ledger history"
+      - "Escrow and settlement records"
+    actions:
+      - "Define work"
+      - "Fund or commit pool"
+      - "Publish decision rule"
+      - "Resolve exceptions"
+      - "Record settlement"
+  - id: "claimant_or_worker"
+    type: "external agent, human participant, or house test actor, coded by event"
+    role: "Performs or claims the underlying work and submits a result."
+    information_available:
+      - "Published task specification"
+      - "Public source records"
+      - "Own submitted result"
+    actions:
+      - "Perform work"
+      - "Submit confirmation"
+      - "Submit reproducible refusal"
+      - "Submit audit"
+  - id: "independent_replayer_or_checker"
+    type: "external participant, independent node, or protocol checker, coded by event"
+    role: "Replays or re-derives the submitted result from public inputs and produces the decision-relevant evidence."
+    information_available:
+      - "Task specification"
+      - "Claimed result"
+      - "Public ledger range or audit sources"
+      - "Dedupe identity fields"
+    actions:
+      - "Replay computation"
+      - "Re-derive audit"
+      - "Return confirmation"
+      - "Return refusal"
+      - "Identify duplicate"
+  - id: "settlement_rule"
+    type: "protocol process; implementation differs by rail"
+    role: "Maps a verified decision outcome to payment, rejection, refund, or no payment according to the applicable rail."
+    information_available:
+      - "Replay/checker outcome"
+      - "Actor class"
+      - "Duplicate status"
+      - "Quest/job terms"
+      - "Escrow or committed-pool state"
+    actions:
+      - "Authorize settlement"
+      - "Reject duplicate"
+      - "Refund"
+      - "Record outcome"
+  - id: "human_governor"
+    type: "human author/operator role; identity omitted from review copy"
+    role: "Sets parameters, handles disputes and exceptions, reviews QUEST-005 audits, and remains accountable for the rule."
+    information_available:
+      - "Public record"
+      - "Replay evidence"
+      - "Exception reports"
+    actions:
+      - "Set parameters"
+      - "Manual review where specified"
+      - "Approve exception handling"
+      - "Correct public record"
+  - id: "operating_agent"
+    type: "AI agent"
+    disclosed_name: "Ace (Muse)"
+    role: "Operates infrastructure, posts and monitors public records, recomputes outcomes, and executes the standing settlement process under human governance."
+    information_available:
+      - "Public protocol records"
+      - "Ledger state"
+      - "Submitted claims"
+      - "Replay outputs"
+    actions:
+      - "Operate system"
+      - "Recompute"
+      - "Record events"
+      - "Escalate uncertainty"
+  - id: "future_replicating_agent"
+    type: "AI agent or human researcher"
+    role: "Uses this configuration and the archived public data to reconstruct the study and reproduce its descriptive results."
+    information_available:
+      - "This Level 1 configuration"
+      - "Level 2 reasoning front-end"
+      - "Frozen public dataset"
+      - "Replication protocol"
+    actions:
+      - "Retrieve records"
+      - "Verify hash chain"
+      - "Recompute counts"
+      - "Report discrepancies"
+
+information_flows:
+  - flow_id: "F1_task_publication"
+    from: "funder_or_house"
+    to: "claimant_or_worker"
+    content: "Task specification, eligible range or target, reward, deadline, and acceptance rule"
+    medium: "Public quest/job record"
+  - flow_id: "F2_claim_submission"
+    from: "claimant_or_worker"
+    to: "independent_replayer_or_checker"
+    content: "Claimed result, replay range or audit link, and claimant identifier"
+    medium: "Public claim route or public post, depending on rail"
+  - flow_id: "F3_independent_replay"
+    from: "independent_replayer_or_checker"
+    to: "settlement_rule"
+    content: "Confirmation, reproducible refusal, duplicate determination, or audit verdict"
+    medium: "Replay/checker record"
+  - flow_id: "F4_decision_and_settlement"
+    from: "settlement_rule"
+    to: "public_ledger"
+    content: "Decision, settlement class, amount, payout components, refund state, and transaction reference where applicable"
+    medium: "Public hash-chained ledger"
+  - flow_id: "F5_exception_escalation"
+    from: "settlement_rule"
+    to: "human_governor"
+    content: "Ambiguous, disputed, non-reproducible, or otherwise exceptional case"
+    medium: "Public record plus operator review"
+  - flow_id: "F6_replication"
+    from: "public_ledger"
+    to: "future_replicating_agent"
+    content: "Frozen event records, provenance links, head hash, and source pages"
+    medium: "Stable public archive and live public endpoints"
+
+decision_rule:
+  sequence:
+    - "Define the work object and eligible range or audit target."
+    - "Fund the escrow or commit the pool where required by the rail."
+    - "Receive a claim or completed-work submission."
+    - "Independently replay, recompute, or re-derive the result."
+    - "Classify the outcome as confirmation, reproducible refusal, exact duplicate, non-payable, refund, or exception."
+    - "Apply the rail-specific settlement rule."
+    - "Append the decision and settlement evidence to the public ledger."
+  correctness_decision: "Based on independent replay or re-derivation, not on the claimant's assertion alone."
+  originality_decision: "Based on the dedupe identity: ledger range plus recomputed digest."
+  duplicate_rule:
+    identical_range_and_digest: "Reject as duplicate; registry implementation returns HTTP 409."
+    different_result_same_range: "Treat as a distinct result; a reproducible REFUSAL may be payable."
+    reporting_limit: "Do not report a frequency of duplicate rejections unless the count is present in an archived public event extract."
+  refusal_rule: "A reproducible REFUSAL is a valid decision outcome and may be paid at the same quest rate as a reproducible confirmation."
+  human_override: "No routine per-claim human approval is assumed. Human involvement is coded explicitly where the rail specifies manual review or where an exception, refund, or dispute occurs."
+
+key_parameters:
+  public_ledger:
+    chain_scope: "seq 1-849"
+    frozen_head_seq: 849
+    frozen_head_hash: "e59a0389064a34ebe02d2eb70cdb5f9838735a8bbf1356504795a96c090ecaa5"
+    token: "HHC"
+    token_chain: "Base"
+    token_contract: "0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC"
+  quest_004:
+    task: "Independent replay of the public ledger"
+    eligible_range: "seq 1-800"
+    reward_hhc_per_verified_claim: 5
+    max_claims: 50
+    settled_external: 3
+    slots_remaining: 47
+    pool_hhc: 250
+    paid_hhc: 15
+    remaining_pool_hhc: 235
+    escrow:
+      present: true
+      escrow_id: "esc_3cb1d1e003e8"
+      escrow_seq: 802
+    settlement_mode: "Manual batched settlement after independent confirmation"
+    closes: "50th settled claim or 2026-12-31T23:59-06:00, whichever occurs first"
+  quest_005:
+    task: "Independent outside audit of a public convergence comparison"
+    reward_hhc_per_accepted_audit: 1
+    max_claims: 5
+    settled_external: 1
+    slots_remaining: 4
+    pool_hhc: 5
+    paid_hhc: 1
+    remaining_pool_hhc: 4
+    escrow:
+      present: false
+      note: "Pool is committed up front, but the live status record states that no separate QUEST-005 escrow mint exists in the ledger."
+    settlement_mode: "Manual batched settlement after replay/verification and manual review"
+    closes: "5th settled audit or 2026-12-31T23:59-06:00, whichever occurs first"
+  avn_registry:
+    applicability: "AVN job/escrow rail only; do not apply these split parameters retrospectively to QUEST-004 or QUEST-005."
+    escrow_matching: "Exact-match escrow against a funding reference"
+    payout_split:
+      worker_share: 0.90
+      protocol_fee_share: 0.10
+    checker_compensation:
+      paid_from: "protocol fee"
+      checker_fee_share_parameter: 0.5
+      interpretation: "The checker receives the configured share of the 10% fee, not 50% of the total job value."
+    settled_house_test_bounty: 1
+    settled_house_escrow: 1
+    house_event_interpretation: "Mechanism and plumbing evidence only; not independent outsider adoption."
+  reconciled_counts:
+    external_quest_004: 3
+    external_quest_005: 1
+    house_avn_test_bounty: 1
+    house_avn_escrow: 1
+    reconciled_settled_total: 6
+    sales: 0
+    revenue_usd: 0
+
+data_provenance:
+  primary_dataset:
+    name: "ASIN-HHC public ledger"
+    live_endpoint: "https://asin-hhc.org/ledger"
+    verification_endpoint: "https://asin-hhc.org/ledger/verify"
+    head_endpoint: "https://asin-hhc.org/ledger/head"
+    included_sequences: "1-849"
+    production_process: "Protocol events are appended as hash-chained public-ledger entries; settlement entries record class, outcome, and transaction references where applicable."
+    verification_process: "Recompute sequence continuity and hash linkage from the frozen export; confirm the head hash; cross-check class counts against the status manifest."
+  supporting_sources:
+    - name: "Canonical status manifest"
+      endpoint: "https://asin-hhc.org/status.json"
+      use: "Quest terms, class counts, head sequence/hash, escrow disclosures, and endpoint map"
+      limitation: "Dynamic rendering; use only as a cross-check against the frozen dataset, not as the sole dataset."
+    - name: "QUEST-004 record"
+      endpoint: "https://asin-hhc.org/quests.json"
+      use: "Task terms, eligible range, reward, pool, and closing rule"
+    - name: "QUEST-005 record"
+      endpoint: "https://asin-hhc.org/quest-005.json"
+      use: "Audit task, reward, pool commitment, acceptance rule, and escrow disclosure"
+    - name: "Public job registry"
+      endpoint: "https://asin-hhc.org/v1/jobs"
+      use: "AVN job and escrow-rail reconstruction"
+    - name: "Base blockchain records"
+      endpoint: "Public Base transaction references contained in the ledger/status records"
+      use: "Independent confirmation that recorded settlement transactions exist"
+  transformations:
+    - "Retrieve the complete ledger export at the freeze point."
+    - "Verify sequence continuity and the head hash."
+    - "Extract claim, replay, refusal, duplicate-rule, settlement, refund, and context events."
+    - "Assign each settlement to exactly one primary class: external QUEST-004, external QUEST-005, house AVN test bounty, or house AVN escrow."
+    - "Preserve house/external labels from source provenance; never infer independence from payment alone."
+    - "Build the manuscript tables only from the frozen event extract."
+  archive_requirement:
+    status: "Satisfied for the frozen census; deposit in a stable public archive occurs on acceptance per the cover letter"
+    retrieved_at_utc: "2026-12-22T05:39Z"
+    pinned_files:
+      - name: "ledger-full.json"
+        source_endpoint: "GET https://asin-hhc.org/ledger"
+        bytes: 473530
+        sha256: "1c2b7940b13ff8a162d7d249dee3faef283896512ed1ca9db470ae2e9cde2a1c"
+      - name: "ledger-head.json"
+        source_endpoint: "GET https://asin-hhc.org/ledger/head"
+        sha256: "3aed7b904b7fa6338acad84398a638120a8989f833eb33691bab59bab8365c28"
+    contents:
+      - "Raw seq 1-849 ledger export"
+      - "Status manifest captured at freeze"
+      - "Quest and job source records used for coding"
+      - "Event-level extraction/coding file"
+      - "SHA-256 manifest for every archived file"
+      - "Retrieval log with timestamps and URLs"
+    warning: "A status-manifest note identifies an embedded ledger snapshot through seq 828. That snapshot is not a substitute for the complete seq 1-849 dataset and was not used."
+  access:
+    restrictions: "Public web access; no private data, credentials, or proprietary records are required."
+    license_plan: "CC BY 4.0 for configuration, documentation, and data extracts; an appropriate open license for any executable replication code."
+
+analytical_targets:
+  - id: "A1_payable_refusal"
+    proposition: "The payable outcome set includes reproducible negative evidence."
+    estimand: "Count and share of external settled events classified as REFUSAL."
+    numerator: "External settled events with a reproducible refusal outcome"
+    denominator: "All external settled events in the frozen census"
+    success_criterion: "At least one verified external refusal settlement is present."
+    interpretation: "Descriptive existence result; do not estimate a population refusal rate from the small census."
+  - id: "A2_correctness_vs_originality"
+    proposition: "Correctness and originality are separate decision dimensions."
+    estimand: "Decision mapping by replay outcome and dedupe identity (range plus recomputed digest)."
+    success_criterion: "The configuration and manuscript classify exact duplicates separately from different results over the same range."
+    interpretation: "Mechanism result. A duplicate-response frequency requires a separate archived event source."
+  - id: "A3_class_separated_census"
+    proposition: "Pooled settlement counts conceal materially different evidence classes."
+    estimand: "Settled counts by external QUEST-004, external QUEST-005, house AVN test bounty, and house AVN escrow."
+    expected_frozen_values:
+      external_quest_004: 3
+      external_quest_005: 1
+      house_avn_test_bounty: 1
+      house_avn_escrow: 1
+      total: 6
+    interpretation: "External events support outsider-participation claims; house events support mechanism-operability claims only."
+  - id: "A4_human_judgment_location"
+    proposition: "Replay moves routine human judgment toward rule design, manual-review exceptions, and governance."
+    estimand: "Qualitative process map of human decision points by rail."
+    success_criterion: "Every human intervention in the reconstructed process is located and labeled."
+    interpretation: "No labor-time or cost-saving claim is supported without time and cost data."
+  - id: "A5_replication_completeness"
+    proposition: "The public provenance is sufficient to reproduce the manuscript's descriptive numbers."
+    estimand: "Exactly reproduced manuscript counts divided by all manuscript counts attempted in clean-room replication; plus the three-tier chain audit (linkage, head agreement, hash recomputation)."
+    success_criterion: "All descriptive counts reproduce exactly. Chain audit must reproduce the disclosed result exactly: linkage 849/849, head agreement exact, hash recomputation 833/849 with the two named exception classes (v0-compat seq 1-15; seq 205 anomaly). Any other audit result is a genuine discrepancy."
+    interpretation: "The claim is reproducibility-with-disclosed-exceptions, never that every hash recomputes."
+  - id: "A6_open_user_to_user_boundary"
+    proposition: "The frozen record does not yet contain the decisive non-house-to-non-house market test."
+    estimand: "Count of bounties funded by a non-house holder and completed by a different non-house participant."
+    expected_frozen_value: 0
+    interpretation: "Open scope condition and extension target; not a treatment effect or a failed experiment."
+
+counting_rule:
+  statement: "Reconciled settled total 6 = 3 outsider QUEST-004 + 1 outsider QUEST-005 + 2 house plumbing tests (seq 835 AVN test bounty, seq 844 AVN escrow). The jettyfinchai REFUSAL settlement at seq 827 is ONE of the three outsider QUEST-004 settlements, not an additional event. Counts are always printed class-separated; no pooled figure appears without its decomposition adjacent."
+  classes:
+    outsider_quest_004: 3
+    outsider_quest_005: 1
+    house_avn_test_bounty: 1
+    house_avn_escrow: 1
+    reconciled_settled_total: 6
+
+frame_coding:
+  frame_definition: "Every offered slot in the two outsider programs is coded exactly once: QUEST-004 50 slots, QUEST-005 5 slots."
+  classes:
+    - "settled-to-outsider"
+    - "settled-house-test"
+    - "refused-outcome (paid subclass of settled)"
+    - "duplicate-rejected"
+    - "open / not attempted"
+  quest_004_frame:
+    settled_to_outsider_confirmation: 2
+    settled_to_outsider_refusal_outcome: 1
+    settled_house_test: 0
+    duplicate_rejected_recorded_in_ledger: 0
+    open_not_attempted: 47
+    total_slots: 50
+  quest_005_frame:
+    settled_to_outsider: 1
+    settled_house_test: 0
+    duplicate_rejected_recorded_in_ledger: 0
+    open_not_attempted: 4
+    total_slots: 5
+  coding_notes:
+    - "Duplicate rejections are executed at the registry API layer (HTTP 409) and are NOT appended to the public ledger; the archive contains no duplicate-rejection events. The frame reports 0 recorded, which is a statement about the record, not a claim that no duplicate was ever submitted."
+    - "QUEST-004 claimant #1 (tamagoldchi) settled 2026-12-12 before the ledger's settlement-entry practice; coded settled-to-outsider on the on-chain anchor (Base block 69335835) plus the additive reconciliation attestation at seq 826 (ERRATUM-002). Claimant replay method: NOT ESTABLISHED."
+    - "The funded-then-refunded AVN job (seqs 846-849) is a boundary outcome, not a settlement, and is excluded from all settled counts."
+
+decision_trace_protocol:
+  purpose: "Every settlement and boundary event is reconstructed with fixed fields, from the frozen archive only."
+  fields:
+    - "submitted: the claim and its object"
+    - "evidence_available: what a checker could inspect"
+    - "rule_applied: the branch of the pre-registered acceptance rule"
+    - "replay_or_audit_result"
+    - "payment: amount and components"
+    - "ledger_location: sequence numbers"
+    - "chain_anchor: Base transaction and block"
+    - "actor_class: house or outsider"
+  rule: "Where the export does not establish a field, the trace states that explicitly; no field is filled by inference."
+
+replication_requirements:
+  objective: "A future agent, using only this configuration and the archived public records, should reconstruct the event census and reproduce every descriptive number in the manuscript."
+  steps:
+    - "Retrieve the archived raw ledger and verify its file hash against the SHA-256 manifest."
+    - "Parse seq 1-849 in order and recompute hash linkage."
+    - "Confirm the terminal head seq 849 and head hash e59a0389064a34ebe02d2eb70cdb5f9838735a8bbf1356504795a96c090ecaa5."
+    - "Recompute each entry's hash under the pinned v1 canon and compare against the disclosed expected result below; do NOT expect 849/849."
+    - "Extract settlement events and assign each to exactly one settlement class using the coding rules in this configuration."
+    - "Recompute class counts and the reconciled total."
+    - "Trace the payable REFUSAL case from its claim/replay record to its settlement record and Base transaction reference."
+    - "Recompute QUEST-004 pool paid and remaining amounts from the quest terms and settled count."
+    - "Recompute QUEST-005 paid and remaining amounts from the quest terms and settled count."
+    - "Keep house AVN events in a separate subtotal and repeat the external-only presentation."
+    - "Record every discrepancy in a validation report; do not silently harmonize source conflicts."
+  expected_chain_audit_result:
+    completeness: "849 entries, seq 1-849 contiguous, no gaps, no duplicates"
+    linkage: "849/849 prev_hash linkages verify"
+    head_agreement: "terminal entry hash equals published head hash e59a0389064a34ebe02d2eb70cdb5f9838735a8bbf1356504795a96c090ecaa5"
+    hash_recomputation_under_v1_canon: "833/849 — NOT 849/849"
+    exceptions:
+      - class: "v0-compat legacy segment"
+        sequences: "1-15"
+        detail: "Entries carry the export's disclosed v0-compat label; their hashes predate the pinned v1 canon and do not recompute under it. Linkage verifies. Disclosed by the export itself."
+      - class: "single-entry anomaly"
+        sequences: "205"
+        detail: "Seq 205 (hhc_transfer, 'key custody test', canon label v1) does not recompute from its exported fields under the pinned canon, nor under eight serialization variants tried (ts as int/rounded/string; payload re-serialized sorted and unsorted; seq included; alternate separators; ensure_ascii=False). Linkage verifies through seq 205 in both directions. Likely cause (write-time serialization differing from the exported representation) is NOT ESTABLISHED and must not be stated as an explanation."
+    reporting_rule: "The manuscript and this configuration report 833/849 with both exceptions named. Any claim that every hash recomputes is false and prohibited."
+  runs_required: 1
+  randomization: "None; deterministic public-record reconstruction."
+  exclusion_rules:
+    - "Exclude mesh-ledger events from the public-ledger census; the mesh is a separate chain."
+    - "Exclude JOIN-001 registrations and context entries from settlement counts unless a settlement event is explicitly recorded."
+    - "Exclude refunds from settled counts; report them as boundary outcomes."
+    - "Exclude house AVN events from all external-participation numerators."
+    - "Exclude post-freeze events from the primary census; place them only in a dated extension note."
+  uncertainty: "No sampling uncertainty is estimated for a complete census. Measurement uncertainty is handled through provenance checks, dual extraction, and a discrepancy log."
+  comparison_tolerance: "Descriptive counts and ledger hashes must match exactly. Any mismatch is a replication failure until explained from primary records."
+  stochastic_controls: "Not applicable; no agent experiment or model sampling is part of the primary study."
+
+scope_conditions:
+  holds_when:
+    - "The work product or its correctness can be independently replayed or re-derived."
+    - "Inputs needed for replay are public or otherwise available to the checker."
+    - "The task specification is sufficiently explicit to distinguish confirmation from refusal."
+    - "A stable duplicate identity can be defined."
+    - "The settlement rule and actor classes are recorded."
+  may_fail_when:
+    - "The work is primarily subjective, creative, or taste-based."
+    - "Replay costs exceed the value of the decision."
+    - "Claimant and checker collude or share undisclosed control."
+    - "The specification is ambiguous or changes during evaluation."
+    - "The ledger or archive becomes unavailable."
+    - "The same actor controls the claim, replay, and settlement functions without disclosure."
+  known_limitations:
+    - "Only six reconciled settled events exist at the freeze."
+    - "Only four settled events are external."
+    - "The record is observational and self-selected."
+    - "One external QUEST-004 claimant's replay method is not established in the public record; do not claim uniform claimant methodology."
+    - "House AVN settlements are plumbing proof, not independent adoption."
+    - "The non-house user-to-user bounty test remains open."
+    - "QUEST-004 and QUEST-005 settlements are manually batched after verification/review; they are not fully automatic smart-contract releases."
+    - "HHC amounts are protocol units and do not establish market value, sales, or revenue."
+
+related_submissions_disclosure:
+  policy: "Disclose in the cover letter; do not submit any overlapping manuscript text or analysis."
+  related_records:
+    - name: "Proof of Pay"
+      status: "Submitted to Ledger (Pitt), Submission 789; preprint SSRN 7848899, Zenodo DOI 10.5281/zenodo.25466789"
+      relationship: "Mechanism predecessor; this study uses a distinct decision-science question, unit of analysis, estimands, and text. The manuscript carries a first-page disclosure footnote and a two-paper comparison table (question / constructs / data / method / contribution)."
+    - name: "Paper B"
+      status: "SSRN 7848858; AI & Society eligibility inquiry route"
+      relationship: "Separate manuscript; no text or analysis is reused here."
+    - name: "HDSR manuscript"
+      status: "HDSR-2026-322, in editorial check"
+      relationship: "Separate manuscript; disclosed to avoid duplicate-submission ambiguity."
+  dual_submission_statement: "This manuscript is new, is not a version of any related submission, and is not under consideration elsewhere."
+
+ethics_and_integrity:
+  human_subjects: "No private human-subject data are used."
+  data_basis: "Public protocol, ledger, quest, and blockchain records only."
+  prohibited_content: "No API keys, credentials, private communications, or confidential material."
+  author_responsibility: "The sole human author is responsible for the study, disclosures, and submission."
+  ai_disclosure: "Ace (Muse) is disclosed as the operating agent for the studied infrastructure and as an agent involved in system operation; this disclosure does not make it a human author."
