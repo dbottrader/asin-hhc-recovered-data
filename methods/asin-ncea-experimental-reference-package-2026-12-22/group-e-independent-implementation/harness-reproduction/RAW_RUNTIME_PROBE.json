@@ -1,0 +1,26 @@
+{
+  "raw_v2_runtime_ready": false,
+  "dependency_probe": {
+    "Crypto": {
+      "available": false,
+      "error": "ModuleNotFoundError(\"No module named 'Crypto'\")"
+    },
+    "Cryptodome": {
+      "available": false,
+      "error": "ModuleNotFoundError(\"No module named 'Cryptodome'\")"
+    },
+    "cupy": {
+      "available": false,
+      "error": "ModuleNotFoundError(\"No module named 'cupy'\")"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.3.5"
+    },
+    "cryptography": {
+      "available": true,
+      "version": "46.0.4"
+    }
+  },
+  "blocked_reason": "raw snapshots import Crypto/Cryptodome, which is unavailable here"
+}

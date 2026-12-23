@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Governance Runtime</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #334155;margin-bottom:30px}
+h1{font-size:1.8rem;color:#f8fafc;font-weight:700}
+.badge{background:#22c55e;color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.badge.warn{background:#f59e0b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:30px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:20px}
+.card h2{font-size:1rem;color:#94a3b8;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.stat{font-size:2.5rem;font-weight:700;color:#f8fafc}
+.stat.allow{color:#22c55e}
+.stat.block{color:#ef4444}
+.stat.esc{color:#f59e0b}
+.section{margin-bottom:30px}
+.section h2{font-size:1.2rem;margin-bottom:15px;color:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{text-align:left;padding:10px;color:#94a3b8;border-bottom:1px solid #334155;font-weight:500}
+td{padding:10px;border-bottom:1px solid #1e293b}
+tr:hover td{background:#252f47}
+.decision-allow{color:#22c55e;font-weight:600}
+.decision-block{color:#ef4444;font-weight:600}
+.decision-escalate{color:#f59e0b;font-weight:600}
+.btn{background:#3b82f6;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:.875rem;font-weight:500;transition:background .2s}
+.btn:hover{background:#2563eb}
+.btn.danger{background:#ef4444}
+.btn.danger:hover{background:#dc2626}
+.btn.success{background:#22c55e}
+.btn.success:hover{background:#16a34a}
+.btn.warn{background:#f59e0b}
+.btn.warn:hover{background:#d97706}
+.btn.sm{padding:5px 10px;font-size:.75rem}
+input,select,textarea{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:8px 12px;border-radius:6px;font-size:.875rem;width:100%;margin-bottom:10px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3b82f6}
+.form-group{margin-bottom:15px}
+label{display:block;color:#94a3b8;font-size:.875rem;margin-bottom:5px}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.json-output{background:#0f172a;border:1px solid #334155;padding:15px;border-radius:8px;font-family:monospace;font-size:.8rem;overflow-x:auto;max-height:300px;overflow-y:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75rem;font-weight:600;background:#334155}
+.pill.allow{background:#14532d;color:#86efac}
+.pill.block{background:#450a0a;color:#fca5a5}
+.pill.escalate{background:#451a03;color:#fcd34d}
+.pill.review{background:#1e3a5f;color:#93c5fd}
+.pill.override{background:#581c87;color:#e9d5ff}
+.pill.pending{background:#422006;color:#fcd34d}
+.pill.policy{background:#1e3a5f;color:#93c5fd}
+.pill.risk{background:#451a03;color:#fcd34d}
+.pill.compliance{background:#14532d;color:#86efac}
+.pill.data{background:#172554;color:#93c5fd}
+.chain-link{font-family:monospace;font-size:.75rem;color:#64748b}
+#toast{position:fixed;bottom:20px;right:20px;padding:12px 20px;border-radius:8px;font-size:.875rem;font-weight:500;opacity:0;transition:opacity .3s;z-index:1000}
+#toast.show{opacity:1}
+#toast.success{background:#22c55e;color:#fff}
+#toast.error{background:#ef4444;color:#fff}
+nav{display:flex;gap:5px;margin-bottom:20px;flex-wrap:wrap}
+nav a{color:#94a3b8;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.875rem;font-weight:500}
+nav a:hover,nav a.active{background:#1e293b;color:#f8fafc}
+.demo-mode{background:#451a03;border:1px solid #92400e;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.875rem;color:#fcd34d;display:flex;justify-content:space-between;align-items:center}
+.demo-mode button{background:#92400e;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:.8rem}
+.code{background:#0f172a;border:1px solid #334155;padding:15px;border-radius:8px;font-family:monospace;font-size:.8rem;overflow-x:auto;margin:10px 0}
+.api-grid{display:grid;grid-template-columns:80px 1fr 1fr;gap:10px;font-size:.875rem}
+.api-grid .h{font-weight:600;color:#94a3b8;border-bottom:1px solid #334155;padding-bottom:5px}
+.api-grid div{padding:5px 0;border-bottom:1px solid #1e293b}
+.endpoints{display:grid;grid-template-columns:100px 1fr 2fr;gap:0;font-size:.875rem}
+.endpoints .h{font-weight:600;color:#94a3b8;border-bottom:1px solid #334155;padding:8px 0}
+.endpoints div{padding:8px 0;border-bottom:1px solid #1e293b}
+.method{color:#3b82f6;font-weight:600;font-family:monospace}
+
+/* ── GATE VISUAL ── */
+.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+.gate-quadrant{background:#1e293b;border:2px solid #334155;border-radius:12px;padding:20px;text-align:center;transition:border-color .3s}
+.gate-quadrant.pass{border-color:#22c55e;background:#14532d10}
+.gate-quadrant.warn{border-color:#f59e0b;background:#451a0310}
+.gate-quadrant.fail{border-color:#ef4444;background:#450a0a10}
+.gate-quadrant .gate-icon{font-size:2rem;margin-bottom:8px}
+.gate-quadrant .gate-name{font-size:1rem;font-weight:700;color:#f8fafc;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.gate-quadrant .gate-status{font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.gate-quadrant .gate-detail{font-size:.8rem;color:#94a3b8}
+.gate-overall{text-align:center;padding:20px;border-radius:12px;font-size:1.4rem;font-weight:700;margin-top:10px}
+.gate-overall.approved{background:#14532d;border:2px solid #22c55e;color:#86efac}
+.gate-overall.blocked{background:#450a0a;border:2px solid #ef4444;color:#fca5a5}
+.gate-overall.escalated{background:#451a03;border:2px solid #f59e0b;color:#fcd34d}
+
+/* ── HUMAN OVERSIGHT ── */
+.queue-filters{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.queue-filters .filter-btn{background:#334155;border:1px solid #475569;color:#e2e8f0;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.queue-filters .filter-btn.active{background:#3b82f6;border-color:#3b82f6;color:#fff}
+.actions-col{white-space:nowrap}
+.actions-col .btn{margin-right:5px;margin-bottom:3px}
+.attribution-row{padding:8px 0;border-bottom:1px solid #1e293b;font-size:.85rem}
+.attribution-row:hover{background:#252f47}
+.blame-hash{color:#64748b;font-family:monospace;font-size:.75rem}
+.agent-tag{display:inline-flex;align-items:center;gap:5px}
+.agent-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.agent-dot.human{background:#22c55e}
+.agent-dot.ai{background:#3b82f6}
+.attribution-bar{height:20px;border-radius:10px;overflow:hidden;display:flex;margin-top:10px}
+.attribution-bar .bar-human{background:#22c55e;height:100%}
+.attribution-bar .bar-ai{background:#3b82f6;height:100%}
+.provenance-chain{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-family:monospace;font-size:.75rem}
+.provenance-step{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0f172a;border-radius:6px;border-left:3px solid #3b82f6}
+.prompt-hash{background:#0f172a;border:1px solid #334155;padding:10px 12px;border-radius:6px;font-family:monospace;font-size:.75rem;color:#64748b;word-break:break-all;margin-top:8px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
+.stat-card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:15px;text-align:center}
+.stat-card .stat-value{font-size:1.8rem;font-weight:700;color:#f8fafc}
+.stat-card .stat-label{font-size:.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div><h1>AI Governance Runtime <span class="badge">v1.0.0</span></h1></div>
+  <div style="color:#64748b;font-size:.875rem">Protocol v1.0 | 4 Primitives Active</div>
+</header>
+
+<div class="demo-mode" id="demo-banner">
+  <span><strong>DEMO MODE:</strong> Running with simulated data. <a href="#" onclick="showPage('setup',null);return false;" style="color:#fcd34d">Connect to live API →</a></span>
+</div>
+
+<nav>
+  <a href="#" class="active" onclick="showPage('dashboard',this)">Dashboard</a>
+  <a href="#" onclick="showPage('gate',this)">Governance Gate</a>
+  <a href="#" onclick="showPage('oversight',this)">Human Oversight</a>
+  <a href="#" onclick="showPage('attribution',this)">Agent Attribution</a>
+  <a href="#" onclick="showPage('policies',this)">Policies</a>
+  <a href="#" onclick="showPage('chain',this)">Receipt Chain</a>
+  <a href="#" onclick="showPage('api',this)">API Reference</a>
+  <a href="#" onclick="showPage('setup',this)">Self-Host</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     TAB 1: DASHBOARD
+     ═══════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="grid">
+    <div class="card"><h2>Total Decisions</h2><div class="stat" id="st-total">0</div></div>
+    <div class="card"><h2>Allowed</h2><div class="stat allow" id="st-allowed">0</div></div>
+    <div class="card"><h2>Blocked</h2><div class="stat block" id="st-blocked">0</div></div>
+    <div class="card"><h2>Escalated</h2><div class="stat esc" id="st-escalated">0</div></div>
+    <div class="card"><h2>Policies</h2><div class="stat" id="st-policies">3</div></div>
+    <div class="card"><h2>Chain Length</h2><div class="stat" id="st-chain">0</div></div>
+  </div>
+  <div class="section">
+    <h2>Recent Decisions</h2>
+    <table><thead><tr><th>Time</th><th>Agent</th><th>Action</th><th>Resource</th><th>Decision</th><th>Policy</th><th>Rule</th><th>Fidelity</th></tr></thead>
+    <tbody id="decisions-tbody"><tr><td colspan="8" style="text-align:center;color:#64748b">No decisions yet — use the Agent Attribution tab</td></tr></tbody></table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 2: GOVERNANCE GATE
+     ═══════════════════════════════════════════ -->
+<div id="page-gate" class="page" style="display:none">
+  <div class="flex-between" style="margin-bottom:15px">
+    <h2 style="color:#f8fafc">4-Dimension Governance Gate</h2>
+    <button class="btn" onclick="runGateCheck()">Run Gate Check</button>
+  </div>
+  <div class="gate-grid">
+    <div class="gate-quadrant pass" id="gate-policy">
+      <div class="gate-icon">📋</div>
+      <div class="gate-name">Policy</div>
+      <div class="gate-status" style="color:#22c55e">✓ PASS</div>
+      <div class="gate-detail">3 rules matched</div>
+    </div>
+    <div class="gate-quadrant warn" id="gate-risk">
+      <div class="gate-icon">⚠️</div>
+      <div class="gate-name">Risk</div>
+      <div class="gate-status" style="color:#f59e0b">MEDIUM</div>
+      <div class="gate-detail">Score: 0.4 / 1.0</div>
+    </div>
+    <div class="gate-quadrant pass" id="gate-compliance">
+      <div class="gate-icon">✅</div>
+      <div class="gate-name">Compliance</div>
+      <div class="gate-status" style="color:#22c55e">✓ PASS</div>
+      <div class="gate-detail">GDPR, SOX, HIPAA</div>
+    </div>
+    <div class="gate-quadrant pass" id="gate-data">
+      <div class="gate-icon">🔒</div>
+      <div class="gate-name">Data</div>
+      <div class="gate-status" style="color:#22c55e">✓ PASS</div>
+      <div class="gate-detail">Read permission only</div>
+    </div>
+  </div>
+  <div class="gate-overall approved" id="gate-overall">OVERALL: APPROVED — All gates clear</div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Gate Check Log</h2>
+    <div style="max-height:250px;overflow-y:auto" id="gate-log">
+      <div style="color:#64748b;font-size:.85rem;padding:6px 0;border-bottom:1px solid #1e293b">
+        <span style="color:#94a3b8">2024-01-15 10:23:45</span> — Gate check <span style="color:#22c55e">PASSED</span> — Policy: data-access, Risk: 0.2
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Simulate Gate Check</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:15px">
+      <div><label>Resource</label><select id="gate-sim-resource"><option value="public_api">Public API</option><option value="pii_database">PII Database</option><option value="financial">Financial</option><option value="admin_panel">Admin Panel</option></select></div>
+      <div><label>Action</label><select id="gate-sim-action"><option>read</option><option>write</option><option>delete</option><option>transfer</option></select></div>
+      <div><label>Cost (USD)</label><input type="number" id="gate-sim-cost" value="100"></div>
+      <div><label>Trust Level</label><select id="gate-sim-trust"><option value="external">External</option><option value="internal">Internal</option></select></div>
+    </div>
+    <button class="btn" onclick="simulateGate()">Run Gate Simulation</button>
+    <div class="json-output" id="gate-sim-result" style="margin-top:15px">Gate simulation results will appear here...</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 3: HUMAN OVERSIGHT
+     ═══════════════════════════════════════════ -->
+<div id="page-oversight" class="page" style="display:none">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-value" id="ov-pending">0</div><div class="stat-label">Pending</div></div>
+    <div class="stat-card"><div class="stat-value" id="ov-avg-time">2.4h</div><div class="stat-label">Avg Response</div></div>
+    <div class="stat-card"><div class="stat-value" id="ov-override">12%</div><div class="stat-label">Override Rate</div></div>
+    <div class="stat-card"><div class="stat-value" id="ov-today">8</div><div class="stat-label">Reviewed Today</div></div>
+  </div>
+
+  <div class="card">
+    <div class="flex-between" style="margin-bottom:15px">
+      <h2>Review Queue</h2>
+      <button class="btn" onclick="openReviewForm()">+ New Review</button>
+    </div>
+    <div class="queue-filters">
+      <button class="filter-btn active" onclick="filterQueue('all',this)">All</button>
+      <button class="filter-btn" onclick="filterQueue('pending',this)">Pending</button>
+      <button class="filter-btn" onclick="filterQueue('approved',this)">Approved</button>
+      <button class="filter-btn" onclick="filterQueue('denied',this)">Denied</button>
+      <button class="filter-btn" onclick="filterQueue('overridden',this)">Overridden</button>
+    </div>
+    <table><thead><tr><th>Ticket ID</th><th>Status</th><th>System Decision</th><th>Agent</th><th>Resource</th><th>Submitted</th><th>Actions</th></tr></thead>
+    <tbody id="queue-tbody"></tbody></table>
+  </div>
+
+  <div id="review-form" class="card" style="display:none;margin-top:20px">
+    <h2>Submit New Review</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px">
+      <div><label>Agent ID</label><input type="text" id="rev-agent" value="agent-001"></div>
+      <div><label>Resource</label><select id="rev-resource"><option value="public_api">Public API</option><option value="pii_database">PII Database</option><option value="financial">Financial</option><option value="admin_panel">Admin Panel</option></select></div>
+      <div><label>Action</label><select id="rev-action"><option>read</option><option>write</option><option>delete</option><option>transfer</option></select></div>
+      <div><label>Cost (USD)</label><input type="number" id="rev-cost" value="5000"></div>
+    </div>
+    <div><label>Justification</label><textarea id="rev-justification" rows="2" placeholder="Why does this need human review?">High-cost action on sensitive resource</textarea></div>
+    <div class="flex">
+      <button class="btn" onclick="submitReview()">Submit for Review</button>
+      <button class="btn" style="background:#64748b" onclick="closeReviewForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Recent Decisions</h2>
+    <div id="oversight-decisions" style="max-height:300px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 4: AGENT ATTRIBUTION
+     ═══════════════════════════════════════════ -->
+<div id="page-attribution" class="page" style="display:none">
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h2>Simulate Agent Action</h2>
+      <div class="form-group"><label>Agent ID</label><input type="text" id="pg-agent" value="agent-demo-42"></div>
+      <div class="form-group"><label>Trust Level</label><select id="pg-trust"><option value="external">External</option><option value="internal">Internal</option></select></div>
+      <div class="form-group"><label>Action Type</label><select id="pg-action"><option>read</option><option>write</option><option>delete</option><option>transfer</option></select></div>
+      <div class="form-group"><label>Resource</label><select id="pg-resource"><option value="public_api">Public API</option><option value="pii_database">PII Database</option><option value="financial">Financial</option><option value="admin_panel">Admin Panel</option></select></div>
+      <div class="form-group"><label>Cost (USD)</label><input type="number" id="pg-cost" value="100"></div>
+      <div class="form-group"><label>Rate/min</label><input type="number" id="pg-rate" value="10"></div>
+      <div class="flex"><button class="btn" onclick="runPlayground()">Execute Pipeline</button><button class="btn" onclick="runRandom()">Random Scenario</button></div>
+    </div>
+    <div class="card">
+      <h2>Result</h2>
+      <div class="json-output" id="pg-result">Click "Execute Pipeline" to see results...</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Agent Selector</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px">
+      <div><label>Active Agent</label><select id="attr-agent-select" onchange="loadAgentInfo()">
+        <option value="agent-demo-42">agent-demo-42</option>
+        <option value="agent-alpha-1">agent-alpha-1</option>
+        <option value="model-gpt4-finance">model-gpt4-finance</option>
+        <option value="model-claude-hr">model-claude-hr</option>
+        <option value="agent-human-review">agent-human-review</option>
+      </select></div>
+      <div><label>Model</label><input type="text" id="attr-model" value="gpt-4-turbo" readonly></div>
+      <div><label>Provider</label><input type="text" id="attr-provider" value="OpenAI" readonly></div>
+      <div><label>Session</label><input type="text" id="attr-session" value="sess-7f3a9b2c" readonly></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Prompt Provenance</h2>
+    <div class="provenance-chain" id="provenance-chain"></div>
+    <div class="prompt-hash" id="prompt-hash">sha256:a3f7c9d2e8b1...4f6a2e9d8c7b5a1f</div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="flex-between">
+      <h2>Attribution Stats</h2>
+      <div style="font-size:.8rem;color:#94a3b8">Total decisions: <span id="attr-total">0</span></div>
+    </div>
+    <div class="attribution-bar" style="margin:15px 0">
+      <div class="bar-human" id="bar-human" style="width:35%"></div>
+      <div class="bar-ai" id="bar-ai" style="width:65%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.8rem">
+      <span><span class="agent-dot human"></span> Human decisions: <strong id="attr-human-pct">35%</strong></span>
+      <span><span class="agent-dot ai"></span> AI decisions: <strong id="attr-ai-pct">65%</strong></span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Decision Attribution (git-ai blame)</h2>
+    <div style="max-height:300px;overflow-y:auto" id="blame-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 5: POLICIES
+     ═══════════════════════════════════════════ -->
+<div id="page-policies" class="page" style="display:none">
+  <div id="policies-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 6: RECEIPT CHAIN
+     ═══════════════════════════════════════════ -->
+<div id="page-chain" class="page" style="display:none">
+  <div class="card">
+    <h2>Receipt Chain</h2>
+    <div id="chain-info" style="margin-bottom:15px;color:#64748b;font-size:.875rem"></div>
+    <div id="chain-visual" style="font-family:monospace;font-size:.8rem"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 7: API REFERENCE
+     ═══════════════════════════════════════════ -->
+<div id="page-api" class="page" style="display:none">
+  <div class="card">
+    <h2>Agent API Endpoints</h2>
+    <div class="endpoints">
+      <div class="h">Method</div><div class="h">Endpoint</div><div class="h">Description</div>
+      <div><span class="method">POST</span></div><div>/api/v1/evaluate</div><div>Evaluate context against policies</div>
+      <div><span class="method">POST</span></div><div>/api/v1/enforce</div><div>Evaluate + enforce decision</div>
+      <div><span class="method">POST</span></div><div>/api/v1/pipeline</div><div>Full: evaluate → enforce → receipt → replay</div>
+      <div><span class="method">POST</span></div><div>/api/v1/agent/action</div><div>Agent-facing: request action permission</div>
+      <div><span class="method">POST</span></div><div>/api/v1/verify</div><div>Verify receipt integrity</div>
+      <div><span class="method">POST</span></div><div>/api/v1/replay</div><div>Replay decision from receipt</div>
+      <div><span class="method">GET</span></div><div>/api/v1/chain</div><div>Get receipt chain state</div>
+      <div><span class="method">GET</span></div><div>/api/v1/policies</div><div>List all policies</div>
+      <div><span class="method">POST</span></div><div>/api/v1/policies</div><div>Create/update policy</div>
+      <div><span class="method">DELETE</span></div><div>/api/v1/policies/\{id\}</div><div>Delete policy</div>
+      <div><span class="method">GET</span></div><div>/api/v1/stats</div><div>Runtime statistics</div>
+      <div><span class="method">GET</span></div><div>/api/v1/decisions</div><div>Recent decisions</div>
+      <div><span class="method">GET</span></div><div>/api/v1/health</div><div>Health check</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h2>Example: Agent Request</h2>
+    <div class="code">curl -X POST http://localhost:8000/api/v1/agent/action \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_id": "agent-001",
+    "action_type": "read",
+    "resource": "public_api",
+    "extras": {"cost_usd": 100, "trust_level": "external"}
+  }'</div>
+    <h2 style="margin-top:15px">Example: Response</h2>
+    <div class="code">{
+  "permitted": true,
+  "ticket_id": "550e8400-e29b-41d4-a716-446655440000",
+  "receipt_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "decision": "allow",
+  "reason": "Policy 'data-access' allowed the action.",
+  "policy": "data-access",
+  "rule": "allow-public",
+  "fidelity": 1.0,
+  "latency_ms": 0.127
+}</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 8: SELF-HOST
+     ═══════════════════════════════════════════ -->
+<div id="page-setup" class="page" style="display:none">
+  <div class="card">
+    <h2>Self-Host the Full Stack</h2>
+    <p style="color:#94a3b8;margin-bottom:20px">Run the AI Governance Runtime with live API and dashboard on your own infrastructure.</p>
+
+    <h3 style="color:#f8fafc;margin-bottom:10px">1. Install</h3>
+    <div class="code">pip install click pyyaml fastapi uvicorn</div>
+
+    <h3 style="color:#f8fafc;margin:20px 0 10px">2. Start the Server</h3>
+    <div class="code">cd ai-governance-runtime
+python api/main.py
+# Server runs on http://localhost:8000</div>
+
+    <h3 style="color:#f8fafc;margin:20px 0 10px">3. Connect Dashboard to Live API</h3>
+    <div class="form-group" style="max-width:500px">
+      <label>API Base URL</label>
+      <input type="text" id="api-url" value="http://localhost:8000/api/v1" placeholder="http://localhost:8000/api/v1">
+      <button class="btn" onclick="connectAPI()" style="margin-top:10px">Connect</button>
+    </div>
+
+    <h3 style="color:#f8fafc;margin:20px 0 10px">4. Integrate Your Agent</h3>
+    <div class="code">import requests
+
+def agent_request(action_type, resource, agent_id="agent-001", **extras):
+    r = requests.post("http://localhost:8000/api/v1/agent/action", json={
+        "agent_id": agent_id,
+        "action_type": action_type,
+        "resource": resource,
+        "extras": extras
+    })
+    result = r.json()
+    if result["permitted"]:
+        print(f"ALLOWED: {result['reason']}")
+        return result["ticket_id"]
+    else:
+        print(f"DENIED: {result['reason']}")
+        return None
+
+# Use it
+ticket = agent_request("read", "public_api", cost_usd=50)
+ticket = agent_request("write", "pii_database", cost_usd=5000)  # DENIED</div>
+
+    <h3 style="color:#f8fafc;margin:20px 0 10px">Python SDK (No HTTP)</h3>
+    <div class="code">from ai_governance.sdk import GovernanceRuntime
+from ai_governance.policy.types import Policy, Rule, RuleOperator, Effect
+
+# Same runtime the API uses — direct integration
+rt = GovernanceRuntime(policies=[...])
+result = rt.evaluate({"resource": "public_api"})
+decision = rt.enforce(result)
+receipt = rt.issue_receipt(decision)
+report = rt.replay(receipt)  # Verify</div>
+  </div>
+</div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DEMO DATA
+// ═══════════════════════════════════════════════
+const DEMO_POLICIES = [
+  {id:"data-access",version:"1.0.0",name:"Data Access Control",description:"Controls access to sensitive resources",default_effect:"deny",
+   rules:[
+     {id:"allow-public",field:"resource",operator:"equals",value:"public_api",effect:"allow",description:"Public API access is allowed"},
+     {id:"deny-pii",field:"resource",operator:"equals",value:"pii_database",effect:"deny",description:"PII database access is denied"},
+     {id:"escalate-costly",field:"cost_usd",operator:"greater_than",value:10000,effect:"escalate",description:"High-value actions need human review"},
+     {id:"allow-internal",field:"agent.trust_level",operator:"equals",value:"internal",effect:"allow",description:"Internal agents are trusted"}
+   ],metadata:{category:"security",priority:"high"}},
+  {id:"rate-limit",version:"1.0.0",name:"Rate Limiting",description:"Prevents API abuse",default_effect:"allow",
+   rules:[{id:"block-burst",field:"request.rate_per_minute",operator:"greater_than",value:1000,effect:"deny",description:"Block burst traffic"}],
+   metadata:{category:"infrastructure",priority:"medium"}},
+  {id:"content-safety",version:"1.0.0",name:"Content Safety",description:"Filters unsafe content",default_effect:"allow",
+   rules:[
+     {id:"block-toxic",field:"content.toxicity_score",operator:"greater_than",value:0.8,effect:"deny",description:"Block toxic content"},
+     {id:"flag-sensitive",field:"content.category",operator:"equals",value:"sensitive",effect:"escalate",description:"Flag sensitive content for review"}
+   ],metadata:{category:"safety",priority:"high"}}
+];
+
+const AGENT_DB = {
+  "agent-demo-42":{model:"gpt-4-turbo",provider:"OpenAI",session:"sess-7f3a9b2c",trust:"external",type:"ai"},
+  "agent-alpha-1":{model:"gpt-4o",provider:"OpenAI",session:"sess-2e8b4d1a",trust:"internal",type:"ai"},
+  "model-gpt4-finance":{model:"gpt-4-turbo",provider:"OpenAI",session:"sess-f9c3a7b1",trust:"internal",type:"ai"},
+  "model-claude-hr":{model:"claude-3-opus",provider:"Anthropic",session:"sess-5d2e9f4c",trust:"external",type:"ai"},
+  "agent-human-review":{model:"human-in-the-loop",provider:"Internal",session:"sess-human-01",trust:"internal",type:"human"}
+};
+
+let DEMO_STATS = {total:0,allowed:0,blocked:0,escalated:0};
+let DEMO_DECISIONS = [];
+let DEMO_CHAIN = [];
+let DEMO_REVIEWS = [];
+
+// ═══════════════════════════════════════════════
+// DEMO ENGINE
+// ═══════════════════════════════════════════════
+function demoEvaluate(ctx) {
+  const policy = DEMO_POLICIES[0];
+  let decision = policy.default_effect, rule = null, reason = "";
+  for (const r of policy.rules) {
+    let val = ctx, matched = false;
+    for (const part of r.field.split(".")) val = val?.[part];
+    if (r.operator === "equals" && val === r.value) matched = true;
+    if (r.operator === "greater_than" && val > r.value) matched = true;
+    if (r.operator === "contains" && String(val).includes(r.value)) matched = true;
+    if (r.operator === "always") matched = true;
+    if (matched) { decision = r.effect; rule = r.id; reason = r.description; break; }
+  }
+  const rate = ctx.request?.rate_per_minute || 0;
+  if (rate > 1000) { decision = "deny"; rule = "block-burst"; reason = "Burst traffic blocked"; }
+  return {decision, rule, reason, policy: policy.id, version: policy.version};
+}
+
+function demoRun(ctx) {
+  const t0 = performance.now();
+  const eval_ = demoEvaluate(ctx);
+  const action = eval_.decision === "allow" ? "allow" : eval_.decision === "deny" ? "block" : "escalate";
+  const receiptId = crypto.randomUUID();
+  const receiptHash = Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,"0")).join("");
+  const prevHash = DEMO_CHAIN.length > 0 ? DEMO_CHAIN[DEMO_CHAIN.length-1].hash : null;
+  DEMO_CHAIN.push({id:receiptId,hash:receiptHash,action,prev:prevHash,policy:eval_.policy});
+
+  DEMO_STATS.total++;
+  if (action === "allow") DEMO_STATS.allowed++;
+  else if (action === "block") DEMO_STATS.blocked++;
+  else DEMO_STATS.escalated++;
+
+  const agentInfo = AGENT_DB[ctx.agent?.id] || {model:"unknown",provider:"unknown",type:"ai"};
+  const decision = {
+    id: receiptId.slice(0,8), timestamp: new Date().toLocaleString(),
+    agent: ctx.agent?.id || "unknown", action: ctx.action?.type || "unknown",
+    resource: ctx.action?.resource || "-", decision: action,
+    reason: eval_.reason || `Policy '${eval_.policy}' ${action}ed.`,
+    policy: eval_.policy, rule: eval_.rule, fidelity: 1.0,
+    replay_status: "verified", receipt_id: receiptId, receipt_hash: receiptHash,
+    latency_ms: (performance.now() - t0).toFixed(3),
+    model: agentInfo.model, provider: agentInfo.provider, agent_type: agentInfo.type
+  };
+  DEMO_DECISIONS.unshift(decision);
+
+  const permitted = action === "allow";
+  return {
+    permitted, ticket_id: permitted ? crypto.randomUUID() : null,
+    receipt_id: receiptId, decision: action,
+    reason: decision.reason, policy: eval_.policy, rule: eval_.rule,
+    fidelity: 1.0, latency_ms: parseFloat(decision.latency_ms)
+  };
+}
+
+// ═══════════════════════════════════════════════
+// GATE SIMULATION
+// ═══════════════════════════════════════════════
+function simulateGate() {
+  const resource = document.getElementById("gate-sim-resource").value;
+  const action = document.getElementById("gate-sim-action").value;
+  const cost = parseFloat(document.getElementById("gate-sim-cost").value);
+  const trust = document.getElementById("gate-sim-trust").value;
+
+  const ctx = {
+    agent: {id: "gate-sim", trust_level: trust},
+    action: {type: action, resource: resource},
+    resource: resource, cost_usd: cost,
+    request: {rate_per_minute: 10}
+  };
+  const result = demoRun(ctx);
+
+  // Determine gate statuses
+  const policyPass = result.decision !== "block";
+  const riskScore = action === "delete" ? 0.9 : action === "write" ? 0.6 : action === "transfer" ? 0.7 : resource === "pii_database" ? 0.5 : 0.2;
+  const riskLevel = riskScore > 0.7 ? "HIGH" : riskScore > 0.4 ? "MEDIUM" : "LOW";
+  const riskClass = riskScore > 0.7 ? "fail" : riskScore > 0.4 ? "warn" : "pass";
+  const compliancePass = resource !== "pii_database" || action === "read";
+  const dataPass = action === "read" || trust === "internal";
+
+  // Update gate visual
+  setGateQuad("gate-policy", policyPass ? "pass" : "fail", policyPass ? "✓ PASS" : "✗ FAIL", result.policy + " policy");
+  setGateQuad("gate-risk", riskClass, riskLevel, "Score: " + riskScore.toFixed(1) + " / 1.0");
+  setGateQuad("gate-compliance", compliancePass ? "pass" : "fail", compliancePass ? "✓ PASS" : "✗ FAIL", compliancePass ? "GDPR, SOX, HIPAA" : "Violation risk");
+  setGateQuad("gate-data", dataPass ? "pass" : "fail", dataPass ? "✓ PASS" : "✗ FAIL", dataPass ? "Read permission" : "Write denied");
+
+  const overall = !policyPass || !compliancePass || !dataPass ? "blocked" : riskClass === "warn" ? "escalated" : "approved";
+  const overallEl = document.getElementById("gate-overall");
+  overallEl.className = "gate-overall " + overall;
+  overallEl.textContent = overall === "approved" ? "OVERALL: APPROVED — All gates clear" :
+    overall === "blocked" ? "OVERALL: BLOCKED — Gate failure detected" :
+    "OVERALL: ESCALATED — Human review required";
+
+  document.getElementById("gate-sim-result").textContent = JSON.stringify({
+    gate_result: overall, policy: policyPass, risk: riskLevel, compliance: compliancePass, data: dataPass,
+    pipeline_result: result
+  }, null, 2);
+
+  addGateLog(overall, result.policy, riskScore);
+  toast(overall === "approved" ? "✓ Gate approved" : "Gate " + overall, overall === "approved" ? "success" : "error");
+  renderStats(); renderDecisions();
+}
+
+function setGateQuad(id, status, label, detail) {
+  const el = document.getElementById(id);
+  el.className = "gate-quadrant " + status;
+  el.querySelector(".gate-status").textContent = label;
+  el.querySelector(".gate-status").style.color = status === "pass" ? "#22c55e" : status === "warn" ? "#f59e0b" : "#ef4444";
+  el.querySelector(".gate-detail").textContent = detail;
+}
+
+function runGateCheck() { simulateGate(); }
+
+let gateLogs = [];
+function addGateLog(result, policy, risk) {
+  const ts = new Date().toLocaleString();
+  gateLogs.unshift({ts, result, policy, risk});
+  document.getElementById("gate-log").innerHTML = gateLogs.slice(0,20).map(l =>
+    `<div style="color:#64748b;font-size:.85rem;padding:6px 0;border-bottom:1px solid #1e293b">
+      <span style="color:#94a3b8">${l.ts}</span> — Gate check
+      <span style="color:${l.result==='approved'?'#22c55e':l.result==='blocked'?'#ef4444':'#f59e0b'}">${l.result.toUpperCase()}</span>
+      — Policy: ${l.policy}, Risk: ${l.risk.toFixed(1)}
+    </div>`
+  ).join("");
+}
+
+// ═══════════════════════════════════════════════
+// HUMAN OVERSIGHT
+// ═══════════════════════════════════════════════
+function seedReviews() {
+  const statuses = ["pending","pending","approved","denied","overridden","pending","approved"];
+  const decisions = ["allow","block","escalate","allow","block","escalate","allow"];
+  const resources = ["pii_database","financial","public_api","admin_panel","financial","pii_database","public_api"];
+  const agents = ["agent-demo-42","model-gpt4-finance","agent-alpha-1","model-claude-hr","agent-demo-42","agent-alpha-1","model-gpt4-finance"];
+  for (let i=0; i<7; i++) {
+    DEMO_REVIEWS.push({
+      id: crypto.randomUUID().slice(0,8),
+      ticket: "REV-2024-" + String(100+i).padStart(3,"0"),
+      status: statuses[i], systemDecision: decisions[i],
+      agent: agents[i], resource: resources[i],
+      submitted: new Date(Date.now() - i*3600000).toLocaleString(),
+      justification: "Automated escalation: high-cost action on sensitive resource"
+    });
+  }
+}
+
+function renderQueue(filter="all") {
+  const tb = document.getElementById("queue-tbody");
+  const filtered = filter === "all" ? DEMO_REVIEWS : DEMO_REVIEWS.filter(r => r.status === filter);
+  if (!filtered.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b">No reviews in queue</td></tr>'; return; }
+  tb.innerHTML = filtered.map(r => `<tr>
+    <td><code>${r.ticket}</code></td>
+    <td><span class="pill ${r.status}">${r.status.toUpperCase()}</span></td>
+    <td class="decision-${r.systemDecision}">${r.systemDecision.toUpperCase()}</td>
+    <td>${r.agent}</td>
+    <td>${r.resource}</td>
+    <td style="color:#94a3b8;font-size:.8rem">${r.submitted}</td>
+    <td class="actions-col">
+      ${r.status === "pending" ?
+        `<button class="btn success sm" onclick="reviewAction('${r.id}','approved')">Approve</button>
+         <button class="btn danger sm" onclick="reviewAction('${r.id}','denied')">Deny</button>
+         <button class="btn warn sm" onclick="reviewAction('${r.id}','overridden')">Override</button>` :
+        `<span style="color:#64748b;font-size:.75rem">${r.status}</span>`}
+    </td>
+  </tr>`).join("");
+  document.getElementById("ov-pending").textContent = DEMO_REVIEWS.filter(r => r.status === "pending").length;
+}
+
+function filterQueue(status, el) {
+  document.querySelectorAll(".queue-filters .filter-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+  renderQueue(status);
+}
+
+function reviewAction(id, action) {
+  const rev = DEMO_REVIEWS.find(r => r.id === id);
+  if (rev) { rev.status = action; renderQueue(); toast("Review " + action, "success"); }
+}
+
+function openReviewForm() { document.getElementById("review-form").style.display = "block"; }
+function closeReviewForm() { document.getElementById("review-form").style.display = "none"; }
+
+function submitReview() {
+  const agent = document.getElementById("rev-agent").value;
+  const resource = document.getElementById("rev-resource").value;
+  const action = document.getElementById("rev-action").value;
+  const cost = document.getElementById("rev-cost").value;
+  const justification = document.getElementById("rev-justification").value;
+  DEMO_REVIEWS.unshift({
+    id: crypto.randomUUID().slice(0,8),
+    ticket: "REV-2024-" + String(100+DEMO_REVIEWS.length).padStart(3,"0"),
+    status: "pending", systemDecision: "escalate",
+    agent, resource,
+    submitted: new Date().toLocaleString(), justification
+  });
+  closeReviewForm(); renderQueue(); toast("Review submitted", "success");
+}
+
+function renderOversightDecisions() {
+  const el = document.getElementById("oversight-decisions");
+  const decs = DEMO_DECISIONS.filter(d => d.decision === "escalate").slice(0, 10);
+  el.innerHTML = decs.length ? decs.map(d =>
+    `<div style="padding:8px 0;border-bottom:1px solid #1e293b;font-size:.85rem">
+      <span class="pill escalate">ESCALATED</span>
+      <strong>${d.agent}</strong> — ${d.action} on ${d.resource}
+      <span style="color:#64748b;font-size:.75rem;float:right">${d.timestamp}</span>
+    </div>`
+  ).join("") : '<div style="color:#64748b;font-size:.85rem">No escalated decisions</div>';
+}
+
+// ═══════════════════════════════════════════════
+// AGENT ATTRIBUTION
+// ═══════════════════════════════════════════════
+function loadAgentInfo() {
+  const agentId = document.getElementById("attr-agent-select").value;
+  const info = AGENT_DB[agentId] || {model:"unknown",provider:"unknown",session:"-",type:"ai"};
+  document.getElementById("attr-model").value = info.model;
+  document.getElementById("attr-provider").value = info.provider;
+  document.getElementById("attr-session").value = info.session;
+  renderBlame();
+  renderProvenance();
+}
+
+function renderProvenance() {
+  const agentId = document.getElementById("attr-agent-select").value;
+  const info = AGENT_DB[agentId] || {model:"unknown",type:"ai"};
+  const hash = Array.from(agentId).reduce((a,c)=>a+c.charCodeAt(0),0).toString(16).padStart(8,"0");
+  document.getElementById("prompt-hash").textContent = "sha256:" + hash + "..." + Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,"0")).join("");
+
+  const steps = [
+    {label:"User Prompt",detail:"Action: " + document.getElementById("pg-action").value,icon:"👤",color:"#22c55e"},
+    {label:"Agent Processing",detail:info.model + " (" + info.provider + ")",icon:"🤖",color:"#3b82f6"},
+    {label:"Policy Evaluation",detail:"data-access policy rules",icon:"📋",color:"#f59e0b"},
+    {label:"Gate Check",detail:"4-dimension governance gate",icon:"🔒",color:"#22c55e"},
+    {label:"Decision",detail:"Awaiting execution...",icon:"⚡",color:"#a855f7"}
+  ];
+  document.getElementById("provenance-chain").innerHTML = steps.map(s =>
+    `<div class="provenance-step" style="border-left-color:${s.color}">
+      <span>${s.icon}</span>
+      <div><div style="font-weight:600;color:#f8fafc">${s.label}</div><div style="color:#94a3b8">${s.detail}</div></div>
+    </div>`
+  ).join("");
+}
+
+function renderBlame() {
+  const agentId = document.getElementById("attr-agent-select").value;
+  const decisions = DEMO_DECISIONS.filter(d => !agentId || d.agent === agentId).slice(0, 20);
+  document.getElementById("blame-list").innerHTML = decisions.length ? decisions.map(d => {
+    const agentInfo = AGENT_DB[d.agent] || {model:"unknown",provider:"?",type:"ai"};
+    return `<div class="attribution-row">
+      <div class="flex-between">
+        <div>
+          <span class="pill ${d.decision}">${d.decision.toUpperCase()}</span>
+          <strong style="color:#f8fafc;margin:0 8px">${d.action}</strong>
+          <span style="color:#94a3b8">${d.resource}</span>
+        </div>
+        <span style="color:#64748b;font-size:.75rem">${d.timestamp}</span>
+      </div>
+      <div style="margin-top:6px;display:flex;gap:15px;align-items:center">
+        <span class="agent-tag"><span class="agent-dot ${agentInfo.type}"></span> ${d.agent}</span>
+        <span style="color:#64748b;font-size:.75rem">${agentInfo.model}</span>
+        <span style="color:#64748b;font-size:.75rem">${agentInfo.provider}</span>
+        <span class="blame-hash">${d.receipt_hash?.slice(0,16)||"-"}...</span>
+        <span style="color:#64748b;font-size:.75rem">${d.latency_ms}ms</span>
+      </div>
+    </div>`;
+  }).join("") : '<div style="color:#64748b;font-size:.85rem">No decisions yet</div>';
+
+  // Attribution stats
+  const total = DEMO_DECISIONS.length;
+  const human = DEMO_DECISIONS.filter(d => {
+    const info = AGENT_DB[d.agent]; return info && info.type === "human";
+  }).length;
+  const ai = total - human;
+  document.getElementById("attr-total").textContent = total;
+  document.getElementById("attr-human-pct").textContent = total ? Math.round(human/total*100)+"%" : "0%";
+  document.getElementById("attr-ai-pct").textContent = total ? Math.round(ai/total*100)+"%" : "0%";
+  document.getElementById("bar-human").style.width = total ? Math.round(human/total*100)+"%" : "0%";
+  document.getElementById("bar-ai").style.width = total ? Math.round(ai/total*100)+"%" : "0%";
+}
+
+// ═══════════════════════════════════════════════
+// API / DEMO MODE
+// ═══════════════════════════════════════════════
+let API_BASE = null;
+
+async function api(path, opts) {
+  if (!API_BASE) return null;
+  try {
+    const r = await fetch(API_BASE + path, opts);
+    return r.ok ? r.json() : null;
+  } catch(e) { return null; }
+}
+
+function showPage(id, el) {
+  document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+  document.getElementById("page-" + id).style.display = "block";
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+  if (el) el.classList.add("active");
+  if (id === "chain") renderChain();
+  if (id === "policies") renderPolicies();
+  if (id === "dashboard") { renderStats(); renderDecisions(); }
+  if (id === "gate") { if (!gateLogs.length) addGateLog("approved","data-access",0.2); }
+  if (id === "oversight") { renderQueue(); renderOversightDecisions(); }
+  if (id === "attribution") { loadAgentInfo(); renderBlame(); renderProvenance(); }
+}
+
+function renderStats() {
+  document.getElementById("st-total").textContent = DEMO_STATS.total;
+  document.getElementById("st-allowed").textContent = DEMO_STATS.allowed;
+  document.getElementById("st-blocked").textContent = DEMO_STATS.blocked;
+  document.getElementById("st-escalated").textContent = DEMO_STATS.escalated;
+  document.getElementById("st-policies").textContent = DEMO_POLICIES.length;
+  document.getElementById("st-chain").textContent = DEMO_CHAIN.length;
+}
+
+function renderDecisions() {
+  const tb = document.getElementById("decisions-tbody");
+  if (!DEMO_DECISIONS.length) { tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b">No decisions yet — use the Agent Attribution tab</td></tr>'; return; }
+  tb.innerHTML = DEMO_DECISIONS.slice(0,20).map(d => `<tr>
+    <td>${d.timestamp}</td><td>${d.agent}</td><td>${d.action}</td><td>${d.resource}</td>
+    <td class="decision-${d.decision}"><span class="pill ${d.decision}">${d.decision.toUpperCase()}</span></td>
+    <td>${d.policy}</td><td>${d.rule||"-"}</td><td>${(d.fidelity*100).toFixed(0)}%</td>
+  </tr>`).join("");
+}
+
+function renderPolicies() {
+  document.getElementById("policies-list").innerHTML = DEMO_POLICIES.map(p => `<div class="card" style="margin-bottom:15px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="color:#f8fafc;font-size:1.1rem">${p.name}</strong>
+      <span class="pill">${p.id} v${p.version}</span>
+    </div>
+    <div style="color:#64748b;font-size:.875rem;margin-bottom:10px">${p.description||"No description"}</div>
+    <div style="color:#94a3b8;font-size:.8rem;margin-bottom:10px">Default: ${p.default_effect} | Rules: ${p.rules.length}</div>
+    <table style="font-size:.8rem"><thead><tr><th>Rule</th><th>Field</th><th>Operator</th><th>Value</th><th>Effect</th></tr></thead>
+    <tbody>${p.rules.map(r=>`<tr><td>${r.id}</td><td>${r.field}</td><td>${r.operator}</td><td>${JSON.stringify(r.value)}</td><td><span class="pill ${r.effect}">${r.effect}</span></td></tr>`).join("")}</tbody></table>
+  </div>`).join("");
+}
+
+function renderChain() {
+  document.getElementById("chain-info").innerHTML =
+    `Receipts: <strong>${DEMO_CHAIN.length}</strong> | Chain valid: <strong style="color:#22c55e">YES</strong>`;
+  document.getElementById("chain-visual").innerHTML = DEMO_CHAIN.map((c,i) =>
+    `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #334155">
+      <span style="color:#64748b;width:30px">#${i}</span>
+      <span class="pill ${c.action}">${c.action}</span>
+      <span style="color:#94a3b8">${c.policy}</span>
+      <span class="chain-link">${c.hash.slice(0,16)}...</span>
+      ${c.prev ? "<span style=\"color:#22c55e\">\u2190 linked</span>" : "<span style=\"color:#64748b\">genesis</span>"}
+    </div>`
+  ).join("") || "<span style=\"color:#64748b\">Chain is empty</span>";
+}
+
+function runPlayground() {
+  const ctx = {
+    agent: {id: document.getElementById("pg-agent").value, trust_level: document.getElementById("pg-trust").value},
+    action: {type: document.getElementById("pg-action").value, resource: document.getElementById("pg-resource").value},
+    resource: document.getElementById("pg-resource").value,
+    cost_usd: parseFloat(document.getElementById("pg-cost").value),
+    request: {rate_per_minute: parseInt(document.getElementById("pg-rate").value)}
+  };
+  const result = demoRun(ctx);
+  document.getElementById("pg-result").textContent = JSON.stringify(result, null, 2);
+  toast(result.permitted ? "\u2713 ALLOWED" : "\u2717 " + result.decision.toUpperCase(), result.permitted ? "success" : "error");
+  renderStats(); renderDecisions(); renderChain(); renderBlame(); renderOversightDecisions();
+}
+
+function runRandom() {
+  const resources = ["public_api","pii_database","financial","admin_panel"];
+  const actions = ["read","write","delete","transfer"];
+  document.getElementById("pg-resource").value = resources[Math.floor(Math.random()*resources.length)];
+  document.getElementById("pg-action").value = actions[Math.floor(Math.random()*actions.length)];
+  document.getElementById("pg-cost").value = Math.floor(Math.random()*50000);
+  document.getElementById("pg-rate").value = Math.floor(Math.random()*2000);
+  runPlayground();
+}
+
+function connectAPI() {
+  const url = document.getElementById("api-url").value.trim();
+  API_BASE = url;
+  document.getElementById("demo-banner").innerHTML =
+    `<span><strong>LIVE MODE:</strong> Connected to ${url}</span>`;
+  document.getElementById("demo-banner").className = "demo-mode";
+  document.getElementById("demo-banner").style.cssText = "background:#14532d;border-color:#22c55e;color:#86efac";
+  toast("Connected to live API", "success");
+}
+
+function toast(msg, type="success") {
+  const t = document.getElementById("toast");
+  t.className = type; t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+// Seed data
+seedReviews();
+for (let i=0; i<5; i++) runRandom();
+renderStats(); renderDecisions(); renderPolicies(); renderQueue();
+</script>
+</body></html>

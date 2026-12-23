@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-governance-runtime"
+version = "1.0.0"
+description = "Vendor-neutral AI governance runtime for auditable, enforceable, replayable AI systems"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-benchmark>=4.0.0",
+]
+
+[project.scripts]
+aigov = "ai_governance.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "benchmarks"]
+addopts = "-v"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ai_governance*"]

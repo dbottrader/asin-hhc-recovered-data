@@ -1,0 +1,22 @@
+{
+  "tests/test_provenance.py::TestAgentIdentity": true,
+  "tests/test_provenance.py::TestPromptProvenance": true,
+  "tests/test_provenance.py::TestCodeAttribution": true,
+  "tests/test_provenance.py::TestProvenanceRecord": true,
+  "tests/test_provenance.py::TestProvenanceChain": true,
+  "tests/test_provenance.py::TestProvenanceEngineRecord": true,
+  "tests/test_provenance.py::TestProvenanceEngineBlame": true,
+  "tests/test_provenance.py::TestProvenanceEngineAttributionStats": true,
+  "tests/test_provenance.py::TestProvenanceEngineExport": true,
+  "tests/test_provenance.py::TestProvenanceEnginePersistence": true,
+  "tests/test_provenance.py::TestProvenanceEngineMultipleAgents": true,
+  "tests/test_provenance.py::TestProvenanceEngineEdgeCases": true,
+  "tests/test_gate.py::TestGovernanceGateRisk::test_external_agent": true,
+  "tests/test_gate.py::TestGovernanceGateRisk::test_high_cost": true,
+  "tests/test_gate.py::TestGovernanceGateRisk::test_critical_cost": true,
+  "tests/test_gate.py::TestGovernanceGateRisk::test_pii_sensitivity": true,
+  "tests/test_gate.py::TestGovernanceGateRisk::test_third_party_agent": true,
+  "tests/test_gate.py::TestGovernanceGatePermissions::test_permission_registry": true,
+  "tests/test_gate.py::TestGovernanceGatePermissions::test_admin_override": true,
+  "tests/test_gate.py::TestGovernanceGateAggregation::test_risk_escalate_only": true
+}

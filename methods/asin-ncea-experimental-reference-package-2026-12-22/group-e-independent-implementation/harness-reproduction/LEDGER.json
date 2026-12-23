@@ -1,0 +1,16 @@
+[
+  {
+    "append_seq": 0,
+    "event_type": "SOURCE_LINEAGE_VERIFIED",
+    "event_hash": "4f68b7a64e615084c51f5e619c25933873ae0fe2a1cb9d65aaac429a6897b98a",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "9cb7e1d93da44cf05c768f9374560337828dc5fd582655fd3923293681b5ad7f"
+  },
+  {
+    "append_seq": 1,
+    "event_type": "INTEGRATED_CORE_RUN",
+    "event_hash": "78b76c93ba540b479582acbea46adb05239cb83a1951d7d58055291034bfbeaa",
+    "previous_hash": "4f68b7a64e615084c51f5e619c25933873ae0fe2a1cb9d65aaac429a6897b98a",
+    "record_hash": "eeee7edb3ce957a4a8053fbe1d15128c5e86958b544cd9128e270e453ba5afb9"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "captured_at_utc": "2026-07-23T04:15:03.578317+00:00",
+  "python_version": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "cryptography_version": "46.0.4",
+  "cwd": "/mnt/data/asin_ncea_integrated_harness_v0_1",
+  "witness_class": "MACHINE_EXECUTION_UNATTESTED"
+}

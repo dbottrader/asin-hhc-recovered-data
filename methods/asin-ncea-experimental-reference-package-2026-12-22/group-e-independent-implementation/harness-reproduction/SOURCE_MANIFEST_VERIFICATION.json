@@ -1,0 +1,143 @@
+{
+  "entries_count": 13,
+  "known_gaps": [
+    "v0.5 not found in Drive search",
+    "v1.2 not found in Drive search",
+    "v1.3 not found in Drive search"
+  ],
+  "all_snapshot_hashes_ok": true,
+  "all_python_syntax_ok": true,
+  "lineage_core_hash": "e474b0371f4f137a81bcb1427c7d0211c010a0a4c927e277ef35797ed1f303e3",
+  "files": [
+    {
+      "version": "v0.1",
+      "filename": "v0_1_asin_ncea_prototype_v0.1_harmonic_cryptography_engine.py",
+      "expected_sha256": "c4efefde14c98875636c207e6fb81d976b057fe45c0729efad89b4cfa5b1a9a2",
+      "actual_sha256": "c4efefde14c98875636c207e6fb81d976b057fe45c0729efad89b4cfa5b1a9a2",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 6242
+    },
+    {
+      "version": "v0.2",
+      "filename": "v0_2_asin_ncea_prototype_v0.2_harmonic_cryptography_engine_performance_alignment.py",
+      "expected_sha256": "64c5010da9521bcdd09ed2d4bb34aa7d40acc5c30b617b78c48c2527bacbc906",
+      "actual_sha256": "64c5010da9521bcdd09ed2d4bb34aa7d40acc5c30b617b78c48c2527bacbc906",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 7108
+    },
+    {
+      "version": "v0.3",
+      "filename": "v0_3_asin_ncea_prototype_v0.3_adaptive_harmonic_crypto_engine.py",
+      "expected_sha256": "067ea6c3c40b4a5f6e24bcd311e461a70691a74e57d3a5714c6f59f0ec7a8206",
+      "actual_sha256": "067ea6c3c40b4a5f6e24bcd311e461a70691a74e57d3a5714c6f59f0ec7a8206",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 9753
+    },
+    {
+      "version": "v0.4",
+      "filename": "v0_4_asin_ncea_prototype_v0.4_deterministic_asynchronous_harmonic_engine_final_stabilization.py",
+      "expected_sha256": "eee65b9075c140750615442eae85affbf3992665741be5cdfe854854f8f63903",
+      "actual_sha256": "eee65b9075c140750615442eae85affbf3992665741be5cdfe854854f8f63903",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 8572
+    },
+    {
+      "version": "v0.6",
+      "filename": "v0_6_asin_ncea_prototype_v0.6_entropy_integrity_lock_integrity_checked_persistence.py",
+      "expected_sha256": "e8c42f123c06b61e6452f32d50711af96a025831f38a9ce670df10c21fb9d161",
+      "actual_sha256": "e8c42f123c06b61e6452f32d50711af96a025831f38a9ce670df10c21fb9d161",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 11917
+    },
+    {
+      "version": "v0.7",
+      "filename": "v0_7_asin_ncea_prototype_v0.7_cryptographic_identity_anchor_ed25519_signed_persistence.py",
+      "expected_sha256": "2b8c18fd82c7023dc6cb2faab526a9554a71f339bc95171eee1856092ea1f680",
+      "actual_sha256": "2b8c18fd82c7023dc6cb2faab526a9554a71f339bc95171eee1856092ea1f680",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 14082
+    },
+    {
+      "version": "v0.8",
+      "filename": "v0_8_asin_ncea_prototype_v0.8_daemon_integrity_polling_continuous_self_reference.py",
+      "expected_sha256": "576edb1334301ad070b59bd3ea05b5e1676dd2c934ffb1ab22022dc2f8628b96",
+      "actual_sha256": "576edb1334301ad070b59bd3ea05b5e1676dd2c934ffb1ab22022dc2f8628b96",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 17961
+    },
+    {
+      "version": "v0.9",
+      "filename": "v0_9_asin_ncea_prototype_v0.9_gpu_tensor_core_fusion_high_throughput_mode.py",
+      "expected_sha256": "aa6998197d34b17e8fa3c74ab6da33c43b490af24b2ab1f113fcb01859c659e3",
+      "actual_sha256": "aa6998197d34b17e8fa3c74ab6da33c43b490af24b2ab1f113fcb01859c659e3",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 15002
+    },
+    {
+      "version": "v1.0",
+      "filename": "v1_0_asin_ncea_prototype_v1.0_rt_cuda_stream_synchronization_tensor_core_stability.py",
+      "expected_sha256": "5992fd08255532dfafddb47287e4aedd5c3a471bed79b21fed246c4e5f1658f2",
+      "actual_sha256": "5992fd08255532dfafddb47287e4aedd5c3a471bed79b21fed246c4e5f1658f2",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 15960
+    },
+    {
+      "version": "v1.1",
+      "filename": "v1_1_asin_ncea_prototype_v1.1_multi_node_key_chaining_federated_resonance_prep.py",
+      "expected_sha256": "21a57c63f6250088ae15af6461574ffcbf5a79601d95ac042d173fb43e8d65f5",
+      "actual_sha256": "21a57c63f6250088ae15af6461574ffcbf5a79601d95ac042d173fb43e8d65f5",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 17790
+    },
+    {
+      "version": "v1.4",
+      "filename": "v1_4_asin_ncea_prototype_v1.4_federated_attestation_gossip_and_backend_id_decentralized_sync.py",
+      "expected_sha256": "d4a9b6a343da8594c89098300120659ae4f71b7f50db10194bd79eecb0efe7c8",
+      "actual_sha256": "d4a9b6a343da8594c89098300120659ae4f71b7f50db10194bd79eecb0efe7c8",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 19761
+    },
+    {
+      "version": "v1.5",
+      "filename": "v1_5_asin_ncea_prototype_v1.5_merkle_tree_compaction_and_ledger_audit_immutable_history.py",
+      "expected_sha256": "9132abdad3498ee536465335d857b3bb7905d9f44cf7ecceaf3aa086b984e80e",
+      "actual_sha256": "9132abdad3498ee536465335d857b3bb7905d9f44cf7ecceaf3aa086b984e80e",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 22502
+    },
+    {
+      "version": "v2.0",
+      "filename": "v2_0_asin_ncea_prototype_v2.0_hhc_wallet_powp_integration_finalization_tokenized_value.py",
+      "expected_sha256": "f50350aa7c4c271cf9450fed7e29ef19440e9154cf3fd26a730d0650c3a83875",
+      "actual_sha256": "f50350aa7c4c271cf9450fed7e29ef19440e9154cf3fd26a730d0650c3a83875",
+      "hash_ok": true,
+      "python_syntax_ok": true,
+      "syntax_error": null,
+      "bytes": 23182
+    }
+  ]
+}
