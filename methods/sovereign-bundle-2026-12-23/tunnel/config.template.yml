@@ -1,0 +1,10 @@
+# Cloudflare tunnel ingress for the sovereign stack (template — no credentials).
+# A tunnel is a convenience edge, NOT control: the stack runs without it.
+# To use: `cloudflared tunnel create asinmolt-gateway` under Dennis's account,
+# place the issued credentials JSON locally, and point credentials-file at it.
+tunnel: <TUNNEL_ID>
+credentials-file: <PATH_TO_TUNNEL_CREDENTIALS_JSON>
+ingress:
+  - hostname: gateway.asin-hhc.org
+    service: http://127.0.0.1:8230
+  - service: http_status:404

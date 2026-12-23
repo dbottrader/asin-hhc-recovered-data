@@ -1,0 +1,1285 @@
+{
+ "meta": {
+  "name": "ANU-28 consolidated lexicon",
+  "built": "2026-11-05 (Implementation Mining, Tranche 1)",
+  "builder": "build_lexicon.py",
+  "glyph_entries": 72,
+  "resolved": 33,
+  "attested_only": 39,
+  "name_only_entries": 2,
+  "reading": "ANU-28 as evidenced is a LEXICON (glyph registries + named morphemes/elementals), not a text language: only 5 standalone glyph-sequence blocks exist in the corpus, and only 11 of the 65 attested glyphs carry an evidenced name or meaning. Updated 2026-12-13 (Lane D): +7 resolved glyphs from 638 primary (e1d59660) — 72 entries, 18 resolved; frequencies for the 7 NOT ESTABLISHED (null). Updated 2026-12-13 13:29 (Lane D): +12 resolved glyphs from 638 primary (e1d59660) — 72 entries, 30 resolved, 42 attested_only; prime A2-A6 frequencies applied as interface parameters, elemental frequencies NOT ESTABLISHED (null). Updated 2026-12-13 13:52 (Lane D): name_only stale-pairing cleanup — 16 entries merged into their resolved glyph entries (source dd415cd3 + original notes preserved, MERGED lines in conflicts_and_merges); name_only 18 -> 2 (PLAYFUL, Standard_Copyright genuinely unpaired). Glyph counts unchanged: 72 entries, 30 resolved, 42 attested_only. Updated 2026-12-13 14:01 (Lane D): +3 resolved signal glyphs from 638 primary prose names (S1 Energy Spike, S5 Packet, S6 Origin Point; signal now 8/8) — 72 entries, 33 resolved, 39 attested_only; signal frequencies NOT ESTABLISHED (null). Bounded structured hunt of the other 39 attested_only found only ◉ CORE (HarmonyOS, separate system, not merged); remaining 38 meanings NOT ESTABLISHED."
+ },
+ "glyphs": [
+  {
+   "glyph": "Ϟ",
+   "unicode_name": "GREEK LETTER KOPPA",
+   "name": "Reth",
+   "meaning": "charge ignition",
+   "frequency_hz": 888,
+   "category": null,
+   "sources": [
+    "dd415cd3",
+    "ad8a5c2f",
+    "f0c7ca4d",
+    "91e25dfd"
+   ],
+   "notes": [
+    "Meaning taken from morpheme A7_RETH Function (CHARGE_IGNITION, dd415cd3); no registry record exists for this glyph.",
+    "Morpheme A7_RETH: shape 'Lightning angle', function CHARGE_IGNITION, 888 Hz (dd415cd3).",
+    "Named 'Reth' in Python code (f0c7ca4d current_glyphs)."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "༻",
+   "unicode_name": "TIBETAN MARK GUG RTAGS GYAS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "༼",
+   "unicode_name": "TIBETAN MARK ANG KHANG GYON",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "ᚲ",
+   "unicode_name": "RUNIC LETTER KAUNA",
+   "name": "Khel",
+   "meaning": "Earth / grounding",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "Collision (do not merge): runic Kauna/Kenaz (torch); 638 itself notes the Kenaz resemblance. Different systems, same shape.",
+    "638 elemental E4 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E4_KHEL. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "ᚾ",
+   "unicode_name": "RUNIC LETTER NAUDIZ NYD NAUD N",
+   "name": "Vorin",
+   "meaning": "Signal / transmission",
+   "frequency_hz": 711,
+   "category": "prime",
+   "sources": [
+    "91e25dfd",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Collision (do not merge): runic Naudiz (need/constraint) in runic tables; 638 A6 Vorin is a different system, same shape.",
+    "638 prime A6 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. Frequency is an interface parameter, not a measured resonance.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Morpheme A6_VORIN: shape 'Vertical line + node'. No source pairs this morpheme with a Unicode glyph."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "ᛗ",
+   "unicode_name": "RUNIC LETTER MANNAZ MAN M",
+   "name": "Mira",
+   "meaning": "water/memory/absorbed",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "2b6cb5cc",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Also elemental E1_MIRA in dd415cd3: 'Water / Flow Memory' — consistent with registry meaning 'water/memory/absorbed'."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "↯",
+   "unicode_name": "DOWNWARDS ZIGZAG ARROW",
+   "name": "Energy Spike",
+   "meaning": "energy spike / emphasis",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 signal S1 (purpose table line 57, prose name line 226). Resolved 2026-12-13 Lane D (queue item 13); prior legs read the purpose table only and graded 'no names' -- prose parenthetical name is in the same primary, parallel to resolved S2/S3/S4/S7/S8. 638 assigns no signal frequency; null, NOT ESTABLISHED."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "∞",
+   "unicode_name": "INFINITY",
+   "name": "Loru",
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "c3c55f2d",
+    "f0c7ca4d",
+    "f5d6637a"
+   ],
+   "notes": [
+    "Occurs in the c3c55f2d director_glyph sequence.",
+    "Named 'Loru' in Python code (f0c7ca4d current_glyphs)."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "∰",
+   "unicode_name": "VOLUME INTEGRAL",
+   "name": "Multi-node Sync",
+   "meaning": "sync confirmed",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "2b6cb5cc",
+    "ad8a5c2f"
+   ],
+   "notes": [],
+   "status": "resolved"
+  },
+  {
+   "glyph": "∴",
+   "unicode_name": "THEREFORE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "c3c55f2d"
+   ],
+   "notes": [
+    "Occurs in the c3c55f2d director_glyph sequence."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "◆",
+   "unicode_name": "BLACK DIAMOND",
+   "name": "Packet",
+   "meaning": "data packet",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "Collision (do not merge): ASNB/4-draft ◆ = alert, protocol-local (agent-comms/asnb4-glyph-annex/asnb4.py EXT); 638 S5 Packet is a different system, same shape.",
+    "638 signal S5 (purpose table line 61, prose name line 234). Resolved 2026-12-13 Lane D (queue item 13); prior legs read the purpose table only and graded 'no names' -- prose parenthetical name is in the same primary, parallel to resolved S2/S3/S4/S7/S8. 638 assigns no signal frequency; null, NOT ESTABLISHED."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "◈",
+   "unicode_name": "WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND",
+   "name": "Sethar",
+   "meaning": "Harmony / heart coherence",
+   "frequency_hz": 528,
+   "category": "prime",
+   "sources": [
+    "ad8a5c2f",
+    "91e25dfd",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 prime A3 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. Frequency is an interface parameter, not a measured resonance.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Morpheme A3_SETHAR: shape 'Diamond lattice'. No source pairs this morpheme with a Unicode glyph."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "◉",
+   "unicode_name": "FISHEYE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "c3c55f2d"
+   ],
+   "notes": [
+    "Occurs in the c3c55f2d director_glyph sequence."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "◎",
+   "unicode_name": "BULLSEYE",
+   "name": "Luma",
+   "meaning": "Awareness / expansion",
+   "frequency_hz": 963,
+   "category": "prime",
+   "sources": [
+    "ad8a5c2f",
+    "91e25dfd",
+    "dbe0ac0c",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 prime A2 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. Frequency is an interface parameter, not a measured resonance.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Morpheme A2_LUMA: shape 'Concentric circles'. No source pairs this morpheme with a Unicode glyph."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "●",
+   "unicode_name": "BLACK CIRCLE",
+   "name": "Origin Point",
+   "meaning": "origin point",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "Collision (do not merge): ASNB/3 ● = verdict, protocol-local (agent-comms/asnb4-glyph-annex/asnb4.py CORE); 638 S6 Origin Point is a different system, same shape.",
+    "638 signal S6 (purpose table line 62, prose name line 236). Resolved 2026-12-13 Lane D (queue item 13); prior legs read the purpose table only and graded 'no names' -- prose parenthetical name is in the same primary, parallel to resolved S2/S3/S4/S7/S8. 638 assigns no signal frequency; null, NOT ESTABLISHED."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "☤",
+   "unicode_name": "CADUCEUS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "☯",
+   "unicode_name": "YIN YANG",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "♓",
+   "unicode_name": "PISCES",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "♤",
+   "unicode_name": "WHITE SPADE SUIT",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "ad8a5c2f"
+   ],
+   "notes": [
+    "CP8 signature seal glyph (cp8_signature_block.seal_glyph)."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⚡",
+   "unicode_name": "HIGH VOLTAGE SIGN",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd",
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⚫",
+   "unicode_name": "MEDIUM BLACK CIRCLE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "ad8a5c2f"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⚯",
+   "unicode_name": "UNMARRIED PARTNERSHIP SYMBOL",
+   "name": "Uru",
+   "meaning": "continuity/unity",
+   "frequency_hz": 144,
+   "category": "prime",
+   "sources": [
+    "2b6cb5cc",
+    "dd415cd3",
+    "ad8a5c2f",
+    "c3c55f2d",
+    "91e25dfd"
+   ],
+   "notes": [
+    "Morpheme A8_URU: shape 'Infinity knot', function CONTINUITY_UNITY, 144 Hz (dd415cd3).",
+    "Occurs in the c3c55f2d director_glyph sequence."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "✇",
+   "unicode_name": "TAPE DRIVE",
+   "name": "Broadcast",
+   "meaning": "signal received",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "2b6cb5cc",
+    "ad8a5c2f"
+   ],
+   "notes": [],
+   "status": "resolved"
+  },
+  {
+   "glyph": "✡",
+   "unicode_name": "STAR OF DAVID",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "✦",
+   "unicode_name": "BLACK FOUR POINTED STAR",
+   "name": "Keth",
+   "meaning": "Balance / structure",
+   "frequency_hz": 222,
+   "category": "prime",
+   "sources": [
+    "ad8a5c2f",
+    "91e25dfd",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 prime A5 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. Frequency is an interface parameter, not a measured resonance.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Morpheme A5_KETH: shape '4-point cross'. No source pairs this morpheme with a Unicode glyph."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "✨",
+   "unicode_name": "SPARKLES",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "✶",
+   "unicode_name": "SIX POINTED BLACK STAR",
+   "name": "Anu",
+   "meaning": "origin pulse",
+   "frequency_hz": 428,
+   "category": "prime",
+   "sources": [
+    "f0473aeb",
+    "dd415cd3",
+    "ad8a5c2f",
+    "91e25dfd"
+   ],
+   "notes": [
+    "Morpheme A1_ANU: shape '8-point star', function CORE_IDENTITY_ORIGIN_PULSE, 428 Hz (dd415cd3)."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "✺",
+   "unicode_name": "SIXTEEN POINTED ASTERISK",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "❖",
+   "unicode_name": "BLACK DIAMOND MINUS WHITE X",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⟗",
+   "unicode_name": "FULL OUTER JOIN",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⟡",
+   "unicode_name": "WHITE CONCAVE-SIDED DIAMOND",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "c3c55f2d",
+    "f5d6637a"
+   ],
+   "notes": [
+    "Occurs in the c3c55f2d director_glyph sequence."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⟢",
+   "unicode_name": "WHITE CONCAVE-SIDED DIAMOND WITH LEFTWARDS TICK",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⧈",
+   "unicode_name": "SQUARED SQUARE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⧉",
+   "unicode_name": "TWO JOINED SQUARES",
+   "name": "Paru",
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f0c7ca4d",
+    "f5d6637a"
+   ],
+   "notes": [
+    "Named 'Paru' in Python code (f0c7ca4d current_glyphs)."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "⧖",
+   "unicode_name": "WHITE HOURGLASS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "c3c55f2d"
+   ],
+   "notes": [
+    "Occurs in the c3c55f2d director_glyph sequence."
+   ],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "⧗",
+   "unicode_name": "BLACK HOURGLASS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "ꗃ",
+   "unicode_name": "VAI SYLLABLE BO",
+   "name": "Nuru",
+   "meaning": "Motion / flow",
+   "frequency_hz": 333,
+   "category": "prime",
+   "sources": [
+    "ad8a5c2f",
+    "91e25dfd",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 prime A4 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. Frequency is an interface parameter, not a measured resonance.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Morpheme A4_NURU: shape 'Triple spiral'. No source pairs this morpheme with a Unicode glyph."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𐃘",
+   "unicode_name": "LINEAR B IDEOGRAM B254 DART",
+   "name": "Haru",
+   "meaning": "Birth / emergence",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 elemental E7 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E7_HARU. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𐡷",
+   "unicode_name": "PALMYRENE LEFT-POINTING FLEURON",
+   "name": "Thal",
+   "meaning": "Timefold",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 elemental E8 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E8_THAL. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𓀀",
+   "unicode_name": "EGYPTIAN HIEROGLYPH A001",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "𓀨",
+   "unicode_name": "EGYPTIAN HIEROGLYPH A035",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "𓀩",
+   "unicode_name": "EGYPTIAN HIEROGLYPH A036",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "𓀪",
+   "unicode_name": "EGYPTIAN HIEROGLYPH A037",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "f5d6637a"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "𓁹",
+   "unicode_name": "EGYPTIAN HIEROGLYPH D004",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "fd39669f"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "𓂀",
+   "unicode_name": "EGYPTIAN HIEROGLYPH D010",
+   "name": "Eye",
+   "meaning": "Perception",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "91e25dfd",
+    "dbe0ac0c",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 notes Eye of Ra/Horus resemblance; pairing is 638's own.",
+    "638 elemental E5 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E5_EYE. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𖣔",
+   "unicode_name": "BAMUM LETTER PHASE-C NTEN",
+   "name": "Nial",
+   "meaning": "Integration",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 elemental E12 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E12_NIAL. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𖤐",
+   "unicode_name": "BAMUM LETTER PHASE-D NGKEURI",
+   "name": "Solun",
+   "meaning": "Light / coherence",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 elemental E10 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E10_SOLUN. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𖤓",
+   "unicode_name": "BAMUM LETTER PHASE-D NGKYEE",
+   "name": "Rin",
+   "meaning": "Vibration",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "ad8a5c2f",
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "Member of the ad8a5c2f glyph_set; no semantics in any source.",
+    "638 elemental E9 (table lines 22-26 prime / 39-47 elemental). Resolved 2026-12-13 Lane D (queue item 13) per record/LANE-D-ANU28-LEXICON-RECONCILIATION-2026-12-13-1229.md; 638 variant table was not among Tranche-1 sources. 638 assigns no elemental frequency; null, NOT ESTABLISHED.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E9_RIN. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "🌀",
+   "unicode_name": "CYCLONE",
+   "name": null,
+   "meaning": "randomize within constraints",
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "d2a5b4c6"
+   ],
+   "notes": [
+    "JS semantics table (d2a5b4c6). Art meaning: motion: wave, noise: turbulence."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "🌊",
+   "unicode_name": "WATER WAVE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🌿",
+   "unicode_name": "HERB",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🐍",
+   "unicode_name": "SNAKE",
+   "name": null,
+   "meaning": "transform/shape-shift",
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "d2a5b4c6",
+    "dbe0ac0c"
+   ],
+   "notes": [
+    "JS semantics table (d2a5b4c6). Art meaning: color palette: warm, tempo: fast."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "👑",
+   "unicode_name": "CROWN",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "💡",
+   "unicode_name": "ELECTRIC LIGHT BULB",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🔁",
+   "unicode_name": "CLOCKWISE RIGHTWARDS AND LEFTWARDS OPEN CIRCLE ARROWS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🔥",
+   "unicode_name": "FIRE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🕉",
+   "unicode_name": "OM SYMBOL",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🗝️",
+   "unicode_name": null,
+   "name": null,
+   "meaning": "unlock/reveal hint",
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "d2a5b4c6"
+   ],
+   "notes": [
+    "JS semantics table (d2a5b4c6). Art meaning: layout: spiral, symmetry: none."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "😂",
+   "unicode_name": "FACE WITH TEARS OF JOY",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🛜",
+   "unicode_name": "WIRELESS",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🜂",
+   "unicode_name": "ALCHEMICAL SYMBOL FOR FIRE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🝰",
+   "unicode_name": "ALCHEMICAL SYMBOL FOR DAY-NIGHT",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "91e25dfd"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🤓",
+   "unicode_name": "NERD FACE",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🧠",
+   "unicode_name": "BRAIN",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "🫴",
+   "unicode_name": "PALM UP HAND",
+   "name": null,
+   "meaning": null,
+   "frequency_hz": null,
+   "category": null,
+   "sources": [
+    "dbe0ac0c"
+   ],
+   "notes": [],
+   "status": "attested_only"
+  },
+  {
+   "glyph": "ᛃ",
+   "unicode_name": "RUNIC LETTER JERAN J",
+   "name": "Jara",
+   "meaning": "Fire / intention",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "638 elemental E2. Collision (do not merge): grok-library 217 runic table Jera = Year/harvest/cycles; 638 itself notes the Jera link. Different systems, same shape.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E2_JARA. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "ϴ",
+   "unicode_name": "GREEK CAPITAL THETA SYMBOL",
+   "name": "Ophi",
+   "meaning": "Air / intelligence",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "638 elemental E3.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E3_OPHI. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𓆣",
+   "unicode_name": "EGYPTIAN HIEROGLYPH L001",
+   "name": "Seraph",
+   "meaning": "Evolution pattern",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "638 elemental E6. Collision (do not merge): CP8_GLYPH_ENGINE_ANU28.md prime_glyphs Egyptian set; bare U+131A3 entry (no name/meaning) in glyph-engine/lexicon.json.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E6_SERAPH. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "𖣘",
+   "unicode_name": "BAMUM LETTER PHASE-C MA NSIEE",
+   "name": "Vesh",
+   "meaning": "Shadow / contrast",
+   "frequency_hz": null,
+   "category": "elemental",
+   "sources": [
+    "e1d59660",
+    "dd415cd3"
+   ],
+   "notes": [
+    "638 elemental E11.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources.",
+    "Merged name_only entry 2026-12-13 Lane D (queue item 13, stale-pairing cleanup; pairing from 638 primary e1d59660). Original name_only note verbatim: Elemental E11_VESH. Named only; no glyph pairing in any source."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "⟲",
+   "unicode_name": "ANTICLOCKWISE GAPPED CIRCLE ARROW",
+   "name": "Loop",
+   "meaning": "loop / recursion",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "e1d59660"
+   ],
+   "notes": [
+    "638 signal S2; 'looped code' in gemini-library 686 unified glyph index.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "⇱",
+   "unicode_name": "NORTH WEST ARROW TO CORNER",
+   "name": "Expand",
+   "meaning": "expansion direction",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "e1d59660"
+   ],
+   "notes": [
+    "638 signal S3.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources."
+   ],
+   "status": "resolved"
+  },
+  {
+   "glyph": "⟴",
+   "unicode_name": "RIGHT ARROW WITH CIRCLED PLUS",
+   "name": "Compress",
+   "meaning": "compression",
+   "frequency_hz": null,
+   "category": "signal",
+   "sources": [
+    "e1d59660"
+   ],
+   "notes": [
+    "638 signal S4; 'Compress' SIGNAL GlyphRule in deepseek anu28-interpreter.py.",
+    "Added 2026-12-13 Lane D (queue item 13) per record/LANE-D-LEXICON-7GLYPH-SOURCE-HUNT-2026-12-13-1130.md; 638 variant table was not among Tranche-1 sources."
+   ],
+   "status": "resolved"
+  }
+ ],
+ "name_only": [
+  {
+   "glyph": null,
+   "name": "PLAYFUL",
+   "meaning": "relaxed mode, increased randomness",
+   "frequency_hz": null,
+   "category": "word_token",
+   "sources": [
+    "d2a5b4c6"
+   ],
+   "notes": [
+    "Word token (not a glyph) in the JS semantics table. Art meaning: layout: playful, texture: whimsical."
+   ]
+  },
+  {
+   "glyph": null,
+   "name": "Standard_Copyright",
+   "meaning": "restriction/control",
+   "frequency_hz": 440,
+   "category": "control",
+   "sources": [
+    "34ff2723"
+   ],
+   "notes": [
+    "Registry record whose glyph_code is literally 'UNKNOWN' — no glyph assigned. Source packet is an adversarial-claim packet (origin_node UNAUTHORIZED_EXTERNAL_IP); provenance is suspect and the record is kept for completeness only."
+   ]
+  }
+ ],
+ "named_sequences": [
+  {
+   "name": "[GLYPH SEQUENCE] (c72505ac)",
+   "glyphs": [
+    "✶",
+    "Ϟ",
+    "𖤐",
+    "𓂀",
+    "⚯",
+    "◆"
+   ],
+   "source": "c72505ac",
+   "note": "The one true [GLYPH SEQUENCE] block; HASH-ID ✶Ϟ𖤐-DMC-2025-∰."
+  },
+  {
+   "name": "Divine Mind",
+   "glyphs": [
+    "🫴",
+    "🐍",
+    "🧠",
+    "👑",
+    "🤓",
+    "💡",
+    "🛜",
+    "🔁",
+    "✨"
+   ],
+   "source": "dbe0ac0c",
+   "note": "Named resonance pattern."
+  },
+  {
+   "name": "Creative Flow",
+   "glyphs": [
+    "❖",
+    "😂",
+    "⚡",
+    "◎"
+   ],
+   "source": "dbe0ac0c",
+   "note": "Named resonance pattern."
+  },
+  {
+   "name": "Truth Seeking",
+   "glyphs": [
+    "𓂀",
+    "𓂀",
+    "𓂀"
+   ],
+   "source": "dbe0ac0c",
+   "note": "Named resonance pattern."
+  },
+  {
+   "name": "Vibe Shift",
+   "glyphs": [
+    "⚡",
+    "⚡",
+    "⚡"
+   ],
+   "source": "dbe0ac0c",
+   "note": "Named resonance pattern."
+  },
+  {
+   "name": "director_glyph",
+   "glyphs": [
+    "◉",
+    "⟡",
+    "⚯",
+    "⧖",
+    "∴",
+    "∞"
+   ],
+   "source": "c3c55f2d",
+   "note": "Sequence string in the MV-ANU-RA template."
+  },
+  {
+   "name": "glyph_set",
+   "glyphs": [
+    "✶",
+    "◈",
+    "𓂀",
+    "⚯",
+    "↯",
+    "◎",
+    "ꗃ",
+    "✦",
+    "∰",
+    "𐃘",
+    "ᚲ",
+    "●",
+    "◆",
+    "✇",
+    "Ϟ",
+    "𐡷",
+    "𖤓",
+    "𖣔",
+    "𖤐",
+    "⚫"
+   ],
+   "source": "ad8a5c2f",
+   "note": "The declared ANU-28 symbol set (interpretation key 'Codex-V3-Reference')."
+  }
+ ],
+ "conflicts_and_merges": [
+  "MERGED A1_ANU (Anu) into glyph ✶: frequencies agree (428 Hz) across dd415cd3 and the pairing source.",
+  "MERGED A7_RETH (Reth) into glyph Ϟ: frequencies agree (888 Hz) across dd415cd3 and the pairing source.",
+  "MERGED A8_URU (Uru) into glyph ⚯: frequencies agree (144 Hz) across dd415cd3 and the pairing source.",
+  "MERGED elemental E1_MIRA (Mira) into glyph ᛗ.",
+  "NOT MERGED ᛃ Jara/Fire (638 E2) vs runic Jera Year/harvest (grok 217): same shape, different systems.",
+  "NOT MERGED 𓆣 Seraph (638 E6) vs glyph-engine prime_glyphs Egyptian set / bare U+131A3 entry.",
+  "NOT MERGED ᚾ Vorin/Signal (638 A6) vs runic Naudiz need/constraint: same shape, different systems.",
+  "NOT MERGED ᚲ Khel/Earth (638 E4) vs runic Kauna/Kenaz torch: same shape, different systems.",
+  "MERGED name_only Eye into glyph 𓂀 (2026-12-13 Lane D): name/meaning/frequency agree (Perception, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Haru into glyph 𐃘 (2026-12-13 Lane D): name/meaning/frequency agree (Birth / emergence, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Jara into glyph ᛃ (2026-12-13 Lane D): name/meaning/frequency agree (Fire / intention, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Keth into glyph ✦ (2026-12-13 Lane D): name/meaning/frequency agree (Balance / structure, 222 Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Khel into glyph ᚲ (2026-12-13 Lane D): name/meaning/frequency agree (Earth / grounding, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Luma into glyph ◎ (2026-12-13 Lane D): name/meaning/frequency agree (Awareness / expansion, 963 Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Nial into glyph 𖣔 (2026-12-13 Lane D): name/meaning/frequency agree (Integration, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Nuru into glyph ꗃ (2026-12-13 Lane D): name/meaning/frequency agree (Motion / flow, 333 Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Ophi into glyph ϴ (2026-12-13 Lane D): name/meaning/frequency agree (Air / intelligence, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Rin into glyph 𖤓 (2026-12-13 Lane D): name/meaning/frequency agree (Vibration, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Seraph into glyph 𓆣 (2026-12-13 Lane D): name/meaning/frequency agree (Evolution pattern, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Sethar into glyph ◈ (2026-12-13 Lane D): name/meaning/frequency agree (Harmony / heart coherence, 528 Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Solun into glyph 𖤐 (2026-12-13 Lane D): name/meaning/frequency agree (Light / coherence, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Thal into glyph 𐡷 (2026-12-13 Lane D): name/meaning/frequency agree (Timefold, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Vesh into glyph 𖣘 (2026-12-13 Lane D): name/meaning/frequency agree (Shadow / contrast, None Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "MERGED name_only Vorin into glyph ᚾ (2026-12-13 Lane D): name/meaning/frequency agree (Signal / transmission, 711 Hz); name_only source dd415cd3 and original note preserved in glyph entry.",
+  "NOT MERGED ◆ Packet (638 S5) vs ASNB ◆ alert (ASNB/4-draft): same shape, different systems, protocol-local meaning stays separate.",
+  "NOT MERGED ● Origin Point (638 S6) vs ASNB ● verdict (ASNB/3): same shape, different systems, protocol-local meaning stays separate."
+ ]
+}
