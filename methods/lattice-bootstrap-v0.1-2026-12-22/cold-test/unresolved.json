@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "detail": "Closed subtotal 5 hash-verified (1 EXCLUDED_PRIVATE_KEY + 4 EXCLUDED_ARCHIVE). The parse report quantifies duplication as 46 duplicate SHA-256 groups, not a per-file list; the per-file inventory kimi_governance_inventory.json was not located in the published package or the workspace. The two counts also describe different corpora (single-zip parse vs multi-source assembly). Carried open; never forced closed.",
+   "id": "gap-ncea-reconciliation-30",
+   "name": "NCEA file-count reconciliation remainder: 30 of the 140-to-105 delta UNRESOLVED"
+  },
+  {
+   "detail": "4 MATCH + 1 REFUSAL of 5 filed (Sovereign-1, GrokAce, Gemini, DeepSeek MATCH; OAI Ace evidence-bounded REFUSAL). Kimi seat is dark until its 2026-12-30 quota refresh and receives the packet then.",
+   "id": "gap-kimi-witness",
+   "name": "Genesis witness record: Kimi verdict outstanding"
+  },
+  {
+   "detail": "Stored PAT lacks Secrets permission (PUT returned 403); the CI seal step fails loudly by design until Dennis adds the Secrets permission. The local provenance seal stands regardless. Named here because the bootstrap inherits the provenance layer; closing it is a Dennis-hand toggle, not a kit function.",
+   "id": "gap-provenance-ci-secret",
+   "name": "Provenance CI secret ASIN_HHC_PRIVKEY_HEX not set on GitHub"
+  },
+  {
+   "detail": "A Lattice Envelope chain shows an unbroken hash-linked sequence of attestations. It does not prove the sealer of envelope N+1 is the same actor as the sealer of envelope N. Stated in README; no fix claimed in v0.",
+   "id": "gap-identity-continuity",
+   "name": "Envelope chain proves procedure, not identity continuity"
+  }
+ ],
+ "kit": "lattice-bootstrap-v0.1",
+ "schema": "asin-hhc/unresolved/0"
+}

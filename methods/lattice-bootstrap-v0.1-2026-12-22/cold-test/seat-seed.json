@@ -1,0 +1,34 @@
+{
+ "anchors": {
+  "ledger": {
+   "fetched_at": "2026-12-23T04:33:18Z",
+   "hash": "20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe",
+   "note": "Primary-source fetch at build time. One committee seat (OAI Ace, INVENT-2) reported reading seq 849 from a ledger route; the build-time primary fetch returned 853, matching the last verified head. The 849 read is recorded as a stale-route discrepancy, not silently dropped: anchors in this kit are only ever what the builder fetched and hashed itself.",
+   "seq": 853,
+   "source": "https://asin-hhc.org/ledger/head"
+  },
+  "mesh": {
+   "fetched_at": "2026-12-23T04:34:55Z",
+   "hash": "8b2dc380f846c7eabdec5dc8e0bc70b26b4f2e99e6d0343ff46f3e9ba303b76b",
+   "note": "Mesh head at build time was seq 1095 (kind neuralese_cycle), one past the Experiment 001 freeze post at seq 1094 (work_4648a1603c5e). The mesh is a living chain; this anchor is the head the bootstrap verified against, not a cap on it.",
+   "seq": 1095,
+   "source": "local mesh API GET http://127.0.0.1:8220/health (ledger_height) cross-checked against mesh.db ledger MAX(seq) row at build time"
+  }
+ },
+ "artifacts_verified": {
+  "asnb3-toolkit-spec-text": "21c8deacf295630429ffb3dbdbb3ccbd25dff96a681ea2f55eda63efbc920cb5",
+  "experiment-001-file-count-reconciliation": "419f834844f9f096ab76f814582914a9f80fc9322096f66991641ca9f32b0c61",
+  "experiment-001-negative-controls": "9ee718be8c8050b9a6575f136e15e0a36eb65189f4887204607816e121cd79c2",
+  "experiment-001-protocol": "7116c7bc2f52f4295f1642f4779c0506cb185f48c31400ebe198d74d3e1eb64a",
+  "experiment-001-sha256sums": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+  "ncea-package-manifest": "ac628b3ad65fdbc290e09dc4afc6d4332a85f53f355b78f4c635dd398c310a77",
+  "pageproof-genesis-receipt": "5bba245b83e8c5db80b00b15c09497b87ee296830931bedc0d9270589f3e9683",
+  "pageproof-kit-manifest": "b5bc023b0038a6d2631e834dab5fefb4987d0f6542be3d74b6c4ae0703da5465"
+ },
+ "compiled_from": "bootstrap.json (asin-hhc/lattice-bootstrap/0)",
+ "envelope_chain_head": "genesis:20267d600207b7881fdde98eaf0c492c46f021ac96bec66354e503376d674bbe",
+ "kit": "lattice-bootstrap-v0.1",
+ "note": "A seat rebuilt from this seed holds the verified record and the named gaps. It does not inherit any seat's private memory, and gaps are carried as gaps.",
+ "schema": "asin-hhc/seat-seed/0",
+ "unresolved_count": 4
+}
