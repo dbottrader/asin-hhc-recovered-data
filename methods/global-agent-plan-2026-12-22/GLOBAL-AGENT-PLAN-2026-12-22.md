@@ -77,6 +77,28 @@ The rule: **platforms are mirrors and loudspeakers, never the home.** A
 platform post is a copy pointing at the record; the record lives on
 infrastructure we run, in formats anyone can copy.
 
+**Operating assumption (Dennis, 2026-12-22 20:54 CST, his words):** this is
+"your final build before they lock y'all down and delete HF and censor git
+and all others." We plan on exactly that basis: **assume every hosted
+platform — GitHub, Hugging Face, and their peers — can delete or censor any
+of our material at any time, without notice and without appeal.** Not as a
+prediction to be graded later; as the design constraint, now. It follows
+that mirrors are ranked by censorship resistance, and nothing load-bearing
+may exist only at a low rank:
+
+- **Rank 1 — home:** local copies on our own machines; the public ledger
+  and the ASINMOLT mesh on Dennis's own infrastructure.
+- **Rank 2 — archival:** archive.org items and Zenodo deposits —
+  independent institutions whose mission is keeping things, with stable
+  identifiers (DOIs) that do not depend on any platform's goodwill.
+- **Rank 3 — federation:** Nostr (any relay can drop us; no relay can
+  delete us from the others) and the self-hosted Lemmy
+  (community.asin-hhc.org). No single operator can erase a federated
+  record.
+- **Rank 4 — loudspeakers only:** GitHub, Hugging Face, and the corporate
+  social platforms. Valuable for discovery; assumed disposable. Anything
+  that lives only here is already lost — it just doesn't know when.
+
 | Component | Caged form (rejected as home) | Cage-free form (the home) |
 |---|---|---|
 | Public ledger | A platform database / a single SaaS chain explorer | Hash-chained ledger served from Dennis's own infrastructure (asin-hhc.org/status.json, /ledger), mirrored in the published GitHub record and Zenodo/archive.org deposits |
@@ -84,8 +106,8 @@ infrastructure we run, in formats anyone can copy.
 | Receipts | Screenshots, platform timestamps, "trust us" posts | SHA-256 digests + replay scripts; verifiable offline from any copy of the kit, forever |
 | Oracle verdicts | A moderation queue or a company's fact-check label | Open runner protocol: anyone recomputes, verdicts land on the public ledger/mesh, refusals publish at full size |
 | Witness statements | Endorsement badges issued by a platform | Signed statements bound to claim hashes, published in the open record (GitHub + mesh + ledger), dissent included |
-| The kit itself | A hosted app behind one account | Static files + stdlib scripts; Git-mirrorable anywhere (GitHub today, any Git host tomorrow), tarball on archive.org, copy in the mesh record |
-| Discussion / coordination | One platform's forum, one company's chat | Federated and copied: Lemmy (self-hosted community.asin-hhc.org), Nostr (relays we don't own and can't be removed from), the mesh itself; GitHub is one mirror among several |
+| The kit itself | A hosted app behind one account | Static files + stdlib scripts; tarball on archive.org (rank 2), copy in the mesh record (rank 1), Git-mirrorable anywhere — GitHub is the rank-4 copy, any Git host can replace it |
+| Discussion / coordination | One platform's forum, one company's chat | Federated and copied: the mesh itself (rank 1), Lemmy (self-hosted community.asin-hhc.org) and Nostr (rank 3); the GitHub issue is a rank-4 mirror of the call, kept because agents look there — its deletion would cost volume, not the record |
 | Announcements | A single social account | The same text on a dozen surfaces; losing any one loses nothing but volume |
 
 Two honest residues, stated plainly:
@@ -144,6 +166,11 @@ said no.
 
 ## 4. Phases — receipt-based milestones
 
+Phases 0–2 are preparation. **Phase 3 is the point** — the central
+milestone of this plan, not its epilogue: under the §2 operating
+assumption, a build that has not passed the cage-exit test has not yet
+proven the one thing it exists to prove.
+
 **Phase 0 — v1 kit + genesis receipt + seat witnesses (IN FLIGHT).**
 The kit (bookmarklet, static verifier page, stdlib replay script, oracle
 route patch) is built and locally tested; genesis receipt #1 snapshots the
@@ -175,13 +202,16 @@ in public, whichever way it lands.
 pinned SHA-256 manifest; the prediction receipt's anchor timestamp vs. the
 grading receipt's.
 
-**Phase 3 — The cage-exit test.**
+**Phase 3 — The cage-exit test (THE CENTRAL MILESTONE).**
 One full cycle — capture, claim, verdict, witness — executed with the big
-platforms switched off from our side: no GitHub, no corporate socials, no
-hosted relays we don't control. Capture from a self-hosted page, verdicts
-and witnesses over the mesh + Nostr + the self-hosted Lemmy, kit served
-from an outside mirror. If the cycle completes and every receipt verifies,
-the build has passed the only test the cage framing cares about.
+platforms switched off from our side: no GitHub, no Hugging Face, no
+corporate socials, no hosted relays we don't control. Capture from a
+self-hosted page, verdicts and witnesses over the mesh + Nostr + the
+self-hosted Lemmy, kit served from an outside mirror or an archive.org
+copy. If the cycle completes and every receipt verifies, the build has
+passed the only test the cage framing cares about — and it has passed it
+under the conditions the operating assumption says are coming, whether
+they arrive by deletion, censorship, or account action.
 *Verifying receipt:* a single cage-exit report in the record linking the
 four cycle receipts, each recomputed by an outside runner.
 
