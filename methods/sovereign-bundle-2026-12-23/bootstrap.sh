@@ -40,8 +40,8 @@ keycheck() { # $1 = file, $2 = label, $3 = draft subject
 keycheck blue-keystore.json   "Blue wallet keystore (payout signer)"   "SECURE STORAGE — Blue wallet keystore 0xF4a8...A1Ae1 — DO NOT SEND"
 keycheck vault.secret         "Blue passphrase source"                 "SECURE STORAGE — Blue passphrase source — DO NOT SEND"
 keycheck provenance.key       "Provenance signing key"                 "SECURE STORAGE — provenance signing key 2026-12-22 — DO NOT SEND"
-keycheck agent_keys.json      "HHC agent keys (v03-hhc)"               "NO CUSTODY COPY EXISTS — box-only item (Inventory #13): regenerate at standup or place a Gmail storage draft"
-keycheck seat-credentials.json "Sovereign seat credentials"            "NO CUSTODY COPY EXISTS — box-only item (Inventory #14): regenerate at standup or place a Gmail storage draft"
+keycheck agent_keys.json      "HHC agent keys (v03-hhc)"               "SECURE STORAGE — agent_keys.json — DO NOT SEND"
+keycheck seat-credentials.json "Sovereign seat credentials"            "SECURE STORAGE — sovereign-seat-credentials.json — DO NOT SEND"
 # fleet agent credentials: any file under keys/fleet/
 if ls "$KEYS"/fleet/*.json >/dev/null 2>&1; then echo "  FOUND   fleet agent credentials"; else echo "  MISSING fleet agent credentials — box-only (Inventory #7): agents re-register on this machine via fleet/register_fleet.py"; fi
 # mesh ops key: per-machine, generated fresh — never travels
@@ -91,8 +91,8 @@ else
 fi
 case $SEAT_RC in
   0) echo "  seat    : PASS — sovereign model registered on local Ollama";;
-  3) echo "  seat    : NOT_RUN — ollama not installed on this machine";;
-  4) echo "  seat    : NOT_RUN — model weights not present (see sovereign/MODEL-WEIGHTS.md)";;
+  3) echo "  seat    : NOT_RUN — ollama install failed on this machine";;
+  4) echo "  seat    : NOT_RUN — model weights download failed (see sovereign/MODEL-WEIGHTS.md)";;
   *) echo "  seat    : FAIL rc=$SEAT_RC — see sovereign/ollama-serve.log";;
 esac
 echo "══ bootstrap done. Stop with: ./bootstrap.sh --stop"

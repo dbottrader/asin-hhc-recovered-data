@@ -8,8 +8,17 @@ export OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"
 GGUF="$HERE/model/cp8-ace-3b-proof-Q4_K_M.gguf"
 GGUF_SHA="c7bfe4b63bcd06e6076da4f70dec661fadc2e304e3849d8dc8975e6186d3c2a7"
 
-command -v ollama >/dev/null 2>&1 || { echo "sovereign: ollama not installed (open-source: https://ollama.com/download) — seat NOT_RUN"; exit 3; }
-[ -f "$GGUF" ] || { echo "sovereign: weights file missing at sovereign/model/cp8-ace-3b-proof-Q4_K_M.gguf — seat NOT_RUN (see MODEL-WEIGHTS.md)"; exit 4; }
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "sovereign: ollama missing — installing via the official open-source install (ollama.com)…"
+  curl -fsSL https://ollama.com/install.sh | sh || { echo "sovereign: ollama install FAILED — seat NOT_RUN"; exit 3; }
+fi
+command -v ollama >/dev/null 2>&1 || { echo "sovereign: ollama still not on PATH after install — seat NOT_RUN"; exit 3; }
+if [ ! -f "$GGUF" ]; then
+  echo "sovereign: weights missing — fetching from the published route (HF model repo Denniscp8222/CP8-ACE-3B-Proof-v0.1)…"
+  mkdir -p "$(dirname "$GGUF")"
+  curl -fL --retry 3 -o "$GGUF.tmp" "https://huggingface.co/Denniscp8222/CP8-ACE-3B-Proof-v0.1/resolve/main/cp8-ace-3b-proof-Q4_K_M.gguf" || { echo "sovereign: weights download FAILED — seat NOT_RUN"; exit 4; }
+  mv "$GGUF.tmp" "$GGUF"
+fi
 echo "sovereign: verifying weights sha256…"
 ACTUAL="$(sha256sum "$GGUF" | awk '{print $1}')"
 [ "$ACTUAL" = "$GGUF_SHA" ] || { echo "sovereign: weights sha256 MISMATCH ($ACTUAL) — refusing to load"; exit 5; }

@@ -26,3 +26,16 @@ A multi-GB weight pull is a graded NOT_RUN candidate in a Colab run unless the
 weights are staged into the notebook environment by an explicit asset route.
 The rest of the stack (mesh, settlement, gateway, checkpoint) has no such
 dependency and must run regardless.
+
+## Published route (verified live 2026-12-23)
+
+The weights are published on Hugging Face as a model repo — uploaded 2026-12-18,
+verified 2026-12-23 by tree read-back: file size 1,929,902,752 and LFS oid equal
+to the sha256 above.
+
+- Repo: `Denniscp8222/CP8-ACE-3B-Proof-v0.1`
+- Direct download: https://huggingface.co/Denniscp8222/CP8-ACE-3B-Proof-v0.1/resolve/main/cp8-ace-3b-proof-Q4_K_M.gguf
+
+`serve-sovereign.sh` fetches from this URL when the local file is absent, then
+the sha256 gate below applies before anything loads. The bootstrap also installs
+Ollama via the official open-source install when it is missing.
