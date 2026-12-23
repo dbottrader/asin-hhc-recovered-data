@@ -15,5 +15,23 @@
     "anchored_at": "2026-12-23T02:54:00.868968+00:00",
     "mesh_ledger_seq": 1080,
     "mesh_ledger_hash": "15a7e3c70d18b9783e720f64c67926b4bacb27a248a8dbb5b7eb11ee08d2eb63"
-  }
+  },
+  "sources": [
+    {
+      "url": "https://asin-hhc.org/asnb3-toolkit.md",
+      "read": "the page's text twin; its canonical text was taken byte-exact from the serving worker source constant for this route (asinmolt-worker v3.827) and cross-checked against the live extraction of the same URL",
+      "when": "2026-12-22 (build session, ~20:54 CST)"
+    },
+    {
+      "url": "https://asin-hhc.org/asnb3-toolkit",
+      "read": "the rendered spec page; same text as the .md twin",
+      "when": "2026-12-22 (build session)"
+    },
+    {
+      "url": "https://gateway.asin-hhc.org/work/work_dd474087966e",
+      "read": "the mesh anchor work item carrying this receipt's text_sha256; mesh ledger seq 1080, entry hash 15a7e3c70d18b9783e720f64c67926b4bacb27a248a8dbb5b7eb11ee08d2eb63 (mesh ledger table, read at build time)",
+      "when": "2026-12-22 (build session)"
+    }
+  ],
+  "witness_claim": "The ASNB/3 description on this page contains no Schnorr or BIP-340 signing claim. Check: search the stored text in this receipt for 'schnorr' and 'bip-340' (both absent at capture), or read the live page. Standing rule for this build (Dennis, 2026-12-22 20:59 CST): 'Cite sources, don't trust me, build accordingly.'"
 }

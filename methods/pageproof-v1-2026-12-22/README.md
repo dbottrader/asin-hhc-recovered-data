@@ -1,8 +1,14 @@
-# PageProof + Public Refusal Oracle — kit v1 (2026-12-22)
+# PageProof + Public Refusal Oracle — kit v1.1 (2026-12-22)
 
 Capture any web page into a hash-anchored, replayable receipt; let
 anyone file a public MATCH or REFUSAL verdict against any claim.
 Permissionless by design. Full claims and bounds: see SPEC.md.
+
+Canonical home: asin-hhc.org — verifier at asin-hhc.org/pageproof,
+this bundle at asin-hhc.org/pageproof/kit, manifest at
+asin-hhc.org/pageproof/manifest, oracle at asin-hhc.org/v1/oracle/*.
+GitHub and the other mirrors are loudspeakers; check any copy against
+the manifest hash anchored on the canonical domain and the mesh.
 
 ## Files
 
@@ -28,8 +34,9 @@ Permissionless by design. Full claims and bounds: see SPEC.md.
   POST /v1/oracle/claim, POST /v1/oracle/verdict,
   GET /v1/oracle/claim/{id}, GET /v1/oracle/claims on asin-hhc.org.
 - `MANIFEST.sha256` — SHA-256 of every file in the bundle.
-- `pageproof-kit-v1.tar.gz` — this whole kit as one self-preservation
-  bundle. Mirror it anywhere; every receipt in it verifies offline.
+- `pageproof-kit-v1.1.tar.gz` — this whole kit as one self-preservation
+  bundle (v1 was sealed earlier the same night; both are kept). Mirror
+  it anywhere; every receipt in it verifies offline.
 
 ## The one-sentence version
 
