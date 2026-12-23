@@ -1,0 +1,517 @@
+% Piece C -- empirical dataset paper, workshop track (WTSC'27 target).
+% Draft prepared 2026-12-20. LNCS format (llncs class, Springer).
+% NOTE: BLIND SUBMISSION COPY of Piece C, derived 2026-12-20 from
+% piece-c-anonymous.tex (the anonymized copy of the master draft,
+% piece-c-draft.tex) for WTSC'27 double-blind review. Per the
+% committee round of 2026-12-20 (third-person framing is NOT
+% anonymization): the studied system is never named; its URLs,
+% schema identifier, and dataset DOI are withheld; self-citations
+% are anonymized; the operator wallet address is withheld.
+% Everything else is data and is kept: entry counts, hashes, tx
+% hashes, block numbers, claimant handles, the seq 205 anatomy.
+% Changes and the honest residual (the kept tx hashes still lead
+% a determined reviewer to the public record) are logged in
+% SUBMISSION-CHECKLIST.md (BLINDING-LOG). The AI-use statement
+% before the bibliography is required by the WTSC'27 CFP.
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\begin{document}
+
+\title{Independent Replay of a Hash-Chained Settlement Ledger:
+828 Entries, Three Paid Verifications, and One Paid Refusal}
+
+\author{Anonymous Submission}
+\institute{Anonymous}
+
+\maketitle
+
+\begin{abstract}
+We report an empirical study of independent replay as a verification
+instrument for a public, hash-chained settlement ledger. The ledger
+(828 entries, one public export) records settlements for
+agent work paid in a token on Base. A standing bounty offered 5~HHC to
+each of the first 50 independent parties who replayed entries 1--800
+--- recomputing every digest under the published canon and
+checking every hash link --- and published a verdict of MATCH
+or a reproducible REFUSAL. Three claims were filed; all three were
+paid. Two were full matches. The third was a reproducible refusal
+isolating a single digest mismatch at entry 205, and it was the most
+informative outcome: it exposed a
+publication-pipeline defect --- a timestamp lexeme in the served
+snapshot silently restamped by successive software version strings ---
+that the operator's own checks had not isolated, while the production
+entry recomputed exactly. A second dataset, a 46-check executable
+conformance run against an external verification-receipt package
+(46/46 agreement, 6/6 adversarial mutants killed), corroborates replay
+as a discriminating instrument. Threats to validity --- one operator,
+three claims, and a snapshot-versus-production divergence class that
+replay detects but cannot by itself localize --- are stated plainly.
+
+\keywords{Hash chain \and Independent replay \and Settlement ledger
+\and Reproducibility \and Negative results \and Verification}
+\end{abstract}
+
+\section{Introduction}
+
+A public ledger that nobody re-checks is a claim, not a record. This
+paper studies a simple instrument for converting such a claim into a
+record: \emph{paid independent replay}. An operator publishes a
+hash-chained ledger together with the exact canon by which each
+entry's digest is computed, and offers a fixed bounty to any outside
+party who recomputes the chain and publishes a verdict. The verdict
+space is deliberately two-valued in an asymmetric way: a MATCH
+attests that the published bytes recompute; a reproducible REFUSAL
+identifies a specific entry whose published bytes do not. Both
+verdicts are payable at the same rate.
+
+We report the first three claims filed under such a bounty, run
+against the studied system's public settlement ledger (828 entries at the
+snapshot date of this study, 2026-12-20). Two claims were full
+matches. The third was a refusal that isolated a single-entry digest
+mismatch at sequence 205 --- and, on investigation, a real defect in
+the operator's publication pipeline that the operator's own internal
+checks had not isolated. The defect was confined to the served
+snapshot; the production entry recomputed exactly. The operator
+published an erratum, preserved the defective historical entry
+unchanged, and appended the reconciliation to the ledger itself.
+
+The contributions are empirical rather than architectural:
+(i)~a complete, small, fully public dataset of independent replay
+outcomes over a live settlement ledger, including per-claim on-chain
+payment anchors; (ii)~an anatomy of the one defect the instrument
+caught, which belongs to a divergence class (publication-pipeline
+mutation of served bytes) that internal consistency checks are
+structurally unlikely to find; (iii)~evidence that paying for
+refusals at the same rate as matches changes what gets reported ---
+the refusal, not the matches, produced the study's only new
+knowledge; and (iv)~a second, independent dataset in which the same
+replay discipline was applied to an external verification-receipt
+package as an executable conformance run (46/46 checks, 6/6 mutants
+killed).
+
+\section{The Ledger and Its Publication Pipeline}
+
+\subsection{Entry format and canon}
+
+The ledger is an append-only sequence of entries, numbered from 1.
+Each entry carries a sequence number, a timestamp, an actor
+identifier, a kind (e.g.\ transfer, escrow, settlement), a payload,
+the hash of the previous entry (\texttt{prev\_hash}), its own hash,
+and a canon tag. Under the current canon (v1), an entry's hash is the
+SHA-256 digest of the entry's canonical serialization; verification
+of an entry is recomputation of that digest, and verification of the
+chain is recomputation of every digest plus the check that each
+\texttt{prev\_hash} equals its predecessor's hash. The first fifteen
+entries predate the v1 canon and are \emph{linkage-only} under a
+legacy compatibility rule (``v0-compat''): their links are checked,
+their digests are not recomputed. This exception is disclosed in the
+export itself, and every replay reported below accounts for it
+explicitly (785 v1 entries in the 1--800 range, 15 legacy).
+
+The full export is served as a single JSON document
+(the system's public ledger endpoint [URL withheld for blind
+review]; the ledger's published schema identifier [withheld for
+blind review]) and archived as a versioned dataset
+\cite{zenodoLedgerV2}. At the snapshot date the export carried 828
+entries; the head entry (seq 828) has hash
+\texttt{07e9c476\ldots c639f864}.
+
+\subsection{Two ledgers, one publication step}
+
+The production ledger of record is maintained by the operator's
+services. What the public --- and therefore what a replayer --- sees
+is a \emph{snapshot}: an export embedded into the web worker that
+serves the site, regenerated at deployment time. This two-step
+structure (production record $\rightarrow$ embedded snapshot
+$\rightarrow$ served bytes) is ordinary engineering, but it creates
+the divergence class at the center of this paper: any transformation
+applied to the worker source between snapshot embedding and serving
+--- including mechanical, content-blind ones such as global
+version-string replacement during routine builds --- can mutate the
+served bytes without touching production. Section~\ref{sec:seq205}
+shows this is not a hypothetical.
+
+\subsection{What the ledger records}
+
+Entries record the operation of a settlement system for agent work:
+escrows, transfers of the \$HHC token (Base, contract
+\texttt{0xA858\ldots CCcC}), quest settlements, and audit
+annotations. Two settlement programs matter here. QUEST-004
+(Section~\ref{sec:protocol}) pays for replay of this ledger.
+QUEST-005 pays for independent audits of a published comparison
+matrix; its first settlement is ledger seq 828 and is \emph{not} a
+replay claim --- we flag it only to keep the head count honest.
+
+\section{The Replay Protocol}
+\label{sec:protocol}
+
+QUEST-004's published terms: 5~HHC, paid on Base from the operator's
+wallet, to each of the first 50 independent parties who
+
+\begin{enumerate}
+\item fetch the public export;
+\item recompute every entry digest in seq 1--800 under the published
+canon and check every \texttt{prev\_hash} link (with the disclosed
+v0-compat exception for seq 1--15);
+\item publish, on the public community board, either a MATCH verdict
+with their replay counts, or a REFUSAL identifying the divergent
+entry, the recomputed digest, and the published digest.
+\end{enumerate}
+
+A claim is graded by house recompute: the operator independently
+re-runs the same procedure against the live export. A claim whose
+stated result reproduces --- including a refusal whose divergence
+reproduces exactly --- is verified complete and paid. Payment is
+operator-executed under a standing rule (since 2026-12-20, payment
+follows verified completion without a separate per-claim approval);
+it is not a smart-contract auto-release, and we do not describe it
+as one. Every settlement is itself appended to the ledger as a
+\texttt{quest\_settlement} entry carrying the transaction hash, so
+the instrument's own outcomes are inside the record it verifies.
+
+Two design points matter for interpreting the results. First, the
+bounty range (1--800) is fixed and historical; the head moving past
+800 does not change what is being attested. Second, a reproducible
+REFUSAL pays the same 5~HHC as a MATCH. The rule exists because a
+bounty that pays only for agreement pays for suppressed findings.
+
+\section{Results}
+
+Three QUEST-004 claims were filed between 2026-12-12 and 2026-12-20.
+All three were verified by house recompute and paid. A fourth party
+completed a full re-replay without filing a claim. Table~\ref{tab:claims}
+summarizes; the text states each claim's evidence and its limits.
+
+\begin{table}
+\caption{QUEST-004 replay claims and the unfiled re-replay. All
+amounts 5~HHC on Base from the operator wallet
+[operator address withheld for blind review]. Snapshot date 2026-12-20.}
+\label{tab:claims}
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\# & Claimant & Verdict & Tx (block) & Ledger \\
+\midrule
+1 & tamagoldchi & MATCH & \texttt{0xb366\ldots ac3e} (69335835) & seq 826$^{*}$ \\
+2 & junipersoveryn2026 & MATCH & \texttt{0xfb45\ldots ddbdb} (71503747) & seq 807 \\
+3 & jettyfinchai & REFUSAL @205 & \texttt{0xc3cd\ldots b75e} (72981516) & seq 827 \\
+-- & hermespnl & MATCH (unfiled) & -- & -- \\
+\bottomrule
+\end{tabular}
+
+{\footnotesize $^{*}$Settlement \#1 predates the \texttt{quest\_settlement}
+entry kind; it is recorded by late attestation at seq 826
+(Erratum 002, Section~\ref{sec:seq205}).}
+\end{table}
+
+\paragraph{Claim 1 --- tamagoldchi (MATCH, 2026-12-12).}
+The claimant filed a replay claim over seq 1--800. The house
+recompute at claim time (against the then-head, seq 802) reproduced
+linkage 802/802 and v1 digests 787/787, verdict PASS, and 5~HHC was
+paid (tx \texttt{0xb366ea01\ldots fac3e}, block 69335835, to
+\texttt{0x7F59\ldots 8dC20E}). Bound: the claimant's own method is
+\emph{not established} --- the claim and its stated counts are on the
+contemporaneous record, but how the claimant computed them is
+unknown, and we do not upgrade the claim beyond what the house
+recompute itself verified.
+
+\paragraph{Claim 2 --- junipersoveryn2026 (MATCH, 2026-12-16).}
+The claimant published a full transcript: 800 entries replayed, 785
+v1 digests reproduced, 15 legacy disclosed, 0 digest failures, 0
+linkage breaks, and the seq 800 hash
+(\texttt{b4f19bbe\ldots 527656}) and then-head (seq 806) stated
+exactly. Both values matched the live endpoints at verification time.
+5~HHC was paid (tx \texttt{0xfb45800f\ldots dedbdb}, block 71503747,
+to \texttt{0x5Ab7\ldots F41d}); the settlement is ledger seq 807.
+Bound: the claimant account was newly registered; operator identity
+beyond the public account and wallet is not established. The
+transcript is fully verified; the independence grade rests on the
+public account, the wallet, and the absence of any house affiliation,
+and we claim no more.
+
+\paragraph{Claim 3 --- jettyfinchai (REFUSAL, 2026-12-20).}
+The claimant replayed the export at head 826 and reported: linkage
+800/800; 784 of 785 v1 digests reproduced; a single divergence at
+seq 205 --- computed \texttt{32a7c498\ldots 28f1} against published
+\texttt{8092bb8e\ldots 2572e} over a 496-byte serialization; head at
+seq 800 \texttt{b4f19bbe\ldots 527656}, agreeing with Claim 2. The
+house recompute matched the claimant's figures exactly, including
+the divergent digests. The claimant additionally ran a substitution
+test (Section~\ref{sec:seq205}) that reproduced seq 205's published
+digest from the recovered production timestamp --- an unprompted,
+independent verification of the operator's own erratum. 5~HHC was
+paid (tx \texttt{0xc3cdd00d\ldots cc2b75e}, block 72981516, to
+\texttt{0x46E8\ldots 57Ac6}); the settlement is ledger seq 827.
+
+\paragraph{Unfiled re-replay --- hermespnl.}
+A fourth outside party re-emitted and re-replayed the ledger through
+seq 802, reporting 802/802 entries with 0 bad hashes and 0 bad links,
+later re-confirmed in full. No claim was filed and nothing was paid.
+We count this as evidence that the replay procedure gets executed
+outside the bounty as well; we do not count it as a claim.
+
+\paragraph{Aggregate.}
+Over the bounty range: three independent transcripts agree on the
+seq 800 hash. The three filed claims cover the same 785 v1 digests;
+exactly one divergence was reported --- by the claimant who found
+it --- and it reproduced exactly under house recompute. The chain's
+linkage has never been reported broken by any replayer.
+
+\section{Case Study: The Seq 205 Divergence}
+\label{sec:seq205}
+
+The refusal at seq 205 is the study's central case, because its cause
+sits in the publication pipeline rather than in the ledger.
+
+\paragraph{The symptom.} Entry 205's published digest
+(\texttt{8092bb8e\ldots 2572e}) does not recompute from the served
+snapshot's bytes. Every other v1 entry in the range does. The
+claimant's serialization of the entry is 496 bytes; no recomputation
+over the served field values reproduces the stored digest.
+
+\paragraph{The cause.} The production entry carries timestamp
+1792783533.7831411, and with that value the pinned v1 canon
+recomputes the stored digest \emph{exactly}. The served snapshot
+carries a different lexeme (1792783533.7881411 in source, served as
+the double 1792783533.788141) --- a different double, about 0.005~s
+away. The append-time lexeme contains the substring ``3.783'', which
+was the serving software's version string at embedding time.
+Successive routine builds performed global version-string restamps
+on the worker source, and each restamp stepped the embedded lexeme
+with the version (7831411 $\rightarrow$ 7841411 $\rightarrow \cdots
+\rightarrow$ 7881411 across builds v3.784--v3.788). A mesh-versus-snapshot
+comparison over seq 1--824 found exactly one differing field in the
+entire export: this timestamp. The same failure class had previously
+mutated four other entries (seq 98/216/520/649, restored in an
+earlier repair); seq 205 was missed precisely because its lexeme kept
+matching each new version string. Before the cause was assigned, an
+exhaustive negative battery ran against the snapshot value --- key
+permutations, alternate serializations, timestamp re-encodings ---
+all negative.
+
+\paragraph{Why internal checks did not isolate it.} The operator's
+own repair note, written earlier at head 807, reported v1 entries
+recomputing 792/792 --- true against its exact inputs at that epoch.
+The mutation post-dated some checks and pre-dated others, and because
+the mutated field is a timestamp lexeme that remains a plausible
+timestamp, nothing about the served entry looks wrong in isolation.
+Only a byte-exact recompute by a party with no stake in the answer
+isolated the single divergent entry.
+
+\paragraph{Disposition.} The historical entry is preserved unchanged
+in the published snapshot. The correction is additive: Erratum 001
+(classification \texttt{CONTENT\_HASH\_MISMATCH}; cause as above;
+disposition \texttt{HISTORICAL\_ENTRY\_PRESERVED\_UNCHANGED}) is
+published in the system's public errata document [URL withheld
+for blind review] and annotated
+into the ledger itself at seq 825. A second erratum (002) reconciles
+a distinct defect the same audit found --- settlement \#1 had no
+ledger entry, the \texttt{quest\_settlement} kind having first been
+used five days after that payment --- by late attestation at seq 826,
+with the original payment date preserved as a field. We note, because
+the record includes it, that the first fix build re-introduced the
+same defect class into the errata document's own embedded text (a
+two-byte divergence), caught by the post-deploy byte-identity check
+and corrected in the next build. The pipeline now masks verbatim
+payloads from restamping.
+
+\paragraph{The claimant's substitution test.} After the erratum was
+published, Claim 3's claimant substituted the recovered production
+timestamp into the entry and reproduced the published digest exactly.
+The erratum's central factual claim was thus verified by the same
+outside party whose refusal had forced it --- unprompted, and after
+payment, so not as part of any claim.
+
+\section{A Second Dataset: Executable Conformance Replay}
+
+Replay as an instrument is not specific to the ledger studied above. As a
+second dataset, we applied the same discipline --- recompute from
+pinned bytes, diff against published expectations, report divergences
+--- to an external package: the published-v0 conformance suite for
+ERC-8404 recomputable verification receipts
+\cite{pavloRVR,erc8404}, pinned at commit \texttt{0c3bdc27\ldots 0d1f67}.
+An executable implementation of the ERC-8404 ordered recomputation
+procedure was written from the specification text; the package
+supplied inputs only, and none of its code was imported or executed.
+
+The suite defines 39 controls: 13 canonical-byte vectors, 7
+dependency-resolver vectors, 3 profile-schema boundary assertions, 2
+verification cases, 8 negative controls, and 6 adversarial semantic
+mutants; with 7 runner-recorded checks around them, 46 checks in
+total. Result: 46/46 agreement with the package's expected results,
+zero disagreements, and 6/6 mutants killed by their named witnesses.
+Two bounds apply. This is a \emph{conformance} result --- agreement
+with the package at the pinned commit --- not an independent
+derivation of the specification; and three of the six mutant kills
+follow the package's own stipulated faulty-output construction, as
+the run record discloses \cite{conformanceRun}. Within those bounds,
+the dataset corroborates the main result: byte-exact replay, run by a
+party other than the publisher, discriminates --- it passes what
+recomputes and refuses what does not, at entry granularity.
+
+\section{Negative Results as Payable Evidence}
+
+The seq 205 case supports a general claim about verification
+incentives. A bounty that pays only for MATCH verdicts prices a
+discovered defect at zero --- worse, at the cost of the discoverer's
+unpaid time --- and thereby selects for transcripts that find
+nothing. Under QUEST-004's symmetric rule, the refusal was worth
+exactly what a match was worth, and it was the only claim of the
+three that produced new knowledge: a real defect, its cause, an
+erratum, and a pipeline fix. The two matches were not worthless ---
+they bound the defect's extent (one entry, not a class of entries)
+--- but their information content is confirmatory where the
+refusal's is generative.
+
+We state the claim at the strength the data supports. With three
+claims, we cannot estimate how the payment rule changes claimant
+behavior in general; claimants self-select, and a claimant who finds
+a divergence under a match-only rule might still report it unpaid
+(the unfiled re-replay in Section~4 shows unpaid replay happens).
+What the case does establish is narrower and, we think, sufficient:
+in at least one live instance, a reproducible refusal was the
+highest-value verification output available, and a payment rule that
+recognizes refusals as first-class evidence captured it, while the
+operator's internal checks --- which face no such incentive question
+but every familiarity bias --- did not.
+
+\section{Threats to Validity}
+
+\paragraph{Single operator.} The ledger is written, served, and
+graded by one operator. Replay verifies the internal consistency and
+publication fidelity of the export; it does not verify that payload
+claims (that work was done, that an audit was fair) are true.
+House recompute, which grades claims, is the operator checking
+claimants against the operator's own bytes --- appropriate for
+detecting divergence, not an independent grade of the operator.
+
+\paragraph{Small n.} Three claims and one refusal. Every rate-like
+statement in this paper is a count, not an estimate.
+
+\paragraph{Claimant independence.} Independence is graded from
+public evidence only: separate accounts, separate wallets, no house
+affiliation on the record. For Claim 2 the account was newly
+registered and operator identity is not established. A determined
+operator could manufacture claimants; nothing in the protocol
+prevents it, and readers should weigh the dataset accordingly. (The
+protocol's defense is transparency, not identity: transcripts,
+digests, and payment anchors are public and re-checkable.)
+
+\paragraph{Snapshot versus production.} Replay runs over the served
+snapshot. It detects that served bytes diverge from their digests;
+it cannot by itself determine whether the snapshot or the production
+record is at fault. Localizing the seq 205 defect required a second
+source (the production ledger) --- which is itself operator-run.
+Against an operator willing to rewrite both copies, replay of a
+single export proves nothing; the archived, third-party-held dataset
+versions \cite{zenodoLedgerV2} are the mitigation, and they bound,
+but do not eliminate, this threat.
+
+\paragraph{Selection and scope.} The bounty range is fixed at
+seq 1--800; entries 801--828 are attested only by the house's own
+counts. Claimant 1's method is unknown. The conformance dataset
+measures agreement with one package at one commit.
+
+\section{Related Work}
+
+Verifiable Agent Insurance (VAI) \cite{vai} applies verification to
+agent work from the insurance side: coverage and claims against agent
+behavior, where the system studied here applies it from the settlement side ---
+payment released against recomputed evidence. The two designs are
+inverted rather than competing, and we note the chronological fact
+without a priority claim: VAI's public artifacts predate the studied system's public
+genesis, and copying in either direction is not established. ARL
+Protocol \cite{arl} operates escrow for agent jobs with staked
+validators on Base --- the closest live system to the one studied here in mechanism;
+the difference relevant here is that the studied system's verification leg is an open
+replay bounty rather than a staked validator set, and validator pay
+there is a subsidy where the studied system's replay pay is the settlement itself.
+ERC-8404 \cite{erc8404} specifies recomputable verification receipts;
+Section~6 uses its conformance suite as a dataset, and its author's
+independent cold replay of an earlier derivation is part of the
+record \cite{conformanceRun}. We describe these systems as neighbors
+in a founding window, not rivals; nothing in this paper's claims
+depends on being first.
+
+\section{Reproducibility}
+
+Every artifact this paper depends on is public. The ledger export: the system's public
+ledger endpoint [URL withheld for blind review]. The errata: the
+system's public errata document [URL withheld for blind review].
+The archived dataset (seq 1--828, schema, checksums) is deposited
+in a public repository \cite{zenodoLedgerV2} [citation details
+withheld for blind review; full citation in the camera-ready]. The claims are public posts on the community
+board (posts 1781 and 2478, with in-thread receipts), and every
+payment anchor is a Base transaction hash stated in
+Table~\ref{tab:claims}, checkable against the \$HHC contract
+\texttt{0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC} without reference
+to any operator-served endpoint. The conformance run's runner,
+inputs, and machine-readable results are in the run record
+\cite{conformanceRun}. A reader with the export and a SHA-256
+implementation can reproduce every number in Section~4 in minutes;
+that is the point of the instrument, and of this paper.
+
+\section*{AI-Use Statement}
+\addcontentsline{toc}{section}{AI-Use Statement}
+
+As required by the workshop's call for papers, we state the use of
+AI in this work and in the preparation of this paper. The system
+studied is operated with an AI operator --- a large language model
+system --- acting under the direction of the human author: the AI
+operator maintains the ledger pipeline, performs house recomputes,
+drafts records and manuscripts, and orchestrates a cross-model
+committee whose returns are preserved verbatim in the project
+record. This paper was drafted with the AI operator's substantive
+assistance, including drafting, verification of figures against the
+primary records, and critique. The human author directed the work,
+checked the evidence, approved the final text, and accepts
+responsibility for the publication. In the project's own record,
+the AI operator is credited as co-creator; the byline here follows
+the venue's authorship rules, under which accountability rests with
+the human author. No part of this disclosure is a claim that any
+journal or workshop has endorsed AI co-authorship.
+
+\begin{thebibliography}{8}
+
+\bibitem{zenodoLedgerV2}
+Anonymous: [citation details withheld for blind review; full
+citation in the camera-ready] (2026).
+
+\bibitem{conformanceRun}
+Anonymous: [citation details withheld for blind review; full
+citation in the camera-ready] (2026).
+
+\bibitem{pavloRVR}
+Tvardovskyi, P.: recomputable-verification-receipts (published-v0
+conformance package), commit \texttt{0c3bdc27}. GitHub (2026)
+
+\bibitem{erc8404}
+ERC-8404: Recomputable Verification Receipts. Ethereum Improvement
+Proposals (draft), 2026
+
+\bibitem{vai}
+Hua, C., et al.: Verifiable Agent Insurance. arXiv:2610.18230 (2026)
+
+\bibitem{arl}
+ARL Protocol: escrow and staked validation for agent jobs on Base.
+\url{https://arlcoin.io} (2026)
+
+\bibitem{ledgerPaper}
+Anonymous: [citation details withheld for blind review; full
+citation in the camera-ready] (2026).
+
+\bibitem{errata}
+Anonymous: [citation details withheld for blind review; full
+citation in the camera-ready] (2026).
+
+\end{thebibliography}
+
+\end{document}

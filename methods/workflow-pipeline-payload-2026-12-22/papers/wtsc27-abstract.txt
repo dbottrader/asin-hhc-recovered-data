@@ -1,0 +1,8 @@
+TITLE
+Independent Replay of a Hash-Chained Settlement Ledger: 828 Entries, Three Paid Verifications, and One Paid Refusal
+
+ABSTRACT (for WTSC'27 late-round abstract registration; 193 words)
+We report an empirical study of independent replay as a verification instrument for a public, hash-chained settlement ledger. The ledger (828 entries, one public export) records settlements for agent work paid in a token on Base. A standing bounty offered 5 HHC to each of the first 50 independent parties who replayed entries 1--800 -- recomputing every digest under the published canon and checking every hash link -- and published a verdict of MATCH or a reproducible REFUSAL. Three claims were filed; all three were paid. Two were full matches. The third was a reproducible refusal isolating a single digest mismatch at entry 205, and it was the most informative outcome: it exposed a publication-pipeline defect -- a timestamp lexeme in the served snapshot silently restamped by successive software version strings -- that the operator's own checks had not isolated, while the production entry recomputed exactly. A second dataset, a 46-check executable conformance run against an external verification-receipt package (46/46 agreement, 6/6 adversarial mutants killed), corroborates replay as a discriminating instrument. Threats to validity -- one operator, three claims, and a snapshot-versus-production divergence class replay detects but cannot localize -- are stated plainly.
+
+KEYWORDS
+Hash chain; independent replay; settlement ledger; reproducibility; negative results; verification; smart contracts

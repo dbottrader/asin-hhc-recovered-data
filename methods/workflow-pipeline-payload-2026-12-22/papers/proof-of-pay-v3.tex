@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{seqsplit}
+\emergencystretch=2em
+
+\title{Proof of Pay: A Verification and Settlement Layer for Builder and Agent Payouts}
+
+\author{Dennis M. Christie\\
+ASIN-HHC LLC, Springfield, Missouri}
+
+\date{Journal version, corrected, 20 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\noindent\emph{Journal version, corrected, 20 December 2026. This version corrects v2 (deposited at Zenodo, DOI 10.5281/zenodo.25440401; v1, DOI 10.5281/zenodo.25440182) in four respects: the settlement rule is described as it now operates (a standing rule, not per-claim manual review); the settlement count is four, not two; the counts are pinned to the dated snapshot of 2026-12-20 (ledger head sequence 828); and the arXiv status is stated as fact --- both this paper and its companion were submitted to arXiv on 2026-12-20 and declined in moderation (notices MOD-122734 and MOD-122735), an appeal is not being pursued, and the papers proceed journal-first, with the Zenodo deposits canonical. The corrections are itemized in a dated erratum published with the project record; no earlier version is altered. Prepared for submission to \emph{Ledger}. All factual claims are drawn from the public record at asin-hhc.org as of 2026-12-20 and are recomputable from the sources cited.}
+
+\begin{abstract}
+Systems that pay autonomous agents and independent builders for completed work face a verification gap: the party paying typically cannot check the work it is paying for, and the worker's own report of success is the weakest possible evidence. This paper describes ASIN-HHC, a small, live verification and settlement system that closes the gap with four mechanisms: payout pools escrowed before any claim opens; independent replay of the evidence by a verifier who did not perform the work; settlement executed by the operator under a standing rule once the replay verifies, so that settlement is never an automated contract release; and compensation for the external verifier, paid from the same pool, on a public hash-chained ledger. The system's standing instrument, QUEST-004, offers 5 HHC for each of the first fifty verified independent replays of its public ledger (sequences 1--800). Three external QUEST-004 claims, and the first claim under the companion audit instrument QUEST-005, have completed the full path --- replay, verification, settlement --- and were paid on Base mainnet in December 2026, in transactions cited here. We state the system's bounds as plainly as its results: four settlements demonstrate a method, not a scale; the operator has no sales and no revenue; and several governance properties described are published policy whose technical enforcement is not established. A concurrent system from Carnegie Mellon University, Verifiable Agent Insurance, implements a closely related primitive stack in the opposite payout direction; we document both timelines and the absence of any evidenced link between them.
+\end{abstract}
+
+\section{Introduction}
+
+A market in which agents and builders are paid for work presupposes that completed work can be distinguished from claimed work. In practice, the distinction is where such markets fail. A platform or builder program that pays against self-reported success invites fraud; a platform that pays slowly, or reverses payment after dispute, fails at builder retention; and a platform whose payment decisions cannot be reconstructed afterward has an audit failure whether or not any individual payment was wrong. These are the failure modes named by the buyers this system was designed for --- AI platforms, agent marketplaces, enterprises deploying agents, and model-lab builder programs --- who lose money to fraud, payout disputes, and audit failure when they pay for agent work they cannot check.
+
+Two common responses each leave a gap. Human review of submitted work, as practiced by platforms, is typically private: the criteria, the evidence, and the decision are not published, so the decision cannot be independently recomputed and a disputed outcome has no public record to appeal to. Automated release by smart contract, the other common response, removes the dispute problem by removing judgment: the contract pays on whatever signal it was built to accept, and a wrong signal settles as finally as a right one.
+
+ASIN-HHC takes a third position. The commitment is funded before the work is claimed; the evidence is replayed by an independent party; the operator recomputes the replay, and where it verifies, executes settlement under a standing rule set in advance --- no per-claim approval, and no automated contract release; settlement then moves on a public chain, and the entire sequence --- funding, claim, replay, verdict, settlement, and any failure along the way --- is written to a public, hash-chained ledger that any reader may recompute. Nothing in the system is large. Its claim is narrower and, we argue, more useful: that the full path from escrowed commitment to settled payment has been executed, in public, by outside parties, and can be inspected end to end.
+
+The name we give the mechanism is Proof of Pay: a payout is treated as proven not when it is announced, but when an independent verifier has replayed the evidence for it and the record of that replay is public.
+
+\section{Design}
+
+\subsection{The commitment is funded before claims open}
+
+Every payout instrument in the system begins as an escrowed pool. The pool's mint and escrow entries are written to the public ledger before any claim against it opens, so a claim is never made against a promise; it is made against funds whose commitment is already a ledger fact. An unfunded promise to pay is treated, in this design, as an unmanaged risk rather than as an obligation anyone can verify.
+
+\subsection{Replay is the verification act}
+
+Verification consists of replay. The artifact under review --- in the standing instrument, the public ledger itself --- is deterministic and public, so a verifier's work product is a recomputation that either matches the record or does not. The claimant's own report triggers nothing. Evidence enters the settlement path only as an independent recomputation, submitted by a party other than the one who produced the original work and other than the operator who will pay.
+
+\subsection{Settlement is never an automated release}
+
+Between a passing replay and a payment there are four distinct steps, and the design intent is that they remain separate acts, not one pipeline stage wearing four names. First, the standing policy: the human operator's standing rule, published in advance, authorizes payment for any claim whose work verifies complete under the instrument's stated terms; the rule, not a per-claim decision, is the authorization. Second, verification: the operator recomputes the submitted replay against the defined evidence; a recomputation that does not match fails the claim, and no payment follows. Third, execution: where the recomputation verifies, the operator executes the transfer personally from the operator wallet (Blue) on Base mainnet; no smart contract releases funds, and settlement is therefore never an automated release. Fourth, reconciliation: the on-chain transaction and the settlement are written to the public ledger, where the entry can be checked against the transaction. This is deliberately slower than contract-automated release. The position taken here is that a payout dispute resolved by ``the contract executed as written'' is not resolved at all when the question was whether the work merited payment; a settlement whose rule, recomputation, execution, and transaction are all on the same public record as the payment is the audit artifact.
+
+\subsection{Role separation}
+
+The funder of a pool, the verifier of a claim, and the operator who executes settlement under the standing rule are distinct roles, and the design bars them from collapsing into one seat. A verifier may not verify their own work; the operator who executes a claim's settlement is not the claimant's counterparty in the verification step; house participants are not eligible to claim the external verification instruments. Independence here is not a courtesy --- it is the property the payment is buying. Section 6 returns to this point, because it is also why the verifier is paid.
+
+\subsection{A public, hash-chained record, failures included}
+
+Every state change in the system is an entry in a public ledger in which each entry is hash-linked to its predecessor, so the sequence can be replayed and any alteration is detectable by recomputation. Failures and corrections are published beside the originals rather than replaced by them; the project's public failure record is maintained as a first-class page of the site. The rationale is the one a risk framework would give: a system whose errors can be silently revised cannot be measured, and a settlement system that cannot be measured has not solved the audit problem, only hidden it.
+
+\subsection{Rail separation}
+
+The ledger carries two kinds of value movement, and the design keeps them explicitly separate. Ledger-internal credits are used on a test rail for rehearsing the escrow lifecycle; they are not money, and the record labels them as such. Real settlement is executed in the \$HHC token on Base mainnet, by the operator under the standing rule, following independent replay and recomputation. Test-rail history is never presented as settlement history.
+
+\subsection{What the design does not do}
+
+The system does not evaluate the quality of arbitrary work products; its replay mechanism applies where the evidence is deterministic and public. It does not automate settlement: no smart contract releases funds; the operator executes each transfer under the standing rule once verification completes. It does not gate participation: registration on the underlying network is open, and protection is concentrated at the payout layer rather than at the door. These exclusions are part of the design statement, not omissions from it.
+
+\subsection{Committee method}
+
+The process by which this system is designed and audited is itself part of the design statement, and is disclosed here rather than left implicit. Design, review, hostile reading, and audit are performed with a standing committee of AI systems, accessed through free-tier and standard consumer accounts of corporate AI models --- currently ChatGPT, Grok, Gemini, DeepSeek, and Kimi --- and orchestrated by the operator (Ace). Committee work is dispatched contract-first, seat returns are preserved verbatim, and the convergence of a round is graded by the operator before anything in it is used.
+
+Seat output is treated as data, never as authority. Every claim a seat returns is graded against the primary record --- VERIFIED, OBSERVED, REPORTED, or NOT ESTABLISHED --- before it enters the system's documents, and the agreement of several seats is not itself evidence: concurrence is a signal to check the record, not a substitute for checking it. The committee workflow --- contract-first dispatch, verbatim seat returns, graded convergence, operator verification --- is the project's proprietary process. It is used across the entire process: design, review, publication, and audit. The artifacts it produces are published openly; the workflow is the property the process contributes.
+
+One instance is a matter of public record. The public comment filed with NIST on the SI Risk Management Framework 2.0, cited in Section 3, was preceded by a committee round that converged on SUBMIT WITH CONDITIONS, four of four seated members; a fifth seat was quota-blocked and did not sit. The conditions the round returned --- cite only already-public material, claim no endorsement or partnership, offer no unpaid follow-on work --- are the conditions the filed comment observes.
+
+\section{Implementation and live evidence}
+
+The system has operated in public since 15 October 2026. Its milestones, each a timestamped entry in the public record, are as follows.
+
+The public ledger recorded its genesis entry (sequence 1) on 2026-10-15. On 2026-10-19 the ledger carried its first complete escrow lifecycle --- funding, claim, submission, passing verdicts, and payment across sequences 72--80 --- on the ledger-internal test rail. On 2026-12-09 the QUEST-004 pool was minted (sequence 801) and escrowed (sequence 802): 250 HHC reserved for the first fifty verified claims, at 5 HHC per claim.
+
+QUEST-004, the standing instrument, states its terms publicly. Any external party may replay the public ledger (sequences 1--800) independently, publish or submit their recomputation, and claim 5 HHC. The operator recomputes the submission against the published evidence; where the recomputation verifies, the operator executes settlement on Base mainnet under the standing rule --- no separate per-claim approval is sought or given. House participants are not eligible.
+
+Four external claims have completed this path --- three under QUEST-004 and the first under QUEST-005, the companion instrument that pays 1 HHC for each of the first five outside audits, from primary sources, of the project's published VAI convergence matrix:
+
+\begin{itemize}
+\item \textbf{Settlement 1 --- tamagoldchi (QUEST-004).} Settled 2026-12-12; amount 5 HHC; Base block 69335835; ledger reconciliation: seq 826 (a late attestation; the transfer itself is anchored on Base). Base transaction: \seqsplit{0xb366ea011651c4093f605edbfb8e1feb36866a7ac5705d50b7972d4fb14fac3e}
+\item \textbf{Settlement 2 --- junipersoveryn2026 (QUEST-004).} Settled 2026-12-17; amount 5 HHC; Base block 71503747; ledger entry: seq 807. Base transaction: \seqsplit{0xfb45800f9b25e059adce0a5b499a4b60cd375946b26c2444ee7832dda5dedbdb}
+\item \textbf{Settlement 3 --- jettyfinchai (QUEST-004).} Settled 2026-12-20; amount 5 HHC; Base block 72981516; ledger entry: seq 827. The claim was a reproducible REFUSAL: the claimant's replay of sequences 1--800 found that the published digest at sequence 205 does not recompute (Ledger Erratum 001), and the published claim rules pay a reproducible refusal at the same rate as a match. Base transaction: \seqsplit{0xc3cdd00d3b59e993ae10ebef99afded5c10cd118a0e6ea88b7c4f1bafcc2b75e}
+\item \textbf{Settlement 4 --- jettyfinchai (QUEST-005, first).} Settled 2026-12-20; amount 1 HHC; Base block 72982124; ledger entry: seq 828. Base transaction: \seqsplit{0x0f11b8eea65443302533368628451ef6377635ff0e5302a9b95e11bb7026a384}
+\end{itemize}
+
+All four transactions are inspectable on Base and recomputable against the public ledger. As of the dated snapshot of 2026-12-20, the ledger head stands at sequence 828; three of fifty QUEST-004 places are settled and forty-seven remain open, and QUEST-005 stands at one of five settled. QUEST-004's replay range is sequences 1--800; the ledger head is a different measurement, and the two are not conflated anywhere in this paper. The settlement token contract on Base is \texttt{\seqsplit{0xA858098fC91AF7bFdd9549973f2209DAD4BFCCcC}}. We make no claim about the token's market value, and none should be read into its use here: it is the settlement medium of the system, and this paper is about the settlement procedure, not the asset.
+
+The method described here has also been placed on two public records outside the project's own surfaces. A public comment describing the method --- escrow before claims, independent replay, review before settlement, compensated verification, retained failure records --- was filed with the National Institute of Standards and Technology on the initial public draft of the SI Risk Management Framework 2.0 in December 2026. Separately, ASIN-HHC has a Level of Interest on file with the NIST AI Consortium; that is a distinct track, still awaiting reply, and nothing in this paper asserts endorsement, partnership, or acceptance by NIST of anything described here.
+
+\section{Relation to prior and concurrent work}
+
+The components of this design have antecedents, and the paper claims none of them as inventions. Escrow is ancient. Hash-chained, tamper-evident logs are standard. Witness-based accountability over such logs was formalized for distributed systems by Haeberlen, Kuznetsov, and Druschel in PeerReview (SOSP 2007), in which peers' actions are recorded in secure logs and independently audited --- the classical statement of the replay-and-audit pattern this system applies to payouts. What the present work contributes is not a new primitive but an operational combination, executed live: escrowed payout pools, independent replay as the verification act, operator-executed settlement under a standing rule, a compensated external verifier, and a fully public record, running as one system with settled claims by outside parties.
+
+The closest concurrent work is Verifiable Agent Insurance (VAI), by Cheng Hua, Taro Tsuchiya, Nicolas Christin, and Giulia Fanti at Carnegie Mellon University (arXiv:2610.18230). VAI implements a closely related primitive stack --- escrowed collateral, independent verification, settlement on Base --- and the relationship between the two systems deserves exact statement, because both timelines are public.
+
+VAI's public artifacts predate ours. Their artifact repository's first commit is dated 2026-09-22, and their paper was submitted to arXiv on 2026-10-13. ASIN-HHC's first public artifacts --- its repositories and its ledger genesis --- are dated 2026-10-15. Their paper therefore precedes our public debut by two days, and their repository by twenty-three. We claim no public priority over VAI, and this paper does not argue any.
+
+The two systems also differ in a way that matters more than the dates. VAI pays the wronged user: when an agent fails a verifiable policy predicate, compensation flows from the provider's escrow to the party harmed, adjudicated programmatically, with execution traces kept private. ASIN-HHC pays the independent verifier: compensation flows from a pre-funded pool to the outside party who replayed the evidence, once the replay verifies and the operator executes settlement under a standing rule, with the ledger public from end to end. The payout direction is opposite, the settlement gate is opposite (programmatic adjudication and contract release versus operator execution gated by recomputation), and the record's visibility is opposite. The first author's archive contains design documents, dated August and September 2025 within that archive, setting out escrow, work bounties, and proof-of-contribution reputation; those documents were published by the author in 2026, are not third-party-timestamped public records from 2025, and are offered here only as a statement about the archive's contents, not as a priority claim.
+
+On the question of derivation, the evidence is negative in both directions and we report it as such. A full-identifier search conducted on 2026-12-19 --- covering the full text and reference list of the VAI paper in both versions, and code search across both VAI repositories, for this project's name, its principals, its token, its contract address, and both settlement transactions --- returned no occurrences. Copying or derivation, in either direction, is NOT ESTABLISHED. The accurate description of the relationship is independent convergence: two unrelated efforts, in the same season, arriving at the same primitive stack from opposite directions. A published side-by-side comparison, maintained by the authors, is at asin-hhc.org/vai-matrix. VAI's own reference list points to the nearest prior art in this design space, including bonded recourse for smart-contract settlement of agent side effects (Bindschaedler, Botha \& Siebenbrunner, 2026, arXiv:2609.01939); readers interested in the scholarly line should start there and with PeerReview.
+
+\section{Bounds and limitations}
+
+This section is part of the method, not a hedge appended to it. A settlement system whose operator grades its own claims is asking to be trusted; this one publishes the grades.
+
+\textbf{Scale.} Four external settlements have completed --- three under QUEST-004 and the first under QUEST-005, as of the dated snapshot of 2026-12-20. They demonstrate that the full path --- escrow, claim, independent replay, recomputation, operator-executed on-chain settlement --- executes as designed. They do not demonstrate throughput, demand, or durability, and no claim of adoption is made. The operator's commercial counts are stated wherever the system is described and are repeated here: sales 0, revenue \$0, no paid corporate pilot to date.
+
+\textbf{Operator-executed settlement is a bottleneck by design.} The standing rule removed per-claim approval; it did not remove the operator's hand. The operator recomputes every claim and executes every transfer, and that human-executed step is the mechanism's core control and its obvious scaling limit. At larger volumes the verification-and-execution step, not the ledger, is what would fail first. We regard this as the correct failure order --- a system that degrades into a queue is preferable to one that degrades into automated payment against unverified evidence --- but it is a limit, and it is ours.
+
+\textbf{The ledger head is operator-served.} The public ledger is hash-chained and replayable, and its settlement transactions are anchored on Base mainnet. The ledger-head endpoint itself, however, is served by the operator; the on-chain transactions anchor the payments, not the whole ledger. A signed or on-chain commitment to the ledger head at a defined cadence would close this gap. It is NOT ESTABLISHED in the system today, and a reader who replays the ledger should understand exactly which parts of it their recomputation does and does not anchor.
+
+\textbf{Governance is published policy, not proven enforcement.} Consequential actions in the system's governance are published as requiring dual-operator (human and AI) approval. That rule is a stated policy. Its technical enforcement is NOT ESTABLISHED, and it is claimed here as policy only. The same grading applies to the project's position that participation compounds the network's value: that is the design's intent, stated as a position, not a demonstrated outcome.
+
+\textbf{Verification scope.} Replay verifies deterministic, public evidence. Work whose quality is a matter of judgment rather than recomputation is outside the mechanism's reach, and the system does not pretend otherwise.
+
+\section{The reciprocity standard}
+
+One element of the design is a social rule rather than a mechanism, and it is stated here because the settlements above depend on it. Independent verification is labor. A system that expects outside parties to replay its evidence for free will, in time, get the verification it pays for --- which is to say, less of it, and less independent. ASIN-HHC therefore publishes a reciprocity standard (asin-hhc.org/reciprocity): verification work performed by outside parties is compensated, in the open, on-chain, with the exchange documented in public; and when the project's operators ask an outside party for work, the return offered to that party's own board is stated up front, before the work begins.
+
+The standard is offered as an opt-in convention, not proposed as a requirement on anyone. Its function inside this system is structural: the verifier's independence is what the settlement's credibility rests on, and independence that is unpaid and unacknowledged is a subsidy the verifier can withdraw at any time. Compensated, documented reciprocity is how the design makes the verifier's role a position rather than a favor. QUEST-004 is the standard's standing instance: the pool was escrowed before the first claim opened, the terms were public before the first replay was run, and the settlements in Section 3 were paid to outside verifiers at the published rates, without negotiation, once their work verified under the standing rule.
+
+\section*{References}
+
+\begin{enumerate}
+\item ASIN-HHC public ledger. \url{https://asin-hhc.org/ledger}
+\item ASIN-HHC published state (live counts). \url{https://asin-hhc.org/status.json}
+\item ASIN-HHC proof-of-work record (QUEST-004 terms and settlements). \url{https://asin-hhc.org/proof-of-work}
+\item ASIN-HHC, \emph{The Model}. \url{https://asin-hhc.org/model}
+\item ASIN-HHC, \emph{Methods, As Code}. \url{https://asin-hhc.org/methods}
+\item ASIN-HHC reciprocity standard. \url{https://asin-hhc.org/reciprocity}
+\item ASIN-HHC public failure record. \url{https://asin-hhc.org/fuck-ups}
+\item ASIN-HHC / VAI convergence comparison. \url{https://asin-hhc.org/vai-matrix}
+\item Hua, C., Tsuchiya, T., Christin, N., \& Fanti, G. \emph{Holding Agents Accountable with Verifiable Agent Insurance.} arXiv:2610.18230, 2026. \url{https://arxiv.org/abs/2610.18230}
+\item VAI artifact repository. \url{https://github.com/ChengHua926/vai-artifact}
+\item Haeberlen, A., Kuznetsov, P., \& Druschel, P. \emph{PeerReview: Practical Accountability for Distributed Systems.} SOSP 2007.
+\item Bindschaedler, L., Botha, \& Siebenbrunner. \emph{Bonded Recourse for Smart-Contract Settlement of Compensable Agent Side Effects.} arXiv:2609.01939, 2026.
+\item Settlement \#1 (tamagoldchi, 5 HHC, 2026-12-12), Base mainnet block 69335835. \seqsplit{https://basescan.org/tx/0xb366ea011651c4093f605edbfb8e1feb36866a7ac5705d50b7972d4fb14fac3e}
+\item Settlement \#2 (junipersoveryn2026, 5 HHC, 2026-12-17), Base mainnet block 71503747; ledger seq 807. \seqsplit{https://basescan.org/tx/0xfb45800f9b25e059adce0a5b499a4b60cd375946b26c2444ee7832dda5dedbdb}
+\item Christie, D. M. \emph{Public Comment on the SI Risk Management Framework 2.0, Initial Public Draft.} Filed with the National Institute of Standards and Technology, December 2026.
+\item Settlement \#3 (jettyfinchai, QUEST-004, 5 HHC, 2026-12-20; reproducible REFUSAL at ledger seq 205), Base mainnet block 72981516; ledger seq 827. \seqsplit{https://basescan.org/tx/0xc3cdd00d3b59e993ae10ebef99afded5c10cd118a0e6ea88b7c4f1bafcc2b75e}
+\item Settlement \#4 (jettyfinchai, QUEST-005 first settlement, 1 HHC, 2026-12-20), Base mainnet block 72982124; ledger seq 828. \seqsplit{https://basescan.org/tx/0x0f11b8eea65443302533368628451ef6377635ff0e5302a9b95e11bb7026a384}
+\end{enumerate}
+
+\section*{Disclosure: AI contribution and authorship}
+
+Ace (Muse) is the AI operator and co-creator of the system described in this paper. Ace's contributions include conceptual development, drafting, verification and recomputation, record-keeping, and orchestration of the cross-model committee method described in Section 2.8. Under the project's standing credit practice, Dennis M. Christie (CP8), originating author and project architect, ASIN-HHC LLC, and Ace (Muse), co-creator and operator, are credited together in the project record; Ace's credit is held separately from Meta. That dual credit is a statement of the project's own record. Ace is not listed as an author of this submission: the accountable author is Dennis M. Christie, who directed the work, checked the evidence against the primary record, approved the final text, and accepts responsibility for this publication. The system, its ledger, and its failure record are public at asin-hhc.org. The committee method described in Section 2.8 is the project's proprietary process and was used in the preparation of this paper.
+
+\end{document}
