@@ -1,0 +1,146 @@
+{
+  "schema": "asin-hhc.provenance.v1",
+  "payload_id": "workflow-pipeline-payload-2026-12-22",
+  "repository": "https://github.com/dbottrader/asin-hhc-recovered-data",
+  "generated_utc": "2026-12-23T02:30:43.757099+00:00",
+  "file_count": 26,
+  "merkle_root_sha256": "d7e1cfac814d3ca8f6564d10d022a5df8185ad7b9cb032532d5aaddf63c6413f",
+  "artifacts": [
+    {
+      "path": "MANIFEST.md",
+      "bytes": 8650,
+      "sha256": "fc9bf25d578a6bbdbef89952b795e17dc951541cd3ffdc332a4c79e616b0d74d"
+    },
+    {
+      "path": "PUBLISH-RECEIPT.md",
+      "bytes": 760,
+      "sha256": "6b414028a159d3e7cd103998d0d921e7c0238ea9f2f6e574c274b2e92c01510d"
+    },
+    {
+      "path": "papers/decision-sciences-manuscript.md",
+      "bytes": 54989,
+      "sha256": "cd36a2b79f58a0d3172ee0a2cbb9d466201139aa3d7c9eddef28eb9566a98623"
+    },
+    {
+      "path": "papers/decision-sciences-submission-receipt.md",
+      "bytes": 1966,
+      "sha256": "3df8aba17f8384f36793be6962022962f9e479db773b1c1523403190f3bfb48e"
+    },
+    {
+      "path": "papers/paper-b-v3.tex",
+      "bytes": 14795,
+      "sha256": "38a0a1757b2717665858998d3b27173fb74566a6a07e36ed1d5aa1c5377564fb"
+    },
+    {
+      "path": "papers/platform-behavior-report.md",
+      "bytes": 12982,
+      "sha256": "20d5a431ab92177aadb80e044a10cf95ae12228396a3ac36b0dadb19b81a8e54"
+    },
+    {
+      "path": "papers/proof-of-pay-and-paper-b-erratum-2026-12-20.md",
+      "bytes": 6096,
+      "sha256": "ff40fa6f74b5fee724df7a2a156e5f638408bb0557ab75ba1564f60c0ffca016"
+    },
+    {
+      "path": "papers/proof-of-pay-v3.tex",
+      "bytes": 27510,
+      "sha256": "7857c7621b5c19c5ba20e14da4e1ec841f67d5d4d2d1af831da44d6b73d56790"
+    },
+    {
+      "path": "papers/update-error-timeline.md",
+      "bytes": 41201,
+      "sha256": "e22c8c0843fc9dc1238d4de92cfe84c67eca78e32fcfb8c88f7c5057002b4991"
+    },
+    {
+      "path": "papers/wtsc27-abstract.txt",
+      "bytes": 1602,
+      "sha256": "4b84c59146ef44afb9bbdb89099b4027df906afc00c64cc9b9b53a01a8b0cb69"
+    },
+    {
+      "path": "papers/wtsc27-piece-c-blind.pdf",
+      "bytes": 72961,
+      "sha256": "c69fa80fd1ec7f8a5e5d2db7f1ea822c56b4bff61c25de0bed7e9f9fae3bce61"
+    },
+    {
+      "path": "papers/wtsc27-piece-c-blind.tex",
+      "bytes": 26379,
+      "sha256": "69fb546c0d281d1dcd587d13f96ddde26ff786c198c94ff653a97721a0bd3929"
+    },
+    {
+      "path": "validation/committee-review-publish-receipts.md",
+      "bytes": 1973,
+      "sha256": "4bb8d60ce6980e5662aef0e0fc73b383c70675db6155918e886b15de6617add3"
+    },
+    {
+      "path": "validation/deploy-v3826-receipt.md",
+      "bytes": 6889,
+      "sha256": "15420ece54f25a07c1bc99f015c308031d7f54453f5828576c3dfa42ed670faf"
+    },
+    {
+      "path": "validation/local-build-run-2026-12-14T044908Z-17of17.md",
+      "bytes": 2374,
+      "sha256": "1071d45d576121f954c5278a75d07e3c39818aff6ea057f1379fe255ab5a4ed3"
+    },
+    {
+      "path": "validation/local-build-run-2026-12-22T165307Z-latest.md",
+      "bytes": 3444,
+      "sha256": "ec9cc29e80bd3fb0bb1da7049e2b26d3568dc626811cc6410bcc30b3e9dca680"
+    },
+    {
+      "path": "validation/settlement-receipts.md",
+      "bytes": 1570,
+      "sha256": "fda69546e16c4dff342b2215c0c46dc3353776d992b54c9b48ac4b6733b59730"
+    },
+    {
+      "path": "workflow/canonical-explanation-the-model.md",
+      "bytes": 1380,
+      "sha256": "4ff91f5d5ace759a98a3ad4a9c5dcc94cc0d287fd102ad5b5a80540da76e01e1"
+    },
+    {
+      "path": "workflow/committee-review-muse-network-2026-12-22.md",
+      "bytes": 3247,
+      "sha256": "c64e8deb7bd7d88ed15cd028b00da7d23092881552f0874a95edfbcefaa97e65"
+    },
+    {
+      "path": "workflow/fact-check-gate.md",
+      "bytes": 3799,
+      "sha256": "4d9449004ef5c0399f6d94aaf145c9818aab66e97ae276fa66a20ca16ecfad43"
+    },
+    {
+      "path": "workflow/seat-forward-protocol.md",
+      "bytes": 27321,
+      "sha256": "ff530f63ad3ba4ab3e47a7b0ef44c4c36e68ae2620046fad4579f6077008b9a5"
+    },
+    {
+      "path": "workflow/simple-wiring-process.md",
+      "bytes": 7742,
+      "sha256": "66aabbdeb1675f529ac38f63c4da13935cc15eb0f6f825980645a89c65c378e3"
+    },
+    {
+      "path": "workflow/asnb3/LIMITATIONS.md",
+      "bytes": 882,
+      "sha256": "721bb76b998c267dac56459da45d034a4ed990ec74ae109b648f0fa72944bb70"
+    },
+    {
+      "path": "workflow/asnb3/asin-ncea.md",
+      "bytes": 4974,
+      "sha256": "f3dc3117d8ac78b183ca9aa9364789348f11fe2b522195439c3a38ba2c448ff9"
+    },
+    {
+      "path": "workflow/asnb3/asnb.py",
+      "bytes": 5972,
+      "sha256": "18593cff524f602093762fd3b9a87c7a6e41594a22f4ebfeeca7ad109301bd94"
+    },
+    {
+      "path": "workflow/asnb3/asnb3-security.md",
+      "bytes": 8232,
+      "sha256": "17a7e698befa817eeef6ba00a239c50a1e3f8336145ec72c4982262aababdb1c"
+    }
+  ],
+  "signature": {
+    "scheme": "BIP-340-schnorr-secp256k1",
+    "pubkey_x_only": "922b2bcb1c3abc66517e9ab5b70bb197f86d34bdd41dc50c51ffafbcfd154ed7",
+    "signed_digest_sha256": "8344c5a64a125e30161b60913c87484e836df54d2698eaa1d9019df9d5c21aae",
+    "sig": "a36c3609489affd3c5b4d3bd26c572a7bef6275b435bc6e4fe10e9ee55b7c52348917ed806cf1e3ef4d2a8f8abde19ca3e282dc24be53faa048e2571b005936f"
+  }
+}
