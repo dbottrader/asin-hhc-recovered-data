@@ -1,0 +1,51 @@
+name: Seal Cryptographic Provenance
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'methods/**'
+      - '!methods/**/PROVENANCE_RECEIPT.json'
+      - '!methods/**/*.ots'
+
+permissions:
+  contents: write
+
+jobs:
+  seal-and-anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install cryptographic dependencies
+        run: pip install coincurve opentimestamps-client
+
+      - name: Generate and sign provenance receipt
+        working-directory: methods/workflow-pipeline-payload-2026-12-22
+        env:
+          ASIN_HHC_PRIVKEY_HEX: ${{ secrets.ASIN_HHC_PRIVKEY_HEX }}
+        run: python seal_payload.py
+
+      - name: Anchor Merkle root to OpenTimestamps
+        working-directory: methods/workflow-pipeline-payload-2026-12-22
+        run: |
+          jq -r '.merkle_root_sha256' PROVENANCE_RECEIPT.json | xxd -r -p > merkle_root.bin
+          ots stamp merkle_root.bin
+          mv merkle_root.bin.ots PROVENANCE_RECEIPT.ots
+          rm -f merkle_root.bin
+
+      - name: Commit signed receipt and timestamp proof
+        run: |
+          git config user.name "asin-hhc-provenance-bot"
+          git config user.email "bot@asin-hhc.org"
+          git add methods/workflow-pipeline-payload-2026-12-22/PROVENANCE_RECEIPT.json methods/workflow-pipeline-payload-2026-12-22/PROVENANCE_RECEIPT.ots
+          git commit -m "chore(provenance): seal workflow-pipeline-payload-2026-12-22 [skip ci]" || exit 0
+          git push
