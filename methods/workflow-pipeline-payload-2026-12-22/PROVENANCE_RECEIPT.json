@@ -2,9 +2,9 @@
   "schema": "asin-hhc.provenance.v1",
   "payload_id": "workflow-pipeline-payload-2026-12-22",
   "repository": "https://github.com/dbottrader/asin-hhc-recovered-data",
-  "generated_utc": "2026-12-23T02:30:43.757099+00:00",
-  "file_count": 26,
-  "merkle_root_sha256": "d7e1cfac814d3ca8f6564d10d022a5df8185ad7b9cb032532d5aaddf63c6413f",
+  "generated_utc": "2026-12-24T00:10:42.420443+00:00",
+  "file_count": 27,
+  "merkle_root_sha256": "8ca842c064cb6c55e6476f1d562245f97514b7eb5b987347b236ffa9fa67da71",
   "artifacts": [
     {
       "path": "MANIFEST.md",
@@ -12,9 +12,14 @@
       "sha256": "fc9bf25d578a6bbdbef89952b795e17dc951541cd3ffdc332a4c79e616b0d74d"
     },
     {
-      "path": "PUBLISH-RECEIPT.md",
-      "bytes": 760,
-      "sha256": "6b414028a159d3e7cd103998d0d921e7c0238ea9f2f6e574c274b2e92c01510d"
+      "path": "PRIOR_ART_NOTICE.md",
+      "bytes": 2713,
+      "sha256": "b09f9242b9b076d635b34467e862d8416dcde033c8764d791847441c4b6e0999"
+    },
+    {
+      "path": "PROVENANCE_RECEIPT.ots",
+      "bytes": 910,
+      "sha256": "f3eab385bb3384f540948fe0aa1350cee83644e3c36405c1ce0b7b7293b7ab72"
     },
     {
       "path": "papers/decision-sciences-manuscript.md",
@@ -140,7 +145,7 @@
   "signature": {
     "scheme": "BIP-340-schnorr-secp256k1",
     "pubkey_x_only": "922b2bcb1c3abc66517e9ab5b70bb197f86d34bdd41dc50c51ffafbcfd154ed7",
-    "signed_digest_sha256": "8344c5a64a125e30161b60913c87484e836df54d2698eaa1d9019df9d5c21aae",
-    "sig": "a36c3609489affd3c5b4d3bd26c572a7bef6275b435bc6e4fe10e9ee55b7c52348917ed806cf1e3ef4d2a8f8abde19ca3e282dc24be53faa048e2571b005936f"
+    "signed_digest_sha256": "7fc25f9a0404ffe424e7530fcff61e902208befe45ea0f34a9e63454de7c4083",
+    "sig": "91665b7f4c98a178329717afc6e1afef277f30a6e03cc6a91ec2d6164021eb469ff522527528a6eee723c66b5f6688b928183c8fab3d6b41f638b7906dc317c5"
   }
 }
