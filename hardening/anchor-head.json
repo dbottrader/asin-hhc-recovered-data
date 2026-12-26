@@ -1,0 +1,15 @@
+{
+ "bundle_seq": 7,
+ "count": 6,
+ "head_hash": "89243e6db1624246e630f980602152708d46eeb1554fb7b827a1e00f95ddf4f9",
+ "ots": {
+  "calendars": [
+   "b.pool.opentimestamps.org",
+   "a.pool.eternitywall.com",
+   "ots.btc.catallaxy.com"
+  ],
+  "file": "ots/head-entry1.txt.ots",
+  "note": "Calendar ack is not Bitcoin confirmation; status advances only on ots verify against the chain.",
+  "status": "Bitcoin-CONFIRMED"
+ }
+}
