@@ -1,7 +1,7 @@
 {
- "bundle_seq": 7,
- "count": 6,
- "head_hash": "89243e6db1624246e630f980602152708d46eeb1554fb7b827a1e00f95ddf4f9",
+ "bundle_seq": 8,
+ "count": 7,
+ "head_hash": "553e2cd97293131e3523009054d51177a6b31093e94f18885c2b0f996b96ee26",
  "ots": {
   "calendars": [
    "b.pool.opentimestamps.org",
